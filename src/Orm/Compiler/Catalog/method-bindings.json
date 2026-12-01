@@ -513016,6 +513016,996 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlCompositeQualifier.get_Table",
       "AvailabilityId": "composite.path.read-table"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DocumentTableSource.As(System.String,Korda.Orm.SqlDocumentColumn[])",
+      "DeclaringType": "Korda.Orm.DocumentTableSource",
+      "MethodName": "As",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.SqlDocumentColumn[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTable",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DocumentTableSource.As",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DocumentTableSource.As",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table",
+          "AvailabilityId": "default"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DocumentColumn(Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DocumentColumn",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlOrdinalityColumn",
+      "OperationId": null,
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-declaration",
+          "AvailabilityId": "nested.json-table.column-declaration"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-declaration",
+          "AvailabilityId": "nested.xml-table.column-declaration"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DocumentColumn(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DocumentColumn",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlOrdinalityColumn",
+      "OperationId": null,
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-declaration",
+          "AvailabilityId": "nested.json-table.column-declaration"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-declaration",
+          "AvailabilityId": "nested.xml-table.column-declaration"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DocumentColumn``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DocumentColumn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-declaration",
+          "AvailabilityId": "nested.json-table.column-declaration"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-declaration",
+          "AvailabilityId": "nested.xml-table.column-declaration"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DocumentColumn``1(Korda.Orm.IField,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DocumentColumn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.IField",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-declaration",
+          "AvailabilityId": "nested.json-table.column-declaration"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-declaration",
+          "AvailabilityId": "nested.xml-table.column-declaration"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DocumentColumn``1(Korda.Orm.SqlName,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DocumentColumn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-declaration",
+          "AvailabilityId": "nested.json-table.column-declaration"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-declaration",
+          "AvailabilityId": "nested.xml-table.column-declaration"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DocumentColumn``1(System.String,Korda.Orm.SqlType{``0},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DocumentColumn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.SqlType`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DocumentColumn",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-declaration",
+          "AvailabilityId": "nested.json-table.column-declaration"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-declaration",
+          "AvailabilityId": "nested.xml-table.column-declaration"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ForOrdinality(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ForOrdinality",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<System.Int64>",
+      "OperationId": null,
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ForOrdinality",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ForOrdinality",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.ordinality",
+          "AvailabilityId": "nested.json-table.ordinality"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.ordinality",
+          "AvailabilityId": "nested.xml-table.ordinality"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonTable(Korda.Orm.Field{Korda.Orm.JsonText},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonText>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.json-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonTable",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonTable",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonTable(Korda.Orm.Field{Korda.Orm.JsonText},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonText>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.json-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonTable",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonTable",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbTable(Korda.Orm.Field{Korda.Orm.JsonbText},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonbText>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.json-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbTable",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbTable",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbTable(Korda.Orm.Field{Korda.Orm.JsonbText},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<Korda.Orm.JsonbText>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.json-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbTable",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbTable",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.XmlTable(Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "XmlTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.XmlTablePath",
+      "OperationId": "nested.xml-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.XmlTable",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.XmlTable",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.XmlTable(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "XmlTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.XmlTablePath",
+      "OperationId": "nested.xml-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.XmlTable",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.XmlTable",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDocumentColumn`1.DefaultOnEmpty(Korda.Orm.Field{`0})",
+      "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
+      "MethodName": "DefaultOnEmpty",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlDocumentColumn.DefaultOnEmpty",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDocumentColumn.DefaultOnEmpty",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-outcome",
+          "AvailabilityId": "nested.json-table.column-outcome"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-outcome",
+          "AvailabilityId": "nested.xml-table.column-outcome"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDocumentColumn`1.DefaultOnError(Korda.Orm.Field{`0})",
+      "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
+      "MethodName": "DefaultOnError",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>",
+      "OperationId": "nested.json-table.column-outcome",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlDocumentColumn.DefaultOnError",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDocumentColumn.DefaultOnError",
+      "AvailabilityId": "nested.json-table.column-outcome"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDocumentColumn`1.ErrorOnEmpty",
+      "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
+      "MethodName": "ErrorOnEmpty",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDocumentColumn.ErrorOnEmpty",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDocumentColumn.ErrorOnEmpty",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-outcome",
+          "AvailabilityId": "nested.json-table.column-outcome"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-outcome",
+          "AvailabilityId": "nested.xml-table.column-outcome"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDocumentColumn`1.ErrorOnError",
+      "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
+      "MethodName": "ErrorOnError",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDocumentColumn.ErrorOnError",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDocumentColumn.ErrorOnError",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-outcome",
+          "AvailabilityId": "nested.json-table.column-outcome"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-outcome",
+          "AvailabilityId": "nested.xml-table.column-outcome"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDocumentColumn`1.NullOnEmpty",
+      "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
+      "MethodName": "NullOnEmpty",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDocumentColumn.NullOnEmpty",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDocumentColumn.NullOnEmpty",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-outcome",
+          "AvailabilityId": "nested.json-table.column-outcome"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-outcome",
+          "AvailabilityId": "nested.xml-table.column-outcome"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDocumentColumn`1.NullOnError",
+      "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
+      "MethodName": "NullOnError",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>",
+      "OperationId": "nested.json-table.column-outcome",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDocumentColumn.NullOnError",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDocumentColumn.NullOnError",
+      "AvailabilityId": "nested.json-table.column-outcome"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDocumentColumn`1.Path(System.String)",
+      "DeclaringType": "Korda.Orm.SqlDocumentColumn`1",
+      "MethodName": "Path",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlDocumentColumn.Path",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDocumentColumn.Path",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-path",
+          "AvailabilityId": "nested.json-table.column-path"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-path",
+          "AvailabilityId": "nested.xml-table.column-path"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOrdinalityColumn.ForOrdinality",
+      "DeclaringType": "Korda.Orm.SqlOrdinalityColumn",
+      "MethodName": "ForOrdinality",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlDocumentColumn`1<System.Int64>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlOrdinalityColumn.ForOrdinality",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlOrdinalityColumn.ForOrdinality",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.ordinality",
+          "AvailabilityId": "nested.json-table.ordinality"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.ordinality",
+          "AvailabilityId": "nested.xml-table.ordinality"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.XmlTablePath.Passing``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.XmlTablePath",
+      "MethodName": "Passing",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.xml-table",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.XmlTablePath.Passing",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.XmlTablePath.Passing",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.XmlTablePath.PassingByRef``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.XmlTablePath",
+      "MethodName": "PassingByRef",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.xml-table",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.XmlTablePath.PassingByRef",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.XmlTablePath.PassingByRef",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.XmlTablePath.PassingByValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.XmlTablePath",
+      "MethodName": "PassingByValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.xml-table",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.XmlTablePath.PassingByValue",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.XmlTablePath.PassingByValue",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DocumentTable.Column``1(System.String,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DocumentTable",
+      "MethodName": "Column",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DocumentTable.Column",
+      "ResultRuleId": "document.table",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DocumentTable.Column",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "json-table",
+          "OperationId": "nested.json-table.column-reference",
+          "AvailabilityId": "nested.json-table.column-reference"
+        },
+        {
+          "ReceiverKind": "xml-table",
+          "OperationId": "nested.xml-table.column-reference",
+          "AvailabilityId": "nested.xml-table.column-reference"
+        }
+      ]
     }
   ]
 }

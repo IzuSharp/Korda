@@ -60,13 +60,14 @@ internal sealed class MethodBindingCatalog
                 bool jsonMetadata = JsonConstructorBinding.NeedsReceivers(signature);
                 bool jsonOutcome = JsonOutcomeBinding.NeedsReceivers(signature);
                 bool sharedData = SharedDataBinding.NeedsReceivers(signature);
+                bool documentTable = DocumentTableBinding.Requires(signature);
                 bool compositeQualifier = CompositeQualifierBinding.Requires(signature);
                 bool xmlModel = XmlDocumentBinding.NeedsReceivers(signature);
-                if (!contextual && (compositeQualifier || sharedData || xmlModel || declaredValue || ddl || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningBinding.IsFixed(signature)))
+                if (!contextual && (documentTable || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningBinding.IsFixed(signature)))
                     throw CatalogValidator.Invalid("The operation requires its receiver table.");
                 var receivers = !contextual ? [] : declaredValue ? PostgresValueBinding.Read(row, signature) :
                     ddl ? DdlReceiverBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) :
-                    wrapper ? JsonWrapperBinding.Read(row, signature) : compositeQualifier ? CompositeQualifierBinding.Read(row, signature) : sharedData ? SharedDataBinding.Read(row, signature) : xmlModel ? XmlDocumentBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) :
+                    wrapper ? JsonWrapperBinding.Read(row, signature) : documentTable ? DocumentTableBinding.Read(row, signature) : compositeQualifier ? CompositeQualifierBinding.Read(row, signature) : sharedData ? SharedDataBinding.Read(row, signature) : xmlModel ? XmlDocumentBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) :
                     jsonOutcome ? JsonOutcomeBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
                 entries.Add((new(contextual ? null : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
                     CatalogValidator.EnumValue<ReceiverRole>(row.GetProperty("ReceiverRole")), roles, Get("SemanticRecipeId"),

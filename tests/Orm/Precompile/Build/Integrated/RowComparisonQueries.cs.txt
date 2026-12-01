@@ -230,6 +230,27 @@ internal static class CompiledRows
     internal static string ReadBinaryValueBaseType(OrmSession session) =>
         Sql.Select(Sql.Literal(Sql.JsonbValue(Sql.JsonbArray(Sql.One()), Sql.Literal("$[0]"))
             .WithJsonBaseType(Sql.GetDataType<JsonbText?>()).GetJsonBaseType().Id.Value)).First(session);
+    internal static int? DocumentTableValue(OrmSession session)
+    {
+        var rows = Sql.JsonTable(Sql.JsonArray(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.Literal(29)))), "$[*]")
+            .As("items", Sql.DocumentColumn("value", SqlTypes.NullableInt32).Path("$.v"), Sql.ForOrdinality("ordinal"));
+        return Sql.Select(rows.Column("value", SqlTypes.NullableInt32)).From(rows).Single(session);
+    }
+
+    internal static long BinaryTableOrdinal(OrmSession session)
+    {
+        var rows = Sql.JsonbTable(Sql.JsonbArray(Sql.One()), Sql.Literal("$[*]"))
+            .As("items", Sql.DocumentColumn(Sql.UnquotedName("ordinal")).ForOrdinality());
+        return Sql.Select(rows.Column("ordinal", SqlTypes.Int64)).From(rows).Single(session);
+    }
+
+    internal static int XmlTableValue(OrmSession session)
+    {
+        var rows = Sql.XmlTable("/root/r").PassingByRef(Sql.XmlParseDocument(Sql.Literal("<root><r id='53'/></root>"), SqlXml.Type))
+            .As("items", Sql.DocumentColumn("id", SqlTypes.Int32).Path("@id").ErrorOnEmpty());
+        return Sql.Select(rows.Column("id", SqlTypes.Int32)).From(rows).Single(session);
+    }
+
     internal static int ScalarStagedRange(OrmSession session) =>
         Sql.Select(Sql.One()).Where(Sql.Literal((short)3).NotBetween(Sql.Literal((short)5)).And(Sql.Literal((short)8))).FirstOrDefault(session);
 

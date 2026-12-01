@@ -164,6 +164,16 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
     rename_ids = {f"M:Korda.Orm.DdlOperations.To({builder},{value})" for value in ("Korda.Orm.SqlName", "System.String")}
     for key, row in registered.items():
+        if row["ResultRuleId"] == "document.table" and len(operations.get(key, set())) == 2:
+            ids = sorted(operations[key])
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": "default" if op == "nested." + kind else op}
+                    for kind, op in zip(("json-table", "xml-table"), ids)]
+            if (row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row.get("ReceiverOperations") != arms or not ids[0].startswith("nested.json-table") or
+                    ids[1] != ids[0].replace("nested.json-table", "nested.xml-table") or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                raise ValueError(f"ORMPC026 invalid document table column routes {row['DocumentationId']}")
+            continue
         if row["DeclaringType"] == "Korda.Orm.Sql" and row["MethodName"] in {"WithoutWrapper", "WithConditionalWrapper", "WithUnconditionalWrapper"}:
             arms = [{"ReceiverKind": kind, "OperationId": f"document.{kind}-query", "AvailabilityId": f"document.{kind}-query"}
                     for kind in ("json", "jsonb")]
