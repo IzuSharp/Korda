@@ -9,6 +9,15 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 {
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (expression.Binding.OperationId == "model.a00.field-operand.typed")
+        {
+            var witness = Witness(expression.Operands[0]);
+            try { return witness.AsField(type); }
+            catch (KordaOrmException error) when (error.Code == "KORM-TYPE-003")
+            {
+                throw new ScalarValidationException(expression.Invocation, error);
+            }
+        }
         if (ArithmeticRecipe.Kind(expression.Binding) is { } kind)
             return new(type, Arithmetic(expression, kind, type.Descriptor), ParameterValues.Empty);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function))
@@ -36,6 +45,8 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
+        if (expression.Binding.OperationId == "model.a00.field-operand.typed")
+            return Leaf(expression, SqlTypes.Text).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
         var type = TextType(expression);
         if (expression.Binding.OperationId == "atom.a02.literal")
@@ -165,6 +176,25 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         };
     }
 
+    private SqlFieldOperand Witness(ScalarExpressionPlan expression)
+    {
+        var operand = expression.Operands[0];
+        try
+        {
+            return expression.Binding.OperationId switch
+            {
+                "model.a00.field-operand.capture" => SqlFieldOperand.From(ProjectedField(operand, FieldCarrier(operand)!, null)),
+                "model.a04.conditionoperations.getbooleanfield" => Predicate(operand).GetBooleanField(),
+                "model.a04.conditionoperations.getnotfield" => Predicate(operand).GetNotField(),
+                _ => throw new InvalidOperationException("Unplanned scalar operand source.")
+            };
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002")
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
+    }
+
     private Query<object> Subquery(ScalarExpressionPlan operand) =>
         Query(operand, field => ProjectedField(field, FieldCarrier(field)!, null));
 
@@ -194,6 +224,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
             return ModelPredicate(expression);
         switch (expression.Binding.OperationId)
         {
+            case "model.a04.operatormetadata.identity.connective": return ((ConditionOperator)expression.ConstantValue!).Identity();
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();
@@ -267,6 +298,8 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
+        if (expression.Binding.OperationId == "model.a00.field-operand.typed")
+            return Leaf(expression, SqlTypes.Int32).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);
         if (expression.CaptureOrdinal is { } capture) return Captured(capture, int32);

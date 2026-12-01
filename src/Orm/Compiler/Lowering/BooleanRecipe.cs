@@ -15,6 +15,8 @@ internal static class BooleanRecipe
 
     internal static int? Arity(string? operation) => operation switch
     {
+        "model.a00.field-operand.capture" or "model.a00.field-operand.typed" or "model.a04.conditionoperations.getbooleanfield" or
+        "model.a04.conditionoperations.getnotfield" or "model.a04.operatormetadata.identity.connective" => 1,
         "atom.a04.andExists" or "atom.a04.andNotExists" or "atom.a04.orExists" or "atom.a04.orNotExists" or
         "atom.a04.xorExists" or "atom.a04.xorNotExists" => 2,
         "atom.a05.exists" or "atom.a05.notExists" or "atom.a05.unique" or "atom.a05.notUnique" => 1,

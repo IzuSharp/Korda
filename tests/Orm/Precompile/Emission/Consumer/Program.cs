@@ -715,6 +715,13 @@ internal static partial class Program
             query: Sql.Select(Sql.Value(Read(17, "project"))).Where(Sql.Condition(Read((bool?)false, "filter"))),
             left: Sql.Condition(Read((bool?)null, "left")))))
             .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? identity = Sql.Select(Sql.Field(ConditionOperator.And.Identity().Xor(OperatorMetadata.Identity(op: ConditionOperator.Or))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var extracted = Sql.Select(Sql.Condition(Sql.Value(Read((bool?)null, "nullable"))).Not()
+            .GetNotField().AsField(type: SqlTypes.NullableBoolean))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        short signed = Sql.Select(SqlFieldOperand.From(Sql.Value(Read((short)-211, "short"))).AsField(SqlTypes.Int16))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
         var present = Sql.Select(Sql.Field(Sql.Exists(Sql.Select(Sql.Value(Read("payload", "text"))))))
             .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
         var unique = Sql.Select(Sql.Field(Sql.Unique(Sql.Select(Sql.Value(Read((int)7, "unique"))))))
@@ -722,8 +729,8 @@ internal static partial class Program
         var duplicates = Sql.Select(Sql.Field(Sql.NotUnique(Sql.Select(Sql.Literal((uint?)null)))))
             .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
         long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
-        if (empty != true || present != true || unique != true || duplicates != false ||
-            slots != (limit == 32766 ? 0 : 5) || string.Join(",", Events) != "project,filter,left,text,unique")
+        if (empty != true || present != true || unique != true || duplicates != false || identity != true || extracted.HasValue || signed != -211 ||
+            slots != (limit == 32766 ? 0 : 7) || string.Join(",", Events) != "project,filter,left,nullable,short,text,unique")
             throw new Exception("Subquery predicates must preserve SQL cardinality, nullable truth and C# capture order.");
     }
 

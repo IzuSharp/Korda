@@ -54,6 +54,20 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             (call.TargetMethod.TypeArguments is not [var operand] || ScalarValueType.Find(operand)?.Descriptor.Id.Value
                 is not ("boolean" or "int16" or "int32" or "int64" or "float64" or "decimal" or "text")))
             return Reject(call, "ORMPC012", "This truth test requires a proved Boolean, numeric or text operand.");
+        if (id == "model.a04.operatormetadata.identity.connective")
+        {
+            var argument = call.Arguments.Single();
+            if (argument.Value.ConstantValue is not { HasValue: true, Value: int value })
+                return Reject(argument.Value, "ORMPC004", "The Boolean identity requires a constant connective.");
+            if (!Enum.IsDefined((ConditionOperator)value))
+                return Reject(argument.Value, "ORMPC008", "The connective has no SQL Boolean identity.");
+            var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+            var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+            inputs.Add(Input(argument, operation, 0, EvaluationInputKind.Barrier, [], null));
+            FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup);
+            return new(binding, call, (ConditionOperator)value, null, [], []);
+        }
+        if (id == "model.a00.field-operand.typed") return Witness(call, binding, parentGroup);
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
         if (BooleanRecipe.IsFold(binding)) return Fold(call, binding, parentGroup);
@@ -99,6 +113,27 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (IntegerFieldRecipe.TryGet(binding, out var recipe))
             return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
+    }
+
+    private ScalarExpressionPlan? Witness(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        if (call.Instance is not { Syntax: ExpressionSyntax source } instance || call.Arguments is not [var descriptor] ||
+            call.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type ||
+            !KnownDescriptor(model, descriptor.Value, type.Member))
+            return Reject(call, "ORMPC012", "The operand requires a proved source and its exact built-in SQL type.");
+        int id = nextGroup++, group = nextGroup, start = Steps.Count;
+        var operand = Build(instance, id);
+        if (operand is null) return null;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        int step = Steps.Count;
+        bool nested = group != nextGroup;
+        Steps.Add(new(step, EvaluationStepKind.Value, source.Span, [.. Enumerable.Range(start, step - start)], instance.Type));
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        inputs.Add(new(0, step, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier, instance.Type!,
+            instance, source.Span, model.GetConversion(source, token), -1, null, nested ? group : null, null));
+        inputs.Add(Input(descriptor, operation, 1, EvaluationInputKind.Barrier, [], null));
+        FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        return new(binding, call, null, null, [operand], []);
     }
 
     private ScalarExpressionPlan? Fold(IInvocationOperation call, MethodBinding binding, int? parentGroup)
@@ -228,7 +263,14 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
             int group = nextGroup;
-            var child = Build(argument.Value, id);
+            var value = argument.Value;
+            if (binding.OperationId == "model.a00.field-operand.capture" &&
+                value is IConversionOperation { IsImplicit: true, Conversion.IsReference: true, OperatorMethod: null } converted && converted.Operand.Type is
+                    INamedTypeSymbol { TypeArguments: [var witnessed] } valueType &&
+                SymbolEqualityComparer.Default.Equals(valueType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1")) &&
+                ScalarValueType.Find(witnessed) is not null)
+                value = converted.Operand;
+            var child = Build(value, id);
             if (child is null) return null;
             children[parameter.Ordinal] = child;
             bool nested = nextGroup != group;

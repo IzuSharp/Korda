@@ -170,9 +170,11 @@ internal sealed class ScalarExpressionEmitter
         int number = nextGroup++;
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
-        if (method.IsExtensionMethod && syntax.Expression is MemberAccessExpressionSyntax access &&
-            call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0) is { } receiver &&
-            access.Expression.Span.Contains(receiver.Value.Syntax.Span))
+        bool witness = node.Binding.OperationId == "model.a00.field-operand.typed";
+        var receiver = witness ? call.Instance : method.IsExtensionMethod
+            ? call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value : null;
+        if (receiver is not null && syntax.Expression is MemberAccessExpressionSyntax access &&
+            access.Expression.Span.Contains(receiver.Syntax.Span))
         {
             edits.Add(new(new TextSpan(access.Expression.SpanStart, 0), owner + "." + function + "("));
             edits.Add(new(TextSpan.FromBounds(access.Expression.Span.End, syntax.ArgumentList.OpenParenToken.Span.End),
@@ -186,6 +188,12 @@ internal sealed class ScalarExpressionEmitter
         var replayOperands = new List<string>();
         bool fold = BooleanRecipe.IsFold(node.Binding);
         int child = 0;
+        if (witness)
+        {
+            var instance = children[child++];
+            parameters.Add(instance.Type + " instance");
+            foreach (int slot in instance.Ordinals) sources.Add(slot, "instance.C" + slot);
+        }
         for (int i = 0; i < method.Parameters.Length; i++)
         {
             var parameter = method.Parameters[i];
@@ -235,7 +243,7 @@ internal sealed class ScalarExpressionEmitter
                 if (!parameter.IsParams) sequence = "(global::System.Collections.Generic.IEnumerable<" + Orm + "Condition>)" + sequence;
                 replayOperands.Add(sequence);
             }
-            else if (fold && node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.ConstantValue is ConditionOperator connective)
+            else if (node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.ConstantValue is ConditionOperator connective)
             {
                 if (call.Arguments.Single(a => a.Parameter!.Ordinal == i).Value.ConstantValue.Value is not int value ||
                     value != (int)connective || !Enum.IsDefined(connective))
@@ -272,7 +280,10 @@ internal sealed class ScalarExpressionEmitter
             }
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
                 TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
+            {
                 parameters.Add(Orm + "SqlType<" + declared.Keyword + "> " + name);
+                if (witness) replayOperands.Add(Orm + "SqlTypes." + declared.Member);
+            }
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
         }
 
@@ -288,6 +299,8 @@ internal sealed class ScalarExpressionEmitter
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a04.noCondition" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
+            "model.a00.field-operand.typed" when recipe == "Korda.Orm.SqlFieldOperand.AsField" =>
+                children[0].Replay + ".AsField(" + replayOperands.Single() + ")",
             _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
