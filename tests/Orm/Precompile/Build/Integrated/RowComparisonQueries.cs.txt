@@ -33,6 +33,15 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("required", SqlTypes.Text)).Compare(
             v2: text!, v1: 3, comparison: ComparisonKind.Eq)).FirstOrDefault(session());
 
+    internal static int StagedRange(Func<string, string?> read, Func<string, int> number, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(number("value number")), Sql.Value(read("value text")!, SqlTypes.Text))
+            .Between(v2: read("lower text")!, v1: number("lower number"))
+            .And(v2: read("upper text")!, v1: number("upper number"))).FirstOrDefault(session());
+
+    internal static int StagedRowEndpoint(Func<string, int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(read("value"))).BetweenSymmetric(
+            f1: Sql.Value(read("lower"))).And(upper: Sql.Row(Sql.Value(read("upper"))))).FirstOrDefault(session());
+
     internal static int TokenRow(Func<string, int> read, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(
             right: Sql.Row(Sql.Value(read("right"))), comparison: ComparisonKind.Lt,

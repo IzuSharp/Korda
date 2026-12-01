@@ -128,6 +128,34 @@ internal static class RowComparisonConsumer
             if (tokenRaw != 1 || !componentReads.SequenceEqual(["session"]))
                 throw new Exception("A constant-comparator raw row lost its required result.");
 
+            var stageReads = new List<string>();
+            string? lower = "a";
+            string? StageText(string name) { stageReads.Add(name); return name switch { "value text" => "b", "lower text" => lower, _ => "c" }; }
+            int StageNumber(string name) { stageReads.Add(name); return name switch { "lower" => 7, "upper" => 1, "value" => 4, _ => 0 }; }
+            OrmSession StageSession() { stageReads.Add("session"); return session; }
+            long stageStart = Sql.Param("start", SqlTypes.Int32).Id.Value;
+            int inside = original ? OriginalRows.StagedRange(StageText, StageNumber, StageSession) :
+                CompiledRows.StagedRange(StageText, StageNumber, StageSession);
+            if (inside != 1 || !stageReads.SequenceEqual(["value number", "value text", "lower text", "lower number", "upper text", "upper number", "session"]))
+                throw new Exception("Staged row range changed named source order or result.");
+            stageReads.Clear();
+            int reversed = original ? OriginalRows.StagedRowEndpoint(StageNumber, StageSession) :
+                CompiledRows.StagedRowEndpoint(StageNumber, StageSession);
+            long stageSlots = Sql.Param("end", SqlTypes.Int32).Id.Value - stageStart - 1;
+            if (reversed != 1 || stageSlots != (!original && hit ? 0 : 9) || !stageReads.SequenceEqual(["value", "lower", "upper", "session"]))
+                throw new Exception("The instance range endpoint changed its symmetric bounds or dispatch.");
+            lower = null;
+            stageReads.Clear();
+            try
+            {
+                _ = original ? OriginalRows.StagedRange(StageText, StageNumber, StageSession) :
+                    CompiledRows.StagedRange(StageText, StageNumber, StageSession);
+                throw new Exception("The first range stage accepted a required NULL lower component.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004") { }
+            if (!stageReads.SequenceEqual(["value number", "value text", "lower text", "lower number"]))
+                throw new Exception("A rejected lower range stage evaluated its upper bound or session.");
+
             var tokenReads = new List<string>();
             int ReadToken(string name) { tokenReads.Add(name); return name == "right" ? 2 : 1; }
             OrmSession TokenSession() { tokenReads.Add("session"); return session; }

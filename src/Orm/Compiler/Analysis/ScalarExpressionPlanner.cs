@@ -3,6 +3,8 @@ using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Analysis;
@@ -140,7 +142,20 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         int id = nextGroup++;
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        var children = new ScalarExpressionPlan?[arity];
+        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) ? 1 : 0;
+        var children = new ScalarExpressionPlan?[arity + receiverCount];
+        if (receiverCount == 1)
+        {
+            var receiver = call.Instance!;
+            int start = Steps.Count, group = nextGroup;
+            var stage = Build(receiver, id);
+            if (stage is null) return null;
+            children[0] = stage;
+            int step = Steps.Count;
+            Steps.Add(new(step, EvaluationStepKind.Value, receiver.Syntax.Span, [.. Enumerable.Range(start, step - start)], receiver.Type!));
+            inputs.Add(new(0, step, EvaluationInputKind.NestedResult, receiver.Type!, receiver, receiver.Syntax.Span,
+                model.GetConversion((ExpressionSyntax)receiver.Syntax, token), -1, null, group, null));
+        }
         ComparisonKind? rowComparator = null;
         foreach (var argument in call.Arguments)
         {
@@ -157,7 +172,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             }
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                (binding.OperationId is "row.constructor" or "row.compare" ||
+                (binding.OperationId is "row.constructor" or "row.compare" or "row.range" ||
                  (signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
                  allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
             {
@@ -171,22 +186,24 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             int group = nextGroup;
             var child = Build(argument.Value, id);
             if (child is null) return null;
-            children[parameter.Ordinal] = child;
+            children[parameter.Ordinal + receiverCount] = child;
             bool nested = nextGroup != group;
             var kind = nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;
             inputs.Add(Input(argument, operation, inputs.Count, kind,
-                [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
+                [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null, receiverInputs: receiverCount));
         }
         // Ordinary scalar and row comparisons use the left field descriptors to snapshot raw operands.
         ImmutableArray<SqlTypeDescriptor> receiverTypes = default;
         if (inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) &&
-            (binding.OperationId == "row.compare" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
+            (binding.OperationId is "row.compare" or "row.range" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
         {
             var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
             try
             {
-                receiverTypes = binding.OperationId == "row.compare" ? fields.Row(children[0]!).Types :
-                    [fields.Text(children[0]!).TypeDescriptor];
+                var receiver = children[0]!;
+                if (binding.OperationId == "row.range" && call.TargetMethod.Name == "And") receiver = receiver.Operands[0];
+                receiverTypes = binding.OperationId is "row.compare" or "row.range" ? fields.Row(receiver).Types :
+                    [fields.Text(receiver).TypeDescriptor];
             }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
@@ -236,13 +253,14 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
     }
 
     private EvaluationGroupInput Input(IArgumentOperation argument, BoundOperation operation, int index,
-        EvaluationInputKind kind, ImmutableArray<int> dependencies, int? nestedGroup, EvaluationStepKind valueKind = EvaluationStepKind.Value)
+        EvaluationInputKind kind, ImmutableArray<int> dependencies, int? nestedGroup, EvaluationStepKind valueKind = EvaluationStepKind.Value,
+        int receiverInputs = 0)
     {
         var parameter = argument.Parameter!;
         var span = RuntimeValuePlanner.SourceExpression(argument).Span;
         int step = Steps.Count;
         Steps.Add(new(step, valueKind, span, dependencies, parameter.Type));
-        return new(index, step, kind, parameter.Type, argument.Value, span, operation.Conversions[index],
+        return new(index, step, kind, parameter.Type, argument.Value, span, operation.Conversions[index - receiverInputs],
             parameter.Ordinal, null, nestedGroup, null);
     }
 

@@ -29,7 +29,16 @@ internal static class RowComparisonCases
             string RawRow(string side, bool mixed) => $"Sql.RowValues({Values(side, mixed)})";
             string Row(string side, bool mixed = true) => $"Sql.Row({Fields(side, mixed)})";
             string[] fieldComparisons = ["Eq", "Ne", "Gt", "Ge", "Lt", "Le", "IsDistinctFrom", "IsNotDistinctFrom"];
-            string[] operations = ["RawValues", "MixedRawValues", .. comparisons, .. fieldComparisons.Select(op => "WithFields" + op),
+            var staged = new Dictionary<string, string>();
+            foreach (string range in new[] { "Between", "NotBetween", "BetweenSymmetric", "NotBetweenSymmetric" })
+                foreach (var (lowerName, lower) in new[] { ("Row", Row("b")), ("Fields", Fields("b")), ("Raw", Values("b")) })
+                {
+                    string step = $"{Row("a")}.{range}({lower})";
+                    staged["Staged" + range + lowerName + "Row"] = $"{step}.And(upper: {Row("a")})";
+                    staged["Staged" + range + lowerName + "Fields"] = $"ExtendedRowOperations.And({Fields("a")}, step: {step})";
+                    staged["Staged" + range + lowerName + "Raw"] = $"ExtendedRowOperations.And({Values("a")}, step: {step})";
+                }
+            string[] operations = [.. staged.Keys, "RawValues", "MixedRawValues", .. comparisons, .. fieldComparisons.Select(op => "WithFields" + op),
                 .. fieldComparisons.Select(op => "WithRaw" + op), .. fieldComparisons.Select(op => "TokenRaw" + op),
                 .. fieldComparisons.Select(op => "TokenRow" + op), .. fieldComparisons.Select(op => "TokenFields" + op),
                 .. Enumerable.Range(1, degree).Select(i => $"Field{i}")];
@@ -37,6 +46,7 @@ internal static class RowComparisonCases
             {
                 string condition = op switch
                 {
+                    _ when staged.TryGetValue(op, out string? range) => range,
                     "RawValues" => $"{RawRow("a", false)}.Eq({Row("b", false)})",
                     "MixedRawValues" => $"{RawRow("a", true)}.Eq({RawRow("b", true)})",
                     "IsNull" or "IsNotNull" or "In" or "NotIn" => $"{Row("a")}.{op}()",
@@ -117,6 +127,9 @@ internal static class RowComparisonCases
                 RowExpression<int,int> FromApplication() => Sql.Row(Sql.One(), Sql.Two());
                 int Foreign(OrmSession s) => Sql.Select(Sql.One()).Where(
                     FromApplication().Eq(Sql.Row(Sql.One(), Sql.Two()))).FirstOrDefault(s);
+                RowBetweenAnd<RowExpression<int>> FromApplicationStage() => Sql.Row(Sql.One()).Between(Sql.Row(Sql.Two()));
+                int ForeignStage(OrmSession s) => Sql.Select(Sql.One()).Where(
+                    FromApplicationStage().And(upper: Sql.Row(Sql.One()))).FirstOrDefault(s);
                 int Dynamic(OrmSession s, ComparisonKind kind) => Sql.Select(Sql.One()).Where(
                     Sql.Row(Sql.One()).Compare(kind, Sql.Row(Sql.Two()))).FirstOrDefault(s);
                 int Invalid(OrmSession s) => Sql.Select(Sql.One()).Where(
@@ -135,8 +148,8 @@ internal static class RowComparisonCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
                 policy, profiles, catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 4 || sites.Any(s => s.Plan is not null) ||
-                !sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC003", "ORMPC004", "ORMPC008", "ORMPC002"]))
+            if (sites.Length != 5 || sites.Any(s => s.Plan is not null) ||
+                !sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC003", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC002"]))
                 throw new InvalidOperationException("An unproved or unbound row took the fixed-row plan.");
         }
     }

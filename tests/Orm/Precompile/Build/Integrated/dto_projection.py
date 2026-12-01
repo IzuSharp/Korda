@@ -33,7 +33,7 @@ def verify(root, config, version, env, run):
     assert len(rows) == 12 and all("row.constructor" in s["bindingIds"] for s in rows)
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
-    assert len(ranges) == 4 and len(nulls) == 2
+    assert len(ranges) == 6 and len(nulls) == 2
     empty = [s for s in sites if "row.membership" in s["bindingIds"]]
     assert len(empty) == 2
     components = [s for s in sites if "row.components" in s["bindingIds"]]

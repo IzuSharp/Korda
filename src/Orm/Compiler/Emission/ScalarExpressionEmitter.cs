@@ -145,7 +145,8 @@ internal sealed class ScalarExpressionEmitter
         int number = nextGroup++;
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
-        if (method.IsExtensionMethod && syntax.ArgumentList.Arguments.Count + 1 == method.Parameters.Length &&
+        bool instanceRangeEnd = FixedRowComparison.IsInstanceRangeEnd(method);
+        if ((instanceRangeEnd || method.IsExtensionMethod && syntax.ArgumentList.Arguments.Count + 1 == method.Parameters.Length) &&
             syntax.Expression is MemberAccessExpressionSyntax access)
         {
             edits.Add(new(new TextSpan(access.Expression.SpanStart, 0), owner + "." + function + "("));
@@ -159,6 +160,14 @@ internal sealed class ScalarExpressionEmitter
         var parameters = new List<string>();
         var replayOperands = new List<string>();
         int child = 0;
+        void AddChild(string name)
+        {
+            var nested = children[child++];
+            parameters.Add(nested.Type + " " + name);
+            foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
+            replayOperands.Add(nested.Replay);
+        }
+        if (instanceRangeEnd) AddChild("@step");
         for (int i = 0; i < method.Parameters.Length; i++)
         {
             var parameter = method.Parameters[i];
@@ -173,7 +182,7 @@ internal sealed class ScalarExpressionEmitter
                         throw RewriteVerifier.Invalid("The expression references an unavailable capture.");
                     var slot = site.Captures[ordinal];
                     bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
-                        (node.Binding.OperationId == "row.compare" || ScalarComparisonRecipe.Matches(node.Binding.OperationId)) &&
+                        (node.Binding.OperationId is "row.compare" or "row.range" || ScalarComparisonRecipe.Matches(node.Binding.OperationId)) &&
                         scalar.Carrier == SpecialType.System_String &&
                         slot.Descriptor == SqlTypes.NullableText.Descriptor;
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
@@ -198,13 +207,7 @@ internal sealed class ScalarExpressionEmitter
                 parameters.Add(Orm + "ComparisonKind " + name);
                 replayOperands.Add(Orm + "ComparisonKind." + comparator);
             }
-            else if (child < children.Length)
-            {
-                var nested = children[child++];
-                parameters.Add(nested.Type + " " + name);
-                foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
-                replayOperands.Add(nested.Replay);
-            }
+            else if (child < children.Length) AddChild(name);
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
                 TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
                 parameters.Add(Orm + "SqlType<" + declared.Keyword + "> " + name);
@@ -223,6 +226,8 @@ internal sealed class ScalarExpressionEmitter
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
+            "row.range" when instanceRangeEnd && recipe == "Korda.Orm.RowBetweenAnd.And" && replayOperands.Count == 2 =>
+                replayOperands[0] + ".And(" + replayOperands[1] + ")",
             "row.constructor" when method.Name == nameof(Sql.RowValues) && recipe == "Korda.Orm.Sql.Row" &&
                 node.RawOperands.Length == method.Arity => Orm + "Sql.Row(" + string.Join(", ", replayOperands) + ")",
             _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
