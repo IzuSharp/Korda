@@ -199,6 +199,18 @@ internal static class Program
         control.CommandText = "SELECT x || ',' || y || ',' || z || ',' || count(*) FROM counters";
         if (control.ExecuteScalar() as string != "42,7,42,1" || string.Join(',', Events) != "token,session,first,second")
             throw new Exception("Declared command changed physical parameters, cancellation or named argument order.");
+        Events.Clear();
+        before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        int updated = Sql.Command(SqliteProfile.Create(), "UPDATE counters SET x={1}, z={1} WHERE y={0}",
+            SqlTemplatePart.From(field: Sql.Value(Read(7, "key"))), SqlTemplatePart.From(Sql.Value(Read(29, "target"))))
+            .ExecuteAsync(Read(session, "session")).GetAwaiter().GetResult();
+        slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (updated != 1 || slots != (compiled ? 0 : 2) || (string?)control.ExecuteScalar() != "29,7,29,1" ||
+            string.Join(',', Events) != "key,target,session")
+            throw new Exception("SQL template witnesses changed a repeated value, capture order or execution route.");
+        int removed = Sql.Command(text: "DELETE FROM counters WHERE y=7", profile: SqliteProfile.Create()).Execute(session);
+        control.CommandText = "SELECT count(*) FROM counters";
+        if (removed != 1 || (long)control.ExecuteScalar()! != 0L) throw new Exception("Zero-hole declared command lost its effect.");
     }
 
     private static void CheckDdl(SqliteConnection db, OrmSession session)
