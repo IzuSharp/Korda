@@ -61,8 +61,12 @@ internal static class CompiledSiteEmitter
             return false;
         var expression = plan.ScalarExpression;
         var choice = plan.Conditional;
-        bool wholeQuery = plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
-        if (command is not null)
+        bool wholeQuery = plan.FixedCte is not null || plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
+        if (plan.FixedCte is { } cte)
+        {
+            if (cte.With.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(cte.Recipes)) return false;
+        }
+        else if (command is not null)
         {
             if (command.Clause.Syntax != query || plan.Captures.Length != (command.Comparison is null && command.Assignment is null ? 0 : 1) || plan.ResultShape is not null) return false;
         }
@@ -84,8 +88,9 @@ internal static class CompiledSiteEmitter
         }
         else if (plan.DtoProjection is { } dto)
         {
-            if (dto.Select.Syntax != query || expression is null || !ScalarExpressionEmitter.Supports(expression) ||
-                dto.Field.Syntax != expression.Invocation.Syntax) return false;
+            if (dto.Select.Syntax != query || expression is null || expression.Operands.Length != dto.Columns.Length || !expression.Operands.All(ScalarExpressionEmitter.Supports) ||
+                dto.Project.Syntax != expression.Invocation.Syntax || !dto.Columns.Zip(expression.Operands,
+                    (column, operand) => column.Field.Syntax == operand.Invocation.Syntax).All(match => match)) return false;
         }
         else if (plan.SchemaProjection is { } schema)
         {
@@ -135,10 +140,16 @@ internal static class CompiledSiteEmitter
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
         string resultType = plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
             ? terminal!.RowType.ToDisplayString(rowFormat)
-            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarValueType.Find(terminal!.RowType)!.Keyword);
+            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarResultType(terminal!.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
-        if (command is not null)
+        if (plan.FixedCte is { } fixedCte)
+        {
+            edits = [new(query.Span, "new " + qualified + ".Args()")];
+            helpers = FixedCteEmitter.Helpers(fixedCte);
+            replayQuery = "Replay()";
+        }
+        else if (command is not null)
             (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, plan, replay, qualified);
         else if (plan.DeclaredCommand is { } sql)
             (edits, helpers, replayQuery) = DeclaredCommandEmitter.Build(plan, sql, replay, qualified);
@@ -167,7 +178,7 @@ internal static class CompiledSiteEmitter
             (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, edits,
                 operand.Rewrite, staticCall, wholeQuery);
         var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync");
-        output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement };
+        output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, PureDeclarations = plan.FixedCte is { } prefix ? [prefix.Definition,prefix.Reference] : [] };
         missReason = null;
         return true;
     }
@@ -202,7 +213,8 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    string? columnType = plan.ResultShape is { Columns.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? resultType;
+                    string? columnType = plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null
+                        ? null : resultType == "string?" ? "string" : resultType;
                     string initializer = StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
@@ -231,4 +243,10 @@ internal static class CompiledSiteEmitter
             }
             """;
     }
+    private static string ScalarResultType(ITypeSymbol row)
+    {
+        var name = ScalarValueType.Find(row)!.Keyword;
+        return row.IsReferenceType && row.NullableAnnotation == NullableAnnotation.Annotated ? name + "?" : name;
+    }
+
 }

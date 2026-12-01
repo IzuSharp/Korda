@@ -85,20 +85,30 @@ public static partial class Sql
     {
         ArgumentNullException.ThrowIfNull(record);
         ArgumentNullException.ThrowIfNull(fields);
-        if(fields.Length!=record.Cells.Length)throw SqlSemanticBuilder.TypeMismatch("Condition.RecordDegree");
+        RequireRecordDegree(record, fields.Length);
         var result=NoCondition();
         for(int index=0;index<fields.Length;index++)
         {
             var field=fields[index];
             var input=QueryProjection.Payload(field);
-            var column=record.Shape.Columns[index];
-            if(field.TypeDescriptor!=column.Type || SqlSemanticBuilder.EffectiveConversion(input.Node)!=column.ConversionId)
-                throw SqlSemanticBuilder.TypeMismatch("Condition.RecordColumn");
+            RequireRecordColumn(record, index, field.TypeDescriptor, SqlSemanticBuilder.EffectiveConversion(input.Node));
             if(record.Cells[index].IsNull)continue;
             var cell=QueryProjection.Payload(DeclaredFieldInputs.Capture(field,record,index));
             var comparison=new CompareNode(ComparisonKind.Eq,input.Node,cell.Node);
             result=result.And(new Condition(comparison,ParameterValues.MergeCaptured(input.Captured,cell.Captured)));
         }
         return result;
+    }
+
+    internal static void RequireRecordDegree(DynamicRecord record, int degree)
+    {
+        if (record.Cells.Length != degree) throw SqlSemanticBuilder.TypeMismatch("Condition.RecordDegree");
+    }
+
+    internal static void RequireRecordColumn(DynamicRecord record, int ordinal, SqlTypeDescriptor type, string? conversionId)
+    {
+        var column = record.Shape.Columns[ordinal];
+        if (type != column.Type || conversionId != column.ConversionId)
+            throw SqlSemanticBuilder.TypeMismatch("Condition.RecordColumn");
     }
 }

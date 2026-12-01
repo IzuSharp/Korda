@@ -1,4 +1,4 @@
-"""Run one-column DTO queries through the installed precompiler, mapper and SQLite."""
+"""Run scalar and mixed-carrier DTO queries through the installed precompiler, mapper and SQLite."""
 import json
 from pathlib import Path
 import shutil
@@ -10,6 +10,7 @@ def verify(root, config, version, env, run):
     app.mkdir()
     shutil.copy2(config, app / "NuGet.Config")
     shutil.copy2(Path(__file__).with_name("DtoProjectionConsumer.cs.txt"), app / "Program.cs")
+    shutil.copy2(Path(__file__).with_name("MixedIntegerProjection.cs.txt"), app / "MixedIntegerProjection.cs")
     shutil.copy2(Path(__file__).with_name("RowComparisonConsumer.cs.txt"), app / "RowComparisonConsumer.cs")
     queries = Path(__file__).with_name("RowComparisonQueries.cs.txt").read_text()
     (app / "CompiledRows.cs").write_text(queries)
@@ -43,7 +44,7 @@ def verify(root, config, version, env, run):
     assert len(record_fields) == 1 and "row.record" in record_fields[0]["bindingIds"]
     assert len(components) == 1
     sites = [s for s in sites if s not in rows + ranges + nulls + memberships + components + record_fields + subqueries]
-    assert len(sites) == 7 and len({s["replay"]["resultMappingId"] for s in sites}) == 7
+    assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])
     template, = reading["templates"]

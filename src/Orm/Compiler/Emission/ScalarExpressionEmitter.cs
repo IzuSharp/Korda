@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
 using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
 using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
@@ -29,36 +30,29 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
-        ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
+    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+        node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
-        "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
-        "atom.a04.and" or "atom.a04.or" or "atom.a04.not") ||
+        "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown") ||
         FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
 
     internal static ScalarExpressionEmitter Build(ScalarExpressionPlan root, CompiledSitePlan site,
         VariantPlan variant, CaptureReplayPlan replay, string owner)
     {
         var emitter = new ScalarExpressionEmitter(site, owner);
-        var result = emitter.Emit(root, root: true);
-        emitter.Replay = result.Replay;
+        Group result;
         if (site.DtoProjection is { } dto)
+            result = emitter.EmitProjection(dto, root);
+        else
         {
-            var field = dto.Field.Syntax.Span;
-            var select = dto.Select.Syntax.Span;
-            emitter.edits.Add(new(TextSpan.FromBounds(select.Start, field.Start), ""));
-            emitter.edits.Add(new(TextSpan.FromBounds(field.End, select.End), ""));
-            emitter.recipes.Add(dto.AliasBinding.ReplayRecipeId!);
-            emitter.recipes.Add(dto.ProjectBinding.ReplayRecipeId!);
-            emitter.recipes.Add("Korda.Orm.Sql.Select");
-            string alias = Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(dto.Alias, true);
-            emitter.Replay = $"{Orm}Sql.Select({Orm}Sql.Project<{dto.ResultTypeName}>({Orm}FieldOperations.As({result.Replay}, {alias})))";
+            result = emitter.Emit(root, root: true);
+            if (!root.IsQuery)
+            {
+                emitter.recipes.Add("Korda.Orm.Sql.Select");
+                result = result with { Replay = Orm + "Sql.Select(" + result.Replay + ")" };
+            }
         }
-        else if (!root.IsQuery)
-        {
-            emitter.recipes.Add("Korda.Orm.Sql.Select");
-            emitter.Replay = Orm + "Sql.Select(" + result.Replay + ")";
-        }
+        emitter.Replay = result.Replay;
         var used = site.BindingBoundaries.Single().Layouts.Values.SelectMany(l => l.OccurrenceTokenMap)
             .Select(o => o.SourceId).Distinct().Order();
         var ordinals = Enumerable.Range(0, site.Captures.Length);
@@ -67,6 +61,35 @@ internal sealed class ScalarExpressionEmitter
                 ordinals.Select(i => new ReplayBinding(i, i, null, null))))
             throw RewriteVerifier.Invalid("The scalar evaluation, replay and capture inventories differ.");
         return emitter;
+    }
+
+    private Group EmitProjection(DtoProjection dto, ScalarExpressionPlan root)
+    {
+        var captures = new SortedDictionary<int, string>();
+        var args = new List<string>();
+        var replay = new List<string>();
+        var select = dto.Select.Syntax.Span;
+        int position = select.Start;
+        for (int i = 0; i < dto.Columns.Length; i++)
+        {
+            var column = dto.Columns[i];
+            var field = column.Field.Syntax.Span;
+            edits.Add(new(TextSpan.FromBounds(position, field.Start), i == 0 ? owner + ".Project(" : ", "));
+            position = field.End;
+            var result = Emit(root.Operands[i], root: false);
+            string name = "column" + i;
+            args.Add(result.Type + " " + name);
+            foreach (int slot in result.Ordinals) captures.Add(slot, name + ".C" + slot);
+            recipes.Add(column.AliasBinding.ReplayRecipeId!);
+            string alias = Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(column.Alias, true);
+            replay.Add($"{Orm}FieldOperations.As({result.Replay}, {alias})");
+        }
+        edits.Add(new(TextSpan.FromBounds(position, select.End), ")"));
+        recipes.Add(dto.ProjectBinding.ReplayRecipeId!);
+        recipes.Add("Korda.Orm.Sql.Select");
+        var ordinals = captures.Keys.ToImmutableArray();
+        AppendGroup("Args", "Project", ordinals, args, captures.Values);
+        return new("Args", ordinals, $"{Orm}Sql.Select({Orm}Sql.Project<{dto.ResultTypeName}>({string.Join(", ", replay)}))");
     }
 
     internal static ScalarExpressionEmitter BuildConditional(ConditionalProjection choice, CompiledSitePlan site,
@@ -148,9 +171,12 @@ internal sealed class ScalarExpressionEmitter
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
         bool instanceRangeEnd = FixedRowComparison.IsInstanceRangeEnd(method);
-        if (syntax.Expression is MemberAccessExpressionSyntax access && (instanceRangeEnd ||
-            method.IsExtensionMethod && call.Arguments.Any(a => a.Parameter?.Ordinal == 0 &&
-                access.Expression.Span.Contains(a.Value.Syntax.Span))))
+        bool witness = node.Binding.OperationId == "model.a00.field-operand.typed";
+        bool instanceMethod = witness || node.Binding.OperationId == "declared.condition" || node.ConstantValue is ScalarCaseStage && call.Instance != null;
+        var receiver = instanceMethod || instanceRangeEnd ? call.Instance : method.IsExtensionMethod
+            ? call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value : null;
+        if (receiver is not null && syntax.Expression is MemberAccessExpressionSyntax access &&
+            access.Expression.Span.Contains(receiver.Syntax.Span))
         {
             edits.Add(new(new TextSpan(access.Expression.SpanStart, 0), owner + "." + function + "("));
             edits.Add(new(TextSpan.FromBounds(access.Expression.Span.End, syntax.ArgumentList.OpenParenToken.Span.End),
@@ -158,10 +184,14 @@ internal sealed class ScalarExpressionEmitter
         }
         else edits.Add(new(syntax.Expression.Span, owner + "." + function));
 
+        if (node.ConstantValue is RecordPredicate predicate) return EmitRecord(node, predicate, type, function);
+        if (node.ConstantValue is ConditionMap map) return EmitMap(node, map, type, function);
         var children = node.Operands.Select(child => Emit(child, root: false)).ToArray();
         var sources = new SortedDictionary<int, string>();
         var parameters = new List<string>();
         var replayOperands = new List<string>();
+        var fragment = node.ConstantValue as DeclaredPredicate;
+        bool fold = BooleanRecipe.IsFold(node.Binding) || fragment is not null;
         int child = 0;
         void AddChild(string name)
         {
@@ -171,13 +201,91 @@ internal sealed class ScalarExpressionEmitter
             replayOperands.Add(nested.Replay);
         }
         if (instanceRangeEnd) AddChild("@step");
+        else if (instanceMethod)
+        {
+            var instance = children[child++];
+            parameters.Add(instance.Type + " instance");
+            foreach (int slot in instance.Ordinals) sources.Add(slot, "instance.C" + slot);
+        }
         for (int i = 0; i < method.Parameters.Length; i++)
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (ScalarValueType.Find(parameter.Type) is { } scalar)
+            if (fold && node.Binding.ParameterRoles[i].Role == ArgumentRole.SqlChildList)
             {
-                parameters.Add(scalar.Keyword + " " + name);
+                var list = call.Arguments.Single(a => a.Parameter!.Ordinal == i);
+                var items = children[child..];
+                if (list.ArgumentKind == ArgumentKind.ParamArray)
+                {
+                    foreach (var nested in items)
+                    {
+                        string element = name + child++;
+                        parameters.Add(nested.Type + " " + element);
+                        foreach (int slot in nested.Ordinals) sources.Add(slot, element + ".C" + slot);
+                    }
+                }
+                else
+                {
+                    string tuple = items.Length switch
+                    {
+                        0 => "global::System.ValueTuple",
+                        1 => items[0].Type,
+                        _ => "(" + string.Join(", ", items.Select(c => c.Type)) + ")"
+                    };
+                    parameters.Add(tuple + " " + name);
+                    for (int index = 0; index < items.Length; index++)
+                    {
+                        string element = items.Length == 1 ? name : name + ".Item" + (index + 1);
+                        foreach (int slot in items[index].Ordinals) sources.Add(slot, element + ".C" + slot);
+                    }
+                    var span = RuntimeValuePlanner.SourceExpression(list).Span;
+                    if (items.Length == 0) edits.Add(new(span, "default(global::System.ValueTuple)"));
+                    else
+                    {
+                        int start = span.Start;
+                        foreach (var operand in node.Operands.Skip(child))
+                        {
+                            var item = operand.Invocation.Syntax.Span;
+                            edits.Add(new(TextSpan.FromBounds(start, item.Start), start == span.Start ? "(" : ", "));
+                            start = item.End;
+                        }
+                        edits.Add(new(TextSpan.FromBounds(start, span.End), ")"));
+                    }
+                }
+                string sequence = "new " + Orm + (fragment is null ? "Condition" : "SqlTemplatePart") + "[] { " + string.Join(", ", items.Select(c => c.Replay)) + " }";
+                if (!parameter.IsParams) sequence = "(global::System.Collections.Generic.IEnumerable<" + Orm + "Condition>)" + sequence;
+                replayOperands.Add(sequence);
+            }
+            else if (fragment is not null && node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant)
+            {
+                bool profile = parameter.Name == "profile";
+                parameters.Add((profile ? Orm + "SqlProfile" : "string") + " " + name);
+                replayOperands.Add(profile ? fragment.Factory : LiteralOperand(fragment.Text));
+            }
+            else if (node.Binding.OperationId == "model.a06.patternmodel.withpatternescape" && node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant)
+            {
+                char? escapeValue = ((ScalarPattern)node.ConstantValue!).Escape;
+                parameters.Add("char? " + name);
+                replayOperands.Add(escapeValue is char value ? Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(value, true) : "null");
+            }
+            else if (node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.ConstantValue is ScalarPattern { Escape: char escape })
+            {
+                if (call.Arguments.Single(a => a.Parameter!.Ordinal == i).Value.ConstantValue.Value is not char value || value != escape)
+                    throw RewriteVerifier.Invalid("The structural pattern escape changed.");
+                parameters.Add("char " + name);
+                replayOperands.Add(Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(escape, true));
+            }
+            else if (node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.ConstantValue is ConditionOperator connective)
+            {
+                if (call.Arguments.Single(a => a.Parameter!.Ordinal == i).Value.ConstantValue.Value is not int value ||
+                    value != (int)connective || !Enum.IsDefined(connective))
+                    throw RewriteVerifier.Invalid("The condition fold connective changed.");
+                parameters.Add(Orm + "ConditionOperator " + name);
+                replayOperands.Add(Orm + "ConditionOperator." + connective);
+            }
+            else if (ScalarValueType.Find(parameter.Type) is { } scalar)
+            {
+                parameters.Add(scalar.SourceKeyword(parameter.Type) + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
                 if (capture is int ordinal)
                 {
@@ -185,9 +293,10 @@ internal sealed class ScalarExpressionEmitter
                         throw RewriteVerifier.Invalid("The expression references an unavailable capture.");
                     var slot = site.Captures[ordinal];
                     bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
-                        (node.Binding.OperationId is "row.compare" or "row.range" || ScalarComparisonRecipe.Matches(node.Binding.OperationId)) &&
-                        scalar.Carrier == SpecialType.System_String &&
-                        slot.Descriptor == SqlTypes.NullableText.Descriptor;
+                        (node.Binding.OperationId is "row.compare" or "row.range" || ScalarComparisonRecipe.Matches(node.Binding.OperationId)) && scalar.Carrier == SpecialType.System_String &&
+                        slot.Descriptor == SqlTypes.NullableText.Descriptor ||
+                        node.ConstantValue is ScalarConversion { RawMember: nameof(SqlTypes.NullableText) } or ScalarPattern { RawTypeMember: nameof(SqlTypes.NullableText) } or ScalarConditional { RawMember: nameof(SqlTypes.NullableText) } ||
+                        node.ConstantValue is ScalarCaseStage && slot.Descriptor == SqlTypes.NullableText.Descriptor;
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                     if (slot.CaptureGuard is not null ||
                         slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar ||
@@ -195,8 +304,11 @@ internal sealed class ScalarExpressionEmitter
                         !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Result.Slots.Any(s =>
                             s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
                         throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
-                    string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" :
-                        inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalar.Member;
+                    string descriptor = node.ConstantValue is ScalarConversion { RawMember: { } sourceMember } ? Orm + "SqlTypes." + sourceMember :
+                        method.Parameters.Any(p => p.Name == "type") ? "@type" :
+                        inferredText ? Orm + "Sql.GetDataType<" + scalar.SourceKeyword(parameter.Type) + ">()" : Orm + "SqlTypes." + scalar.Member;
+                    if (node.ConstantValue is ScalarCaseStage)
+                        descriptor = inferredText ? Orm + "Sql.GetDataType<" + scalar.SourceKeyword(parameter.Type) + ">()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
@@ -220,7 +332,7 @@ internal sealed class ScalarExpressionEmitter
                         sources.Add(slot, $"{name}.C{slot}");
                     }
                 }
-                EmitHelper(listType, listFunction, listParameters, listSources);
+                AppendGroup(listType, listFunction, [.. listSources.Keys], listParameters, listSources.Values);
                 RewriteRowList(argument, elements, owner + "." + listFunction);
                 parameters.Add(listType + " " + name);
                 replayOperands.Add("new " + rowElement.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) +
@@ -274,12 +386,45 @@ internal sealed class ScalarExpressionEmitter
             else if (child < children.Length) AddChild(name);
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
                 TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
+            {
                 parameters.Add(Orm + "SqlType<" + declared.Keyword + "> " + name);
+                if (node.ConstantValue is ScalarConversion conversion)
+                {
+                    if (parameter.Name != "source") replayOperands.Add(Orm + "SqlTypes." + conversion.TargetMember);
+                }
+                else if (node.ConstantValue is ScalarCaseStage stage)
+                {
+                    if (parameter.Name == "resultType")
+                        replayOperands.Add(Orm + "SqlTypes." + stage.DeclaredMember);
+                }
+                else if (node.ConstantValue is ScalarCastModel cast) replayOperands.Add(Orm + "SqlTypes." + cast.TargetMember);
+                else if (witness) replayOperands.Add(Orm + "SqlTypes." + declared.Member);
+            }
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
         }
 
+        string? keywordLiteral = null;
+        if (!node.ConstantBindings.IsEmpty)
+        {
+            var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+            // Repeated calls share one declaration while every occurrence remains in the replay proof below.
+            var matcher = new KnownMethodMatcher(node.ConstantBindings.Distinct(), MethodBindingCatalog.Core.Matches);
+            var metadata = StructuralMetadataLiteral.Read(argument.Value, matcher, out _);
+            if (metadata is null || !metadata.Bindings.SequenceEqual(node.ConstantBindings) || !Equals(metadata.Value, node.ConstantValue) ||
+                recipe != "Korda.Orm.Sql.Literal")
+                throw RewriteVerifier.Invalid("The structural SQL metadata literal changed.");
+            object value = metadata.Value;
+            string literal = LiteralOperand(value);
+            edits.Add(new(RuntimeValuePlanner.SourceExpression(argument).Span, literal));
+            recipes.AddRange(metadata.Bindings.Select(b => b.ReplayRecipeId!));
+            if (value is not string)
+                keywordLiteral = ReplayLiteral(value, ScalarValueType.Find(method.Parameters[0].Type)!);
+            else keywordLiteral = Orm + (ScalarValueType.UsesInferredText(node.Binding, method) ? "Sql.Literal<string>(" : "Sql.Literal(") +
+                literal + (method.Parameters.Length == 2 ? ", " + Orm + "SqlTypes.Text)" : ")");
+        }
         string replay = node.Binding.OperationId switch
         {
+            "atom.a02.literal" when keywordLiteral is not null => keywordLiteral,
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredText(node.Binding, method) &&
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
@@ -288,8 +433,22 @@ internal sealed class ScalarExpressionEmitter
                 ScalarLiteralConstant.Read(call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value, site.Site.MaxSqlBytes, out _) is { HasValue: true } constant &&
                 Equals(constant.Value, node.ConstantValue) =>
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
-            "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
+            "atom.a04.noCondition" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
+            "declared.condition" when recipe == "Korda.Orm.SqlFragment.AsCondition" => children[0].Replay + ".AsCondition()",
+            "model.a00.field-operand.typed" when recipe == "Korda.Orm.SqlFieldOperand.AsField" =>
+                children[0].Replay + ".AsField(" + replayOperands.Single() + ")",
+            _ when node.ConstantValue is ScalarCaseStage && instanceMethod =>
+                children[0].Replay + "." + method.Name + "(" + string.Join(", ", replayOperands) + ")",
+            _ when node.ConstantValue is ScalarCaseStage && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
+                "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
+            _ when node.ConstantValue is ScalarConditional && node.Binding.OperationId == "atom.a07.nullIf" =>
+                Orm + "FieldOperations." + method.Name + "(" + string.Join(", ", replayOperands) + ")",
+            _ when node.ConstantValue is ScalarConversion { RawMember: not null } && method.Parameters.Length == 1 =>
+                "global::" + recipe + "<" + ScalarValueType.Find(method.TypeArguments[^1])!.Keyword + ">(" + replayOperands.Single() + ")",
+            _ when node.ConstantValue is ScalarConversion or ScalarCastModel && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
+                "global::" + recipe + "<" + string.Join(", ", method.TypeArguments.Select(t => ScalarValueType.Find(t)!.Keyword)) +
+                ">(" + string.Join(", ", replayOperands) + ")",
             // A record field reads the schema row. Construct the frozen values row too, with ordinary slot allocation and validation.
             "row.record" when recipe == "Korda.Orm.ExtendedRowOperations.Record" && replayOperands.Count == 2 =>
                 "(" + replayOperands[0] + ", " + replayOperands[1] + ").Item1",
@@ -303,8 +462,9 @@ internal sealed class ScalarExpressionEmitter
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
         };
         recipes.Add(recipe);
-        EmitHelper(type, function, parameters, sources);
-        return new(type, [.. sources.Keys], replay);
+        var ordinals = sources.Keys.ToImmutableArray();
+        AppendGroup(type, function, ordinals, parameters, sources.Values);
+        return new(type, ordinals, replay);
     }
 
     private void RewriteRowList(IArgumentOperation argument, ImmutableArray<IOperation> elements, string function)
@@ -349,15 +509,102 @@ internal sealed class ScalarExpressionEmitter
         edits.Add(new(TextSpan.FromBounds(last.End, expanded ? last.End : source.Span.End), ")"));
     }
 
-    private void EmitHelper(string type, string function, List<string> parameters, SortedDictionary<int, string> sources)
+    private Group EmitRecord(ScalarExpressionPlan node, RecordPredicate record, string type, string function)
     {
-        string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.Of(site.Captures[i].Descriptor).Keyword + ">";
+        var list = node.Invocation.Arguments.Single(a => a.Parameter!.Ordinal == 1);
+        var entries = node.Operands.Select(child => Emit(child, root: false)).ToArray();
+        var sources = new SortedDictionary<int, string>();
+        var parameters = new List<string> { Orm + "DynamicRecord record" };
+        bool expanded = list.ArgumentKind == ArgumentKind.ParamArray;
+        string replay = Orm + "Sql.NoCondition()";
+        if (!expanded)
+        {
+            string tuple = entries.Length == 1 ? entries[0].Type : "(" + string.Join(", ", entries.Select(e => e.Type)) + ")";
+            parameters.Add(tuple + " fields");
+            var span = RuntimeValuePlanner.SourceExpression(list).Span;
+            int start = span.Start;
+            foreach (var child in node.Operands)
+            {
+                var field = child.Invocation.Syntax.Span;
+                edits.Add(new(TextSpan.FromBounds(start, field.Start), start == span.Start ? "(" : ", "));
+                start = field.End;
+            }
+            edits.Add(new(TextSpan.FromBounds(start, span.End), ")"));
+        }
+        for (int i = 0; i < entries.Length; i++)
+        {
+            var key = entries[i];
+            string name = expanded ? "field" + i : entries.Length == 1 ? "fields" : "fields.Item" + (i + 1);
+            if (expanded) parameters.Add(key.Type + " " + name);
+            foreach (int slot in key.Ordinals) sources.Add(slot, name + ".C" + slot);
+            int ordinal = node.RawOperands[i].CaptureOrdinal;
+            sources.Add(ordinal, Orm + "Compilation.CompiledSqlReplay.CaptureRequiredRecordCell(record, " + entries.Length +
+                ", " + i + ", " + Orm + "SqlTypes." + record.Fields[i].Type.Member + ", " +
+                (record.Fields[i].ConversionId is { } conversion ? LiteralOperand(conversion) : "null") + ")");
+            replay = Orm + "ConditionOperations.And(" + replay + ", " + Orm + "FieldOperations.Eq(" + key.Replay +
+                ", global::" + Frozen + "(in field.C" + ordinal + ")))";
+        }
         var ordinals = sources.Keys.ToImmutableArray();
+        recipes.Add(node.Binding.ReplayRecipeId!);
+        AppendGroup(type, function, ordinals, parameters, sources.Values);
+        return new(type, ordinals, replay);
+    }
+
+    private Group EmitMap(ScalarExpressionPlan node, ConditionMap map, string type, string function)
+    {
+        var sources = new SortedDictionary<int, string>();
+        var groupTypes = new List<string>();
+        string replay = Orm + "Sql.NoCondition()";
+        var array = RuntimeValuePlanner.SourceExpression(node.Invocation.Arguments.Single()).Span;
+        int position = array.Start;
+        for (int i = 0; i < map.Entries.Length; i++)
+        {
+            var entry = map.Entries[i].Syntax;
+            var arguments = entry switch
+            {
+                BaseObjectCreationExpressionSyntax { ArgumentList: { } args } => args,
+                InvocationExpressionSyntax invoke => invoke.ArgumentList,
+                _ => throw RewriteVerifier.Invalid("Unknown condition map entry syntax.")
+            };
+            string helper = function + "Pair" + i;
+            edits.Add(new(TextSpan.FromBounds(position, entry.SpanStart), i == 0 ? "(" : ", "));
+            edits.Add(new(TextSpan.FromBounds(entry.SpanStart, arguments.OpenParenToken.SpanStart), owner + "." + helper));
+            position = entry.Span.End;
+            var key = Emit(node.Operands[i], root: false);
+            string pair = "(" + key.Type + " Key, " + map.ValueType.Keyword + " Value)";
+            groupTypes.Add(pair);
+            helpers.AppendLine($"    internal static {pair} {helper}({key.Type} key, {map.ValueType.Keyword} value) => (key, value);");
+            string item = map.Entries.Length == 1 ? "entries" : "entries.Item" + (i + 1);
+            foreach (int slot in key.Ordinals) sources.Add(slot, item + ".Key.C" + slot);
+            int ordinal = node.RawOperands[i].CaptureOrdinal;
+            var descriptor = site.Captures[ordinal].Descriptor;
+            string member = map.ValueType.Carrier == SpecialType.System_String && descriptor.Nullability == SqlNullability.Nullable
+                ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + map.ValueType.Member;
+            sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + member + ", " + item + ".Value)");
+            replay = Orm + "ConditionOperations.And(" + replay + ", " + Orm + "FieldOperations.Eq(" + key.Replay +
+                ", global::" + Frozen + "(in field.C" + ordinal + ")))";
+        }
+        if (groupTypes.Count == 0) edits.Add(new(array, "default(global::System.ValueTuple)"));
+        else edits.Add(new(TextSpan.FromBounds(position, array.End), ")"));
+        string input = groupTypes.Count switch
+        {
+            0 => "global::System.ValueTuple", 1 => groupTypes[0], _ => "(" + string.Join(", ", groupTypes) + ")"
+        };
+        var ordinals = sources.Keys.ToImmutableArray();
+        recipes.Add(node.Binding.ReplayRecipeId!);
+        AppendGroup(type, function, ordinals, [input + " entries"], sources.Values);
+        return new(type, ordinals, replay);
+    }
+
+    private void AppendGroup(string type, string function, ImmutableArray<int> ordinals,
+        IEnumerable<string> parameters, IEnumerable<string> values)
+    {
+        string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.CaptureKeyword(site.Captures[i]) + ">";
         string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {Token(i)} C{i} = c{i};"));
         string constructor = ordinals.IsEmpty ? "" : "(" + string.Join(", ", ordinals.Select(i => $"{Token(i)} c{i}")) + ")";
         helpers.AppendLine($"    internal readonly struct {type}{constructor} {{ {fields} }}");
         // The node's capture runs in the helper body, after C# evaluated every source operand.
         // This also applies when a static extension call puts a named raw right operand first.
-        helpers.AppendLine($"    internal static {type} {function}({string.Join(", ", parameters)}) => new({string.Join(", ", sources.Values)});");
+        helpers.AppendLine($"    internal static {type} {function}({string.Join(", ", parameters)}) => new({string.Join(", ", values)});");
     }
 }

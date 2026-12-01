@@ -11,35 +11,74 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Builders For(ScalarValueType type)
     {
-        return type.Member switch
-        {
-            nameof(SqlTypes.Int8) => Typed<sbyte>(e => Leaf(e, SqlTypes.Int8)),
-            nameof(SqlTypes.NullableInt8) => Typed<sbyte?>(e => Leaf(e, SqlTypes.NullableInt8)),
-            nameof(SqlTypes.UInt8) => Typed<byte>(e => Leaf(e, SqlTypes.UInt8)),
-            nameof(SqlTypes.DecimalInteger) => Typed<System.Numerics.BigInteger>(e => Leaf(e, SqlTypes.DecimalInteger)),
-            nameof(SqlTypes.NullableDecimalInteger) => Typed<System.Numerics.BigInteger?>(e => Leaf(e, SqlTypes.NullableDecimalInteger)),
-            nameof(SqlTypes.NullableUInt8) => Typed<byte?>(e => Leaf(e, SqlTypes.NullableUInt8)),
-            nameof(SqlTypes.Int16) => Typed<short>(e => Leaf(e, SqlTypes.Int16)),
-            nameof(SqlTypes.NullableInt16) => Typed<short?>(e => Leaf(e, SqlTypes.NullableInt16)),
-            nameof(SqlTypes.UInt16) => Typed<ushort>(e => Leaf(e, SqlTypes.UInt16)),
-            nameof(SqlTypes.NullableUInt16) => Typed<ushort?>(e => Leaf(e, SqlTypes.NullableUInt16)),
-            nameof(SqlTypes.UInt32) => Typed<uint>(e => Leaf(e, SqlTypes.UInt32)),
-            nameof(SqlTypes.NullableUInt32) => Typed<uint?>(e => Leaf(e, SqlTypes.NullableUInt32)),
-            nameof(SqlTypes.Int32) => Typed(Int32),
-            nameof(SqlTypes.Int64) => Typed(Int64),
-            nameof(SqlTypes.Boolean) => Typed<bool>(e => Leaf(e, SqlTypes.Boolean)),
-            nameof(SqlTypes.Text) => Typed(Text),
-            nameof(SqlTypes.Float64) => Typed<double>(e => Leaf(e, SqlTypes.Float64)),
-            nameof(SqlTypes.Decimal) => Typed<decimal>(e => Leaf(e, SqlTypes.Decimal)),
-            _ => throw new InvalidOperationException("Unknown scalar field carrier.")
-        };
-
-        Builders Typed<T>(Func<ScalarExpressionPlan, Field<T>> field) =>
-            new(field, expression => Query(expression, field));
+        IField Field(ScalarExpressionPlan expression) => ProjectedField(expression, type, null);
+        return new(Field, expression => Query(expression, Field));
     }
 
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (expression.ConstantValue is ScalarCaseStage)
+        {
+            var state = CaseStage(expression);
+            return new(type, state.Case!, ParameterValues.Empty);
+        }
+        if (expression.ConstantValue is ScalarConditional conditional)
+            return new(type, Conditional(expression, conditional, type.Descriptor), ParameterValues.Empty);
+        if (expression.ConstantValue is ScalarCastModel cast)
+        {
+            var original = QueryProjection.Payload(ProjectedField(expression.Operands[0], cast.Receiver, null));
+            try
+            {
+                var source = global::Korda.Orm.CastModel.Source(original.Node);
+                if (cast.Replacement is { } replacement)
+                {
+                    var field = ProjectedField(expression.Operands[1], replacement, null);
+                    return global::Korda.Orm.CastModel.Rebuild(original.Node, QueryProjection.Payload(field).Node, field.TypeDescriptor,
+                        type, ParameterValues.Empty);
+                }
+                return global::Korda.Orm.CastModel.Rebuild(original.Node, source, new SqlFieldOperand(source, ParameterValues.Empty).Type, type, ParameterValues.Empty);
+            }
+            catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
+        }
+        if (expression.ConstantValue is ScalarConversion conversion)
+        {
+            if (expression.Operands.LastOrDefault() is { Binding.OperationId: "model.a03.castmodel.getcasttype" } getter)
+            {
+                var original = getter.Operands[0];
+                var value = QueryProjection.Payload(ProjectedField(original, ((ScalarCastModel)getter.ConstantValue!).Receiver, null));
+                global::Korda.Orm.CastModel.Source(value.Node);
+            }
+            if (conversion.FieldWitness)
+            {
+                // Its SQL is erased, but building a witness still performs the original SQL type checks.
+                var witness = expression.Operands[^1];
+                _ = ProjectedField(witness, FieldCarrier(witness)!, null);
+            }
+            var input = conversion.RawMember is null ? ProjectedField(expression.Operands[0], conversion.Source, null) : null;
+            var descriptor = input?.TypeDescriptor ?? captures[expression.RawOperands.Single().CaptureOrdinal].Descriptor;
+            var inputNode = input is null ? Captured(expression.RawOperands.Single().CaptureOrdinal, descriptor) : QueryProjection.Payload(input).Node;
+            try
+            {
+                var node = expression.Binding.OperationId switch
+                {
+                    "atom.a03.cast" => SqlSemanticBuilder.ExplicitCast(inputNode, descriptor, type.Descriptor),
+                    "atom.a03.tryCast" => SqlSemanticBuilder.TryCastOperand(inputNode, descriptor, type.Descriptor),
+                    "atom.a03.coerce" => Sql.CoerceNode(inputNode, descriptor, type.Descriptor),
+                    _ => SqlSemanticBuilder.Nullability(inputNode, type.Descriptor, SqlSemanticBuilder.EffectiveConversion(inputNode))
+                };
+                return new(type, node, ParameterValues.Empty);
+            }
+            catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
+        }
+        if (expression.Binding.OperationId == "model.a00.field-operand.typed")
+        {
+            var witness = Witness(expression.Operands[0]);
+            try { return witness.AsField(type); }
+            catch (KordaOrmException error) when (error.Code == "KORM-TYPE-003")
+            {
+                throw new ScalarValidationException(expression.Invocation, error);
+            }
+        }
         if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<T>(expression);
         if (ArithmeticRecipe.Kind(expression.Binding) is { } kind)
             return new(type, Arithmetic(expression, kind, type.Descriptor), ParameterValues.Empty);
@@ -61,7 +100,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         return SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), descriptor);
     }
 
-    private static SqlType<string> TextType(ScalarExpressionPlan expression) =>
+    internal static SqlType<string> TextType(ScalarExpressionPlan expression) =>
+        expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConditional { ResultMember: nameof(SqlTypes.NullableText) } or ScalarCaseStage { Result.Nullability: SqlNullability.Nullable } ||
         ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
     internal Field<string> Text(ScalarExpressionPlan expression) => FixedRowComparison.IsComponent(expression.Binding.OperationId)
@@ -69,6 +109,14 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
+        if (expression.Binding.OperationId == "atom.a06.escape.field")
+        {
+            try { return Sql.Escape(Text(expression.Operands[0]), ((ScalarPattern)expression.ConstantValue!).Escape!.Value).Node; }
+            catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
+        }
+        if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional or ScalarCaseStage) return Leaf(expression, TextType(expression)).Node;
+        if (expression.Binding.OperationId == "model.a00.field-operand.typed")
+            return Leaf(expression, SqlTypes.Text).Node;
         if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<string>(expression).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
         var type = TextType(expression);
@@ -121,19 +169,181 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         return SqlSemanticBuilder.ScalarFunction(function, nodes, [.. types], result);
     }
 
-    internal Query<T> Query<T>(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, Field<T>> field) => expression.Binding.OperationId switch
+    internal IField ProjectedField(ScalarExpressionPlan operand, ScalarValueType type, string? alias)
+    {
+        IField Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField)
+        {
+            var field = makeField(operand);
+            return alias is null ? field : field.As(alias);
+        }
+        return type.Member switch
+        {
+            nameof(SqlTypes.Int8) => Project<sbyte>(e => Leaf(e, SqlTypes.Int8)),
+            nameof(SqlTypes.NullableInt8) => Project<sbyte?>(e => Leaf(e, SqlTypes.NullableInt8)),
+            nameof(SqlTypes.UInt8) => Project<byte>(e => Leaf(e, SqlTypes.UInt8)),
+            nameof(SqlTypes.DecimalInteger) => Project<System.Numerics.BigInteger>(e => Leaf(e, SqlTypes.DecimalInteger)),
+            nameof(SqlTypes.NullableDecimalInteger) => Project<System.Numerics.BigInteger?>(e => Leaf(e, SqlTypes.NullableDecimalInteger)),
+            nameof(SqlTypes.NullableUInt8) => Project<byte?>(e => Leaf(e, SqlTypes.NullableUInt8)),
+            nameof(SqlTypes.Int16) => Project<short>(e => Leaf(e, SqlTypes.Int16)),
+            nameof(SqlTypes.NullableInt16) => Project<short?>(e => Leaf(e, SqlTypes.NullableInt16)),
+            nameof(SqlTypes.UInt16) => Project<ushort>(e => Leaf(e, SqlTypes.UInt16)),
+            nameof(SqlTypes.NullableUInt16) => Project<ushort?>(e => Leaf(e, SqlTypes.NullableUInt16)),
+            nameof(SqlTypes.UInt32) => Project<uint>(e => Leaf(e, SqlTypes.UInt32)),
+            nameof(SqlTypes.NullableUInt32) => Project<uint?>(e => Leaf(e, SqlTypes.NullableUInt32)),
+            nameof(SqlTypes.NullableInt32) => Project<int?>(e => Leaf(e, SqlTypes.NullableInt32)),
+            nameof(SqlTypes.Int32) => Project(Int32),
+            nameof(SqlTypes.NullableInt64) => Project<long?>(e => Leaf(e, SqlTypes.NullableInt64)),
+            nameof(SqlTypes.Int64) => Project(Int64),
+            nameof(SqlTypes.Boolean) => Project(Boolean),
+            nameof(SqlTypes.NullableBoolean) => Project(NullableBoolean),
+            nameof(SqlTypes.Text) => Project(Text),
+            nameof(SqlTypes.NullableFloat64) => Project<double?>(e => Leaf(e, SqlTypes.NullableFloat64)),
+            nameof(SqlTypes.Float64) => Project<double>(e => Leaf(e, SqlTypes.Float64)),
+            nameof(SqlTypes.NullableDecimal) => Project<decimal?>(e => Leaf(e, SqlTypes.NullableDecimal)),
+            nameof(SqlTypes.Decimal) => Project<decimal>(e => Leaf(e, SqlTypes.Decimal)),
+            _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
+        };
+    }
+
+    internal Query<object> Query(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, IField> field) => expression.Binding.OperationId switch
     {
         "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
-        "select.projection" => Sql.Select(field(expression.Operands[0])),
-        "select.distinct-projection" => Sql.SelectDistinct(field(expression.Operands[0])),
-        _ => Sql.Select(field(expression))
+        "select.projection" => Sql.Select(Sql.Project<object>(field(expression.Operands[0]))),
+        "select.distinct-projection" => Sql.Select(Sql.Project<object>(field(expression.Operands[0]))).Distinct(),
+        _ => Sql.Select(Sql.Project<object>(field(expression)))
     };
+
+    internal Field<bool> Boolean(ScalarExpressionPlan expression) => expression.Binding.OperationId == "atom.a04.not"
+        ? Sql.Not(Boolean(expression.Operands[0])) : Leaf(expression, SqlTypes.Boolean);
+
+    internal Field<bool?> NullableBoolean(ScalarExpressionPlan expression) => expression.Binding.OperationId switch
+    {
+        "atom.a04.not" => Sql.Not(NullableBoolean(expression.Operands[0])),
+        "atom.a01.field.condition" => Sql.Field(Predicate(expression.Operands[0])),
+        "model.a04.conditionoperations.withcondition" => NullableBoolean(expression.Operands[0]).WithCondition(Predicate(expression.Operands[1])),
+        _ => Leaf(expression, SqlTypes.NullableBoolean)
+    };
+
+    private static ScalarValueType? FieldCarrier(ScalarExpressionPlan expression) =>
+        expression.Invocation.Type is INamedTypeSymbol { TypeArguments: [var carrier] } ? ScalarValueType.Find(carrier) : null;
+
+    private Condition ConditionOperand(ScalarExpressionPlan expression) => FieldCarrier(expression)?.Member switch
+    {
+        nameof(SqlTypes.Boolean) => Sql.Condition(Boolean(expression)),
+        nameof(SqlTypes.NullableBoolean) => Sql.Condition(NullableBoolean(expression)),
+        _ => Predicate(expression)
+    };
+
+    private Condition TruthTest(ScalarExpressionPlan operand, bool positive)
+    {
+        Condition Test<T>(Field<T> field) => positive ? field.IsTrue() : field.IsFalse();
+        return FieldCarrier(operand)?.Member switch
+        {
+            nameof(SqlTypes.Boolean) => Test(Boolean(operand)),
+            nameof(SqlTypes.NullableBoolean) => Test(NullableBoolean(operand)),
+            nameof(SqlTypes.Int16) => Test(Leaf(operand, SqlTypes.Int16)),
+            nameof(SqlTypes.NullableInt16) => Test(Leaf(operand, SqlTypes.NullableInt16)),
+            nameof(SqlTypes.Int32) => Test(Int32(operand)),
+            nameof(SqlTypes.Int64) => Test(Int64(operand)),
+            nameof(SqlTypes.Decimal) => Test(Leaf(operand, SqlTypes.Decimal)),
+            nameof(SqlTypes.Float64) => Test(Leaf(operand, SqlTypes.Float64)),
+            nameof(SqlTypes.Text) => Test(Text(operand)),
+            _ => throw new InvalidOperationException("Unplanned truth-test carrier.")
+        };
+    }
+
+    private SqlFieldOperand Witness(ScalarExpressionPlan expression)
+    {
+        var operand = expression.Operands[0];
+        try
+        {
+            return expression.Binding.OperationId switch
+            {
+                "model.a06.patternmodel.getpattern" => Predicate(operand).GetPattern(),
+                "model.a06.patternmodel.getpatternvalue" => Predicate(operand).GetPatternValue(),
+                "model.a03.castmodel.getcastfield" => new SqlFieldOperand(global::Korda.Orm.CastModel.Source(
+                    QueryProjection.Payload(ProjectedField(operand, ((ScalarCastModel)expression.ConstantValue!).Receiver, null)).Node), ParameterValues.Empty),
+                "model.a00.field-operand.capture" => SqlFieldOperand.From(ProjectedField(operand, FieldCarrier(operand)!, null)),
+                "model.a04.conditionoperations.getbooleanfield" => Predicate(operand).GetBooleanField(),
+                "model.a04.conditionoperations.getnotfield" => Predicate(operand).GetNotField(),
+                _ => throw new InvalidOperationException("Unplanned scalar operand source.")
+            };
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002")
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
+    }
+
+    private SqlFragment Fragment(ScalarExpressionPlan expression)
+    {
+        var declared = (DeclaredPredicate)expression.ConstantValue!;
+        var parts = expression.Operands.Skip(expression.Binding.OperationId == "declared.fragment" ? 0 : 1)
+            .Select(part =>
+            {
+                var field = part.Operands[0];
+                return SqlTemplatePart.From(ProjectedField(field, FieldCarrier(field)!, null));
+            }).ToArray();
+        try { return Sql.Fragment(declared.Profile, declared.Text, parts); }
+        catch (Exception error) when (error is KordaOrmException or ArgumentException)
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
+    }
+
+    private Query<object> Subquery(ScalarExpressionPlan operand) =>
+        Query(operand, field => ProjectedField(field, FieldCarrier(field)!, null));
 
     internal Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
+        if (expression.ConstantValue is ScalarPattern pattern) return Pattern(expression, pattern);
+        if (expression.ConstantValue is ConditionMap or RecordPredicate)
+        {
+            var condition = Sql.NoCondition();
+            for (int i = 0; i < operands.Length; i++)
+            {
+                var raw = expression.RawOperands[i];
+                var type = expression.ConstantValue is RecordPredicate record ? record.Fields[i].Type : ((ConditionMap)expression.ConstantValue).ValueType;
+                var field = ProjectedField(operands[i], type, null);
+                var captured = Captured(raw.CaptureOrdinal, field.TypeDescriptor);
+                var comparison = SqlSemanticBuilder.CheckedCompare(ComparisonKind.Eq, QueryProjection.Payload(field).Node,
+                    field.TypeDescriptor, captured, captured.Type);
+                condition = condition.And(new Condition(comparison, ParameterValues.Empty));
+            }
+            return condition;
+        }
+        if (BooleanRecipe.IsFold(expression.Binding))
+        {
+            if (expression.Binding.OperationId == "model.a04.conditionoperations.addconditions")
+            {
+                var receiver = Predicate(operands[0]);
+                var added = operands.Skip(1).Select(Predicate).ToArray();
+                return expression.ConstantValue is ConditionOperator op ? receiver.AddConditions(op, added) : receiver.AddConditions(added);
+            }
+            var conditions = operands.Select(Predicate).ToArray();
+            return expression.Binding.OperationId switch
+            {
+                "atom.a04.and" => Sql.And(conditions),
+                "atom.a04.or" => Sql.Or(conditions),
+                "atom.a04.xor" => Sql.Xor(conditions),
+                _ => Sql.Condition((ConditionOperator)expression.ConstantValue!, conditions)
+            };
+        }
+        if (expression.Binding.OperationId is "model.a04.conditionoperations.getcondition" or
+            "model.a04.conditionoperations.getnotcondition" or "model.a04.conditionoperations.withnotcondition" or
+            "model.a04.conditionoperations.withnotfield" or "model.a04.conditionoperations.withbooleanfield")
+            return ModelPredicate(expression);
         switch (expression.Binding.OperationId)
         {
+            case "model.a04.operatormetadata.identity.connective": return ((ConditionOperator)expression.ConstantValue!).Identity();
+            case "declared.condition": return Fragment(operands[0]).AsCondition();
+            case "model.a04.conditionoperations.and.text": return ConditionOperand(operands[0]).And(Fragment(expression));
+            case "model.a04.conditionoperations.or.text": return ConditionOperand(operands[0]).Or(Fragment(expression));
+            case "model.a04.conditionoperations.xor.text": return ConditionOperand(operands[0]).Xor(Fragment(expression));
+            case "model.a04.conditionoperations.and.template": return ConditionOperand(operands[0]).And(Fragment(operands[1]));
+            case "model.a04.conditionoperations.or.template": return ConditionOperand(operands[0]).Or(Fragment(operands[1]));
+            case "model.a04.conditionoperations.xor.template": return ConditionOperand(operands[0]).Xor(Fragment(operands[1]));
             case "row.compare":
             case "row.subquery-compare":
             case "row.quantified":
@@ -143,17 +353,176 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();
-            case "atom.a04.and": return Predicate(operands[0]).And(Predicate(operands[1]));
-            case "atom.a04.or": return Predicate(operands[0]).Or(Predicate(operands[1]));
-            case "atom.a04.not": return Predicate(operands[0]).Not();
+            case "atom.a04.andExists": return ConditionOperand(operands[0]).AndExists(Subquery(operands[1]));
+            case "atom.a04.andNotExists": return ConditionOperand(operands[0]).AndNotExists(Subquery(operands[1]));
+            case "atom.a04.orExists": return ConditionOperand(operands[0]).OrExists(Subquery(operands[1]));
+            case "atom.a04.orNotExists": return ConditionOperand(operands[0]).OrNotExists(Subquery(operands[1]));
+            case "atom.a04.xorExists": return ConditionOperand(operands[0]).XorExists(Subquery(operands[1]));
+            case "atom.a04.xorNotExists": return ConditionOperand(operands[0]).XorNotExists(Subquery(operands[1]));
+            case "atom.a05.exists": return Sql.Exists(Subquery(operands[0]));
+            case "atom.a05.notExists": return Sql.NotExists(Subquery(operands[0]));
+            case "atom.a05.unique": return Sql.Unique(Subquery(operands[0]));
+            case "atom.a05.notUnique": return Sql.NotUnique(Subquery(operands[0]));
+            case "atom.a04.noCondition": return Sql.NoCondition();
+            case "atom.a04.and": return ConditionOperand(operands[0]).And(ConditionOperand(operands[1]));
+            case "atom.a04.or": return ConditionOperand(operands[0]).Or(ConditionOperand(operands[1]));
+            case "atom.a04.not": return ConditionOperand(operands[0]).Not();
+            case "atom.a04.andNot": return ConditionOperand(operands[0]).AndNot(ConditionOperand(operands[1]));
+            case "atom.a04.orNot": return ConditionOperand(operands[0]).OrNot(ConditionOperand(operands[1]));
+            case "atom.a04.xor": return ConditionOperand(operands[0]).Xor(ConditionOperand(operands[1]));
+            case "atom.a04.xorNot": return ConditionOperand(operands[0]).XorNot(ConditionOperand(operands[1]));
+            case "atom.a04.condition" when expression.RawOperands is [{ CaptureOrdinal: var raw }]:
+                return Sql.Condition(new Field<bool?>(SqlTypes.NullableBoolean, Captured(raw, SqlTypes.NullableBoolean.Descriptor), ParameterValues.Empty));
+            case "atom.a04.condition": return ConditionOperand(operands[0]);
+            case "atom.a04.isTrue": return TruthTest(operands[0], true);
+            case "atom.a04.isFalse": return TruthTest(operands[0], false);
         }
         return Comparison(expression);
+    }
+
+    private SqlNode Conditional(ScalarExpressionPlan expression, ScalarConditional conditional, SqlTypeDescriptor resultType)
+    {
+        string? op = expression.Binding.OperationId;
+        int child = 0;
+        SqlNode? test = null;
+        if (op is "atom.a07.if" or "atom.a07.iif") test = Predicate(expression.Operands[child++]).Node;
+        if (op == "atom.a07.nvl2")
+        {
+            var tested = expression.Operands[child++];
+            var value = ProjectedField(tested, FieldCarrier(tested)!, null);
+            test = SqlSemanticBuilder.NullTest(QueryProjection.Payload(value).Node, true);
+        }
+        (SqlNode Node, SqlTypeDescriptor Type) Field(int index)
+        {
+            var raw = expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == index);
+            if (raw is not null)
+            {
+                var descriptor = captures[raw.CaptureOrdinal].Descriptor;
+                return (Captured(raw.CaptureOrdinal, descriptor), descriptor);
+            }
+            var operand = expression.Operands[child++];
+            var field = ProjectedField(operand, FieldCarrier(operand)!, null);
+            return (QueryProjection.Payload(field).Node, field.TypeDescriptor);
+        }
+        int first = test is null ? 0 : 1;
+        var a = Field(first);
+        var b = Field(first + 1);
+        try
+        {
+            if (test is not null)
+            {
+                var start = SqlSemanticBuilder.Case(CaseKind.Searched, null, [], null, a.Type, null);
+                var when = SqlSemanticBuilder.CaseWhen(start, test, a.Node, a.Type);
+                return SqlSemanticBuilder.CaseElse(when, b.Node, b.Type);
+            }
+            if (op == "atom.a07.nullIf")
+                return SqlSemanticBuilder.NullFunction(FunctionId.NullIf, a.Node, a.Type, b.Node, b.Type, resultType);
+            SqlSemanticBuilder.CheckCoalesceOperand(a.Node, a.Type, b.Node, b.Type);
+            return SqlSemanticBuilder.Function(FunctionId.Coalesce, [a.Node, b.Node], resultType, SqlSemanticBuilder.EffectiveConversion(a.Node), false);
+        }
+        catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
+    }
+
+    private Condition Pattern(ScalarExpressionPlan expression, ScalarPattern pattern)
+    {
+        var operands = expression.Operands;
+        try
+        {
+            if (expression.Binding.OperationId == "atom.a06.escape")
+                return Predicate(operands[0]).Escape(pattern.Escape!.Value);
+            switch (expression.Binding.OperationId)
+            {
+                case "model.a06.patternmodel.withpatternescape": return Predicate(operands[0]).WithPatternEscape(pattern.Escape);
+                case "model.a06.patternmodel.withpattern": return Predicate(operands[0]).WithPattern(ProjectedField(operands[1], FieldCarrier(operands[1])!, null));
+                case "model.a06.patternmodel.withpatternvalue": return Predicate(operands[0]).WithPatternValue(ProjectedField(operands[1], FieldCarrier(operands[1])!, null));
+            }
+            var left = Text(operands[0]);
+            if (expression.Binding.OperationId?.EndsWith(".quantified", StringComparison.Ordinal) == true)
+            {
+                var quantified = operands[1];
+                var query = Subquery(quantified.Operands[0]);
+                var quantifiedOperation = expression.Binding.OperationId switch
+                {
+                    "atom.a06.like.quantified" => PredicateOperation.Like,
+                    "atom.a06.notLike.quantified" => PredicateOperation.NotLike,
+                    "atom.a06.similarTo.quantified" => PredicateOperation.Similar,
+                    "atom.a06.notSimilarTo.quantified" => PredicateOperation.NotSimilar,
+                    _ => throw new InvalidOperationException("Unknown quantified text pattern.")
+                };
+                var quantifier = quantified.Invocation.TargetMethod.Name == nameof(Sql.Any) ? Quantifier.Any : Quantifier.All;
+                return new(SqlSemanticBuilder.QuantifiedPattern(left.Node, left.TypeDescriptor, query.Node, query.Projection.Shape, quantifier, quantifiedOperation), ParameterValues.Empty);
+            }
+            var right = expression.RawOperands is [{ CaptureOrdinal: var slot }]
+                ? new Field<string>(left.Type, Captured(slot, left.TypeDescriptor), ParameterValues.Empty)
+                : Text(operands[1]);
+            if (expression.Invocation.TargetMethod.ContainingType.Name == nameof(TextFields))
+            {
+                var node = SqlSemanticBuilder.Pattern(left.Node, left.TypeDescriptor, right.Node, right.TypeDescriptor,
+                    pattern.Escape!.Value, expression.Binding.OperationId == "atom.a06.notLike",
+                    expression.Invocation.TargetMethod.Name.EndsWith("Nullable", StringComparison.Ordinal));
+                return new(node, ParameterValues.Empty);
+            }
+            var (operation, negated) = expression.Binding.OperationId switch
+            {
+                "atom.a06.contains" => (PredicateOperation.Contains, false),
+                "atom.a06.containsIgnoreCase" => (PredicateOperation.ContainsIgnoreCase, false),
+                "atom.a06.endsWith" => (PredicateOperation.EndsWith, false),
+                "atom.a06.endsWithIgnoreCase" => (PredicateOperation.EndsWithIgnoreCase, false),
+                "atom.a06.equalIgnoreCase" => (PredicateOperation.EqualIgnoreCase, false),
+                "atom.a06.like" => (PredicateOperation.Like, false),
+                "atom.a06.likeIgnoreCase" => (PredicateOperation.LikeIgnoreCase, false),
+                "atom.a06.likeRegex" => (PredicateOperation.Regex, false),
+                "atom.a06.notContains" => (PredicateOperation.Contains, true),
+                "atom.a06.notContainsIgnoreCase" => (PredicateOperation.ContainsIgnoreCase, true),
+                "atom.a06.notEqualIgnoreCase" => (PredicateOperation.EqualIgnoreCase, true),
+                "atom.a06.notLike" => (PredicateOperation.NotLike, false),
+                "atom.a06.notLikeIgnoreCase" => (PredicateOperation.LikeIgnoreCase, true),
+                "atom.a06.notLikeRegex" => (PredicateOperation.Regex, true),
+                "atom.a06.notSimilarTo" => (PredicateOperation.Similar, true),
+                "atom.a06.similarTo" => (PredicateOperation.Similar, false),
+                "atom.a06.startsWith" => (PredicateOperation.StartsWith, false),
+                "atom.a06.startsWithIgnoreCase" => (PredicateOperation.StartsWithIgnoreCase, false),
+                _ => throw new InvalidOperationException("Unknown scalar pattern recipe.")
+            };
+            var scalar = SqlSemanticBuilder.ScalarPattern(left.Node, left.TypeDescriptor, right.Node, right.TypeDescriptor, operation);
+            var result = new Condition(negated ? SqlSemanticBuilder.Not(scalar) : scalar, ParameterValues.Empty);
+            return pattern.Escape is char escape ? result.Escape(escape) : result;
+        }
+        catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
+    }
+
+    private Condition ModelPredicate(ScalarExpressionPlan expression)
+    {
+        var operation = expression.Binding.OperationId;
+        var source = expression.Operands[0];
+        if (operation == "model.a04.conditionoperations.getcondition") return NullableBoolean(source).GetCondition();
+        var condition = Predicate(source);
+        try
+        {
+            if (operation == "model.a04.conditionoperations.getnotcondition") return condition.GetNotCondition();
+            var replacement = expression.Operands[1];
+            if (operation == "model.a04.conditionoperations.withnotcondition") return condition.WithNotCondition(Predicate(replacement));
+            bool negated = operation == "model.a04.conditionoperations.withnotfield";
+            if (FieldCarrier(replacement)?.Member == nameof(SqlTypes.Boolean))
+            {
+                var field = Boolean(replacement);
+                return negated ? condition.WithNotField(field) : condition.WithBooleanField(field);
+            }
+            var nullable = NullableBoolean(replacement);
+            return negated ? condition.WithNotField(nullable) : condition.WithBooleanField(nullable);
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002")
+        {
+            throw new ScalarValidationException(expression.Invocation, e);
+        }
     }
 
     internal Field<int> Int32(ScalarExpressionPlan expression) => new(SqlTypes.Int32, Int32Node(expression), ParameterValues.Empty);
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
+        if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional or ScalarCaseStage || expression.Binding.OperationId == "model.a00.field-operand.typed")
+            return Leaf(expression, SqlTypes.Int32).Node;
         if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<int>(expression).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);

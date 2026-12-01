@@ -37,6 +37,12 @@ internal static partial class AtomSqlWriter
             w.Write(" AS text) END AS " + target + ")");
             return true;
         }
+        if (node is LikeNode like)
+        {
+            WritePattern(new(like.Negated ? PredicateOperation.NotLike : PredicateOperation.Like, [like.Value, like.Pattern],
+                PatternQuantifier.One, like.Escape), w);
+            return true;
+        }
         if (node is not PredicateNode p) return false;
         switch (p.Operation)
         {
