@@ -9,8 +9,11 @@ internal sealed partial class StructuralSqlOperand
     {
         result = null;
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding ||
-            binding.ResultRuleId is not ("document.closed-query" or "document.closed-change") || binding.ReplayRecipeId != binding.SemanticRecipeId ||
+            binding.ResultRuleId is not ("document.closed-query" or "document.closed-change" or "document.nullable-value") || binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{call.TargetMethod.ContainingType.MetadataName}.{call.TargetMethod.Name}") return false;
+        if (binding.ResultRuleId == "document.nullable-value" &&
+            (call.TargetMethod.Name is not (nameof(Sql.JsonValue) or nameof(Sql.JsonbValue)) ||
+             binding.ParameterRoles.Any(parameter => parameter.Role != ArgumentRole.SqlChild))) return false;
         var args = new object?[call.TargetMethod.Parameters.Length];
         foreach (var argument in call.Arguments)
             args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
@@ -33,6 +36,10 @@ internal sealed partial class StructuralSqlOperand
 
     private static object? ReadJsonQuery(string name, object?[] args, IOperation input) => (name, args) switch
     {
+        (nameof(Sql.JsonValue), [Field<JsonText> value, Field<string> path]) => Sql.JsonValue(value, path),
+        (nameof(Sql.JsonValue), [Field<JsonText?> value, Field<string> path]) => Sql.JsonValue(value, path),
+        (nameof(Sql.JsonbValue), [Field<JsonbText> value, Field<string> path]) => Sql.JsonbValue(value, path),
+        (nameof(Sql.JsonbValue), [Field<JsonbText?> value, Field<string> path]) => Sql.JsonbValue(value, path),
         (nameof(Sql.JsonQuery), [Field<JsonText> value, Field<string> path]) => Sql.JsonQuery(value, path),
         (nameof(Sql.JsonQuery), [Field<JsonText?> value, Field<string> path]) => Sql.JsonQuery(value, path),
         (nameof(Sql.JsonbQuery), [Field<JsonbText> value, Field<string> path]) => Sql.JsonbQuery(value, path),
