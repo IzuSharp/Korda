@@ -34,7 +34,7 @@ internal sealed partial class ScalarFieldCompiler
             return RowSemantics.Compare(Row(expression.Operands[0]), ParameterValues.Empty, kind,
                 Row(expression.Operands[1]), ParameterValues.Empty);
         }
-        catch (KordaOrmException error) when (error.Code is "KORM-QUERY-002" or "KORM-TYPE-001")
+        catch (KordaOrmException error) when (error.Code is "KORM-QUERY-002" or "KORM-TYPE-001" or "KORM-TYPE-003" or "KORM-TYPE-004")
         {
             throw new ScalarValidationException(expression.Invocation, error);
         }
@@ -50,6 +50,11 @@ internal sealed partial class ScalarFieldCompiler
         {
             INamedTypeSymbol { TypeArguments: [{ SpecialType: var carrier }] } => carrier switch
             {
+                SpecialType.System_SByte => Leaf(child, SqlTypes.Int8),
+                SpecialType.System_Byte => Leaf(child, SqlTypes.UInt8),
+                SpecialType.System_Int16 => Leaf(child, SqlTypes.Int16),
+                SpecialType.System_UInt16 => Leaf(child, SqlTypes.UInt16),
+                SpecialType.System_UInt32 => Leaf(child, SqlTypes.UInt32),
                 SpecialType.System_Int32 => Int32(child),
                 SpecialType.System_Int64 => Int64(child),
                 SpecialType.System_String => Text(child),
