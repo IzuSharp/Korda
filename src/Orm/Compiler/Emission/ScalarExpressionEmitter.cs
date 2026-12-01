@@ -216,7 +216,8 @@ internal sealed class ScalarExpressionEmitter
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
-            _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
+            _ when (replayOperands.Count > 0 || method.Parameters.IsEmpty && ScalarFunctionRecipes.TryGet(node.Binding, out _)) &&
+                recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
         };

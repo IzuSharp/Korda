@@ -619,6 +619,7 @@ internal static partial class Program
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckScalarComparisons(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckLiftedNumbers(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            CheckTemporalScalars(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBinarySnapshots(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBoundRows(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckExplicitTypes(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
@@ -1022,6 +1023,31 @@ internal static partial class Program
                 throw new Exception("The byte array was frozen at the wrong expression.");
             if (string.Join(",", Events) != "right,left,session" || slots != (original || !matched ? 2 : 0))
                 throw new Exception("The binary query changed its capture or evaluation order.");
+        }
+    }
+
+    private static DateOnly? ShiftDay(OrmSession s, DateOnly? date, int? days) =>
+        Sql.Select(Sql.DateAddNullable(days: Read(days, "days"), date: Sql.Value(Read(date, "date"))))
+            .Single(Read(s, "session"));
+
+    private static string? CurrentSqlCatalog(OrmSession s) =>
+        Sql.Select(Sql.CurrentCatalog()).Single(Read(s, "session"));
+
+    private static void CheckTemporalScalars(OrmSession session, bool matched)
+    {
+        foreach (bool ordinary in new[] { true, false })
+        foreach (DateOnly? date in new DateOnly?[] { new(2024, 2, 28), null })
+        {
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            var actual = ordinary ? OriginalShiftDay(session, date, 1) : ShiftDay(session, date, 1);
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (actual != date?.AddDays(1) || slots != (ordinary || !matched ? 2 : 0) ||
+                string.Join(",", Events) != "days,date,session")
+                throw new Exception("Temporal dispatch lost the leap day, SQL NULL or source order.");
+            Events.Clear();
+            if ((ordinary ? OriginalCurrentSqlCatalog(session) : CurrentSqlCatalog(session)) != "" ||
+                string.Join(",", Events) != "session") throw new Exception("The SQLite current-catalog expression changed.");
         }
     }
 
