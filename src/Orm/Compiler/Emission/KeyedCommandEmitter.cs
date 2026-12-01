@@ -26,7 +26,7 @@ internal static class KeyedCommandEmitter
             {
                 index = locals.Count;
                 locals.Add(read.Local, index);
-                string type = read.Local.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
+                string type = read.Local.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
                     .WithMiscellaneousOptions(SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions |
                         SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier));
                 declarations.Add(type + " arg" + index);

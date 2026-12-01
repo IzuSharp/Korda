@@ -38,7 +38,7 @@ internal static class KeyedCommandCases
             """;
         var text = SourceText.From(input, Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("KeyedWrites.cs"));
-        var compilation = basis.AddSyntaxTrees(tree);
+        var compilation = basis.WithOptions(basis.Options.WithNullableContextOptions(NullableContextOptions.Enable)).AddSyntaxTrees(tree);
         if (compilation.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error) is { } error)
             throw new InvalidOperationException(error.ToString());
         var catalog = MethodBindingCatalog.Core;
@@ -74,6 +74,9 @@ internal static class KeyedCommandCases
                 throw new InvalidOperationException(reason);
             replacements.Add(replacement);
         }
-        _ = RewriteVerifier.Apply(compilation, replacements);
+        var rewrite = RewriteVerifier.Apply(compilation, replacements);
+        if (rewrite.GetDiagnostics().FirstOrDefault(d => d.Id.StartsWith("CS86",StringComparison.Ordinal) &&
+            d.Severity == DiagnosticSeverity.Warning) is { } nullable)
+            throw new InvalidOperationException(nullable.ToString());
     }
 }
