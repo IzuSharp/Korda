@@ -32,7 +32,8 @@ internal sealed partial class ScalarExpressionEmitter
     internal string Replay { get; private set; } = "";
 
     internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is ScopedTableRowQuery or ConstantPreference or WindowValueCall || node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
-        node.Binding.OperationId is "document.json-array-length" or "document.jsonb-array-length" || TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
+        DocumentScalar.Function(node.Binding.OperationId).HasValue || DocumentOption.Matches(node.Binding.OperationId) ||
+        DocumentScalar.ModelRead(node.Binding.OperationId) || DocumentScalar.ModelReplace(node.Binding.OperationId) || TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarModelSlot.Replacement(node.Binding) is not null || ScalarModelSlot.Operand(node.Binding) is not null ||
         node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("nested.multiset" or "nested.collect" or "query.order" or "query.seek" or "order.key" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "metadata.a01.row.field" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "metadata.a01.field.as" or "select.projection-shape" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
@@ -185,7 +186,8 @@ internal sealed partial class ScalarExpressionEmitter
         bool instanceOperand = ScalarFieldCompiler.OperandRead(method);
         bool sourceRecovery = NestedQueryProof.Recovery(method);
         bool witness = node.Binding.OperationId == "model.a00.field-operand.typed";
-        bool instanceMethod = witness || node.Binding.OperationId == "declared.condition" || node.ConstantValue is ScalarCaseStage && call.Instance != null;
+        bool defaultStep = DocumentOption.DefaultStep(method);
+        bool instanceMethod = defaultStep || witness || node.Binding.OperationId == "declared.condition" || node.ConstantValue is ScalarCaseStage && call.Instance != null;
         var receiver = instanceMethod || instanceRangeEnd || instanceOperand || sourceRecovery || declaration is not null ? call.Instance : method.IsExtensionMethod
             ? call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value : null;
         if (receiver is not null && syntax.Expression is MemberAccessExpressionSyntax access &&
@@ -401,7 +403,7 @@ internal sealed partial class ScalarExpressionEmitter
                 replayOperands.Add(Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(alias, true));
             }
             else if ((declaration?.ValueType ?? ScalarValueType.Find(parameter.Type) ??
-                (node.Binding.OperationId == "atom.a02.value" ? DocumentScalar.Find(parameter.Type) : null)) is { } scalar)
+                (node.Binding.OperationId == "atom.a02.value" || DocumentScalar.Function(node.Binding.OperationId).HasValue ? DocumentScalar.Find(parameter.Type) : null)) is { } scalar)
             {
                 string keyword = scalar.SourceKeyword(parameter.Type);
                 string value = name;
@@ -453,9 +455,9 @@ internal sealed partial class ScalarExpressionEmitter
                     replayOperands.Add(rowDegreeReplay is null ? frozen : "(" + rowDegreeReplay + ", " + frozen + ").Item2");
                 }
             }
-            else if (i == 1 && ScalarModelSlot.Replacement(node.Binding) is { Optional: true } && node.Operands.Length == 1 &&
+            else if (i == 1 && (ScalarModelSlot.Replacement(node.Binding) is { Optional: true } || DocumentScalar.OptionalDefault(node.Binding.OperationId)) && node.Operands.Length == 1 &&
                 call.Arguments.Single(a => a.Parameter!.Ordinal == i).Value.ConstantValue is { HasValue: true, Value: null } &&
-                parameter.Type is INamedTypeSymbol { TypeArguments: [var element] } && ScalarValueType.Find(element) is { } optional)
+                parameter.Type is INamedTypeSymbol { TypeArguments: [var element] } && (ScalarValueType.Find(element) ?? DocumentScalar.Find(element)) is { } optional)
             {
                 string field = Orm + "Field<" + optional.SourceKeyword(element) + ">?";
                 parameters.Add(field + " " + name);
@@ -574,7 +576,7 @@ internal sealed partial class ScalarExpressionEmitter
             }
             else if (child < children.Length) AddChild(name);
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
-                TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
+                TypeArguments: [var carrier] } && (ScalarValueType.Find(carrier) ?? (witness ? DocumentScalar.Find(carrier) : null)) is { } declared)
             {
                 parameters.Add(Orm + "SqlType<" + declared.SourceKeyword(carrier) + "> " + name);
                 if (node.ConstantValue is ScalarConversion conversion)
@@ -586,14 +588,24 @@ internal sealed partial class ScalarExpressionEmitter
                     if (parameter.Name == "resultType")
                         replayOperands.Add(Orm + "SqlTypes." + stage.DeclaredMember);
                 }
+                else if (node.ConstantValue is DocumentOption option) replayOperands.Add(Orm + "SqlTypes." + option.TargetMember);
                 else if (node.ConstantValue is ScalarCastModel cast) replayOperands.Add(Orm + "SqlTypes." + cast.TargetMember);
-                else if (witness) replayOperands.Add(Orm + "SqlTypes." + declared.Member);
+                else if (witness) replayOperands.Add(DocumentScalar.IsDocument(declared)
+                    ? Orm + "Sql.GetDataType<" + declared.Keyword + ">()" : Orm + "SqlTypes." + declared.Member);
             }
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
         }
 
         string? keywordLiteral = null;
-        if (!node.ConstantBindings.IsEmpty)
+        if (witness && node.ConstantBindings is [var documentType])
+        {
+            var descriptor = call.Arguments.Single().Value as IInvocationOperation;
+            if (descriptor?.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != documentType.DocumentationId ||
+                documentType.OperationId != "metadata.a01.type.closed" || documentType.ReplayRecipeId is null)
+                throw RewriteVerifier.Invalid("The document operand lost its closed descriptor.");
+            recipes.Add(documentType.ReplayRecipeId);
+        }
+        else if (!node.ConstantBindings.IsEmpty)
         {
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
             // Repeated calls share one declaration while every occurrence remains in the replay proof below.
@@ -632,6 +644,8 @@ internal sealed partial class ScalarExpressionEmitter
             "declared.condition" when recipe == "Korda.Orm.SqlFragment.AsCondition" => children[0].Replay + ".AsCondition()",
             "model.a00.field-operand.typed" when recipe == "Korda.Orm.SqlFieldOperand.AsField" =>
                 children[0].Replay + ".AsField(" + replayOperands.Single() + ")",
+            _ when defaultStep && recipe == "Korda.Orm.JsonValueDefaultStep." + method.Name =>
+                children[0].Replay + "." + method.Name + "()",
             _ when node.ConstantValue is ScalarCaseStage && instanceMethod =>
                 children[0].Replay + "." + method.Name + "(" + string.Join(", ", replayOperands) + ")",
             _ when node.ConstantValue is ScalarCaseStage && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>

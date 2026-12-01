@@ -25,8 +25,8 @@ internal static class TemplateCompiler
         IStatementPart part;
         if (expression.ConstantValue is ScopedTableRowQuery scoped) part = scoped.Query;
         else if (dto is null)
-            part = fields.Query(expression, e => fields.ProjectedField(e, e.Declaration?.ValueType ?? ScalarValueType.Find(rowType)
-                ?? PostgresDeclarationRecipe.Result(rowType, model.Compilation) ?? throw new InvalidOperationException("Unknown scalar projection carrier."), null));
+            part = fields.Query(expression, e => fields.ProjectedField(e, e.Declaration?.ValueType ??
+                ScalarTerminal.ResultType(rowType, model.Compilation) ?? throw new InvalidOperationException("Unknown scalar projection carrier."), null));
         else if (dto.IsFlat)
             part = Sql.Select(Sql.Project<object>([.. dto.Columns.Zip(expression.Operands,
                 (column, operand) => fields.ProjectedField(operand, column.Type, column.Alias))]));

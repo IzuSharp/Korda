@@ -53,7 +53,10 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
             result = item;
         }
         if (!SymbolEqualityComparer.Default.Equals(result, row)) return false;
-        terminal = new(operation, row, isAsync) { ValueType = ScalarValueType.Find(row) ?? DocumentScalar.Find(row) ?? PostgresDeclarationRecipe.Result(row, compilation) };
+        terminal = new(operation, row, isAsync) { ValueType = ResultType(row, compilation) };
         return true;
     }
+
+    internal static ScalarValueType? ResultType(ITypeSymbol row, Microsoft.CodeAnalysis.Compilation compilation) =>
+        ScalarValueType.Find(row) ?? DocumentScalar.Find(row) ?? PostgresDeclarationRecipe.Result(row, compilation);
 }

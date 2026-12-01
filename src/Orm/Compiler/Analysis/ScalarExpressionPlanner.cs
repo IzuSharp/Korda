@@ -18,7 +18,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
     private static SqlTypeDescriptor Metadata(ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation, SqlTypeDescriptor? builtin = null)
     {
-        builtin ??= ScalarValueType.Find(carrier)!.Descriptor;
+        builtin ??= (ScalarValueType.Find(carrier) ?? DocumentScalar.Find(carrier))!.Descriptor;
         var identity = ClrIdentityBuilder.FromSymbol(carrier, compilation);
         return SqlTypeDescriptor.FromMetadata(builtin.Id, identity, builtin.Nullability, builtin.Facets);
     }
@@ -224,6 +224,37 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             try { return plannedRow with { ConstantValue = fields.Row(plannedRow.Operands.Single()).Types.Length }; }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
+        if (DocumentScalar.ModelRead(id) || DocumentScalar.ModelReplace(id))
+        {
+            if (call.TargetMethod.TypeArguments.Any(t => (ScalarValueType.Find(t) ?? DocumentScalar.Find(t)) is null))
+                return Reject(call, "ORMPC012", "The document accessor requires statically typed operands.");
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+        }
+        if (DocumentOption.Matches(id) || DocumentOption.StartsDefault(call.TargetMethod))
+        {
+            bool staged = DocumentOption.DefaultStep(call.TargetMethod);
+            if (staged && (call.Instance is not IInvocationOperation builder || !DocumentOption.StartsDefault(builder.TargetMethod)))
+                return Reject(call, "ORMPC003", "The JSON_VALUE default requires its original fallback construction.");
+            var carrierType = staged ? call.TargetMethod.ContainingType.TypeArguments[0] : call.TargetMethod.TypeArguments.FirstOrDefault();
+            if (carrierType is null ||
+                (ScalarValueType.Find(carrierType) ?? DocumentScalar.Find(carrierType)) is not { } source)
+                return Reject(call, "ORMPC012", "The document option requires a known input carrier.");
+            string? member = null;
+            if (id == "document.returning")
+            {
+                var descriptor = call.Arguments.Single(a => a.Parameter?.Ordinal == 1);
+                if (ScalarValueType.Find(call.TargetMethod.TypeArguments[^1]) is not { } target)
+                    return Reject(descriptor.Value, "ORMPC012", "The SQL/JSON result carrier has no static descriptor.");
+                member = target.Carrier == SpecialType.System_String && KnownDescriptor(model, descriptor.Value, nameof(SqlTypes.NullableText))
+                    ? nameof(SqlTypes.NullableText) : target.Member;
+                if (!KnownDescriptor(model, descriptor.Value, member))
+                    return Reject(descriptor.Value, "ORMPC004", "SQL/JSON RETURNING needs a known SQL type.");
+            }
+            var option = Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+            return option is null ? null : option with { ConstantValue = new DocumentOption(source, member) };
+        }
+        if (DocumentScalar.Function(id).HasValue)
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (ScalarComparisonRecipe.Matches(id))
         {
             if (field is null || call.TargetMethod.TypeArguments is not [var operand] ||
@@ -256,8 +287,6 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         }
         if (id == "atom.a02.value" && call.TargetMethod.Parameters.Length == 1 && DocumentScalar.Find(carrier) is { } documentType)
             return Leaf(call, binding, parentGroup, documentType);
-        if (id is "document.json-array-length" or "document.jsonb-array-length")
-            return Composite(call, binding, null, 1, false, parentGroup);
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
         if ((TemporalFieldRecipes.Function(binding).HasValue || AggregateFieldRecipes.Function(binding).HasValue ||
@@ -621,11 +650,20 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
     private ScalarExpressionPlan? Witness(IInvocationOperation call, MethodBinding binding, int? parentGroup)
     {
         var descriptor = call.Arguments.SingleOrDefault();
-        if (call.Instance is not { Syntax: ExpressionSyntax source } instance ||
-            binding.OperationId == "model.a00.field-operand.typed" && (descriptor is null ||
-            call.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type ||
-            !KnownDescriptor(model, descriptor.Value, type.Member)))
-            return Reject(call, "ORMPC012", "The operand requires a proved source and its exact built-in SQL type.");
+        if (call.Instance is not { Syntax: ExpressionSyntax source } instance)
+            return Reject(call, "ORMPC012", "The operand requires a proved source.");
+        MethodBinding? closedDocument = null;
+        if (binding.OperationId == "model.a00.field-operand.typed")
+        {
+            if (descriptor is null || call.TargetMethod.TypeArguments is not [var carrier])
+                return Reject(call, "ORMPC012", "The operand requires an exact SQL type.");
+            if (DocumentScalar.Find(carrier) is { } document && descriptor.Value is IInvocationOperation witness &&
+                witness.TargetMethod.TypeArguments is [var actual] && DocumentScalar.Find(actual) == document &&
+                matcher.Match(witness.TargetMethod).Binding is { OperationId: "metadata.a01.type.closed", ReplayRecipeId: not null } proved)
+                closedDocument = proved;
+            else if (ScalarValueType.Find(carrier) is not { } type || !KnownDescriptor(model, descriptor.Value, type.Member))
+                return Reject(call, "ORMPC012", "The operand requires a proved source and its exact built-in SQL type.");
+        }
         int id = nextGroup++, group = nextGroup, start = Steps.Count;
         var operand = Build(instance, id);
         if (operand is null) return null;
@@ -638,7 +676,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             instance, source.Span, model.GetConversion(source, token), -1, null, nested ? group : null, null));
         if (descriptor is not null) inputs.Add(Input(descriptor, operation, 1, EvaluationInputKind.Barrier, [], null));
         FinishGroup(call, binding, operation, inputs, id, parentGroup);
-        return new(binding, call, null, null, [operand], []);
+        return new ScalarExpressionPlan(binding, call, null, null, [operand], []) { ConstantBindings = closedDocument is null ? [] : [closedDocument] };
     }
 
     private ScalarExpressionPlan? Fold(IInvocationOperation call, MethodBinding binding, int? parentGroup)
@@ -798,7 +836,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         int id = nextGroup++;
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) || ScalarFieldCompiler.OperandRead(call.TargetMethod) || NestedQueryProof.Recovery(call.TargetMethod) ? 1 : 0;
+        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) || ScalarFieldCompiler.OperandRead(call.TargetMethod) || NestedQueryProof.Recovery(call.TargetMethod) || DocumentOption.DefaultStep(call.TargetMethod) ? 1 : 0;
         var children = new ScalarExpressionPlan?[arity + receiverCount];
         MethodBinding? receiverProperty = null;
         if (receiverCount == 1)
@@ -827,7 +865,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
-            if (parameter.Ordinal == 1 && ScalarModelSlot.Replacement(binding) is { Optional: true } &&
+            if (parameter.Ordinal == 1 && (ScalarModelSlot.Replacement(binding) is { Optional: true } || DocumentScalar.OptionalDefault(binding.OperationId)) &&
                 argument.Value.ConstantValue is { HasValue: true, Value: null })
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
@@ -885,6 +923,11 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 }
                 else if (ScalarValueType.Find(call.TargetMethod.TypeArguments.Single()) is not { } declared || !KnownDescriptor(model, argument.Value, declared.Member))
                     return Reject(argument.Value, "ORMPC004", "The SQL type of the requested row field must be known.");
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            if (binding.OperationId == "document.returning" && parameter.Ordinal == 1)
+            {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
@@ -1013,6 +1056,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 liftedArithmetic ? ScalarValueType.Find(value)?.Carrier == childCarrier : value.SpecialType == childCarrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
                 (QueryOrderProof.RawCount(call.TargetMethod, parameter) ||
+                 DocumentScalar.Function(binding.OperationId).HasValue &&
+                    (DocumentScalar.Find(parameter.Type) is not null || parameter.Type.SpecialType == SpecialType.System_String) ||
                  binding.OperationId == "query.seek" && QueryOrderProof.ScalarCursorInput(parameter.Type) ||
                  binding.OperationId is "row.constructor" or "row.compare" or "row.overlaps" or "row.range" or "row.record" ||
                  binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||

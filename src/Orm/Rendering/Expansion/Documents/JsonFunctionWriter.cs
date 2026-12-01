@@ -221,7 +221,29 @@ internal static class JsonFunctionWriter
         void Outcome(DocumentOutcome value, string role)
         {
             if (value.Policy == DocumentOnOutcome.Default) return;
-            if (value.Policy == DocumentOnOutcome.Value) { writer.Write(" DEFAULT "); writer.Visit(value.DefaultValue!, 0); }
+            if (value.Policy == DocumentOnOutcome.Value)
+            {
+                writer.Write(" DEFAULT ");
+                var fallback = value.DefaultValue!;
+                if (fallback is LiteralNode) writer.Visit(fallback, 0);
+                else
+                {
+                    // PostgreSQL 18 accepts constants, operators and ordinary functions here.
+                    // A bare parameter or column is rejected. Keep a single visit and its SQL NULL.
+                    var (open, close) = pathResult.Id.Value switch
+                    {
+                        "int16" or "int32" or "int64" or "float64" => ("(+(", "))"),
+                        "boolean" => ("((", ") = TRUE)"),
+                        "text" => ("((", ") || ''::text)"),
+                        "json" => ("pg_catalog.json_in(pg_catalog.json_out(", "))"),
+                        "pg.jsonb" => ("pg_catalog.jsonb_in(pg_catalog.jsonb_out(", "))"),
+                        _ => throw Unsupported("json.returning.type")
+                    };
+                    writer.Write(open);
+                    writer.Visit(fallback, 0);
+                    writer.Write(close);
+                }
+            }
             else writer.Write(value.Policy switch { DocumentOnOutcome.Null => " NULL", DocumentOnOutcome.Error => " ERROR",
                 DocumentOnOutcome.EmptyArray => " EMPTY ARRAY", DocumentOnOutcome.EmptyObject => " EMPTY OBJECT", _ => throw Unsupported("json.outcome") });
             writer.Write(role);
