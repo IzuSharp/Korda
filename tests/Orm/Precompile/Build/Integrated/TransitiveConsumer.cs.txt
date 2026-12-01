@@ -33,7 +33,7 @@ internal static class Program
         long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
         int value = Scalar(connection, services, seed);
         long after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
-        if (value != seed || (after - before == 1) != (args.Single() == "Auto"))
+        if (value != seed || (after - before == 1) != (args[0] == "Auto"))
             throw new Exception("Wrong scalar value or compilation mode");
         int matchingLimit = args.Length > 1 ? int.Parse(args[1], System.Globalization.CultureInfo.InvariantCulture)
             : args[0] == "Auto" ? 32766 : 0;
