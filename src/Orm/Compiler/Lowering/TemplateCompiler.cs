@@ -49,7 +49,7 @@ internal static class TemplateCompiler
         steps.Add(new(bind, EvaluationStepKind.Binding, terminal.Syntax.Span, inputs, null));
         var operation = RuntimeValuePlanner.Describe(terminal, endpoint, model, token);
         var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.TerminalInternalBind, operation, terminal.Syntax.Span,
-            inputs, bind, null, -1, [], layouts.ToImmutable(), 0, site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
+            inputs, bind, null, -1, [], layouts.ToImmutable(), 0, site.QueryLocal?.Span ?? site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
         var identity = ClrIdentityBuilder.FromSymbol(rowType, model.Compilation);
         var recipes = expression.ReplayRecipes();
         if (expression.Binding.OperationId != "select.where") recipes = recipes.Append(projection.ReplayRecipeId!);
