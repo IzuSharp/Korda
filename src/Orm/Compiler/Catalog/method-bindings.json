@@ -2,6 +2,150 @@
   "FormatVersion": 1,
   "Bindings": [
     {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Command(Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Command",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DeclaredSqlCommand",
+      "OperationId": "declared.command",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.sql"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Command",
+      "ResultRuleId": "declared.command",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Command",
+      "AvailabilityId": "declared.command"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.MutationExecutionExtensions.Execute(Korda.Orm.DeclaredSqlCommand,Korda.Orm.Execution.OrmSession)",
+      "DeclaringType": "Korda.Orm.Execution.MutationExecutionExtensions",
+      "MethodName": "Execute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeclaredSqlCommand",
+        "Korda.Orm.Execution.OrmSession"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Int32",
+      "OperationId": "execution.execute",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.MutationExecutionExtensions.Execute",
+      "ResultRuleId": "terminal.execute",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.execute"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.MutationExecutionExtensions.ExecuteAsync(Korda.Orm.DeclaredSqlCommand,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)",
+      "DeclaringType": "Korda.Orm.Execution.MutationExecutionExtensions",
+      "MethodName": "ExecuteAsync",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeclaredSqlCommand",
+        "Korda.Orm.Execution.OrmSession",
+        "System.Threading.CancellationToken"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Threading.Tasks.Task`1<System.Int32>",
+      "OperationId": "execution.execute-async",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.MutationExecutionExtensions.ExecuteAsync",
+      "ResultRuleId": "terminal.execute-async",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.execute-async"
+    },
+    {
       "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.Execution.QueryExecutionExtensions.FirstAsync``1(Korda.Orm.BoundCommand{``0},Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)",
       "DeclaringType": "Korda.Orm.Execution.QueryExecutionExtensions",
@@ -882,6 +1026,162 @@
       "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.FieldOperations.Eq",
       "AvailabilityId": "atom.a05.eq"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.IsDistinctFrom``1(Korda.Orm.Field{``0},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "IsDistinctFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.isDistinctFrom",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.IsDistinctFrom",
+      "ResultRuleId": "condition.two-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.IsDistinctFrom",
+      "AvailabilityId": "atom.a05.isDistinctFrom"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.IsDistinctFrom``1(Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "IsDistinctFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.isDistinctFrom",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.IsDistinctFrom",
+      "ResultRuleId": "condition.two-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.IsDistinctFrom",
+      "AvailabilityId": "atom.a05.isDistinctFrom"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.IsNotDistinctFrom``1(Korda.Orm.Field{``0},Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "IsNotDistinctFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.isNotDistinctFrom",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.IsNotDistinctFrom",
+      "ResultRuleId": "condition.two-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.IsNotDistinctFrom",
+      "AvailabilityId": "atom.a05.isNotDistinctFrom"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.IsNotDistinctFrom``1(Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "IsNotDistinctFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.isNotDistinctFrom",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.IsNotDistinctFrom",
+      "ResultRuleId": "condition.two-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.IsNotDistinctFrom",
+      "AvailabilityId": "atom.a05.isNotDistinctFrom"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -8859,6 +9159,243 @@
       "EvaluationRecipeId": "terminal.internal-bind",
       "ReplayRecipeId": null,
       "AvailabilityId": "execution.execute-async"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.DdlExecutionExtensions.Execute(Korda.Orm.DdlCommand,Korda.Orm.Execution.OrmSession)",
+      "DeclaringType": "Korda.Orm.Execution.DdlExecutionExtensions",
+      "MethodName": "Execute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlCommand",
+        "Korda.Orm.Execution.OrmSession"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Int32",
+      "OperationId": "execution.execute",
+      "ReceiverRole": "DdlCommand",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.DdlExecutionExtensions.Execute",
+      "ResultRuleId": "terminal.execute",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.execute"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.DdlExecutionExtensions.ExecuteAsync(Korda.Orm.DdlCommand,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)",
+      "DeclaringType": "Korda.Orm.Execution.DdlExecutionExtensions",
+      "MethodName": "ExecuteAsync",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlCommand",
+        "Korda.Orm.Execution.OrmSession",
+        "System.Threading.CancellationToken"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Threading.Tasks.Task`1<System.Int32>",
+      "OperationId": "execution.execute-async",
+      "ReceiverRole": "DdlCommand",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.DdlExecutionExtensions.ExecuteAsync",
+      "ResultRuleId": "terminal.execute-async",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.execute-async"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.ToCommand``2(Korda.Orm.DdlBuilder{``0,``1})",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "ToCommand",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,!!1>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlCommand",
+      "OperationId": "public.d01.complete-command",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.ToCommand",
+      "ResultRuleId": "ddl.command",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.ToCommand",
+      "AvailabilityId": "public.d01.complete-command"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DropTable(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DropTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.entry.drop-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segment"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DropTable",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.identifier",
+      "ReplayRecipeId": "Korda.Orm.Sql.DropTable",
+      "AvailabilityId": "d01.entry.drop-table"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DropTableIfExists(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DropTableIfExists",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.Table>",
+      "OperationId": "d01.entry.drop-table-if-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segment"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DropTableIfExists",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.identifier",
+      "ReplayRecipeId": "Korda.Orm.Sql.DropTableIfExists",
+      "AvailabilityId": "d01.entry.drop-table-if-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DropView(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DropView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.drop-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segment"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DropView",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.identifier",
+      "ReplayRecipeId": "Korda.Orm.Sql.DropView",
+      "AvailabilityId": "d05.entry.drop-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DropViewIfExists(System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DropViewIfExists",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Drop,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.drop-view-if-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segment"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DropViewIfExists",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.identifier",
+      "ReplayRecipeId": "Korda.Orm.Sql.DropViewIfExists",
+      "AvailabilityId": "d05.entry.drop-view-if-exists"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

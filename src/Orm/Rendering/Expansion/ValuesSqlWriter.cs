@@ -28,6 +28,7 @@ internal static class ValuesSqlWriter
         {
             "int64" when type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor => "SIGNED",
             "uint64" when type == SqlTypes.UInt64.Descriptor || type == SqlTypes.NullableUInt64.Descriptor => "UNSIGNED",
+            "float64" when type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor => "DOUBLE",
             "text" => "CHAR CHARACTER SET utf8mb4",
             "binary" => "BINARY",
             "date" => "DATE",
@@ -39,7 +40,13 @@ internal static class ValuesSqlWriter
                 FormattableString.Invariant($"DECIMAL({precision},{facets.Scale ?? 0})"),
             _ => throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire")
         };
-        if (target is ("SIGNED" or "UNSIGNED") && capabilities.Require("relation.values", "integral").State != SqlCapabilityState.Emulated)
+        var availability = target switch
+        {
+            "SIGNED" or "UNSIGNED" => "integral",
+            "DOUBLE" => "float64",
+            _ => null
+        };
+        if (availability is not null && capabilities.Require("relation.values", availability).State != SqlCapabilityState.Emulated)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
         WriteCast(target);
 

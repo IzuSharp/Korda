@@ -39,6 +39,9 @@ internal static class SqliteJsonPathCases
         Emit("wrapped", query.WithUnconditionalWrapper(), doc);
         Emit("query-containers", query.WithJsonOnEmpty(JsonPathOutcome.EmptyArray).WithJsonOnError(JsonPathOutcome.EmptyObject), doc);
         Emit("index", Sql.JsonQuery(input, Sql.Literal("$.items[0].x", SqlTypes.Text)).WithConditionalWrapper(), doc);
+        Emit("quoted", Sql.JsonValue(input,
+            Sql.Literal("$.\"a.b\"[0].\"x\\\"y\".\"雪\".\"O'Reilly\".\"\"", SqlTypes.Text)).Returning(SqlTypes.NullableText), doc);
+        Emit("quoted-star", Sql.JsonQuery(input, Sql.Literal("$.\"*\"", SqlTypes.Text)).WithoutWrapper(), doc);
         Emit("root", Sql.JsonValue(input, Sql.Literal("$", SqlTypes.Text)).Returning(type), doc);
 
         // The derived columns emitted by the lowering are named d and j. Neither may
@@ -53,6 +56,8 @@ internal static class SqliteJsonPathCases
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableText), "returning");
+        foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })
+            Reject(Sql.JsonValue(input, Sql.Literal(invalid, SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonValue(input, path).Returning(Sql.JsonType), "returning");
         Reject(Sql.JsonValue(Tick("tick_doc", doc), path).Returning(type), "evaluation");
         var aggregate = Sql.Aggregate(new SqlFunctionSignature<JsonText?>(Sql.Name("group_json"), type, "fixture.tick",

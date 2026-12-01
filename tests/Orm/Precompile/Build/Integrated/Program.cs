@@ -77,6 +77,7 @@ internal static class Program
         {
             // The Off binary executes the specific Fluent method removed by the linker.
         }
+        CheckDeclared(connection, OrmSession.Borrow(connection, SqliteProfile.Create(), probeServices), enabled);
         foreach (int limit in new[] { 32766, 41 })
         {
             var profile = SqliteProfile.Create(limit);
@@ -164,12 +165,69 @@ internal static class Program
             catch (OperationCanceledException e) when (e.CancellationToken == canceled) { }
             if (string.Join(',', Events) != "left,right,token,profile") throw new Exception("Canceled filter changed argument order.");
             var session = OrmSession.Borrow(connection, profile, services);
+            CheckDdl(connection, session);
             var reading = ReadDto(session);
             if (reading.Value != 1) throw new Exception("Ordinary generated DTO mapping failed.");
         }
         File.WriteAllText(args[1], CurrentDocument() + "\n" + caller);
         Console.WriteLine($"{args[0]} native routes, capture effects, checked overflow and ordinary DTO mapping passed.");
     }
+    private static void CheckDeclared(SqliteConnection connection, OrmSession session, bool compiled)
+    {
+        using var control = connection.CreateCommand();
+        control.CommandText = "CREATE TABLE counters (x INTEGER, y INTEGER, z INTEGER)";
+        control.ExecuteNonQuery();
+        const string insert = "INSERT INTO counters (x, y, z) VALUES ({1}, {0}, {1})";
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        int count = Sql.Command(remainingBindings: Sql.Value(Read(42, "second")), firstBinding: Sql.Value(Read(7, "first")),
+                text: insert, profile: SqliteProfile.Create())
+            .Execute(Read(session, "session"));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (count != 1 || slots != (compiled ? 0 : 2) || string.Join(',', Events) != "second,first,session")
+            throw new Exception("Declared command changed the count, capture route or operand order.");
+        Events.Clear();
+        var token = new CancellationToken(canceled: true);
+        try
+        {
+            MutationExecutionExtensions.ExecuteAsync(cancellationToken: Read(token, "token"), session: Read(session, "session"),
+                command: Sql.Command(SqliteProfile.Create(), insert, Sql.Value(Read(1, "first")), Sql.Value(Read(2, "second"))))
+                .GetAwaiter().GetResult();
+            throw new Exception("Canceled declared command completed.");
+        }
+        catch (OperationCanceledException error) when (error.CancellationToken == token) { }
+        control.CommandText = "SELECT x || ',' || y || ',' || z || ',' || count(*) FROM counters";
+        if (control.ExecuteScalar() as string != "42,7,42,1" || string.Join(',', Events) != "token,session,first,second")
+            throw new Exception("Declared command changed physical parameters, cancellation or named argument order.");
+    }
+
+    private static void CheckDdl(SqliteConnection db, OrmSession session)
+    {
+        using var control = db.CreateCommand();
+        control.CommandText = "CREATE TABLE \"Mi x.ed\"(v INTEGER)";
+        control.ExecuteNonQuery();
+        control.CommandText = "CREATE VIEW \"Mi view\" AS SELECT v FROM \"Mi x.ed\"";
+        control.ExecuteNonQuery();
+        control.CommandText = "DROP VIEW IF EXISTS no_such_view";
+        int expected = control.ExecuteNonQuery();
+        int sync = Sql.DropViewIfExists("Mi view").ToCommand().Execute(session);
+        if (sync != expected) throw new Exception($"DDL changed the provider's result from {expected} to {sync}.");
+        using var canceled = new CancellationTokenSource();
+        canceled.Cancel();
+        try
+        {
+            DdlExecutionExtensions.ExecuteAsync(cancellationToken: canceled.Token, session: session,
+                command: Sql.DropTableIfExists("Mi x.ed").ToCommand()).GetAwaiter().GetResult();
+            throw new Exception("Canceled DDL completed.");
+        }
+        catch (OperationCanceledException error) when (error.CancellationToken == canceled.Token) { }
+        control.CommandText = "SELECT COUNT(*) FROM sqlite_schema WHERE name IN ('Mi view','Mi x.ed')";
+        if ((long)control.ExecuteScalar()! != 1L) throw new Exception("The table changed before cancellation.");
+        int asyncCount = Sql.DropTable("Mi x.ed").ToCommand().ExecuteAsync(session).GetAwaiter().GetResult();
+        if (asyncCount != expected || (long)control.ExecuteScalar()! != 0L)
+            throw new Exception("DDL did not preserve the provider count and table state.");
+    }
+
     private static int BoundScalar(OrmSession session, int limit, int input)
     {
         var slot = Sql.Param("input", SqlTypes.Int32);
