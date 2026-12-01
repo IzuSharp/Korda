@@ -13,7 +13,7 @@ internal static partial class Program
         if (args[0] == "native" && RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native AOT required");
         var settings = new NpgsqlConnectionStringBuilder(Environment.GetEnvironmentVariable(args[1])) { Pooling = false };
         var builder = new NpgsqlSlimDataSourceBuilder(settings.ConnectionString);
-        builder.EnableKordaOffsetTime().EnableArrays().EnableRanges().EnableTransportSecurity();
+        builder.EnableKordaOffsetTime().EnableExtraConversions().EnableArrays().EnableRanges().EnableTransportSecurity();
         await using var dataSource = builder.Build();
         await using var owned = await PostgreSqlSession.OpenAsync(dataSource);
         await using var connection = await dataSource.OpenConnectionAsync();
@@ -34,6 +34,7 @@ internal static partial class Program
             }
             Check(await query.SingleAsync(session) == 13L);
             await Scalar(connection, services);
+            await IntegerValues(session, connection, services);
             await Outputs(connection, services);
             await Advanced(connection, services);
             await Elapsed(session);
