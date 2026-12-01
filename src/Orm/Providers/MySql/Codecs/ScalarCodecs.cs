@@ -42,6 +42,12 @@ internal static class ScalarCodecs
             v => DateTime.SpecifyKind(v, DateTimeKind.Unspecified), v => TemporalCodecs.Utc((DateTime)v));
         Add("timestamptz", MySqlDbType.Timestamp, (r,i) => new DateTimeOffset(TemporalCodecs.Utc(r.GetDateTime(i))),
             v => v.UtcDateTime, v => new DateTimeOffset(TemporalCodecs.Utc((DateTime)v)));
+        Add("timestamptz", MySqlDbType.DateTime, (r,i) => TemporalCodecs.Utc(r.GetDateTime(i)),
+            accepts: c => c.ProviderType is MySqlDbType.DateTime or MySqlDbType.Timestamp,
+            readOnly: "clock.utc-datetime");
+        Add("timestamptz", MySqlDbType.DateTime, (r,i) => new DateTimeOffset(TemporalCodecs.Utc(r.GetDateTime(i))),
+            accepts: c => c.ProviderType is MySqlDbType.DateTime or MySqlDbType.Timestamp,
+            readOnly: "clock.utc-datetime");
         Add("interval-day-second", MySqlDbType.Int64, (r,i) => TimeSpan.FromTicks(checked(r.GetInt64(i) * 10)),
             v => v.Ticks / 10, v => TimeSpan.FromTicks(checked((long)v * 10)),
             conversions: [family == DatabaseFamily.MySql
@@ -53,10 +59,15 @@ internal static class ScalarCodecs
         Register(new ScalarCodec<string>("text", MySqlDbType.Text, Text, (r,i) => r.GetString(i), v => v, v => (string)v), "text");
         Register(new ScalarCodec<byte[]>("binary", MySqlDbType.Blob, Binary, (r,i) => r.GetFieldValue<byte[]>(i).ToArray(),
             v => v, v => ((byte[])v).ToArray()), "binary");
-        bool SignedCast(MySqlDbColumn c) => c.ProviderType == MySqlDbType.Int64 ||
-            family == DatabaseFamily.MariaDb && c.ProviderType == MySqlDbType.Int32;
-        Add("int16", MySqlDbType.Int64, (r,i) => checked((short)r.GetInt64(i)), accepts: SignedCast, readOnly: "cast.int16.checked");
-        Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)), accepts: SignedCast, readOnly: "cast.int32.checked");
+        static bool SignedCast(MySqlDbColumn column) => column.ProviderType is MySqlDbType.Int32 or MySqlDbType.Int64;
+        Add("int16", MySqlDbType.Int64, (r,i) => checked((short)r.GetInt64(i)), accepts: c => c.ProviderType == MySqlDbType.Int16 || SignedCast(c), readOnly: "cast.int16.checked");
+        Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)),
+            accepts: SignedCast, readOnly: "cast.int32.checked");
+
+        Add("uuid", MySqlDbType.VarChar, (r,i) => Guid.ParseExact(r.GetString(i), "D"),
+            accepts: column => column.ProviderType is MySqlDbType.VarChar or MySqlDbType.VarString && column.ColumnSize == 36,
+            readOnly: "values.uuid.canonical");
+        Add("float32", MySqlDbType.Double, (r,i) => ExactSingle(r.GetDouble(i)), readOnly: "values.float32.exact");
 
         var strictUtf8 = new UTF8Encoding(false, true);
         foreach (var id in family == DatabaseFamily.MySql ? new[]{"json"} : new[]{"json", "text"})
@@ -82,6 +93,13 @@ internal static class ScalarCodecs
             Register(new ScalarCodec<T?>(id,native,accepts,(r,i) => read(r,i),v => encode(v!.Value),v => output(v)),
                 id, readOnly, conversions);
         }
+    }
+
+    private static float ExactSingle(double value)
+    {
+        float single = (float)value;
+        return float.IsFinite(single) && (double)single == value ? single :
+            throw new OverflowException("The DOUBLE wire value is not an exact finite binary32 value.");
     }
 
     private static bool Boolean(sbyte value) => value switch { 0 => false, 1 => true, _ => throw new OverflowException("Expected 0 or 1.") };

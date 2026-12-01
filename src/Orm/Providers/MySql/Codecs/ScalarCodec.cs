@@ -43,6 +43,7 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
     {
         ParameterCapture.ValidateValue(type, value);
         TemporalCodecs.CheckRange(type, value);
+        if (value is float single && !float.IsFinite(single)) throw Diagnostics.Facet();
         if (value is BigInteger integer && BigInteger.Abs(integer) >= IntegerCodecs.ExclusiveLimit)
             throw new KordaOrmException("KORM-BIND-005", "Bind", "MySQL-family DECIMAL(65,0) supports at most 65 integral digits.");
         if (value is JsonText json) _ = json.ToString();
@@ -88,11 +89,12 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
     public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member)
     {
         var column = ReaderCodec.Column(reader, ordinal);
+        // A projected parameter can have the protocol's NULL-only column type. The declared reader
+        // handles its DBNull and reports KORM-MAP-003 for a required result.
+        if (column.ProviderType == MySqlDbType.Null) return;
         // A projected SQL predicate has a declared Boolean identity even when its wire
         // integer is wider than the prepared TINYINT parameter or stored column.
         if (id == "boolean" && IntegerCodecs.IntegralWire(column)) return;
-        if ((IntegerCodecs.Owns(id) || id == "boolean") && column.ProviderType == MySqlDbType.Null &&
-            expected.Type.Nullability == SqlNullability.Nullable && reader.IsDBNull(ordinal)) return;
         CheckWire(column);
     }
 

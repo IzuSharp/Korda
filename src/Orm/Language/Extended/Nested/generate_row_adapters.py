@@ -130,7 +130,7 @@ def main():
     helper = """internal static class RowValueType<T>
 {
     internal static Field<T> Capture(T value) => ExpressionOperand.Capture(value, Type());
-    private static SqlType<T> Type()
+    internal static SqlType<T> Type()
     {
 """+checks+"""
         throw SqlSemanticBuilder.UnsupportedType("Row.Value");

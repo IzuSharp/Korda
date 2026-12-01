@@ -14014,6 +14014,21 @@
     },
     {
       "OperationId": "document.default-on-empty",
+      "AvailabilityId": "mysql.json-value.fixed-path.float",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-float",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
       "AvailabilityId": "mysql.json-value.fixed-path.signed",
       "State": "Native",
       "ValidatorIds": [
@@ -14165,6 +14180,21 @@
       "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "mysql.json-value.fixed-path.float",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-float",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -14376,6 +14406,21 @@
     },
     {
       "OperationId": "document.error-on-empty",
+      "AvailabilityId": "mysql.json-value.fixed-path.float",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-float",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
       "AvailabilityId": "mysql.json-value.fixed-path.signed",
       "State": "Native",
       "ValidatorIds": [
@@ -14537,6 +14582,21 @@
       "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "mysql.json-value.fixed-path.float",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-float",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -15456,6 +15516,21 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "mysql.json-value.fixed-path.float",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-float",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "mysql.json-value.fixed-path.unsigned",
       "State": "Native",
       "ValidatorIds": [
@@ -15888,6 +15963,21 @@
     },
     {
       "OperationId": "document.null-on-empty",
+      "AvailabilityId": "mysql.json-value.fixed-path.float",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-float",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
       "AvailabilityId": "mysql.json-value.fixed-path.signed",
       "State": "Native",
       "ValidatorIds": [
@@ -16049,6 +16139,21 @@
       "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "mysql.json-value.fixed-path.float",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-float",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -16253,6 +16358,21 @@
       "Phase": "None",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "mysql.json-value.fixed-path.float",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "mysql.json-value.checked-float",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -41860,6 +41980,20 @@
     },
     {
       "OperationId": "relation.values",
+      "AvailabilityId": "boolean",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
       "AvailabilityId": "date",
       "State": "Emulated",
       "ValidatorIds": [
@@ -41888,6 +42022,22 @@
     },
     {
       "OperationId": "relation.values",
+      "AvailabilityId": "decimal-integer",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mysql.decimal-integer.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
       "AvailabilityId": "default",
       "State": "Unimplemented",
       "ValidatorIds": [
@@ -41898,6 +42048,22 @@
       "Phase": "None",
       "ReasonId": "values.parameter-result-wire",
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "float32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -41948,12 +42114,56 @@
     },
     {
       "OperationId": "relation.values",
+      "AvailabilityId": "int8",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
       "AvailabilityId": "integral",
       "State": "Emulated",
       "ValidatorIds": [
         "relation.output",
         "relation.values-descriptor",
         "relation.values-native-int64"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "interval-day-second",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "mysql.interval-day-second.micros.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
       ],
       "LoweringRuleId": "values.typed-union-all",
       "Phase": "BeforeDialect",
@@ -42001,6 +42211,80 @@
       "Phase": "BeforeDialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "timestamptz",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "uint16",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "uint32",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "uint8",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.values",
+      "AvailabilityId": "uuid",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "relation.output",
+        "relation.values-descriptor"
+      ],
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "values.uuid.canonical"
+      ],
       "Transport": "Any"
     },
     {
@@ -43145,16 +43429,18 @@
     {
       "OperationId": "scalar.currentInstant",
       "AvailabilityId": "scalar.currentInstant",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "mysql.utc-instant.exact-provider-pending",
-      "RequiredCodecIds": [],
+      "LoweringRuleId": "scalar.currentInstant.utc-datetime",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
       "Transport": "Any"
     },
     {
@@ -43205,17 +43491,19 @@
     {
       "OperationId": "scalar.currentOffsetDateTime",
       "AvailabilityId": "scalar.currentOffsetDateTime",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result",
         "temporal.utc-session"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "mysql.utc-instant.exact-provider-and-session-pending",
-      "RequiredCodecIds": [],
+      "LoweringRuleId": "scalar.currentOffsetDateTime.utc-datetime",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
       "Transport": "Any"
     },
     {
@@ -43968,17 +44256,19 @@
     {
       "OperationId": "scalar.offsetDateTime",
       "AvailabilityId": "scalar.offsetDateTime",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result",
         "temporal.utc-session"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "mysql.utc-instant.exact-provider-and-session-pending",
-      "RequiredCodecIds": [],
+      "LoweringRuleId": "scalar.offsetDateTime.utc-datetime",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
       "Transport": "Any"
     },
     {

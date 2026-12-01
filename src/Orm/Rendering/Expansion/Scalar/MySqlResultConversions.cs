@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 
 namespace Korda.Orm;
 
-internal static class MySqlBitResults
+internal static class MySqlResultConversions
 {
     // MySQL-family bit operators produce unsigned BIGINT. The writer casts the
     // signed Int32 results to SIGNED, whose wire width can still be BIGINT.
@@ -15,15 +15,23 @@ internal static class MySqlBitResults
         ImmutableArray<ResultColumn>.Builder? physical = null;
         ProjectionOrigins? origins = null;
         HashSet<SqlNode>? visited = null;
+        string typeId;
         for (int i = 0; i < shape.Columns.Length; ++i)
         {
             var column = shape.Columns[i];
-            if (column.Type.Id.Value != "int32" || column.ConversionId is not null) continue;
+            typeId = column.Type.Id.Value;
+            if (column.ConversionId is not null || typeId is not ("int16" or "int32" or "float32" or "uuid" or "timestamptz")) continue;
             visited?.Clear();
-            bool signed = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
-            if (!signed) continue;
+            bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
+            if (!requiresConversion) continue;
             physical ??= shape.Columns.ToBuilder();
-            physical[i] = column with { ConversionId = SqlSemanticBuilder.CheckedIntegerConversion(column.Type) };
+            physical[i] = column with { ConversionId = typeId switch
+            {
+                "float32" => "values.float32.exact",
+                "uuid" => "values.uuid.canonical",
+                "timestamptz" => "clock.utc-datetime",
+                _ => SqlSemanticBuilder.CheckedIntegerConversion(column.Type)
+            } };
         }
         return physical is null ? shape : shape with { Columns = physical.MoveToImmutable() };
 
@@ -32,7 +40,19 @@ internal static class MySqlBitResults
             node = SqlSemanticBuilder.Unalias(node);
             switch (node)
             {
-                case FunctionNode bit when Signed(bit.Function):
+                // Direct result parameters and literals may use a wider signed protocol type.
+                case ParameterNode { Type.Id.Value: var parameterType }
+                    when typeId == parameterType && typeId is "int16" or "int32":
+                case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
+                    when typeId == literalType && typeId is "int16" or "int32":
+                case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
+                case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
+                    when typeId == "float32" && target == SqlTypes.NullableFloat32.Descriptor:
+                case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
+                    when typeId == "timestamptz":
+                case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }
+                    when typeId == "timestamptz":
+                case CastNode { ValuesParameterType: true, ResultType.Id.Value: var id } when id == typeId && id is "float32" or "uuid" or "timestamptz":
                     return true;
                 case NullabilityNode lift:
                     return Carries(lift.Value);
