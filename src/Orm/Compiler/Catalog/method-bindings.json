@@ -216386,6 +216386,435 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SeekOperations.SeekBefore",
       "AvailabilityId": "query.seek"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CompoundOperations.ExceptDistinct``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.CompoundOperations",
+      "MethodName": "ExceptDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "set.except",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CompoundOperations.ExceptDistinct",
+      "ResultRuleId": "projection.compound",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.CompoundOperations.ExceptDistinct",
+      "AvailabilityId": "set.except"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CompoundOperations.IntersectDistinct``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.CompoundOperations",
+      "MethodName": "IntersectDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "set.intersect",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CompoundOperations.IntersectDistinct",
+      "ResultRuleId": "projection.compound",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.CompoundOperations.IntersectDistinct",
+      "AvailabilityId": "set.intersect"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CompoundOperations.UnionDistinct``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.CompoundOperations",
+      "MethodName": "UnionDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "set.union",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CompoundOperations.UnionDistinct",
+      "ResultRuleId": "projection.compound",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.CompoundOperations.UnionDistinct",
+      "AvailabilityId": "set.union"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.OrderFields.AddOrderBy``1(Korda.Orm.Query{``0},System.Int32[])",
+      "DeclaringType": "Korda.Orm.OrderFields",
+      "MethodName": "AddOrderBy",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Int32[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.order",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "OutputPositions"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.OrderFields.AddOrderBy",
+      "ResultRuleId": "projection.ordered",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.OrderFields.AddOrderBy",
+      "AvailabilityId": "query.order"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.OrderFields.OrderBy``1(Korda.Orm.Query{``0},System.Int32[])",
+      "DeclaringType": "Korda.Orm.OrderFields",
+      "MethodName": "OrderBy",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Int32[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.order",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "OutputPositions"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.OrderFields.OrderBy",
+      "ResultRuleId": "projection.ordered",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.OrderFields.OrderBy",
+      "AvailabilityId": "query.order"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.Except``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "Except",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "set.except",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.Except",
+      "ResultRuleId": "projection.compound",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.Except",
+      "AvailabilityId": "set.except"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.ExceptAll``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "ExceptAll",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "set.exceptall",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.ExceptAll",
+      "ResultRuleId": "projection.compound",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.ExceptAll",
+      "AvailabilityId": "set.exceptall"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.Intersect``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "Intersect",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "set.intersect",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.Intersect",
+      "ResultRuleId": "projection.compound",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.Intersect",
+      "AvailabilityId": "set.intersect"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.IntersectAll``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "IntersectAll",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "set.intersectall",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.IntersectAll",
+      "ResultRuleId": "projection.compound",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.IntersectAll",
+      "AvailabilityId": "set.intersectall"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.Union``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "Union",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "set.union",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.Union",
+      "ResultRuleId": "projection.compound",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.Union",
+      "AvailabilityId": "set.union"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.UnionAll``1(Korda.Orm.Query{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "UnionAll",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "set.unionall",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.UnionAll",
+      "ResultRuleId": "projection.compound",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.UnionAll",
+      "AvailabilityId": "set.unionall"
     }
   ]
 }

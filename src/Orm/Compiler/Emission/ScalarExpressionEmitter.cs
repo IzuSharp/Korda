@@ -34,7 +34,7 @@ internal sealed partial class ScalarExpressionEmitter
         ("nested.multiset" or "nested.collect" or "query.order" or "query.seek" or "order.key" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "metadata.a01.field.as" or "select.where" or "select.projection" or "select.projection-shape" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
         "atom.a04.and" or "atom.a04.or" or "atom.a04.not") ||
-        node.Collector is not null || FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
+        QueryOrderProof.Set(node.Binding.OperationId) || node.Collector is not null || FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
 
     internal static ScalarExpressionEmitter Build(ScalarExpressionPlan root, CompiledSitePlan site,
         VariantPlan variant, CaptureReplayPlan replay, string owner)
@@ -187,7 +187,12 @@ internal sealed partial class ScalarExpressionEmitter
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (node.Binding.OperationId == "order.key" && QueryOrderProof.Enum(parameter.Type))
+            if (node.Binding.OperationId == "query.order" && QueryOrderProof.Positions(parameter.Type) && node.ConstantValue is ImmutableArray<int> positions)
+            {
+                parameters.Add("params int[] " + name);
+                replayOperands.Add("new int[] { " + string.Join(", ", positions.Select(p => p.ToString(CultureInfo.InvariantCulture))) + " }");
+            }
+            else if (node.Binding.OperationId == "order.key" && QueryOrderProof.Enum(parameter.Type))
             {
                 var argument = call.Arguments.Single(a => a.Parameter?.Ordinal == i);
                 string declaration = Orm + parameter.Type.Name;

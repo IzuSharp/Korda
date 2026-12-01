@@ -6,6 +6,19 @@ internal static class OrderedCursorCases
 {
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        string left = "Sql.Select(Sql.Value(values[0]))", right = "Sql.Select(Sql.Value(values[1]))";
+        var compounds = new List<string>();
+        foreach (string name in new[] { "Union", "UnionAll", "UnionDistinct", "Except", "ExceptAll", "ExceptDistinct",
+            "Intersect", "IntersectAll", "IntersectDistinct" })
+        {
+            string owner = name.EndsWith("Distinct", StringComparison.Ordinal) ? "CompoundOperations" : "SetOperations";
+            compounds.Add($"Sql.Row(Sql.One()).In({left}.{name}({right}))");
+            compounds.Add($"Sql.Row(Sql.One()).In({owner}.{name}(other: {right}, query: {left}).OrderBy(1).AddOrderBy(new int[] {{ 1 }}))");
+        }
+        compounds.Add($"Sql.Row(Sql.One()).In({left}.OrderBy(0))");
+        compounds.Add($"Sql.Row(Sql.One()).In({left}.AddOrderBy(2))");
+        RowSubqueryCases.VerifyCases(basis, profiles, "CompoundQueryPositions", 2, compounds);
+
         for (int degree = 1; degree <= 22; degree++)
         {
             var indexes = Enumerable.Range(1, degree).Reverse().ToArray();

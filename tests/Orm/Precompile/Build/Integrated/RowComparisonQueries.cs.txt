@@ -123,6 +123,10 @@ internal static class CompiledRows
         Sql.Collect(Sql.Select(Sql.Value(read("item"))).OrderBy(key2: Sql.Value(read("second")), key1: Sql.Value(read("first")))
             .AddOrderBy()).As("Items"))).Single(open());
 
+    internal static ScalarList CompoundBag(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.Collect(SetOperations.UnionAll(other: Sql.Select(Sql.Value(read("right"))),
+            query: Sql.Select(Sql.Value(read("left")))).OrderBy(1).AddOrderBy(new int[] { 1 })).As("Items"))).Single(open());
+
     internal static ScalarList SortedBag(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.Collect(QueryOrderModel.WithOrderBy(Sql.Select(Sql.Value(read("item"))), (IEnumerable<SortField>) new[] {
             Sql.Value(read("discarded")).Asc().WithField(Sql.Value(read("replacement"))).WithNullOrdering(NullOrder.Last),

@@ -11,7 +11,12 @@ internal static class QueryOrderProof
         (method.ContainingType.Name == nameof(OrderFields) &&
             method.Parameters.Skip(1).All(p => p.Type is INamedTypeSymbol { Name: "IOrderField", Arity: 1 }) ||
          method.ContainingType.Name is nameof(OrderFields) or nameof(QueryOperations) or nameof(QueryOrderModel) &&
-             method.Parameters is [_, var keys] && Sequence(keys.Type) is not null);
+             method.Parameters is [_, var keys] && (Sequence(keys.Type) is not null || Positions(keys.Type)));
+
+    internal static bool Positions(ITypeSymbol type) => type is IArrayTypeSymbol { Rank: 1, ElementType.SpecialType: SpecialType.System_Int32 };
+
+    internal static bool Set(string? operation) => operation is "set.union" or "set.unionall" or "set.except" or "set.exceptall"
+        or "set.intersect" or "set.intersectall";
 
     internal static INamedTypeSymbol? Sequence(ITypeSymbol type) => Lowering.FixedRowComparison.SequenceElement(type) is
         { Name: nameof(IOrderField) or nameof(SortField), Arity: 0, ContainingAssembly.Name: "Korda.Orm.Contracts" } key ? key : null;

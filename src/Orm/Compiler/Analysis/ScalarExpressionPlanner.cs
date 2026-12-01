@@ -76,6 +76,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (QueryOrderProof.Set(id)) return Composite(call, binding, null, 2, false, parentGroup);
         if (id == "query.seek" && QueryOrderProof.Cursor(call.TargetMethod))
         {
             if (call.TargetMethod.Parameters.Skip(1).Any(p => !QueryOrderProof.ScalarCursorInput(p.Type) &&
@@ -256,6 +257,15 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
+            if (binding.OperationId == "query.order" && QueryOrderProof.Positions(parameter.Type))
+            {
+                if (FixedRowComparison.SequenceElements(argument.Value) is not { } elements ||
+                    elements.Any(e => e.ConstantValue is not { HasValue: true, Value: int }))
+                    return Reject(argument.Value, "ORMPC004", "Positional ordering requires known integer output positions.");
+                structural = elements.Select(e => (int)e.ConstantValue.Value!).ToImmutableArray();
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if (binding.OperationId == "order.key" && QueryOrderProof.Enum(parameter.Type))
             {
                 if (!argument.Value.ConstantValue.HasValue) return Reject(argument.Value, "ORMPC004", "The SQL sort direction or NULL order must be known.");
