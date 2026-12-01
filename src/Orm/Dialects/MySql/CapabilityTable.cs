@@ -31,6 +31,14 @@ internal sealed class MySqlRules : IDialectRules
         if (node is CastNode { ValuesParameterType: false } cast && SqlTypeSpellings.Cast(cast.ResultType, DatabaseFamily.MySql) is null)
             throw new KordaOrmException("KORM-DIALECT-001", "mysql.cast",
                 $"MySQL has no CAST target for '{cast.ResultType.Id.Value}'.") { Profile = writer.Profile };
+        if (node is ParameterNode { Type.Id.Value: "json" })
+        {
+            // MySqlConnector text transport sends the JSON payload as a string literal, including a bare NULL.
+            writer.Write("CAST(");
+            writer.VisitCore(node, 0);
+            writer.Write(" AS JSON)");
+            return;
+        }
         if (node is LiteralNode literal && MySqlLiteralWriter.Write(literal, writer)) return;
         writer.VisitCore(node, parentPrecedence);
     }
