@@ -80534,6 +80534,441 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.DataTypeOperations.IsUdtRecord",
       "AvailabilityId": "metadata.a01.datatype.isudtrecord"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataType`1.GetCastTypeName",
+      "DeclaringType": "Korda.Orm.DialectDataType`1",
+      "MethodName": "GetCastTypeName",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.a01.dialect.getCastTypeName",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DialectDataType.GetCastTypeName",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataType.GetCastTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getCastTypeName"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataTypes.GetCastTypeName``1(Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DialectDataTypes",
+      "MethodName": "GetCastTypeName",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.a01.dialect.getCastTypeName",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DialectDataTypes.GetCastTypeName",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataTypes.GetCastTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getCastTypeName"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataTypes.GetCastTypeName``1(Korda.Orm.SqlType{``0},Korda.Orm.SqlProfile)",
+      "DeclaringType": "Korda.Orm.DialectDataTypes",
+      "MethodName": "GetCastTypeName",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>",
+        "Korda.Orm.SqlProfile"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.a01.dialect.getCastTypeName",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DialectDataTypes.GetCastTypeName",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataTypes.GetCastTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getCastTypeName"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataTypes.GetDataType``1(Korda.Orm.Field{``0},Korda.Orm.SqlProfile)",
+      "DeclaringType": "Korda.Orm.DialectDataTypes",
+      "MethodName": "GetDataType",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlProfile"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DialectDataType`1<!!0>",
+      "OperationId": "metadata.a01.dialect.getDataType",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DialectDataTypes.GetDataType",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataTypes.GetDataType",
+      "AvailabilityId": "metadata.a01.dialect.getDataType"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataTypes.GetDataType``1(Korda.Orm.SqlType{``0},Korda.Orm.SqlProfile)",
+      "DeclaringType": "Korda.Orm.DialectDataTypes",
+      "MethodName": "GetDataType",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>",
+        "Korda.Orm.SqlProfile"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DialectDataType`1<!!0>",
+      "OperationId": "metadata.a01.dialect.getDataType",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DialectDataTypes.GetDataType",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataTypes.GetDataType",
+      "AvailabilityId": "metadata.a01.dialect.getDataType"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataType`1.GetDdlTypeName",
+      "DeclaringType": "Korda.Orm.DialectDataType`1",
+      "MethodName": "GetDdlTypeName",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.a01.dialect.getDdlTypeName",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DialectDataType.GetDdlTypeName",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataType.GetDdlTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getDdlTypeName"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataTypes.GetDdlTypeName``1(Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DialectDataTypes",
+      "MethodName": "GetDdlTypeName",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.a01.dialect.getDdlTypeName",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DialectDataTypes.GetDdlTypeName",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataTypes.GetDdlTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getDdlTypeName"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataTypes.GetDdlTypeName``1(Korda.Orm.SqlType{``0},Korda.Orm.SqlProfile)",
+      "DeclaringType": "Korda.Orm.DialectDataTypes",
+      "MethodName": "GetDdlTypeName",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>",
+        "Korda.Orm.SqlProfile"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.a01.dialect.getDdlTypeName",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DialectDataTypes.GetDdlTypeName",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataTypes.GetDdlTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getDdlTypeName"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataType`1.GetDialect",
+      "DeclaringType": "Korda.Orm.DialectDataType`1",
+      "MethodName": "GetDialect",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.DatabaseFamily",
+      "OperationId": "metadata.a01.dialect.getDialect",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DialectDataType.GetDialect",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataType.GetDialect",
+      "AvailabilityId": "metadata.a01.dialect.getDialect"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataTypes.GetDialect``1(Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DialectDataTypes",
+      "MethodName": "GetDialect",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Nullable`1<Korda.Orm.DatabaseFamily>",
+      "OperationId": "metadata.a01.dialect.getDialect",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DialectDataTypes.GetDialect",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataTypes.GetDialect",
+      "AvailabilityId": "metadata.a01.dialect.getDialect"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataType`1.GetSqlDataType",
+      "DeclaringType": "Korda.Orm.DialectDataType`1",
+      "MethodName": "GetSqlDataType",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlType`1<!0>",
+      "OperationId": "metadata.a01.dialect.getSqlDataType",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DialectDataType.GetSqlDataType",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataType.GetSqlDataType",
+      "AvailabilityId": "metadata.a01.dialect.getSqlDataType"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataTypes.GetSqlDataType``1(Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DialectDataTypes",
+      "MethodName": "GetSqlDataType",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlType`1<!!0>",
+      "OperationId": "metadata.a01.dialect.getSqlDataType",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DialectDataTypes.GetSqlDataType",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataTypes.GetSqlDataType",
+      "AvailabilityId": "metadata.a01.dialect.getSqlDataType"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataType`1.GetTypeName",
+      "DeclaringType": "Korda.Orm.DialectDataType`1",
+      "MethodName": "GetTypeName",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.a01.dialect.getTypeName",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DialectDataType.GetTypeName",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataType.GetTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getTypeName"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataTypes.GetTypeName``1(Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DialectDataTypes",
+      "MethodName": "GetTypeName",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.a01.dialect.getTypeName",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DialectDataTypes.GetTypeName",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataTypes.GetTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getTypeName"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DialectDataTypes.GetTypeName``1(Korda.Orm.SqlType{``0},Korda.Orm.SqlProfile)",
+      "DeclaringType": "Korda.Orm.DialectDataTypes",
+      "MethodName": "GetTypeName",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>",
+        "Korda.Orm.SqlProfile"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "metadata.a01.dialect.getTypeName",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DialectDataTypes.GetTypeName",
+      "ResultRuleId": "metadata.dialect-type",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DialectDataTypes.GetTypeName",
+      "AvailabilityId": "metadata.a01.dialect.getTypeName"
     }
   ]
 }

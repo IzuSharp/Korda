@@ -90,7 +90,7 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
         return result;
     }
 
-    private static SqlTypeDescriptor? Descriptor(IOperation input, KnownMethodMatcher matcher,
+    internal static SqlTypeDescriptor? Descriptor(IOperation input, KnownMethodMatcher matcher,
         ImmutableArray<MethodBinding>.Builder bindings, out string? diagnostic)
     {
         diagnostic = null;

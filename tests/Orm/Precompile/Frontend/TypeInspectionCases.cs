@@ -39,6 +39,22 @@ internal static class TypeInspectionCases
         Add(Sql.Literal(SqlXml.Type.IsXml()));
         Add(Sql.Literal(AdvancedTypeCatalog.Json.IsJson()));
         Add(Sql.Literal(AdvancedTypeCatalog.Jsonb.IsJson()));
+        Add(Sql.Literal(SqlTypes.Text.Length(9).GetTypeName(), SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Text.Length(9).GetDdlTypeName(), SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Decimal.Precision(12, 4).GetCastTypeName(), SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Int32.GetTypeName(PostgreSqlProfile.Create()), SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Int32.GetDdlTypeName(SqliteProfile.Create()), SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Int32.GetCastTypeName(MySqlProfile.Create(0)), SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Text.GetDataType(MariaDbProfile.Create(0)).GetTypeName(), SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Decimal.Precision(9, 3).GetDataType(PostgreSqlProfile.Create()).GetDdlTypeName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(91).GetDataType(SqliteProfile.Create()).GetCastTypeName(), SqlTypes.Text));
+        Add(Sql.Literal((int)SqlTypes.Int32.GetDataType(PostgreSqlProfile.Create()).GetDialect()));
+        Add(Sql.Literal((int)SqlTypes.Int32.GetDataType(SqliteProfile.Create()).GetDialect()));
+        Add(Sql.Literal(SqlTypes.Int32.GetDialect() is null));
+        Add(Sql.Literal(SqlTypes.TupleId.GetDialect() is not null));
+        Add(Sql.Literal(SqlTypes.Int32.GetSqlDataType()!.GetTypeName(), SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.TupleId.GetSqlDataType() is null));
+        Add(Sql.Literal(SqlTypes.Text.GetDataType(PostgreSqlProfile.Create()).GetSqlDataType()!.GetTypeName(), SqlTypes.Text));
         Add(Sql.Literal(SqlTypes.Text.HasLength()));
         Add(Sql.Literal(SqlTypes.Int32.HasLength()));
         Add(Sql.Literal(SqlTypes.Time.HasPrecision()));
@@ -102,6 +118,9 @@ internal static class TypeInspectionCases
             object Invalid(OrmSession s) => Sql.Select(Sql.Literal(SqlTypes.Text.Length(0).LengthDefined())).First(s);
             object Unknown(OrmSession s, SqlType<int> custom) => Sql.Select(Sql.Literal(custom.IsInteger())).First(s);
             object WrongKind(OrmSession s) => Sql.Select(Sql.Literal(SqlTypes.Int32.Length(2).Length())).First(s);
+            object ForeignFamily(OrmSession s) => Sql.Select(Sql.Literal(SqlTypes.TupleId.GetTypeName(SqliteProfile.Create()), SqlTypes.Text)).First(s);
+            object UnknownFamily(OrmSession s, SqlProfile profile) => Sql.Select(Sql.Literal(SqlTypes.Int32.GetDdlTypeName(profile), SqlTypes.Text)).First(s);
+            object DynamicField(OrmSession s, int x) => Sql.Select(Sql.Literal(Sql.Value(x).GetDataType(PostgreSqlProfile.Create()).GetTypeName(), SqlTypes.Text)).First(s);
             object DynamicFacet(OrmSession s, int size) => Sql.Select(Sql.Literal(SqlTypes.Text.Length(size).Length())).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
@@ -113,7 +132,7 @@ internal static class TypeInspectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 4 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004"]))
+        if (sites.Length != cases.Count + 7 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC004"]))
             throw new InvalidOperationException("Unexpected type inspection diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         foreach (var (site, test) in sites.Zip(cases))
         {
