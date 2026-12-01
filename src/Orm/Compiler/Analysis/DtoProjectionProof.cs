@@ -54,7 +54,11 @@ internal static class DtoProjectionProof
                     ? itemType : carrier;
                 if (nested.Kind is not ("Collection" or "RequiredRow") || nested.ElementIdentity != PortableTypeIdentity.FromSymbol(element))
                     return null;
-                if (!FixedRowComparison.PositionalAggregate(field.TargetMethod))
+                if (RowMappingProof.Matches(field.TargetMethod))
+                {
+                    if (!RowMappingProof.Prove(field, nested, matcher, out reason)) return null;
+                }
+                else if (!FixedRowComparison.PositionalAggregate(field.TargetMethod))
                 {
                     if (NestedProject(field, nested, matcher, out reason) is not { } child) return null;
                     projects.Add(child);

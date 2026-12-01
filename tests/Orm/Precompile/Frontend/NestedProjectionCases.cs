@@ -14,20 +14,26 @@ internal static class NestedProjectionCases
     {
         VerifyDeclared(basis, profiles);
         var source = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; using System.Collections.Immutable;\n");
-        var queries = new List<string>();
+        var queries = new List<(string Expression, int Degree)>();
         for (int degree = 1; degree <= 22; degree++)
         {
             string row = "Row<" + string.Join(", ", Enumerable.Repeat("int", degree)) + ">";
             source.AppendLine($"public sealed record Batch{degree}([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<{row}> Items);");
             // Named arguments evaluate from right to left here, while the SQL row retains its declared field order.
             var fields = string.Join(", ", Enumerable.Range(1, degree).Reverse().Select(i => $"f{i}: Sql.Value(values[{i - 1}])"));
+            source.AppendLine($"public sealed record Closed{degree}([property: DbNested(ResultMemberKind.RequiredRow)] {row} Item);");
             foreach (var aggregate in new[] { "MultisetAgg", "MultisetAggDistinct" })
-                queries.Add($"Sql.Select(Sql.Project<Batch{degree}>(Sql.{aggregate}({fields}).As(\"Items\")))");
+                queries.Add(($"Sql.Select(Sql.Project<Batch{degree}>(Sql.{aggregate}({fields}).As(\"Items\")))", degree));
+            string mapping = $"new SqlRowMapping<{row},{row}>(ClrTypeIdentity.FromRuntime(typeof({row})).CanonicalName)";
+            queries.Add(($"Sql.Select(Sql.Project<Closed{degree}>(Sql.Row({fields}).Mapping({mapping}).As(\"Item\")))", degree));
+            if (degree == 2)
+                queries.Add(($"Sql.Select(Sql.Project<Closed2>(Sql.Row(new IField[] {{Sql.Value(values[0]),Sql.Value(values[1])}})" +
+                    $".Mapping(new SqlRowMapping<DynamicRecord,{row}>(ClrTypeIdentity.FromRuntime(typeof({row})).CanonicalName)).As(\"Item\")))", degree));
         }
         source.AppendLine("public static class NestedCases {");
         for (int i = 0; i < queries.Count; i++)
         {
-            string query = queries[i];
+            string query = queries[i].Expression;
             source.AppendLine($"public static object Read{i}(int[] values, OrmSession s) => {query}.Single(s);");
             source.AppendLine($"public static (TemplateId, string, ResultShape, ImmutableArray<ParameterOccurrence>) Make{i}(int[] values, SqlProfile p) {{");
             source.AppendLine($"var t = SqlRenderer.Render({query}, p); return (t.Id, t.Sql, t.Result, t.Parameters); }}");
@@ -61,7 +67,7 @@ internal static class NestedProjectionCases
                     catch (KordaOrmException failure)
                     {
                         if (sites[i].Plan is not null || sites[i].Diagnostic?.Message != failure.Message)
-                            throw new InvalidOperationException($"Nested degree {i / 2 + 1}/{profile.Name} changed {failure.Message}.");
+                            throw new InvalidOperationException($"Nested degree {queries[i].Degree}/{profile.Name} changed {failure.Message}.");
                         continue;
                     }
                     var plan = sites[i].Plan ?? throw new InvalidOperationException($"{profile.Name}/{queries[i]}: {sites[i].Diagnostic}");
@@ -72,10 +78,10 @@ internal static class NestedProjectionCases
                         !actual.Result!.Columns.SequenceEqual(expected.result.Columns) ||
                         nested.Id != expectedNested.Id || nested.MappingId != expectedNested.MappingId || nested.Budget != expectedNested.Budget ||
                         !nested.RowColumns.SequenceEqual(expectedNested.RowColumns) || !nested.RowMembers.SequenceEqual(expectedNested.RowMembers) ||
-                        !nested.JsonMembers.SequenceEqual(expectedNested.JsonMembers) || nested.RowColumns.Length != i / 2 + 1 ||
+                        !nested.JsonMembers.SequenceEqual(expectedNested.JsonMembers) || nested.RowColumns.Length != queries[i].Degree ||
                         !plan.BindingBoundaries.Single().Layouts[new(0, profile.Name)].OccurrenceTokenMap.Select(t => (long)t.SourceId)
                             .SequenceEqual(expected.parameters.Select(p => p.Slot.Value - firstSlot)))
-                        throw new InvalidOperationException($"Nested degree {i / 2 + 1}/{profile.Name} changed the ordinary typed layout or capture order.");
+                        throw new InvalidOperationException($"Nested degree {queries[i].Degree}/{profile.Name} changed the ordinary typed layout or capture order.");
                 }
             }
         }
@@ -102,6 +108,12 @@ internal static class NestedProjectionCases
                     Sql.Project<Child>(Sql.One().As("Number"), Sql.Literal("x").As("Name")), budget: budget).As("Items"))).Single(s);
                 Single Unknown(string id, OrmSession s) => Sql.Select(Sql.Project<Single>(Sql.RowAsField(
                     Sql.Project<Child>(Sql.One().As("Number"), Sql.Literal("x").As("Name")), mappingId: id).As("Child"))).Single(s);
+                Single WrongType(OrmSession s) => Sql.Select(Sql.Project<Single>(Sql.Row(Sql.One().As("Number"), Sql.Literal("x").As("Name"))
+                    .Mapping(new SqlRowMapping<Row<int,string>,Child>(ClrTypeIdentity.FromRuntime(typeof(string)).CanonicalName)).As("Child"))).Single(s);
+                Single WrongId(OrmSession s) => Sql.Select(Sql.Project<Single>(Sql.Row(Sql.One().As("Number"), Sql.Literal("x").As("Name"))
+                    .Mapping(new SqlRowMapping<Row<int,string>,Child>("custom")).As("Child"))).Single(s);
+                Single UnknownMapping(SqlRowMapping<Row<int,string>,Child> mapping, OrmSession s) => Sql.Select(Sql.Project<Single>(
+                    Sql.Row(Sql.One().As("Number"), Sql.Literal("x").As("Name")).Mapping(mapping).As("Child"))).Single(s);
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -110,8 +122,8 @@ internal static class NestedProjectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 7 || sites.Skip(2).Take(2).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
-            sites.Skip(4).Any(site => site.Diagnostic?.Code != "ORMPC004"))
+        if (sites.Length != 10 || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
+            sites.Skip(4).Take(3).Append(sites[^1]).Any(site => site.Diagnostic?.Code != "ORMPC004"))
             throw new InvalidOperationException("A wrong nested mapping or unproved argument lost its source diagnostic.");
         for (int i = 0; i < 2; i++)
         {

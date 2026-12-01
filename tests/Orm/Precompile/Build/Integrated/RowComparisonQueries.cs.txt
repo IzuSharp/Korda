@@ -82,6 +82,15 @@ internal static class CompiledRows
         Sql.Select(Sql.Project<DistinctResultSet>(Sql.MultisetAggDistinct(Sql.Project<Row<int, int>>(
             Sql.Literal(7), Sql.Literal(3))).As("Items"))).Single(open());
 
+    internal static NestedResult FixedMapping(Func<long> id, Func<string> name, Func<OrmSession> open) =>
+        Sql.Select(Sql.Project<NestedResult>(Sql.Row(f2: Sql.Value(name(), SqlTypes.Text).As("Name"), f1: Sql.Value(id()).As("Id"))
+            .Mapping(new SqlRowMapping<Row<long, string>, NestedItem>(ClrTypeIdentity.FromRuntime(typeof(NestedItem)).CanonicalName)).As("Item"))).Single(open());
+
+    internal static NestedResult VariableMapping(Func<long> id, Func<string> name, Func<OrmSession> open) =>
+        Sql.Select(Sql.Project<NestedResult>(ExtendedRowOperations.Mapping(
+            mapping: new SqlRowMapping<DynamicRecord, NestedItem>(ClrTypeIdentity.FromRuntime(typeof(NestedItem)).CanonicalName),
+            left: Sql.Row(new IField[] { Sql.Value(id()).As("Id"), Sql.Value(name(), SqlTypes.Text).As("Name") })).As("Item"))).Single(open());
+
     internal static MappedSample MappedFields(Func<string> text, Func<int> number, Func<OrmSession> session) =>
         Sql.Select(Sql.Project<MappedSample>(new IField[] {
             Sql.Value(text(), SqlTypes.Text).As("Label"), Sql.Value(number()).As("Id") })).Single(session());

@@ -64,6 +64,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id == "row.static-mapping" && RowMappingProof.Matches(call.TargetMethod))
+            return Composite(call, binding, null, 2, false, parentGroup);
         if (id is "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" && DtoProjectionProof.DeclaredNested(call.TargetMethod))
             return Composite(call, binding, null, 3, false, parentGroup);
         if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && FixedRowComparison.PositionalAggregate(call.TargetMethod))
@@ -202,6 +204,14 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
+            if (binding.OperationId == "row.static-mapping" && parameter.Ordinal == 1)
+            {
+                if (RowMappingProof.Identity(call, out var diagnostic) is not { } mapping)
+                    return Reject(argument.Value, diagnostic, "A row mapping requires its generated closed target identity.");
+                structural = mapping;
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if (DtoProjectionProof.DeclaredNested(call.TargetMethod) && parameter.Ordinal is 1 or 2)
             {
                 if (argument.Value.ConstantValue is not { HasValue: true, Value: null })
@@ -306,7 +316,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
             int group = nextGroup;
-            var child = Build(argument.Value, id);
+            var child = binding.OperationId == "row.constructor" ? ProjectedField(argument.Value, id) : Build(argument.Value, id);
             if (child is null) return null;
             children[parameter.Ordinal + receiverCount] = child;
             bool nested = nextGroup != group;

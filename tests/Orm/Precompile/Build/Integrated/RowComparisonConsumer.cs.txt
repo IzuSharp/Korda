@@ -387,10 +387,13 @@ internal static class RowComparisonConsumer
         var single = original ? OriginalRows.NestedSingle(ReadId, ReadName, Open) : CompiledRows.NestedSingle(ReadId, ReadName, Open);
         var list = original ? OriginalRows.NestedList(ReadId, ReadName, Open) : CompiledRows.NestedList(ReadId, ReadName, Open);
         var unique = original ? OriginalRows.NestedDistinct(Open) : CompiledRows.NestedDistinct(Open);
+        var fixedMapping = original ? OriginalRows.FixedMapping(ReadId, ReadName, Open) : CompiledRows.FixedMapping(ReadId, ReadName, Open);
+        var variableMapping = original ? OriginalRows.VariableMapping(ReadId, ReadName, Open) : CompiledRows.VariableMapping(ReadId, ReadName, Open);
         long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
         if (single.Item != new NestedItem(53, "child") || list.Items is not [{ Id: 53, Name: "child" }] ||
-            unique.Items is not [{ Value1: 7, Value2: 3 }] || slots != (!original && hit ? 0 : 4) ||
-            !trace.SequenceEqual(["name", "id", "session", "id", "name", "session", "session"]))
+            unique.Items is not [{ Value1: 7, Value2: 3 }] || fixedMapping.Item != single.Item || variableMapping.Item != single.Item ||
+            slots != (!original && hit ? 0 : 8) || !trace.SequenceEqual(["name", "id", "session", "id", "name", "session",
+                "session", "name", "id", "session", "id", "name", "session"]))
             throw new Exception($"Declared nested row, collection or distinct mapping changed bound values or evaluation order ({slots}).");
     }
 
