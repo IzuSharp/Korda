@@ -143,6 +143,13 @@ internal static class CompiledRows
             .OrderBy(data.Column("id", SqlTypes.Int32).Desc()).First(session);
     }
 
+    internal static int CapturedWindow(Func<string, int> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.Lag(fallback: read("fallback"), value: Sql.Value(read("value")), offset: read("offset"))
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))).First(open());
+
+    internal static int? NullableWindow(Func<int?> read, OrmSession session) =>
+        Sql.Select(Sql.Lead(Sql.Value((int?)8), 1, read()).Over(Sql.Window().OrderBy(Sql.One().Asc()))).First(session);
+
     internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>
         Korda.Orm.Compilation.CompiledSqlReplay.Limit(Sql.Select(Sql.One()), in count).FirstOrDefault(open());
 

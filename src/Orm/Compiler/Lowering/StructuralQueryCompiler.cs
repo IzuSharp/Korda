@@ -10,6 +10,9 @@ internal static class StructuralQueryCompiler
 {
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher)
     {
+        if (source.DescendantsAndSelf().OfType<IInvocationOperation>().Any(call =>
+                call.TargetMethod.ContainingType.Name == nameof(Sql) && matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.captured"))
+            return false;
         if (binding.ResultRuleId == "window.closed") return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&
             Unwrap(projection.Value) is IInvocationOperation window &&

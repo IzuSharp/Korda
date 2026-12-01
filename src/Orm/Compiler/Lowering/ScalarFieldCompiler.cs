@@ -238,7 +238,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private TResult VisitField<TResult>(ScalarExpressionPlan operand, ScalarValueType type, IFieldReader<TResult> reader)
     {
-        TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField) => reader.Read(makeField(operand));
+        TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField) => reader.Read(
+            operand.ConstantValue is WindowValueCall ? (Field<T>)ValueWindow(operand) : makeField(operand));
         return type.Member switch
         {
             nameof(AdvancedTypeCatalog.Cidr) => Project<System.Net.IPNetwork>(e => Declared(e, AdvancedTypeCatalog.Cidr)),

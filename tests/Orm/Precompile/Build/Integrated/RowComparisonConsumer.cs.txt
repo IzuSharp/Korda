@@ -94,6 +94,27 @@ internal static class RowComparisonConsumer
             long rowNumber = original ? OriginalRows.WindowRank(session) : CompiledRows.WindowRank(session);
             if (firstId != 21 || previousId != 21 || rowNumber != 2)
                 throw new Exception($"Window frame, preceding value or named ordering changed: {firstId}, {previousId}, {rowNumber}.");
+            var windowTrace = new List<string>();
+            int WindowArgument(string name) { windowTrace.Add(name); return name switch { "value" => 13, "offset" => 1, _ => 77 }; }
+            OrmSession WindowSession() { windowTrace.Add("session"); return session; }
+            long beforeWindow = Sql.Param("before window", SqlTypes.Int32).Id.Value;
+            int lagged = original ? OriginalRows.CapturedWindow(WindowArgument, WindowSession) : CompiledRows.CapturedWindow(WindowArgument, WindowSession);
+            if (lagged != 77 || !windowTrace.SequenceEqual(["fallback", "value", "offset", "session"]) ||
+                Sql.Param("after window", SqlTypes.Int32).Id.Value - beforeWindow - 1 != (!original && hit ? 0 : 3))
+                throw new Exception("Window argument order, frozen slot count or fallback changed.");
+            int windowCalls = 0;
+            int? NullDefault() { windowCalls++; return null; }
+            int? missing = original ? OriginalRows.NullableWindow(NullDefault, session) : CompiledRows.NullableWindow(NullDefault, session);
+            if (missing.HasValue || windowCalls != 1) throw new Exception("The nullable window fallback changed.");
+            windowTrace.Clear();
+            int ThrowInOffset(string name) { windowTrace.Add(name); return name == "offset" ? throw new FormatException("original offset") : 3; }
+            try
+            {
+                _ = original ? OriginalRows.CapturedWindow(ThrowInOffset, WindowSession) : CompiledRows.CapturedWindow(ThrowInOffset, WindowSession);
+                throw new Exception("Window offset exception was lost.");
+            }
+            catch (FormatException e) when (e.Message == "original offset") { }
+            if (!windowTrace.SequenceEqual(["fallback", "value", "offset"])) throw new Exception("Window evaluation crossed the thrown offset.");
             if (db is Microsoft.Data.Sqlite.SqliteConnection && hit) CheckExplicitPages(session, original);
             foreach (int key in new[] { 3, 5, 7 })
             {

@@ -14,23 +14,22 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static partial class WindowQueryCases
 {
-    private sealed record Expected(TemplateId Id, string Sql, ResultShape Shape, ImmutableArray<string> Rules);
+    private sealed record Expected(TemplateId Id, string Sql, ResultShape Shape, ImmutableArray<string> Rules, ImmutableArray<ParameterOccurrence> Parameters);
     private sealed record Fixture(string Expression, Func<SqlProfile, Expected> Ordinary);
 
     private static Fixture Case<T>(Func<Query<T>> query, [CallerArgumentExpression(nameof(query))] string source = "") =>
         new(source[(source.IndexOf("=>", StringComparison.Ordinal) + 2)..].Trim(), profile =>
         {
             var template = SqlRenderer.Render(query(), profile);
-            if (!template.Parameters.IsEmpty) throw new InvalidDataException("Unexpected parameter in a closed window.");
-            return new(template.Id, template.Sql, template.Result, template.AppliedRuleIds);
+            return new(template.Id, template.Sql, template.Result, template.AppliedRuleIds, template.Parameters);
         });
 
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyBoundaries(basis, profiles);
         var catalog = MethodBindingCatalog.Core;
-        var uncovered = catalog.Bindings.Where(b => b.ResultRuleId == "window.closed").Select(b => b.DocumentationId).ToHashSet();
-        foreach (var batch in Fixtures().Chunk(18))
+        var uncovered = catalog.Bindings.Where(b => b.ResultRuleId is "window.closed" or "window.captured").Select(b => b.DocumentationId).ToHashSet();
+        foreach (var batch in Fixtures().Concat(CapturedFixtures()).Chunk(18))
         {
             var methods = batch.Select((f, i) => $"object? Site{i}(OrmSession session) => {f.Expression}.FirstOrDefault(session);");
             var source = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class Windows {" +
@@ -58,7 +57,8 @@ internal static partial class WindowQueryCases
                         continue;
                     }
                     if (site.Plan is not { } plan || !plan.Variants.Single().Templates.TryGetValue(profile.Name, out var actual) ||
-                        actual.TemplateId != expected.Id || actual.Sql != expected.Sql || !actual.Parameters.IsEmpty ||
+                        actual.TemplateId != expected.Id || actual.Sql != expected.Sql ||
+                        !Occurrences(actual.Parameters).SequenceEqual(Occurrences(expected.Parameters)) ||
                         !actual.AppliedRuleIds.SequenceEqual(expected.Rules) || actual.Result is null ||
                         !actual.Result.Columns.SequenceEqual(expected.Shape.Columns) || !actual.Result.Members.SequenceEqual(expected.Shape.Members))
                         throw new InvalidDataException($"{profile.Name} {fixture.Expression}: {site.Diagnostic}");
@@ -77,6 +77,13 @@ internal static partial class WindowQueryCases
             RewriteVerifier.Apply(compilation, edits);
         }
         if (uncovered.Count != 0) throw new InvalidDataException("Missing positive window signatures: " + string.Join(", ", uncovered.Order()));
+    }
+
+    private static IEnumerable<(string Name, int Ordinal, SqlTypeDescriptor Type, long Source)> Occurrences(ImmutableArray<ParameterOccurrence> values)
+    {
+        if (values.IsEmpty) yield break;
+        long first = values.Min(p => p.Slot.Value);
+        foreach (var occurrence in values) yield return (occurrence.Name, occurrence.Ordinal, occurrence.Type, occurrence.Slot.Value - first);
     }
 
     private static void VerifyBoundaries(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)

@@ -31,7 +31,7 @@ internal sealed partial class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is ScopedTableRowQuery or ConstantPreference || node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is ScopedTableRowQuery or ConstantPreference or WindowValueCall || node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarModelSlot.Replacement(node.Binding) is not null || ScalarModelSlot.Operand(node.Binding) is not null ||
         node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
@@ -197,6 +197,7 @@ internal sealed partial class ScalarExpressionEmitter
         }
         else edits.Add(new(syntax.Expression.Span, owner + "." + function));
 
+        if (node.ConstantValue is WindowValueCall window) return EmitValueWindow(node, window, type, function);
         if (node.ConstantValue is ConstantPreference preference) return EmitPreference(node, preference, type, function);
         if (node.ConstantValue is FrozenPageToken) return EmitFrozenPage(node, type, function);
         if (node.ConstantValue is PageCountPair pair) return EmitPagePair(node, pair, type, function);

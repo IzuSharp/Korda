@@ -38,6 +38,11 @@ internal static partial class StructuralWindowOperations
         if (args is [WindowSpec spec, ..]) return Specification(name, spec, args, at);
         return args.FirstOrDefault() switch
         {
+            Field<short> field => OnField(name, field, args, at),
+            Field<short?> field => OnField(name, field, args, at),
+            Field<float> field => OnField(name, field, args, at),
+            Field<float?> field => OnField(name, field, args, at),
+            Field<decimal> field => OnField(name, field, args, at),
             Field<int> field => OnField(name, field, args, at),
             Field<int?> field => OnField(name, field, args, at),
             Field<long> field => OnField(name, field, args, at),

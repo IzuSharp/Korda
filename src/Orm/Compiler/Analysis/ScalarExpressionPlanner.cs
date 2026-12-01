@@ -76,6 +76,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup);
             return new(binding, call, (ConditionOperator)value, null, [], []);
         }
+        if (binding.ResultRuleId == "window.captured" || binding.ResultRuleId == "window.closed" && call.TargetMethod.Name == "Over")
+            return BuildValueWindow(call, binding, parentGroup);
         if (ScalarModelSlot.Operand(binding) is not null)
             return Composite(call, binding, field, 1, false, parentGroup, scalarOperands: true);
         if (id is "model.a00.field-operand.typed" or "declared.condition") return Witness(call, binding, parentGroup);
