@@ -55,6 +55,31 @@ internal static class TypeInspectionCases
         Add(Sql.Literal(SqlTypes.Int32.GetSqlDataType()!.GetTypeName(), SqlTypes.Text));
         Add(Sql.Literal(SqlTypes.TupleId.GetSqlDataType() is null));
         Add(Sql.Literal(SqlTypes.Text.GetDataType(PostgreSqlProfile.Create()).GetSqlDataType()!.GetTypeName(), SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Int32.Array().Type.IsArray()));
+        Add(Sql.Literal(SqlTypes.Int32.Array().Element.IsInteger()));
+        Add(Sql.Literal(SqlTypes.Int32.Array().GetArrayComponentType().Name, SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Text.Length(8).Array().GetArrayComponentDataType().Length()));
+        Add(Sql.Literal(SqlTypes.Int32.Array().GetArrayBaseDataType().Id.Value, SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Int32.Array().GetArrayBaseType().Name, SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Int32.GetArrayBaseType().Name, SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Decimal.GetArrayType().Name, SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Decimal.GetArrayBaseDataType().Id.Value, SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Decimal.GetFromType().Name, SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Text.GetToType().Name, SqlTypes.Text));
+        Add(Sql.Literal(SqlTypes.Boolean.GetCarrierType().Name, SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(87).GetCarrierType().Name, SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(12).GetDataType().IsInteger()));
+        Add(Sql.Literal(Sql.GetDataType(Sql.Literal(12)).IsInteger()));
+        Add(Sql.Literal(Sql.GetDataType<string>().Nullable()));
+        Add(Sql.Literal(SqlTypes.Int32.GetRecordType() is null));
+        Add(Sql.Literal(SqlTypes.Int32.GetSqlTypeCode()));
+        Add(Sql.Literal(SqlTypes.Decimal.GetSqlTypeCode(MariaDbProfile.Create(0))));
+        Add(Sql.Literal(SqlTypes.Int32.AsNullable().Nullable()));
+        Add(Sql.Literal(SqlTypes.NullableInt32.AsNotNull().Nullable()));
+        Add(Sql.Literal(SqlTypes.Text.AsNullableReference().Nullable()));
+        Add(Sql.Literal(SqlTypes.NullableText.AsNotNullReference().Nullable()));
+        Add(Sql.Literal(SqlTypes.Int32.WithNullable(true, SqlTypes.NullableInt32).Nullable()));
+        Add(Sql.Literal(SqlTypes.NullableInt32.WithNullability(SqlNullability.NonNull, SqlTypes.Int32).Nullable()));
         Add(Sql.Literal(SqlTypes.Text.HasLength()));
         Add(Sql.Literal(SqlTypes.Int32.HasLength()));
         Add(Sql.Literal(SqlTypes.Time.HasPrecision()));
@@ -121,6 +146,8 @@ internal static class TypeInspectionCases
             object ForeignFamily(OrmSession s) => Sql.Select(Sql.Literal(SqlTypes.TupleId.GetTypeName(SqliteProfile.Create()), SqlTypes.Text)).First(s);
             object UnknownFamily(OrmSession s, SqlProfile profile) => Sql.Select(Sql.Literal(SqlTypes.Int32.GetDdlTypeName(profile), SqlTypes.Text)).First(s);
             object DynamicField(OrmSession s, int x) => Sql.Select(Sql.Literal(Sql.Value(x).GetDataType(PostgreSqlProfile.Create()).GetTypeName(), SqlTypes.Text)).First(s);
+            object Contradictory(OrmSession s) => Sql.Select(Sql.Literal(SqlTypes.Int32.WithNullable(false, SqlTypes.NullableInt32).Nullable())).First(s);
+            object DynamicKind(OrmSession s, bool flag) => Sql.Select(Sql.Literal(SqlTypes.Int32.WithNullable(flag, SqlTypes.NullableInt32).Nullable())).First(s);
             object DynamicFacet(OrmSession s, int size) => Sql.Select(Sql.Literal(SqlTypes.Text.Length(size).Length())).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
@@ -132,7 +159,7 @@ internal static class TypeInspectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 7 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC004"]))
+        if (sites.Length != cases.Count + 9 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004"]))
             throw new InvalidOperationException("Unexpected type inspection diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         foreach (var (site, test) in sites.Zip(cases))
         {

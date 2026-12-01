@@ -97,7 +97,7 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
         if (input is IPropertyReferenceOperation { Instance: null } property)
         {
             var member = property.Property;
-            return (member.ContainingAssembly.Name, member.ContainingType.ToDisplayString(), member.Name) switch
+            SqlTypeDescriptor? known = (member.ContainingAssembly.Name, member.ContainingType.ToDisplayString(), member.Name) switch
             {
                 ("Korda.Orm.Types", "Korda.Orm.SqlTypes", var name) => BuiltIn(name),
                 ("Korda.Orm.Language", "Korda.Orm.SqlXml", nameof(SqlXml.Type)) => SqlXml.Type.Descriptor,
@@ -105,7 +105,12 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
                 ("Korda.Orm.AdvancedTypes", "Korda.Orm.AdvancedTypeCatalog", nameof(AdvancedTypeCatalog.Jsonb)) => AdvancedTypeCatalog.Jsonb.Descriptor,
                 _ => null
             };
+            if (known is not null) return known;
         }
+        if (input is IInvocationOperation derived &&
+            matcher.Match(derived.TargetMethod).Binding is { ResultRuleId: "metadata.logical-type" or "metadata.dialect-type" } ||
+            input is IPropertyReferenceOperation { Instance: not null, Property.ContainingType.Name: "SqlArrayType" })
+            return NameInspectionLiteral.DerivedDescriptor(input, matcher, bindings, out diagnostic);
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.type-inspection" } facet ||
             call.Arguments.Length is < 2 or > 3) return null;
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();

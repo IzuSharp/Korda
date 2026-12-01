@@ -27,9 +27,7 @@ internal static partial class NameInspectionLiteral
                 descriptor = ClosedIntegerField(args[0], matcher, bindings, allowAlias: true).TypeDescriptor;
             else
             {
-                var known = TypeInspectionLiteral.Descriptor(args[0], matcher, bindings, out var diagnostic);
-                if (diagnostic == "ORMPC008") throw new ArgumentException("Invalid closed SQL descriptor.");
-                descriptor = known ?? Declaration(args[0], matcher, bindings) as SqlTypeDescriptor ?? throw new UnprovenOperand();
+                descriptor = ClosedDescriptor(args[0], matcher, bindings);
             }
             if (args.Length == 2)
             {

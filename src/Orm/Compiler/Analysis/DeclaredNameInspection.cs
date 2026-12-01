@@ -51,6 +51,8 @@ internal static partial class NameInspectionLiteral
             bindings.Add(binding);
             return name.Parts();
         }
+        if (binding.ResultRuleId == "metadata.logical-type" && call is not null)
+            return InspectLogicalType(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.dialect-type" && call is not null)
             return InspectDialectType(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.column-declaration" && call is not null)

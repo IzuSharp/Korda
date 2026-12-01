@@ -28,6 +28,12 @@ internal static partial class NameInspectionLiteral
             Declaration(read.ArrayReference, matcher, bindings) is Type[] types)
             return (uint)ordinal < (uint)types.Length ? types[ordinal] : throw new UnprovenOperand();
         if (operand is not IPropertyReferenceOperation { Instance: { } owner } property) return null;
+        if (property.Property.ContainingAssembly.Name == "Korda.Orm.Language" &&
+            property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "Korda.Orm.SqlArrayType<TArray, T>" &&
+            Declaration(owner, matcher, bindings) is ClosedArray array)
+            return property.Property.Name switch { "Type" => array.Descriptor, "Element" => array.Element, _ => null };
+        if (property.Property.Name == nameof(SqlType<int>.Descriptor) && property.Property.ContainingAssembly.Name == "Korda.Orm.Types" &&
+            Declaration(owner, matcher, bindings) is SqlTypeDescriptor derived) return derived;
         if (property.Property.Name == nameof(Array.Length) && owner.Type is IArrayTypeSymbol &&
             Declaration(owner, matcher, bindings) is Type[] elements) return elements.Length;
         if (property.Property.Name is nameof(RowExpressionN.Degree) or nameof(RowExpressionN.Types) &&

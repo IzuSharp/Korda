@@ -12,21 +12,16 @@ internal static partial class NameInspectionLiteral
     internal static StructuralMetadataLiteral? Read(IOperation operand, KnownMethodMatcher matcher, out string? diagnostic)
     {
         diagnostic = null;
-        bool familyOrdinal = false;
         if (operand is IConversionOperation
             {
                 OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
                 Operand: IInvocationOperation quoted
-            } && quoted.TargetMethod.Name is nameof(NameOperations.Quoted) or nameof(CteModel.GetMaterialized) or nameof(DialectDataTypes.GetDialect))
-        {
-            familyOrdinal = quoted.TargetMethod.Name == nameof(DialectDataTypes.GetDialect);
+            } && quoted.TargetMethod.Name is nameof(NameOperations.Quoted) or nameof(CteModel.GetMaterialized))
             operand = quoted;
-        }
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
         {
             var declared = Declaration(operand, matcher, bindings);
-            if (familyOrdinal && declared is DatabaseFamily family) return new((int)family, bindings.ToImmutable());
             if (declared is string or int or bool) return new(declared, bindings.ToImmutable());
             if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier-inspection" } read)
                 return null;
