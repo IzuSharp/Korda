@@ -62,6 +62,10 @@ internal static class CompiledRows
                 Sql.Row(Sql.Value(3), Sql.Value<string>(read("first"))), Sql.Row(Sql.Value(3), Sql.Value<string>(read("second"))) },
             left: Sql.Row(Sql.Value(3), Sql.Value<string>(read("left"))))).FirstOrDefault(session());
 
+    internal static int CheckedSqlMembers(int value, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.One()).In(
+            checked((IEnumerable<RowExpression<int>>)new[] { Sql.Row(Sql.Value(value + 1)) }))).FirstOrDefault(session());
+
     internal static int EmptySqlMembers(Func<int> read, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(read())).NotIn(new RowExpression<int>[] { })).FirstOrDefault(session());
 

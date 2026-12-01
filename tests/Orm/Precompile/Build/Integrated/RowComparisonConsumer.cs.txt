@@ -366,6 +366,12 @@ internal static class RowComparisonConsumer
         var empty = new List<string>();
         int Value() { empty.Add("value"); return 7; }
         OrmSession Open() { empty.Add("session"); return session; }
+        try
+        {
+            _ = original ? OriginalRows.CheckedSqlMembers(int.MaxValue, Open) : CompiledRows.CheckedSqlMembers(int.MaxValue, Open);
+            throw new Exception("The SQL array lost its checked overflow context.");
+        }
+        catch (OverflowException) when (empty.Count == 0) { }
         int resultForEmpty = original ? OriginalRows.EmptySqlMembers(Value, Open) : CompiledRows.EmptySqlMembers(Value, Open);
         if (resultForEmpty != 1 || !empty.SequenceEqual(["value", "session"]))
             throw new Exception("An empty SQL array lost its receiver.");

@@ -309,7 +309,29 @@ internal sealed class ScalarExpressionEmitter
 
     private void RewriteRowList(IArgumentOperation argument, ImmutableArray<IOperation> elements, string function)
     {
+        bool expanded = argument.ArgumentKind == ArgumentKind.ParamArray;
         var source = RuntimeValuePlanner.SourceExpression(argument);
+        // Erase only the converted container type. Surrounding checked/unchecked expressions
+        // still govern the arithmetic in the original element expressions.
+        if (!expanded)
+        {
+            while (true)
+            {
+                if (source is ParenthesizedExpressionSyntax grouped) source = grouped.Expression;
+                else if (source is CheckedExpressionSyntax checkedContext) source = checkedContext.Expression;
+                else if (source is PostfixUnaryExpressionSyntax suppressed &&
+                    suppressed.RawKind == (int)Microsoft.CodeAnalysis.CSharp.SyntaxKind.SuppressNullableWarningExpression)
+                    source = suppressed.Operand;
+                else if (source is CastExpressionSyntax cast)
+                {
+                    edits.Add(new(TextSpan.FromBounds(cast.OpenParenToken.SpanStart, cast.CloseParenToken.Span.End), ""));
+                    source = cast.Expression;
+                }
+                else break;
+            }
+            if (source is not (ArrayCreationExpressionSyntax or ImplicitArrayCreationExpressionSyntax or CollectionExpressionSyntax))
+                throw RewriteVerifier.Invalid("The SQL row list has no array construction to rewrite.");
+        }
         if (elements.IsEmpty)
         {
             edits.Add(new(source.Span, function + "()"));
@@ -323,7 +345,6 @@ internal sealed class ScalarExpressionEmitter
         }
         var first = ElementSpan(elements[0]);
         var last = ElementSpan(elements[^1]);
-        bool expanded = argument.ArgumentKind == ArgumentKind.ParamArray;
         edits.Add(new(TextSpan.FromBounds(expanded ? first.Start : source.SpanStart, first.Start), function + "("));
         edits.Add(new(TextSpan.FromBounds(last.End, expanded ? last.End : source.Span.End), ")"));
     }
