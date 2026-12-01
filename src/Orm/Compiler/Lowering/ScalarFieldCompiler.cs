@@ -439,6 +439,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "model.a04.conditionoperations.xor.template": return ConditionOperand(operands[0]).Xor(Fragment(operands[1]));
             case "pg-type.range-contains": return PostgresRangeContains(expression);
             case "row.compare":
+            case "row.subquery-compare":
+            case "row.quantified":
             case "row.membership":
             case "row.null-test":
             case "row.range": return RowComparison(expression);
