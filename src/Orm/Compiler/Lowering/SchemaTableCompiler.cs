@@ -1,0 +1,88 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Metadata;
+using Korda.Orm.Generation.Model;
+using Korda.Orm.Schema;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal static class SchemaTableCompiler
+{
+    internal static (CompiledSchemaModel Model, SchemaTablePlan Table)? Resolve(IPropertyReferenceOperation table, ImmutableArray<CompiledSchemaModel> schemas)
+    {
+        if (schemas.IsDefaultOrEmpty || table.Property.Name != "Table" || table.Instance is not
+            IPropertyReferenceOperation { Instance: null, Property.IsStatic: true } owner) return null;
+        foreach (var schema in schemas)
+            if (schema.Members.TryGetValue(owner.Property, out var root) && schema.Members.TryGetValue(table.Property, out var id) && root == id)
+                return (schema, schema.Tables[id]);
+        return null;
+    }
+
+    internal static Table? Declare(SchemaTablePlan definition, SchemaColumnPlan? resultColumn, out IField? selected)
+    {
+        var relation = definition.Relation;
+        var columns = relation.Columns.ToDictionary(c => c.Id);
+        var keys = relation.Keys.OrderBy(k => k.Id.Value, StringComparer.Ordinal).Select(k => new TableKeyDefinition(
+            [.. k.Columns.Select(id => columns[id].Name)], k.Kind == SchemaKeyKind.Primary, k.Columns.All(id => !columns[id].Nullable)));
+        var name = new SqlName(relation.Name.Schema is { } qualifier ? [qualifier, relation.Name.Name] : [relation.Name.Name]);
+        var table = Table.Define(name, [.. keys]);
+        var declarations = new List<IField>();
+        selected = null;
+        foreach (var column in definition.Columns)
+        {
+            var field = DeclareColumn(table, column);
+            if (field is null) return null;
+            declarations.Add(field);
+            if (column == resultColumn) selected = field;
+        }
+        return table.WithColumns([.. declarations]);
+    }
+
+    private static IField? DeclareColumn(Table table, SchemaColumnPlan column)
+    {
+        // Only built-in, fully closed descriptors may be constructed in the host.
+        // A custom descriptor member can run application code, even for a sibling column.
+        if (column.SqlIdentity is not null || column.Codec is not null) return null;
+        var member = column.Member.Replace("global::", "", StringComparison.Ordinal);
+        return member switch
+        {
+            "Korda.Orm.SqlTypes.Int32" => Declare(SqlTypes.Int32, "int"),
+            "Korda.Orm.SqlTypes.NullableInt32" => Declare(SqlTypes.NullableInt32, "int"),
+            "Korda.Orm.SqlTypes.Int64" => Declare(SqlTypes.Int64, "long"),
+            "Korda.Orm.SqlTypes.NullableInt64" => Declare(SqlTypes.NullableInt64, "long"),
+            "Korda.Orm.SqlTypes.Boolean" => Declare(SqlTypes.Boolean, "bool"),
+            "Korda.Orm.SqlTypes.NullableBoolean" => Declare(SqlTypes.NullableBoolean, "bool"),
+            "Korda.Orm.SqlTypes.Float64" => Declare(SqlTypes.Float64, "double"),
+            "Korda.Orm.SqlTypes.NullableFloat64" => Declare(SqlTypes.NullableFloat64, "double"),
+            "Korda.Orm.SqlTypes.Text" => Declare(SqlTypes.Text, "string"),
+            "Korda.Orm.SqlTypes.NullableText" => Declare(SqlTypes.NullableText, "string"),
+            "Korda.Orm.SqlTypes.Decimal" => Declare(SqlTypes.Decimal, "decimal"),
+            "Korda.Orm.SqlTypes.NullableDecimal" => Declare(SqlTypes.NullableDecimal, "decimal"),
+            _ => null
+        };
+
+        IField? Declare<T>(SqlType<T> type, string keyword)
+        {
+            var clr = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
+            string suffix = column.Column.Nullable ? "?" : "";
+            string carrier = column.Carrier.Replace("global::", "", StringComparison.Ordinal);
+            if (carrier != clr.FullName + suffix && carrier != keyword + suffix) return null;
+            var descriptor = type.Descriptor;
+            var local = column.Column.Facets;
+            var inherited = column.TypeFacets;
+            var facets = descriptor.Id.Value switch
+            {
+                "text" => descriptor.Facets with { Length = local.Length ?? inherited.Length ?? descriptor.Facets.Length },
+                "decimal" => descriptor.Facets with
+                {
+                    Precision = local.FractionalSeconds ?? local.Precision ?? inherited.FractionalSeconds ?? inherited.Precision ?? descriptor.Facets.Precision,
+                    Scale = local.Scale ?? inherited.Scale ?? descriptor.Facets.Scale
+                },
+                _ => descriptor.Facets
+            };
+            return table.Column(column.Column.Name, SqlTypes.Define<T>(new SqlTypeDescriptor(descriptor.Id, typeof(T),
+                column.Column.Nullable ? SqlNullability.Nullable : SqlNullability.NonNull, facets), type));
+        }
+    }
+
+}

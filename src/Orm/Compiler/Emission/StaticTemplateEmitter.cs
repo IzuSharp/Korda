@@ -43,6 +43,16 @@ internal static class StaticTemplateEmitter
             $"{Number(facets.Scale)}, {element}, {Literal(facets.Domain)}))";
     }
 
+    internal static string Command(RenderedPlan template, string profileField)
+    {
+        if (template.Result is not null || !template.Parameters.IsEmpty || !template.ListParameters.IsEmpty)
+            throw RewriteVerifier.Invalid("The static command layout requires a parameterless nonquery.");
+        string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
+        string zeroRowsets = template.RequiresZeroRowsets ? "true" : "false";
+        return $"{Orm}SqlTemplates.FromCompiledCommand(new {Orm}TemplateId({Literal(template.TemplateId.Value)}), {Literal(template.Sql)}, " +
+            $"{profileField}, [], [], \"0.4.0\", {Orm}StatementSessionRequirement.{template.SessionRequirement}, [{rules}], {zeroRowsets})";
+    }
+
     internal static string Scalar(RenderedPlan template, string profileField, string resultType)
     {
         if (template.Result is not { Columns: [var column], Members: [var member] } ||

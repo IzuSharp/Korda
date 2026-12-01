@@ -10,11 +10,11 @@ internal sealed class ProfileLoweringException(string code, string message) : Ex
 
 internal static class ProfileLowering
 {
-    internal static ImmutableArray<(ProfileCandidate Candidate, RenderedTemplate<T> Template)> Render<T>(
-        ImmutableArray<ProfileCandidate> profiles, SqlProfile? known, Func<SqlProfile, RenderedTemplate<T>> render,
+    internal static ImmutableArray<(ProfileCandidate Candidate, TTemplate Template)> Render<TTemplate>(
+        ImmutableArray<ProfileCandidate> profiles, SqlProfile? known, Func<SqlProfile, TTemplate> render,
         ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token, string knownSource = "session")
     {
-        var accepted = ImmutableArray.CreateBuilder<(ProfileCandidate, RenderedTemplate<T>)>();
+        var accepted = ImmutableArray.CreateBuilder<(ProfileCandidate, TTemplate)>();
         foreach (var candidate in profiles)
         {
             token.ThrowIfCancellationRequested();
