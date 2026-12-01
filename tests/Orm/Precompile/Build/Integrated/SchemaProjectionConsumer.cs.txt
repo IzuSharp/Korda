@@ -25,7 +25,7 @@ internal static class Consumer
         using var db = new SqliteConnection("Data Source=:memory:");
         db.Open();
         using var create = db.CreateCommand();
-        create.CommandText = "CREATE TABLE Archive(Id INTEGER NOT NULL DEFAULT 19, Note TEXT); INSERT INTO Archive(Id) VALUES(4294967307); " +
+        create.CommandText = "CREATE TABLE Archive(Id INTEGER NOT NULL DEFAULT 19, Note TEXT, Tag TEXT NOT NULL DEFAULT 'coded'); INSERT INTO Archive(Id) VALUES(4294967307); " +
             "CREATE TABLE \"Trigger\"(Id INTEGER NOT NULL); INSERT INTO \"Trigger\" VALUES(117);";
         create.ExecuteNonQuery();
         foreach (int limit in new[] { 32766, 41 })
