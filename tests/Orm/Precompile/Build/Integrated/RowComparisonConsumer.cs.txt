@@ -90,7 +90,18 @@ internal static class RowComparisonConsumer
             CheckConvertedPages(session, original, hit);
             CheckFrozenPages(session, original, hit);
             int? firstId = original ? OriginalRows.WindowFirst(session) : CompiledRows.WindowFirst(session);
-            int previousId = original ? OriginalRows.WindowLag(session) : CompiledRows.WindowLag(session);
+            int? previousId = original ? OriginalRows.WindowPrevious(session) : CompiledRows.WindowPrevious(session);
+            if (db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    _ = original ? OriginalRows.WindowLag(session) : CompiledRows.WindowLag(session);
+                    throw new Exception("MariaDB unexpectedly accepted a navigation default.");
+                }
+                catch (KordaOrmException e) when (e.Operation == "window.default") { }
+            }
+            else if ((original ? OriginalRows.WindowLag(session) : CompiledRows.WindowLag(session)) != 21)
+                throw new Exception("The preceding window value changed.");
             long rowNumber = original ? OriginalRows.WindowRank(session) : CompiledRows.WindowRank(session);
             if (firstId != 21 || previousId != 21 || rowNumber != 2)
                 throw new Exception($"Window frame, preceding value or named ordering changed: {firstId}, {previousId}, {rowNumber}.");
@@ -98,14 +109,28 @@ internal static class RowComparisonConsumer
             int WindowArgument(string name) { windowTrace.Add(name); return name switch { "value" => 13, "offset" => 1, _ => 77 }; }
             OrmSession WindowSession() { windowTrace.Add("session"); return session; }
             long beforeWindow = Sql.Param("before window", SqlTypes.Int32).Id.Value;
-            int lagged = original ? OriginalRows.CapturedWindow(WindowArgument, WindowSession) : CompiledRows.CapturedWindow(WindowArgument, WindowSession);
-            if (lagged != 77 || !windowTrace.SequenceEqual(["fallback", "value", "offset", "session"]) ||
-                Sql.Param("after window", SqlTypes.Int32).Id.Value - beforeWindow - 1 != (!original && hit ? 0 : 3))
-                throw new Exception("Window argument order, frozen slot count or fallback changed.");
+            bool windowDefault = !db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase);
+            try
+            {
+                int lagged = original ? OriginalRows.CapturedWindow(WindowArgument, WindowSession) : CompiledRows.CapturedWindow(WindowArgument, WindowSession);
+                if (!windowDefault || lagged != 77) throw new Exception("Window fallback changed.");
+            }
+            catch (KordaOrmException e) when (!windowDefault && e.Operation == "window.default") { }
+            if (!windowTrace.SequenceEqual(["fallback", "value", "offset", "session"]) ||
+                Sql.Param("after window", SqlTypes.Int32).Id.Value - beforeWindow - 1 != (!original && hit && windowDefault ? 0 : 3))
+                throw new Exception("Window argument order or frozen slot count changed.");
             int windowCalls = 0;
+            int CurrentOffset() { windowCalls++; return 0; }
+            int? current = original ? OriginalRows.WindowOffset(CurrentOffset, session) : CompiledRows.WindowOffset(CurrentOffset, session);
+            if (current != 17 || windowCalls != 1) throw new Exception("The window offset was evaluated more than once or selected another row.");
             int? NullDefault() { windowCalls++; return null; }
-            int? missing = original ? OriginalRows.NullableWindow(NullDefault, session) : CompiledRows.NullableWindow(NullDefault, session);
-            if (missing.HasValue || windowCalls != 1) throw new Exception("The nullable window fallback changed.");
+            try
+            {
+                int? missing = original ? OriginalRows.NullableWindow(NullDefault, session) : CompiledRows.NullableWindow(NullDefault, session);
+                if (!windowDefault || missing.HasValue) throw new Exception("The nullable window fallback changed.");
+            }
+            catch (KordaOrmException e) when (!windowDefault && e.Operation == "window.default") { }
+            if (windowCalls != 2) throw new Exception("The nullable window default was evaluated more than once.");
             windowTrace.Clear();
             int ThrowInOffset(string name) { windowTrace.Add(name); return name == "offset" ? throw new FormatException("original offset") : 3; }
             try
