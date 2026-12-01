@@ -44,21 +44,28 @@ internal static class CompiledSiteEmitter
             !SymbolEqualityComparer.Default.Equals(read.Local, local.Local)))
             throw RewriteVerifier.Invalid("The query local does not match its proved terminal use.");
         if ((local?.Initializer ?? queryOperand) is not IInvocationOperation queryCall ||
-            queryCall.Syntax is not InvocationExpressionSyntax query || queryCall.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language")
+            queryCall.Syntax is not InvocationExpressionSyntax query || queryCall.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" ||
+            plan.Conditional is null && plan.Variants is not [{ VariantIndex: 0, SelectorPath.IsEmpty: true }])
             return false;
         var expression = plan.ScalarExpression;
         var choice = plan.Conditional;
-        if (choice is null && (expression is null || !ScalarExpressionEmitter.Supports(expression) ||
-            plan.Variants is not [{ VariantIndex: 0, SelectorPath.IsEmpty: true }])) return false;
-        bool filtered = expression?.Binding.OperationId == "select.where";
-        IOperation root = queryCall;
-        if (!filtered)
+        bool wholeQuery = plan.SchemaProjection is not null || expression?.Binding.OperationId == "select.where";
+        if (plan.SchemaProjection is { } schema)
         {
-            if (queryCall.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != SelectField ||
-                queryCall.Arguments is not [{ Value: var atom }]) return false;
-            root = atom;
+            if (schema.From.Syntax != query || !plan.Captures.IsEmpty) return false;
         }
-        if ((choice?.Source.Syntax ?? expression?.Invocation.Syntax) != root.Syntax) return false;
+        else
+        {
+            if (choice is null && (expression is null || !ScalarExpressionEmitter.Supports(expression))) return false;
+            IOperation root = queryCall;
+            if (!wholeQuery)
+            {
+                if (queryCall.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != SelectField ||
+                    queryCall.Arguments is not [{ Value: var atom }]) return false;
+                root = atom;
+            }
+            if ((choice?.Source.Syntax ?? expression?.Invocation.Syntax) != root.Syntax) return false;
+        }
         if (plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')) ||
             original.Span != plan.Site.SourceSpan || plan.ProfileCandidates.IsEmpty || boundary.TerminalSiteId != plan.Site.SiteId ||
             plan.Variants.Any(v => v.Templates.Count != plan.ProfileCandidates.Length) ||
@@ -87,24 +94,32 @@ internal static class CompiledSiteEmitter
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
-        var scalar = choice is null ? ScalarExpressionEmitter.Build(expression!, plan, plan.Variants[0], replay, qualified) :
-            ScalarExpressionEmitter.BuildConditional(choice, plan, replay, qualified);
+        string resultType = ScalarValueType.Find(terminal.RowType.SpecialType)!.Keyword;
+        IReadOnlyList<TextChange> edits;
+        string helpers, replayQuery;
+        if (plan.SchemaProjection is { } projection)
+            (edits, helpers, replayQuery) = SchemaProjectionEmitter.Build(projection, replay, qualified, resultType);
+        else
+        {
+            var scalar = choice is null ? ScalarExpressionEmitter.Build(expression!, plan, plan.Variants[0], replay, qualified) :
+                ScalarExpressionEmitter.BuildConditional(choice, plan, replay, qualified);
+            (edits, helpers, replayQuery) = (scalar.Edits, scalar.Helpers, scalar.Replay);
+        }
         LocalQueryReplacement? localReplacement = null;
         InvocationExpressionSyntax replacement;
         if (local is null)
-            replacement = QueryExpressionRewriter.Replace(original, qualified, query, scalar.Edits, operand.Rewrite, staticCall, filtered);
+            replacement = QueryExpressionRewriter.Replace(original, qualified, query, edits, operand.Rewrite, staticCall, wholeQuery);
         else
-            (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, scalar.Edits,
-                operand.Rewrite, staticCall, filtered);
-        string resultType = ScalarValueType.Find(terminal.RowType.SpecialType)!.Keyword;
-        var source = EmitClass(className, plan, boundary, operand, scalar, resultType, call.TargetMethod.Name, terminal.IsAsync);
+            (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, edits,
+                operand.Rewrite, staticCall, wholeQuery);
+        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.Name, terminal.IsAsync);
         output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement };
         missReason = null;
         return true;
     }
 
     private static string EmitClass(string name, CompiledSitePlan plan,
-        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, ScalarExpressionEmitter scalar, string resultType, string terminal, bool isAsync)
+        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string terminal, bool isAsync)
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
@@ -139,13 +154,13 @@ internal static class CompiledSiteEmitter
             namespace Korda.Orm.Generated;
             internal static class {{name}}
             {
-            {{scalar.Helpers}}
+            {{helpers}}
             {{fields}}
                 {{operand.Helper}}
                 internal static {{returnType}} Run(Args field, {{sessionType}} session{{tokenParameter}})
                 {
             {{dispatch}}
-                    return {{Exec}}QueryExecutionExtensions.{{terminal}}({{scalar.Replay}}, {{actual}}{{tokenArgument}});
+                    return {{Exec}}QueryExecutionExtensions.{{terminal}}({{replayQuery}}, {{actual}}{{tokenArgument}});
                 }
             }
             """;

@@ -1,0 +1,113 @@
+"""Compile a generated physical column from source, a ProjectReference and a private package's ref asset."""
+import copy
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+from xml.etree import ElementTree as XML
+from zipfile import ZipFile
+
+
+def verify(root, config, product_feed, version, runner):
+    here = Path(__file__).resolve().parent
+    folder = root / "schema-projections"
+    model = folder / "model"
+    model.mkdir(parents=True)
+    product, = product_feed.glob("*.nupkg")
+    with ZipFile(product) as package:
+        catalog = json.loads(package.read("tools/net11.0/any/catalog/profiles/sqlite-3.45.json"))
+    snapshot = json.loads((here.parents[2] / "Schema/Archive.korda-schema.json").read_bytes())
+    settings = catalog["ProfileDomain"]["RequiredSettings"]
+    snapshot["profile"]["settings"] = [{"name": key, "value": value} for key, value in settings.items()]
+    # A second, unselected table uses an application descriptor. Initializing the
+    # real generated static Tables class therefore exposes source order and throws.
+    custom = copy.deepcopy(snapshot["types"][0])
+    custom["id"], custom["storeName"]["name"] = "type|-1:-1:6:TRACED", "TRACED"
+    custom["binding"]["sqlTypeMember"] = "Fixture.Barrier.Descriptor"
+    snapshot["types"].append(custom)
+    extra = copy.deepcopy(snapshot["relations"][0])
+    extra["id"], extra["name"]["name"] = "table|-1:-1:7:Trigger", "Trigger"
+    extra["columns"][0].update(id="column|21:table|-1:-1:7:Trigger2:Id", typeId=custom["id"])
+    extra["columns"][0]["options"]["sqliteRowIdAlias"] = False
+    snapshot["relations"].append(extra)
+    text_type = copy.deepcopy(snapshot["types"][0])
+    text_type["id"], text_type["storeName"]["name"] = "type|-1:-1:4:TEXT", "TEXT"
+    text_type["binding"].update(clrTypeName="System.String", sqlTypeMember="Korda.Orm.SqlTypes.Text")
+    snapshot["types"].append(text_type)
+    note = copy.deepcopy(snapshot["relations"][0]["columns"][0])
+    note.update(id="column|21:table|-1:-1:7:Archive4:Note", name="Note", typeId=text_type["id"], ordinal=1, nullable=True)
+    note["options"]["sqliteRowIdAlias"] = False
+    note["facets"]["length"] = 40
+    snapshot["relations"][0]["columns"].append(note)
+    (model / "Archive.korda-schema.json").write_text(json.dumps(snapshot))
+    shutil.copyfile(here / "SchemaProjectionModel.cs.txt", model / "Model.cs")
+    model_project = model / "Model.csproj"
+    model_project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+<PackageId>Fixture.SchemaProjection</PackageId><Version>1.0.0</Version>
+<TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);IncludeModelReference</TargetsForTfmSpecificContentInPackage>
+</PropertyGroup><ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" />
+<AdditionalFiles Include="Archive.korda-schema.json" KordaOrmGeneration="Generate" /></ItemGroup>
+<Target Name="IncludeModelReference"><ItemGroup><TfmSpecificPackageFile Include="$(IntermediateOutputPath)ref/Model.dll"
+PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
+    feed = folder / "feed"
+    feed.mkdir()
+    sources = XML.parse(config)
+    XML.SubElement(sources.find("packageSources"), "add", key="model", value=str(feed))
+    owner = XML.SubElement(sources.find("packageSourceMapping"), "packageSource", key="model")
+    XML.SubElement(owner, "package", pattern="Fixture.SchemaProjection")
+    sources.write(folder / "NuGet.Config", encoding="utf-8")
+    env = dict(os.environ, NUGET_PACKAGES=str(folder / "cache"))
+
+    def run(*args):
+        runner(*args, env=env)
+
+    def evidence(store):
+        pointer = json.loads((store / "current.json").read_bytes())
+        return json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
+
+    def compiled(manifest):
+        site, = (s for s in manifest["sites"] if s["classification"] == "Compiled")
+        assert {"execution.single", "select.projection", "select.from"} <= set(site["bindingIds"])
+        result, = site["templates"]
+        return result["templateId"]
+
+    run("dotnet", "pack", model_project, "-c", "Release", "-m:1", "-o", feed)
+    initial = evidence(model / "obj/Release/net11.0/KordaOrm")
+    row_id = compiled(initial)
+    custom, = (s for s in initial["sites"] if s["classification"] != "Compiled")
+    assert custom["classification"] == "RuntimeOptimizationMiss" and custom["missReasons"] == ["ORMPC012"]
+    generated, = initial["analyzedSchemas"]
+    assert generated["referenceHash"] == "source" and generated["additionalFileIdentity"] == "Archive.korda-schema.json"
+    model_package, = feed.glob("*.nupkg")
+    with ZipFile(model_package) as archive:
+        ref = archive.read("ref/net11.0/Model.dll")
+        assert ref != archive.read("lib/net11.0/Model.dll")
+    for mode in ("project", "package"):
+        app = folder / mode
+        app.mkdir()
+        project = app / "Reader.csproj"
+        dependency = (f'<ProjectReference Include="{model_project}"/>' if mode == "project" else
+                      '<PackageReference Include="Fixture.SchemaProjection" Version="[1.0.0]"/>')
+        project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
+<OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+</PropertyGroup><ItemGroup>{dependency}</ItemGroup></Project>''')
+        shutil.copyfile(here / "SchemaProjectionConsumer.cs.txt", app / "Program.cs")
+        run("dotnet", "build", project, "-c", "Release", "-m:1")
+        manifest = evidence(app / "obj/Release/net11.0/linux-x64/KordaOrm")
+        assembled, = manifest["analyzedSchemas"]
+        assert assembled["referenceHash"] == hashlib.sha256(ref).hexdigest() and assembled["additionalFileIdentity"] is None
+        assert assembled["canonicalHash"] == generated["canonicalHash"] and assembled["memberMapHash"] == generated["memberMapHash"]
+        assert compiled(manifest) == row_id
+        dll = app / "bin/Release/net11.0/linux-x64/Reader.dll"
+        run("dotnet", dll, "read", row_id, "managed")
+        run("dotnet", dll, "fail", row_id, "managed")
+        if mode == "package":
+            package_cache = folder / "cache/fixture.schemaprojection/1.0.0"
+            assert json.loads((package_cache / ".nupkg.metadata").read_bytes())["source"] == str(feed)
+            assert (package_cache / "ref/net11.0/Model.dll").read_bytes() == ref
+            run("dotnet", "publish", project, "-c", "Release", "-m:1", "-p:PublishAot=true", "-p:KordaOrmPrecompileMode=Require")
+            binary = dll.parent / "publish/Reader"
+            run(binary, "read", row_id, "native")
+            run(binary, "fail", row_id, "native")

@@ -1200,6 +1200,45 @@
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryOperations.From``1(Korda.Orm.Query{``0},Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.QueryOperations",
+      "MethodName": "From",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "select.from",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryOperations.From",
+      "ResultRuleId": "query.preserve-row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.QueryOperations.From",
+      "AvailabilityId": "select.from"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DocumentationId": "M:Korda.Orm.QueryOperations.Where``1(Korda.Orm.Query{``0},Korda.Orm.Condition)",
       "DeclaringType": "Korda.Orm.QueryOperations",
       "MethodName": "Where",
