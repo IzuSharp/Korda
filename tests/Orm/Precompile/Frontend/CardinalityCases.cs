@@ -42,8 +42,8 @@ internal static class CardinalityCases
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
         var names = new[] { "FirstOrDefault", "Single", "SingleOrDefault" };
-        if (sites.Length != 12 || sites.Skip(7).Take(2).Any(s => s is not { Plan: null, Diagnostic.Code: "ORMPC002" }))
-            throw new InvalidOperationException("An independently bound command was admitted as a query terminal.");
+        if (sites.Length != 12 || sites.Skip(7).Take(2).Any(s => s is not { Plan: null, Diagnostic.Code: "ORMPC003" }))
+            throw new InvalidOperationException("A caller-owned bound command must report an unproved origin without producing a plan.");
         if (sites[9].Diagnostic?.Code != "ORMPC003" || sites[10].Plan is null || sites[11].Diagnostic?.Code != "ORMPC012")
             throw new InvalidOperationException("The original source ownership or missing row recipe was misclassified.");
         foreach (var (site, name) in sites.Take(3).Zip(names))

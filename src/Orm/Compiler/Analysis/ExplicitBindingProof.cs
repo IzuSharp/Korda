@@ -21,7 +21,8 @@ internal static class ExplicitBindingProof
 
         ExplicitScalarBinding? Find()
         {
-            if (terminal.Type is null || ScalarValueType.Find(terminal.Type.SpecialType) is not { } valueType ||
+            if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var endpoint) ||
+                ScalarValueType.Find(endpoint.RowType.SpecialType) is not { } valueType ||
                 !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
                 !Receiver(bind, out var render) || !Match(render, "execution.render", out var renderMethod) ||
                 render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile },
@@ -78,7 +79,7 @@ internal static class ExplicitBindingProof
     private static bool Receiver(IInvocationOperation call, out IInvocationOperation receiver)
     {
         receiver = null!;
-        if (call.Arguments is not [{ Value: IInvocationOperation inner }, _] ||
+        if (call.Arguments.Length < 2 || call.Arguments[0].Value is not IInvocationOperation inner ||
             call.Syntax is not InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax member } ||
             member.Expression != inner.Syntax) return false;
         receiver = inner;

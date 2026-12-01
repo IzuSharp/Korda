@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText")
+    .Where(m => m.Identifier.ValueText is "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
@@ -91,8 +91,8 @@ foreach (var replacement in replacements)
         if (layout.OccurrenceTokenMap.Length != expectedOccurrences || layout.OccurrenceTokenMap.Any(t =>
             t.SourceKind != Korda.Orm.Compiler.Model.TokenSourceKind.ExplicitParameterInput || t.SourceId != 0) ||
             methods.Count(method => method.Name == "GetCaptured") != 1 ||
-            methods.Count(method => method.Name == "First" && method.ContainingType.Name == "CompiledQuery") != 1 ||
-            !methods.Any(method => method.Name == "First" && method.OriginalDefinition.GetDocumentationCommentId() == expected.GetDocumentationCommentId()))
+            methods.Count(method => method.Name == expected.Name && method.ContainingType.Name == "CompiledQuery") != 1 ||
+            !methods.Any(method => method.Name == expected.Name && method.OriginalDefinition.GetDocumentationCommentId() == expected.GetDocumentationCommentId()))
             throw new Exception("Explicit binding did not use its single frozen token, compiled terminal and original bound replay.");
         continue;
     }
