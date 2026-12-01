@@ -129,12 +129,24 @@ internal static partial class NameInspectionLiteral
 
         Query<DynamicRecord> Projection(IOperation input)
         {
-            if (input is not IInvocationOperation fields || fields.TargetMethod.Name != nameof(Sql.Select) ||
-                fields.TargetMethod.ContainingType.Name != nameof(Sql) || matcher.Match(fields.TargetMethod).Binding is not { } select ||
-                fields.Arguments.Length is < 1 or > 22) throw new UnprovenOperand();
-            var values = fields.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => Field(a.Value)).ToArray();
+            if (input is not IInvocationOperation fields || matcher.Match(fields.TargetMethod).Binding is not { } select)
+                throw new UnprovenOperand();
+            WithClause? prefix = null;
+            if (select.ResultRuleId == "metadata.cte-select" && fields.Instance is { } receiver)
+                prefix = Declaration(receiver, matcher, bindings) as WithClause ?? throw new UnprovenOperand();
+            else if (fields.TargetMethod.Name != nameof(Sql.Select) || fields.TargetMethod.ContainingType.Name != nameof(Sql))
+                throw new UnprovenOperand();
+            IField[] values = select.OperationId switch
+            {
+                "cte.select-one" => [Sql.Literal(1)],
+                "cte.select-zero" => [Sql.Literal(0)],
+                _ when fields.Arguments.Length is >= 1 and <= 22 => [.. fields.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => Field(a.Value))],
+                _ => throw new UnprovenOperand()
+            };
             bindings.Add(select);
-            return Sql.Select(QueryProjection.Create<DynamicRecord>(values, ordinalAliases: values.Length > 1));
+            var projection = QueryProjection.Create<DynamicRecord>(values, ordinalAliases: values.Length > 1);
+            var query = prefix is null ? Sql.Select(projection) : prefix.Select(projection);
+            return select.OperationId == "cte.select-distinct" ? query.Distinct() : query;
         }
 
         IField Field(IOperation input)

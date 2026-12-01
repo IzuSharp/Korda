@@ -31,6 +31,24 @@ internal static class FixedCteProjectionCases
                 sample++;
             }
         }
+        const string header = "Sql.WithRecursive(\"prior\", \"inner\").As(Sql.Select(Sql.Literal(77)))";
+        for (int degree = 1; degree <= 22; degree++)
+        {
+            string aliases = string.Join(", ", Enumerable.Range(1, degree).Select(i => $"\"out{i}\""));
+            string values = string.Join(", ", Enumerable.Range(1, degree).Select(i => $"Sql.Literal({i})"));
+            foreach (string projection in new[] { "Select", "SelectDistinct" })
+                AddPrefixedCase($"{header}.{projection}({values})", aliases, $"out{degree}");
+        }
+        AddPrefixedCase(header + ".SelectOne()", "\"one\"", "one");
+        AddPrefixedCase(header + ".SelectZero()", "\"zero\"", "zero");
+        void AddPrefixedCase(string body, string aliases, string selected)
+        {
+            string declarations = $"var t = Sql.Name(\"outer_cte\").Fields({aliases}).As({body}); var r = t.As(\"r\");";
+            string query = $"Sql.Select(r.Column(\"{selected}\", SqlTypes.Int32)).From(r).With(t)";
+            methods.Add($"public static Query<int> Ordinary{sample}() {{ {declarations} return {query}; }}");
+            methods.Add($"public static int Execute{sample}(OrmSession s) {{ {declarations} return {query}.Single(s); }}");
+            sample++;
+        }
         foreach (string factory in new[] { "With", "WithRecursive" })
         {
             string declarations = $"var t = Sql.{factory}(\"named\",\"a\",\"b\").As(Sql.Select(Sql.Literal(9),Sql.Literal(16))).Definition; var r = t.As(\"row\");";

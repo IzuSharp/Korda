@@ -914,6 +914,14 @@ internal static partial class Program
             throw new Exception("Staged CASE changed value/result pairing, NULL subquery results, capture count or C# source order.");
     }
 
+    private static int ReadNestedCte(OrmSession session)
+    {
+        var definition = Sql.Name("outer_cte").Fields("one", "two").As(
+            Sql.WithRecursive("prior", "seed").As(Sql.Select(Sql.Literal(9))).SelectDistinct(Sql.Literal(7), Sql.Literal(-41)));
+        var rows = definition.As("output");
+        return Sql.Select(rows.Column("two", SqlTypes.Int32)).From(rows).With(definition).Single(session);
+    }
+
     private static int ReadCte(OrmSession session)
     {
         var definition = Sql.Name("read_cte").Fields("one", "two").AsMaterialized(Sql.Select(Sql.Literal(11), Sql.Literal(39)));
@@ -1068,6 +1076,8 @@ internal static partial class Program
             CheckConversionOperands(connection, services, limit);
             CheckStagedCases(connection, services, limit);
             CheckInspectedTypes(connection, services, limit);
+            if (ReadNestedCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != -41)
+                throw new Exception("A nested WITH changed its result on a compiled hit or ordinary replay.");
             if (ReadCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 39)
                 throw new Exception("The second declared CTE column did not come from the original SELECT.");
             var quoted = Sql.Select(Sql.Literal((int)Sql.Name("abc").Append(Sql.UnquotedName("def")).Quoted()))
