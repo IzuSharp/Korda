@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -564,11 +566,30 @@ internal static partial class Program
         var small = Sql.Select(Sql.Literal(short.MinValue)).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
         var unsigned = Sql.Select(Sql.Value(Read(ushort.MaxValue, "unsigned"), SqlTypes.UInt16)).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
         var wide = Sql.Select(Sql.Literal(uint.MaxValue)).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var empty = Sql.Select(Sql.Literal((short?)null)).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var nullArgument = Sql.Select(Sql.Value(Read((byte?)null, "null"))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var lifted = Sql.Select(Sql.Value(Read((uint?)uint.MaxValue, "lifted"))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
         long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
-        if (signed != sbyte.MinValue || octet != byte.MaxValue || small != short.MinValue ||
-            unsigned != ushort.MaxValue || wide != uint.MaxValue || string.Join(",", Events) != "signed,unsigned" ||
-            slots != (limit == 32766 ? 0 : 2))
+        if (empty.HasValue || nullArgument.HasValue || lifted != uint.MaxValue || signed != sbyte.MinValue || octet != byte.MaxValue || small != short.MinValue ||
+            unsigned != ushort.MaxValue || wide != uint.MaxValue || string.Join(",", Events) != "signed,unsigned,null,lifted" ||
+            slots != (limit == 32766 ? 0 : 4))
             throw new Exception("Integer width, capture order or frozen replay differs at parameter limit " + limit);
+    }
+
+    private static void CheckBigIntegers(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var constructed = Sql.Select(Sql.Literal(new BigInteger(long.MinValue))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var parsed = Sql.Select(Sql.Literal(BigInteger.Parse("+0009223372036854775807", NumberStyles.AllowLeadingSign,
+            CultureInfo.InvariantCulture))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var captured = Sql.Select(Sql.Value(Read(new BigInteger(-987654), "integer"))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var missing = Sql.Select(Sql.Literal((BigInteger?)null)).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var nullable = Sql.Select(Sql.Value(Read((BigInteger?)null, "nullable"))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (constructed != long.MinValue || parsed != long.MaxValue || captured != -987654 || missing.HasValue ||
+            nullable.HasValue || string.Join(",", Events) != "integer,nullable" || slots != (limit == 32766 ? 0 : 2))
+            throw new Exception("BigInteger compiled values or replay differ at parameter limit " + limit);
     }
 
     public static void Main()
@@ -596,6 +617,7 @@ internal static partial class Program
             CheckStructuralLiterals(connection, services, limit);
             CheckExpressions(connection, services, limit);
             CheckSmallIntegers(connection, services, limit);
+            CheckBigIntegers(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
             CheckAsync(connection, services, limit, original: true);

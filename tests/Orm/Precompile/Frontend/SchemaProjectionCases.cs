@@ -39,11 +39,19 @@ internal static class SchemaProjectionCases
                 long Mixed(OrmSession s) => Sql.Select(Tables.Archive.Id).From(alternate::Example.Archive.Tables.Archive.Table).First(s);
             }
             """ : source;
-        var degrees = Enumerable.Range(2, 21);
-        var wide = degrees.Select(degree =>
-            $"Row<{string.Join(',', Enumerable.Repeat("long", degree))}> Degree{degree}(OrmSession s) => " +
-            $"Sql.Select({string.Join(',', Enumerable.Repeat("Tables.Archive.Id", degree))}).From(Tables.Archive.Table).First(s);");
-        program += "\nclass WideQueries {" + string.Join("\n", wide) + "}";
+        var queries = Enumerable.Range(2, 21).Select(degree => (Method: "Select", Degree: degree))
+            .Concat(Enumerable.Range(1, 22).Select(degree => (Method: "SelectDistinct", Degree: degree))).ToArray();
+        var wide = queries.Select(test =>
+        {
+            string type = test.Degree == 1 ? "long" : $"Row<{string.Join(',', Enumerable.Repeat("long", test.Degree))}>";
+            return $"{type} {test.Method}{test.Degree}(OrmSession s) => Sql.{test.Method}(" +
+                $"{string.Join(',', Enumerable.Repeat("Tables.Archive.Id", test.Degree))}).From(Tables.Archive.Table).First(s);";
+        });
+        program += "\nclass WideQueries {" + string.Join("\n", wide) + """
+            int Direct(OrmSession s, int value) => Sql.SelectDistinct(Sql.Value(value)).First(s);
+            int Filter(OrmSession s) => Sql.SelectDistinct(Sql.Two()).Where(Sql.True()).Single(s);
+            }
+            """;
         var text = SourceText.From(program, Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("Queries.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
@@ -54,7 +62,7 @@ internal static class SchemaProjectionCases
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default, schemas: schemas);
         int originalCount = inputs.IsEmpty ? 6 : 5;
-        if (sites.Length != originalCount + 21 || sites.Skip(2).Take(2).Any(s => s.Diagnostic?.Code != "ORMPC003") ||
+        if (sites.Length != originalCount + queries.Length + 2 || sites.Skip(2).Take(2).Any(s => s.Diagnostic?.Code != "ORMPC003") ||
             sites[4].Diagnostic?.Code != "ORMPC002" || inputs.IsEmpty && sites[5].Diagnostic?.Code != "ORMPC003" ||
             sites.Skip(2).Take(originalCount - 2).Any(s => s.Plan is not null))
             throw new Exception("An unverified receiver, FROM overload or differently owned source was accepted.");
@@ -73,10 +81,11 @@ internal static class SchemaProjectionCases
         }
         var replacements = new List<SiteReplacement>();
         var table = declaration.WithColumns(id);
-        foreach (var (degree, site) in degrees.Zip(sites.Skip(originalCount)))
+        foreach (var (test, site) in queries.Zip(sites.Skip(originalCount)))
         {
             var plan = site.Plan ?? throw new Exception(site.Diagnostic?.Message);
-            var select = typeof(Sql).GetMethods().Single(m => m.Name == "Select" && m.GetGenericArguments().Length == degree &&
+            var degree = test.Degree;
+            var select = typeof(Sql).GetMethods().Single(m => m.Name == test.Method && m.GetGenericArguments().Length == degree &&
                 m.GetParameters().Length == degree && m.GetParameters().All(p => p.ParameterType.IsGenericType && p.ParameterType.GetGenericTypeDefinition() == typeof(Field<>)));
             var method = select.MakeGenericMethod(Enumerable.Repeat(typeof(long), degree).ToArray());
             var ordinary = method.Invoke(null, Enumerable.Repeat<object>(id, degree).ToArray())!;
@@ -85,6 +94,14 @@ internal static class SchemaProjectionCases
             foreach (var profile in profiles) check.Invoke(null, [plan, profile, ordinary, table, degree]);
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var reason)) throw new Exception(reason);
             replacements.Add(replacement);
+        }
+        foreach (var (site, expectedQuery) in sites.TakeLast(2).Zip(new[] {
+            Sql.SelectDistinct(Sql.Value(1)), Sql.SelectDistinct(Sql.Two()).Where(Sql.True()) }))
+        {
+            var plan = site.Plan ?? throw new Exception(site.Diagnostic?.Message);
+            foreach (var profile in profiles) ScalarExpressionCases.Compare(plan, profile, expectedQuery);
+            if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var reason)) throw new Exception(reason);
+            replacements.Add(edit);
         }
         RewriteVerifier.Apply(compilation, replacements);
     }
