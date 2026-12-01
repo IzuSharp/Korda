@@ -181,7 +181,7 @@ internal static class CompiledSiteEmitter
         else if (plan.Ddl is { } structuralDdl)
         {
             string carrier = structuralDdl.Command is SqlStatement ? "global::Korda.Orm.SqlStatement" : "global::Korda.Orm.DdlCommand";
-            (edits, helpers) = StructuralReplayEmitter.Build(structuralDdl.RelationCount, structuralDdl.TableReads, query, qualified, carrier);
+            (edits, helpers) = StructuralReplayEmitter.Build(structuralDdl.RelationCount, structuralDdl.TableReads, query, qualified, carrier, structuralDdl.InlineParameters);
             replayQuery = "field.Replay()";
         }
         else if (plan.StructuralInputQuery is { } arrayInput)

@@ -86,6 +86,9 @@ internal sealed partial record StructuralDdlBuilder
     private StructuralDdlBuilder? ApplyAdditional(string operation, object?[] args) =>
         (operation, Receiver, args) switch
         {
+            ("d01.create-table-element-list.index", DdlBuilder<D.Create, D.Table> table, [DdlBuilder<D.Create, D.Index> index]) => Bind(table.Index(index)),
+            ("model.d01.createtable.WithStorage", DdlBuilder<D.Create, D.Table> table, [SqlFragment or null]) => Bind(table.WithStorage((SqlFragment?)args[0])),
+            ("model.d04.createindex.WithOn", DdlBuilder<D.Create, D.Index> index, [IEnumerable<SqlIndexKey> keys]) => Bind(index.WithOn(keys)),
             ("model.d05.alterview.WithAs", DdlBuilder<D.Alter, D.MaterializedView> parent, [Query<object> value0]) => Bind(parent.WithAs(value0)),
             ("model.d05.alterview.WithAs", DdlBuilder<D.Alter, D.View> parent, [Query<object> value0]) => Bind(parent.WithAs(value0)),
             ("model.d06.altersequence.WithCache", DdlBuilder<D.Alter, D.Sequence> parent, [IField value0]) => Bind(parent.WithCache(value0)),

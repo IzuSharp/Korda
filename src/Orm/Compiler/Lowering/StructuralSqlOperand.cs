@@ -9,6 +9,8 @@ namespace Korda.Orm.Compiler.Lowering;
 internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes,
     IReadOnlyDictionary<ILocalSymbol, WindowHandle>? windowHandles = null, (IOperation Source, IField Field)? windowInput = null)
 {
+    internal bool CaptureDdlParameters { get; init; }
+    internal List<IInvocationOperation> InlineParameters { get; } = [];
     internal IInvocationOperation? CapturedCall { get; init; }
     internal ImmutableArray<StructuralInputSlot> CapturedSlots { get; private set; }
 
@@ -123,6 +125,11 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         }
         if (TryReadTemporal(input, out var dateValue)) return dateValue;
         if (TryReadEnumIndex(input, out var enumValue)) return enumValue;
+        if (CaptureDdlParameters && input.Parent is IArgumentOperation { Parent: IInvocationOperation option } &&
+            matcher.Match(option.TargetMethod).Binding?.ResultRuleId == "ddl.sequence-parameter" &&
+            type is INamedTypeSymbol { OriginalDefinition.Name: "Param", TypeArguments.Length: 1 } &&
+            type.ContainingAssembly.Identity.GetDisplayName() == typeof(Param<int>).Assembly.FullName)
+            return ReadSequenceParameter(input);
         if (TryReadSequence(input, out var sequenceValue)) return sequenceValue;
         if (TryReadComposite(input, out var composite)) return composite;
         if (TryReadDecfloat(input, out var decfloatValue)) return decfloatValue;

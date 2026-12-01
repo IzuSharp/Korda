@@ -20,18 +20,29 @@ internal sealed partial class StructuralSqlOperand
             result = descriptor.Id.Value;
             return true;
         }
-        if (input is IInvocationOperation { Arguments: [{ Value: IInvocationOperation source }] } call &&
+        if (input is IInvocationOperation call &&
             matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "ddl.inspection" } binding &&
             binding.SemanticRecipeId == binding.ReplayRecipeId && binding.ReplayRecipeId == "Korda.Orm.DdlModel." + call.TargetMethod.Name)
         {
-            var builder = StaticDdlCompiler.Builder(source, matcher, recipes, this, out var failure);
-            if (builder is null) throw new Unproved(source, failure?.Code ?? "ORMPC004", "The inspected DDL builder must be structural.");
+            StructuralDdlBuilder? builder = null;
+            var values = new object?[call.Arguments.Length - 1];
+            foreach (var argument in call.Arguments)
+            {
+                int ordinal = argument.Parameter!.Ordinal;
+                if (ordinal != 0) values[ordinal - 1] = Read(argument.Value, argument.Parameter.Type);
+                else if (argument.Value is IInvocationOperation source)
+                {
+                    builder = StaticDdlCompiler.Builder(source, matcher, recipes, this, out var failure);
+                    if (builder is null) throw new Unproved(source, failure?.Code ?? "ORMPC004", "The inspected DDL builder must be structural.");
+                }
+            }
+            if (builder is null) throw new Unproved(call, "ORMPC004", "The inspected DDL builder must be structural.");
             if (binding.OperationId is { } operation)
                 result = builder.Inspect(operation);
             else
             {
                 RecordReceiverOperation(binding, call, builder.ModelKind);
-                result = builder.InvokeModelMember(call.TargetMethod.Name, []);
+                result = builder.InvokeModelMember(call.TargetMethod.Name, values);
             }
             recipes.Add(binding.ReplayRecipeId);
             return true;

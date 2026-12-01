@@ -244,15 +244,17 @@ internal static partial class StructuralDdlCases
             Case(() => Sql.CommentOnTable(Sql.Name("mixed schema", "name")).Is((string?)null).ToCommand()),
             Case(() => Sql.DropTable(Sql.Name("mixed schema", "table").QuotedName()).ToCommand())
         ];
+        VerifySequenceAllocations(basis, profiles);
         VerifyFixtures(basis, profiles, fixtures.Concat(OperandFixtures()).Concat(ViewAndTypeFixtures()).Concat(InspectionFixtures())
-            .Concat(ReplacementFixtures()).Concat(ModelFixtures()).Concat(DeclarationFixtures()).Concat(ProjectionNameFixtures()));
+            .Concat(ReplacementFixtures()).Concat(ModelFixtures()).Concat(DeclarationFixtures()).Concat(ProjectionNameFixtures()).Concat(SequenceParameterFixtures()));
     }
 
     internal static void VerifyDeclarations(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyUnprovedDeclarations(basis, profiles);
         VerifyOpaqueProjectionNames(basis, profiles);
-        VerifyFixtures(basis, profiles, DeclarationFixtures().Concat(ProjectionNameFixtures()));
+        VerifySequenceAllocations(basis, profiles);
+        VerifyFixtures(basis, profiles, DeclarationFixtures().Concat(ProjectionNameFixtures()).Concat(SequenceParameterFixtures()));
     }
 
     private static void VerifyFixtures(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, IEnumerable<Fixture> fixtures)
