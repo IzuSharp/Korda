@@ -1,15 +1,39 @@
 """Exercise build-lifetime exclusion in independent, real dotnet MSBuild nodes."""
 from pathlib import Path
+import ctypes
 import json
+import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import time
+import uuid
+from xml.etree import ElementTree as XML
 
 ROOT = Path(__file__).resolve().parents[4]
 BUILD = ROOT / "src/Orm/Precompile.Build"
 TASK = "Korda.Orm.Precompile.Build.dll"
+
+
+def observe_lock(lock, submit):
+    # inotify reports the kernel lifetime of each open file description. Reopening
+    # between build stages produces another OPEN/CLOSE pair even on the same inode.
+    libc = ctypes.CDLL(None, use_errno=True)
+    opened, closed = 0x20, 0x08  # IN_OPEN, IN_CLOSE_WRITE
+    handle = libc.inotify_init1(os.O_NONBLOCK | os.O_CLOEXEC)
+    if handle < 0:
+        raise OSError(ctypes.get_errno(), "inotify_init1")
+    try:
+        if libc.inotify_add_watch(handle, os.fsencode(lock), opened | closed) < 0:
+            raise OSError(ctypes.get_errno(), str(lock))
+        submit()
+        events = os.read(handle, 4096)
+        masks = [mask for _, mask, _, size in struct.iter_unpack("iIII", events) if size == 0]
+        assert masks == [opened, closed], masks
+    finally:
+        os.close(handle)
 
 
 def verify():
@@ -36,7 +60,29 @@ def verify():
                   InvocationId="$(_KordaOrmInvocationId)" />
   <Exec Command="&quot;$(Python)&quot; hold.py" Condition="'$(Hold)' == 'true'" />
 </Target>
+<Import Project="stages.targets" />
+<Target Name="TryOtherProject" DependsOnTargets="KordaOrmAcquireBuildLease">
+  <MSBuild Projects="Other.csproj" Targets="CompetingLease"
+           Properties="SharedRoot=$(_KordaOrmIntermediateRoot);SharedInvocation=$(_KordaOrmInvocationId)" />
+</Target>
 </Project>""")
+
+        # Reuse the same registration at each observed SDK stage. Writing the
+        # invocation alongside the phase also checks the property survives Clean.
+        stages = XML.Element("Project")
+        for stage in ("KordaOrmAcquireBuildLease", "CoreClean", "CoreCompile", "Publish"):
+            target = XML.SubElement(stages, "Target", Name="Observe" + stage, AfterTargets=stage,
+                                   Condition="'$(ObserveStages)' == 'true'")
+            XML.SubElement(target, "BuildRootLease", ProjectFile="$(MSBuildProjectFullPath)",
+                           IntermediateRoot="$(IntermediateOutputPath)", InvocationId="$(_KordaOrmInvocationId)")
+            XML.SubElement(target, "WriteLinesToFile", File="$(MSBuildProjectDirectory)/lease-stages",
+                           Lines=stage + "|$(_KordaOrmInvocationId)", Overwrite="false")
+        XML.ElementTree(stages).write(root / "stages.targets", encoding="utf-8")
+        (root / "Other.csproj").write_text(f"""<Project>
+<UsingTask TaskName="Korda.Orm.Precompile.Build.BuildRootLease" AssemblyFile="{assets / TASK}" />
+<Target Name="CompetingLease">
+  <BuildRootLease ProjectFile="$(MSBuildProjectFullPath)" IntermediateRoot="$(SharedRoot)" InvocationId="$(SharedInvocation)" />
+</Target></Project>""")
 
         def command(target, *args):
             return ["dotnet", "msbuild", "App.csproj", "-m:1", "-nr:false",
@@ -69,7 +115,16 @@ def verify():
                 assert owner.wait(timeout=60) == 0
         lock = root / "obj/Debug/net11.0/KordaOrm.Build.lock"
         inode = lock.stat().st_ino
-        run("Rebuild", "-p:KordaOrmPrecompileMode=Off")
+        phases = root / "lease-stages"
+        for target, expected in (("Rebuild", ["CoreClean", "CoreCompile"]), ("Publish", ["CoreCompile", "Publish"])):
+            invocation = uuid.uuid4().hex
+            observe_lock(lock, lambda: run(target, "-p:KordaOrmPrecompileMode=Off", "-p:ObserveStages=true",
+                                           "-p:_KordaOrmInvocationId=" + invocation))
+            assert phases.read_text().splitlines() == [phase + "|" + invocation for phase in ["KordaOrmAcquireBuildLease", *expected]]
+            phases.unlink()
+        second = subprocess.run(command("TryOtherProject"), cwd=root, capture_output=True, text=True, timeout=60)
+        assert second.returncode and any("Other.csproj" in line and "ORMPC018" in line for line in second.stdout.splitlines()), second.stdout
+        run("KordaOrmAcquireBuildLease")
         stamp = lock.with_name("KordaOrmCompileState.cache")
         state = json.loads(stamp.read_bytes())
         assert state["schemaOwnership"] == "generator" and state["inputHash"] == "none"
