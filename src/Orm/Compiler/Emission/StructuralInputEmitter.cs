@@ -41,7 +41,7 @@ internal static class StructuralInputEmitter
             {
                 declarations.Add(declaredType + " declaration");
                 callArguments.Add("declaration: " + source);
-                if (input.Method.ResultRuleId == "array.captured") names[ordinal] = state + ".Declaration";
+                if (input.Method.ResultRuleId is "array.captured" or "comparison.captured") names[ordinal] = state + ".Declaration";
             }
             else if (StructuralInputQuery.IsRaw(input.Method.ParameterRoles[ordinal].Role))
             {
@@ -65,9 +65,20 @@ internal static class StructuralInputEmitter
                     names[ordinal] = slot.ElementIndex is null ? Field(slot) : $"{Orm}Sql.Array({Orm}Sql.ArrayType({Orm}SqlTypes.Int32), {Field(slot)})";
                 else throw RewriteVerifier.Invalid("The scalar array input has an unexpected number of snapshots.");
             }
+            else if (input.Method.ResultRuleId == "comparison.captured")
+            {
+                string type = argument.Parameter!.Type.ToDisplayString(TypeName);
+                string local = "argument" + ordinal;
+                string member = "A" + ordinal;
+                declarations.Add(type + " " + local);
+                callArguments.Add(local + ": " + source);
+                fields.Add($"internal readonly {type} {member};");
+                assignments.Add(member + " = " + local + ";");
+                names[ordinal] = state + "." + member;
+            }
             else names[ordinal] = source;
         }
-        if (declaredType is not null && input.Method.ResultRuleId == "array.captured")
+        if (declaredType is not null && input.Method.ResultRuleId is "array.captured" or "comparison.captured")
         {
             fields.Add($"internal readonly {declaredType} Declaration;");
             assignments.Add("Declaration = declaration;");
@@ -81,6 +92,7 @@ internal static class StructuralInputEmitter
                 StructuralInputType.ArrayType => "declaration.Type",
                 StructuralInputType.ElementType => "declaration.Element",
                 StructuralInputType.DeclaredType => "declaration",
+                StructuralInputType.FieldType => "declaration.Type",
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
                 StructuralInputType.Text => Orm + "SqlTypes.Text",
                 StructuralInputType.Json => Orm + "Sql.GetDataType<" + Orm + "JsonText>()",
@@ -115,6 +127,17 @@ internal static class StructuralInputEmitter
             replayArguments.Add(SyntaxFactory.Argument(SyntaxFactory.ParseExpression(names[key])));
         }
         var replayCall = original.WithArgumentList(SyntaxFactory.ArgumentList(SyntaxFactory.SeparatedList(replayArguments)));
+        if (input.Method.ResultRuleId == "comparison.captured" && input.Call.TargetMethod.IsExtensionMethod)
+        {
+            string name = original.Expression switch
+            {
+                MemberAccessExpressionSyntax member => member.Name.ToString(),
+                SimpleNameSyntax simple => simple.ToString(),
+                _ => throw RewriteVerifier.Invalid("The original extension method cannot be named for field replay.")
+            };
+            string containing = input.Call.TargetMethod.ContainingType.ToDisplayString(TypeName);
+            replayCall = replayCall.WithExpression(SyntaxFactory.ParseExpression(containing + "." + name));
+        }
         var body = query.ReplaceNode(original, replayCall);
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
         declarations.Add(callback + " replay");

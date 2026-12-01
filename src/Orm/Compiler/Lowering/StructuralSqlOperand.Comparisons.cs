@@ -7,7 +7,7 @@ internal sealed partial class StructuralSqlOperand
 {
     private bool TryReadComparison(IOperation input, out object? result)
     {
-        if (TryReadPredicateProperty(input, out result)) return true;
+        if (TryCaptureComparison(input, out result) || TryReadPredicateProperty(input, out result)) return true;
         if (input is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
                 Operand.Type: { } enumType, Operand: var operand } && enumType.TypeKind == TypeKind.Enum &&
             (enumType.ToDisplayString() == typeof(Quantifier).FullName && enumType.ContainingAssembly.Identity.GetDisplayName() == typeof(Quantifier).Assembly.FullName ||

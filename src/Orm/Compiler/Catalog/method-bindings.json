@@ -506082,7 +506082,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-kind"
+          "StaticDomain": "ComparisonKind"
         },
         {
           "ParameterOrdinal": 2,
@@ -506130,7 +506130,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-kind"
+          "StaticDomain": "ComparisonKind"
         },
         {
           "ParameterOrdinal": 2,
@@ -506178,7 +506178,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-kind"
+          "StaticDomain": "ComparisonKind"
         },
         {
           "ParameterOrdinal": 2,
@@ -506226,7 +506226,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         },
         {
           "ParameterOrdinal": 2,
@@ -506274,7 +506274,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         },
         {
           "ParameterOrdinal": 2,
@@ -506322,7 +506322,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         },
         {
           "ParameterOrdinal": 2,
@@ -506857,7 +506857,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         }
       ],
       "SemanticRecipeId": "Korda.Orm.OperatorMetadata.Inverse",
@@ -506887,7 +506887,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         }
       ],
       "SemanticRecipeId": "Korda.Orm.OperatorMetadata.Mirror",
@@ -506917,7 +506917,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         }
       ],
       "SemanticRecipeId": "Korda.Orm.OperatorMetadata.SupportsNulls",
@@ -506947,7 +506947,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         }
       ],
       "SemanticRecipeId": "Korda.Orm.OperatorMetadata.SupportsQuantifier",
@@ -506977,7 +506977,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         }
       ],
       "SemanticRecipeId": "Korda.Orm.OperatorMetadata.SupportsSubselect",
@@ -507007,7 +507007,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         }
       ],
       "SemanticRecipeId": "Korda.Orm.OperatorMetadata.ToKeyword",
@@ -507037,7 +507037,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         }
       ],
       "SemanticRecipeId": "Korda.Orm.OperatorMetadata.ToSql",
@@ -507235,7 +507235,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "quantifier"
+          "StaticDomain": "Quantifier"
         }
       ],
       "SemanticRecipeId": "Korda.Orm.PredicateModel.WithQuantifier",
@@ -507313,7 +507313,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "boolean"
+          "StaticDomain": "Boolean"
         }
       ],
       "SemanticRecipeId": "Korda.Orm.PredicateModel.WithSymmetric",
@@ -507588,7 +507588,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "comparison-operator"
+          "StaticDomain": "SqlComparator"
         },
         {
           "ParameterOrdinal": 2,
@@ -507733,7 +507733,7 @@
           "Role": "StructuralConstant",
           "Minimum": 1,
           "Maximum": 1,
-          "StaticDomain": "quantifier"
+          "StaticDomain": "Quantifier"
         }
       ],
       "SemanticRecipeId": "Korda.Orm.PredicateModel.WithQuantifier",
@@ -507762,16 +507762,16 @@
       "ParameterRoles": [
         {
           "ParameterOrdinal": 0,
-          "Role": "SqlChild",
+          "Role": "SqlTypeReference",
           "Minimum": 1,
           "Maximum": 1,
           "StaticDomain": null
         },
         {
           "ParameterOrdinal": 1,
-          "Role": "SqlChild",
-          "Minimum": 1,
-          "Maximum": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
           "StaticDomain": null
         }
       ],
@@ -507801,7 +507801,7 @@
       "ParameterRoles": [
         {
           "ParameterOrdinal": 0,
-          "Role": "SqlChild",
+          "Role": "SqlTypeReference",
           "Minimum": 1,
           "Maximum": 1,
           "StaticDomain": null
@@ -507840,16 +507840,16 @@
       "ParameterRoles": [
         {
           "ParameterOrdinal": 0,
-          "Role": "SqlChild",
+          "Role": "SqlTypeReference",
           "Minimum": 1,
           "Maximum": 1,
           "StaticDomain": null
         },
         {
           "ParameterOrdinal": 1,
-          "Role": "SqlChild",
-          "Minimum": 1,
-          "Maximum": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
           "StaticDomain": null
         }
       ],
@@ -507879,7 +507879,7 @@
       "ParameterRoles": [
         {
           "ParameterOrdinal": 0,
-          "Role": "SqlChild",
+          "Role": "SqlTypeReference",
           "Minimum": 1,
           "Maximum": 1,
           "StaticDomain": null
@@ -507925,9 +507925,9 @@
         },
         {
           "ParameterOrdinal": 1,
-          "Role": "SqlChild",
-          "Minimum": 1,
-          "Maximum": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
           "StaticDomain": null
         }
       ],
@@ -507964,9 +507964,9 @@
         },
         {
           "ParameterOrdinal": 1,
-          "Role": "SqlChild",
-          "Minimum": 1,
-          "Maximum": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
           "StaticDomain": null
         }
       ],
@@ -508365,6 +508365,642 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlQueryOperand.get_Columns",
       "AvailabilityId": "model.a00.query-operand.columns"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Between``1(Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Between",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>",
+      "OperationId": "atom.a05.between",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Between",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Between",
+      "AvailabilityId": "atom.a05.between"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.BetweenSymmetric``1(Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "BetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>",
+      "OperationId": "atom.a05.betweenSymmetric",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.BetweenSymmetric",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.BetweenSymmetric",
+      "AvailabilityId": "atom.a05.betweenSymmetric"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.BetweenSymmetric``1(Korda.Orm.Field{``0},``0,``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "BetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.betweenSymmetric",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.BetweenSymmetric",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.BetweenSymmetric",
+      "AvailabilityId": "atom.a05.betweenSymmetric"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.NotBetween``1(Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>",
+      "OperationId": "atom.a05.notBetween",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.NotBetween",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.NotBetween",
+      "AvailabilityId": "atom.a05.notBetween"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.NotBetweenSymmetric``1(Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "NotBetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>",
+      "OperationId": "atom.a05.notBetweenSymmetric",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.NotBetweenSymmetric",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.NotBetweenSymmetric",
+      "AvailabilityId": "atom.a05.notBetweenSymmetric"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.NotBetweenSymmetric``1(Korda.Orm.Field{``0},``0,``0)",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "NotBetweenSymmetric",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.notBetweenSymmetric",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.NotBetweenSymmetric",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.NotBetweenSymmetric",
+      "AvailabilityId": "atom.a05.notBetweenSymmetric"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.Between``1(Korda.Orm.Field{``0},``0,``0)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "Between",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.between",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.Between",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.Between",
+      "AvailabilityId": "atom.a05.between"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.Between``1(Korda.Orm.Field{``0},``0,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "Between",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.between",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.Between",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.Between",
+      "AvailabilityId": "atom.a05.between"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.Between``1(Korda.Orm.Field{``0},Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "Between",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.between",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.Between",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.Between",
+      "AvailabilityId": "atom.a05.between"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.Compare``1(Korda.Orm.Field{``0},Korda.Orm.ComparisonKind,``0)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "Compare",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.ComparisonKind",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.compare",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ComparisonKind"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.Compare",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.Compare",
+      "AvailabilityId": "atom.a05.compare"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.CompareWith``1(Korda.Orm.Field{``0},Korda.Orm.SqlComparator,``0)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "CompareWith",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlComparator",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.compare",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "SqlComparator"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.CompareWith",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.CompareWith",
+      "AvailabilityId": "atom.a05.compare"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.NotBetween``1(Korda.Orm.Field{``0},``0,``0)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.notBetween",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.NotBetween",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.NotBetween",
+      "AvailabilityId": "atom.a05.notBetween"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.NotBetween``1(Korda.Orm.Field{``0},``0,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.notBetween",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.NotBetween",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.NotBetween",
+      "AvailabilityId": "atom.a05.notBetween"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.NotBetween``1(Korda.Orm.Field{``0},Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "NotBetween",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.notBetween",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.NotBetween",
+      "ResultRuleId": "comparison.captured",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.NotBetween",
+      "AvailabilityId": "atom.a05.notBetween"
     }
   ]
 }

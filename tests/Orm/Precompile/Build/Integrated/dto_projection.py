@@ -35,6 +35,12 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    rows_source = (app / "CompiledRows.cs").read_text().splitlines()
+    for call, operation in (("FieldOperations.Between(upper:", "atom.a05.between"), ('Sql.Literal("oak").CompareWith', "atom.a05.compare")):
+        matching = [site for site in sites if site["source"]["logicalPath"] == "CompiledRows.cs" and
+                    call in "\n".join(rows_source[site["source"]["startLine"] - 1:site["source"]["endLine"]])]
+        assert len(matching) == 1 and operation in matching[0]["bindingIds"] and len(matching[0]["templates"]) == 1, call
+        sites.remove(matching[0])
     scalar_comparisons = [
         {"atom.a05.and.upper"},
         {"atom.a01.field.condition", "atom.a05.between"},
