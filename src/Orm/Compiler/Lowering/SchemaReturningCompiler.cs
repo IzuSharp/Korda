@@ -27,15 +27,10 @@ internal static class SchemaReturningCompiler
         var command = SchemaCommandCompiler.Prove(root, matcher, schemas, out reason);
         if (command == null || command.Comparison is not null || SchemaTableCompiler.Resolve(command.Table, schemas) is not { } relation)
             return null;
-        var fields = ImmutableArray.CreateBuilder<ReturningField>();
-        foreach (var argument in call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Skip(1))
-        {
-            if (argument.Value is not IPropertyReferenceOperation getter ||
-                SchemaTableCompiler.ResolveColumn(relation, command.Table, getter) is not { Column.Nullable: false } column) return null;
-            fields.Add(new(getter, column));
-        }
+        var fields = SchemaTableCompiler.ResolveFields(call, 1, command.Table, relation);
+        if (fields.IsEmpty || fields.Any(f => f.Column.Column.Nullable)) return null;
         if (binding.ReplayRecipeId != "Korda.Orm.DmlOperations.ReturningResult") { reason = "ORMPC012"; return null; }
-        return new(call, binding, command, fields.ToImmutable(), cast);
+        return new(call, binding, command, fields, cast);
     }
 
     internal static CompiledSitePlan? Compile(SemanticModel model, QuerySite site, IInvocationOperation terminal, MethodBinding endpoint,
@@ -43,14 +38,8 @@ internal static class SchemaReturningCompiler
         CancellationToken token)
     {
         var command = proof.Command;
-        var table = SchemaTableCompiler.Declare(command.Relation, null, out _);
-        if (table == null) return null;
-        var declared = table.Node.DeclaredColumns.ToDictionary(c => c.Name.Segments[0], StringComparer.Ordinal);
-        var columns = proof.Fields.Select(field => declared[field.Column.Column.Name]).ToImmutableArray();
-        var carriers = proof.Call.TargetMethod.TypeArguments;
-        for (int i = 0; i < columns.Length; i++)
-            if (ScalarValueType.Find(carriers[i].SpecialType)?.Descriptor.ClrIdentity != columns[i].Type.ClrIdentity)
-                return null;
+        if (SchemaTableCompiler.Project(command.Relation, proof.Fields, proof.Call.TargetMethod.TypeArguments) is not { } projection) return null;
+        var (table, items, shape) = projection;
         DmlNode mutation = command.PredicateRecipe switch
         {
             null when command.Assignment is { } assignment => SchemaUpdateCompiler.Apply(table.Node, assignment),
@@ -60,10 +49,7 @@ internal static class SchemaReturningCompiler
         };
         string kind = mutation switch { InsertNode => "insert", UpdateNode => "update", DeleteNode => "delete", _ => throw new InvalidOperationException("Unexpected mutation kind.") };
         var operation = proof.Binding.ReceiverOperations.Single(o => o.ReceiverKind == kind);
-        var resultColumns = columns.Select((column, index) => SqlSemanticBuilder.ProjectColumn(column, column.Type, index,
-            ordinalAliases: columns.Length > 1)).ToImmutableArray();
-        var shape = ResultShape.Flat(resultColumns);
-        var returning = SqlSemanticBuilder.Returning(mutation, [.. columns.Select((node, i) => new ProjectionItem(node, resultColumns[i].Alias, node.Type))]);
+        var returning = SqlSemanticBuilder.Returning(mutation, items);
         var part = new CompiledStatement(returning, shape);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();

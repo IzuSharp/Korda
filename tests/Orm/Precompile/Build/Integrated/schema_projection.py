@@ -69,8 +69,15 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         pointer = json.loads((store / "current.json").read_bytes())
         return json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
 
-    def compiled(manifest):
-        site, = (s for s in manifest["sites"] if "select.projection" in s["bindingIds"] and s["classification"] == "Compiled")
+    def compiled(manifest, *, include_pair=False):
+        queries = [s for s in manifest["sites"] if "select.projection" in s["bindingIds"] and s["classification"] == "Compiled"]
+        if include_pair:
+            assert len(queries) == 2
+            source = (here / "SchemaProjectionConsumer.cs.txt").read_text()
+            pair, = (s for s in queries if source[s["source"]["start"]:].startswith("Sql.Select(second:"))
+            assert len(pair["templates"]) == 1
+            queries.remove(pair)
+        site, = queries
         assert {"execution.single", "select.projection", "select.from"} <= set(site["bindingIds"])
         result, = site["templates"]
         return result["templateId"]
@@ -102,7 +109,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         assembled, = manifest["analyzedSchemas"]
         assert assembled["referenceHash"] == hashlib.sha256(ref).hexdigest() and assembled["additionalFileIdentity"] is None
         assert assembled["canonicalHash"] == generated["canonicalHash"] and assembled["memberMapHash"] == generated["memberMapHash"]
-        assert compiled(manifest) == row_id
+        assert compiled(manifest, include_pair=True) == row_id
         commands = [site for site in manifest["sites"] if any(b in ("execution.execute", "execution.execute-async") for b in site["bindingIds"])]
         assert len(commands) == 7 and all(site["classification"] == "Compiled" and len(site["templates"]) == 1 for site in commands)
         assert sorted(sorted(b for b in site["bindingIds"] if b.startswith(("delete.", "insert.", "atom.", "update."))) for site in commands) == [
