@@ -62,14 +62,42 @@ internal static class MySqlJsonValueWriter
             // FLOAT text metadata loses low binary32 bits. The result reader checks the widened exact value.
             writer.Write(" AS FLOAT) AS DOUBLE) FROM (SELECT ");
         }
-        // PREPARE otherwise infers a generic document marker that JSON_VALUE rejects.
-        writer.Write("JSON_VALUE(CAST(");
-        writer.Visit(document, 0);
-        writer.Write(" AS JSON), '" + path.Value.Replace("'", "''", StringComparison.Ordinal) + "' RETURNING " + result);
-        if (onEmpty.Length != 0) writer.Write(" " + onEmpty + " ON EMPTY");
-        if (onError.Length != 0) writer.Write(" " + onError + " ON ERROR");
-        writer.Write(")");
+        string pathSql = "'" + path.Value.Replace("'", "''", StringComparison.Ordinal) + "'";
+        string clauses = pathSql + " RETURNING " + result +
+            (onEmpty.Length == 0 ? "" : " " + onEmpty + " ON EMPTY") +
+            (onError.Length == 0 ? "" : " " + onError + " ON ERROR");
+        if (result == "DOUBLE") WriteDouble(node.OnError, document, pathSql, clauses, writer);
+        else
+        {
+            // PREPARE otherwise infers a generic document marker that JSON_VALUE rejects.
+            writer.Write("JSON_VALUE(CAST(");
+            writer.Visit(document, 0);
+            writer.Write(" AS JSON), " + clauses + ")");
+        }
         if (single || narrow.HasValue) writer.Write(" AS v LIMIT 1) AS j)");
+    }
+
+    private static void WriteDouble(DocumentOutcome outcome, SqlNode document, string path, string clauses, ISqlWriter writer)
+    {
+        // MySQL JSON_VALUE returns zero at the upper rounding midpoint, even with ERROR ON ERROR.
+        // JSON_TABLE flags the conversion. Preserve the original policy for other inputs, including
+        // missing members, multiple matches and invalid JSON in the original document cast.
+        string error = outcome.Policy switch
+        {
+            DocumentOnOutcome.Error => "JSON_VALUE(JSON_QUOTE(CONCAT('1e999',LEFT(j.t,0))), '$' RETURNING DOUBLE ERROR ON ERROR)",
+            DocumentOnOutcome.Value => JsonNumberTarget.FixedValue(outcome, "DOUBLE") ??
+                throw Unsupported("document.mysql.json-value.default", "The floating-point outcome requires a finite literal."),
+            _ => "NULL"
+        };
+        writer.Write("(SELECT CASE WHEN s.sig='' OR s.dot_pos+s.exp10 < -324 THEN IF(s.neg,-0e0,0e0) WHEN " +
+            JsonNumberDigits.OverflowsDouble("") + " THEN " + error + " ELSE JSON_VALUE(d.doc, " + clauses +
+            ") END FROM (SELECT CAST(");
+        writer.Visit(document, 0);
+        writer.Write(" AS JSON) AS doc LIMIT 1) AS d CROSS JOIN JSON_TABLE(d.doc, '$' COLUMNS(v JSON PATH " + path +
+            " NULL ON EMPTY NULL ON ERROR, t LONGTEXT PATH " + path + " NULL ON EMPTY NULL ON ERROR, w DOUBLE PATH " + path +
+            " NULL ON EMPTY NULL ON ERROR)) AS j");
+        JsonNumberDigits.Write("", 309, writer, "j.w IS NULL AND JSON_TYPE(j.v)='STRING'");
+        writer.Write(")");
     }
 
     private static string IntegerDefault(DocumentOutcome outcome, string store) =>

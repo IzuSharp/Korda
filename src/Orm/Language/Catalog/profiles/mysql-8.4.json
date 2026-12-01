@@ -14002,12 +14002,12 @@
     {
       "OperationId": "document.default-on-empty",
       "AvailabilityId": "mysql.json-value.fixed-path.double",
-      "State": "Native",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.json-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "mysql.json-value.checked-double",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -14254,12 +14254,12 @@
     {
       "OperationId": "document.default-on-error",
       "AvailabilityId": "mysql.json-value.fixed-path.double",
-      "State": "Native",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.json-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "mysql.json-value.checked-double",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -14558,12 +14558,12 @@
     {
       "OperationId": "document.error-on-empty",
       "AvailabilityId": "mysql.json-value.fixed-path.double",
-      "State": "Native",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.json-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "mysql.json-value.checked-double",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -14820,12 +14820,12 @@
     {
       "OperationId": "document.error-on-error",
       "AvailabilityId": "mysql.json-value.fixed-path.double",
-      "State": "Native",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.json-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "mysql.json-value.checked-double",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -15832,12 +15832,12 @@
     {
       "OperationId": "document.json-value",
       "AvailabilityId": "mysql.json-value.fixed-path.double",
-      "State": "Native",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.json-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "mysql.json-value.checked-double",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -16361,12 +16361,12 @@
     {
       "OperationId": "document.null-on-empty",
       "AvailabilityId": "mysql.json-value.fixed-path.double",
-      "State": "Native",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.json-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "mysql.json-value.checked-double",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -16623,12 +16623,12 @@
     {
       "OperationId": "document.null-on-error",
       "AvailabilityId": "mysql.json-value.fixed-path.double",
-      "State": "Native",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.json-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "mysql.json-value.checked-double",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
@@ -16924,12 +16924,12 @@
     {
       "OperationId": "document.returning",
       "AvailabilityId": "mysql.json-value.fixed-path.double",
-      "State": "Native",
+      "State": "Emulated",
       "ValidatorIds": [
         "document.json-options"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
+      "LoweringRuleId": "mysql.json-value.checked-double",
+      "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
