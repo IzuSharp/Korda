@@ -82,6 +82,7 @@ var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
 if (suite is "all" or "binding")
 {
     Check(sites.Length == 17, "Unrelated lookalike should be ignored.");
+    MethodIdentityCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     var emptyDefaults = Analyze(rows, SqlPrecompilePolicy.Auto, []);
     Check(emptyDefaults[0].Plan?.ProfileCandidates is [{ Name: "lite" }] &&
         emptyDefaults[1].Diagnostic is { Code: "ORMPC027", Severity: ProtocolSeverity.Info },
@@ -153,6 +154,7 @@ if (suite is "all" or "semantics")
             "Captured SQL/parameter provenance changed on " + profile.Name);
     }
     FilteredScalarCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    ScalarComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarExpressionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     StaticDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     TextMeasureCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
