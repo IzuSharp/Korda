@@ -32,9 +32,25 @@ internal static class StaticTemplateEmitter
             $"MaximumExclusive = {maximum}, Placeholders = {style}, Settings = {settings} }}";
     }
 
+    private static readonly Dictionary<ClrTypeIdentity, string> NullableColumnTypes = new()
+    {
+        [SqlTypes.NullableInt32.Descriptor.ClrIdentity] = "int?",
+        [SqlTypes.NullableInt64.Descriptor.ClrIdentity] = "long?",
+        [SqlTypes.NullableBoolean.Descriptor.ClrIdentity] = "bool?",
+        [SqlTypes.NullableFloat64.Descriptor.ClrIdentity] = "double?",
+        [SqlTypes.NullableDecimal.Descriptor.ClrIdentity] = "decimal?"
+    };
+
+    private static string RuntimeType(SqlTypeDescriptor descriptor) =>
+        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : ScalarValueType.Of(descriptor).Keyword;
+
+    internal static string FieldType(SqlTypeDescriptor descriptor) =>
+        descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity && descriptor.Nullability == SqlNullability.Nullable
+            ? "string?" : RuntimeType(descriptor);
+
     private static string Descriptor(SqlTypeDescriptor descriptor, string type)
     {
-        if (ScalarValueType.Of(descriptor).Keyword != type)
+        if (RuntimeType(descriptor) != type)
             throw RewriteVerifier.Invalid("The scalar template requires a different CLR carrier.");
         var facets = descriptor.Facets;
         string element = facets.ElementType is { } elementType ? $"new {Orm}SqlTypeId({Literal(elementType.Value)})" : "null";
@@ -72,7 +88,7 @@ internal static class StaticTemplateEmitter
             if (member.Kind != ResultMemberKind.Scalar || member.Nested is not null || member.FirstOrdinal != i ||
                 member.Width != 1 || column.Ordinal != i)
                 throw RewriteVerifier.Invalid("The SQL result does not have contiguous scalar columns.");
-            var type = singleColumnType ?? ScalarValueType.Of(column.Type).Keyword;
+            var type = singleColumnType == "string?" ? "string" : singleColumnType ?? RuntimeType(column.Type);
             columns.Add($"new {Orm}ResultColumn({i}, {Literal(column.Alias)}, {Descriptor(column.Type, type)}, {Literal(column.ConversionId)})");
             members.Add($"new {Orm}ResultMember({Literal(member.Name)}, {i}, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, type)})");
         }
