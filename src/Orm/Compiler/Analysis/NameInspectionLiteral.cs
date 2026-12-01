@@ -120,6 +120,7 @@ internal static partial class NameInspectionLiteral
         return input switch
         {
             IArrayCreationOperation { Initializer: { } items } => items.ElementValues,
+            IArrayCreationOperation { Initializer: null, DimensionSizes: [{ ConstantValue: { HasValue: true, Value: 0 } }] } => [],
             ICollectionExpressionOperation collection => collection.Elements,
             _ => throw new UnprovenOperand()
         };

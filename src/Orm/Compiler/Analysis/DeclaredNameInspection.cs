@@ -90,6 +90,11 @@ internal static partial class NameInspectionLiteral
             return InsertModel(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "mutation.field-operand" && call is not null)
             return MutationOperandField(call, binding, matcher, bindings);
+        if (call is not null && (binding.ResultRuleId == "mutation.guarded-write" ||
+            binding.OperationId is "update.target" or "delete.target" or "update.confirm-all-rows"))
+            return GuardedWrite(call, binding, matcher, bindings);
+        if (call is not null && binding.OperationId == "delete.where" && binding.ResultRuleId != "mutation.condition")
+            return PredicateStage(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "mutation.condition" && call is not null)
             return PredicateStage(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "mutation.assignment-stage" && call is not null)

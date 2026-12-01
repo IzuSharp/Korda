@@ -19,7 +19,7 @@ internal static partial class NameInspectionLiteral
         if (receiver is Table table && method.Name == nameof(Sql.InsertInto))
         {
             if (method.Parameters[1].Type.Name == "RowExpression")
-                result = Sql.InsertInto(table).Columns(RowFields(operands[0])).AsInsert();
+                result = Sql.InsertInto(table).Columns(ClosedRow(operands[0], matcher, bindings).Fields.ToArray()).AsInsert();
             else if (method.Parameters[1].Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
                 result = Sql.InsertInto(table).Columns(Fields()).AsInsert();
             else
@@ -31,7 +31,7 @@ internal static partial class NameInspectionLiteral
             {
                 nameof(DmlOperations.Columns) => insert.Columns(Fields()).AsInsert(),
                 nameof(DmlOperations.Values) when method.Parameters[start].Type.Name.StartsWith("RowExpression", StringComparison.Ordinal) =>
-                    insert.Values(RowFields(operands[0])),
+                    insert.Values(ClosedRow(operands[0], matcher, bindings).Fields.ToArray()),
                 nameof(DmlOperations.Values) => insert.Values(Fields()),
                 nameof(InsertRowsN.ValuesOfRows) => AppendRows(insert, operands[0]),
                 nameof(InsertRowsN.Select) or nameof(DmlOperations.FromSelect) =>
@@ -53,28 +53,25 @@ internal static partial class NameInspectionLiteral
             return [.. operands.Select(v => ClosedField(v, matcher, bindings))];
         }
 
-        IField[] RowFields(IOperation operand)
-        {
-            if (operand is not IInvocationOperation row || row.TargetMethod.ContainingType.Name != nameof(Sql) ||
-                row.TargetMethod.Name != nameof(Sql.Row) || matcher.Match(row.TargetMethod).Binding is not { } constructor)
-                throw new UnprovenOperand();
-            var values = row.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
-            var items = row.TargetMethod.Parameters[0].Type.Name == "Field"
-                ? [.. values.Select(v => ClosedField(v, matcher, bindings))]
-                : Elements(values[0], "Korda.Orm.IField").Select(v => ClosedField(v, matcher, bindings)).ToArray();
-            // The shared row constructor checks its signature and forbids an empty or excessive degree.
-            var model = Sql.Row(items);
-            bindings.Add(constructor);
-            return [.. model.Fields];
-        }
-
         InsertBuilder AppendRows(InsertBuilder original, IOperation operand)
         {
             var carrier = method.Parameters[start].Type;
             var element = carrier is IArrayTypeSymbol array ? array.ElementType : ((INamedTypeSymbol)carrier).TypeArguments[0];
             foreach (var row in Elements(operand, element.ToDisplayString()))
-                original = original.Values(RowFields(row));
+                original = original.Values(ClosedRow(row, matcher, bindings).Fields.ToArray());
             return original;
         }
+    }
+
+    private static RowExpressionN ClosedRow(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        if (operand is not IInvocationOperation row || row.TargetMethod.ContainingType.Name != nameof(Sql) ||
+            row.TargetMethod.Name != nameof(Sql.Row) || matcher.Match(row.TargetMethod).Binding is not { } constructor)
+            throw new UnprovenOperand();
+        var values = row.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
+        IEnumerable<IOperation> inputs = row.TargetMethod.Parameters[0].Type.Name == "Field" ? values : Elements(values[0], "Korda.Orm.IField");
+        var result = Sql.Row(inputs.Select(v => ClosedField(v, matcher, bindings)).ToArray());
+        bindings.Add(constructor);
+        return result;
     }
 }

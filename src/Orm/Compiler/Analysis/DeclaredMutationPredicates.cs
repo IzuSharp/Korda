@@ -13,6 +13,23 @@ internal static partial class NameInspectionLiteral
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
         var state = Declaration(args[0], matcher, bindings);
         string name = call.TargetMethod.Name;
+        if (name == nameof(DmlOperations.AddConditions) || name == nameof(DmlOperations.Where) && args.Length == 2 &&
+            call.TargetMethod.Parameters[^1].Type is IArrayTypeSymbol or INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
+        {
+            var group = Elements(args[^1], "Korda.Orm.Condition").Select(v => ClosedCondition(v, matcher, bindings)).ToArray();
+            var kind = args.Length == 2 ? ConditionOperator.And : args[1].ConstantValue is { HasValue: true, Value: int ordinal }
+                ? (ConditionOperator)ordinal : throw new UnprovenOperand();
+            object grouped = (state, name) switch
+            {
+                (UpdateBuilder update, nameof(DmlOperations.Where)) => update.Where(group),
+                (UpdateBuilder update, _) => update.AddConditions(kind, group),
+                (DeleteBuilder delete, nameof(DmlOperations.Where)) => delete.Where(group),
+                (DeleteBuilder delete, _) => delete.AddConditions(kind, group),
+                _ => throw new UnprovenOperand()
+            };
+            bindings.Add(binding);
+            return grouped;
+        }
         Condition condition;
         if (name.EndsWith("Exists", StringComparison.Ordinal))
         {
@@ -22,6 +39,8 @@ internal static partial class NameInspectionLiteral
                 condition = Sql.Exists(ExistenceQuery(args[1], matcher, bindings));
             if (name.EndsWith("NotExists", StringComparison.Ordinal)) condition = condition.Not();
         }
+        else if (args.Length == 2 && call.TargetMethod.Parameters[1].Type.Name != nameof(SqlFragment))
+            condition = ClosedCondition(args[1], matcher, bindings);
         else if (args.Length == 2)
         {
             if (args[1] is not IInvocationOperation fragment || matcher.Match(fragment.TargetMethod).Binding is not { } source ||
@@ -34,6 +53,16 @@ internal static partial class NameInspectionLiteral
 
         object result = (state, name) switch
         {
+            (UpdateBuilder update, nameof(DmlOperations.Where) or nameof(DmlOperations.WhereExists) or nameof(DmlOperations.WhereNotExists)) => update.Where(condition),
+            (UpdateBuilder update, nameof(DmlOperations.And) or nameof(DmlOperations.AndExists) or nameof(DmlOperations.AndNotExists)) => update.And(condition),
+            (UpdateBuilder update, nameof(DmlOperations.Or) or nameof(DmlOperations.OrExists) or nameof(DmlOperations.OrNotExists)) => update.Or(condition),
+            (UpdateBuilder update, nameof(DmlOperations.AndNot)) => update.AndNot(condition),
+            (UpdateBuilder update, nameof(DmlOperations.OrNot)) => update.OrNot(condition),
+            (DeleteBuilder delete, nameof(DmlOperations.Where) or nameof(DmlOperations.WhereExists) or nameof(DmlOperations.WhereNotExists)) => delete.Where(condition),
+            (DeleteBuilder delete, nameof(DmlOperations.And) or nameof(DmlOperations.AndExists) or nameof(DmlOperations.AndNotExists)) => delete.And(condition),
+            (DeleteBuilder delete, nameof(DmlOperations.Or) or nameof(DmlOperations.OrExists) or nameof(DmlOperations.OrNotExists)) => delete.Or(condition),
+            (DeleteBuilder delete, nameof(DmlOperations.AndNot)) => delete.AndNot(condition),
+            (DeleteBuilder delete, nameof(DmlOperations.OrNot)) => delete.OrNot(condition),
             (ConflictBuilder conflict, nameof(DmlOperations.Where)) => conflict.Where(condition),
             (InsertBuilder insert, nameof(DmlOperations.Where) or nameof(DmlOperations.WhereExists) or nameof(DmlOperations.WhereNotExists)) => insert.Where(condition),
             (InsertBuilder insert, nameof(DmlOperations.And) or nameof(DmlOperations.AndExists) or nameof(DmlOperations.AndNotExists)) => insert.And(condition),
