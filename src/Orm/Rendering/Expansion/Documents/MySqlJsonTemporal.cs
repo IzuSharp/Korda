@@ -23,24 +23,6 @@ internal static class MySqlJsonTemporal
     internal static string InvalidDate(string value) => "YEAR(" + value + ")<1000 OR MONTH(" + value + ")=0 OR DAY(" + value +
         ")=0 OR LAST_DAY(" + value + ") IS NULL OR DAY(" + value + ")>DAY(LAST_DAY(" + value + "))";
 
-    // A null SQL fragment reserves the physical slot where the typed parameter or outer column is written.
-    internal static string? Fallback(DocumentOutcome outcome, string store, Func<KordaOrmException> unsupported) => outcome.Policy switch
-    {
-        DocumentOnOutcome.Default or DocumentOnOutcome.Null => "NULL",
-        DocumentOnOutcome.Value when outcome.DefaultValue is ParameterNode or ColumnNode => null,
-        DocumentOnOutcome.Value when outcome.DefaultValue is LiteralNode { Value: TypedLiteral.NullValue } => "NULL",
-        DocumentOnOutcome.Value when Literal(outcome.DefaultValue, store) is { } value => "'" + value + "'",
-        _ => throw unsupported()
-    };
-
-    internal static void WriteOutcome(ISqlWriter writer, string? sql, DocumentOutcome outcome, string store)
-    {
-        if (sql is not null) { writer.Write(sql); return; }
-        writer.Write("CAST(");
-        writer.Visit(outcome.DefaultValue!, 0);
-        writer.Write(" AS " + store + ")");
-    }
-
     internal static string? Literal(SqlNode? value, string store) => (store, value) switch
     {
         ("DATE", LiteralNode { Value: TypedLiteral.DateValue date }) when date.Value.Year >= 1000 =>

@@ -35,11 +35,11 @@ internal static class MySqlJsonValueWriter
             throw Unsupported("document.mysql.json-value.path-spelling", "This path requires the declared NO_BACKSLASH_ESCAPES mode.");
 
         bool temporal = result is "DATE" or "TIME(6)" or "DATETIME(6)";
-        if (temporal && (node.OnEmpty.DefaultValue is ParameterNode or ColumnNode || node.OnError.DefaultValue is ParameterNode or ColumnNode))
+        if ((temporal || result is "SIGNED" or "UNSIGNED") && (node.OnEmpty.DefaultValue is ParameterNode or ColumnNode || node.OnError.DefaultValue is ParameterNode or ColumnNode))
         {
             if (SingleTargetJsonPath.Normalize(path.Value, DatabaseFamily.MySql) is not { } singular)
-                throw Unsupported("document.mysql.json-value.path-cardinality", "A typed temporal fallback requires a fixed singular path.");
-            MySqlJsonTemporalOutcomeWriter.Write(node, document, singular, result, writer);
+                throw Unsupported("document.mysql.json-value.path-cardinality", "A typed scalar fallback requires a fixed singular path.");
+            MySqlJsonScalarOutcomeWriter.Write(node, document, singular, result, narrow, writer);
             return;
         }
         var onEmpty = Outcome(node.OnEmpty, result, type!);

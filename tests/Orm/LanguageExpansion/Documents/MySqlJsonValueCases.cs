@@ -86,6 +86,8 @@ internal static class MySqlJsonValueCases
         Narrow(SqlTypes.NullableUInt16, (ushort)7, (ushort)11);
         Narrow(SqlTypes.NullableInt32, 7, 11);
         Narrow(SqlTypes.NullableUInt32, 7u, 11u);
+        EmitBound("int64", "int64", value);
+        EmitBound("uint64", "uint64", Sql.JsonValue(input, path).Returning(SqlTypes.NullableUInt64));
         var caps = ExpansionCatalog.Describe(profile);
         foreach (var id in new[] { "document.returning", "document.null-on-empty", "document.error-on-empty", "document.default-on-empty",
                                    "document.null-on-error", "document.error-on-error", "document.default-on-error" })
@@ -119,23 +121,24 @@ internal static class MySqlJsonValueCases
 
         foreach (var id in new[] { "document.default-on-empty", "document.default-on-error" })
             if (caps.Require(id, "mysql.json-value.parameter-default").ReasonId != "document.mysql.json-value.default")
-                throw new Exception("The profile lost its MySQL JSON_VALUE default-literal prerequisite.");
+                throw new Exception("The general MySQL JSON_VALUE parameter-default cell must retain its unsupported classification.");
 
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt64), "document.mysql.json-value.path");
-        Reject(value.DefaultOnError(Sql.Value((long?)-7, SqlTypes.NullableInt64)), "document.mysql.json-value.default");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32).DefaultOnError(Sql.Value((int?)7, SqlTypes.NullableInt32)),
-            "document.mysql.json-value.default");
+        var longParameter = Sql.Value((long?)-7, SqlTypes.NullableInt64);
+        Reject(value.DefaultOnError(Sql.Coalesce(longParameter, longParameter)), "document.mysql.json-value.default");
+        Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableInt64).DefaultOnError(longParameter),
+            "document.mysql.json-value.path-cardinality");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int32), "document.mysql.json-value.returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "document.mysql.json-value.returning");
 
-        void EmitTemporal<T>(string name, Field<T> value, Field<T> missing, Field<T> invalid, Field<T> nullValue)
+        void EmitBound<T>(string name, string category, Field<T> value)
         {
-            string availability = "mysql.json-value.singular-path." + (name switch { "time" => "time6", "stamp" => "datetime6", _ => name });
+            string availability = "mysql.json-value.singular-path." + category;
             var capabilities = ExpansionCatalog.Describe(profile);
             foreach (string operation in new[] { "document.json-value", "document.default-on-empty", "document.default-on-error" })
                 foreach (string kind in new[] { ".bound-default", ".outer-column-default" })
                     if (capabilities.Require(operation, availability + kind).State != SqlCapabilityState.Emulated)
-                        throw new Exception("Missing typed temporal outcome " + operation + "/" + availability + kind);
+                        throw new Exception("Missing typed JSON outcome " + operation + "/" + availability + kind);
 
             var emptyParameter = Sql.Param("empty", value.Type);
             var errorParameter = Sql.Param("invalid", value.Type);
@@ -151,13 +154,17 @@ internal static class MySqlJsonValueCases
                 string sql = new TestWriter(profile, item =>
                 {
                     if (item.Type != (item.Slot == document.Id ? Sql.NullableJsonType.Descriptor : value.Type.Descriptor))
-                        throw new Exception("Unexpected temporal JSON parameter type.");
+                        throw new Exception("Unexpected JSON parameter type.");
                     visits.Add(item.Slot);
                 }).Render(field.Node);
-                if (!visits.SequenceEqual(expected)) throw new Exception("Unexpected temporal JSON parameter order.");
+                if (!visits.SequenceEqual(expected)) throw new Exception("Unexpected JSON parameter order.");
                 File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + suffix + ".sql"), "SELECT " + sql);
             }
+        }
 
+        void EmitTemporal<T>(string name, Field<T> value, Field<T> missing, Field<T> invalid, Field<T> nullValue)
+        {
+            EmitBound(name, name switch { "time" => "time6", "stamp" => "datetime6", _ => name }, value);
             foreach (var (suffix, field) in new[] { ("", value.DefaultOnEmpty(missing).DefaultOnError(invalid)),
                 ("-null", value), ("-default-null", value.DefaultOnEmpty(nullValue).DefaultOnError(nullValue)),
                 ("-error", value.ErrorOnEmpty().ErrorOnError()) })
@@ -178,6 +185,7 @@ internal static class MySqlJsonValueCases
             var field = Sql.JsonValue(input, path).Returning(type);
             var choices = new[] { ("defaults", field.DefaultOnEmpty(Sql.Literal<T?>(missing, type)).DefaultOnError(Sql.Literal<T?>(invalid, type))),
                                   ("null", field.NullOnError()), ("error", field.ErrorOnError()) };
+            EmitBound(type.Descriptor.Id.Value, type.Descriptor.Id.Value, field);
             foreach (var (policy, expression) in choices)
             {
                 int count = 0;

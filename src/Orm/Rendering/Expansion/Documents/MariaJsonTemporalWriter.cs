@@ -28,9 +28,9 @@ internal static class MariaJsonTemporalWriter
             invalid += " OR (BINARY " + text + " REGEXP BINARY '^[[:space:]]*" + Date + Separator + "' AND (" +
                 alias + ".stamp IS NULL OR " + MySqlJsonTemporal.InvalidDate(alias + ".stamp") + "))";
         writer.Write("(SELECT CAST(CASE WHEN " + alias + ".present=0 THEN ");
-        MySqlJsonTemporal.WriteOutcome(writer, onEmpty, node.OnEmpty, store);
+        MySqlJsonOutcome.WriteOutcome(writer, onEmpty, node.OnEmpty, store);
         writer.Write(" WHEN " + alias + ".v IS NULL OR JSON_TYPE(" + alias + ".v)='NULL' THEN NULL WHEN " + invalid + " THEN ");
-        MySqlJsonTemporal.WriteOutcome(writer, onError, node.OnError, store);
+        MySqlJsonOutcome.WriteOutcome(writer, onError, node.OnError, store);
         writer.Write(" ELSE " + val + " END AS " + store + ") FROM JSON_TABLE(");
         writer.Visit(document, 0);
         writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
@@ -40,7 +40,7 @@ internal static class MariaJsonTemporalWriter
 
         string? Outcome(DocumentOutcome outcome) => outcome.Policy == DocumentOnOutcome.Error
             ? "(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE " + alias + ".present>=0)"
-            : MySqlJsonTemporal.Fallback(outcome, store, UnsupportedDefault);
+            : MySqlJsonOutcome.Fallback(outcome, store, UnsupportedDefault);
     }
 
     private static KordaOrmException UnsupportedDefault() => new("KORM-DIALECT-001", "document.maria.json-value.temporal-default",

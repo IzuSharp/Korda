@@ -109,11 +109,26 @@ def verify(client, directory, env=None):
 
     cases.append(("date-bound", b'{"n":', "3141 (22032)"))
 
+    integers = {
+        "int8": (-128, 127), "uint8": (0, 255), "int16": (-32768, 32767), "uint16": (0, 65535),
+        "int32": (-2**31, 2**31 - 1), "uint32": (0, 2**32 - 1),
+        "int64": (-2**63, 2**63 - 1), "uint64": (0, 2**64 - 1)
+    }
+    for name, (low, high) in integers.items():
+        cases.extend([
+            (name + "-bound", {}, str(low)), (name + "-bound", {"n": low}, str(low)),
+            (name + "-bound", {"n": high}, str(high)), (name + "-bound", {"n": low - 1}, str(high)),
+            (name + "-bound", {"n": str(high + 1)}, str(high)), (name + "-bound", {"n": 1.5}, "2"),
+            (name + "-bound", {"n": "invalid"}, str(high)), (name + "-bound", {"n": None}, "NULL"),
+            (name + "-bound", None, "NULL"), (name + "-missing-error", {}, "3966 (22035)"),
+            (name + "-conversion-error", {"n": high + 1}, "1690 (22003)"),
+            (name + "-conversion-error", {"n": "bad"}, "1690 (22003)")])
+
     def parameters(label):
         name, _, suffix = label.partition("-")
-        if name not in temporal or suffix not in {"bound", "missing-error", "conversion-error"}:
+        if (name not in temporal and name not in integers) or suffix not in {"bound", "missing-error", "conversion-error"}:
             return "", "@doc"
-        missing, invalid, _, _ = temporal[name]
+        missing, invalid = temporal[name][:2] if name in temporal else integers[name]
         setup = f"SET @e='{missing}', @r='{invalid}'; "
         values = {"bound": "@e,@r,@doc", "missing-error": "@r,@doc", "conversion-error": "@e,@doc"}
         return setup, values[suffix]
@@ -132,11 +147,12 @@ def verify(client, directory, env=None):
         if expected in {"1690 (22003)", "3141 (22032)", "3966 (22035)", "3967 (22034)"}:
             assert result.returncode and expected in result.stderr, (label, result.stderr)
         else:
-            assert result.returncode == 0 and result.stdout.strip() == expected, (label, result.stdout, result.stderr)
+            assert result.returncode == 0 and result.stdout.strip() == expected, (label, document, expected, result.stdout, result.stderr)
     wire_types = [("ordinary", "bigint"), ("single", "double"), ("double", "double"), ("date", "date"), ("time", "time(6)"), ("stamp", "datetime(6)")]
     wire_types += [("defaults-" + target, "bigint unsigned" if target.startswith("u") else "bigint")
                    for target in ("int8", "uint8", "int16", "uint16", "int32", "uint32")]
     wire_types += [("date-bound", "date"), ("time-bound", "time(6)"), ("stamp-bound", "datetime(6)")]
+    wire_types += [(name + "-bound", "bigint unsigned" if name.startswith("u") else "bigint") for name in integers]
     for label, sql_type in wire_types:
         setup, arguments = parameters(label)
         selected = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
