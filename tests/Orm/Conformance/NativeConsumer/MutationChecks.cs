@@ -66,6 +66,14 @@ internal static class MutationChecks
             Reject("SQL", () => Comparison.Sql("SELECT 1 /*!40000 + 1 */", "SELECT 1", profile, [], []));
             Reject("SQL", () => Comparison.Sql("SELECT 1 /*!40000 + 1 */", "SELECT 1 /*!40001 + 1 */", profile, [], []));
         }
+        const string continued = "SELECT 'north'\n'west'";
+        Comparison.Sql(continued, "SELECT 'north' -- adjoining literal\r\n 'west'", "postgres-18", [], []);
+        foreach (var gap in new[] { " ", "\t", "/*\n*/", "\n/* gap */", "/* gap */\n" })
+            Reject("SQL", () => Comparison.Sql(continued, "SELECT 'north'" + gap + "'west'", "postgres-18", [], []));
+        Comparison.Sql(continued, "SELECT 'north' 'west'", "sqlite-3.45", [], []);
+        const string escaped = "SELECT E'north'\n'\\'s'";
+        Comparison.Sql(escaped, escaped.Replace("\n", "-- continued\r\n"), "postgres-18", [], []);
+        Reject("SQL", () => Comparison.Sql(escaped, escaped.Replace("s'", "x'"), "postgres-18", [], []));
         ParameterSpec[] parameters = [new("a", 0, -1, "int64", false), new("b", 1, -1, "int64", false)];
         Comparison.Sql("SELECT @p0 /*M!110800 + @p1 */", "SELECT @p0/*M!110800 +@p1*/",
             maria, parameters, parameters);
