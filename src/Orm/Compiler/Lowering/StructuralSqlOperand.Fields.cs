@@ -12,6 +12,7 @@ internal sealed partial class StructuralSqlOperand
 
     private static Query<object>? Projection(IField first, IField? second) => first switch
     {
+        Field<byte[]> f => Select(f, second),
         Field<int> f => Select(f, second),
         Field<short> f => Select(f, second),
         Field<short?> f => Select(f, second),
@@ -40,6 +41,7 @@ internal sealed partial class StructuralSqlOperand
     private static Query<object>? Select<T>(Field<T> first, IField? second) => second switch
     {
         null => PreserveShape(Sql.Select(first)),
+        Field<byte[]> f => PreserveShape(Sql.Select(first, f)),
         Field<int> f => PreserveShape(Sql.Select(first, f)),
         Field<short> f => PreserveShape(Sql.Select(first, f)),
         Field<long> f => PreserveShape(Sql.Select(first, f)),
@@ -89,6 +91,7 @@ internal sealed partial class StructuralSqlOperand
                 "int32" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt32)),
                 "int64" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int64)),
                 "int64" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt64)),
+                "binary" => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Binary)),
                 "text" => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Text)),
                 _ => throw new Unproved(call, "ORMPC004", "The physical column has no closed DDL field recipe.")
             };
@@ -118,11 +121,16 @@ internal sealed partial class StructuralSqlOperand
             (SpecialType.System_Double, double n) => Sql.Literal(n),
             (SpecialType.System_Decimal, decimal n) => Sql.Literal(n),
             (SpecialType.System_Boolean, bool flag) => Sql.Literal(flag),
+            (_, byte[] bytes) when ScalarValueType.IsBinary(parameter.Type) && !method.IsGenericMethod => Sql.Literal(bytes),
             (SpecialType.System_String, null) when method.IsGenericMethod => Sql.Literal<string?>(null),
             (SpecialType.System_String, string value) => method.IsGenericMethod ? Sql.Literal<string>(value) : Sql.Literal(value),
             _ => null
         };
-        if (field is not null) recipes.Add(binding.ReplayRecipeId);
+        if (field is not null)
+        {
+            recipes.Add(binding.ReplayRecipeId);
+            if (binding.ResultRuleId == "literal.closed-binary") IncludesStructuralQuery = true;
+        }
         return field;
     }
 }

@@ -203,21 +203,17 @@ internal static class CompiledSiteEmitter
         else
             (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, edits,
                 operand.Rewrite, staticCall, wholeQuery);
-        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync");
+        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync");
         output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, PureDeclarations = plan.FixedCte is { } prefix ? [prefix.Definition,prefix.Reference] : [] };
         missReason = null;
         return true;
     }
 
     private static string EmitClass(string name, CompiledSitePlan plan,
-        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string terminal, bool isAsync)
+        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string returnType, string terminal, bool isAsync)
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
-        bool nullableResult = (resultType == "string" || plan.DtoProjection?.ReferenceResult == true) && terminal.Contains("OrDefault", StringComparison.Ordinal);
-        string returnRow = nullableResult ? resultType + "?" : resultType;
-        if (terminal is "ToList" or "ToListAsync") returnRow = $"global::System.Collections.Generic.List<{returnRow}>";
-        string returnType = isAsync ? $"global::System.Threading.Tasks.Task<{returnRow}>" : returnRow;
         string tokenParameter = isAsync ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
         string tokenArgument = isAsync ? ", cancellationToken" : "";
         bool guarded = operand.Rewrite is null;

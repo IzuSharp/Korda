@@ -68,7 +68,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (input.ConstantValue is { HasValue: true } constant)
         {
             if (constant.Value is null) return null;
-            if (type.SpecialType is SpecialType.System_String or SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_Boolean or SpecialType.System_Double or SpecialType.System_Single or SpecialType.System_Decimal)
+            if (type.SpecialType is SpecialType.System_Byte or SpecialType.System_String or SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_Boolean or SpecialType.System_Double or SpecialType.System_Single or SpecialType.System_Decimal)
                 return constant.Value;
             if (constant.Value is int flag && type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Contracts")
             {
@@ -271,6 +271,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             return Materialize<RowExpressionN>();
         return element.ToDisplayString() switch
         {
+            "byte" => Materialize<byte>(),
             "string" => Materialize<string>(),
             "Korda.Orm.NamedWindow" => Materialize<NamedWindow>(),
             "Korda.Orm.SqlCompositeAttribute" => Materialize<SqlCompositeAttribute>(),
