@@ -211,6 +211,13 @@ internal static class Program
         int removed = Sql.Command(text: "DELETE FROM counters WHERE y=7", profile: SqliteProfile.Create()).Execute(session);
         control.CommandText = "SELECT count(*) FROM counters";
         if (removed != 1 || (long)control.ExecuteScalar()! != 0L) throw new Exception("Zero-hole declared command lost its effect.");
+        int rawAdded = Sql.Raw(text: "INSERT INTO counters (x,y,z) VALUES (42,'{9}?',7)", profile: SqliteProfile.Create())
+            .AsCommand().Execute(session);
+        control.CommandText = "SELECT y FROM counters WHERE x=42 AND z=7";
+        if (rawAdded != 1 || (string?)control.ExecuteScalar() != "{9}?") throw new Exception("Raw DML changed literal SQL.");
+        int rawRemoved = Sql.Raw(SqliteProfile.Create(), "DELETE FROM counters").AsCommand(allowAllRows: true).Execute(session);
+        control.CommandText = "SELECT count(*) FROM counters";
+        if (rawRemoved != 1 || (long)control.ExecuteScalar()! != 0L) throw new Exception("Raw DML lost explicit all-row permission.");
         control.CommandText = "CREATE TABLE typed_input (label TEXT, serial INTEGER, scale REAL)";
         control.ExecuteNonQuery();
         Events.Clear();

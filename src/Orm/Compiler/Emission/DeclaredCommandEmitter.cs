@@ -11,6 +11,26 @@ internal static class DeclaredCommandEmitter
         DeclaredCommandPlan command, CaptureReplayPlan replay, string owner)
     {
         const string orm = "global::Korda.Orm.";
+        if (command.Raw is { } raw)
+        {
+            if (!site.Captures.IsEmpty || !command.Operands.IsEmpty || raw.Call.Syntax is not InvocationExpressionSyntax origin ||
+                raw.Call.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != raw.Binding.DocumentationId ||
+                command.Constructor.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != command.Binding.DocumentationId ||
+                !replay.ReplayRecipeIds.SequenceEqual(["Korda.Orm.Sql.Raw", "Korda.Orm.SqlFragment.AsCommand"]))
+                throw RewriteVerifier.Invalid("Invalid raw command replay.");
+            string text = Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(command.Text, quote: true);
+            string permission = raw.AllowAllRows ? "true" : "false";
+            string rawHelpers = $$"""
+                    internal readonly struct Args({{orm}}SqlProfile profile)
+                    {
+                        internal readonly {{orm}}SqlProfile Profile = profile;
+                        internal Args AsCommand(bool allowAllRows = false) => this;
+                    }
+                    internal static Args Raw({{orm}}SqlProfile profile, string text) => new(profile);
+                """;
+            return ([new(origin.Expression.Span, owner + ".Raw")], rawHelpers,
+                $"{orm}Sql.Raw(field.Profile, {text}).AsCommand({permission})");
+        }
         if (command.Constructor.Syntax is not InvocationExpressionSyntax syntax || command.Binding.ReplayRecipeId != "Korda.Orm.Sql.Command" ||
             command.Constructor.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != command.Binding.DocumentationId ||
             !replay.ReplayRecipeIds.SequenceEqual(command.Operands.SelectMany(o => o.ReplayRecipes()).Append(command.Binding.ReplayRecipeId)))
