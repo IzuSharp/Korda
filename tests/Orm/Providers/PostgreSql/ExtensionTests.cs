@@ -69,7 +69,7 @@ internal static partial class Program
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-005") { }
         var unknown = Sql.PostgresType<string>(PostgresTypeFamily.Citext, Sql.Name("shadow","citext"), ci.CodecId, text => text);
         try { await Sql.Select(unknown.Value("text")).SingleAsync(session); throw new Exception("A different qualified type used the public extension codec."); }
-        catch (KordaOrmException error) when (error.Code is "KORM-BIND-005" or "KORM-MAP-002") { }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-005") { }
         await using var cmd = conn.CreateCommand();
         cmd.CommandText = """SELECT 'Upper'::public.citext, 'Root.Child'::public.ltree, '"Mixed" => NULL'::public.hstore, 'plain'::text""";
         await using var data = await cmd.ExecuteReaderAsync();
