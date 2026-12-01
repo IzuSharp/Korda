@@ -8,7 +8,9 @@ namespace Korda.Orm.Compiler.Emission;
 
 internal static class StructuralDdlEmitter
 {
-    private const string Command = "global::Korda.Orm.DdlCommand";
+    private static (string Type, string Replay) Carrier(StaticDdl ddl) => ddl.Command is SqlStatement
+        ? ("global::Korda.Orm.SqlStatement", "ReplayStatement")
+        : ("global::Korda.Orm.DdlCommand", "Replay");
     private const string Capture = "global::Korda.Orm.Execution.CompiledDdlCapture";
 
     internal static (IReadOnlyList<TextChange> Edits, string Helpers) Build(StaticDdl ddl, ExpressionSyntax query, string qualified)
@@ -16,12 +18,12 @@ internal static class StructuralDdlEmitter
         // The static factory lives in the source scope, including its aliases and constants.
         // A hit reserves ordinary relation identities without constructing any SQL nodes.
         if (!ddl.TableReads.IsEmpty) return WithTables(ddl, query, qualified);
-        string replay = $"static () => {query}";
+        var (command, method) = Carrier(ddl);
         bool reserve = ddl.RelationCount != 0;
-        string argument = reserve ? $"new {Capture}({ddl.RelationCount}, {replay})" : replay;
-        string type = reserve ? Capture : $"global::System.Func<{Command}>";
-        string invoke = reserve ? "source.Replay()" : "source()";
-        string helpers = $"    internal readonly struct Args({type} source) {{ internal {Command} Replay() => {invoke}; }}";
+        string declaration = reserve ? $"{Capture} ids, " : "";
+        string argument = (reserve ? $"new {Capture}({ddl.RelationCount}), " : "") + $"static () => {query}";
+        string invoke = reserve ? $"ids.{method}(source, static factory => factory())" : "source()";
+        string helpers = $"    internal readonly struct Args({declaration}global::System.Func<{command}> source) {{ internal {command} Replay() => {invoke}; }}";
         return ([new(query.Span, $"new {qualified}.Args({argument})")], helpers);
     }
 
@@ -29,6 +31,7 @@ internal static class StructuralDdlEmitter
         ExpressionSyntax query, string qualified)
     {
         const string table = "global::Korda.Orm.Table";
+        var (command, method) = Carrier(ddl);
         var groups = ddl.TableReads.GroupBy(read => read.Local, SymbolEqualityComparer.Default).ToArray();
         var names = groups.Select(group => group.First().Syntax.ToString()).ToArray();
         var members = groups.Select((_, i) => "Table" + i).ToArray();
@@ -44,12 +47,12 @@ internal static class StructuralDdlEmitter
         var reads = query.DescendantNodesAndSelf().OfType<IdentifierNameSyntax>().Where(node => substitutions.ContainsKey(node.Span));
         var body = query.ReplaceNodes(reads, (node, _) => SyntaxFactory.ParseExpression(substitutions[node.Span]).WithTriviaFrom(node));
         string factory = $"static {parameter} => {body}";
-        string callback = $"global::System.Func<{stateType}, {Command}>";
+        string callback = $"global::System.Func<{stateType}, {command}>";
         bool reserve = ddl.RelationCount != 0;
         string declaration = reserve ? $"{Capture} ids, " : "";
         string argument = reserve ? $"new {Capture}({ddl.RelationCount}), " : "";
-        string invoke = reserve ? "ids.Replay(state, factory)" : "factory(state)";
-        string helpers = $"    internal readonly struct Args({declaration}{stateType} state, {callback} factory) {{ internal {Command} Replay() => {invoke}; }}";
+        string invoke = reserve ? $"ids.{method}(state, factory)" : "factory(state)";
+        string helpers = $"    internal readonly struct Args({declaration}{stateType} state, {callback} factory) {{ internal {command} Replay() => {invoke}; }}";
         return ([new(query.Span, $"new {qualified}.Args({argument}{state}, {factory})")], helpers);
     }
 }

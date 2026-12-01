@@ -67,6 +67,7 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
                 };
             }
         }
+        if (TryReadControl(input, out var control)) return control;
         if (TryInspect(input, out var inspected)) return inspected;
         if (type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString() == "Korda.Orm.SqlName")
         {
@@ -89,6 +90,7 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
                 var frozen = Read(source, actual);
                 return frozen switch
                 {
+                    ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
                     ImmutableArray<SqlViewField> fields => Array.AsReadOnly(fields.ToArray()),
                     ImmutableArray<SqlKeyColumn> columns => Array.AsReadOnly(columns.ToArray()),
                     ImmutableArray<SqlNamedType> types => Array.AsReadOnly(types.ToArray()),
@@ -195,6 +197,7 @@ internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, 
         {
             "string" => Materialize<string>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),
+            "Korda.Orm.SqlStatement" => Materialize<SqlStatement>(),
             "Korda.Orm.Table" => Materialize<Table>(),
             "Korda.Orm.IField" => Materialize<IField>(),
             "Korda.Orm.Condition" => Materialize<Condition>(),

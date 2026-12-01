@@ -7,7 +7,7 @@ namespace Korda.Orm.Compiler.Model;
 
 internal enum ReceiverRole
 {
-    None, Query, Mutation, DdlCommand, DdlBuilder, Field, Row, Table, Projection,
+    None, Query, Mutation, DdlCommand, DdlBuilder, Statement, Field, Row, Table, Projection,
     Window, Aggregate, SqlLambda, Descriptor
 }
 
