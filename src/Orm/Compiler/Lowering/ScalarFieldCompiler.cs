@@ -40,6 +40,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<T>(expression);
         if (ArithmeticRecipe.Kind(expression.Binding) is { } kind)
             return new(type, Arithmetic(expression, kind, type.Descriptor), ParameterValues.Empty);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function))
@@ -63,10 +64,12 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     private static SqlType<string> TextType(ScalarExpressionPlan expression) =>
         ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
-    internal Field<string> Text(ScalarExpressionPlan expression) => new(TextType(expression), TextNode(expression), ParameterValues.Empty);
+    internal Field<string> Text(ScalarExpressionPlan expression) => FixedRowComparison.IsComponent(expression.Binding.OperationId)
+        ? Component<string>(expression) : new(TextType(expression), TextNode(expression), ParameterValues.Empty);
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
+        if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<string>(expression).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
         var type = TextType(expression);
         if (expression.Binding.OperationId == "atom.a02.literal")
@@ -131,6 +134,10 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         var operands = expression.Operands;
         switch (expression.Binding.OperationId)
         {
+            case "row.compare":
+            case "row.membership":
+            case "row.null-test":
+            case "row.range": return RowComparison(expression);
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();
@@ -145,6 +152,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
+        if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<int>(expression).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);
         if (expression.CaptureOrdinal is { } capture) return Captured(capture, int32);

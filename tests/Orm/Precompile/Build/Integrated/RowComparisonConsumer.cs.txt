@@ -1,0 +1,350 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class RowComparisonConsumer
+{
+    internal static void Verify(OrmSession session, bool hit)
+    {
+        foreach (bool original in new[] { true, false })
+        {
+            foreach (bool equal in new[] { true, false })
+            {
+                var events = new List<string>();
+                string Text(string name) { events.Add(name); return equal || name == "left text" ? "a" : "b"; }
+                int Number(string name) { events.Add(name); return 41; }
+                OrmSession Session() { events.Add("session"); return session; }
+                long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int row = original ? OriginalRows.Pair(Text, Number, Session) : CompiledRows.Pair(Text, Number, Session);
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                if (row != (equal ? 1 : 0) || slots != (!original && hit ? 0 : 4) ||
+                    string.Join(",", events) != "right text,right number,left text,left number,session")
+                    throw new Exception($"Row comparison changed capture order, template dispatch or truth value: {row}/{slots}.");
+            }
+
+            (int A, string? First, int B, string? Second, int Equal, int NotEqual)[] nullCases =
+            [
+                (1, null, 1, null, 0, 0), (1, null, 1, "x", 0, 0), (1, null, 2, null, 0, 1),
+                (1, "x", 1, "x", 1, 0), (1, "x", 1, "y", 0, 1)
+            ];
+            foreach (var (a, first, b, second, equalRow, unequalRow) in nullCases)
+            {
+                long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int positive = original ? OriginalRows.NullableEqual(a, first, b, second, session) :
+                    CompiledRows.NullableEqual(a, first, b, second, session);
+                int negative = original ? OriginalRows.NullableNotEqual(a, first, b, second, session) :
+                    CompiledRows.NullableNotEqual(a, first, b, second, session);
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                if (positive != equalRow || negative != unequalRow || slots != (!original && hit ? 0 : 8))
+                    throw new Exception($"Row comparison changed SQL UNKNOWN or template dispatch: {positive}/{negative}/{slots}.");
+            }
+
+            CheckFixedRecord(session, original, hit);
+            CheckRecordRange(session, original, hit);
+            CheckRecordField(session, original, hit);
+            CheckNullAndRange(session, original, hit);
+            CheckMembershipAndDistinct(session, original, hit);
+            foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
+            {
+                var reads = new List<string>();
+                string? Text(string name) { reads.Add(name); return name == "left text" ? left : right; }
+                int Number(string name) { reads.Add(name); return 42; }
+                OrmSession Session() { reads.Add("session"); return session; }
+                long before = Sql.Param("start", SqlTypes.Int32).Id.Value;
+                int actual = original ? OriginalRows.EqualFields(Text, Number, Session) : CompiledRows.EqualFields(Text, Number, Session);
+                long slots = Sql.Param("end", SqlTypes.Int32).Id.Value - before - 1;
+                if (actual != expected || slots != (!original && hit ? 0 : 4) ||
+                    string.Join(",", reads) != "left number,left text,right text,right number,session")
+                    throw new Exception("Comparing separate row fields lost named argument order or SQL UNKNOWN.");
+            }
+            foreach (string? expected in new[] { "chosen", null })
+            {
+                var reads = new List<string>();
+                string? Text() { reads.Add("selected"); return expected; }
+                int Number() { reads.Add("discarded"); return 7; }
+                OrmSession Session() { reads.Add("session"); return session; }
+                int DiscardedFailure() { reads.Add("failed"); throw new FormatException("unselected"); }
+                long start = Sql.Param("start", SqlTypes.Int32).Id.Value;
+                string? value = original ? OriginalRows.SecondField(Text, Number, Session) : CompiledRows.SecondField(Text, Number, Session);
+                long slots = Sql.Param("end", SqlTypes.Int32).Id.Value - start - 1;
+                if (value != expected || slots != (!original && hit ? 0 : 2) || string.Join(",", reads) != "selected,discarded,session")
+                    throw new Exception("Projecting one component changed its type, evaluation order or capture dispatch.");
+                reads.Clear();
+                try
+                {
+                    _ = original ? OriginalRows.SecondField(Text, DiscardedFailure, Session) : CompiledRows.SecondField(Text, DiscardedFailure, Session);
+                    throw new Exception("An unused row component swallowed the source exception.");
+                }
+                catch (FormatException error) when (error.Message == "unselected") { }
+                if (string.Join(",", reads) != "selected,failed") throw new Exception("The session ran after a discarded component failed.");
+            }
+            var rawReads = new List<string>();
+            string? rawText = "row";
+            int ReadNumber(string name) { rawReads.Add(name); return 7; }
+            string ReadText(string name) { rawReads.Add(name); return rawText!; }
+            OrmSession RawSession() { rawReads.Add("session"); return session; }
+            long rawStart = Sql.Param("start", SqlTypes.Int32).Id.Value;
+            int raw = original ? OriginalRows.RawValues(ReadNumber, ReadText, RawSession) :
+                CompiledRows.RawValues(ReadNumber, ReadText, RawSession);
+            long rawSlots = Sql.Param("end", SqlTypes.Int32).Id.Value - rawStart - 1;
+            if (raw != 1 || rawSlots != (!original && hit ? 0 : 4) ||
+                !rawReads.SequenceEqual(["left text", "left number", "right text", "right number", "session"]))
+                throw new Exception("A typed raw row changed capture order or dispatch.");
+            rawText = null;
+            rawReads.Clear();
+            try
+            {
+                _ = original ? OriginalRows.RawValues(ReadNumber, ReadText, RawSession) :
+                    CompiledRows.RawValues(ReadNumber, ReadText, RawSession);
+                throw new Exception("An inferred raw text row accepted NULL.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004") { }
+            if (!rawReads.SequenceEqual(["left text", "left number"]))
+                throw new Exception("The raw row did not evaluate all arguments before capturing its required text.");
+
+            var componentReads = new List<string>();
+            string? rawRight = null;
+            string? ComponentText(string name) { componentReads.Add(name); return name == "raw text" ? rawRight : null; }
+            int ComponentNumber(string name) { componentReads.Add(name); return 3; }
+            OrmSession ComponentSession() { componentReads.Add("session"); return session; }
+            foreach (string? rhs in new string?[] { null, "different" })
+            {
+                rawRight = rhs;
+                componentReads.Clear();
+                long start = Sql.Param("start", SqlTypes.Int32).Id.Value;
+                int row = original ? OriginalRows.RawComponents(ComponentText, ComponentNumber, ComponentSession) :
+                    CompiledRows.RawComponents(ComponentText, ComponentNumber, ComponentSession);
+                long slots = Sql.Param("end", SqlTypes.Int32).Id.Value - start - 1;
+                if (row != (rhs is null ? 1 : 0) || slots != (!original && hit ? 0 : 4) ||
+                    !componentReads.SequenceEqual(["raw text", "left text", "left number", "raw number", "session"]))
+                    throw new Exception("Raw comparison components lost the receiver descriptors or named evaluation order.");
+            }
+            componentReads.Clear();
+            try
+            {
+                _ = original ? OriginalRows.TokenRawComponents(null, ComponentSession) : CompiledRows.TokenRawComponents(null, ComponentSession);
+                throw new Exception("A required raw comparison component accepted NULL.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004") { }
+            if (componentReads.Count != 0) throw new Exception("A rejected raw comparison evaluated the session.");
+            int tokenRaw = original ? OriginalRows.TokenRawComponents("required", ComponentSession) :
+                CompiledRows.TokenRawComponents("required", ComponentSession);
+            if (tokenRaw != 1 || !componentReads.SequenceEqual(["session"]))
+                throw new Exception("A constant-comparator raw row lost its required result.");
+
+            var stageReads = new List<string>();
+            string? lower = "a";
+            string? StageText(string name) { stageReads.Add(name); return name switch { "value text" => "b", "lower text" => lower, _ => "c" }; }
+            int StageNumber(string name) { stageReads.Add(name); return name switch { "lower" => 7, "upper" => 1, "value" => 4, _ => 0 }; }
+            OrmSession StageSession() { stageReads.Add("session"); return session; }
+            long stageStart = Sql.Param("start", SqlTypes.Int32).Id.Value;
+            int inside = original ? OriginalRows.StagedRange(StageText, StageNumber, StageSession) :
+                CompiledRows.StagedRange(StageText, StageNumber, StageSession);
+            if (inside != 1 || !stageReads.SequenceEqual(["value number", "value text", "lower text", "lower number", "upper text", "upper number", "session"]))
+                throw new Exception("Staged row range changed named source order or result.");
+            stageReads.Clear();
+            int reversed = original ? OriginalRows.StagedRowEndpoint(StageNumber, StageSession) :
+                CompiledRows.StagedRowEndpoint(StageNumber, StageSession);
+            long stageSlots = Sql.Param("end", SqlTypes.Int32).Id.Value - stageStart - 1;
+            if (reversed != 1 || stageSlots != (!original && hit ? 0 : 9) || !stageReads.SequenceEqual(["value", "lower", "upper", "session"]))
+                throw new Exception("The instance range endpoint changed its symmetric bounds or dispatch.");
+            lower = null;
+            stageReads.Clear();
+            try
+            {
+                _ = original ? OriginalRows.StagedRange(StageText, StageNumber, StageSession) :
+                    CompiledRows.StagedRange(StageText, StageNumber, StageSession);
+                throw new Exception("The first range stage accepted a required NULL lower component.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004") { }
+            if (!stageReads.SequenceEqual(["value number", "value text", "lower text", "lower number"]))
+                throw new Exception("A rejected lower range stage evaluated its upper bound or session.");
+
+            var tokenReads = new List<string>();
+            int ReadToken(string name) { tokenReads.Add(name); return name == "right" ? 2 : 1; }
+            OrmSession TokenSession() { tokenReads.Add("session"); return session; }
+            long tokenStart = Sql.Param("start", SqlTypes.Int32).Id.Value;
+            int ordered = original ? OriginalRows.TokenRow(ReadToken, TokenSession) : CompiledRows.TokenRow(ReadToken, TokenSession);
+            int bothNull = original ? OriginalRows.TokenFields(null, null, session) : CompiledRows.TokenFields(null, null, session);
+            int oneNull = original ? OriginalRows.TokenFields(null, "r", session) : CompiledRows.TokenFields(null, "r", session);
+            long tokenSlots = Sql.Param("end", SqlTypes.Int32).Id.Value - tokenStart - 1;
+            if ((ordered, bothNull, oneNull) != (1, 1, 0) || tokenSlots != (!original && hit ? 0 : 6) ||
+                !tokenReads.SequenceEqual(["right", "left", "session"]))
+                throw new Exception("An explicit row comparator changed NULL handling, dispatch or argument order.");
+
+            foreach (var (left, right, expected) in new[] { (2, 1, 1), (2, 2, 0), (1, 2, 0) })
+            {
+                long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int row = original ? OriginalRows.Wide(left, right, session) : CompiledRows.Wide(left, right, session);
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                if (row != expected || slots != (!original && hit ? 0 : 2))
+                    throw new Exception($"Degree 22 changed row or dispatch: {row}/{slots}.");
+            }
+
+            var trace = new List<string>();
+            string Fail(string name) { trace.Add(name); throw new FormatException("row"); }
+            int Late(string name) { trace.Add(name); return 0; }
+            OrmSession Later() { trace.Add("session"); return session; }
+            try
+            {
+                _ = original ? OriginalRows.Pair(Fail, Late, Later) : CompiledRows.Pair(Fail, Late, Later);
+                throw new Exception("Expected first component failure.");
+            }
+            catch (FormatException error) when (error.Message == "row") { }
+            if (string.Join(",", trace) != "right text") throw new Exception("The row failure ran later inputs.");
+        }
+    }
+    private static void CheckNullAndRange(OrmSession session, bool original, bool hit)
+    {
+        (string? First, string? Second, int Empty, int Present)[] pairs =
+            [(null, null, 1, 0), ("a", null, 0, 0), (null, "a", 0, 0), ("a", "b", 0, 1)];
+        foreach (var (first, second, empty, present) in pairs)
+        {
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int absent = original ? OriginalRows.AllNull(first, second, session) : CompiledRows.AllNull(first, second, session);
+            int found = original ? OriginalRows.AllPresent(first, second, session) : CompiledRows.AllPresent(first, second, session);
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if ((absent, found) != (empty, present) || slots != (!original && hit ? 0 : 4))
+                throw new Exception("Partial-null row or dispatch changed.");
+        }
+
+        (string? Value, string Low, string High, int[] Rows)[] ranges =
+            [("b", "a", "c", [1, 0, 1, 0]), ("b", "c", "a", [0, 1, 1, 0]),
+             ("z", "a", "c", [0, 1, 0, 1]), (null, "a", "c", [0, 0, 0, 0])];
+        foreach (var (value, lower, upper, rows) in ranges)
+            for (int kind = 0; kind < rows.Length; kind++)
+            {
+                var trace = new List<string>();
+                string Read(string name)
+                {
+                    trace.Add(name);
+                    return name switch { "value" => value!, "upper" => upper, "lower" => lower, _ => throw new Exception(name) };
+                }
+                long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int row = original ? OriginalRows.Range(kind, Read, session) : CompiledRows.Range(kind, Read, session);
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                if (row != rows[kind] || slots != (!original && hit ? 0 : 3) || string.Join(",", trace) != "value,upper,lower")
+                    throw new Exception($"Range {kind} changed its truth value, capture order or route: {row}/{slots}.");
+            }
+    }
+    internal readonly record struct RecordOperand(Func<Row<int, string>> Convert)
+    {
+        public static implicit operator Row<int, string>(RecordOperand operand) => operand.Convert();
+    }
+
+    private static void CheckFixedRecord(OrmSession session, bool original, bool hit)
+    {
+        foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("b", "a", 0), (null, null, 1) })
+        {
+            var trace = new List<string>();
+            RecordOperand Read()
+            {
+                trace.Add("record");
+                return new(() => { trace.Add("conversion"); return new(3, right!); });
+            }
+            string Left() { trace.Add("left"); return left!; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int actual = original ? OriginalRows.RecordComparison(Read, Left, Session) : CompiledRows.RecordComparison(Read, Left, Session);
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (actual != expected || slots != (!original && hit ? 0 : 4) || !trace.SequenceEqual(["record", "conversion", "left", "session"]))
+                throw new Exception("A CLR row comparison lost a component, evaluated a conversion twice or used the wrong dispatch.");
+            trace.Clear();
+            RecordOperand Throws() => new(() => { trace.Add("conversion"); throw new ArithmeticException(); });
+            try
+            {
+                _ = original ? OriginalRows.RecordComparison(Throws, Left, Session) : CompiledRows.RecordComparison(Throws, Left, Session);
+                throw new Exception("The caller conversion did not fail.");
+            }
+            catch (ArithmeticException) when (trace.SequenceEqual(["conversion"])) { }
+        }
+        var events = new List<string>();
+        Row<int, string> Invalid() { events.Add("record"); return new(3, null!); }
+        OrmSession Late() { events.Add("session"); return session; }
+        try
+        {
+            _ = original ? OriginalRows.RequiredRecord(Invalid, Late) : CompiledRows.RequiredRecord(Invalid, Late);
+            throw new Exception("A NULL CLR row component passed a required left descriptor.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && events.SequenceEqual(["record"])) { }
+    }
+
+    private static void CheckRecordRange(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool staged in new[] { false, true })
+        {
+            var trace = new List<string>();
+            string? lower = "a", upper = "z";
+            Row<int, string> Read(string name) { trace.Add(name); return new(3, (name == "lower" ? lower : upper)!); }
+            string Value() { trace.Add("value"); return "m"; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            int Run() => (original, staged) switch
+            {
+                (true, true) => OriginalRows.StagedRecordRange(Read, Value, Session),
+                (true, false) => OriginalRows.DirectRecordRange(Read, Value, Session),
+                (false, true) => CompiledRows.StagedRecordRange(Read, Value, Session),
+                _ => CompiledRows.DirectRecordRange(Read, Value, Session)
+            };
+            foreach (bool reverse in new[] { false, true })
+            {
+                if (reverse) (lower, upper) = (upper, lower);
+                trace.Clear();
+                long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int row = Run();
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                string[] expectedTrace = staged ? ["value", "lower", "upper", "session"] : ["upper", "value", "lower", "session"];
+                if (row != (staged || !reverse ? 1 : 0) || slots != (!original && hit ? 0 : 6) || !trace.SequenceEqual(expectedTrace))
+                    throw new Exception("CLR record range endpoint order, row value or dispatch changed.");
+            }
+            trace.Clear();
+            lower = null;
+            try { _ = Run(); throw new Exception("An invalid record range endpoint reached the session."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004") { }
+            string[] failure = staged ? ["value", "lower"] : ["upper", "value", "lower"];
+            if (!trace.SequenceEqual(failure))
+                throw new Exception("A failed CLR record capture crossed the range stage boundary.");
+        }
+    }
+
+    private static void CheckRecordField(OrmSession session, bool original, bool hit)
+    {
+        var trace = new List<string>();
+        string? unused = "captured";
+        Row<int, string> Read() { trace.Add("values"); return new(7, unused!); }
+        string Schema() { trace.Add("schema"); return "declared"; }
+        OrmSession Session() { trace.Add("session"); return session; }
+        string Run() => original ? OriginalRows.ReadRecordField(Read, Schema, Session) : CompiledRows.ReadRecordField(Read, Schema, Session);
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        string value = Run();
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+        if (value != "declared" || slots != (!original && hit ? 0 : 4) || !trace.SequenceEqual(["values", "schema", "session"]))
+            throw new Exception("The record field read a captured value or lost its unused record operand.");
+        trace.Clear();
+        unused = null;
+        try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
+    }
+
+    private static void CheckMembershipAndDistinct(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool negate in new[] { false, true })
+        {
+            var trace = new List<string>();
+            int Value() { trace.Add("value"); return 1; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int row = original ? OriginalRows.EmptyMembership(negate, Value, Session) : CompiledRows.EmptyMembership(negate, Value, Session);
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (row != (negate ? 1 : 0) || string.Join(",", trace) != "value,session" || slots != (!original && hit ? 0 : 1))
+                throw new Exception("Empty membership lost its receiver evaluation or produced the wrong row.");
+            foreach (var (left, right) in new (string?, string?)[] { (null, null), (null, "x"), ("x", null), ("x", "x"), ("x", "y") })
+            {
+                before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int distinct = original ? OriginalRows.Distinct(negate, left, right, session) : CompiledRows.Distinct(negate, left, right, session);
+                slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                if (distinct != ((left == right) == negate ? 1 : 0) || slots != (!original && hit ? 0 : 2))
+                    throw new Exception("Null-safe row comparison lost a value or used the wrong path.");
+            }
+        }
+    }
+
+}
