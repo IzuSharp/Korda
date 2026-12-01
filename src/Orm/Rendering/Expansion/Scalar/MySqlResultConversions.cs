@@ -43,6 +43,8 @@ internal static class MySqlResultConversions
                 // Signed integer literals can use BIGINT on the wire even when their declared type is Int32.
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: "int32" } when typeId == "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
+                case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
+                    when typeId == "float32" && target == SqlTypes.NullableFloat32.Descriptor:
                 case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
                     when typeId == "timestamptz":
                 case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }
