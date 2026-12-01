@@ -41,6 +41,7 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
     {
         ParameterCapture.ValidateValue(type, value);
         TemporalCodecs.CheckRange(type, value);
+        if (value is float single && !float.IsFinite(single)) throw Diagnostics.Facet();
         if (value is JsonText json) _ = json.ToString();
     }
 

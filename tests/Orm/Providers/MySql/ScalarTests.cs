@@ -22,6 +22,8 @@ internal static class ScalarTests
         Reject("KORM-BIND-005", () => services.ValidateValue(SqlTypes.TimestampTz, nonUtc, Use(SqlTypes.TimestampTz, "offset")));
         var fractional = new DateTime(2030, 1, 1).AddTicks(1);
         Reject("KORM-BIND-005", () => services.ValidateValue(SqlTypes.Timestamp, fractional, Use(SqlTypes.Timestamp, "ticks")));
+        foreach (var invalid in new[] { float.NaN, float.PositiveInfinity, float.NegativeInfinity })
+            Reject("KORM-BIND-005", () => services.ValidateValue(SqlTypes.Float32, invalid, Use(SqlTypes.Float32, "single")));
         var binary = new byte[]{0,255};
         var frozen = ParameterCapture.Capture(SqlTypes.Binary,binary);
         binary[0] = 17;
@@ -35,6 +37,15 @@ internal static class ScalarTests
         if (!reader.GetFieldValue<byte[]>(0).SequenceEqual(new byte[]{0,255}) || readMicros(reader,1) != interval ||
             readMicros(reader,3) != -interval) throw new Exception("Binary capture or interval sign changed.");
         Reject("KORM-MAP-002", () => readMicros(reader,2));
+        await reader.CloseAsync();
+        cmd.CommandText = "SELECT CAST(1.0000000000000002 AS DOUBLE), CAST(1 AS SIGNED)";
+        await using var inexact = await cmd.ExecuteReaderAsync();
+        if (!await inexact.ReadAsync()) throw new Exception("Expected a floating point wire test row.");
+        var readSingle = services.BindReader<float>(SqlTypes.Float32.Descriptor, "values.float32.exact");
+        Reject("KORM-TYPE-005", () => readSingle(inexact, 0));
+        Reject("KORM-MAP-002", () => services.ValidateReaderColumn(inexact, 1,
+            new(1, inexact.GetName(1), SqlTypes.Float32.Descriptor, "values.float32.exact"),
+            new(1, inexact.GetName(1), typeof(float), false)));
     }
 
     internal static async Task FloatingValues(OrmSession session)
@@ -51,6 +62,22 @@ internal static class ScalarTests
         double?[] expected = [null, -double.MaxValue, double.Epsilon, nextAfterOne];
         if (!rows.SequenceEqual(expected))
             throw new InvalidOperationException($"VALUES changed Double precision or SQL NULL: {string.Join(", ", rows)}.");
+
+        var singleType = SqlTypes.NullableFloat32;
+        var nextSingle = float.BitIncrement(1f);
+        var singles = Sql.Values(
+            Sql.Row(Sql.Value<float?>(null, singleType)),
+            Sql.Row(Sql.Value<float?>(-float.MaxValue, singleType)),
+            Sql.Row(Sql.Value<float?>(float.Epsilon, singleType)),
+            Sql.Row(Sql.Literal<float?>(nextSingle, singleType)),
+            Sql.Row(Sql.Literal<float?>(float.MaxValue, singleType)));
+        var cte = Sql.Cte("float_values", Sql.Select(singles.Column("c1", singleType).As("n")).From(singles));
+        var source = cte.As("s");
+        var number = source.Column("n", singleType);
+        var results = await Sql.Select(number).From(source).With(cte).OrderBy(number.Asc()).ToListAsync(session);
+        float?[] exact = [null, -float.MaxValue, float.Epsilon, nextSingle, float.MaxValue];
+        if (!results.SequenceEqual(exact))
+            throw new InvalidOperationException($"VALUES changed Single precision or SQL NULL: {string.Join(", ", results)}.");
     }
 
     internal static async Task SignedBitResults(OrmSession session)
