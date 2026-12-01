@@ -7,6 +7,21 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
+    internal static Cte<DynamicRecord>? FreezeCte(IOperation input, KnownMethodMatcher matcher,
+        out ImmutableArray<MethodBinding> recipes, out string? diagnostic)
+    {
+        var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+        recipes = []; diagnostic = null;
+        try
+        {
+            var cte = Declaration(input, matcher, bindings) as Cte<DynamicRecord>;
+            recipes = bindings.ToImmutable();
+            return cte;
+        }
+        catch (UnprovenOperand) { diagnostic = "ORMPC004"; return null; }
+        catch (Exception e) when (e is KordaOrmException or ArgumentException) { diagnostic = "ORMPC008"; return null; }
+    }
+
     private static object CteDeclaration(IInvocationOperation call, MethodBinding binding,
         KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {

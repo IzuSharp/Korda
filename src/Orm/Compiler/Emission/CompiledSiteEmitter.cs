@@ -61,8 +61,12 @@ internal static class CompiledSiteEmitter
             return false;
         var expression = plan.ScalarExpression;
         var choice = plan.Conditional;
-        bool wholeQuery = plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
-        if (command is not null)
+        bool wholeQuery = plan.FixedCte is not null || plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
+        if (plan.FixedCte is { } cte)
+        {
+            if (cte.With.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(cte.Recipes)) return false;
+        }
+        else if (command is not null)
         {
             if (command.Clause.Syntax != query || plan.Captures.Length != (command.Comparison is null && command.Assignment is null ? 0 : 1) || plan.ResultShape is not null) return false;
         }
@@ -136,7 +140,13 @@ internal static class CompiledSiteEmitter
             plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarResultType(terminal!.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
-        if (command is not null)
+        if (plan.FixedCte is { } fixedCte)
+        {
+            edits = [new(query.Span, "new " + qualified + ".Args()")];
+            helpers = FixedCteEmitter.Helpers(fixedCte);
+            replayQuery = "Replay()";
+        }
+        else if (command is not null)
             (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, plan, replay, qualified);
         else if (plan.DeclaredCommand is { } sql)
             (edits, helpers, replayQuery) = DeclaredCommandEmitter.Build(plan, sql, replay, qualified);
@@ -165,7 +175,7 @@ internal static class CompiledSiteEmitter
             (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, edits,
                 operand.Rewrite, staticCall, wholeQuery);
         var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync");
-        output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement };
+        output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, PureDeclarations = plan.FixedCte is { } prefix ? [prefix.Definition,prefix.Reference] : [] };
         missReason = null;
         return true;
     }

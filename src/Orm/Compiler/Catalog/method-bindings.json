@@ -44708,6 +44708,84 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.DerivedColumnList.GetColumnNames",
       "AvailabilityId": "cte.model-names"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RelationalOperations.With``1(Korda.Orm.Query{``0},Korda.Orm.Cte[])",
+      "DeclaringType": "Korda.Orm.RelationalOperations",
+      "MethodName": "With",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Cte[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "cte.append",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 1,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.RelationalOperations.With",
+      "ResultRuleId": "cte.closed-select",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RelationalOperations.With",
+      "AvailabilityId": "cte.append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RelationalOperations.As``1(Korda.Orm.Cte{``0},System.String)",
+      "DeclaringType": "Korda.Orm.RelationalOperations",
+      "MethodName": "As",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Cte`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.CteReference`1<!!0>",
+      "OperationId": "cte.reference-alias",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segment"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.RelationalOperations.As",
+      "ResultRuleId": "cte.closed-select",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RelationalOperations.As",
+      "AvailabilityId": "cte.reference-alias"
     }
   ]
 }

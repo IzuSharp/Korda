@@ -61,7 +61,7 @@ internal static class FluentFrontend
         }
         // A local initializer can precede another candidate's terminal. Check the
         // entire ownership region in start order, including partially overlapping locals.
-        var regions = result.Select((candidate, index) => (Index: index, Span: candidate.Site.QueryLocal?.Span ?? candidate.Site.SourceSpan))
+        var regions = result.Select((candidate, index) => (Index: index, Span: candidate.Plan?.FixedCte?.Region ?? candidate.Site.QueryLocal?.Span ?? candidate.Site.SourceSpan))
             .OrderBy(item => item.Span.Start).ThenByDescending(item => item.Span.End);
         int latest = -1, end = -1;
         foreach (var item in regions.ToArray())
@@ -141,6 +141,15 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
+        if (projection!.OperationId == "cte.append")
+        {
+            if (!ContextEligibility.Allows(model, terminal.Syntax, token) || terminal.Syntax.ContainsDirectives)
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            var cte = FixedCteProjection.Read(model,terminal,select,projection,matcher,token,out string? reason);
+            return cte is null ? Reject(site,select,reason!, "The fixed CTE needs a closed declaration and exclusive reference.") :
+                Lower(rejected => FixedCteCompiler.Compile(model,site,terminal,endpoint,scalarTerminal,cte,profiles,rejected,token),select);
+        }
         if (projection!.ReceiverOperations.Length != 0)
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))

@@ -914,6 +914,13 @@ internal static partial class Program
             throw new Exception("Staged CASE changed value/result pairing, NULL subquery results, capture count or C# source order.");
     }
 
+    private static int ReadCte(OrmSession session)
+    {
+        var definition = Sql.Name("read_cte").Fields("one", "two").AsMaterialized(Sql.Select(Sql.Literal(11), Sql.Literal(39)));
+        var rows = definition.As("r");
+        return Sql.Select(rows.Column("two", SqlTypes.Int32)).From(rows).With(definition).Single(session);
+    }
+
     private static void CheckInspectedTypes(SqliteConnection db, SqliteServices services, int limit)
     {
         Events.Clear();
@@ -1061,6 +1068,8 @@ internal static partial class Program
             CheckConversionOperands(connection, services, limit);
             CheckStagedCases(connection, services, limit);
             CheckInspectedTypes(connection, services, limit);
+            if (ReadCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 39)
+                throw new Exception("The second declared CTE column did not come from the original SELECT.");
             var quoted = Sql.Select(Sql.Literal((int)Sql.Name("abc").Append(Sql.UnquotedName("def")).Quoted()))
                 .Single(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
             var segment = Sql.Select(Sql.Literal(Sql.Name("a.b", "表", "tail").Qualifier()!.Last(), SqlTypes.Text))

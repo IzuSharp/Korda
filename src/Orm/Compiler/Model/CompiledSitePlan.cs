@@ -45,6 +45,7 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
     string ResultMappingId, ImmutableArray<string> RuntimeValidations, ImmutableArray<ProfileCandidate> ProfileCandidates,
     CaptureReplayPlan? CaptureReplayPlan, string GeneratedEntrypoint)
 {
+    internal Korda.Orm.Compiler.Analysis.FixedCteProjection? FixedCte { get; init; }
     internal SchemaReturning? SchemaReturning { get; init; }
     internal StaticDdl? Ddl { get; init; }
     internal DeclaredCommandPlan? DeclaredCommand { get; init; }
