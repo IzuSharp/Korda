@@ -77,6 +77,14 @@ def verify(db, directory):
     check("query-containers", ("bad document",), "{}")
     check("query-containers", (None,), None)
     check("index", ('{"items":[{"x":17},{"x":21}]}',), '17')
+    check("padded-index", ('{"items":[["x",true]]}',), 'true')
+    check("last", ('{"items":[false,null,{"x":2}]}',), '{"x":2}')
+    check("last", ('{"items":[null]}',), 'null')
+    check("last", ('{"items":[]}',), None)
+    check("before-last", ('{"items":[[0,{"a.b":"penultimate"}],[1]]}',), "penultimate")
+    check("before-last", ('{"items":[[{"a.b":"only"}]]}',), "missing")
+    check("before-last", ('{"items":[]}',), "missing")
+    check("before-last", (None,), None)
     for ascii_only in (True, False):
         nested = {'a.b': [{'x"y': {'雪': {"O'Reilly": {'': 'quoted'}}}}]}
         check("quoted", (json.dumps(nested, ensure_ascii=ascii_only),), 'quoted')

@@ -125,13 +125,22 @@ internal static class SchemaProjectionCases
         Check(nameof(SqlTypes.Decimal), SqlTypes.Define<decimal>(new SqlTypeDescriptor(SqlTypes.Decimal.Descriptor.Id, typeof(decimal),
             SqlNullability.NonNull, new TypeFacets(Precision: 14, Scale: 4)), SqlTypes.Decimal), new(Precision: 14, Scale: 4));
 
-        void Check<T>(string member, SqlType<T> expectedType, SchemaTypeFacets facets)
+        Check(nameof(SqlTypes.Boolean), SqlTypes.NullableBoolean, new(), nullable: true);
+        Check(nameof(SqlTypes.Int32), SqlTypes.NullableInt32, new(), nullable: true);
+        Check(nameof(SqlTypes.Int64), SqlTypes.NullableInt64, new(), nullable: true);
+        Check(nameof(SqlTypes.Float64), SqlTypes.NullableFloat64, new(), nullable: true);
+        Check(nameof(SqlTypes.Text), SqlTypes.Define<string?>(new SqlTypeDescriptor(SqlTypes.Text.Descriptor.Id, typeof(string),
+            SqlNullability.Nullable, new TypeFacets(Length: 31)), SqlTypes.NullableText), new(Length: 31), nullable: true);
+        Check(nameof(SqlTypes.Decimal), SqlTypes.Define<decimal?>(new SqlTypeDescriptor(SqlTypes.Decimal.Descriptor.Id, typeof(decimal?),
+            SqlNullability.Nullable, new TypeFacets(Precision: 14, Scale: 4)), SqlTypes.NullableDecimal), new(Precision: 14, Scale: 4), nullable: true);
+
+        void Check<T>(string member, SqlType<T> expectedType, SchemaTypeFacets facets, bool nullable = false)
         {
             var relation = snapshot.Relations.Single();
             var updated = snapshot with
             {
-                Types = [snapshot.Types.Single() with { Binding = new(typeof(T).FullName!, "Korda.Orm.SqlTypes." + member, null) }],
-                Relations = [relation with { Columns = [relation.Columns.Single() with { Facets = facets }] }]
+                Types = [snapshot.Types.Single() with { Binding = new((Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T)).FullName!, "Korda.Orm.SqlTypes." + member, null) }],
+                Relations = [relation with { Columns = [relation.Columns.Single() with { Facets = facets, Nullable = nullable, Options = new(false, false) }] }]
             };
             var projected = SchemaSourceEmitter.GenerateDeclarations(updated);
             const string code = """
@@ -139,10 +148,10 @@ internal static class SchemaProjectionCases
                 class Consumer { object Read(OrmSession s) => Sql.Select(Tables.Archive.Id).From(Tables.Archive.Table).First(s); }
                 """;
             var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
-            var tree = CSharpSyntaxTree.ParseText(text, path: "Carriers.cs");
+            var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("Carriers.cs"));
             var generatedModel = basis.AddSyntaxTrees(projected.Select(s => CSharpSyntaxTree.ParseText(s.Text, path: s.HintName)));
             SchemaInput input = original with { Fingerprint = SchemaSnapshotCodec.Fingerprint(updated) };
-            if (member == nameof(SqlTypes.Int32))
+            if (!nullable && member == nameof(SqlTypes.Int32))
                 SchemaComparisonCases.Verify(generatedModel, [], [input], profiles, "int", SqlTypes.Int32, 17);
             var compilation = generatedModel.AddSyntaxTrees(tree);
             var schemas = CompiledSchemaReader.Read(compilation, [], [input], default);
@@ -153,6 +162,8 @@ internal static class SchemaProjectionCases
             var table = Table.Define(new SqlName(["Archive"]));
             var column = table.Column("Id", expectedType);
             foreach (var profile in profiles) ScalarExpressionCases.Compare(plan, profile, Sql.Select(column).From(table.WithColumns(column)));
+            if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var reason)) throw new Exception(reason);
+            RewriteVerifier.Apply(compilation, [replacement]);
         }
     }
 

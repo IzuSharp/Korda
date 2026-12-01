@@ -44,6 +44,7 @@ await ScalarTests.Int32Literals(session, profile);
 await ScalarTests.NullParameterResults(session, db, services);
 await ScalarTests.FloatingFunctions(session);
 await ScalarTests.WidthBuckets(session);
+await ScalarTests.ScalarMeasures(session, services.Profile);
 await ScalarTests.NullableTextFunctions(session);
 await ScalarTests.PromotedIntegerResults(session, db, services);
 await AdvancedTests.RoundTrip(db,services);

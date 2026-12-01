@@ -43,6 +43,12 @@ def verify(client, family, directory, env=None):
 
     quoted = execute("quoted-member", {"o'clock.🍑": "preserved"})
     assert quoted.returncode == 0 and json.loads(quoted.stdout) == "preserved", (quoted.stdout, quoted.stderr)
+    escaped = execute("escaped-members", {'a"b': {"slash\\key": [1, {"v": 7}]}})
+    assert escaped.returncode == 0 and json.loads(escaped.stdout) == {"v": 7}, (escaped.stdout, escaped.stderr)
+    encoded = execute("unicode-member", {"🙂/key": "selected", "other": "wrong"})
+    assert encoded.returncode == 0 and encoded.stdout.rstrip("\n") == "selected", (encoded.stdout, encoded.stderr)
+    control = execute("control-member", {"cut": 1, "cut\0\tkey": 7})
+    assert control.returncode == 0 and json.loads(control.stdout) == 7, (control.stdout, control.stderr)
     for case in ("scalar", "scalar-default"):
         for doc in (None, {}, {"n": None}, {"n": False}, {"n": "x"}, {"n": 19}, {"n": [1]}, {"n": {}}):
             actual = execute(case, doc)
