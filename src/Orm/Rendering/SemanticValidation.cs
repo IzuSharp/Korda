@@ -65,6 +65,7 @@ internal static class SemanticValidation
     internal static ResultShape? Result(SqlNode lowered, ResultShape? declared, SqlProfile profile)
     {
         if (declared is null) return null;
+        var root = lowered;
         while (lowered is SetNode set) lowered = set.Left;
         if (lowered is SqlFragmentQueryNode fragment) return fragment.Shape;
         var (items, nested) = lowered switch
@@ -76,7 +77,6 @@ internal static class SemanticValidation
         var shape = nested ?? declared;
         if (items.Length != shape.Columns.Length)
             throw new KordaOrmException("KORM-MODEL-001", "Projection", "The physical output and declared shape differ in degree.");
-        ImmutableArray<ResultColumn>.Builder? physical = null;
         for (int i = 0; i < items.Length; i++)
         {
             var item = items[i];
@@ -84,15 +84,8 @@ internal static class SemanticValidation
             if (item.Alias != column.Alias || item.Type != column.Type ||
                 SqlSemanticBuilder.EffectiveConversion(item.Expression) != column.ConversionId)
                 throw new KordaOrmException("KORM-MODEL-001", "Projection", "The lowered output differs from its physical descriptor.") { ColumnOrdinal = i };
-            // The MySQL-family bitwise writer emits CAST(... AS SIGNED). Its wire
-            // column can be BIGINT even though the Fluent result is Int32.
-            if (profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
-                SqlSemanticBuilder.Unalias(item.Expression) is FunctionNode { Function: FunctionId.BitAnd or FunctionId.BitOr or FunctionId.BitXor or FunctionId.BitNot })
-            {
-                physical ??= shape.Columns.ToBuilder();
-                physical[i] = column with { ConversionId = SqlSemanticBuilder.CheckedIntegerConversion(column.Type) };
-            }
         }
-        return physical is null ? shape : shape with { Columns = physical.MoveToImmutable() };
+        return profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb
+            ? MySqlBitResults.Apply(root, items, shape) : shape;
     }
 }
