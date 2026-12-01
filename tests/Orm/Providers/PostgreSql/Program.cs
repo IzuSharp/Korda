@@ -45,6 +45,7 @@ internal static partial class Program
             await NativeDomains(connection, schema);
             await EmbeddedBlockQueries(session, connection, schema);
             await Elapsed(session);
+            await OffsetDateTimes(connection);
             await ExecuteSql("SET TIME ZONE 'Asia/Tokyo'");
             await OffsetTimeAndLocator(session);
             await TupleIdentifiers(connection, services);
