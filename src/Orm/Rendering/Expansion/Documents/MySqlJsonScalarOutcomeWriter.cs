@@ -2,7 +2,7 @@ namespace Korda.Orm;
 
 internal static class MySqlJsonScalarOutcomeWriter
 {
-    internal static void Write(JsonConstructionNode node, SqlNode document, string path, string store, JsonNumberTarget? narrow, ISqlWriter writer)
+    internal static void Write(JsonConstructionNode node, SqlNode document, string path, string store, JsonNumberTarget? bounded, ISqlWriter writer)
     {
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, Unsupported);
         string extracted = prefix + "s", converted = prefix + "j";
@@ -15,13 +15,15 @@ internal static class MySqlJsonScalarOutcomeWriter
         // beside the typed extraction so JSON null, absence and conversion failure remain distinct.
         writer.Write("(SELECT CAST(CASE WHEN " + converted + ".present=0 THEN ");
         MySqlJsonOutcome.WriteOutcome(writer, onEmpty, node.OnEmpty, store);
-        string? outside = narrow is { } width ? typed + " NOT BETWEEN " + width.Minimum + " AND " + width.Maximum :
+        string? outside = bounded is { } width ? typed + " NOT BETWEEN " + width.Minimum + " AND " + width.Maximum :
             store is "SIGNED" or "UNSIGNED" ? null : MySqlJsonTemporal.InvalidResult(typed, store);
         writer.Write(" WHEN " + value + " IS NULL THEN NULL WHEN " + typed + " IS NULL" +
             (outside is null ? "" : " OR " + outside) + " THEN ");
         MySqlJsonOutcome.WriteOutcome(writer, onError, node.OnError, store);
+        string conversion = "JSON_VALUE(" + extracted + ".v, '$' RETURNING " + store + " NULL ON EMPTY NULL ON ERROR)";
+        if (bounded?.WideDecimal is { } wide) conversion = "CAST(" + conversion + " AS " + wide + ")";
         writer.Write(" ELSE " + typed + " END AS " + store + ") FROM (SELECT " + extracted + ".present, " +
-            extracted + ".v, JSON_VALUE(" + extracted + ".v, '$' RETURNING " + store + " NULL ON EMPTY NULL ON ERROR) AS w FROM JSON_TABLE(CAST(");
+            extracted + ".v, " + conversion + " AS w FROM JSON_TABLE(CAST(");
         writer.Visit(document, 0);
         writer.Write(" AS JSON), '$' COLUMNS(present INT EXISTS PATH " + literal + ", v JSON PATH " + literal +
             " NULL ON EMPTY NULL ON ERROR)) AS " + extracted + " LIMIT 1) AS " + converted + ")");

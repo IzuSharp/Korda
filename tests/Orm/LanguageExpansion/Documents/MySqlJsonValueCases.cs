@@ -63,14 +63,14 @@ internal static class MySqlJsonValueCases
             File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + ".sql"), "SELECT " + sql);
         }
         var date = Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate);
-        EmitTemporal("date", date, Sql.Literal<DateOnly?>(new DateOnly(1000, 1, 1), SqlTypes.NullableDate),
+        EmitChecked("date", date, Sql.Literal<DateOnly?>(new DateOnly(1000, 1, 1), SqlTypes.NullableDate),
             Sql.Literal<DateOnly?>(DateOnly.MaxValue, SqlTypes.NullableDate), Sql.Literal<DateOnly?>(null, SqlTypes.NullableDate));
         var time = Sql.JsonValue(input, path).Returning(SqlTypes.NullableTime);
-        EmitTemporal("time", time, Sql.Literal<TimeOnly?>(new TimeOnly(0, 0, 0).Add(TimeSpan.FromTicks(10)), SqlTypes.NullableTime),
+        EmitChecked("time", time, Sql.Literal<TimeOnly?>(new TimeOnly(0, 0, 0).Add(TimeSpan.FromTicks(10)), SqlTypes.NullableTime),
             Sql.Literal<TimeOnly?>(new TimeOnly(23, 59, 59, 999, 999), SqlTypes.NullableTime), Sql.Literal<TimeOnly?>(null, SqlTypes.NullableTime));
         var stamp = Sql.JsonValue(input, path).Returning(SqlTypes.NullableTimestamp);
         var lastStamp = new DateTime(9999, 12, 31, 23, 59, 59, 499, 999);
-        EmitTemporal("stamp", stamp, Sql.Literal<DateTime?>(new DateTime(1000, 1, 1), SqlTypes.NullableTimestamp),
+        EmitChecked("stamp", stamp, Sql.Literal<DateTime?>(new DateTime(1000, 1, 1), SqlTypes.NullableTimestamp),
             Sql.Literal<DateTime?>(lastStamp, SqlTypes.NullableTimestamp), Sql.Literal<DateTime?>(null, SqlTypes.NullableTimestamp));
         Reject(stamp.DefaultOnError(Sql.Literal<DateTime?>(lastStamp.AddMicroseconds(1), SqlTypes.NullableTimestamp)), "document.mysql.json-value.default");
         Reject(date.DefaultOnError(Sql.Literal<DateOnly?>(DateOnly.MinValue, SqlTypes.NullableDate)), "document.mysql.json-value.default");
@@ -80,6 +80,14 @@ internal static class MySqlJsonValueCases
             "document.mysql.json-value.default");
         Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableDate).DefaultOnError(dateParameter),
             "document.mysql.json-value.path-cardinality");
+        foreach (var (name, precision, scale, empty, invalid) in new[] {
+            ("dec5", 5, 2, 1.25m, 7.50m), ("dec28", 28, 4, 1.1250m, 7.2500m), ("dec2", 2, 2, .12m, .57m) })
+        {
+            var type = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: precision, Scale: scale) });
+            var amount = Sql.JsonValue(input, path).Returning(type);
+            EmitChecked(name, amount, Sql.Literal<decimal?>(empty, type), Sql.Literal<decimal?>(invalid, type),
+                Sql.Literal<decimal?>(null, type), "decimal-facets");
+        }
         Narrow(SqlTypes.NullableInt8, (sbyte)7, (sbyte)11);
         Narrow(SqlTypes.NullableUInt8, (byte)7, (byte)11);
         Narrow(SqlTypes.NullableInt16, (short)7, (short)11);
@@ -99,6 +107,9 @@ internal static class MySqlJsonValueCases
                 if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.SequenceEqual(codecs))
                     throw new Exception("Missing JSON_VALUE integer width or checked reader " + target);
             }
+            var decimalRow = caps.Require(id, "mysql.json-value.fixed-path.decimal-facets");
+            if (decimalRow.State != SqlCapabilityState.Emulated || decimalRow.LoweringRuleId != "mysql.json-value.checked-decimal-facets")
+                throw new Exception("Missing checked DECIMAL rounding boundary for " + id);
             var dateRow = caps.Require(id, "mysql.json-value.fixed-path.date");
             if (dateRow.State != SqlCapabilityState.Emulated || dateRow.LoweringRuleId != "mysql.json-value.checked-date")
                 throw new Exception("Missing checked DATE outcome " + id);
@@ -162,9 +173,9 @@ internal static class MySqlJsonValueCases
             }
         }
 
-        void EmitTemporal<T>(string name, Field<T> value, Field<T> missing, Field<T> invalid, Field<T> nullValue)
+        void EmitChecked<T>(string name, Field<T> value, Field<T> missing, Field<T> invalid, Field<T> nullValue, string? category = null)
         {
-            EmitBound(name, name switch { "time" => "time6", "stamp" => "datetime6", _ => name }, value);
+            EmitBound(name, category ?? (name switch { "time" => "time6", "stamp" => "datetime6", _ => name }), value);
             foreach (var (suffix, field) in new[] { ("", value.DefaultOnEmpty(missing).DefaultOnError(invalid)),
                 ("-null", value), ("-default-null", value.DefaultOnEmpty(nullValue).DefaultOnError(nullValue)),
                 ("-error", value.ErrorOnEmpty().ErrorOnError()) })
@@ -172,10 +183,10 @@ internal static class MySqlJsonValueCases
                 int visits = 0;
                 var sql = new TestWriter(profile, parameter =>
                 {
-                    if (parameter.Slot != document.Id) throw new Exception("Unexpected temporal JSON document bind.");
+                    if (parameter.Slot != document.Id) throw new Exception("Unexpected checked JSON document bind.");
                     visits++;
                 }).Render(field.Node);
-                if (visits != 1) throw new Exception("The temporal outcome must evaluate its document once.");
+                if (visits != 1) throw new Exception("The checked outcome must evaluate its document once.");
                 File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + suffix + ".sql"), "SELECT " + sql);
             }
         }

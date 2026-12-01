@@ -124,11 +124,31 @@ def verify(client, directory, env=None):
             (name + "-conversion-error", {"n": high + 1}, "1690 (22003)"),
             (name + "-conversion-error", {"n": "bad"}, "1690 (22003)")])
 
+    decimals = {
+        "dec5": ("1.25", "7.50", "999.99", "999.994", "999.995", "decimal(5,2)"),
+        "dec28": ("1.1250", "7.2500", "999999999999999999999999.9999",
+                  "999999999999999999999999.99994", "999999999999999999999999.99995", "decimal(28,4)"),
+        "dec2": ("0.12", "0.57", "0.99", "0.994", "0.995", "decimal(2,2)")
+    }
+    for name, (missing, invalid, edge, inside, outside, _) in decimals.items():
+        for suffix in ("", "-bound"):
+            cases.extend([(name + suffix, {}, missing), (name + suffix, {"n": inside}, edge),
+                          (name + suffix, {"n": outside}, invalid), (name + suffix, {"n": "-" + outside}, invalid),
+                          (name + suffix, {"n": None}, "NULL"), (name + suffix, None, "NULL")])
+        cases.extend([(name + "-null", {"n": outside}, "NULL"), (name + "-default-null", {"n": outside}, "NULL"),
+                      (name + "-error", {"n": outside}, "1690 (22003)"), (name + "-error", {}, "3966 (22035)"),
+                      (name + "-conversion-error", {"n": outside}, "1690 (22003)"),
+                      (name + "-missing-error", {}, "3966 (22035)")])
+    cases.extend([("dec5", {"n": 999.995}, "7.50"), ("dec5-bound", {"n": -999.995}, "7.50"),
+                  ("dec5", {"n": 12.345}, "12.35"), ("dec28", {"n": "123456789012345678901234.5678"}, "123456789012345678901234.5678")])
+
+    values_by_type = temporal | integers | decimals
+
     def parameters(label):
         name, _, suffix = label.partition("-")
-        if (name not in temporal and name not in integers) or suffix not in {"bound", "missing-error", "conversion-error"}:
+        if name not in values_by_type or suffix not in {"bound", "missing-error", "conversion-error"}:
             return "", "@doc"
-        missing, invalid = temporal[name][:2] if name in temporal else integers[name]
+        missing, invalid = values_by_type[name][:2]
         setup = f"SET @e='{missing}', @r='{invalid}'; "
         values = {"bound": "@e,@r,@doc", "missing-error": "@r,@doc", "conversion-error": "@e,@doc"}
         return setup, values[suffix]
@@ -153,6 +173,7 @@ def verify(client, directory, env=None):
                    for target in ("int8", "uint8", "int16", "uint16", "int32", "uint32")]
     wire_types += [("date-bound", "date"), ("time-bound", "time(6)"), ("stamp-bound", "datetime(6)")]
     wire_types += [(name + "-bound", "bigint unsigned" if name.startswith("u") else "bigint") for name in integers]
+    wire_types += [(name + suffix, spec[-1]) for name, spec in decimals.items() for suffix in ("", "-bound")]
     for label, sql_type in wire_types:
         setup, arguments = parameters(label)
         selected = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
