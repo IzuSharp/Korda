@@ -46,18 +46,12 @@ internal static class MySqlJsonPacket
 
     private static void ValidateOrigins(SqlNode root, SqlProfile profile, Func<SqlNode,bool> origin, bool pathResult)
     {
-        var sources=new Dictionary<RelationId,(QueryNode Query,ResultShape? Shape)>();
-        var definitions=new Dictionary<CteId,CteDefinitionNode>();
-        var decorations=new Dictionary<RelationId,RelationDecorationNode>();
-        var references=new List<CteReferenceNode>();
+        var origins = new ProjectionOrigins();
         var consumers=new List<SqlNode>();
         bool guarded=false;
         var seen=new HashSet<SqlNode>(ReferenceEqualityComparer.Instance);
         Inspect(root);
         if (!guarded) return;
-        foreach (var reference in references)
-            if (definitions.TryGetValue(reference.Cte,out var cte) && cte.Body is QueryNode query)
-                sources[reference.Relation]=(query,reference.Columns ?? cte.Columns);
         foreach (var consumer in consumers)
         {
             if (!QueryExpressions.Children(consumer).Any(HasProtectedValue)) continue;
@@ -69,13 +63,7 @@ internal static class MySqlJsonPacket
         {
             if (!seen.Add(node)) return;
             guarded |= origin(node);
-            switch (node)
-            {
-                case DerivedTableNode derived: sources[derived.Relation]=(derived.Query,derived.Columns); break;
-                case RelationDecorationNode decoration: decorations[decoration.Relation]=decoration; break;
-                case CteDefinitionNode definition: definitions[definition.Id]=definition; break;
-                case CteReferenceNode reference: references.Add(reference); break;
-            }
+            origins.Observe(node);
             // Query/alias boundaries carry a value unchanged; their projections
             // and expressions are inspected independently. Every other consumer
             // must prove its own output, including arbitrary routines and casts.
@@ -98,39 +86,11 @@ internal static class MySqlJsonPacket
         {
             if (!path.Add(value)) return false;
             if (origin(value)) return true;
-            if (value is ColumnNode column) return SourceColumn(column.Relation,column.Name.Segments[^1],path);
-            if (value is ScalarSubqueryNode scalar) return Output(scalar.Query,0,path);
-            if (value is QueryNode query) return Output(query,0,path);
+            if (value is ColumnNode column) return origins.Column(column.Relation, column.Name.Segments[^1], path, child => Carries(child, path));
+            if (value is ScalarSubqueryNode scalar) return ProjectionOrigins.Output(scalar.Query, 0, child => Carries(child, path));
+            if (value is QueryNode query) return ProjectionOrigins.Output(query, 0, child => Carries(child, path));
             if (SafeScalar(value)) return false;
             return QueryExpressions.Children(value).Any(child=>Carries(child,path));
         }
-        bool SourceColumn(RelationId relation,string name,HashSet<SqlNode> path)
-        {
-            if (!sources.ContainsKey(relation) && decorations.TryGetValue(relation,out var decorated) && path.Add(decorated))
-                return From(decorated.Source,name,path);
-            if (!sources.TryGetValue(relation,out var source)) return false;
-            QueryNode left=source.Query;
-            while (left is SetNode set) left=set.Left;
-            if (left is TableProjectionNode table) return From(table.Source,name,path);
-            if (left is not SelectNode select) return false;
-            for (int i=0;i<select.Projection.Length;i++)
-                if ((source.Shape?.Columns[i].Alias ?? select.Projection[i].Alias)==name)
-                    return Output(source.Query,i,path);
-            return false;
-        }
-        bool From(SqlNode relation,string name,HashSet<SqlNode> path) => relation switch
-        {
-            DerivedTableNode source => SourceColumn(source.Relation,name,path),
-            CteReferenceNode source => SourceColumn(source.Relation,name,path),
-            RelationDecorationNode source => From(source.Source,name,path),
-            JoinedRelationNode join => From(join.Left,name,path) || From(join.Join.Right,name,path),
-            _ => false
-        };
-        bool Output(QueryNode query,int ordinal,HashSet<SqlNode> path) => query switch
-        {
-            SetNode set => Output(set.Left,ordinal,path) || Output(set.Right,ordinal,path),
-            SelectNode select when ordinal<select.Projection.Length => Carries(select.Projection[ordinal].Expression,path),
-            _=>false
-        };
     }
 }
