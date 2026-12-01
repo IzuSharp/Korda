@@ -82,6 +82,8 @@ public sealed class PostgreSqlServices : ProviderServices
         SqlTypeDescriptor type;
         if (wire.Namespace == "pg_catalog" && wire.InternalName == "tid")
             type = member.IsNullable ? SqlTypes.NullableTupleId.Descriptor : SqlTypes.TupleId.Descriptor;
+        else if (wire.Namespace == "pg_catalog" && wire.InternalName == "inet")
+            type = member.IsNullable ? AdvancedTypeCatalog.Inet.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Inet.Type.Descriptor;
         else if (wire.Namespace == "pg_catalog" && wire.InternalName == "cidr")
             type = member.IsNullable ? AdvancedTypeCatalog.Cidr.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Cidr.Type.Descriptor;
         else
@@ -120,6 +122,7 @@ public sealed class PostgreSqlServices : ProviderServices
             "time" => SqlTypes.NullableTime.Descriptor,
             "timestamp" => SqlTypes.NullableTimestamp.Descriptor,
             "timestamptz" => SqlTypes.NullableTimestampTz.Descriptor,
+            "inet" => AdvancedTypeCatalog.Inet.Type.AsNullable().Descriptor,
             "cidr" => AdvancedTypeCatalog.Cidr.Type.AsNullable().Descriptor,
             "json" => Sql.GetDataType<JsonText?>().Descriptor,
             "jsonb" => Sql.GetDataType<JsonbText?>().Descriptor,

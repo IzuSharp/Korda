@@ -35445,6 +35445,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "pg-type.inet",
+      "AvailabilityId": "pg_catalog.inet",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.inet.exact.v1"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "pg-type.ltree",
       "AvailabilityId": "default",
       "State": "Unimplemented",

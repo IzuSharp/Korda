@@ -12,6 +12,10 @@ public static class AdvancedTypeCatalog
     /// <summary>PostgreSQL JSONB intent backed by validated text.</summary>
     public static SqlType<JsonbText> Jsonb { get; } = Sql.GetDataType<JsonbText>();
 
+    /// <summary>The complete host address and prefix of a PostgreSQL pg_catalog.inet value.</summary>
+    public static PostgresTypeDeclaration<SqlInet> Inet { get; } = Sql.PostgresType<SqlInet>(
+        PostgresTypeFamily.Inet, Sql.Name("pg_catalog", "inet"), "postgresql.inet.exact.v1", static host => host);
+
     /// <summary>The canonical network and prefix of a PostgreSQL pg_catalog.cidr value.</summary>
     public static PostgresTypeDeclaration<IPNetwork> Cidr { get; } = Sql.PostgresType<IPNetwork>(
         PostgresTypeFamily.Cidr, Sql.Name("pg_catalog", "cidr"), "postgresql.cidr.exact.v1", CopyNetwork);
