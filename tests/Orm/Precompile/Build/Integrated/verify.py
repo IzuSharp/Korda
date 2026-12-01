@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -77,9 +78,25 @@ def verify(root):
     feed = package(root)
     app = root / "consumer"
     app.mkdir()
-    shutil.copy(HERE / "Program.cs", app)
+    source_folder = app / "订单"
+    source_folder.mkdir()
+    original = source_folder / "Program.cs"
+    source = (HERE / "Program.cs").read_text()
+    original.write_bytes(source.encode("cp1252"))
+    view = source.split('#line 81 "Views/Orders.korda"\n')[1].split("#line default")[0]
+    (source_folder / "Views").mkdir()
+    (source_folder / "Views/Orders.korda").write_text("\n" * 80 + view)
+    expression = view.strip().removeprefix("Record(").removesuffix(");")
+    expected_caller = "/_/映射/Program.cs\n/_/映射/Views/Orders.korda\n81\n" + expression + "\ncafé"
+    source_link = source_folder / "sourcelink.json"
+    source_link.write_text(json.dumps({"documents": {"/_/映射/*": "https://example.invalid/korda-fixture/*"}}))
+    reader = root / "PdbReader.cs"
+    shutil.copy(HERE / "PdbReader.cs", reader)
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework>
+<CodePage>1252</CodePage><PathMap>$(MSBuildProjectDirectory)/订单/=/_/映射/</PathMap><EnableSourceLink>false</EnableSourceLink>
+<SourceLink Condition="Exists('$(MSBuildProjectDirectory)/订单/sourcelink.json')">$(MSBuildProjectDirectory)/订单/sourcelink.json</SourceLink>
+<DebugType>portable</DebugType>
 <PublishAot>true</PublishAot><RuntimeIdentifier>linux-x64</RuntimeIdentifier><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
 </PropertyGroup><ItemGroup><PackageReference Include="Korda.Orm" Version="[{VERSION}]" /></ItemGroup>
 <Target Name="ObserveCompilerInputs" AfterTargets="CoreCompile">
@@ -89,14 +106,14 @@ def verify(root):
     sources = XML.SubElement(config, "packageSources")
     XML.SubElement(sources, "clear")
     mapping = XML.SubElement(config, "packageSourceMapping")
-    def source(key, value, pattern):
+    def add_source(key, value, pattern):
         XML.SubElement(sources, "add", key=key, value=str(value))
         XML.SubElement(XML.SubElement(mapping, "packageSource", key=key), "package", pattern=pattern)
-    source("compiler-fixture", feed, "Korda.Orm")
+    add_source("compiler-fixture", feed, "Korda.Orm")
     cache = os.environ.get("NUGET_PACKAGES")
     if cache:
-        source("dependencies", cache, "*")
-    source("nuget.org", "https://api.nuget.org/v3/index.json", "*")
+        add_source("dependencies", cache, "*")
+    add_source("nuget.org", "https://api.nuget.org/v3/index.json", "*")
     XML.ElementTree(config).write(app / "NuGet.Config", encoding="utf-8", xml_declaration=True)
     env = dict(os.environ, NUGET_PACKAGES=str(root / "isolated-packages"))
     project = app / "Consumer.csproj"
@@ -121,6 +138,9 @@ def verify(root):
     restored_package, = restored.glob("*.nupkg")
     with local_package.open("rb") as candidate, restored_package.open("rb") as consumed:
         assert hashlib.file_digest(candidate, "sha256").digest() == hashlib.file_digest(consumed, "sha256").digest()
+    def check_pdb(algorithm="sha256"):
+        run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
+    check_pdb()
     generated_input.verify(root, env)
     build_folder, build_files = generation()
     assert len(build_files) == 2 and all(path.is_file() for path in build_files)
@@ -135,7 +155,11 @@ def verify(root):
             native = app / "bin/Release/net11.0/linux-x64/publish/Consumer"
             with native.open("rb") as binary:
                 assert binary.read(4) == b"\x7fELF"
-            run(native, mode, env=env)
+            trace = root / "caller.txt"
+            run(native, mode, trace, env=env)
+            assert trace.read_text() == expected_caller, trace.read_text()
+            if mode == "Off" and enabled == "Auto":
+                check_pdb()
             stamp = json.loads((intermediate / "KordaOrmCompileState.cache").read_bytes())
             assert stamp["mode"] == mode
             deps = json.loads((app / "bin/Release/net11.0/linux-x64/Consumer.deps.json").read_bytes())
@@ -149,7 +173,7 @@ def verify(root):
                 folder, generated = generation()
                 generation_times = {p: p.stat().st_mtime_ns for p in (*generated, folder / "manifest.json")}
             items = {Path(line) for line in (intermediate / "observed-compile.txt").read_text(encoding="utf-8-sig").splitlines()}
-            assert (app / "Program.cs" in items) == (mode == "Off")
+            assert (original in items) == (mode == "Off")
             assert (generated.isdisjoint(items) if mode == "Off" else generated <= items), items
             current = set((store / "requests").iterdir())
             if mode == "Off":
@@ -161,7 +185,7 @@ def verify(root):
         return folder, generated
 
     auto_folder, generated = modes("Auto")
-    assert (app / "Program.cs").read_bytes() == (HERE / "Program.cs").read_bytes()
+    assert original.read_bytes() == source.encode("cp1252")
     prior = (store / "current.json").read_bytes()
     sdk("build", "--no-restore", "-p:KordaOrmPrecompileMode=Require", failure="ORMPC002")
     assert (store / "current.json").read_bytes() == prior
@@ -174,8 +198,21 @@ def verify(root):
     # compile in Require and use its retained generation on the last publish.
     require_folder, _ = modes("Require", "-p:DefineConstants=EXPLICIT_RUNTIME_DTO")
     assert require_folder != auto_folder
+    # Compare actual Csc diagnostic coordinates as well as the configured alternative PDB hash.
+    locations = []
+    for mode in ("Off", "Auto"):
+        diagnostic = subprocess.run(["dotnet", "build", project, "-c", "Release", "-m:1", "--no-restore",
+                                     "-p:ChecksumAlgorithm=SHA1", "-p:DefineConstants=PCB26_WARNING",
+                                     f"-p:KordaOrmPrecompileMode={mode}"], cwd=ROOT, env=env, text=True,
+                                    check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        matches = re.findall(r"^(.+?\(91,\d+(?:,91,\d+)?\)): warning CS1030:.*PCB26 original diagnostic", diagnostic.stdout, re.M)
+        assert matches and len(set(matches)) == 1, diagnostic.stdout
+        locations.append(matches[0])
+        check_pdb("sha1")
+    assert locations[0] == locations[1], locations
     sdk("clean")
     assert not require_folder.exists() and not auto_folder.exists() and not build_folder.exists() and (intermediate / "KordaOrm.Build.lock").is_file()
+    original.unlink()
     reference_inputs.verify(root, env)
     source_edits.verify(app, sdk, env)
     print("Automatic compiler import, Native AOT Auto/Off/Auto and Require/Off/Require, immutable output reuse and corruption checks passed.")
