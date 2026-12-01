@@ -208,12 +208,16 @@ def verify(root):
     # compile in Require and use its retained generation on the last publish.
     require_folder, _ = modes("Require", "-p:DefineConstants=EXPLICIT_RUNTIME_DTO")
     assert require_folder != auto_folder
-    for budget in ("-p:KordaOrmMaxVariants=1", "-p:KordaOrmMaxSqlBytes=1"):
+    # Each SQLite arm fits by itself. The budget applies to the sum across both templates.
+    arm_bytes = len('SELECT 2 AS "Value1"'.encode("utf-8"))
+    for budget in ("-p:KordaOrmMaxVariants=1", f"-p:KordaOrmMaxSqlBytes={arm_bytes}"):
         sdk("build", "--no-restore", budget, "-p:KordaOrmPrecompileMode=Auto")
         pointer = json.loads((store / "current.json").read_bytes())
         budget_result = json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
         conditional, = (site for site in budget_result["sites"] if {"atom.a02.zero", "atom.a02.two"} <= set(site["bindingIds"]))
         assert conditional["classification"] == "RuntimeOptimizationMiss" and conditional["missReasons"] == ["ORMPC010"]
+        if "MaxSqlBytes" in budget:
+            assert f"{2 * arm_bytes} UTF-8 bytes" in conditional["diagnostics"][0]["message"]
         sdk("build", "--no-restore", budget, "-p:KordaOrmPrecompileMode=Require", "-p:DefineConstants=EXPLICIT_RUNTIME_DTO",
             failure="ORMPC010")
     # Compare actual Csc diagnostic coordinates as well as the configured alternative PDB hash.
