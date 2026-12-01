@@ -120,8 +120,15 @@ internal static class FluentFrontend
         if (profiles.IsEmpty)
             return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
 
-        return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType, expression!, projection,
-            planner, profiles, token), null);
+        try
+        {
+            return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType, expression!, projection,
+                planner, profiles, token), null);
+        }
+        catch (ScalarValidationException invalid)
+        {
+            return Reject(site, invalid.Origin, "ORMPC008", invalid.Message);
+        }
     }
 
     internal static bool IsApplicationOperation(SemanticModel model, IInvocationOperation operation) =>
@@ -136,7 +143,7 @@ internal static class FluentFrontend
         var position = origin.Syntax.SyntaxTree.GetLineSpan(span).Span;
         var range = new SourceRange(site.SourceLogicalPath, span.Start, span.Length,
             position.Start.Line + 1, position.Start.Character + 1, position.End.Line + 1, position.End.Character + 1);
-        var severity = site.Policy == SqlPrecompilePolicy.Require || code is "ORMPC026" or "ORMPC006"
+        var severity = site.Policy == SqlPrecompilePolicy.Require || code is "ORMPC006" or "ORMPC008" or "ORMPC026"
             ? ProtocolSeverity.Error : ProtocolSeverity.Info;
         string? id = origin is IInvocationOperation call ?
             KnownMethodMatcher.Definition(call.TargetMethod).GetDocumentationCommentId() : null;
