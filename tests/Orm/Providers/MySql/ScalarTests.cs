@@ -188,12 +188,15 @@ internal static class ScalarTests
 
         if (profile.Family != DatabaseFamily.MySql) return;
         await using var command = connection.CreateCommand();
-        command.CommandText = "SELECT CAST(18446744073709551615 AS UNSIGNED), CAST(-1 AS SIGNED)";
+        command.CommandText = "SELECT CAST(18446744073709551615 AS UNSIGNED) AS oversized, CAST(-1 AS SIGNED) AS signed_value";
         await using var reader = await command.ExecuteReaderAsync();
         if (!await reader.ReadAsync()) throw new InvalidOperationException("Missing rank width controls.");
         var read = services.BindReader<long>(SqlTypes.Int64.Descriptor, "mysql.window-rank.int64");
+        var oversized = new ResultColumn(0, "oversized", SqlTypes.Int64.Descriptor, "mysql.window-rank.int64");
+        var signed = new ResultColumn(1, "signed_value", SqlTypes.Int64.Descriptor, "mysql.window-rank.int64");
+        services.ValidateReaderColumn(reader, 0, oversized, new(0, "oversized", typeof(long), false));
         Reject("KORM-TYPE-005", () => read(reader, 0));
-        Reject("KORM-MAP-002", () => read(reader, 1));
+        Reject("KORM-MAP-002", () => services.ValidateReaderColumn(reader, 1, signed, new(1, "signed_value", typeof(long), false)));
     }
 
     internal static async Task NullableTextFunctions(OrmSession session)
