@@ -195653,6 +195653,171 @@
       "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.SqlRows.ToRowList",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Converse(Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Converse",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.operator-converse",
+      "ReceiverRole": "Condition",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Converse",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Converse",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Overlaps``2(Korda.Orm.RowExpression{``0,``1},``0,``1)",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Overlaps",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`2<!!0,!!1>",
+        "!!0",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.overlaps",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Overlaps",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Overlaps",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Overlaps``2(Korda.Orm.RowExpression{``0,``1},Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Overlaps",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`2<!!0,!!1>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.overlaps",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Overlaps",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Overlaps",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.Overlaps``2(Korda.Orm.RowExpression{``0,``1},Korda.Orm.RowExpression{``0,``1})",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "Overlaps",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`2<!!0,!!1>",
+        "Korda.Orm.RowExpression`2<!!0,!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "row.overlaps",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.Overlaps",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Overlaps",
+      "AvailabilityId": "default"
     }
   ]
 }

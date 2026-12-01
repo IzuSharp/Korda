@@ -30,7 +30,7 @@ def verify(root, config, version, env, run):
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
-    assert len(rows) == 18 and all("row.constructor" in s["bindingIds"] for s in rows)
+    assert len(rows) == 19 and all("row.constructor" in s["bindingIds"] for s in rows)
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
     assert len(ranges) == 10 and len(nulls) == 2
@@ -42,7 +42,9 @@ def verify(root, config, version, env, run):
     record_fields = [s for s in sites if "model.n01.record.read-field" in s["bindingIds"]]
     assert len(record_fields) == 1 and "row.record" in record_fields[0]["bindingIds"]
     assert len(components) == 4
-    sites = [s for s in sites if s not in rows + ranges + nulls + memberships + components + record_fields + subqueries]
+    overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
+    assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
+    sites = [s for s in sites if s not in overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 7 and len({s["replay"]["resultMappingId"] for s in sites}) == 7
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])

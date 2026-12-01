@@ -202,7 +202,7 @@ internal sealed partial class ScalarExpressionEmitter
                         throw RewriteVerifier.Invalid("The expression references an unavailable capture.");
                     var slot = site.Captures[ordinal];
                     bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
-                        (node.Binding.OperationId is "row.compare" or "row.range" || ScalarComparisonRecipe.Matches(node.Binding.OperationId)) &&
+                        (node.Binding.OperationId is "row.compare" or "row.range" or "row.overlaps" || ScalarComparisonRecipe.Matches(node.Binding.OperationId)) &&
                         scalar.Carrier == SpecialType.System_String &&
                         slot.Descriptor == SqlTypes.NullableText.Descriptor;
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;

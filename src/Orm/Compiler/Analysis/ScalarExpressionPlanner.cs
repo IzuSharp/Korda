@@ -280,7 +280,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             }
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                (binding.OperationId is "row.constructor" or "row.compare" or "row.range" or "row.record" ||
+                (binding.OperationId is "row.constructor" or "row.compare" or "row.overlaps" or "row.range" or "row.record" ||
                  (signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
                  allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
             {
@@ -304,14 +304,14 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         ImmutableArray<SqlTypeDescriptor> receiverTypes = default;
         ImmutableArray<string?> recordConversions = default;
         if (inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) &&
-            (binding.OperationId is "row.compare" or "row.range" or "row.record" or "row.membership" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
+            (binding.OperationId is "row.compare" or "row.overlaps" or "row.range" or "row.record" or "row.membership" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
         {
             var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
             try
             {
                 var receiver = children[0]!;
                 if (binding.OperationId == "row.range" && call.TargetMethod.Name == "And") receiver = receiver.Operands[0];
-                if (binding.OperationId is "row.compare" or "row.range" or "row.record" or "row.membership")
+                if (binding.OperationId is "row.compare" or "row.overlaps" or "row.range" or "row.record" or "row.membership")
                 {
                     var row = fields.Row(receiver);
                     receiverTypes = row.Types;

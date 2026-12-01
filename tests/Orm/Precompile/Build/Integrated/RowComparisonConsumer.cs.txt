@@ -48,6 +48,7 @@ internal static class RowComparisonConsumer
             CheckBoxedRows(session, original, hit);
             CheckPhysicalRecord(session, original, hit);
             CheckCollectors(session, original, hit);
+            CheckOrderedPredicates(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -329,6 +330,29 @@ internal static class RowComparisonConsumer
         unused = null;
         try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
+    }
+
+    private static void CheckOrderedPredicates(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool overlap in new[] { true, false })
+            foreach (var right in new[] { (-2, 0), (4, 9) })
+            {
+                var trace = new List<string>();
+                int Read(string name)
+                {
+                    trace.Add(name);
+                    return name switch { "l1" => -1, "l2" => 3, "r1" => right.Item1, _ => right.Item2 };
+                }
+                OrmSession Session() { trace.Add("session"); return session; }
+                long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int value = (original, overlap) switch {
+                    (true, true) => OriginalRows.NumericOverlap(Read, Session), (false, true) => CompiledRows.NumericOverlap(Read, Session),
+                    (true, false) => OriginalRows.ConverseOrder(Read, Session), _ => CompiledRows.ConverseOrder(Read, Session) };
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1;
+                if (value != (right.Item1 < 0 ? 1 : 0) || slots != (!original && hit ? 0 : 4) ||
+                    string.Join(",", trace) != (overlap ? "r2,r1,l1,l2,session" : "l1,l2,r1,r2,session"))
+                    throw new Exception("A row overlap or converse changed its result, evaluations or dispatch.");
+            }
     }
 
     private static void CheckCollectors(OrmSession session, bool original, bool hit)

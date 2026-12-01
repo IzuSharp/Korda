@@ -62,6 +62,14 @@ internal static class CompiledRows
                 Sql.Row(Sql.Value(3), Sql.Value<string>(read("first"))), Sql.Row(Sql.Value(3), Sql.Value<string>(read("second"))) },
             left: Sql.Row(Sql.Value(3), Sql.Value<string>(read("left"))))).FirstOrDefault(session());
 
+    internal static int NumericOverlap(Func<string, int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Overlaps(v2: read("r2"), v1: read("r1"),
+            left: Sql.Row(Sql.Value(read("l1")), Sql.Value(read("l2"))))).FirstOrDefault(session());
+
+    internal static int ConverseOrder(Func<string, int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(read("l1")), Sql.Value(read("l2")))
+            .Gt(read("r1"), read("r2")).Converse()).FirstOrDefault(session());
+
     internal static int OrderedCollector(Func<int, int> item, Func<int, int> number, Func<int, string> text, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("row", SqlTypes.Text)).In(SqlRows.ToRowArray(
             new[] { item(3), item(7) }, entry => Sql.Value(number(entry)), entry => Sql.Value(text(entry), SqlTypes.Text))))

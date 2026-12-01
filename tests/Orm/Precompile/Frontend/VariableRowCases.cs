@@ -77,6 +77,13 @@ internal static class VariableRowCases
             if (degree == 1) collectors.Add($"{row}.NotIn(SqlRows.ToRowArray(new int[] {{ }}, {selectors}))");
             RowSubqueryCases.VerifyCases(basis, profiles, $"RowCollector{degree}", Math.Max(2, degree), collectors);
         }
+        const string span = "Sql.Row(Sql.Value(values[0]), Sql.Value(values[1]))";
+        RowSubqueryCases.VerifyCases(basis, profiles, "RowOverlapConverse", 4,
+            [$"{span}.Overlaps(Sql.Row(Sql.Value(values[2]), Sql.Value(values[3])))",
+             $"{span}.Overlaps(Sql.Value(values[2]), Sql.Value(values[3]))",
+             $"{span}.Overlaps(values[2], values[3])", $"{span}.Gt(values[2], values[3]).Converse()",
+             "Sql.Value(values[0]).Lt(values[1]).Converse()", "Sql.True().Converse()",
+             "Sql.Row(Sql.One(), Sql.Literal(true)).Overlaps(Sql.Row(Sql.One(), Sql.Literal(false)))"]);
         const string record = "Input(values)";
         var recordCases = new List<string>();
         foreach (string name in new[] { "Eq", "Ne", "Lt", "Le", "Gt", "Ge", "IsDistinctFrom", "IsNotDistinctFrom" })

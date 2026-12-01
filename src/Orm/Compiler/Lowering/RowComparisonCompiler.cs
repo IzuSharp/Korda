@@ -7,7 +7,7 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class FixedRowComparison
 {
-    internal static bool IsOperation(string? id) => id is "row.constructor" or "row.compare" or "row.null-test" or "row.range" or "row.membership" or "row.components" or "row.record" or "model.n01.record.read-field" or "row.subquery-compare" or "row.quantified" or "comparison.quantified";
+    internal static bool IsOperation(string? id) => id is "row.constructor" or "row.overlaps" or "model.operator-converse" or "row.compare" or "row.null-test" or "row.range" or "row.membership" or "row.components" or "row.record" or "model.n01.record.read-field" or "row.subquery-compare" or "row.quantified" or "comparison.quantified";
 
     internal static bool IsComponent(string? id) => id is "row.components" or "model.n01.record.read-field";
 
@@ -132,6 +132,8 @@ internal static class FixedRowComparison
 
     internal static bool Supports(MethodBinding binding, IMethodSymbol method)
     {
+        if (binding.OperationId == "model.operator-converse")
+            return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Name == nameof(ExtendedRowOperations.Converse);
         if (binding.OperationId == "comparison.quantified")
             return method.ContainingType.Name == nameof(Sql) && method.Name is nameof(Sql.Any) or nameof(Sql.All) &&
                 method.Parameters is [var argument] && RowSubqueryKind(argument.Type) == "Query";
@@ -161,6 +163,10 @@ internal static class FixedRowComparison
                 ScalarCarriers(value) && (FieldArguments(method) || RawArguments(method) || RecordOperand(method));
         if (method.Parameters[0].Type is not INamedTypeSymbol { Name: "RowExpression" } row ||
             row.Arity != method.Arity) return false;
+        if (binding.OperationId == "row.overlaps")
+            return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Name == nameof(ExtendedRowOperations.Overlaps) &&
+                row.Arity == 2 && (method.Parameters.Length == 2 && SymbolEqualityComparer.Default.Equals(row, method.Parameters[1].Type) ||
+                    FieldArguments(method) || RawArguments(method));
         if (binding.OperationId == "row.membership" && method.Parameters is [_, var list] && RecordSequence(list.Type) is { } record)
             return method.Name is "In" or "NotIn" && RecordMatches(record, method);
         if (binding.OperationId == "row.membership" && method.Parameters is [_, var operand] && SqlRowSequence(operand.Type) is { } element)
@@ -298,6 +304,8 @@ internal sealed partial class ScalarFieldCompiler
             if (expression.Binding.OperationId == "row.null-test")
                 return RowSemantics.NullTest(left, empty, name == "IsNotNull");
             var right = RightRow(lowerStage, left);
+            if (expression.Binding.OperationId == "row.overlaps")
+                return ExtendedRowOperations.RowOverlap(left, empty, right, empty);
             if (expression.Binding.OperationId == "row.range")
             {
                 string range = lowerStage.Invocation.TargetMethod.Name;
