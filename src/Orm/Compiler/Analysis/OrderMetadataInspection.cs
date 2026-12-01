@@ -39,7 +39,9 @@ internal static partial class NameInspectionLiteral
 
     private static SortField ClosedOrderTerm(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
-        if (operand is IPropertyReferenceOperation && Declaration(operand, matcher, bindings) is SortField directed)
+        if ((operand is IPropertyReferenceOperation || operand is IInvocationOperation recovered &&
+            matcher.Match(recovered.TargetMethod).Binding?.OperationId == "order.model-operand") &&
+            Declaration(operand, matcher, bindings) is SortField directed)
             return directed;
         if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { OperationId: "order.key" } binding)
             throw new UnprovenOperand();

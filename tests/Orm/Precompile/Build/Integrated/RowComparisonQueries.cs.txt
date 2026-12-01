@@ -118,6 +118,9 @@ internal static class CompiledRows
     internal static ScalarList IdentifierBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.AsMultiset(alias: Sql.Name("bag name").QuotedName(), query: Sql.Select(Sql.Value(number()))).As("Items"))).Single(open());
 
+    internal static bool QueryPagePolicy(OrmSession session) => Sql.Select(Sql.Literal(
+        Sql.Select(Sql.Literal(1)).OrderBy(1).LimitLiteral(2).WithTies().GetLimitWithTies())).Single(session);
+
     internal static string SortSpelling(OrmSession session) => Sql.Select(Sql.Literal(
         Sql.Literal(3).Order(SortDirection.Descending).Term.GetSortOrder().ToKeyword().Text, SqlTypes.Text)).Single(session);
 

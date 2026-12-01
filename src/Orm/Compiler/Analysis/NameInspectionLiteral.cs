@@ -19,6 +19,10 @@ internal static partial class NameInspectionLiteral
             } && quoted.TargetMethod.Name is nameof(NameOperations.Quoted) or nameof(CteModel.GetMaterialized) or
                 nameof(SortFieldModel.GetSortOrder) or nameof(SortFieldModel.GetNullOrdering))
             operand = quoted;
+        if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
+                Operand: IPropertyReferenceOperation { Property.GetMethod: { } getter } member } &&
+            matcher.Match(getter).Binding?.OperationId is "order.operand.direction" or "order.operand.nulls")
+            operand = member;
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
         {

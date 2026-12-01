@@ -51,11 +51,13 @@ def verify(root, config, version, env, run):
     assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
     nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.collect", "nested.multiset", "nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
     assert len(nested) == 16 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
+    page_metadata = [s for s in sites if "query.fetch-ties.get-limit-with-ties" in s["bindingIds"]]
+    assert len(page_metadata) == 1 and {"query.order", "query.limit", "query.fetch-ties"} <= set(page_metadata[0]["bindingIds"])
     sort_metadata = [s for s in sites if "order.directed.term" in s["bindingIds"]]
     assert len(sort_metadata) == 1 and {"order.key.get-sort-order", "order.key.to-keyword", "model.a04.keyword.text"} <= set(sort_metadata[0]["bindingIds"])
     direct_sets = [s for s in sites if "set.unionall" in s["bindingIds"] and s not in nested]
     assert len(direct_sets) == 1 and "query.order" in direct_sets[0]["bindingIds"]
-    sites = [s for s in sites if s not in sort_metadata + direct_sets + nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
+    sites = [s for s in sites if s not in page_metadata + sort_metadata + direct_sets + nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])
