@@ -40,6 +40,7 @@ internal static class RowComparisonConsumer
 
             CheckFixedRecord(session, original, hit);
             CheckRecordRange(session, original, hit);
+            CheckRecordField(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -302,6 +303,25 @@ internal static class RowComparisonConsumer
             if (!trace.SequenceEqual(failure))
                 throw new Exception("A failed CLR record capture crossed the range stage boundary.");
         }
+    }
+
+    private static void CheckRecordField(OrmSession session, bool original, bool hit)
+    {
+        var trace = new List<string>();
+        string? unused = "captured";
+        Row<int, string> Read() { trace.Add("values"); return new(7, unused!); }
+        string Schema() { trace.Add("schema"); return "declared"; }
+        OrmSession Session() { trace.Add("session"); return session; }
+        string Run() => original ? OriginalRows.ReadRecordField(Read, Schema, Session) : CompiledRows.ReadRecordField(Read, Schema, Session);
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        string value = Run();
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+        if (value != "declared" || slots != (!original && hit ? 0 : 4) || !trace.SequenceEqual(["values", "schema", "session"]))
+            throw new Exception("The record field read a captured value or lost its unused record operand.");
+        trace.Clear();
+        unused = null;
+        try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
     }
 
     private static void CheckMembershipAndDistinct(OrmSession session, bool original, bool hit)

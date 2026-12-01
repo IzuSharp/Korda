@@ -253,6 +253,9 @@ internal sealed class ScalarExpressionEmitter
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
+            // A record field reads the schema row. Construct the frozen values row too, with ordinary slot allocation and validation.
+            "row.record" when recipe == "Korda.Orm.ExtendedRowOperations.Record" && replayOperands.Count == 2 =>
+                "(" + replayOperands[0] + ", " + replayOperands[1] + ").Item1",
             "row.range" when replayOperands.Count == 2 && (instanceRangeEnd && recipe == "Korda.Orm.RowBetweenAnd.And" ||
                 recipe == "Korda.Orm.ExtendedRowOperations.And" && FixedRowComparison.IsRecord(method.Parameters[1].Type)) =>
                 replayOperands[0] + ".And(" + replayOperands[1] + ")",

@@ -42,6 +42,10 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("required", SqlTypes.Text))
             .Eq(read())).FirstOrDefault(session());
 
+    internal static string ReadRecordField(Func<Row<int, string>> read, Func<string> schema, Func<OrmSession> session) =>
+        Sql.Select(ExtendedRowOperations.Record(values: read(),
+            left: Sql.Row(Sql.Value(3), Sql.Value(schema(), SqlTypes.Text))).Field2()).Single(session());
+
     internal static int DirectRecordRange(Func<string, Row<int, string>> read, Func<string> value, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(ExtendedRowOperations.Between<int, string>(
             upper: read("upper"), left: Sql.Row(Sql.Value(3), Sql.Value(value(), SqlTypes.Text)),

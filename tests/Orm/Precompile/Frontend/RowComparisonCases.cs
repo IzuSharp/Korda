@@ -47,7 +47,7 @@ internal static class RowComparisonCases
                 .. fieldComparisons.Select(op => "WithRecord" + op), .. fieldComparisons.Select(op => "TokenRecord" + op),
                 .. fieldComparisons.Select(op => "WithRaw" + op), .. fieldComparisons.Select(op => "TokenRaw" + op),
                 .. fieldComparisons.Select(op => "TokenRow" + op), .. fieldComparisons.Select(op => "TokenFields" + op),
-                .. Enumerable.Range(1, degree).Select(i => $"Field{i}")];
+                .. Enumerable.Range(1, degree).Select(i => $"Field{i}"), .. Enumerable.Range(1, degree).Select(i => $"RecordField{i}")];
             foreach (var op in operations)
             {
                 string condition = op switch
@@ -72,7 +72,8 @@ internal static class RowComparisonCases
                     _ => $"{Row("a")}.{op}({Row("b")})"
                 };
                 string query = op.StartsWith("Field", StringComparison.Ordinal)
-                    ? $"Sql.Select({Row("a", mixed: false)}.{op}())" : $"Sql.Select(Sql.One()).Where({condition})";
+                    ? $"Sql.Select({Row("a", mixed: false)}.{op}())" : op.StartsWith("RecordField", StringComparison.Ordinal)
+                    ? $"Sql.Select({Row("a", mixed: false)}.Record(new Row<{string.Join(",", Enumerable.Repeat("int", degree))}>({string.Join(",", Enumerable.Range(0, degree).Select(i => $"b[{i}]"))})).{op[6..]}())" : $"Sql.Select(Sql.One()).Where({condition})";
                 code.AppendLine($"public static Query<int> Make{op}(int[] a, int[] b) => {query};");
                 code.AppendLine($"public static int {op}(int[] a, int[] b, OrmSession s) => {query}.FirstOrDefault(s);");
             }

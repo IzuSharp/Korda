@@ -6,7 +6,9 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class FixedRowComparison
 {
-    internal static bool IsOperation(string? id) => id is "row.constructor" or "row.compare" or "row.null-test" or "row.range" or "row.membership" or "row.components";
+    internal static bool IsOperation(string? id) => id is "row.constructor" or "row.compare" or "row.null-test" or "row.range" or "row.membership" or "row.components" or "row.record" or "model.n01.record.read-field";
+
+    internal static bool IsComponent(string? id) => id is "row.components" or "model.n01.record.read-field";
 
     internal static bool IsInstanceRangeEnd(IMethodSymbol method) => !method.IsStatic &&
         method.ContainingType is { Name: "RowBetweenAnd", Arity: 1 } && method.Name == nameof(RowBetweenAnd<object>.And);
@@ -33,6 +35,11 @@ internal static class FixedRowComparison
                 SymbolEqualityComparer.Default.Equals(endpoint, method.ContainingType.TypeArguments[0]);
         if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty ||
             method.TypeArguments.Any(t => t.SpecialType == SpecialType.None || ScalarValueType.Find(t) is null)) return false;
+        if (binding.OperationId == "model.n01.record.read-field")
+            return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters is [var source] &&
+                source.Type is INamedTypeSymbol { Name: "SqlRowRecord", TypeArguments: [INamedTypeSymbol fields] } &&
+                ScalarCarriers(fields) && Enumerable.SequenceEqual<ITypeSymbol>(fields.TypeArguments, method.TypeArguments, SymbolEqualityComparer.Default) &&
+                ComponentOrdinal(method) is int ordinal && method.Name == $"Field{ordinal + 1}";
         if (binding.OperationId == "row.constructor" && method.Name == nameof(Sql.RowValues))
             return method.Parameters.Length == method.Arity && method.Parameters.Select(p => p.Type)
                 .SequenceEqual(method.TypeArguments, SymbolEqualityComparer.Default);
@@ -44,6 +51,8 @@ internal static class FixedRowComparison
                 ScalarCarriers(value) && (FieldArguments(method) || RawArguments(method) || RecordOperand(method));
         if (method.Parameters[0].Type is not INamedTypeSymbol { Name: "RowExpression" } row ||
             row.Arity != method.Arity) return false;
+        if (binding.OperationId == "row.record")
+            return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Name == "Record" && RecordOperand(method);
         if (binding.OperationId == "row.range" && method.ReturnType is INamedTypeSymbol { Name: "RowBetweenAnd" } &&
             method.ContainingType.Name == nameof(ExtendedRowOperations))
             return method.Name is "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" &&
@@ -169,7 +178,8 @@ internal sealed partial class ScalarFieldCompiler
 
     private Field<T> Component<T>(ScalarExpressionPlan expression)
     {
-        var fields = RowFields(expression.Operands.Single());
+        var receiver = expression.Operands.Single();
+        var fields = RowFields(receiver.Binding.OperationId == "row.record" ? receiver.Operands.Single() : receiver);
         // Construct every component before selecting one, just as the public row constructor does.
         _ = RowSemantics.Row(fields);
         int index = FixedRowComparison.ComponentOrdinal(expression.Invocation.TargetMethod)

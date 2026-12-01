@@ -172,7 +172,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             }
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                (binding.OperationId is "row.constructor" or "row.compare" or "row.range" ||
+                (binding.OperationId is "row.constructor" or "row.compare" or "row.range" or "row.record" ||
                  (signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
                  allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
             {
@@ -195,14 +195,14 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         // Ordinary scalar and row comparisons use the left field descriptors to snapshot raw operands.
         ImmutableArray<SqlTypeDescriptor> receiverTypes = default;
         if (inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) &&
-            (binding.OperationId is "row.compare" or "row.range" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
+            (binding.OperationId is "row.compare" or "row.range" or "row.record" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
         {
             var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
             try
             {
                 var receiver = children[0]!;
                 if (binding.OperationId == "row.range" && call.TargetMethod.Name == "And") receiver = receiver.Operands[0];
-                receiverTypes = binding.OperationId is "row.compare" or "row.range" ? fields.Row(receiver).Types :
+                receiverTypes = binding.OperationId is "row.compare" or "row.range" or "row.record" ? fields.Row(receiver).Types :
                     [fields.Text(receiver).TypeDescriptor];
             }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
