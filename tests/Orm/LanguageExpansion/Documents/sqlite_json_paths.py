@@ -1,4 +1,5 @@
 """Execute the SQL/JSON path options emitted by the Native AOT document consumer."""
+import json
 import sqlite3
 
 
@@ -76,6 +77,12 @@ def verify(db, directory):
     check("query-containers", ("bad document",), "{}")
     check("query-containers", (None,), None)
     check("index", ('{"items":[{"x":17},{"x":21}]}',), '17')
+    for ascii_only in (True, False):
+        nested = {'a.b': [{'x"y': {'雪': {"O'Reilly": {'': 'quoted'}}}}]}
+        check("quoted", (json.dumps(nested, ensure_ascii=ascii_only),), 'quoted')
+    check("quoted", ('{"a":{"b":[]}}',), None)
+    check("quoted-star", ('{"other":[1],"*":[2]}',), '[2]')
+    check("quoted-star", ('{"other":[1]}',), None)
     check("root", ('"root"',), '"root"')
     check("root", ('{}',), None)
     check("bound", ('{"n":"bound"}',), '["bound"]', ())
