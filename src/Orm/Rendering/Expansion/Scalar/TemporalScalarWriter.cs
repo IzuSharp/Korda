@@ -56,10 +56,10 @@ internal static class TemporalScalarWriter
             case FunctionId.CurrentInstant when sqlite:
                 if (writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require("scalar.currentInstant", "scalar.currentInstant")
                     is not { State: SqlCapabilityState.Native or SqlCapabilityState.Emulated })
-                    throw ExpansionSelect.Unsupported(writer.Profile, "sqlite.instant.unverified-unix-microsecond-reader");
-                // The zero-argument upstream clock has whole-second precision on SQLite.
-                // Transport the same statement clock in the declared signed Unix microseconds.
-                Text("(UNIXEPOCH(CURRENT_TIMESTAMP)*1000000)");
+                    throw ExpansionSelect.Unsupported(writer.Profile, "sqlite.instant.utc-text");
+                // SQLite's statement clock has whole-second precision. Use the same
+                // canonical UTC TEXT that the provider writes for TimestampTz fields.
+                Text("(REPLACE(CURRENT_TIMESTAMP, ' ', 'T') || '.000000Z')");
                 return true;
             case FunctionId.CurrentInstant when postgres:
                 Text("CURRENT_TIMESTAMP");
