@@ -25,6 +25,8 @@ internal static class DocumentScalar
 
     internal static FunctionId? Function(string? operation) => operation switch
     {
+        "document.json-value" => FunctionId.JsonValue,
+        "document.jsonb-value" => FunctionId.JsonbValue,
         "document.json-array-length" => FunctionId.JsonArrayLength,
         "document.jsonb-array-length" => FunctionId.JsonbArrayLength,
         "document.json-exists" => FunctionId.JsonExists,
@@ -39,4 +41,11 @@ internal static class DocumentScalar
     internal static ScalarValueType? Field(ITypeSymbol? type) =>
         type is INamedTypeSymbol { Name: "Field", Arity: 1, ContainingAssembly.Name: "Korda.Orm.Contracts",
             TypeArguments: [var carrier] } ? Find(carrier) : null;
+}
+
+internal sealed record DocumentOption(ScalarValueType Source, string? TargetMember)
+{
+    internal static bool Matches(string? operation) => operation is "document.returning" or
+        "document.null-on-empty" or "document.error-on-empty" or "document.default-on-empty" or
+        "document.null-on-error" or "document.error-on-error" or "document.default-on-error";
 }

@@ -216,6 +216,25 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             try { return plannedRow with { ConstantValue = fields.Row(plannedRow.Operands.Single()).Types.Length }; }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
+        if (DocumentOption.Matches(id))
+        {
+            if (call.TargetMethod.TypeArguments.FirstOrDefault() is not { } carrierType ||
+                (ScalarValueType.Find(carrierType) ?? DocumentScalar.Find(carrierType)) is not { } source)
+                return Reject(call, "ORMPC012", "The document option requires a known input carrier.");
+            string? member = null;
+            if (id == "document.returning")
+            {
+                var descriptor = call.Arguments.Single(a => a.Parameter?.Ordinal == 1);
+                if (ScalarValueType.Find(call.TargetMethod.TypeArguments[^1]) is not { } target)
+                    return Reject(descriptor.Value, "ORMPC012", "The SQL/JSON result carrier has no static descriptor.");
+                member = target.Carrier == SpecialType.System_String && KnownDescriptor(model, descriptor.Value, nameof(SqlTypes.NullableText))
+                    ? nameof(SqlTypes.NullableText) : target.Member;
+                if (!KnownDescriptor(model, descriptor.Value, member))
+                    return Reject(descriptor.Value, "ORMPC004", "SQL/JSON RETURNING needs a known SQL type.");
+            }
+            var option = Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+            return option is null ? null : option with { ConstantValue = new DocumentOption(source, member) };
+        }
         if (DocumentScalar.Function(id).HasValue)
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (ScalarComparisonRecipe.Matches(id))
@@ -869,6 +888,11 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 }
                 else if (ScalarValueType.Find(call.TargetMethod.TypeArguments.Single()) is not { } declared || !KnownDescriptor(model, argument.Value, declared.Member))
                     return Reject(argument.Value, "ORMPC004", "The SQL type of the requested row field must be known.");
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            if (binding.OperationId == "document.returning" && parameter.Ordinal == 1)
+            {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }

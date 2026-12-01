@@ -44,6 +44,15 @@ internal static class DocumentFieldCases
         Add("Sql.JsonbArrayLength(Sql.Value(b))", Sql.JsonbArrayLength(b));
         Add("Sql.JsonbArrayLength(Sql.Value(nb))", Sql.JsonbArrayLength(nb));
 
+        Add("Sql.JsonValue(Sql.Value(j), key)", Sql.JsonValue(j, "key"));
+        Add("Sql.JsonValue(Sql.Value(j), Sql.Value(key, SqlTypes.Text))", Sql.JsonValue(j, text));
+        Add("Sql.JsonValue(Sql.Value(n), key)", Sql.JsonValue(n, "key"));
+        Add("Sql.JsonValue(Sql.Value(n), Sql.Value(key, SqlTypes.Text))", Sql.JsonValue(n, text));
+        Add("Sql.JsonbValue(Sql.Value(b), key)", Sql.JsonbValue(b, "key"));
+        Add("Sql.JsonbValue(Sql.Value(b), Sql.Value(key, SqlTypes.Text))", Sql.JsonbValue(b, text));
+        Add("Sql.JsonbValue(Sql.Value(nb), key)", Sql.JsonbValue(nb, "key"));
+        Add("Sql.JsonbValue(Sql.Value(nb), Sql.Value(key, SqlTypes.Text))", Sql.JsonbValue(nb, text));
+
         void TextOperands(string function, string document, string role, Condition captured, Condition child)
         {
             // Reversing named arguments changes their C# evaluation order only.
@@ -62,8 +71,28 @@ internal static class DocumentFieldCases
         TextOperands("JsonbKeyExists", "Sql.Value(b)", "key", Sql.JsonbKeyExists(b, "key"), Sql.JsonbKeyExists(b, text));
         TextOperands("JsonbKeyExists", "Sql.Value(nb)", "key", Sql.JsonbKeyExists(nb, "key"), Sql.JsonbKeyExists(nb, text));
 
+        const string path = "Sql.JsonValue(Sql.Value(j), Sql.Value(key, SqlTypes.Text))";
+        var value = Sql.JsonValue(j, text);
+        var number = value.Returning(SqlTypes.NullableInt32);
+        const string asNumber = path + ".Returning(SqlTypes.NullableInt32)";
+        Add(asNumber, number);
+        Add(path + ".Returning(SqlTypes.NullableText)", value.Returning(SqlTypes.NullableText));
+        Add(asNumber + ".NullOnEmpty()", number.NullOnEmpty());
+        Add(asNumber + ".NullOnError()", number.NullOnError());
+        Add(asNumber + ".ErrorOnEmpty()", number.ErrorOnEmpty());
+        Add(asNumber + ".ErrorOnError()", number.ErrorOnError());
+        Add(asNumber + ".DefaultOnEmpty(Sql.Value((int?)7))", number.DefaultOnEmpty(Sql.Value((int?)7)));
+        Add(asNumber + ".DefaultOnError(Sql.Value((int?)8))", number.DefaultOnError(Sql.Value((int?)8)));
+        Add(asNumber + ".DefaultOnError(Sql.Value((int?)8)).NullOnError()", number.DefaultOnError(Sql.Value((int?)8)).NullOnError());
+
         var methods = cases.Select((c, i) => $"object S{i}(OrmSession s, JsonText j, JsonText? n, JsonbText b, JsonbText? nb, string key) => Sql.Select({c.Source}).Single(s);");
-        var textSource = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Doc {" + string.Join("\n", methods) + "}",
+        const string rejected = """
+            object DynamicallyTyped(OrmSession s, JsonText j, SqlType<int?> result) =>
+                Sql.Select(Sql.JsonValue(Sql.Value(j), "$.x").Returning(result)).Single(s);
+            object WrongOutcome(OrmSession s) => Sql.Select(Sql.Value((int?)5).ErrorOnEmpty()).Single(s);
+            object WrongReturning(OrmSession s) => Sql.Select(Sql.Value(3).Returning(SqlTypes.NullableInt32)).Single(s);
+            """;
+        var textSource = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Doc {" + string.Join("\n", methods) + rejected + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(textSource, path: Path.GetFullPath("DocumentFields.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
@@ -73,7 +102,9 @@ internal static class DocumentFieldCases
         var selected = profiles.Select(p => p with { Opportunistic = true }).ToImmutableArray();
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(textSource.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, selected, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count) throw new InvalidOperationException("The compiler lost a document overload.");
+        if (!sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008"]))
+            throw new InvalidOperationException("SQL/JSON options lost their unknown-descriptor or wrong-node diagnostics.");
+        if (sites.Length != cases.Count + 3) throw new InvalidOperationException("The compiler lost a document overload.");
         var edits = new List<SiteReplacement>();
         foreach (var (site, example) in sites.Zip(cases))
         {

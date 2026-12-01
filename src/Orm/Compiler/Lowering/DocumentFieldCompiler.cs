@@ -4,6 +4,34 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class ScalarFieldCompiler
 {
+    private sealed record DocumentReturning<TResult>(SqlType<TResult> Target) : IFieldReader<Field<TResult>>
+    {
+        public Field<TResult> Read<T>(Field<T> source) => source.Returning(Target);
+    }
+
+    private Field<T> ApplyDocumentOption<T>(ScalarExpressionPlan expression, SqlType<T> target, DocumentOption option)
+    {
+        var source = expression.Operands[0];
+        try
+        {
+            if (option.TargetMember is not null)
+                return VisitField(source, option.Source, new DocumentReturning<T>(target));
+            var original = (Field<T>)ProjectedField(source, option.Source, null);
+            Field<T> Default() => (Field<T>)ProjectedField(expression.Operands[1], option.Source, null);
+            return expression.Binding.OperationId switch
+            {
+                "document.null-on-empty" => original.NullOnEmpty(),
+                "document.error-on-empty" => original.ErrorOnEmpty(),
+                "document.default-on-empty" => original.DefaultOnEmpty(Default()),
+                "document.null-on-error" => original.NullOnError(),
+                "document.error-on-error" => original.ErrorOnError(),
+                "document.default-on-error" => original.DefaultOnError(Default()),
+                _ => throw new InvalidOperationException("Unknown SQL/JSON outcome.")
+            };
+        }
+        catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
+    }
+
     private Field<TResult> DocumentFunction<TResult>(ScalarExpressionPlan expression, FunctionId function, SqlType<TResult> result)
     {
         int child = 0;
