@@ -49,6 +49,19 @@ def verify(client, family, directory, env=None):
     assert encoded.returncode == 0 and encoded.stdout.rstrip("\n") == "selected", (encoded.stdout, encoded.stderr)
     control = execute("control-member", {"cut": 1, "cut\0\tkey": 7})
     assert control.returncode == 0 and json.loads(control.stdout) == 7, (control.stdout, control.stderr)
+    for document, expected in ((None, "NULL"), ({}, "NULL"), ({"n": []}, "NULL"),
+                               ({"n": [None]}, "null"), ({"n": [2, 7]}, "7"),
+                               ({"n": 7}, "7" if mysql else "NULL")):
+        result = execute("last", document)
+        assert result.returncode == 0 and result.stdout.strip() == expected, (document, result.stdout, result.stderr)
+    for values, expected in (([], "missing"), ([[{"x.y": "only"}]], "missing"),
+                             ([[{"x.y": "other"}, {"x.y": "selected"}], [{"x.y": "last"}]], "selected")):
+        result = execute("before-last", {'a".b': values})
+        assert result.returncode == 0 and result.stdout.strip() == expected, (values, result.stdout, result.stderr)
+    padded = execute("padded-index", {"n": [[2, 5], [9]]})
+    assert padded.returncode == 0 and padded.stdout.strip() == "5", (padded.stdout, padded.stderr)
+    distant = execute("large-index", {"n": [2, 5]})
+    assert distant.returncode == 0 and distant.stdout.strip() == "NULL", (distant.stdout, distant.stderr)
     for case in ("scalar", "scalar-default"):
         for doc in (None, {}, {"n": None}, {"n": False}, {"n": "x"}, {"n": 19}, {"n": [1]}, {"n": {}}):
             actual = execute(case, doc)
