@@ -54,6 +54,22 @@ internal static partial class ArrayQueryCases
         ], ["temporal.closed-unit", "temporal.closed-model", "temporal.closed-clock"], "DatePartMetadata");
         VerifyCases(basis, profiles,
         [
+            Case(() => Sql.Select(Sql.Literal(Sql.Extract(Sql.CurrentDate(), SqlDatePart.Month, SqlTypes.Decimal).GetExtractDatePart().ToSql()))),
+            Case(() => Sql.Select(Sql.Literal(Sql.Extract(Sql.CurrentTime(), SqlDatePart.Hour, SqlTypes.UInt64).GetExtractDatePart().ToSql()))),
+            Case(() => Sql.Select(Sql.Literal(Sql.ExtractLarge(Sql.CurrentTimestamp(), SqlDatePart.Minute).GetExtractDatePart().ToSql()))),
+            Case(() => Sql.Select(Sql.Literal(Sql.Hour(Sql.CurrentTime()).GetExtractDatePart().ToSql()))),
+            Case(() => Sql.Select(Sql.Literal(Sql.EpochLarge(Sql.CurrentDate()).GetExtractDatePart().ToSql()))),
+            Case(() => Sql.Select(Sql.Literal(Sql.LocalDateAdd(Sql.CurrentDate(), Sql.One(), SqlDatePart.Year)
+                .WithDateAddDatePart(SqlDatePart.Month).GetDateAddDatePart()!.Value.ToSql()))),
+            Case(() => Sql.Select(Sql.Literal(Sql.LocalDateTimeAdd(Sql.CurrentTimestamp(), Sql.Two(), SqlDatePart.Day)
+                .WithDateAddDatePart(SqlDatePart.Hour).GetDateAddDatePart()!.Value.ToSql()))),
+            Case(() => Sql.Select(Sql.Literal(Sql.TimestampAdd(Sql.CurrentTimestamp(), Sql.One())
+                .WithDateAddDatePart(null).GetDateAddDatePart().HasValue))),
+            Case(() => Sql.Select(Sql.Literal(Sql.ExtractNullable(Sql.LocalTime("15:04:05"), SqlDatePart.Hour, SqlTypes.NullableDecimal)
+                .GetExtractDatePart().ToKeyword().Text))),
+        ], ["temporal.closed-model"], "ComposedDatePartMetadata");
+        VerifyCases(basis, profiles,
+        [
             Case(() => Sql.Select(Sql.Date("2024-02-29"))),
             Case(() => Sql.Select(Sql.LocalDate("2024-02-29"))),
             Case(() => Sql.Select(Sql.Time("17:26:56.123"))),

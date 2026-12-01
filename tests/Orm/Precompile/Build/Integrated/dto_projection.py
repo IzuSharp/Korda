@@ -64,8 +64,12 @@ def verify_published(app, env):
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     temporal = [s for s in sites if s["source"]["logicalPath"].endswith("CompiledTemporalQueries.cs")]
-    assert len(temporal) == 13 and all(len(s["templates"]) == 1 for s in temporal)
-    assert sum("temporal.extract" in s["bindingIds"] for s in temporal) == 3
+    assert len(temporal) == 21 and all(len(s["templates"]) == 1 for s in temporal)
+    assert sum("temporal.extract" in s["bindingIds"] for s in temporal) == 9
+    assert any({"scalar.epochLarge", "model.scalar.getExtractDatePart"} <= set(s["bindingIds"]) for s in temporal)
+    assert any({"temporal.timestampAdd", "model.scalar.withDateAddDatePart"} <= set(s["bindingIds"]) for s in temporal)
+    captured_unit = [s for s in temporal if {"scalar.localTime", "model.scalar.getExtractDatePart"} <= set(s["bindingIds"])]
+    assert len(captured_unit) == 1
     assert sum("clock.currentLocalDateTime" in s["bindingIds"] for s in temporal) == 1
     assert any("model.scalar.withDateAddDatePart" in s["bindingIds"] for s in temporal)
     sites = [s for s in sites if s not in temporal]

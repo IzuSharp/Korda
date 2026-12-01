@@ -69,6 +69,7 @@ internal static class MySqlResultConversions
                     when typeId == parameterType && typeId is "int16" or "int32" or "int64":
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
+                case FunctionNode { Function: FunctionId.Extract } when typeId == "int16":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 case JsonConstructionNode { Operation: FunctionId.JsonArrayLength } when typeId == "int32" && family == DatabaseFamily.MySql:
                 // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
