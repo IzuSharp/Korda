@@ -70,7 +70,15 @@ internal static class RowSubqueryCases
                 for (int i = 0; i < sites.Length; i++)
                 {
                     long firstSlot = Sql.Param("first", SqlTypes.Int32).Id.Value + 1;
-                    var result = ordinary.GetMethod("Make" + i)!.CreateDelegate<Func<int[], Query<int>>>()(values);
+                    Query<int> result;
+                    try { result = ordinary.GetMethod("Make" + i)!.CreateDelegate<Func<int[], Query<int>>>()(values); }
+                    catch (KordaOrmException error)
+                    {
+                        if (sites[i].Plan is not null || sites[i].Diagnostic is not { Code: "ORMPC008" } diagnostic ||
+                            diagnostic.Message != error.Message)
+                            throw new InvalidOperationException($"{fixture}/{i} changed ordinary query validation: {sites[i].Diagnostic}");
+                        continue;
+                    }
                     RenderedTemplate<int> rendered;
                     try { rendered = SqlRenderer.Render(result, profile.Profile); }
                     catch (KordaOrmException error)

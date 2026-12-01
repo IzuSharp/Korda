@@ -49,6 +49,10 @@ internal static class VariableRowCases
             cases.Add($"Sql.Row({typed}.Fields()).Eq({variable})");
             cases.Add($"Sql.Row({variable}.Fields()).Eq({variable})");
         }
+        cases.Add($"{left}.Eq(Sql.SelectDynamic(Sql.Value(values[0])))");
+        cases.Add($"{left}.In(Sql.SelectDynamic(new IField[] {{ }}))");
+        cases.Add("Sql.Row(new IField[] { Sql.One(), Sql.Literal(\"value\") }).Eq(" +
+            "Sql.SelectDynamic(Sql.Literal(\"value\").As(\"text\"), Sql.One().As(\"number\")))");
         RowSubqueryCases.VerifyCases(basis, profiles, "VariableRows", 22, cases);
     }
 }

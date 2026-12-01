@@ -161,6 +161,10 @@ internal static class RowComparisonCases
                     Sql.Row(Sql.One()).Compare(kind, Sql.Row(Sql.Two()))).FirstOrDefault(s);
                 int Invalid(OrmSession s) => Sql.Select(Sql.One()).Where(
                     Sql.Row(Sql.One()).Compare((ComparisonKind)99, f1: Sql.Two())).FirstOrDefault(s);
+                int UnknownDynamicFields(OrmSession s, IField[] fields) => Sql.Select(Sql.One()).Where(
+                    Sql.Row(new IField[] { Sql.One() }).In(Sql.SelectDynamic(fields))).FirstOrDefault(s);
+                int UnknownDynamicAlias(OrmSession s, string alias) => Sql.Select(Sql.One()).Where(
+                    Sql.Row(new IField[] { Sql.One() }).In(Sql.SelectDynamic(Sql.One().As(alias)))).FirstOrDefault(s);
                 int UnknownSqlList(OrmSession s, RowExpression<int,int>[] values) => Sql.Select(Sql.One()).Where(
                     Sql.Row(Sql.One(), Sql.Two()).In(values)).FirstOrDefault(s);
                 int UnknownList(OrmSession s, Row<int,int>[] values) => Sql.Select(Sql.One()).Where(
@@ -177,8 +181,8 @@ internal static class RowComparisonCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
                 policy, profiles, catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 6 || sites.Any(s => s.Plan is not null) ||
-                !sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC003", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004"]))
+            if (sites.Length != 8 || sites.Any(s => s.Plan is not null) ||
+                !sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC003", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC004"]))
                 throw new InvalidOperationException("An unproved or unbound row took the fixed-row plan.");
         }
     }
