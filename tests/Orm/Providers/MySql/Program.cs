@@ -36,6 +36,7 @@ await using (var wrong = new MySqlConnection(wrongClient.ConnectionString))
     await Error("KORM-EXEC-001",async () => { await using var rejected = await MySqlSession.BorrowAsync(wrong,family); });
 }
 await IntegerValueCases.Run(session, db, services);
+await BooleanResultTests.Run(session, db, services);
 await DurationCases.Run(db, services);
 await DurationCases.CheckFluent(session, services.Profile);
 await ScalarTests.Run(db,services);

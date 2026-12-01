@@ -88,7 +88,10 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
     public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member)
     {
         var column = ReaderCodec.Column(reader, ordinal);
-        if (IntegerCodecs.Owns(id) && column.ProviderType == MySqlDbType.Null &&
+        // A projected SQL predicate has a declared Boolean identity even when its wire
+        // integer is wider than the prepared TINYINT parameter or stored column.
+        if (id == "boolean" && IntegerCodecs.IntegralWire(column)) return;
+        if ((IntegerCodecs.Owns(id) || id == "boolean") && column.ProviderType == MySqlDbType.Null &&
             expected.Type.Nullability == SqlNullability.Nullable && reader.IsDBNull(ordinal)) return;
         CheckWire(column);
     }
