@@ -16,6 +16,29 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(a), Sql.Value<string>(first!))
             .Ne(Sql.Row(Sql.Value(b), Sql.Value<string>(second!)))).SingleOrDefault(session);
 
+    internal static int AllNull(string? a, string? b, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value<string>(a!), Sql.Value<string>(b!)).IsNull()).FirstOrDefault(session);
+
+    internal static int AllPresent(string? a, string? b, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value<string>(a!), Sql.Value<string>(b!)).IsNotNull()).FirstOrDefault(session);
+
+    internal static int Range(int kind, Func<string, string> read, OrmSession session) => kind switch
+    {
+        0 => Sql.Select(Sql.One()).Where(Sql.Row(Sql.Zero(), Sql.Value<string>(read("value"))).Between(
+            upper: Sql.Row(Sql.Zero(), Sql.Value<string>(read("upper"))), lower: Sql.Row(Sql.Zero(), Sql.Value<string>(read("lower")))))
+            .FirstOrDefault(session),
+        1 => Sql.Select(Sql.One()).Where(Sql.Row(Sql.Zero(), Sql.Value<string>(read("value"))).NotBetween(
+            upper: Sql.Row(Sql.Zero(), Sql.Value<string>(read("upper"))), lower: Sql.Row(Sql.Zero(), Sql.Value<string>(read("lower")))))
+            .FirstOrDefault(session),
+        2 => Sql.Select(Sql.One()).Where(Sql.Row(Sql.Zero(), Sql.Value<string>(read("value"))).BetweenSymmetric(
+            upper: Sql.Row(Sql.Zero(), Sql.Value<string>(read("upper"))), lower: Sql.Row(Sql.Zero(), Sql.Value<string>(read("lower")))))
+            .FirstOrDefault(session),
+        3 => Sql.Select(Sql.One()).Where(Sql.Row(Sql.Zero(), Sql.Value<string>(read("value"))).NotBetweenSymmetric(
+            upper: Sql.Row(Sql.Zero(), Sql.Value<string>(read("upper"))), lower: Sql.Row(Sql.Zero(), Sql.Value<string>(read("lower")))))
+            .FirstOrDefault(session),
+        _ => throw new ArgumentOutOfRangeException(nameof(kind))
+    };
+
     internal static int Wide(int left, int right, OrmSession session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(
             Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(),

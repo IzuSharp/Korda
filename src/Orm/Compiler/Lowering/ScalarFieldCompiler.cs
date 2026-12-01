@@ -66,7 +66,9 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         var operands = expression.Operands;
         switch (expression.Binding.OperationId)
         {
-            case "row.compare": return RowComparison(expression);
+            case "row.compare":
+            case "row.null-test":
+            case "row.range": return RowComparison(expression);
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();

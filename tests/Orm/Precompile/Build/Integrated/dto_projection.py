@@ -31,7 +31,10 @@ def verify(root, config, version, env, run):
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
     assert len(rows) == 4 and all("row.constructor" in s["bindingIds"] for s in rows)
-    sites = [s for s in sites if s not in rows]
+    ranges = [s for s in sites if "row.range" in s["bindingIds"]]
+    nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
+    assert len(ranges) == 4 and len(nulls) == 2
+    sites = [s for s in sites if s not in rows + ranges + nulls]
     assert len(sites) == 7 and len({s["replay"]["resultMappingId"] for s in sites}) == 7
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])

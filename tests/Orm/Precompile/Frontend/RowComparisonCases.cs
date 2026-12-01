@@ -13,7 +13,8 @@ internal static class RowComparisonCases
 {
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
-        string[] comparisons = ["Eq", "Ne", "Lt", "Le", "Gt", "Ge"];
+        string[] comparisons = ["Eq", "Ne", "Lt", "Le", "Gt", "Ge", "IsNull", "IsNotNull",
+            "Between", "NotBetween", "BetweenSymmetric", "NotBetweenSymmetric"];
         Rejections(basis, profiles);
         for (int degree = 1; degree <= 22; degree++)
         {
@@ -22,7 +23,14 @@ internal static class RowComparisonCases
                 $"f{i}: Sql.Value({side}[{i - 1}])")) + ")";
             foreach (var op in comparisons)
             {
-                string query = $"Sql.Select(Sql.One()).Where({Row("a")}.{op}({Row("b")}))";
+                string condition = op switch
+                {
+                    "IsNull" or "IsNotNull" => $"{Row("a")}.{op}()",
+                    "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" =>
+                        $"{Row("a")}.{op}(upper: {Row("b")}, lower: {Row("a")})",
+                    _ => $"{Row("a")}.{op}({Row("b")})"
+                };
+                string query = $"Sql.Select(Sql.One()).Where({condition})";
                 code.AppendLine($"public static Query<int> Make{op}(int[] a, int[] b) => {query};");
                 code.AppendLine($"public static int {op}(int[] a, int[] b, OrmSession s) => {query}.FirstOrDefault(s);");
             }
@@ -46,9 +54,11 @@ internal static class RowComparisonCases
                 foreach (var (site, op) in sites.Zip(comparisons))
                 {
                     var plan = site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message);
-                    if (plan.Captures.Length != degree * 2) throw new InvalidOperationException("Distinct row captures were lost.");
+                    int rowCount = op is "IsNull" or "IsNotNull" ? 1 : op.Contains("Between", StringComparison.Ordinal) ? 3 : 2;
+                    if (plan.Captures.Length != degree * rowCount) throw new InvalidOperationException("Distinct row captures were lost.");
                     var make = ordinary.GetMethod("Make" + op)!.CreateDelegate<Func<int[], int[], Query<int>>>();
                     var values = Enumerable.Range(1, degree).ToArray();
+                    long firstSlot = Sql.Param("first", SqlTypes.Int32).Id.Value + 1;
                     var query = make(values, values);
                     foreach (var profile in profiles)
                     {
@@ -56,7 +66,6 @@ internal static class RowComparisonCases
                         var actual = plan.Variants.Single().Templates[profile.Name];
                         var physical = plan.BindingBoundaries.Single().Layouts[new(0, profile.Name)].OccurrenceTokenMap;
                         // Both row constructors evaluate named arguments in reverse order. Slot IDs reflect this source order.
-                        var firstSlot = expected.Parameters.Min(p => p.Slot.Value);
                         if (expected.Sql != actual.Sql || expected.Id != actual.TemplateId ||
                             !expected.AppliedRuleIds.SequenceEqual(actual.AppliedRuleIds) ||
                             !expected.Parameters.Select(p => (p.Name, p.Ordinal, p.Type, p.Slot.Value - firstSlot))

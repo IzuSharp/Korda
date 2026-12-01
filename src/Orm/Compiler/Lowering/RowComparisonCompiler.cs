@@ -7,14 +7,22 @@ internal static class FixedRowComparison
 {
     internal static bool Supports(MethodBinding binding, IMethodSymbol method)
     {
-        if (method.TypeArguments.IsEmpty || method.TypeArguments.Any(t => ScalarValueType.Find(t.SpecialType) is null)) return false;
+        if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty || method.TypeArguments.Any(t => ScalarValueType.Find(t.SpecialType) is null)) return false;
         if (binding.OperationId == "row.constructor")
             return method.Parameters.Length == method.Arity && method.Parameters.All(p =>
                 p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
-        return method.ContainingType.Name == nameof(RowOperations) &&
-            method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge" && method.Parameters is [var left, var right] &&
-            left.Type is INamedTypeSymbol { Name: "RowExpression" } row && row.Arity == method.Arity &&
-            SymbolEqualityComparer.Default.Equals(left.Type, right.Type);
+        if (method.Parameters[0].Type is not INamedTypeSymbol { Name: "RowExpression" } row ||
+            row.Arity != method.Arity || !method.Parameters.All(p => SymbolEqualityComparer.Default.Equals(row, p.Type))) return false;
+        return binding.OperationId switch
+        {
+            "row.compare" => method.ContainingType.Name == nameof(RowOperations) && method.Parameters.Length == 2 &&
+                method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge",
+            "row.null-test" => method.ContainingType.Name == nameof(RowOperations) && method.Parameters.Length == 1 &&
+                method.Name is "IsNull" or "IsNotNull",
+            "row.range" => method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters.Length == 3 &&
+                method.Name is "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric",
+            _ => false
+        };
     }
 }
 
@@ -22,17 +30,26 @@ internal sealed partial class ScalarFieldCompiler
 {
     private Condition RowComparison(ScalarExpressionPlan expression)
     {
-        var kind = expression.Invocation.TargetMethod.Name switch
-        {
-            "Eq" => ComparisonKind.Eq, "Ne" => ComparisonKind.Ne,
-            "Lt" => ComparisonKind.Lt, "Le" => ComparisonKind.Le,
-            "Gt" => ComparisonKind.Gt, "Ge" => ComparisonKind.Ge,
-            _ => throw new InvalidOperationException("Unknown row comparison binding.")
-        };
+        var name = expression.Invocation.TargetMethod.Name;
+        var operands = expression.Operands;
+        var left = Row(operands[0]);
+        var empty = ParameterValues.Empty;
         try
         {
-            return RowSemantics.Compare(Row(expression.Operands[0]), ParameterValues.Empty, kind,
-                Row(expression.Operands[1]), ParameterValues.Empty);
+            if (expression.Binding.OperationId == "row.null-test")
+                return RowSemantics.NullTest(left, empty, name == "IsNotNull");
+            var right = Row(operands[1]);
+            if (expression.Binding.OperationId == "row.range")
+                return ExtendedRowOperations.RowRange(left, empty, right, empty, Row(operands[2]), empty,
+                    name is "BetweenSymmetric" or "NotBetweenSymmetric", name is "NotBetween" or "NotBetweenSymmetric");
+            var kind = name switch
+            {
+                "Eq" => ComparisonKind.Eq, "Ne" => ComparisonKind.Ne,
+                "Lt" => ComparisonKind.Lt, "Le" => ComparisonKind.Le,
+                "Gt" => ComparisonKind.Gt, "Ge" => ComparisonKind.Ge,
+                _ => throw new InvalidOperationException("Unknown row comparison binding.")
+            };
+            return RowSemantics.Compare(left, empty, kind, right, empty);
         }
         catch (KordaOrmException error) when (error.Code is "KORM-QUERY-002" or "KORM-TYPE-001")
         {
