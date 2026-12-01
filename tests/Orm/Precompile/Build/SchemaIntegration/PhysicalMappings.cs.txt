@@ -1,0 +1,52 @@
+using System.Reflection;
+using Example.Archive.Rows;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+internal static class Program
+{
+    public static void Main(string[] arguments)
+    {
+        bool schemaMapping = bool.Parse(arguments[0]);
+        var assembly = typeof(Program).Assembly;
+        var schema = assembly.GetCustomAttributes<CompiledSchemaAttribute>().Single();
+        if (schema.SchemaId != "korda-schema-v1:Example.Archive" || schema.CanonicalHash != arguments[1] ||
+            schema.ChunkIndex != 0 || schema.ChunkCount != 1)
+            throw new Exception("Wrong physical schema metadata owner.");
+        var rows = assembly.GetCustomAttributes<CompiledRowAttribute>().ToArray();
+        if (rows.Count(row => row.RowType == typeof(Notice)) != 1 ||
+            rows.Count(row => row.RowType == typeof(Archive)) != (schemaMapping ? 1 : 0) ||
+            assembly.GetCustomAttributes<CompiledRawBindingsAttribute>().Count() != 1)
+            throw new Exception("Wrong number of schema, DTO or Raw registrations.");
+
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        connection.Open();
+        var profile = SqliteProfile.Create();
+        var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
+        var session = OrmSession.Borrow(connection, profile, services);
+        var notice = session.QuerySingle<Notice>("SELECT @label AS Label, @id AS Id", new { id = 17L, label = "ready" });
+        if (notice != new Notice(17L, "ready") || new Archive(43).Id != 43)
+            throw new Exception("Wrong ordinary DTO mapping or generated row declaration.");
+
+        if (schemaMapping)
+        {
+            var mapping = Mapping<Archive>.Get();
+            using var command = connection.CreateCommand();
+            command.CommandText = "SELECT 43 AS Id";
+            using var reader = command.ExecuteReader();
+            if (mapping.Members.Single().Alias != "Id" || !reader.Read() ||
+                mapping.BindRaw(services).Read(reader) != new Archive(43))
+                throw new Exception("The physical schema row factory did not read its SQLite row.");
+        }
+        else
+        {
+            try { _ = Mapping<Archive>.Get(); }
+            catch (KordaOrmException error) when (error.Code == "KORM-MAP-001") { return; }
+            throw new Exception("Disabling physical schema mappings retained an old row factory.");
+        }
+    }
+}
+
+public sealed record Notice(long Id, string Label);
