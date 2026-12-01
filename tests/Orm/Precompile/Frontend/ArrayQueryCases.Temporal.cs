@@ -12,6 +12,8 @@ internal static partial class ArrayQueryCases
             Profile = postgres.Profile with { Settings = postgres.Profile.Settings.SetItem("TimeZone", "UTC") } });
         VerifyCases(basis, profiles,
         [
+            Case(() => Sql.Select(Sql.Extract(new System.DateOnly(2024, 2, 29), SqlDatePart.Month, SqlTypes.UInt64))),
+            Case(() => Sql.Select(Sql.ExtractNullable((System.DateOnly?)null, SqlDatePart.Day, SqlTypes.NullableUInt64))),
             Case(() => Sql.Select(Sql.Extract(new System.DateOnly(2024, 2, 29), SqlDatePart.Month, SqlTypes.Int64))),
             Case(() => Sql.Select(Sql.Extract(Sql.Value(new System.DateOnly(2024, 2, 29), SqlTypes.Date), SqlDatePart.Month, SqlTypes.Int64))),
             Case(() => Sql.Select(Sql.ExtractNullable((System.DateOnly?)new System.DateOnly(2024, 2, 29), SqlDatePart.Month, SqlTypes.NullableInt64))),
@@ -49,5 +51,20 @@ internal static partial class ArrayQueryCases
             Case(() => Sql.Select(Sql.CurrentTimestamp(Sql.One()))),
             Case(() => Sql.Select(Sql.Now(Sql.Zero()))),
         ], ["temporal.closed-unit", "temporal.closed-model", "temporal.closed-clock"], "DatePartMetadata");
+        VerifyCases(basis, profiles,
+        [
+            Case(() => Sql.Select(Sql.Date("2024-02-29"))),
+            Case(() => Sql.Select(Sql.LocalDate("2024-02-29"))),
+            Case(() => Sql.Select(Sql.Time("17:26:56.123"))),
+            Case(() => Sql.Select(Sql.LocalTime("17:26:56.123"))),
+            Case(() => Sql.Select(Sql.Timestamp("2024-02-29 17:26:56"))),
+            Case(() => Sql.Select(Sql.LocalDateTime("2024-02-29T17:26:56"))),
+            Case(() => Sql.Select(Sql.Instant("2024-02-29T17:26:56+02:00"))),
+            Case(() => Sql.Select(Sql.OffsetDateTime("2024-02-29T17:26:56Z"))),
+            Case(() => Sql.Select(Sql.OffsetTime("17:26:56+02:00"))),
+            Case(() => Sql.Select(Sql.OffsetTimeNullable((string?)null))),
+            Case(() => Sql.Select(Sql.CurrentLocalDateTime(3))),
+            Case(() => Sql.Select(Sql.CurrentTimestamp(6))),
+        ], ["temporal.captured"], "ConvertedTemporal");
     }
 }

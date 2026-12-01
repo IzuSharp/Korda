@@ -17,6 +17,11 @@ def verify(root, config, version, env, run):
     (app / "CompiledRows.cs").write_text(queries)
     (app / "OriginalRows.cs").write_text(queries.replace("internal static class CompiledRows",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary row comparison control.")]\ninternal static class OriginalRows'))
+    shutil.copy2(Path(__file__).with_name("TemporalConsumer.cs.txt"), app / "TemporalConsumer.cs")
+    temporal = Path(__file__).with_name("TemporalQueries.cs.txt").read_text()
+    (app / "CompiledTemporalQueries.cs").write_text(temporal)
+    (app / "OrdinaryTemporalQueries.cs").write_text(temporal.replace("internal static class CompiledTemporalQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary temporal control.")]\ninternal static class OrdinaryTemporalQueries'))
     project = app / "App.csproj"
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType>
@@ -35,6 +40,12 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    temporal = [s for s in sites if s["source"]["logicalPath"].endswith("CompiledTemporalQueries.cs")]
+    assert len(temporal) == 13 and all(len(s["templates"]) == 1 for s in temporal)
+    assert sum("temporal.extract" in s["bindingIds"] for s in temporal) == 3
+    assert sum("clock.currentLocalDateTime" in s["bindingIds"] for s in temporal) == 1
+    assert any("model.scalar.withDateAddDatePart" in s["bindingIds"] for s in temporal)
+    sites = [s for s in sites if s not in temporal]
     enum_indices = [site for site in sites if "enum.index" in site["bindingIds"]]
     assert len(enum_indices) == 2 and all(len(site["templates"]) == 1 for site in enum_indices)
     sites = [site for site in sites if site not in enum_indices]

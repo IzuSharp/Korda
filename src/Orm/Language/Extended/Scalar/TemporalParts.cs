@@ -57,11 +57,12 @@ internal static class TemporalParts
         return new(result, node, value.Captured);
     }
 
-    internal static Field<DateTime> Clock(FunctionId operation, int precision)
-    {
-        if (precision is < 0 or > 6) throw Diagnostics.Range("KORM-QUERY-002", nameof(precision), "Expected fractional precision zero through six.");
-        return Clock(operation, ExpressionOperand.Capture(precision, SqlTypes.Int32));
-    }
+    internal static int CheckedPrecision(int precision) =>
+        precision is >= 0 and <= 6 ? precision :
+            throw Diagnostics.Range("KORM-QUERY-002", nameof(precision), "Expected fractional precision zero through six.");
+
+    internal static Field<DateTime> Clock(FunctionId operation, int precision) =>
+        Clock(operation, ExpressionOperand.Capture(CheckedPrecision(precision), SqlTypes.Int32));
 
     internal static Field<DateTime> Clock(FunctionId operation, Field<int> precision)
     {

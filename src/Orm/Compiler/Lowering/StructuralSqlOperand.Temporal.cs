@@ -28,6 +28,19 @@ internal sealed partial class StructuralSqlOperand
             binding.SemanticRecipeId != binding.ReplayRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{symbol.ContainingType.MetadataName}.{symbol.Name}") return false;
 
+        if (binding.ResultRuleId == "temporal.captured" && input is IInvocationOperation { Arguments: [var raw] } captured)
+        {
+            if (!ReferenceEquals(captured, CapturedCall) || captured.Type is not INamedTypeSymbol { TypeArguments: [var carrier] })
+                throw new Unproved(input, "ORMPC004", "A converted temporal input needs its original capture boundary.");
+            bool clock = raw.Parameter!.Type.SpecialType == SpecialType.System_Int32;
+            var slotCarrier = clock ? raw.Parameter.Type : carrier;
+            var result = CapturedTemporal(symbol.Name, input);
+            CapturedSlots = [new(0, raw, result.Type, Model.StructuralInputType.Temporal) { ConvertedCarrier = slotCarrier }];
+            value = result.Field;
+            IncludesStructuralQuery = true;
+            recipes.Add(binding.ReplayRecipeId);
+            return true;
+        }
         bool metadata = binding.ResultRuleId is "temporal.closed-unit" or "temporal.closed-model" or "temporal.closed-clock";
         if (!metadata && binding.OperationId is not ("scalar.currentDate" or "scalar.currentLocalDate" or "scalar.currentTime" or
             "scalar.currentTimestamp" or "scalar.currentLocalDateTime" or "scalar.currentInstant" or "scalar.currentOffsetTime" or
@@ -71,6 +84,23 @@ internal sealed partial class StructuralSqlOperand
         recipes.Add(binding.ReplayRecipeId);
         return true;
     }
+
+    private static (SqlTypeDescriptor Type, IField Field) CapturedTemporal(string name, IOperation at) => name switch
+    {
+        nameof(Sql.Date) => (SqlTypes.NullableDate.Descriptor, Sql.DateNullable(ParameterField(SqlTypes.NullableDate, 0))),
+        nameof(Sql.LocalDate) => (SqlTypes.NullableDate.Descriptor, Sql.LocalDateNullable(ParameterField(SqlTypes.NullableDate, 0))),
+        nameof(Sql.Time) => (SqlTypes.NullableTime.Descriptor, Sql.TimeNullable(ParameterField(SqlTypes.NullableTime, 0))),
+        nameof(Sql.LocalTime) => (SqlTypes.NullableTime.Descriptor, Sql.LocalTimeNullable(ParameterField(SqlTypes.NullableTime, 0))),
+        nameof(Sql.Timestamp) => (SqlTypes.NullableTimestamp.Descriptor, Sql.TimestampNullable(ParameterField(SqlTypes.NullableTimestamp, 0))),
+        nameof(Sql.LocalDateTime) => (SqlTypes.NullableTimestamp.Descriptor, Sql.LocalDateTimeNullable(ParameterField(SqlTypes.NullableTimestamp, 0))),
+        nameof(Sql.Instant) => (SqlTypes.NullableTimestampTz.Descriptor, Sql.InstantNullable(ParameterField(SqlTypes.NullableTimestampTz, 0))),
+        nameof(Sql.OffsetDateTime) => (SqlTypes.NullableTimestampTz.Descriptor, Sql.OffsetDateTimeNullable(ParameterField(SqlTypes.NullableTimestampTz, 0))),
+        nameof(Sql.OffsetTime) => (SqlTypes.OffsetTime.Descriptor, Sql.OffsetTime(ParameterField(SqlTypes.OffsetTime, 0))),
+        nameof(Sql.OffsetTimeNullable) => (SqlTypes.NullableOffsetTime.Descriptor, Sql.OffsetTimeNullable(ParameterField(SqlTypes.NullableOffsetTime, 0))),
+        nameof(Sql.CurrentTimestamp) => (SqlTypes.Int32.Descriptor, Sql.CurrentTimestamp(ParameterField(SqlTypes.Int32, 0))),
+        nameof(Sql.CurrentLocalDateTime) => (SqlTypes.Int32.Descriptor, Sql.CurrentLocalDateTime(ParameterField(SqlTypes.Int32, 0))),
+        _ => throw new Unproved(at, "ORMPC004", "The temporal input has no exact field replay.")
+    };
 
     private static bool SameDatePart(ITypeSymbol type, IOperation input) =>
         SymbolEqualityComparer.Default.Equals(type, input.SemanticModel?.Compilation.GetTypeByMetadataName(typeof(SqlDatePart).FullName!));

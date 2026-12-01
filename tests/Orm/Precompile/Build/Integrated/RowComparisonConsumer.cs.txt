@@ -30,6 +30,7 @@ internal static class RowComparisonConsumer
 {
     internal static void Verify(OrmSession session, bool hit, System.Data.Common.DbConnection db)
     {
+        TemporalConsumer.Verify(session, db);
         using (var setup = db.CreateCommand())
         {
             foreach (string sql in new[] {
