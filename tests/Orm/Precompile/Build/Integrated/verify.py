@@ -10,9 +10,11 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as XML
 
+import dto_projection
 import failed_host
 import generated_input
 import schema_projection
+import query_work
 import reference_inputs
 import runtime_closure
 import source_edits
@@ -135,7 +137,9 @@ def verify(root):
         manifest = json.loads((folder / "manifest.json").read_bytes())
         assert manifest["outcome"] == "Completed" and manifest["inputHash"] == pointer["inputHash"]
         compiled = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
-        assert len(compiled) == 8, [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
+        assert len(compiled) == 10, [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
+        assert any({"scalar.substring", "scalar.lower", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
+        assert any({"scalar.abs", "atom.a02.value", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert all(site["templates"] and site["replay"] for site in compiled)
         assert any({"select.where", "atom.a05.ge", "execution.single-or-default-async"} <= set(site["bindingIds"])
                    for site in compiled)
@@ -165,6 +169,8 @@ def verify(root):
         run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
     check_pdb()
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
+    dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)
+    query_work.verify(root, app / "NuGet.Config", VERSION, env, run)
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     generated_input.verify(root, env)
     failed_host.verify(root, env)

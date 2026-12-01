@@ -62,7 +62,7 @@ internal static class ExplicitScalarEmitter
                 profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty)
                 throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
-            fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{row}> Template{i} = {StaticTemplateEmitter.Scalar(template, "Profile" + i, row)};");
+            fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{row}> Template{i} = {StaticTemplateEmitter.Flat(template, "Profile" + i, row, row)};");
             fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{row}> Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, [], plan.ExplicitInputs));
             profiles.AppendLine($"        if (profile == Profile{i}) return new(query, {i}, null);");
