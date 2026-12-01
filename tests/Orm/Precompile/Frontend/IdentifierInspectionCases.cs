@@ -13,7 +13,7 @@ internal static class IdentifierInspectionCases
 {
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
-        var cases = new List<(string Source, Func<SqlProfile,string> Expected)>();
+        var cases = new List<(string Source, Func<SqlProfile, string> Expected)>();
         void Add<T>(Field<T> literal, [CallerArgumentExpression(nameof(literal))] string source = "") =>
             cases.Add((source, profile => SqlRenderer.Render(Sql.Select(literal), profile).Id.ToString()));
         Add(Sql.Literal(Sql.Name("a.b", "名", "c").First(), SqlTypes.Text));
@@ -58,7 +58,7 @@ internal static class IdentifierInspectionCases
         Add(Sql.Literal(Sql.Named(Sql.Name("n"), Sql.Comment("λ")).Comment.Text, SqlTypes.Text));
         Add(Sql.Literal(Sql.Named(Sql.Name("n"), Sql.Comment("x")).GetCommentPart().Text, SqlTypes.Text));
         Add(Sql.Literal(Sql.Named(Sql.Name("x", "y"), Sql.Comment("")).Name.Qualified()));
-        var methods = cases.Select((c,i) => $"object Q{i}(OrmSession s) => Sql.Select({c.Source}).First(s);");
+        var methods = cases.Select((c, i) => $"object Q{i}(OrmSession s) => Sql.Select({c.Source}).First(s);");
         const string rejections = """
             object Dynamic(OrmSession s, string runtime) => Sql.Select(Sql.Literal(Sql.Name(runtime).Last(), SqlTypes.Text)).First(s);
             object Enumerable(OrmSession s, IEnumerable<string> runtime) => Sql.Select(Sql.Literal(Sql.Name(runtime).PartsCount())).First(s);

@@ -20,9 +20,9 @@ internal static class FixedCteProjectionCases
         int sample = 0;
         for (int degree = 1; degree <= 22; degree++)
         {
-            string aliases = string.Join(",", Enumerable.Range(1,degree).Select(i => $"\"c{i}\""));
-            string values = string.Join(",", Enumerable.Range(1,degree).Select(i => $"Sql.Literal({i+100})"));
-            foreach (string mode in new[]{ "As", "AsMaterialized", "AsNotMaterialized" })
+            string aliases = string.Join(",", Enumerable.Range(1, degree).Select(i => $"\"c{i}\""));
+            string values = string.Join(",", Enumerable.Range(1, degree).Select(i => $"Sql.Literal({i + 100})"));
+            foreach (string mode in new[] { "As", "AsMaterialized", "AsNotMaterialized" })
             {
                 string declarations = $"var t = Sql.Name(\"test\").Fields({aliases}).{mode}(Sql.Select({values})); var r = t.As(\"row\");";
                 string query = $"Sql.Select(r.Column(\"c{degree}\", SqlTypes.Int32)).From(r).With(t)";
@@ -54,41 +54,41 @@ internal static class FixedCteProjectionCases
             """;
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; public class ClosedCte {\n" + string.Join("\n", methods) + negative + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
-        var tree = CSharpSyntaxTree.ParseText(text,path:"ClosedCte.cs");
+        var tree = CSharpSyntaxTree.ParseText(text, path: "ClosedCte.cs");
         var compilation = basis.WithAssemblyName("ClosedCteTests").AddSyntaxTrees(tree);
         using var buffer = new MemoryStream();
         var original = compilation.Emit(buffer);
         if (!original.Success) throw new InvalidOperationException(string.Join("\n", original.Diagnostics.Where(d => d.Severity == DiagnosticSeverity.Error)));
-        buffer.Position=0;
+        buffer.Position = 0;
         var ordinary = AssemblyLoadContext.Default.LoadFromStream(buffer).GetType("ClosedCte")!;
         var catalog = MethodBindingCatalog.Core;
-        var sites = FluentFrontend.Analyze(compilation,tree,tree.FilePath,Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
-            SqlPrecompilePolicy.Auto,[.. profiles.Select(p=>p with { Opportunistic=true })],catalog.Bindings,catalog.Matches,default);
-        if (sites.Length != sample+2 || sites[^1].Diagnostic?.Code!="ORMPC003" || sites[^2].Diagnostic?.Code!="ORMPC003")
+        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
+        if (sites.Length != sample + 2 || sites[^1].Diagnostic?.Code != "ORMPC003" || sites[^2].Diagnostic?.Code != "ORMPC003")
             throw new InvalidOperationException("Unexpected unowned or dynamic CTE diagnostics.");
         var rewritten = new List<SiteReplacement>();
-        for (int i=0;i<sample;i++)
+        for (int i = 0; i < sample; i++)
         {
-            var site=sites[i]; var plan=site.Plan ?? throw new InvalidOperationException("CTE "+i+": "+site.Diagnostic?.Message);
-            var reference=(Query<int>)ordinary.GetMethod("Ordinary"+i,BindingFlags.Public|BindingFlags.Static)!.Invoke(null,null)!;
-            foreach(var profile in profiles)
+            var site = sites[i]; var plan = site.Plan ?? throw new InvalidOperationException("CTE " + i + ": " + site.Diagnostic?.Message);
+            var reference = (Query<int>)ordinary.GetMethod("Ordinary" + i, BindingFlags.Public | BindingFlags.Static)!.Invoke(null, null)!;
+            foreach (var profile in profiles)
             {
                 try
                 {
-                    var actual=SqlRenderer.Render(reference,profile.Profile);
-                    var expected=plan.Variants.Single().Templates[profile.Name];
-                    if (actual.Id!=expected.TemplateId || actual.Sql!=expected.Sql || !plan.Captures.IsEmpty)
-                        throw new InvalidOperationException(profile.Name+": fixed CTE shape changed at "+i);
+                    var actual = SqlRenderer.Render(reference, profile.Profile);
+                    var expected = plan.Variants.Single().Templates[profile.Name];
+                    if (actual.Id != expected.TemplateId || actual.Sql != expected.Sql || !plan.Captures.IsEmpty)
+                        throw new InvalidOperationException(profile.Name + ": fixed CTE shape changed at " + i);
                 }
-                catch(KordaOrmException error) when(error.Code=="KORM-DIALECT-001")
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001")
                 {
-                    if(!site.RejectedProfiles.Any(p=>p.Candidate.Name==profile.Name)) throw;
+                    if (!site.RejectedProfiles.Any(p => p.Candidate.Name == profile.Name)) throw;
                 }
             }
-            if (!CompiledSiteEmitter.TryEmit(compilation,plan,out var replacement,out var reason) || replacement is null)
-                throw new InvalidOperationException("Cannot emit fixed CTE: "+reason);
+            if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var reason) || replacement is null)
+                throw new InvalidOperationException("Cannot emit fixed CTE: " + reason);
             rewritten.Add(replacement);
         }
-        _=RewriteVerifier.Apply(compilation,rewritten);
+        _ = RewriteVerifier.Apply(compilation, rewritten);
     }
 }

@@ -12,8 +12,11 @@ internal static partial class NameInspectionLiteral
     internal static StructuralMetadataLiteral? Read(IOperation operand, KnownMethodMatcher matcher, out string? diagnostic)
     {
         diagnostic = null;
-        if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
-            Operand: IInvocationOperation quoted } && quoted.TargetMethod.Name is nameof(NameOperations.Quoted) or nameof(CteModel.GetMaterialized))
+        if (operand is IConversionOperation
+            {
+                OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
+                Operand: IInvocationOperation quoted
+            } && quoted.TargetMethod.Name is nameof(NameOperations.Quoted) or nameof(CteModel.GetMaterialized))
             operand = quoted;
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
