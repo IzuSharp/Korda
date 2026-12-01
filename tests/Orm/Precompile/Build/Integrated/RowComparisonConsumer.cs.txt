@@ -460,12 +460,12 @@ internal static class RowComparisonConsumer
         var sorted = original ? OriginalRows.SortedBag(OrderValue, Open) : CompiledRows.SortedBag(OrderValue, Open);
         int Side(string side) { events.Add(side); return side == "left" ? 8 : -3; }
         var set = original ? OriginalRows.CompoundBag(Side, Open) : CompiledRows.CompoundBag(Side, Open);
-        int Cell(string side) { events.Add(side); return side == "first" ? 13 : -5; }
+        int Cell(string side) { events.Add(side); return side switch { "first" => 13, "last" => -5, _ => 2 }; }
         var min = original ? OriginalRows.CompoundFirst(Cell, Open) : CompiledRows.CompoundFirst(Cell, Open);
         var pair = original ? OriginalRows.NamedBag(Number, Text, Open) : CompiledRows.NamedBag(Number, Text, Open);
         long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
         if (scalar.Items is not [19] || !empty.Items.IsEmpty || namedByField.Items is not [19] || recovered.Items is not [1] || ordered.Items is not [3] || sorted.Items is not [3] || set.Items is not [-3, 8] || min != -5 || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
-            slots != (!original && hit ? 0 : 19) || !events.SequenceEqual(["number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "item", "discarded", "replacement", "second", "session", "right", "left", "session", "last", "first", "session", "text", "number", "session"]))
+            slots != (!original && hit ? 0 : 20) || !events.SequenceEqual(["number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "item", "discarded", "replacement", "second", "session", "right", "left", "session", "last", "first", "count", "session", "text", "number", "session"]))
             throw new Exception($"A nested query changed its empty bag, mapped values, evaluation order or hot slot count ({slots}).");
     }
 

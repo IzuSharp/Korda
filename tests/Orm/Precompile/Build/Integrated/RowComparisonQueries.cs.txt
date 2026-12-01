@@ -125,7 +125,7 @@ internal static class CompiledRows
 
     internal static int CompoundFirst(Func<string, int> read, Func<OrmSession> open) =>
         QueryOperations.UnionAll(other: Sql.Select(Sql.Value(read("last"))), query: Sql.Select(Sql.Value(read("first"))))
-            .OrderBy(1).FirstOrDefault(open());
+            .OrderBy(1).Limit(Sql.Value(read("count"))).Offset(Sql.Literal(0L)).SetLimitWithTies(false).FirstOrDefault(open());
 
     internal static ScalarList CompoundBag(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.Collect(QueryOperations.UnionAll(other: Sql.Select(Sql.Value(read("right"))),

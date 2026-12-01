@@ -10,6 +10,18 @@ internal sealed partial class ScalarFieldCompiler
     {
         try
         {
+            if (QueryOrderProof.Page(expression.Binding.OperationId))
+            {
+                var source = input(expression.Operands[0]);
+                if (expression.Invocation.TargetMethod.Name == nameof(QueryOperations.LimitLiteral))
+                    return source.LimitLiteral((int)expression.ConstantValue!);
+                if (expression.Binding.OperationId == "query.fetch-percent")
+                    return source.SetLimitPercent(expression.ConstantValue is not false);
+                if (expression.Binding.OperationId == "query.fetch-ties")
+                    return source.SetLimitWithTies(expression.ConstantValue is not false);
+                var count = expression.Operands.Length == 1 ? null : Field(expression.Operands[1]);
+                return expression.Binding.OperationId == "query.limit" ? source.WithLimit(count) : source.WithOffset(count);
+            }
             if (QueryOrderProof.Set(expression.Binding.OperationId))
             {
                 var left = input(expression.Operands[0]);
