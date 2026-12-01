@@ -93,6 +93,7 @@ internal static class StructuralInputEmitter
                 StructuralInputType.ElementType => "declaration.Element",
                 StructuralInputType.DeclaredType => "declaration",
                 StructuralInputType.FieldType => "declaration.Type",
+                StructuralInputType.Numeric => Orm + "SqlTypes." + ScalarValueType.Of(slot.Descriptor).Member,
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
                 StructuralInputType.Text => Orm + "SqlTypes.Text",
                 StructuralInputType.Xml => Orm + "SqlXml.Type",

@@ -146,6 +146,9 @@ if (suite is "all" or "semantics" or "filters")
 if (suite is "all" or "semantics" or "sources")
     StructuralJoinCases.VerifySources(compilation.RemoveAllSyntaxTrees(), profiles);
 
+if (suite is "all" or "semantics" or "percentiles")
+    PercentileCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+
 if (suite is "all" or "semantics" or "postgres")
 {
     PostgresDeclarationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
