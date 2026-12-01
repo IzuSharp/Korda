@@ -51,7 +51,7 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(binding.ReplayRecipeId!);
             return true;
         }
-        if (binding.ResultRuleId != "document.closed-constructor" || binding.ReplayRecipeId != binding.SemanticRecipeId ||
+        if (binding.ResultRuleId is not ("document.closed-constructor" or "document.closed-access") || binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{method.ContainingType.MetadataName}.{method.Name}") return false;
         object? receiver = input switch
         {
@@ -63,7 +63,18 @@ internal sealed partial class StructuralSqlOperand
         if (input is IInvocationOperation invocation)
             foreach (var argument in invocation.Arguments)
                 arguments[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
-        value = StructuralDocumentConstructor.Apply(method.Name, receiver, arguments, input);
+        if (binding.ResultRuleId == "document.closed-access")
+        {
+            value = StructuralJsonAccess.Apply(method.Name, arguments, input);
+            if (!binding.ReceiverOperations.IsEmpty)
+                RecordReceiverOperation(binding, input, StructuralJsonAccess.ReceiverKind(arguments[0], input));
+        }
+        else
+        {
+            value = StructuralDocumentConstructor.Apply(method.Name, receiver, arguments, input);
+            if (!binding.ReceiverOperations.IsEmpty)
+                RecordReceiverOperation(binding, input, StructuralDocumentConstructor.ReceiverKind(arguments[0], input));
+        }
         IncludesStructuralQuery = true;
         recipes.Add(binding.ReplayRecipeId);
         return true;
