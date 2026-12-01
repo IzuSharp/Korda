@@ -208,6 +208,9 @@ internal static class RowComparisonConsumer
                 catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
                 if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
             }
+            string jsonValueType = original ? OriginalRows.ReadJsonValueBaseType(session) : CompiledRows.ReadJsonValueBaseType(session);
+            string jsonbValueType = original ? OriginalRows.ReadBinaryValueBaseType(session) : CompiledRows.ReadBinaryValueBaseType(session);
+            if (jsonValueType != "json" || jsonbValueType != "pg.jsonb") throw new Exception("JSON_VALUE models lost their declared document types.");
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }
             string MemberKey() { memberTrace.Add("key"); return "a.b"; }

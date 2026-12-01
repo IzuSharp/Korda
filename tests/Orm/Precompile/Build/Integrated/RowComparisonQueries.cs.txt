@@ -223,6 +223,14 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static string ReadJsonValueBaseType(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.JsonValue(Sql.JsonArray(Sql.One()), Sql.Literal("$[0]"))
+            .WithJsonBaseType(Sql.GetDataType<JsonText?>()).GetJsonBaseType().Id.Value)).First(session);
+
+    internal static string ReadBinaryValueBaseType(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.JsonbValue(Sql.JsonbArray(Sql.One()), Sql.Literal("$[0]"))
+            .WithJsonBaseType(Sql.GetDataType<JsonbText?>()).GetJsonBaseType().Id.Value)).First(session);
+
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
         Sql.Select(Sql.JsonObject(Sql.JsonEntry(value: value(), type: SqlTypes.Int32, key: key()))).First(open());
 

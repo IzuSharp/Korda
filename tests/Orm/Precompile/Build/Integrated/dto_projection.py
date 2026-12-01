@@ -35,6 +35,9 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    value_types = [s for s in sites if "model.e13.jsonvalue.read-type" in s["bindingIds"]]
+    assert len(value_types) == 2 and all("model.e13.jsonvalue.replace-type" in s["bindingIds"] for s in value_types)
+    sites = [s for s in sites if s not in value_types]
     document_access = [s for s in sites if any(op.startswith(("document.json-get-", "document.jsonb-get-")) for op in s["bindingIds"])]
     assert len(document_access) == 9 and all(len(s["templates"]) == 1 for s in document_access)
     selected = {op for s in document_access for op in s["bindingIds"] if op.startswith("model.e13.")}
