@@ -30,7 +30,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -184,6 +184,7 @@ internal sealed class ScalarExpressionEmitter
         }
         else edits.Add(new(syntax.Expression.Span, owner + "." + function));
 
+        if (node.ConstantValue is RecordPredicate record) return EmitRecord(node, record, type, function);
         if (node.ConstantValue is ConditionMap map) return EmitMap(node, map, type, function);
         var children = node.Operands.Select(child => Emit(child, root: false)).ToArray();
         var sources = new SortedDictionary<int, string>();
@@ -334,6 +335,46 @@ internal sealed class ScalarExpressionEmitter
         };
         recipes.Add(recipe);
         var ordinals = sources.Keys.ToImmutableArray();
+        AppendGroup(type, function, ordinals, parameters, sources.Values);
+        return new(type, ordinals, replay);
+    }
+
+    private Group EmitRecord(ScalarExpressionPlan node, RecordPredicate record, string type, string function)
+    {
+        var list = node.Invocation.Arguments.Single(a => a.Parameter!.Ordinal == 1);
+        var entries = node.Operands.Select(child => Emit(child, root: false)).ToArray();
+        var sources = new SortedDictionary<int, string>();
+        var parameters = new List<string> { Orm + "DynamicRecord record" };
+        bool expanded = list.ArgumentKind == ArgumentKind.ParamArray;
+        string replay = Orm + "Sql.NoCondition()";
+        if (!expanded)
+        {
+            string tuple = entries.Length == 1 ? entries[0].Type : "(" + string.Join(", ", entries.Select(e => e.Type)) + ")";
+            parameters.Add(tuple + " fields");
+            var span = RuntimeValuePlanner.SourceExpression(list).Span;
+            int start = span.Start;
+            foreach (var child in node.Operands)
+            {
+                var field = child.Invocation.Syntax.Span;
+                edits.Add(new(TextSpan.FromBounds(start, field.Start), start == span.Start ? "(" : ", "));
+                start = field.End;
+            }
+            edits.Add(new(TextSpan.FromBounds(start, span.End), ")"));
+        }
+        for (int i = 0; i < entries.Length; i++)
+        {
+            var key = entries[i];
+            string name = expanded ? "field" + i : entries.Length == 1 ? "fields" : "fields.Item" + (i + 1);
+            if (expanded) parameters.Add(key.Type + " " + name);
+            foreach (int slot in key.Ordinals) sources.Add(slot, name + ".C" + slot);
+            int ordinal = node.RawOperands[i].CaptureOrdinal;
+            sources.Add(ordinal, Orm + "Compilation.CompiledSqlReplay.CaptureRequiredRecordCell(record, " + entries.Length +
+                ", " + i + ", " + Orm + "SqlTypes." + record.Fields[i].Member + ")");
+            replay = Orm + "ConditionOperations.And(" + replay + ", " + Orm + "FieldOperations.Eq(" + key.Replay +
+                ", global::" + Frozen + "(in field.C" + ordinal + ")))";
+        }
+        var ordinals = sources.Keys.ToImmutableArray();
+        recipes.Add(node.Binding.ReplayRecipeId!);
         AppendGroup(type, function, ordinals, parameters, sources.Values);
         return new(type, ordinals, replay);
     }

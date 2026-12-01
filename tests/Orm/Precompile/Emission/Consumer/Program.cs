@@ -797,6 +797,46 @@ internal static partial class Program
 
     }
 
+    private static void CheckRecordPredicate(SqliteConnection db, SqliteServices services, int limit)
+    {
+        var row = PredicateRow(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        bool? equal = Sql.Select(Sql.Field(Sql.Condition(fields: new IField[] {
+            Sql.Value(Read(3, "first")), Sql.Literal((short)4) }, record: Read(row, "row"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? different = Sql.Select(Sql.Field(Sql.Condition(Read(row, "row"), Sql.Literal(4), Sql.Literal((short)4))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (equal != true || different != false || slots != (limit == 32766 ? 0 : 5) ||
+            string.Join(",", Events) != "first,row,row")
+            throw new Exception("The record guard, typed values or source order differ from the ordinary query.");
+
+        Events.Clear();
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Condition(Read(row, "record"), Sql.Value(Read(3, "field")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "session")), services));
+            throw new Exception("A record of degree two must reject one field.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003" && e.ExpressionPath == "Condition.RecordDegree" &&
+            string.Join(",", Events) == "record,field") { }
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Condition(row, Sql.Literal(3), Sql.Literal(4))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("The second record cell must retain its Int16 declaration.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003" && e.ExpressionPath == "Condition.RecordColumn") { }
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Condition(record: null!, fields: new IField[] { Sql.Value(Read(0, "last")) })))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("A null record must fail after field evaluation.");
+        }
+        catch (ArgumentNullException e) when (e.ParamName == "record" && Events[^1] == "last") { }
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -829,6 +869,7 @@ internal static partial class Program
             CheckSubqueryPredicates(connection, services, limit);
             CheckFragmentPredicate(connection, services, limit);
             CheckConditionMap(connection, services, limit);
+            CheckRecordPredicate(connection, services, limit);
             CheckAppendedConditions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);

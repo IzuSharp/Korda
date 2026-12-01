@@ -218,12 +218,14 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     private Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
-        if (expression.ConstantValue is ConditionMap map)
+        if (expression.ConstantValue is ConditionMap or RecordPredicate)
         {
             var condition = Sql.NoCondition();
-            foreach (var (operand, raw) in operands.Zip(expression.RawOperands))
+            for (int i = 0; i < operands.Length; i++)
             {
-                var field = ProjectedField(operand, map.ValueType, null);
+                var raw = expression.RawOperands[i];
+                var type = expression.ConstantValue is RecordPredicate record ? record.Fields[i] : ((ConditionMap)expression.ConstantValue).ValueType;
+                var field = ProjectedField(operands[i], type, null);
                 var captured = Captured(raw.CaptureOrdinal, field.TypeDescriptor);
                 var comparison = SqlSemanticBuilder.CheckedCompare(ComparisonKind.Eq, QueryProjection.Payload(field).Node,
                     field.TypeDescriptor, captured, captured.Type);

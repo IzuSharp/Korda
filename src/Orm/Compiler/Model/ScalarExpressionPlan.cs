@@ -21,6 +21,8 @@ internal sealed record DeclaredPredicate(SqlProfile Profile, string Text)
     };
 }
 
+internal sealed record RecordPredicate(ImmutableArray<ScalarValueType> Fields);
+
 internal sealed record ConditionMap(ScalarValueType ValueType, ImmutableArray<IOperation> Entries);
 
 // Operands follow parameter order. The evaluation groups retain source order independently.

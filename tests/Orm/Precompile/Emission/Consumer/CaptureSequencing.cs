@@ -5,6 +5,9 @@ using Korda.Orm.Execution;
 
 internal static partial class Program
 {
+    private static DynamicRecord PredicateRow(OrmSession session) =>
+        Sql.SelectDynamic(Sql.Literal(3).As("first"), Sql.Literal((short)4).As("second")).First(session);
+
     private sealed class CaptureProbe(OrmSession session, bool throwOnSession = false)
     {
         private readonly List<string> events = [];
