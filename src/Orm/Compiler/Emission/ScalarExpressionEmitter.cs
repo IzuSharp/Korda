@@ -101,6 +101,11 @@ internal sealed class ScalarExpressionEmitter
 
     private static string LiteralOperand(object value) => value switch
     {
+        sbyte integer => "(sbyte)" + integer.ToString(CultureInfo.InvariantCulture),
+        byte integer => "(byte)" + integer.ToString(CultureInfo.InvariantCulture),
+        short integer => "(short)" + integer.ToString(CultureInfo.InvariantCulture),
+        ushort integer => "(ushort)" + integer.ToString(CultureInfo.InvariantCulture),
+        uint integer => "(uint)" + integer.ToString(CultureInfo.InvariantCulture),
         int integer => integer.ToString(CultureInfo.InvariantCulture),
         long wide => wide.ToString(CultureInfo.InvariantCulture) + "L",
         bool flag => flag ? "true" : "false",
