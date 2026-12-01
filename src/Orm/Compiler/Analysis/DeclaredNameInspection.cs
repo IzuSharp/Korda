@@ -46,6 +46,7 @@ internal static partial class NameInspectionLiteral
                 ImmutableArray<SqlDomain> domains => ItemOrLength(domains),
                 ImmutableArray<SqlTableMetadata> tables => ItemOrLength(tables),
                 ImmutableArray<SqlConstraintMetadata> keys => ItemOrLength(keys),
+                ImmutableArray<SqlFieldOperand> operands => ItemOrLength(operands),
                 ImmutableArray<ISqlSequenceDeclaration> sequences => ItemOrLength(sequences),
                 ImmutableArray<SqlConstraint> constraints => ItemOrLength(constraints),
                 ImmutableArray<SqlTypeDescriptor> types => ItemOrLength(types),
@@ -75,6 +76,10 @@ internal static partial class NameInspectionLiteral
             bindings.Add(binding);
             return name.Parts();
         }
+        if (binding.ResultRuleId == "metadata.cte-mutation" && call is not null)
+            return CteMutation(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "ddl.foreign-key" && call is not null)
+            return DeclaredForeignKey(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.table-shape" ||
             binding.ResultRuleId == "ddl.declaration" && method.ContainingType.Name == nameof(Sql) && method.Name is nameof(Sql.PrimaryKey) or nameof(Sql.Unique))
             return TableMetadata(operand, binding, matcher, bindings);
@@ -168,6 +173,9 @@ internal static partial class NameInspectionLiteral
                     method.Parameters[0].Type.SpecialType == SpecialType.System_String ? schema.GetUniqueKeys(Text(args[0])) : schema.GetUniqueKeys(Identifier(args[0])),
                 (SqlSchema schema, nameof(SqlSchema.PrimaryKeyStream)) => schema.PrimaryKeyStream(),
                 (SqlSchema schema, nameof(SqlSchema.UniqueKeyStream)) => schema.UniqueKeyStream(),
+                (SqlSchema schema, nameof(SqlSchema.ForeignKeyStream)) => schema.ForeignKeyStream(),
+                (SqlSchema schema, nameof(SqlSchema.GetForeignKeys)) => args.Length == 0 ? schema.GetForeignKeys() :
+                    schema.GetForeignKeys(Identifier(args[0])),
                 (SqlSchema schema, nameof(SqlSchema.GetDomains)) => schema.GetDomains(),
                 (SqlSchema schema, nameof(SqlSchema.DomainStream)) => schema.DomainStream(),
                 (SqlSchema schema, nameof(SqlSchema.GetSequences)) => schema.GetSequences(),
