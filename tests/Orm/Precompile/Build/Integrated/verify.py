@@ -233,7 +233,8 @@ def verify(root):
     auto_folder, generated = modes("Auto")
     assert original.read_bytes() == source.encode("cp1252")
     prior = (store / "current.json").read_bytes()
-    sdk("build", "--no-restore", "-p:KordaOrmPrecompileMode=Require", failure="ORMPC002")
+    # The registered DTO projection cannot prove the callback-based alias in ReadDto.
+    sdk("build", "--no-restore", "-p:KordaOrmPrecompileMode=Require", failure="ORMPC012")
     assert (store / "current.json").read_bytes() == prior
     file = next(p for p in generated if p.name.endswith(".g.cs"))
     content = file.read_bytes()
