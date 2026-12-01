@@ -46,7 +46,7 @@ internal static class RowComparisonConsumer
                 string? Text() { reads.Add("selected"); return expected; }
                 int Number() { reads.Add("discarded"); return 7; }
                 OrmSession Session() { reads.Add("session"); return session; }
-                int Fail() { reads.Add("failed"); throw new FormatException("unselected"); }
+                int DiscardedFailure() { reads.Add("failed"); throw new FormatException("unselected"); }
                 long start = Sql.Param("start", SqlTypes.Int32).Id.Value;
                 string? value = original ? OriginalRows.SecondField(Text, Number, Session) : CompiledRows.SecondField(Text, Number, Session);
                 long slots = Sql.Param("end", SqlTypes.Int32).Id.Value - start - 1;
@@ -55,7 +55,7 @@ internal static class RowComparisonConsumer
                 reads.Clear();
                 try
                 {
-                    _ = original ? OriginalRows.SecondField(Text, Fail, Session) : CompiledRows.SecondField(Text, Fail, Session);
+                    _ = original ? OriginalRows.SecondField(Text, DiscardedFailure, Session) : CompiledRows.SecondField(Text, DiscardedFailure, Session);
                     throw new Exception("An unused row component swallowed the source exception.");
                 }
                 catch (FormatException error) when (error.Message == "unselected") { }
