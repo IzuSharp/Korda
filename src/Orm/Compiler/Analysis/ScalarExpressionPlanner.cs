@@ -222,9 +222,13 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(call, "ORMPC012", "The document accessor requires statically typed operands.");
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         }
-        if (DocumentOption.Matches(id))
+        if (DocumentOption.Matches(id) || DocumentOption.StartsDefault(call.TargetMethod))
         {
-            if (call.TargetMethod.TypeArguments.FirstOrDefault() is not { } carrierType ||
+            bool staged = DocumentOption.DefaultStep(call.TargetMethod);
+            if (staged && (call.Instance is not IInvocationOperation builder || !DocumentOption.StartsDefault(builder.TargetMethod)))
+                return Reject(call, "ORMPC003", "The JSON_VALUE default requires its original fallback construction.");
+            var carrierType = staged ? call.TargetMethod.ContainingType.TypeArguments[0] : call.TargetMethod.TypeArguments.FirstOrDefault();
+            if (carrierType is null ||
                 (ScalarValueType.Find(carrierType) ?? DocumentScalar.Find(carrierType)) is not { } source)
                 return Reject(call, "ORMPC012", "The document option requires a known input carrier.");
             string? member = null;
@@ -824,7 +828,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         int id = nextGroup++;
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) || ScalarFieldCompiler.OperandRead(call.TargetMethod) || NestedQueryProof.Recovery(call.TargetMethod) ? 1 : 0;
+        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) || ScalarFieldCompiler.OperandRead(call.TargetMethod) || NestedQueryProof.Recovery(call.TargetMethod) || DocumentOption.DefaultStep(call.TargetMethod) ? 1 : 0;
         var children = new ScalarExpressionPlan?[arity + receiverCount];
         MethodBinding? receiverProperty = null;
         if (receiverCount == 1)
@@ -853,7 +857,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
-            if (parameter.Ordinal == 1 && ScalarModelSlot.Replacement(binding) is { Optional: true } &&
+            if (parameter.Ordinal == 1 && (ScalarModelSlot.Replacement(binding) is { Optional: true } || DocumentScalar.OptionalDefault(binding.OperationId)) &&
                 argument.Value.ConstantValue is { HasValue: true, Value: null })
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));

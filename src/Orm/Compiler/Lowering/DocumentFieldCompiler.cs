@@ -14,6 +14,18 @@ internal sealed partial class ScalarFieldCompiler
         var source = expression.Operands[0];
         try
         {
+            if (DocumentOption.DefaultStep(expression.Invocation.TargetMethod))
+            {
+                JsonValueDefaultStep<T> step;
+                try
+                {
+                    var document = (Field<T>)ProjectedField(source.Operands[0], option.Source, null);
+                    var fallback = (Field<T>)ProjectedField(source.Operands[1], option.Source, null);
+                    step = document.Default(fallback);
+                }
+                catch (KordaOrmException error) { throw new ScalarValidationException(source.Invocation, error); }
+                return expression.Invocation.TargetMethod.Name == nameof(JsonValueDefaultStep<T>.OnEmpty) ? step.OnEmpty() : step.OnError();
+            }
             if (option.TargetMember is not null)
                 return VisitField(source, option.Source, new DocumentReturning<T>(target));
             var original = (Field<T>)ProjectedField(source, option.Source, null);

@@ -38,11 +38,15 @@ internal static class DocumentScalar
 
     internal static bool ModelRead(string? operation) => operation is
         "model.e13.jsonarraylength.read-field" or "model.e13.jsonkeyexists.read-json" or "model.e13.jsonkeyexists.read-key" or
-        "model.e13.jsonvalue.read-json" or "model.e13.jsonvalue.read-path";
+        "model.e13.jsonvalue.read-json" or "model.e13.jsonvalue.read-path" or
+        "model.e13.jsonvalue.read-onemptydefault" or "model.e13.jsonvalue.read-onerrordefault";
 
     internal static bool ModelReplace(string? operation) => operation is
         "model.e13.jsonarraylength.replace-field" or "model.e13.jsonkeyexists.replace-json" or "model.e13.jsonkeyexists.replace-key" or
-        "model.e13.jsonvalue.replace-json" or "model.e13.jsonvalue.replace-path";
+        "model.e13.jsonvalue.replace-json" or "model.e13.jsonvalue.replace-path" || OptionalDefault(operation);
+
+    internal static bool OptionalDefault(string? operation) => operation is
+        "model.e13.jsonvalue.replace-onemptydefault" or "model.e13.jsonvalue.replace-onerrordefault";
 
     internal static bool IsDocument(ScalarValueType type) => type.Descriptor.Id.Value is "json" or "pg.jsonb";
 
@@ -53,6 +57,13 @@ internal static class DocumentScalar
 
 internal sealed record DocumentOption(ScalarValueType Source, string? TargetMember)
 {
+    internal static bool DefaultStep(IMethodSymbol method) => method is
+        { IsStatic: false, Parameters.Length: 0, ContainingType: { Name: nameof(JsonValueDefaultStep<int>), Arity: 1 } } &&
+        method.Name is nameof(JsonValueDefaultStep<int>.OnEmpty) or nameof(JsonValueDefaultStep<int>.OnError);
+
+    internal static bool StartsDefault(IMethodSymbol method) => method.Name == nameof(Sql.Default) &&
+        method.ReturnType is INamedTypeSymbol { Name: nameof(JsonValueDefaultStep<int>), Arity: 1 };
+
     internal static bool Matches(string? operation) => operation is "document.returning" or
         "document.null-on-empty" or "document.error-on-empty" or "document.default-on-empty" or
         "document.null-on-error" or "document.error-on-error" or "document.default-on-error";

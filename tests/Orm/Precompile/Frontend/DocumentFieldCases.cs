@@ -84,6 +84,15 @@ internal static class DocumentFieldCases
         Add(asNumber + ".DefaultOnEmpty(Sql.Value((int?)7))", number.DefaultOnEmpty(Sql.Value((int?)7)));
         Add(asNumber + ".DefaultOnError(Sql.Value((int?)8))", number.DefaultOnError(Sql.Value((int?)8)));
         Add(asNumber + ".DefaultOnError(Sql.Value((int?)8)).NullOnError()", number.DefaultOnError(Sql.Value((int?)8)).NullOnError());
+        Add(asNumber + ".Default(Sql.Value((int?)7)).OnEmpty()", number.Default(Sql.Value((int?)7)).OnEmpty());
+        Add("Sql.Default(fallback: Sql.Value((int?)8), source: " + asNumber + ").OnError()", Sql.Default(number, Sql.Value((int?)8)).OnError());
+
+        Add(asNumber + ".WithJsonOnEmptyDefault(Sql.Value((int?)13))", number.WithJsonOnEmptyDefault(Sql.Value((int?)13)));
+        Add(asNumber + ".WithJsonOnErrorDefault(null)", number.WithJsonOnErrorDefault(null));
+        Add(asNumber + ".WithJsonOnEmptyDefault(Sql.Value((int?)13)).GetJsonOnEmptyDefault()!.AsField(SqlTypes.NullableInt32)",
+            number.WithJsonOnEmptyDefault(Sql.Value((int?)13)).GetJsonOnEmptyDefault()!.AsField(SqlTypes.NullableInt32));
+        Add(asNumber + ".Default(Sql.Value((int?)14)).OnError().GetJsonOnErrorDefault()!.AsField(SqlTypes.NullableInt32)",
+            number.Default(Sql.Value((int?)14)).OnError().GetJsonOnErrorDefault()!.AsField(SqlTypes.NullableInt32));
 
         const string length = "Sql.JsonArrayLength(Sql.Value(j))";
         const string keyCheck = "Sql.JsonKeyExists(Sql.Value(j), Sql.Value(key, SqlTypes.Text))";
@@ -116,6 +125,12 @@ internal static class DocumentFieldCases
                 Sql.Select(Sql.JsonArrayLength(Sql.Value(j)).WithJsonArrayLengthField(Sql.Value("[]",SqlTypes.Text))).Single(s);
             object UnprovedWitness(OrmSession s, JsonText j, SqlType<JsonText> type) =>
                 Sql.Select(Sql.JsonArrayLength(Sql.Value(j)).GetJsonArrayLengthField().AsField(type)).Single(s);
+            object DetachedStep(OrmSession s, JsonValueDefaultStep<int?> step) => Sql.Select(step.OnError()).Single(s);
+            object InvalidDefault(OrmSession s) => Sql.Select(Sql.Value((int?)4).Default(Sql.Value((int?)1)).OnEmpty()).Single(s);
+            object MissingFallback(OrmSession s, JsonText j) =>
+                Sql.Select(Sql.JsonValue(Sql.Value(j), "$.k").GetJsonOnErrorDefault()!.AsField(SqlTypes.NullableInt32)).Single(s);
+            object ClearedActiveDefault(OrmSession s, JsonText j) => Sql.Select(Sql.JsonValue(Sql.Value(j), "$.k").Returning(SqlTypes.NullableInt32)
+                .Default(Sql.Value((int?)3)).OnEmpty().WithJsonOnEmptyDefault(null)).Single(s);
             object WrongReturning(OrmSession s) => Sql.Select(Sql.Value(3).Returning(SqlTypes.NullableInt32)).Single(s);
             """;
         var textSource = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Doc {" + string.Join("\n", methods) + rejected + "}",
@@ -128,9 +143,9 @@ internal static class DocumentFieldCases
         var selected = profiles.Select(p => p with { Opportunistic = true }).ToImmutableArray();
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(textSource.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, selected, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC008"]))
+        if (!sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC003", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"]))
             throw new InvalidOperationException("SQL/JSON options lost their unknown-descriptor or wrong-node diagnostics.");
-        if (sites.Length != cases.Count + 6) throw new InvalidOperationException("The compiler lost a document overload.");
+        if (sites.Length != cases.Count + 10) throw new InvalidOperationException("The compiler lost a document overload.");
         var edits = new List<SiteReplacement>();
         foreach (var (site, example) in sites.Zip(cases))
         {

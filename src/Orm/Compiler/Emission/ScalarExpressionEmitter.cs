@@ -186,7 +186,8 @@ internal sealed partial class ScalarExpressionEmitter
         bool instanceOperand = ScalarFieldCompiler.OperandRead(method);
         bool sourceRecovery = NestedQueryProof.Recovery(method);
         bool witness = node.Binding.OperationId == "model.a00.field-operand.typed";
-        bool instanceMethod = witness || node.Binding.OperationId == "declared.condition" || node.ConstantValue is ScalarCaseStage && call.Instance != null;
+        bool defaultStep = DocumentOption.DefaultStep(method);
+        bool instanceMethod = defaultStep || witness || node.Binding.OperationId == "declared.condition" || node.ConstantValue is ScalarCaseStage && call.Instance != null;
         var receiver = instanceMethod || instanceRangeEnd || instanceOperand || sourceRecovery || declaration is not null ? call.Instance : method.IsExtensionMethod
             ? call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value : null;
         if (receiver is not null && syntax.Expression is MemberAccessExpressionSyntax access &&
@@ -444,9 +445,9 @@ internal sealed partial class ScalarExpressionEmitter
                     replayOperands.Add(rowDegreeReplay is null ? frozen : "(" + rowDegreeReplay + ", " + frozen + ").Item2");
                 }
             }
-            else if (i == 1 && ScalarModelSlot.Replacement(node.Binding) is { Optional: true } && node.Operands.Length == 1 &&
+            else if (i == 1 && (ScalarModelSlot.Replacement(node.Binding) is { Optional: true } || DocumentScalar.OptionalDefault(node.Binding.OperationId)) && node.Operands.Length == 1 &&
                 call.Arguments.Single(a => a.Parameter!.Ordinal == i).Value.ConstantValue is { HasValue: true, Value: null } &&
-                parameter.Type is INamedTypeSymbol { TypeArguments: [var element] } && ScalarValueType.Find(element) is { } optional)
+                parameter.Type is INamedTypeSymbol { TypeArguments: [var element] } && (ScalarValueType.Find(element) ?? DocumentScalar.Find(element)) is { } optional)
             {
                 string field = Orm + "Field<" + optional.SourceKeyword(element) + ">?";
                 parameters.Add(field + " " + name);
@@ -633,6 +634,8 @@ internal sealed partial class ScalarExpressionEmitter
             "declared.condition" when recipe == "Korda.Orm.SqlFragment.AsCondition" => children[0].Replay + ".AsCondition()",
             "model.a00.field-operand.typed" when recipe == "Korda.Orm.SqlFieldOperand.AsField" =>
                 children[0].Replay + ".AsField(" + replayOperands.Single() + ")",
+            _ when defaultStep && recipe == "Korda.Orm.JsonValueDefaultStep." + method.Name =>
+                children[0].Replay + "." + method.Name + "()",
             _ when node.ConstantValue is ScalarCaseStage && instanceMethod =>
                 children[0].Replay + "." + method.Name + "(" + string.Join(", ", replayOperands) + ")",
             _ when node.ConstantValue is ScalarCaseStage && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
