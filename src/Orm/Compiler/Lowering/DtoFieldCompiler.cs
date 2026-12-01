@@ -31,9 +31,14 @@ internal sealed partial class ScalarFieldCompiler
                     SqlNullability.NonNull, new());
                 if (NestedQueryProof.Collection(source.Invocation.TargetMethod))
                 {
-                    var query = Subquery(source.Operands.Single());
+                    var query = Subquery(source.Operands[0]);
                     field = SqlSemanticBuilder.NestedCollection(query.Node, member.Member.Nested.ElementIdentity, null, ordered: false);
-                    if (source.ConstantValue is string innerAlias) field = SqlSemanticBuilder.Alias(field, innerAlias);
+                    try
+                    {
+                        string? innerAlias = source.Operands.Length == 2 ? Sql.ColumnName(Field(source.Operands[1])) : source.ConstantValue as string;
+                        if (innerAlias is not null) field = SqlSemanticBuilder.Alias(field, innerAlias);
+                    }
+                    catch (KordaOrmException failure) { throw new ScalarValidationException(source.Invocation, failure); }
                 }
                 else
                 {

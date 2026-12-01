@@ -10,7 +10,8 @@ internal static class NestedQueryProof
     internal static bool Collection(IMethodSymbol method) => method is { ContainingType.Name: nameof(Sql),
         ContainingAssembly.Name: "Korda.Orm.Language", Parameters: [{ Type: INamedTypeSymbol { Name: "Query", Arity: 1 } }, ..] } &&
         (method.Name == nameof(Sql.Multiset) || method.Name == nameof(Sql.AsMultiset) &&
-            (method.Parameters.Length == 1 || method.Parameters is [_, { Type.SpecialType: SpecialType.System_String }]));
+            (method.Parameters.Length == 1 || method.Parameters is [_, { Type.SpecialType: SpecialType.System_String }] or
+                [_, { Type.Name: nameof(IField), Type.ContainingAssembly.Name: "Korda.Orm.Contracts" }]));
 
     internal static bool Source(IInvocationOperation field, NestedMemberPlan nested, KnownMethodMatcher matcher, out string reason)
     {
