@@ -77,7 +77,7 @@ internal static class TemplateCompiler
                 var alias = SqlSemanticBuilder.Alias(field.Node, dto.Alias);
                 var column = SqlSemanticBuilder.ProjectColumn(alias, type, 0, ordinalAliases: false);
                 var query = SqlSemanticBuilder.SelectProjection([new(SqlSemanticBuilder.Unalias(alias), column.Alias, type)]);
-                part = new DtoStatement(query, ResultShape.Flat([column]));
+                part = new CompiledStatement(query, ResultShape.Flat([column]));
             }
             var known = SessionProfileFacts.ExactProfile(terminal, model, token);
             foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
@@ -101,11 +101,6 @@ internal static class TemplateCompiler
             }
             layouts.Add(new(0, profile.Name), new([], occurrences.ToImmutable()));
         }
-    }
-
-    private sealed record DtoStatement(SqlNode StatementNode, ResultShape DeclaredResult) : IStatementPart
-    {
-        public ParameterValues StatementCaptures => ParameterValues.Empty;
     }
 
     internal static CompiledSitePlan CompileConditional(SemanticModel model, QuerySite site, IInvocationOperation terminal,
