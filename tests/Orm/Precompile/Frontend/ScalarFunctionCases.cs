@@ -863,7 +863,7 @@ internal static class ScalarFunctionCases
                     .GetUpperString().AsField(SqlTypes.Int32)).Single(s);
             }
             """, Encoding.UTF8, SourceHashAlgorithm.Sha256);
-        var tree = CSharpSyntaxTree.ParseText(source, path: "ScalarModelReplacements.cs");
+        var tree = CSharpSyntaxTree.ParseText(source, path: Path.GetFullPath("ScalarModelReplacements.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath,
