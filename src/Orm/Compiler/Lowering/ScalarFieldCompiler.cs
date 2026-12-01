@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Analysis;
 using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
