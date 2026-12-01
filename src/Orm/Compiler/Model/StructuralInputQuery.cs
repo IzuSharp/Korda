@@ -26,6 +26,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
     ImmutableArray<IArgumentOperation> Arguments, ImmutableArray<StructuralInputSlot> Slots, Query<object> Query, ImmutableArray<string> Recipes)
 {
     internal int RelationCount { get; init; }
+    internal ImmutableArray<ILocalReferenceOperation> SurroundingTables { get; init; } = [];
     internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;
     internal static bool IsRaw(ArgumentRole role) => role is ArgumentRole.RuntimeValue or ArgumentRole.RuntimeValueList;
 

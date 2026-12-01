@@ -528243,6 +528243,423 @@
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.PhysicalRowLocators.WithSqliteRowId",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SampleTable.GetSeed",
+      "DeclaringType": "Korda.Orm.SampleTable",
+      "MethodName": "GetSeed",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "relation.sample.get-seed",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SampleTable.GetSeed",
+      "ResultRuleId": "relation.sample-operand",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.SampleTable.GetSeed",
+      "AvailabilityId": "relation.sample.get-seed"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SampleTable.GetSize",
+      "DeclaringType": "Korda.Orm.SampleTable",
+      "MethodName": "GetSize",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "relation.sample.get-size",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SampleTable.GetSize",
+      "ResultRuleId": "relation.sample-operand",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.SampleTable.GetSize",
+      "AvailabilityId": "relation.sample.get-size"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SampleTable.Repeatable(System.Int32)",
+      "DeclaringType": "Korda.Orm.SampleTable",
+      "MethodName": "Repeatable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SampleTable",
+      "OperationId": "relation.sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SampleTable.Repeatable",
+      "ResultRuleId": "relation.captured-seed",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.SampleTable.Repeatable",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableSampling.TableSample(Korda.Orm.TableLike,System.Decimal)",
+      "DeclaringType": "Korda.Orm.TableSampling",
+      "MethodName": "TableSample",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.TableLike",
+        "System.Decimal"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SampleTable",
+      "OperationId": "relation.sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TableSampling.TableSample",
+      "ResultRuleId": "relation.captured-sample",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableSampling.TableSample",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableSampling.TableSample(Korda.Orm.TableLike,System.Double)",
+      "DeclaringType": "Korda.Orm.TableSampling",
+      "MethodName": "TableSample",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.TableLike",
+        "System.Double"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SampleTable",
+      "OperationId": "relation.sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TableSampling.TableSample",
+      "ResultRuleId": "relation.captured-sample",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableSampling.TableSample",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableSampling.TableSample(Korda.Orm.TableLike,System.Int64)",
+      "DeclaringType": "Korda.Orm.TableSampling",
+      "MethodName": "TableSample",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.TableLike",
+        "System.Int64"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SampleTable",
+      "OperationId": "relation.sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TableSampling.TableSample",
+      "ResultRuleId": "relation.captured-sample",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableSampling.TableSample",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableSampling.TableSampleBernoulli(Korda.Orm.TableLike,System.Decimal)",
+      "DeclaringType": "Korda.Orm.TableSampling",
+      "MethodName": "TableSampleBernoulli",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.TableLike",
+        "System.Decimal"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SampleTable",
+      "OperationId": "relation.sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TableSampling.TableSampleBernoulli",
+      "ResultRuleId": "relation.captured-sample",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableSampling.TableSampleBernoulli",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableSampling.TableSampleBernoulli(Korda.Orm.TableLike,System.Double)",
+      "DeclaringType": "Korda.Orm.TableSampling",
+      "MethodName": "TableSampleBernoulli",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.TableLike",
+        "System.Double"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SampleTable",
+      "OperationId": "relation.sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TableSampling.TableSampleBernoulli",
+      "ResultRuleId": "relation.captured-sample",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableSampling.TableSampleBernoulli",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableSampling.TableSampleBernoulli(Korda.Orm.TableLike,System.Int64)",
+      "DeclaringType": "Korda.Orm.TableSampling",
+      "MethodName": "TableSampleBernoulli",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.TableLike",
+        "System.Int64"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SampleTable",
+      "OperationId": "relation.sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TableSampling.TableSampleBernoulli",
+      "ResultRuleId": "relation.captured-sample",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableSampling.TableSampleBernoulli",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableSampling.TableSampleSystem(Korda.Orm.TableLike,System.Decimal)",
+      "DeclaringType": "Korda.Orm.TableSampling",
+      "MethodName": "TableSampleSystem",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.TableLike",
+        "System.Decimal"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SampleTable",
+      "OperationId": "relation.sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TableSampling.TableSampleSystem",
+      "ResultRuleId": "relation.captured-sample",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableSampling.TableSampleSystem",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableSampling.TableSampleSystem(Korda.Orm.TableLike,System.Double)",
+      "DeclaringType": "Korda.Orm.TableSampling",
+      "MethodName": "TableSampleSystem",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.TableLike",
+        "System.Double"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SampleTable",
+      "OperationId": "relation.sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TableSampling.TableSampleSystem",
+      "ResultRuleId": "relation.captured-sample",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableSampling.TableSampleSystem",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableSampling.TableSampleSystem(Korda.Orm.TableLike,System.Int64)",
+      "DeclaringType": "Korda.Orm.TableSampling",
+      "MethodName": "TableSampleSystem",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.TableLike",
+        "System.Int64"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SampleTable",
+      "OperationId": "relation.sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TableSampling.TableSampleSystem",
+      "ResultRuleId": "relation.captured-sample",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableSampling.TableSampleSystem",
+      "AvailabilityId": "default"
     }
   ]
 }

@@ -3,6 +3,7 @@ using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -17,15 +18,26 @@ internal static class StructuralInputPlanner
         if (calls.Length != 1) return null;
         var call = calls[0];
         if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
-            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
+            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "relation.captured-sample" or "relation.captured-seed" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
         var reader = new StructuralSqlOperand(matcher, recipes) { CapturedCall = call };
         try
         {
             if (reader.Read(root, root.Type!) is not Query<object> query || !reader.IncludesStructuralQuery ||
-                reader.TableReads.Count != 0 || reader.CapturedSlots.IsDefault || !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
-            if (binding.ResultRuleId == "document.table-input")
+                reader.CapturedSlots.IsDefault || !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
+            bool sampling = binding.ResultRuleId is "relation.captured-sample" or "relation.captured-seed";
+            if (!sampling && reader.TableReads.Count != 0) return null;
+            if (sampling)
+            {
+                // The receiver runs in its original source position on a hit. It owns any relation IDs
+                // it allocates. Any other allocation in this query needs a separately ordered barrier.
+                var subject = call.Instance ?? call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
+                using var receiverIds = new RelationId.AllocationScope();
+                var receiverReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>());
+                if (receiverReader.Read(subject, subject.Type!) is not TableLike || receiverIds.Used != ids.Used) return null;
+            }
+            else if (binding.ResultRuleId == "document.table-input")
             {
                 // As allocates the row source after its document has been evaluated and captured.
                 // No other allocation may cross this capture boundary.
@@ -39,7 +51,8 @@ internal static class StructuralInputPlanner
             if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
             problem = null;
             return new(root, call, binding, [.. call.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue)],
-                reader.CapturedSlots, query, recipes.ToImmutable()) { ReceiverOperations = reader.ReceiverOperations.ToImmutable(), RelationCount = ids.Used };
+                reader.CapturedSlots, query, recipes.ToImmutable()) { ReceiverOperations = reader.ReceiverOperations.ToImmutable(), RelationCount = sampling ? 0 : ids.Used,
+                SurroundingTables = [.. reader.TableReads.Where(local => !call.Syntax.Span.Contains(local.Syntax.Span))] };
         }
         catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }
         catch (Exception error) when (error is ArgumentException or KordaOrmException)
@@ -57,6 +70,14 @@ internal sealed partial class ScalarExpressionPlanner
         var operation = RuntimeValuePlanner.Describe(source.Call, source.Method, model, token);
         var raw = source.Method.ParameterRoles.Where(r => StructuralInputQuery.IsRaw(r.Role)).Select(r => r.ParameterOrdinal).ToHashSet();
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        if (source.Method.ResultRuleId == "relation.captured-seed" && source.Call.Instance is { Type: { } receiverType } receiver &&
+            receiver.Syntax is ExpressionSyntax expression)
+        {
+            int index = Steps.Count;
+            Steps.Add(new(index, EvaluationStepKind.Value, expression.Span, [], receiverType));
+            inputs.Add(new(0, index, EvaluationInputKind.Barrier, receiverType, receiver, expression.Span,
+                model.GetConversion(expression, token), -1, null, null, null));
+        }
         foreach (var argument in source.Arguments)
         {
             var kind = raw.Contains(argument.Parameter!.Ordinal) ? EvaluationInputKind.RawValue : EvaluationInputKind.Barrier;
