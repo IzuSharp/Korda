@@ -1,5 +1,6 @@
 using System.Data;
 using System.Data.Common;
+using System.Numerics;
 using Korda.Orm.Execution;
 using MySqlConnector;
 
@@ -18,6 +19,7 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
 {
     public void ValidateType(SqlTypeDescriptor type)
     {
+        if (IntegerCodecs.Owns(id) && type.Facets != new TypeFacets()) throw Diagnostics.Facet();
         if (id == "interval-day-second" && type.Id.Value == id && type.Facets.Precision > 6)
             throw new KordaOrmException("KORM-DIALECT-001", id, "The elapsed interval exceeds the server's microsecond precision.");
         if (type.Id.Value != id || type.Facets.ElementType is not null || type.Facets.Domain is not null ||
@@ -41,6 +43,8 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
     {
         ParameterCapture.ValidateValue(type, value);
         TemporalCodecs.CheckRange(type, value);
+        if (value is BigInteger integer && BigInteger.Abs(integer) >= IntegerCodecs.ExclusiveLimit)
+            throw new KordaOrmException("KORM-BIND-005", "Bind", "MySQL-family DECIMAL(65,0) supports at most 65 integral digits.");
         if (value is JsonText json) _ = json.ToString();
     }
 
@@ -67,6 +71,11 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
             parameter.Precision = checked((byte)p);
             parameter.Scale = checked((byte)(type.Descriptor.Facets.Scale ?? 0));
         }
+        if (id == "decimal-integer")
+        {
+            parameter.Precision = 65;
+            parameter.Scale = 0;
+        }
         parameter.Value = direction == ParameterDirection.Output || input is null ? DBNull.Value : encode(input);
         return parameter;
     }
@@ -76,8 +85,13 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
         if (!accepts(column)) throw ProviderCodecCatalog.Mismatch(column.ColumnName!, column.ColumnOrdinal!.Value);
     }
 
-    public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member) =>
-        CheckWire(ReaderCodec.Column(reader, ordinal));
+    public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member)
+    {
+        var column = ReaderCodec.Column(reader, ordinal);
+        if (IntegerCodecs.Owns(id) && column.ProviderType == MySqlDbType.Null &&
+            expected.Type.Nullability == SqlNullability.Nullable && reader.IsDBNull(ordinal)) return;
+        CheckWire(column);
+    }
 
     public Func<DbDataReader, int, T> Bind(SqlTypeDescriptor type)
     {
@@ -91,7 +105,7 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
                 CheckValue(type, value);
                 return value;
             }
-            catch (Exception e) when (e is InvalidCastException or OverflowException or FormatException or ArgumentException or KordaOrmException or MySqlConversionException)
+            catch (Exception e) when (e is InvalidCastException or OverflowException or FormatException or ArgumentException or KordaOrmException { Code: not "KORM-MAP-002" } or MySqlConversionException)
             {
                 throw ConversionError(ordinal, e);
             }
