@@ -40,9 +40,9 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (windowHandles is not null && input is ILocalReferenceOperation handle && windowHandles.TryGetValue(handle.Local, out var parameter) &&
             type is INamedTypeSymbol { Name: "Param", TypeArguments: [var carrier] } && SymbolEqualityComparer.Default.Equals(parameter.Carrier, carrier))
             return parameter.Field;
-        if (windowHandles is not null && input is IInvocationOperation { Arguments: [var reference] } read &&
+        if (windowHandles is not null && input is IInvocationOperation { Arguments: [var handleArgument] } read &&
             matcher.Match(read.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "parameter.reference", ReplayRecipeId: { } valueRecipe } &&
-            Read(reference.Value, reference.Parameter!.Type) is IField field)
+            Read(handleArgument.Value, handleArgument.Parameter!.Type) is IField field)
         {
             recipes.Add(valueRecipe);
             return field;
