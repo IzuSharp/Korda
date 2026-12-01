@@ -91,6 +91,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     {
         "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
         "select.projection" => Sql.Select(field(expression.Operands[0])),
+        "select.distinct-projection" => Sql.SelectDistinct(field(expression.Operands[0])),
         _ => Sql.Select(field(expression))
     };
 

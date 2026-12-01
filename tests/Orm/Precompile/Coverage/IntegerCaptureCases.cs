@@ -50,10 +50,13 @@ internal static class IntegerCaptureCases
             var expected = sample.GetProperty("Profiles").GetProperty(profileName);
             var operands = expected.GetProperty("Operands").EnumerateArray().Select(i => slots[i.GetInt32()]);
             var column = template.Result.Columns.Single();
+            var checkedSigned = profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
+                sample.GetProperty("Operation").GetString() == "scalar.bitXor";
             if (template.Sql != expected.GetProperty("Sql").GetString() ||
                 !template.Parameters.Select(p => p.Slot).SequenceEqual(operands) ||
                 template.Parameters.Any(p => p.Type != SqlTypes.Int32.Descriptor || p.ElementIndex != -1) ||
                 !template.ListParameters.IsEmpty || column.Alias != "Value1" ||
+                column.ConversionId != (checkedSigned ? "cast.int32.checked" : null) ||
                 column.Type.Nullability != SqlNullability.NonNull || column.Type.Id.Value != sample.GetProperty("ResultType").GetString())
                 throw new Exception($"{profileName}: wrong scalar SQL, slot order or result shape for {template.Sql}");
         }

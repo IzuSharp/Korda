@@ -57,8 +57,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (BooleanRecipe.IsFold(binding)) return Fold(call, binding, parentGroup);
         if (BooleanRecipe.Arity(id) is int arity)
             return Composite(call, binding, null, arity, false, parentGroup);
-        if (id is "select.projection" or "select.where")
-            return Composite(call, binding, null, id == "select.projection" ? 1 : 2, false, parentGroup);
+        if (id is "select.projection" or "select.distinct-projection" or "select.where")
+            return Composite(call, binding, null, id == "select.where" ? 2 : 1, false, parentGroup);
         if (id is "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge")
         {
             if (field is null || call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_Int32 }])
