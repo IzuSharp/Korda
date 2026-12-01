@@ -23,6 +23,9 @@ internal sealed record NestedResultSet([property: DbNested(ResultMemberKind.Coll
 [DbRow]
 internal sealed record DistinctResultSet([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, int>> Items);
 
+[DbRow]
+internal sealed record ScalarList([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);
+
 internal static class RowComparisonConsumer
 {
     internal static void Verify(OrmSession session, bool hit)
@@ -75,6 +78,7 @@ internal static class RowComparisonConsumer
             CheckAggregatedFields(session, original, hit);
             CheckDeclaredNested(session, original, hit);
             CheckModelOperands(session, original, hit);
+            CheckQueryCollections(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -420,6 +424,22 @@ internal static class RowComparisonConsumer
         }
         catch (FormatException error) when (error.Message == "discarded cell") { }
         if (!events.SequenceEqual(["fail"])) throw new Exception("A discarded field failure moved across the row-model accessor.");
+    }
+
+    private static void CheckQueryCollections(OrmSession session, bool original, bool hit)
+    {
+        var events = new List<string>();
+        int Number() { events.Add("number"); return 19; }
+        string Text() { events.Add("text"); return "bag"; }
+        OrmSession Open() { events.Add("session"); return session; }
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var scalar = original ? OriginalRows.ScalarBag(Number, Open) : CompiledRows.ScalarBag(Number, Open);
+        var empty = original ? OriginalRows.EmptyBag(Number, Open) : CompiledRows.EmptyBag(Number, Open);
+        var pair = original ? OriginalRows.NamedBag(Number, Text, Open) : CompiledRows.NamedBag(Number, Text, Open);
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+        if (scalar.Items is not [19] || !empty.Items.IsEmpty || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
+            slots != (!original && hit ? 0 : 4) || !events.SequenceEqual(["number", "session", "number", "session", "text", "number", "session"]))
+            throw new Exception($"A nested query changed its empty bag, mapped values, evaluation order or hot slot count ({slots}).");
     }
 
     private static void CheckMappedFields(OrmSession session, bool original, bool hit)

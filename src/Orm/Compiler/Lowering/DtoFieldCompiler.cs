@@ -29,14 +29,23 @@ internal sealed partial class ScalarFieldCompiler
                 bool row = source.Binding.OperationId is "nested.row" or "row.static-mapping";
                 descriptor = SqlTypeDescriptor.FromMetadata(new(row ? "nested.row" : "nested.collection"), ClrIdentityBuilder.FromSymbol(carrier, compilation),
                     SqlNullability.NonNull, new());
-                bool declared = DtoProjectionProof.DeclaredNested(source.Invocation.TargetMethod);
-                var cells = declared ? source.Operands.Single().Operands : source.Operands;
-                var fields = source.Binding.OperationId == "row.static-mapping" ? RowFields(source.Operands.Single()) : cells.Select(Field).ToArray();
-                var projected = QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: !declared);
-                var children = QueryProjection.Items(projected);
-                field = row ? SqlSemanticBuilder.NestedRow(children, member.Member.Nested.ElementIdentity, null) :
-                    SqlSemanticBuilder.CollectionAggregate(children, member.Member.Nested.ElementIdentity,
-                        null, descriptor, source.Binding.OperationId == "nested.multiset-agg-distinct");
+                if (NestedQueryProof.Collection(source.Invocation.TargetMethod))
+                {
+                    var query = Subquery(source.Operands.Single());
+                    field = SqlSemanticBuilder.NestedCollection(query.Node, member.Member.Nested.ElementIdentity, null, ordered: false);
+                    if (source.ConstantValue is string innerAlias) field = SqlSemanticBuilder.Alias(field, innerAlias);
+                }
+                else
+                {
+                    bool declared = DtoProjectionProof.DeclaredNested(source.Invocation.TargetMethod);
+                    var cells = declared ? source.Operands.Single().Operands : source.Operands;
+                    var fields = source.Binding.OperationId == "row.static-mapping" ? RowFields(source.Operands.Single()) : cells.Select(Field).ToArray();
+                    var projected = QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: !declared);
+                    var children = QueryProjection.Items(projected);
+                    field = row ? SqlSemanticBuilder.NestedRow(children, member.Member.Nested.ElementIdentity, null) :
+                        SqlSemanticBuilder.CollectionAggregate(children, member.Member.Nested.ElementIdentity,
+                            null, descriptor, source.Binding.OperationId == "nested.multiset-agg-distinct");
+                }
             }
             else
             {

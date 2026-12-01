@@ -30,6 +30,10 @@ internal static class NestedProjectionCases
                 queries.Add(($"Sql.Select(Sql.Project<Closed2>(Sql.Row(new IField[] {{Sql.Value(values[0]),Sql.Value(values[1])}})" +
                     $".Mapping(new SqlRowMapping<DynamicRecord,{row}>(ClrTypeIdentity.FromRuntime(typeof({row})).CanonicalName)).As(\"Item\")))", degree));
         }
+        source.AppendLine("public sealed record ScalarBag([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);");
+        queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Multiset(Sql.Select(Sql.Value(values[0])).Where(Sql.True())).As(\"Items\")))", 1));
+        queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Select(Sql.Value(values[0])).Where(Sql.False()).AsMultiset().As(\"Items\")))", 1));
+        queries.Add(("Sql.Select(Sql.Project<Batch2>(Sql.AsMultiset(alias: \"nested_bag\", query: Sql.Select(second: Sql.Value(values[1]), first: Sql.Value(values[0]))).As(\"Items\")))", 2));
         source.AppendLine("public static class NestedCases {");
         for (int i = 0; i < queries.Count; i++)
         {
@@ -106,6 +110,7 @@ internal static class NestedProjectionCases
             [DbRow] public sealed record Child(int Number, string Name);
             public sealed record Single([property: DbNested(ResultMemberKind.RequiredRow)] Child Child);
             public sealed record Multiple([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Child> Items);
+            public sealed record Bag([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);
             public class Cases {
                 Single Valid(int n, string name, OrmSession s) => Sql.Select(Sql.Project<Single>(Sql.RowAsField(
                     Sql.Project<Child>(Sql.Value(name, SqlTypes.Text).As("Name"), Sql.Value(n).As("Number"))).As("Child"))).Single(s);
@@ -126,6 +131,9 @@ internal static class NestedProjectionCases
                     .Mapping(new SqlRowMapping<Row<int,string>,Child>("custom")).As("Child"))).Single(s);
                 Single UnknownMapping(SqlRowMapping<Row<int,string>,Child> mapping, OrmSession s) => Sql.Select(Sql.Project<Single>(
                     Sql.Row(Sql.One().As("Number"), Sql.Literal("x").As("Name")).Mapping(mapping).As("Child"))).Single(s);
+                Bag OpaqueQuery(Query<int> query, OrmSession s) => Sql.Select(Sql.Project<Bag>(Sql.Multiset(query).As("Items"))).Single(s);
+                Bag DynamicAlias(string alias, OrmSession s) => Sql.Select(Sql.Project<Bag>(Sql.Select(Sql.One()).AsMultiset(alias).As("Items"))).Single(s);
+                Bag QueryBudget(NestedBudget budget, OrmSession s) => Sql.Select(Sql.Project<Bag>(Sql.Multiset(Sql.Select(Sql.One()), budget: budget).As("Items"))).Single(s);
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -134,8 +142,8 @@ internal static class NestedProjectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 10 || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
-            sites.Skip(4).Take(3).Append(sites[^1]).Any(site => site.Diagnostic?.Code != "ORMPC004"))
+        if (sites.Length != 13 || sites[10].Diagnostic?.Code != "ORMPC003" || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
+            sites.Skip(4).Take(3).Append(sites[9]).Concat(sites.Skip(11)).Any(site => site.Diagnostic?.Code != "ORMPC004"))
             throw new InvalidOperationException("A wrong nested mapping or unproved argument lost its source diagnostic.");
         for (int i = 0; i < 2; i++)
         {

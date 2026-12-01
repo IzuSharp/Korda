@@ -99,6 +99,15 @@ internal static class CompiledRows
         Sql.MultisetAggDistinct((IEnumerable<IField>)new IField[] { Sql.Value(number()), Sql.Value(text(), SqlTypes.Text) })
             .GetRow().Field(1, SqlTypes.Text)).Single(open());
 
+    internal static ScalarList ScalarBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.Multiset(Sql.Select(Sql.Value(number())).Where(Sql.True())).As("Items"))).Single(open());
+
+    internal static ScalarList EmptyBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.Select(Sql.Value(number())).Where(Sql.False()).AsMultiset().As("Items"))).Single(open());
+
+    internal static AggregatedSample NamedBag(Func<int> number, Func<string> text, Func<OrmSession> open) => Sql.Select(Sql.Project<AggregatedSample>(
+        Sql.AsMultiset(alias: "inline_bag", query: Sql.Select(second: Sql.Value(text(), SqlTypes.Text), first: Sql.Value(number()))).As("Items"))).Single(open());
+
     internal static MappedSample MappedFields(Func<string> text, Func<int> number, Func<OrmSession> session) =>
         Sql.Select(Sql.Project<MappedSample>(new IField[] {
             Sql.Value(text(), SqlTypes.Text).As("Label"), Sql.Value(number()).As("Id") })).Single(session());

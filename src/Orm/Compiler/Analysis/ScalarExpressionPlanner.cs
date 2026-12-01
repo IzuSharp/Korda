@@ -64,6 +64,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id == "nested.multiset" && NestedQueryProof.Collection(call.TargetMethod))
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id == "row.components" && ScalarFieldCompiler.OperandRead(call.TargetMethod))
         {
             if (call.Instance is not IInvocationOperation receiver || receiver.TargetMethod.ContainingType.Name != nameof(ExtendedRowOperations) ||
@@ -242,7 +244,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
-            if (DtoProjectionProof.DeclaredNested(call.TargetMethod) && parameter.Ordinal is 1 or 2)
+            if ((DtoProjectionProof.DeclaredNested(call.TargetMethod) || call.TargetMethod.Name == nameof(Sql.Multiset) && NestedQueryProof.Collection(call.TargetMethod)) && parameter.Ordinal is 1 or 2)
             {
                 if (argument.Value.ConstantValue is not { HasValue: true, Value: null })
                     return Reject(argument.Value, "ORMPC004", "A mapped nested projection requires known mapping and budget arguments.");
@@ -261,7 +263,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
-            if (binding.OperationId == "metadata.a01.field.as" && parameter.Ordinal == 1)
+            if ((binding.OperationId == "metadata.a01.field.as" || binding.OperationId == "nested.multiset" && call.TargetMethod.Name == nameof(Sql.AsMultiset)) && parameter.Ordinal == 1)
             {
                 if (argument.Value.ConstantValue is not { HasValue: true } constant)
                     return Reject(argument.Value, "ORMPC004", "A projected field alias requires a C# constant.");

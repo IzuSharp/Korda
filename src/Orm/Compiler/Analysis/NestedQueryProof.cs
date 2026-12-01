@@ -1,0 +1,31 @@
+using Korda.Orm.Compiler.Model;
+using Korda.Orm.Generation.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Analysis;
+
+internal static class NestedQueryProof
+{
+    internal static bool Collection(IMethodSymbol method) => method is { ContainingType.Name: nameof(Sql),
+        ContainingAssembly.Name: "Korda.Orm.Language", Parameters: [{ Type: INamedTypeSymbol { Name: "Query", Arity: 1 } }, ..] } &&
+        (method.Name == nameof(Sql.Multiset) || method.Name == nameof(Sql.AsMultiset) &&
+            (method.Parameters.Length == 1 || method.Parameters is [_, { Type.SpecialType: SpecialType.System_String }]));
+
+    internal static bool Source(IInvocationOperation field, NestedMemberPlan nested, KnownMethodMatcher matcher, out string reason)
+    {
+        reason = "ORMPC003";
+        if (nested.Kind != "Collection" || field.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation query)
+            return false;
+        while (matcher.Match(query.TargetMethod).Binding?.OperationId == "select.where")
+        {
+            if (query.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation source) return false;
+            query = source;
+        }
+        var binding = matcher.Match(query.TargetMethod).Binding;
+        if (binding is not { OperationId: "select.projection" or "select.distinct-projection" }) return false;
+        reason = "ORMPC012";
+        return nested.Row is null ? binding.ResultRuleId == "projection.scalar" :
+            nested.Positional && binding.ResultRuleId == "projection.row";
+    }
+}

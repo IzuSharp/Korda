@@ -54,7 +54,11 @@ internal static class DtoProjectionProof
                     ? itemType : carrier;
                 if (nested.Kind is not ("Collection" or "RequiredRow") || nested.ElementIdentity != PortableTypeIdentity.FromSymbol(element))
                     return null;
-                if (RowMappingProof.Matches(field.TargetMethod))
+                if (NestedQueryProof.Collection(field.TargetMethod))
+                {
+                    if (!NestedQueryProof.Source(field, nested, matcher, out reason)) return null;
+                }
+                else if (RowMappingProof.Matches(field.TargetMethod))
                 {
                     if (!RowMappingProof.Prove(field, nested, matcher, out reason)) return null;
                 }
