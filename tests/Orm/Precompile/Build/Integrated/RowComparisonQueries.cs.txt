@@ -223,6 +223,15 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonObject(Sql.JsonEntry(value: value(), type: SqlTypes.Int32, key: key()))).First(open());
+
+    internal static JsonText CapturedJsonMemberQuery(Func<string> key, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonObject(Sql.JsonEntry(key(), Sql.Select(Sql.Two()), SqlTypes.NullableInt32))).First(open());
+
+    internal static JsonText CapturedStagedJsonMember(Func<int?> value, Func<OrmSession> open) =>
+        Sql.Select(Sql.JsonObject(Sql.Key(Sql.Literal("n")).Value(value(), SqlTypes.NullableInt32)).NullOnNull()).First(open());
+
     internal static JsonText? CapturedJsonChange(Func<int> value, Func<string> path, Func<OrmSession> open) =>
         Sql.Select(Sql.JsonSet(value: value(), path: path(), valueType: SqlTypes.Int32,
             document: Sql.JsonObject(Sql.Literal("n"), Sql.One()))).First(open());

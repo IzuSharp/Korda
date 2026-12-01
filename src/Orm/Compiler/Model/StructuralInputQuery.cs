@@ -26,10 +26,16 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
     internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;
     internal static bool IsRaw(ArgumentRole role) => role is ArgumentRole.RuntimeValue or ArgumentRole.RuntimeValueList;
 
+    internal static IArgumentOperation? ValueDeclaration(IInvocationOperation call, MethodBinding method) =>
+        call.TargetMethod.OriginalDefinition.Parameters.Any(p => p.Type is ITypeParameterSymbol &&
+            method.ParameterRoles[p.Ordinal].Role == ArgumentRole.RuntimeValue)
+            ? call.Arguments.Single(a => method.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.SqlTypeReference)
+            : null;
+
     internal IArgumentOperation? Declaration => Method.ResultRuleId switch
     {
         "array.captured" => Arguments.Single(a => a.Parameter!.Ordinal == 0),
-        "document.captured-change" => Arguments.SingleOrDefault(a => Method.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.SqlTypeReference),
+        "document.captured-change" or "document.captured-constructor" => ValueDeclaration(Call, Method),
         _ => null
     };
 }
