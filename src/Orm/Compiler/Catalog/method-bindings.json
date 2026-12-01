@@ -395147,6 +395147,240 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.PreferenceSort.SortReference",
       "AvailabilityId": "order.key"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Compilation.CompiledSqlReplay.Limit``1(Korda.Orm.Query{``0},Korda.Orm.CapturedParameter{System.Int32}@)",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "Limit",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.CapturedParameter`1<System.Int32>"
+      ],
+      "RefKinds": [
+        "none",
+        "in"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.limit",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+      "ResultRuleId": "query.tail",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Compilation.CompiledSqlReplay.Offset``1(Korda.Orm.Query{``0},Korda.Orm.CapturedParameter{System.Int32}@)",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "Offset",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.CapturedParameter`1<System.Int32>"
+      ],
+      "RefKinds": [
+        "none",
+        "in"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.offset",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Offset",
+      "ResultRuleId": "query.tail",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlReplay.Offset",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FetchOperations.Limit``1(Korda.Orm.Query{``0},Korda.Orm.Param{System.Int32})",
+      "DeclaringType": "Korda.Orm.FetchOperations",
+      "MethodName": "Limit",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Param`1<System.Int32>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.limit",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FetchOperations.Limit",
+      "ResultRuleId": "projection.page",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.FetchOperations.Limit",
+      "AvailabilityId": "query.limit"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FetchOperations.Limit``1(Korda.Orm.Query{``0},Korda.Orm.Param{System.Int64})",
+      "DeclaringType": "Korda.Orm.FetchOperations",
+      "MethodName": "Limit",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Param`1<System.Int64>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.limit",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FetchOperations.Limit",
+      "ResultRuleId": "projection.page",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.FetchOperations.Limit",
+      "AvailabilityId": "query.limit"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FetchOperations.Offset``1(Korda.Orm.Query{``0},Korda.Orm.Param{System.Int32})",
+      "DeclaringType": "Korda.Orm.FetchOperations",
+      "MethodName": "Offset",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Param`1<System.Int32>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.offset",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FetchOperations.Offset",
+      "ResultRuleId": "projection.page",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.FetchOperations.Offset",
+      "AvailabilityId": "query.offset"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FetchOperations.Offset``1(Korda.Orm.Query{``0},Korda.Orm.Param{System.Int64})",
+      "DeclaringType": "Korda.Orm.FetchOperations",
+      "MethodName": "Offset",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Param`1<System.Int64>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "query.offset",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FetchOperations.Offset",
+      "ResultRuleId": "projection.page",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.FetchOperations.Offset",
+      "AvailabilityId": "query.offset"
     }
   ]
 }

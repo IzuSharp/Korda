@@ -7,10 +7,38 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Analysis;
 
+internal sealed record FrozenPageToken;
 internal sealed record PageCountPair(ImmutableArray<MethodBinding> Conversions);
 
 internal sealed partial class ScalarExpressionPlanner
 {
+    private ScalarExpressionPlan? BuildFrozenPage(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        if (call.TargetMethod.Parameters is not [_, { RefKind: RefKind.In, Type: INamedTypeSymbol { Name: "CapturedParameter", TypeArguments: [{ SpecialType: SpecialType.System_Int32 }] } }])
+            return Reject(call, "ORMPC012", "This replay input must be the frozen Int32 pagination token.");
+        int group = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        ScalarExpressionPlan? query = null;
+        foreach (var arg in call.Arguments)
+        {
+            int nested = nextGroup, start = Steps.Count;
+            bool receiver = arg.Parameter!.Ordinal == 0;
+            if (receiver && (query = Build(arg.Value, group)) is null) return null;
+            inputs.Add(Input(arg, operation, inputs.Count, receiver ? EvaluationInputKind.NestedResult : EvaluationInputKind.ExistingCapture,
+                [.. Enumerable.Range(start, Steps.Count - start)], receiver ? nested : null));
+        }
+        var input = call.Arguments.Single(arg => arg.Parameter!.Ordinal == 1).Value;
+        var carrier = model.Compilation.GetSpecialType(SpecialType.System_Int32);
+        var validator = call.TargetMethod.ContainingType.GetMembers("RequirePageCount").OfType<IMethodSymbol>().Single();
+        int slot = Captures.Count, guard = Steps.Count;
+        Steps.Add(new(guard, EvaluationStepKind.Guard, call.Syntax.Span, [.. inputs.Select(arg => arg.EvaluationStepOrdinal)], carrier));
+        Captures.Add(new(slot, carrier, SqlTypes.Int32.Descriptor, input, operation, 1, validator, null, guard));
+        groups.Add(new(group, operation, call.Syntax.Span, parentGroup, inputs.ToImmutable(), binding.EvaluationRecipeId, [guard],
+            new(group, GroupName(group), [new(0, slot, carrier, SqlTypes.Int32.Descriptor)])));
+        return new(binding, call, new FrozenPageToken(), null, [query!], [new(1, slot)]);
+    }
+
     private ScalarExpressionPlan? BuildPagePair(IInvocationOperation call, MethodBinding binding, int? parentGroup)
     {
         int group = nextGroup++;

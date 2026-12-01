@@ -118,6 +118,40 @@ internal static class CompiledRows
     internal static ScalarList IdentifierBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.AsMultiset(alias: Sql.Name("bag name").QuotedName(), query: Sql.Select(Sql.Value(number()))).As("Items"))).Single(open());
 
+    internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>
+        Korda.Orm.Compilation.CompiledSqlReplay.Limit(Sql.Select(Sql.One()), in count).FirstOrDefault(open());
+
+    internal static int FrozenOffset(in CapturedParameter<int> count, Func<OrmSession> open) =>
+        Korda.Orm.Compilation.CompiledSqlReplay.Offset(Sql.Select(Sql.One()), in count).FirstOrDefault(open());
+
+    internal static int BoundLimitInt32(int input, Func<OrmSession> open)
+    {
+        var slot = Sql.Param("page", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)).Limit(slot), SqliteProfile.Create())
+            .Bind(ParameterValues.Empty.With(slot, input)).FirstOrDefault(open());
+    }
+
+    internal static long BoundLimitInt64(long input, Func<OrmSession> open)
+    {
+        var slot = Sql.Param("page", SqlTypes.Int64);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)).Limit(slot), SqliteProfile.Create())
+            .Bind(ParameterValues.Empty.With(slot, input)).FirstOrDefault(open());
+    }
+
+    internal static int BoundOffsetInt32(int input, Func<OrmSession> open)
+    {
+        var slot = Sql.Param("page", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)).Offset(slot), SqliteProfile.Create())
+            .Bind(ParameterValues.Empty.With(slot, input)).FirstOrDefault(open());
+    }
+
+    internal static long BoundOffsetInt64(long input, Func<OrmSession> open)
+    {
+        var slot = Sql.Param("page", SqlTypes.Int64);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)).Offset(slot), SqliteProfile.Create())
+            .Bind(ParameterValues.Empty.With(slot, input)).FirstOrDefault(open());
+    }
+
     internal static int RankedSeek(Func<int> read, Func<OrmSession> open) =>
         Sql.Select(Sql.One()).OrderBy(Sql.Value(read()).SortAsc(3, 5, 3).NullsFirst())
             .SeekAfter(Sql.Literal((int?)1)).FirstOrDefault(open());

@@ -157,6 +157,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id is "query.limit" or "query.offset" && call.TargetMethod.ContainingType.Name == "CompiledSqlReplay")
+            return BuildFrozenPage(call, binding, parentGroup);
         if (id == "query.limit" && call.TargetMethod.ContainingType.Name == nameof(QueryOrderModel) &&
             call.TargetMethod.Parameters is [_, { Type.Name: nameof(PageCount) }, { Type.Name: nameof(PageCount) }])
             return BuildPagePair(call, binding, parentGroup);

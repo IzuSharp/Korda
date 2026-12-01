@@ -198,6 +198,7 @@ internal sealed partial class ScalarExpressionEmitter
         else edits.Add(new(syntax.Expression.Span, owner + "." + function));
 
         if (node.ConstantValue is ConstantPreference preference) return EmitPreference(node, preference, type, function);
+        if (node.ConstantValue is FrozenPageToken) return EmitFrozenPage(node, type, function);
         if (node.ConstantValue is PageCountPair pair) return EmitPagePair(node, pair, type, function);
         if (node.ConstantValue is RecordPredicate predicate) return EmitRecord(node, predicate, type, function);
         if (node.ConstantValue is ConditionMap map) return EmitMap(node, map, type, function);

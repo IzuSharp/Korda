@@ -35,6 +35,14 @@ def verify(root, config, version, env, run):
     sites = [s for s in sites if s not in table_rows]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
     assert len(rows) == 21 and all("row.constructor" in s["bindingIds"] for s in rows)
+    explicit_pages = [site for site in sites if {"execution.bind", "execution.render"} <= set(site["bindingIds"])
+                      and {"query.limit", "query.offset"} & set(site["bindingIds"])]
+    assert len(explicit_pages) == 4
+    frozen_pages = [site for site in sites if any(recipe in ("Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+                      "Korda.Orm.Compilation.CompiledSqlReplay.Offset") for recipe in site["replay"]["recipeIds"])
+                    and not {"query.limit", "query.offset"} <= set(site["bindingIds"])]
+    assert len(frozen_pages) == 2
+    sites = [site for site in sites if site not in explicit_pages + frozen_pages]
     ranked = [site for site in sites if "order.preference" in site["bindingIds"]]
     assert len(ranked) == 2 and all({"query.seek", "query.order"} <= set(site["bindingIds"]) for site in ranked)
     sites = [site for site in sites if site not in ranked]

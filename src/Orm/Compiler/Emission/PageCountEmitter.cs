@@ -9,6 +9,20 @@ namespace Korda.Orm.Compiler.Emission;
 
 internal sealed partial class ScalarExpressionEmitter
 {
+    private Group EmitFrozenPage(ScalarExpressionPlan node, string type, string function)
+    {
+        var query = Emit(node.Operands.Single(), root: false);
+        var slot = node.RawOperands.Single().CaptureOrdinal;
+        if (site.Captures[slot].Descriptor != SqlTypes.Int32.Descriptor || site.Captures[slot].SnapshotSymbol.Name != "RequirePageCount")
+            throw RewriteVerifier.Invalid("The pre-captured pagination guard changed.");
+        var captures = new SortedDictionary<int, string>();
+        foreach (var child in query.Ordinals) captures.Add(child, "@query.C" + child);
+        captures.Add(slot, Orm + "Compilation.CompiledSqlReplay.RequirePageCount(in @count)");
+        AppendGroup(type, function, [.. captures.Keys], [query.Type + " @query", "in " + Orm + "CapturedParameter<int> @count"], captures.Values);
+        recipes.Add(node.Binding.ReplayRecipeId!);
+        return new(type, [.. captures.Keys], $"global::{node.Binding.ReplayRecipeId}({query.Replay}, in field.C{slot})");
+    }
+
     private Group EmitPagePair(ScalarExpressionPlan node, PageCountPair pair, string type, string function)
     {
         var children = node.Operands.Select(child => Emit(child, root: false)).ToArray();
