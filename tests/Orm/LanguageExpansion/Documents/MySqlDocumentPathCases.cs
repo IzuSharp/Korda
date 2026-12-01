@@ -134,9 +134,15 @@ internal static class MySqlDocumentPathCases
                 Integer(SqlTypes.NullableUInt32, 7u, 11u);
                 Integer(SqlTypes.NullableInt64, 7L, 11L);
                 Integer(SqlTypes.NullableUInt64, 7UL, 11UL);
+                foreach (string operation in new[] { "document.json-value", "document.default-on-empty", "document.default-on-error" })
+                    foreach (string target in new[] { "int8", "uint8", "int16", "uint16", "int32", "uint32", "int64", "uint64", "decimal-facets" })
+                        if (caps.Require(operation, "maria.json-value.singular-path." + target + ".outer-column-default").State != SqlCapabilityState.Emulated)
+                            throw new Exception("Missing MariaDB outer-column default " + operation + "/" + target);
                 var number = Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32);
                 var outsideColumn = Table.Define(Sql.Name("j")).Column("other", SqlTypes.NullableInt32);
                 Reject(number.DefaultOnEmpty(Sql.Value((int?)7, SqlTypes.NullableInt32)).DefaultOnError(outsideColumn),
+                    "document.maria.json-value.integer-default");
+                Reject(number.DefaultOnEmpty(Sql.Value((int?)7, SqlTypes.NullableInt32)).DefaultOnError(Sql.Coalesce(outsideColumn, outsideColumn)),
                     "document.maria.json-value.integer-default");
                 Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
                     "document.json-table-path.path-parameter");
