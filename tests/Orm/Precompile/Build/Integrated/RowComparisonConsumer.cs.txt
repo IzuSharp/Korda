@@ -522,15 +522,15 @@ internal static class RowComparisonConsumer
             if (numericLimit != long.MaxValue || !infinity || BitConverter.DoubleToInt64Bits(hexadecimal) != 0x3ff0000000000001L)
                 throw new Exception("Decimal-float narrowing, special values or binary rounding changed.");
             var numericTrace = new List<string>();
-            int ReadNumber() => original ? OriginalRows.DecfloatRuntime(DecfloatValue, DecfloatSession) : CompiledRows.DecfloatRuntime(DecfloatValue, DecfloatSession);
+            int ReadDecfloatNumber() => original ? OriginalRows.DecfloatRuntime(DecfloatValue, DecfloatSession) : CompiledRows.DecfloatRuntime(DecfloatValue, DecfloatSession);
             string numericInput = "-7.9";
             string DecfloatValue() { numericTrace.Add("value"); return numericInput; }
             OrmSession DecfloatSession() { numericTrace.Add("session"); return session; }
-            if (ReadNumber() != -7 || !numericTrace.SequenceEqual(["value", "session"]))
+            if (ReadDecfloatNumber() != -7 || !numericTrace.SequenceEqual(["value", "session"]))
                 throw new Exception("A decimal-float runtime conversion reordered or repeated its source.");
             numericTrace.Clear();
             numericInput = "invalid decimal-float";
-            try { ReadNumber(); throw new Exception("Invalid decimal-float data unexpectedly succeeded."); }
+            try { ReadDecfloatNumber(); throw new Exception("Invalid decimal-float data unexpectedly succeeded."); }
             catch (FormatException) when (numericTrace.SequenceEqual(["value"])) { }
             int arity = original ? OriginalRows.CompositeArity(session) : CompiledRows.CompositeArity(session);
             bool assignable = original ? OriginalRows.CompositeAssignable(session) : CompiledRows.CompositeAssignable(session);
