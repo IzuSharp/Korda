@@ -935,7 +935,7 @@ internal static partial class Program
         long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
         var length = Sql.Select(Sql.Literal(SqlTypes.Text.Length(19).Length()))
             .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "length")), services));
-        var scale = Sql.Select(Sql.Literal(SqlTypes.Decimal.Precision(scale: 4, precision: 10).Scale(2).Scale()))
+        var scale = Sql.Select(Sql.Literal(SqlTypes.Decimal.Precision(scale: 4, precision: 10).Scale(3).Scale(2).Scale()))
             .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "scale")), services));
         var nullable = Sql.Select(Sql.Literal(SqlTypes.NullableInt32.Nullable()))
             .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "nullable")), services));
