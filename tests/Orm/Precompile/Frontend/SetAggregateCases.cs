@@ -15,6 +15,9 @@ internal static partial class ArrayQueryCases
             "aggregate.boolean-value", "aggregate.text-value"], "SetAggregates");
         var models = new Dictionary<ArrayCase, string[]>
         {
+            [Case(() => Sql.Select(Sql.Corr(Sql.Literal(11), Sql.Two()).WithAggregateX(Sql.Literal(19)).GetAggregateX()!.AsField(SqlTypes.Int32)))] = [],
+            [Case(() => Sql.Select(Sql.RegrCount(Sql.Literal((short)5), Sql.Two()).WithAggregateY(Sql.Literal((short)-7)).GetAggregateY()!.AsField(SqlTypes.Int16)))] = [],
+            [Case(() => Sql.Select(Sql.PercentileCont(Sql.Literal(0.25)).WithAggregatePercentile(Sql.Literal(0.75)).GetAggregatePercentile()!.AsField(SqlTypes.Float64)))] = [],
             [Case(() => Sql.Select(Sql.Min(Sql.Two()).WithAggregateField(Sql.One()).GetAggregateField()!.AsField(SqlTypes.Int32)))] = ["model.e07.withAggregateField", "model.e07.getAggregateField"],
             [Case(() => Sql.Select(Sql.Mode(Sql.Two()).WithAggregateField(Sql.One()).GetAggregateField()!.AsField(SqlTypes.Int32)))] = ["model.e08.withAggregateField", "model.e08.getAggregateField"],
             [Case(() => Sql.Select(Sql.ListAgg(Sql.Literal("a")).WithAggregateField(Sql.Literal("b")).GetAggregateField()!.AsField(SqlTypes.Text)))] = ["model.e09.withAggregateField", "model.e09.getAggregateField"],
@@ -53,6 +56,8 @@ internal static partial class ArrayQueryCases
             class InvalidAggregate
             {
                 string Unmapped(OrmSession s) => Sql.Select(Sql.GroupConcat(Sql.Literal("x")).WithAggregateField(Sql.Literal("y")).GetAggregateField()!.AsField(SqlTypes.Text)).First(s);
+                int WrongAxis(OrmSession s) => Sql.Select(Sql.Min(Sql.One()).GetAggregateX()!.AsField(SqlTypes.Int32)).Single(s);
+                double Fraction(OrmSession s) => Sql.Select(Sql.PercentileCont(Sql.Literal(0.5)).WithAggregatePercentile(Sql.Literal(1.1)).GetAggregatePercentile()!.AsField(SqlTypes.Float64)).Single(s);
                 long Star(OrmSession s) => Sql.Select(Sql.CountDistinct(Sql.Asterisk())).First(s);
                 string Separator(OrmSession s) => Sql.Select(Sql.Min(Sql.One()).GetAggregateSeparator()!.AsField(SqlTypes.Text)).First(s);
                 int Changed(OrmSession s) => Sql.Select(Sql.Min(Sql.One()).WithAggregateField(Sql.Literal("text")).GetAggregateField()!.AsField(SqlTypes.Int32)).First(s);
@@ -62,6 +67,8 @@ internal static partial class ArrayQueryCases
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("InvalidAggregate.cs"));
         var catalog = MethodBindingCatalog.Core;
         string[] ordinary = [
+            Error(() => Sql.Min(Sql.One()).GetAggregateX(), "KORM-QUERY-004"),
+            Error(() => Sql.PercentileCont(Sql.Literal(0.5)).WithAggregatePercentile(Sql.Literal(1.1)), "KORM-QUERY-004"),
             Error(() => Sql.CountDistinct(Sql.Asterisk()), "KORM-QUERY-002"),
             Error(() => Sql.Min(Sql.One()).GetAggregateSeparator(), "KORM-QUERY-004"),
             Error(() => Sql.Min(Sql.One()).WithAggregateField(Sql.Literal("text")), "KORM-TYPE-003")

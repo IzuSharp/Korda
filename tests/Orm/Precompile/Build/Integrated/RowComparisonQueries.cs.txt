@@ -525,6 +525,37 @@ internal static class CompiledRows
 
     internal static int SelectedField(OrmSession session) =>
         Sql.Select(Sql.Mode(Sql.One()).WithAggregateField(Sql.Two()).GetAggregateField()!.AsField(SqlTypes.Int32)).Single(session);
+
+    internal static short PairedY(OrmSession session) =>
+        Sql.Select(Sql.RegrCount(Sql.Literal((short)5), Sql.Two()).WithAggregateY(Sql.Literal((short)-7)).GetAggregateY()!.AsField(SqlTypes.Int16)).Single(session);
+
+    internal static int PairedX(OrmSession session) =>
+        Sql.Select(Sql.Corr(Sql.Literal(11), Sql.Two()).WithAggregateX(Sql.Literal(19)).GetAggregateX()!.AsField(SqlTypes.Int32)).Single(session);
+
+    internal static double? ChangedCorrelation(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Corr(table.Column("n", SqlTypes.Int32), Sql.One())
+            .WithAggregateX(table.Column("n", SqlTypes.Int32))).From(table).Single(session);
+    }
+
+    internal static long NullRegressionCount(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.RegrCount(table.Column("n", SqlTypes.Int32), table.Column("n", SqlTypes.Int32))
+            .WithAggregateY(Sql.Literal((int?)null))).From(table).Single(session);
+    }
+
+    internal static double ReplacedFraction(OrmSession session) =>
+        Sql.Select(Sql.PercentileCont(Sql.Literal(0.25)).WithAggregatePercentile(Sql.Literal(0.75))
+            .GetAggregatePercentile()!.AsField(SqlTypes.Float64)).Single(session);
+
+    internal static double? WeightedRank(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.PercentileCont(Sql.Literal(0.25)).WithAggregatePercentile(Sql.Literal(0.75))
+            .WithinGroupOrderBy(table.Column("n", SqlTypes.Int32).Asc())).From(table).Single(session);
+    }
 #endif
 
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
