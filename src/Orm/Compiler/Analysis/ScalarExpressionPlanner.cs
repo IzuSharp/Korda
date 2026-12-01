@@ -60,8 +60,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or "atom.a04.noCondition" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
         if (id is "document.is-json" or "document.is-not-json" or "model.e13.isjson.replace-field" &&
-            call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_String }])
-            return Reject(call, "ORMPC012", "The compiled JSON test requires a proved text operand.");
+            call.TargetMethod.TypeArguments is [var documentOperand] && documentOperand.SpecialType != SpecialType.System_String && DocumentScalar.Find(documentOperand) is null)
+            return Reject(call, "ORMPC012", "The JSON test requires a proved text or document operand.");
         if (id is "atom.a04.isTrue" or "atom.a04.isFalse" &&
             (call.TargetMethod.TypeArguments is not [var truthCarrier] || ScalarValueType.Find(truthCarrier)?.Descriptor.Id.Value
                 is not ("boolean" or "int16" or "int32" or "int64" or "float64" or "decimal" or "text")))
@@ -246,6 +246,10 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, scalarType: declaration.ValueType.Descriptor).Single().CaptureOrdinal;
             return new ScalarExpressionPlan(binding, call, null, captured, [], []) { Declaration = declaration };
         }
+        if (id == "atom.a02.value" && call.TargetMethod.Parameters.Length == 1 && DocumentScalar.Find(carrier) is { } documentType)
+            return Leaf(call, binding, parentGroup, documentType);
+        if (id is "document.json-array-length" or "document.jsonb-array-length")
+            return Composite(call, binding, null, 1, false, parentGroup);
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
         if ((TemporalFieldRecipes.Function(binding).HasValue || AggregateFieldRecipes.Function(binding).HasValue ||
@@ -714,7 +718,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
     {
         var arguments = call.Arguments;
         var value = arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0);
-        if (arguments.Length is not (1 or 2) || value?.Parameter is null || ScalarValueType.Find(value.Parameter.Type) != type ||
+        if (arguments.Length is not (1 or 2) || value?.Parameter is null || (ScalarValueType.Find(value.Parameter.Type) ?? DocumentScalar.Find(value.Parameter.Type)) != type ||
             arguments.Any(a => a.Parameter?.RefKind != RefKind.None) ||
             arguments.Length == 2 && !KnownDescriptor(model, arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member))
             return Reject(call, "ORMPC012", "The built-in scalar descriptor and capture policy must be proved.");
@@ -758,7 +762,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
             return new(binding, call, constant.Value, null, [], []);
         }
-        int captured = FinishGroup(call, binding, operation, inputs, id, parentGroup).Single().CaptureOrdinal;
+        int captured = FinishGroup(call, binding, operation, inputs, id, parentGroup,
+            scalarType: DocumentScalar.IsDocument(type) ? type.Descriptor : null).Single().CaptureOrdinal;
         return new(binding, call, null, captured, degree is null ? [] : [degree], []);
     }
 
