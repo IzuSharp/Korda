@@ -268,7 +268,8 @@ internal sealed class ScalarExpressionEmitter
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
                 if (capture is int ordinal)
                 {
-                    bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method);
+                    bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
+                        node.ConstantValue is ScalarConversion { RawMember: nameof(SqlTypes.NullableText) };
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                     if ((uint)ordinal >= (uint)site.Captures.Length || site.Captures[ordinal] is not { CaptureGuard: null } slot ||
                         slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar ||
@@ -276,7 +277,8 @@ internal sealed class ScalarExpressionEmitter
                         !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Result.Slots.Any(s =>
                             s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
                         throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
-                    string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" :
+                    string descriptor = node.ConstantValue is ScalarConversion { RawMember: { } sourceMember } ? Orm + "SqlTypes." + sourceMember :
+                        method.Parameters.Any(p => p.Name == "type") ? "@type" :
                         inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
@@ -293,7 +295,10 @@ internal sealed class ScalarExpressionEmitter
                 TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
             {
                 parameters.Add(Orm + "SqlType<" + declared.Keyword + "> " + name);
-                if (node.ConstantValue is ScalarConversion conversion) replayOperands.Add(Orm + "SqlTypes." + conversion.TargetMember);
+                if (node.ConstantValue is ScalarConversion conversion)
+                {
+                    if (parameter.Name != "source") replayOperands.Add(Orm + "SqlTypes." + conversion.TargetMember);
+                }
                 else if (witness) replayOperands.Add(Orm + "SqlTypes." + declared.Member);
             }
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
@@ -330,6 +335,8 @@ internal sealed class ScalarExpressionEmitter
             "declared.condition" when recipe == "Korda.Orm.SqlFragment.AsCondition" => children[0].Replay + ".AsCondition()",
             "model.a00.field-operand.typed" when recipe == "Korda.Orm.SqlFieldOperand.AsField" =>
                 children[0].Replay + ".AsField(" + replayOperands.Single() + ")",
+            _ when node.ConstantValue is ScalarConversion { RawMember: not null } && method.Parameters.Length == 1 =>
+                "global::" + recipe + "<" + ScalarValueType.Find(method.TypeArguments[^1])!.Keyword + ">(" + replayOperands.Single() + ")",
             _ when node.ConstantValue is ScalarConversion && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "<" + string.Join(", ", method.TypeArguments.Select(t => ScalarValueType.Find(t)!.Keyword)) +
                 ">(" + string.Join(", ", replayOperands) + ")",

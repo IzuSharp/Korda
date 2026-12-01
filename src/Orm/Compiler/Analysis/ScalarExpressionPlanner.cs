@@ -123,30 +123,46 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (call.Type is not INamedTypeSymbol { TypeArguments: [var targetCarrier] } || ScalarValueType.Find(targetCarrier) is not { } target)
             return Reject(call, "ORMPC012", "This conversion requires a closed scalar result carrier.");
         var sourceArg = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
-        var field = sourceArg.Value is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } erased
+        bool raw = binding.ParameterRoles[0].Role == ArgumentRole.RuntimeValue;
+        var sourceOperation = sourceArg.Value is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } erased
             ? erased.Operand : sourceArg.Value;
-        if (field.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } || ScalarValueType.Find(carrier) is not { } source)
-            return Reject(field, "ORMPC004", "The conversion source requires a proved typed field.");
-        string member = target.Member;
-        var descriptor = call.Arguments.SingleOrDefault(a => a.Parameter!.Ordinal == 1);
-        if (target.Carrier == SpecialType.System_String && (descriptor is null ||
-            KnownDescriptor(model, descriptor.Value, nameof(SqlTypes.NullableText)))) member = nameof(SqlTypes.NullableText);
-        if (descriptor is not null && !KnownDescriptor(model, descriptor.Value, member))
-            return Reject(descriptor.Value, "ORMPC004", "The target type needs a known scalar descriptor.");
+        var carrier = raw ? sourceArg.Parameter!.Type :
+            sourceOperation.Type is INamedTypeSymbol { TypeArguments: [var inner] } ? inner : null;
+        if (carrier is null || ScalarValueType.Find(carrier) is not { } source)
+            return Reject(sourceOperation, "ORMPC004", "The conversion source requires a proved scalar carrier.");
+        var inputType = call.Arguments.SingleOrDefault(a => a.Parameter!.Name == "source");
+        var targetArg = call.Arguments.SingleOrDefault(a => a.Parameter!.Ordinal > 0 && a != inputType);
+        bool witness = targetArg is not null && binding.ParameterRoles[targetArg.Parameter!.Ordinal].Role == ArgumentRole.SqlChild;
+        string Descriptor(ScalarValueType scalar, IArgumentOperation? argument) =>
+            scalar.Carrier == SpecialType.System_String && (argument is null || KnownDescriptor(model, argument.Value, nameof(SqlTypes.NullableText)))
+                ? nameof(SqlTypes.NullableText) : scalar.Member;
+        string member = Descriptor(target, targetArg);
+        string rawMember = Descriptor(source, inputType);
+        if (targetArg is not null && !witness && !KnownDescriptor(model, targetArg.Value, member) ||
+            inputType is not null && !KnownDescriptor(model, inputType.Value, rawMember))
+            return Reject(call, "ORMPC004", "The conversion types require known scalar descriptors.");
+
         int id = nextGroup++;
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        ScalarExpressionPlan? operand = null;
+        ScalarExpressionPlan? field = null, targetField = null;
         foreach (var arg in call.Arguments)
         {
             int start = Steps.Count, group = nextGroup;
-            if (arg == sourceArg && (operand = Build(field, id)) is null) return null;
+            if (arg == sourceArg && !raw && (field = Build(sourceOperation, id)) is null) return null;
+            if (arg == targetArg && witness && (targetField = Build(arg.Value, id)) is null) return null;
             bool nested = group != nextGroup;
-            inputs.Add(Input(arg, operation, inputs.Count, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier,
-                [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
+            var kind = arg == sourceArg && raw ? EvaluationInputKind.RawValue :
+                nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;
+            inputs.Add(Input(arg, operation, inputs.Count, kind, [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
         }
-        FinishGroup(call, binding, operation, inputs, id, parentGroup);
-        return new(binding, call, new ScalarConversion(source, member), null, [operand!], []);
+        if (targetField is not null && target.Carrier == SpecialType.System_String &&
+            (ScalarValueType.UsesInferredText(targetField.Binding, targetField.Invocation.TargetMethod) ||
+             targetField.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) })) member = nameof(SqlTypes.NullableText);
+        var rawType = rawMember == nameof(SqlTypes.NullableText) ? SqlTypes.NullableText.Descriptor : source.Descriptor;
+        var captured = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: rawType);
+        return new(binding, call, new ScalarConversion(source, member, raw ? rawMember : null), null,
+            [.. new[] { field, targetField }.OfType<ScalarExpressionPlan>()], captured);
     }
 
     private ScalarExpressionPlan? Record(IInvocationOperation call, MethodBinding binding, int? parentGroup)
@@ -512,7 +528,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
     private ImmutableArray<RawOperandCapture> FinishGroup(IInvocationOperation call, MethodBinding binding,
         BoundOperation operation, ImmutableArray<EvaluationGroupInput>.Builder inputs, int group, int? parentGroup,
-        IReadOnlyList<SqlTypeDescriptor>? elementTypes = null)
+        IReadOnlyList<SqlTypeDescriptor>? elementTypes = null, SqlTypeDescriptor? scalarType = null)
     {
         // All operands have been evaluated in C# source order. The registered Fluent body
         // snapshots its raw arguments in declared parameter order, even for named calls.
@@ -529,7 +545,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
             var descriptor = Metadata(value.ParameterType, model.Compilation,
                 elementTypes is not null ? elementTypes[value.ExpandedElementIndex!.Value] :
-                ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null);
+                scalarType ?? (ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null));
             Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
                 capture, null, step, result.Count));
             result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));

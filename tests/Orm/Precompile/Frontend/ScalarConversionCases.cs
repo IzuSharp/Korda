@@ -25,6 +25,16 @@ internal static class ScalarConversionCases
         Add("Sql.Coerce(Sql.Value(3), SqlTypes.NullableInt32)", Sql.Coerce(Sql.Value(3), SqlTypes.NullableInt32));
         Add("Sql.Value(3).Nullable()", Sql.Value(3).Nullable());
         Add("Sql.Value(\"x\", SqlTypes.Text).NullableReference()", Sql.Value("x", SqlTypes.Text).NullableReference());
+        Add("Sql.Cast<int,long>(7)", Sql.Cast<int,long>(7));
+        Add("Sql.Cast(target: Sql.Value(3L), value: 7)", Sql.Cast(target: Sql.Value(3L), value: 7));
+        Add("Sql.Cast(7, SqlTypes.Int64)", Sql.Cast(7, SqlTypes.Int64));
+        Add("Sql.Cast(Sql.Value(2), Sql.Value(3L))", Sql.Cast(Sql.Value(2), Sql.Value(3L)));
+        Add("Sql.Coerce<int,int?>(7)", Sql.Coerce<int,int?>(7));
+        Add("Sql.Coerce(7L, Sql.Value(8L))", Sql.Coerce(7L, Sql.Value(8L)));
+        Add("Sql.Coerce(7, SqlTypes.NullableInt32)", Sql.Coerce(7, SqlTypes.NullableInt32));
+        Add("Sql.Coerce(Sql.Value(7), Sql.Value(8))", Sql.Coerce(Sql.Value(7), Sql.Value(8)));
+        Add("Sql.Cast(17, Sql.Value<string>(\"ignored\"))", Sql.Cast(17, Sql.Value<string>("ignored")));
+        Add("Sql.TryCast(\"42\", SqlTypes.Text, SqlTypes.NullableInt64)", Sql.TryCast("42", SqlTypes.Text, SqlTypes.NullableInt64));
         Add("Sql.TryCast(Sql.Value(\"42\"), SqlTypes.NullableInt32)", Sql.TryCast(Sql.Value("42"), SqlTypes.NullableInt32));
 
         var methods = cases.Select((test,i) => $"object Q{i}(OrmSession s) => Sql.Select({test.Source}).First(s);");

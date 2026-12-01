@@ -11,16 +11,17 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     {
         if (expression.ConstantValue is ScalarConversion conversion)
         {
-            var input = ProjectedField(expression.Operands[0], conversion.Source, null);
-            var payload = QueryProjection.Payload(input);
+            var input = conversion.RawMember is null ? ProjectedField(expression.Operands[0], conversion.Source, null) : null;
+            var descriptor = input?.TypeDescriptor ?? captures[expression.RawOperands.Single().CaptureOrdinal].Descriptor;
+            var inputNode = input is null ? Captured(expression.RawOperands.Single().CaptureOrdinal, descriptor) : QueryProjection.Payload(input).Node;
             try
             {
                 var node = expression.Binding.OperationId switch
                 {
-                    "atom.a03.cast" => SqlSemanticBuilder.ExplicitCast(payload.Node, input.TypeDescriptor, type.Descriptor),
-                    "atom.a03.tryCast" => SqlSemanticBuilder.TryCastOperand(payload.Node, input.TypeDescriptor, type.Descriptor),
-                    "atom.a03.coerce" => Sql.CoerceTo(input, payload, type).Node,
-                    _ => ExpressionOperand.WithType(type, payload).Node
+                    "atom.a03.cast" => SqlSemanticBuilder.ExplicitCast(inputNode, descriptor, type.Descriptor),
+                    "atom.a03.tryCast" => SqlSemanticBuilder.TryCastOperand(inputNode, descriptor, type.Descriptor),
+                    "atom.a03.coerce" => Sql.CoerceNode(inputNode, descriptor, type.Descriptor),
+                    _ => SqlSemanticBuilder.Nullability(inputNode, type.Descriptor, SqlSemanticBuilder.EffectiveConversion(inputNode))
                 };
                 return new(type, node, ParameterValues.Empty);
             }

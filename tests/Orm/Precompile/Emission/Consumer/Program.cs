@@ -853,6 +853,34 @@ internal static partial class Program
             throw new Exception("Scalar conversion changed the source values, descriptors or runtime replay.");
     }
 
+    private static void CheckConversionOperands(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        long cast = Sql.Select(Sql.Cast(target: Sql.Value(Read(5L, "cast-witness")), value: Read(7, "cast-value")))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long coerce = Sql.Select(Sql.Coerce(value: Read(8L, "coerce-value"), target: Sql.Value(Read(9L, "coerce-witness"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        int? lifted = Sql.Select(Sql.Coerce<int,int?>(Read(10, "implicit"))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (cast != 7 || coerce != 8 || lifted != 10 || slots != (limit == 32766 ? 0 : 5) ||
+            string.Join(",", Events) != "cast-witness,cast-value,coerce-value,coerce-witness,implicit")
+            throw new Exception("Cast source capture or unused type-witness evaluation changed.");
+        Events.Clear();
+        try
+        {
+            _ = Sql.Select(Sql.Cast(target: Sql.Value(FailWitness()), value: Read(0, "unreached")))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("The type witness must throw before the raw input runs.");
+        }
+        catch (ArithmeticException) when (string.Join(",", Events) == "witness") { }
+        static long FailWitness()
+        {
+            Events.Add("witness");
+            throw new ArithmeticException();
+        }
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -887,6 +915,7 @@ internal static partial class Program
             CheckConditionMap(connection, services, limit);
             CheckRecordPredicate(connection, services, limit);
             CheckScalarConversions(connection, services, limit);
+            CheckConversionOperands(connection, services, limit);
             CheckAppendedConditions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
