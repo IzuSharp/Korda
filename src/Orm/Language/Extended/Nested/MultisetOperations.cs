@@ -71,7 +71,7 @@ internal static partial class SqlSemanticBuilder
     {
         var sort = source switch
         {
-            SelectNode select => select.OrderBy,
+            SelectNode select => ResolvePositions(select).OrderBy,
             SetNode set => set.OrderBy,
             _ => throw new KordaOrmException("KORM-NESTED-004", "Multiset", "Unsupported nested query shape.")
         };
