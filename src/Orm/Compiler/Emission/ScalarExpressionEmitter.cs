@@ -98,6 +98,13 @@ internal sealed class ScalarExpressionEmitter
         return emitter;
     }
 
+    private static string ReplayLiteral(object? value, ScalarValueType type)
+    {
+        string operand = value is null ? "null" : LiteralOperand(value);
+        if (type.Descriptor.Nullability == SqlNullability.Nullable) operand = "(" + type.Keyword + ")" + operand;
+        return Orm + "Sql.Literal(" + operand + ")";
+    }
+
     private static string LiteralOperand(object value) => value switch
     {
         sbyte integer => "(sbyte)" + integer.ToString(CultureInfo.InvariantCulture),
@@ -111,6 +118,8 @@ internal sealed class ScalarExpressionEmitter
         string text => Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(text, quote: true),
         double number => FormattableString.Invariant($"global::System.BitConverter.Int64BitsToDouble(unchecked((long)0x{BitConverter.DoubleToInt64Bits(number):X16}UL))"),
         decimal exact => DecimalOperand(exact),
+        System.Numerics.BigInteger integer => "new global::System.Numerics.BigInteger(global::System.Convert.FromBase64String(\"" +
+            Convert.ToBase64String(integer.ToByteArray()) + "\"))",
         _ => throw RewriteVerifier.Invalid("Unknown structural literal carrier.")
     };
 
@@ -155,7 +164,7 @@ internal sealed class ScalarExpressionEmitter
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (ScalarValueType.Find(parameter.Type.SpecialType) is { } scalar)
+            if (ScalarValueType.Find(parameter.Type) is { } scalar)
             {
                 parameters.Add(scalar.Keyword + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
@@ -164,7 +173,7 @@ internal sealed class ScalarExpressionEmitter
                     bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method);
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                     if ((uint)ordinal >= (uint)site.Captures.Length || site.Captures[ordinal] is not { CaptureGuard: null } slot ||
-                        slot.ParameterOrdinal != i || slot.ValueType.SpecialType != scalar.Carrier ||
+                        slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar ||
                         slot.Descriptor != expectedDescriptor || slot.Operation.SourceSpan != syntax.Span || slot.Ordinal != ordinal ||
                         !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Result.Slots.Any(s =>
                             s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
@@ -192,7 +201,7 @@ internal sealed class ScalarExpressionEmitter
                 replayOperands.Add(nested.Replay);
             }
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
-                TypeArguments: [var carrier] } && ScalarValueType.Find(carrier.SpecialType) is { } declared)
+                TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
                 parameters.Add(Orm + "SqlType<" + declared.Keyword + "> " + name);
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
         }
@@ -203,9 +212,10 @@ internal sealed class ScalarExpressionEmitter
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredText(node.Binding, method) &&
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
                 Orm + "Sql.Literal<string>(" + (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",
-            "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && node.ConstantValue is { } literal &&
-                Equals(call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value.ConstantValue.Value, literal) =>
-                Orm + "Sql.Literal(" + LiteralOperand(literal) + ")",
+            "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" &&
+                ScalarLiteralConstant.Read(call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value, site.Site.MaxSqlBytes, out _) is { HasValue: true } constant &&
+                Equals(constant.Value, node.ConstantValue) =>
+                ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
             "row.constructor" when method.Name == nameof(Sql.RowValues) && recipe == "Korda.Orm.Sql.Row" &&

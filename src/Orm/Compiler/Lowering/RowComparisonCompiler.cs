@@ -9,7 +9,8 @@ internal static class FixedRowComparison
 
     internal static bool Supports(MethodBinding binding, IMethodSymbol method)
     {
-        if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty || method.TypeArguments.Any(t => ScalarValueType.Find(t.SpecialType) is null)) return false;
+        if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty ||
+            method.TypeArguments.Any(t => t.SpecialType == SpecialType.None || ScalarValueType.Find(t) is null)) return false;
         if (binding.OperationId == "row.constructor" && method.Name == nameof(Sql.RowValues))
             return method.Parameters.Length == method.Arity && method.Parameters.Select(p => p.Type)
                 .SequenceEqual(method.TypeArguments, SymbolEqualityComparer.Default);
