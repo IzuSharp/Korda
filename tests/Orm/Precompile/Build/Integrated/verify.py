@@ -141,8 +141,7 @@ def verify(root):
         assert len(ddl) == 3 and all(site["templates"] and site["replay"] for site in ddl)
         assert {operation for site in ddl for operation in site["bindingIds"] if operation.startswith("execution.")} == {
             "execution.execute", "execution.execute-async"}
-        compiled = [site for site in compiled if site not in ddl]
-        assert len(compiled) == 10, [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
+        assert len(compiled) == 10 + len(ddl), [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
         assert any({"scalar.substring", "scalar.lower", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert any({"scalar.abs", "atom.a02.value", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert all(site["templates"] and site["replay"] for site in compiled)
