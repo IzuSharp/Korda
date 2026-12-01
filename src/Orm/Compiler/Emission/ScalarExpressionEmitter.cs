@@ -30,7 +30,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate or ScalarConversion or ScalarCastModel or ScalarPattern || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is RecordPredicate or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -276,7 +276,7 @@ internal sealed class ScalarExpressionEmitter
                 if (capture is int ordinal)
                 {
                     bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
-                        node.ConstantValue is ScalarConversion { RawMember: nameof(SqlTypes.NullableText) } or ScalarPattern { RawTypeMember: nameof(SqlTypes.NullableText) };
+                        node.ConstantValue is ScalarConversion { RawMember: nameof(SqlTypes.NullableText) } or ScalarPattern { RawTypeMember: nameof(SqlTypes.NullableText) } or ScalarConditional { RawMember: nameof(SqlTypes.NullableText) };
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                     if ((uint)ordinal >= (uint)site.Captures.Length || site.Captures[ordinal] is not { CaptureGuard: null } slot ||
                         slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar ||
@@ -343,6 +343,8 @@ internal sealed class ScalarExpressionEmitter
             "declared.condition" when recipe == "Korda.Orm.SqlFragment.AsCondition" => children[0].Replay + ".AsCondition()",
             "model.a00.field-operand.typed" when recipe == "Korda.Orm.SqlFieldOperand.AsField" =>
                 children[0].Replay + ".AsField(" + replayOperands.Single() + ")",
+            _ when node.ConstantValue is ScalarConditional && node.Binding.OperationId == "atom.a07.nullIf" =>
+                Orm + "FieldOperations." + method.Name + "(" + string.Join(", ", replayOperands) + ")",
             _ when node.ConstantValue is ScalarConversion { RawMember: not null } && method.Parameters.Length == 1 =>
                 "global::" + recipe + "<" + ScalarValueType.Find(method.TypeArguments[^1])!.Keyword + ">(" + replayOperands.Single() + ")",
             _ when node.ConstantValue is ScalarConversion or ScalarCastModel && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>

@@ -9,6 +9,8 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 {
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (expression.ConstantValue is ScalarConditional conditional)
+            return new(type, Conditional(expression, conditional, type.Descriptor), ParameterValues.Empty);
         if (expression.ConstantValue is ScalarCastModel cast)
         {
             var original = QueryProjection.Payload(ProjectedField(expression.Operands[0], cast.Receiver, null));
@@ -85,14 +87,14 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     }
 
     internal static SqlType<string> TextType(ScalarExpressionPlan expression) =>
-        expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } ||
+        expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConditional { ResultMember: nameof(SqlTypes.NullableText) } ||
         ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
     internal Field<string> Text(ScalarExpressionPlan expression) => new(TextType(expression), TextNode(expression), ParameterValues.Empty);
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
-        if (expression.ConstantValue is ScalarConversion or ScalarCastModel) return Leaf(expression, TextType(expression)).Node;
+        if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional) return Leaf(expression, TextType(expression)).Node;
         if (expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Text).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
@@ -360,6 +362,49 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         };
     }
 
+    private SqlNode Conditional(ScalarExpressionPlan expression, ScalarConditional conditional, SqlTypeDescriptor resultType)
+    {
+        string? op = expression.Binding.OperationId;
+        int child = 0;
+        SqlNode? test = null;
+        if (op is "atom.a07.if" or "atom.a07.iif") test = Predicate(expression.Operands[child++]).Node;
+        if (op == "atom.a07.nvl2")
+        {
+            var tested = expression.Operands[child++];
+            var value = ProjectedField(tested, FieldCarrier(tested)!, null);
+            test = SqlSemanticBuilder.NullTest(QueryProjection.Payload(value).Node, true);
+        }
+        (SqlNode Node, SqlTypeDescriptor Type) Field(int index)
+        {
+            var raw = expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == index);
+            if (raw is not null)
+            {
+                var descriptor = captures[raw.CaptureOrdinal].Descriptor;
+                return (Captured(raw.CaptureOrdinal, descriptor), descriptor);
+            }
+            var operand = expression.Operands[child++];
+            var field = ProjectedField(operand, FieldCarrier(operand)!, null);
+            return (QueryProjection.Payload(field).Node, field.TypeDescriptor);
+        }
+        int first = test is null ? 0 : 1;
+        var a = Field(first);
+        var b = Field(first + 1);
+        try
+        {
+            if (test is not null)
+            {
+                var start = SqlSemanticBuilder.Case(CaseKind.Searched, null, [], null, a.Type, null);
+                var when = SqlSemanticBuilder.CaseWhen(start, test, a.Node, a.Type);
+                return SqlSemanticBuilder.CaseElse(when, b.Node, b.Type);
+            }
+            if (op == "atom.a07.nullIf")
+                return SqlSemanticBuilder.NullFunction(FunctionId.NullIf, a.Node, a.Type, b.Node, b.Type, resultType);
+            SqlSemanticBuilder.CheckCoalesceOperand(a.Node, a.Type, b.Node, b.Type);
+            return SqlSemanticBuilder.Function(FunctionId.Coalesce, [a.Node, b.Node], resultType, SqlSemanticBuilder.EffectiveConversion(a.Node), false);
+        }
+        catch (KordaOrmException error) { throw new ScalarValidationException(expression.Invocation, error); }
+    }
+
     private Condition Pattern(ScalarExpressionPlan expression, ScalarPattern pattern)
     {
         var operands = expression.Operands;
@@ -439,7 +484,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
-        if (expression.ConstantValue is ScalarConversion or ScalarCastModel || expression.Binding.OperationId == "model.a00.field-operand.typed")
+        if (expression.ConstantValue is ScalarConversion or ScalarCastModel or ScalarConditional || expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Int32).Node;
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);

@@ -71,6 +71,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
         if (id?.StartsWith("model.a03.castmodel.", StringComparison.Ordinal) == true) return CastModel(call, binding, parentGroup);
+        if (ScalarConditional.Matches(id)) return Conditional(call, binding, parentGroup);
         if (ScalarPattern.Matches(binding)) return Pattern(call, binding, parentGroup);
         if (ScalarConversion.IsOperation(id)) return Conversion(call, binding, parentGroup);
         if (id == "model.a04.sql.condition") return Record(call, binding, parentGroup);
@@ -118,6 +119,64 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (IntegerFieldRecipe.TryGet(binding, out var recipe))
             return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
+    }
+
+    private ScalarExpressionPlan? Conditional(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        if (call.Type is not INamedTypeSymbol { TypeArguments: [var row] } || ScalarValueType.Find(row) is not { } result ||
+            ScalarValueType.Find(call.TargetMethod.TypeArguments[^1]) is not { } inputType)
+            return Reject(call, "ORMPC012", "The conditional function requires closed scalar carriers.");
+        bool hasTest = ScalarConditional.HasTest(binding.OperationId);
+        if (binding.OperationId == "atom.a07.nvl2" && ScalarValueType.Find(call.TargetMethod.TypeArguments[0]) is null)
+            return Reject(call, "ORMPC012", "The tested field has no proved scalar carrier.");
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        var children = new ScalarExpressionPlan?[call.Arguments.Length];
+        SqlTypeDescriptor? declared = null;
+        foreach (var argument in call.Arguments)
+        {
+            int ordinal = argument.Parameter!.Ordinal, start = Steps.Count, nested = nextGroup;
+            var kind = EvaluationInputKind.Barrier;
+            switch (binding.ParameterRoles[ordinal].Role)
+            {
+                case ArgumentRole.RuntimeValue:
+                    if (ScalarValueType.Find(argument.Parameter.Type) is null)
+                        return Reject(argument.Value, "ORMPC012", "The captured conditional operand has no proved scalar carrier.");
+                    kind = EvaluationInputKind.RawValue;
+                    break;
+                case ArgumentRole.SqlTypeReference:
+                    if (KnownDescriptor(model, argument.Value, inputType.Member)) declared = inputType.Descriptor;
+                    else if (inputType.Carrier == SpecialType.System_String && KnownDescriptor(model, argument.Value, nameof(SqlTypes.NullableText)))
+                        declared = SqlTypes.NullableText.Descriptor;
+                    else return Reject(argument.Value, "ORMPC004", "The conditional branch descriptor must be known.");
+                    break;
+                default:
+                    if ((children[ordinal] = Build(argument.Value, id)) is null) return null;
+                    if (nested != nextGroup) kind = EvaluationInputKind.NestedResult;
+                    break;
+            }
+            inputs.Add(Input(argument, operation, inputs.Count, kind, [.. Enumerable.Range(start, Steps.Count - start)],
+                kind == EvaluationInputKind.NestedResult ? nested : null));
+        }
+        int first = hasTest ? 1 : 0;
+        var branch = children[first] ?? children[first + 1];
+        var rawArg = call.Arguments.FirstOrDefault(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.RuntimeValue);
+        var rawCarrier = rawArg is null ? inputType : ScalarValueType.Find(rawArg.Parameter!.Type)!;
+        var rawType = declared ?? (rawCarrier.Carrier == SpecialType.System_String
+            ? branch is null ? SqlTypes.NullableText.Descriptor : ScalarFieldCompiler.TextType(branch).Descriptor
+            : rawCarrier.Descriptor);
+        var raw = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: rawType);
+        var resultMember = result.Member;
+        if (result.Carrier == SpecialType.System_String)
+        {
+            var a = children[first] is { } left ? ScalarFieldCompiler.TextType(left).Descriptor : rawType;
+            var b = children[first + 1] is { } right ? ScalarFieldCompiler.TextType(right).Descriptor : rawType;
+            if (binding.OperationId == "atom.a07.nullIf" || a.Nullability == SqlNullability.Nullable &&
+                (hasTest || b.Nullability == SqlNullability.Nullable)) resultMember = nameof(SqlTypes.NullableText);
+        }
+        string rawMember = rawType == SqlTypes.NullableText.Descriptor ? nameof(SqlTypes.NullableText) : rawCarrier.Member;
+        return new(binding, call, new ScalarConditional(resultMember, rawMember), null, [.. children.OfType<ScalarExpressionPlan>()], raw);
     }
 
     private ScalarExpressionPlan? Pattern(IInvocationOperation call, MethodBinding binding, int? parentGroup)

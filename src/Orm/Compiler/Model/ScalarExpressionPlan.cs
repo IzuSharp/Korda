@@ -27,6 +27,13 @@ internal sealed record ScalarConversion(ScalarValueType Source, string TargetMem
         "model.a03.field.nullable" or "model.a03.field.nullablereference";
 }
 
+internal sealed record ScalarConditional(string ResultMember, string RawMember)
+{
+    internal static bool Matches(string? id) => id is "atom.a07.if" or "atom.a07.iif" or "atom.a07.nvl2" or
+        "atom.a07.nvl" or "atom.a07.ifNull" or "atom.a07.isNull" or "atom.a07.nullIf";
+    internal static bool HasTest(string? id) => id is "atom.a07.if" or "atom.a07.iif" or "atom.a07.nvl2";
+}
+
 internal sealed record ScalarPattern(char? Escape, string? RawTypeMember)
 {
     internal static bool Matches(MethodBinding binding) => binding.OperationId?.StartsWith("atom.a06.", StringComparison.Ordinal) == true &&

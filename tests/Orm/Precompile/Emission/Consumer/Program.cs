@@ -881,6 +881,24 @@ internal static partial class Program
         }
     }
 
+    private static void CheckConditionalFunctions(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var choice = Sql.Select(Sql.If(ifFalse: Read(5, "else"), ifTrue: Sql.Value(Read(7, "then")), condition: Sql.Unknown()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var present = Sql.Select(Sql.Nvl2(ifNull: Read(6, "missing"), value: Sql.Value(Read((int?)null, "subject")),
+            ifPresent: Sql.Value(Read(8, "present")))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var coalesced = Sql.Select(Sql.IsNull(type: SqlTypes.NullableInt32, fallback: Read((int?)9, "second"), value: Read((int?)null, "first")))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var equal = Sql.Select(Sql.NullIf(Read(3, "compare"), Sql.Value(Read(3, "other"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (choice != 5 || present != 6 || coalesced != 9 || equal is not null || slots != (limit == 32766 ? 0 : 9) ||
+            string.Join(",", Events) != "else,then,missing,subject,present,second,first,compare,other")
+            throw new Exception("Conditional or null-function capture changed the branch value, null result or source ordering.");
+    }
+
     private static void CheckTextPatterns(SqliteConnection db, SqliteServices services, int limit)
     {
         Events.Clear();
@@ -971,6 +989,7 @@ internal static partial class Program
             CheckRecordPredicate(connection, services, limit);
             CheckScalarConversions(connection, services, limit);
             CheckConversionOperands(connection, services, limit);
+            CheckConditionalFunctions(connection, services, limit);
             CheckTextPatterns(connection, services, limit);
             CheckCastModel(connection, services, limit);
             CheckConvertedRecord(connection, services, limit);
