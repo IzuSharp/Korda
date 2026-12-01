@@ -1,0 +1,61 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal sealed partial class StructuralSqlOperand
+{
+    private bool TryReadJsonQuery(IOperation input, out object? result)
+    {
+        result = null;
+        if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding ||
+            binding.ResultRuleId != "document.closed-query" || binding.ReplayRecipeId != binding.SemanticRecipeId ||
+            binding.ReplayRecipeId != $"Korda.Orm.{call.TargetMethod.ContainingType.MetadataName}.{call.TargetMethod.Name}") return false;
+        var args = new object?[call.TargetMethod.Parameters.Length];
+        foreach (var argument in call.Arguments)
+            args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
+        result = (call.TargetMethod.Name, args) switch
+        {
+            (nameof(Sql.JsonQuery), [Field<JsonText> value, Field<string> path]) => Sql.JsonQuery(value, path),
+            (nameof(Sql.JsonQuery), [Field<JsonText?> value, Field<string> path]) => Sql.JsonQuery(value, path),
+            (nameof(Sql.JsonbQuery), [Field<JsonbText> value, Field<string> path]) => Sql.JsonbQuery(value, path),
+            (nameof(Sql.JsonbQuery), [Field<JsonbText?> value, Field<string> path]) => Sql.JsonbQuery(value, path),
+            (_, [IField model, ..]) => StructuralFieldDispatch.Visit(model, new JsonQueryModel(call.TargetMethod.Name, args, input), input),
+            _ => throw new Unproved(input, "ORMPC004", "The JSON query requires closed document and path fields.")
+        };
+        if (!binding.ReceiverOperations.IsEmpty && args[0] is IField receiver)
+        {
+            var family = QueryProjection.Payload(receiver).Node switch
+            {
+                JsonConstructionNode { Operation: FunctionId.JsonQuery } => "json",
+                JsonConstructionNode { Operation: FunctionId.JsonbQuery } => "jsonb",
+                _ => throw new Unproved(input, "ORMPC004", "A wrapper requires a proved JSON query expression.")
+            };
+            RecordReceiverOperation(binding, input, family);
+        }
+        IncludesStructuralQuery = true;
+        recipes.Add(binding.ReplayRecipeId);
+        return true;
+    }
+
+    private sealed record JsonQueryModel(string Name, object?[] Arguments, IOperation At) : IStructuralFieldOperation
+    {
+        public object? Run<T>(Field<T> model) => Name switch
+        {
+            nameof(Sql.WithoutWrapper) => model.WithoutWrapper(),
+            nameof(Sql.WithConditionalWrapper) => model.WithConditionalWrapper(),
+            nameof(Sql.WithUnconditionalWrapper) => model.WithUnconditionalWrapper(),
+            nameof(JsonModelOperations.GetJsonQueryJson) => model.GetJsonQueryJson(),
+            nameof(JsonModelOperations.GetJsonQueryPath) => model.GetJsonQueryPath(),
+            nameof(JsonModelOperations.WithJsonQueryJson) or nameof(JsonModelOperations.WithJsonQueryPath) =>
+                StructuralFieldDispatch.Visit(Arguments[1], new QueryReplacement<T>(Name, model), At),
+            _ => throw new Unproved(At, "ORMPC004", "Unknown JSON query model operation.")
+        };
+    }
+
+    private sealed record QueryReplacement<T>(string Name, Field<T> Source) : IStructuralFieldOperation
+    {
+        public object Run<TValue>(Field<TValue> field) => Name == nameof(JsonModelOperations.WithJsonQueryJson)
+            ? Source.WithJsonQueryJson(field) : Source.WithJsonQueryPath(field);
+    }
+}

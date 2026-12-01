@@ -13,6 +13,7 @@ internal static partial class ArrayQueryCases
     {
         ConstructorBoundaries(basis, profiles);
         DocumentReceiverKinds(basis, profiles);
+        VerifyCases(basis, profiles, JsonQueryExamples(), ["document.closed-query"], "JsonQueries");
         VerifyCases(basis, profiles, DocumentConstructors(), ["document.closed-constructor"], "JsonConstructors");
     }
 
@@ -29,12 +30,16 @@ internal static partial class ArrayQueryCases
                     Sql.Select(Sql.JsonArray(read())).First(session);
                 object UnknownEntries(OrmSession session, Func<SqlJsonEntry[]> read) =>
                     Sql.Select(Sql.JsonObject(read())).First(session);
+                object UnknownPath(OrmSession session, Func<Field<string>> read) =>
+                    Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One()), read())).First(session);
                 object MissingName(OrmSession session) =>
                     Sql.Select(Sql.JsonObject(new IField[] { Sql.One() })).First(session);
                 object WrongQueryCarrier(OrmSession session) =>
                     Sql.Select(Sql.JsonObject(Sql.Literal("key"), Sql.Select(Sql.One()), SqlTypes.Int32)).First(session);
                 object WrongModel(OrmSession session) =>
                     Sql.Select(Sql.Literal(Sql.One().GetJsonObjectEntries().Length)).First(session);
+                object WrongWrapper(OrmSession session) =>
+                    Sql.Select(Sql.JsonArray(Sql.One()).WithConditionalWrapper()).First(session);
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -45,11 +50,12 @@ internal static partial class ArrayQueryCases
             var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
                 Convert.ToHexStringLower(text.GetChecksum().AsSpan()), policy, profiles, catalog.Bindings, catalog.Matches, default);
             if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code)
-                .SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008"]))
+                .SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"]))
                 throw new InvalidDataException("Unproved and invalid SQL/JSON constructors changed diagnostics: " + string.Join(", ", sites.Select(s => s.Diagnostic)));
             var failures = new Action[] { () => Sql.JsonObject(new IField[] { Sql.One() }),
-                () => Sql.JsonObject(Sql.Literal("key"), Sql.Select(Sql.One()), SqlTypes.Int32), () => Sql.One().GetJsonObjectEntries() };
-            foreach (var (site, ordinary) in sites.Skip(2).Zip(failures))
+                () => Sql.JsonObject(Sql.Literal("key"), Sql.Select(Sql.One()), SqlTypes.Int32), () => Sql.One().GetJsonObjectEntries(),
+                () => Sql.JsonArray(Sql.One()).WithConditionalWrapper() };
+            foreach (var (site, ordinary) in sites.Skip(3).Zip(failures))
             {
                 try { ordinary(); throw new InvalidDataException("A malformed SQL/JSON constructor was accepted."); }
                 catch (KordaOrmException error) when (error.Message == site.Diagnostic!.Message) { }
@@ -59,22 +65,27 @@ internal static partial class ArrayQueryCases
 
     private static void DocumentReceiverKinds(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
-        var sources = new (string Query, string Kind, bool Base)[]
+        var sources = new (string Query, string Kind, bool Base, bool NullOption)[]
         {
-            ("Sql.JsonArray(Sql.One())", "jsonarray", true),
-            ("Sql.JsonArray(Sql.Select(Sql.One()))", "jsonarrayquery", true),
-            ("Sql.JsonObject(Sql.Literal(\"k\"), Sql.One())", "jsonobject", true),
-            ("Sql.JsonArrayAgg(Sql.One())", "jsonarrayagg", false),
-            ("Sql.JsonObjectAgg(Sql.Literal(\"k\"), Sql.One())", "jsonobjectagg", false)
+            ("Sql.JsonArray(Sql.One())", "jsonarray", true, true),
+            ("Sql.JsonArray(Sql.Select(Sql.One()))", "jsonarrayquery", true, true),
+            ("Sql.JsonObject(Sql.Literal(\"k\"), Sql.One())", "jsonobject", true, true),
+            ("Sql.JsonArrayAgg(Sql.One())", "jsonarrayagg", false, true),
+            ("Sql.JsonObjectAgg(Sql.Literal(\"k\"), Sql.One())", "jsonobjectagg", false, true),
+            ("Sql.JsonQuery(Sql.JsonArray(Sql.One()), Sql.Literal(\"$\"))", "jsonquery", true, false)
         };
         var expected = new List<string[]>();
         var bodies = new List<string>();
-        foreach (var (document, kind, hasBase) in sources)
+        foreach (var (document, kind, hasBase, hasNullOption) in sources)
         {
-            bodies.Add($"object N{bodies.Count}(OrmSession s) => Sql.Select(Sql.Literal((int){document}.WithJsonNullOption(JsonNullOption.Null).GetJsonNullOption())).First(s);");
-            expected.Add([$"model.e13.{kind}.replace-onnull", $"model.e13.{kind}.read-onnull"]);
+            if (hasNullOption)
+            {
+                bodies.Add($"object N{bodies.Count}(OrmSession s) => Sql.Select(Sql.Literal((int){document}.WithJsonNullOption(JsonNullOption.Null).GetJsonNullOption())).First(s);");
+                expected.Add([$"model.e13.{kind}.replace-onnull", $"model.e13.{kind}.read-onnull"]);
+            }
             if (!hasBase) continue;
-            bodies.Add($"object B{bodies.Count}(OrmSession s) => Sql.Select(Sql.Literal({document}.WithJsonBaseType(Sql.GetDataType<JsonText>()).GetJsonBaseType().Id.Value)).First(s);");
+            string type = hasNullOption ? "JsonText" : "JsonText?";
+            bodies.Add($"object B{bodies.Count}(OrmSession s) => Sql.Select(Sql.Literal({document}.WithJsonBaseType(Sql.GetDataType<{type}>()).GetJsonBaseType().Id.Value)).First(s);");
             expected.Add([$"model.e13.{kind}.replace-type", $"model.e13.{kind}.read-type"]);
         }
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" + string.Join("\n", bodies) + "}",
@@ -89,6 +100,26 @@ internal static partial class ArrayQueryCases
             if (site.Plan?.StructuralQuery?.ReceiverOperations.Values.ToHashSet().SetEquals(operations) != true)
                 throw new InvalidDataException($"Unresolved JSON model receiver {string.Join(", ", operations)}: {site.Diagnostic}");
     }
+
+    private static IEnumerable<ArrayCase> JsonQueryExamples() =>
+    [
+        Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")))),
+        Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")), Sql.Literal("$")))),
+        Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithoutWrapper())),
+        Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithConditionalWrapper())),
+        Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithUnconditionalWrapper())),
+        Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithJsonQueryJson(Sql.JsonArray(Sql.One())).GetJsonQueryJson().AsField(Sql.GetDataType<JsonText>()))),
+        Case(() => Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithJsonQueryPath(Sql.Literal("$[1]")).GetJsonQueryPath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.Literal(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithJsonBaseType(Sql.GetDataType<JsonText?>()).GetJsonBaseType().Id.Value))),
+        Case(() => Sql.Select(Sql.JsonbQuery(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Literal("$")))),
+        Case(() => Sql.Select(Sql.JsonbQuery(Sql.JsonbQuery(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Literal("$")), Sql.Literal("$")))),
+        Case(() => Sql.Select(Sql.JsonbQuery(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithoutWrapper())),
+        Case(() => Sql.Select(Sql.JsonbQuery(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithConditionalWrapper())),
+        Case(() => Sql.Select(Sql.JsonbQuery(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithUnconditionalWrapper())),
+        Case(() => Sql.Select(Sql.JsonbQuery(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithJsonQueryJson(Sql.JsonbArray(Sql.One())).GetJsonQueryJson().AsField(Sql.GetDataType<JsonbText>()))),
+        Case(() => Sql.Select(Sql.JsonbQuery(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithJsonQueryPath(Sql.Literal("$[1]")).GetJsonQueryPath().AsField(SqlTypes.Text))),
+        Case(() => Sql.Select(Sql.Literal(Sql.JsonbQuery(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithJsonBaseType(Sql.GetDataType<JsonbText?>()).GetJsonBaseType().Id.Value))),
+    ];
 
     private static IEnumerable<ArrayCase> DocumentConstructors() =>
     [

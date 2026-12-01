@@ -128,8 +128,8 @@ internal static class StructuralDocumentConstructor
 
     private static object? FromQuery(Query<object> query, string name, object? key, SqlTypeDescriptor? type, IOperation at)
     {
-        if (query.Projection.Fields is not [var field])
-            throw new KordaOrmException("KORM-QUERY-002", "Scalar", "A scalar subquery requires one scalar field of the query's carrier type.");
+        // Each accepting overload checks ScalarField before constructing a document or entry.
+        if (query.Projection.Fields is not [var field]) return Sql.JsonArray(query);
         return StructuralFieldDispatch.Visit(field, new QueryConstructor(query, name, key, type, at), at);
     }
 

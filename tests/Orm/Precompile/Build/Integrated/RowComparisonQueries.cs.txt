@@ -223,6 +223,26 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static JsonText? ClosedJsonQuery(OrmSession session) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$"))).First(session);
+
+    internal static JsonText? ClosedJsonWrapper(OrmSession session) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$"))
+            .WithUnconditionalWrapper()).First(session);
+
+    internal static string ClosedJsonQueryPath(OrmSession session) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$"))
+            .WithJsonQueryPath(Sql.Literal("$[1]")).GetJsonQueryPath().AsField(SqlTypes.Text)).First(session);
+
+    internal static string ClosedJsonQueryType(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.JsonQuery(Sql.JsonArray(Sql.One()), Sql.Literal("$"))
+            .WithJsonBaseType(Sql.GetDataType<JsonText?>()).GetJsonBaseType().Id.Value)).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static JsonbText? ClosedBinaryQuery(OrmSession session) =>
+        Sql.Select(Sql.JsonbQuery(Sql.JsonbArray(Sql.One(), Sql.Two()), Sql.Literal("$")).WithoutWrapper()).First(session);
+#endif
+
     internal static JsonText ClosedJsonArray(OrmSession session) =>
         Sql.Select(Sql.JsonArray(Sql.One(), Sql.Literal("green"), Sql.Literal((int?)null)).NullOnNull()).First(session);
 

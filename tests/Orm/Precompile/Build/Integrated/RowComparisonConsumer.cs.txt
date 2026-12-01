@@ -208,6 +208,28 @@ internal static class RowComparisonConsumer
                 catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
                 if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
             }
+            JsonText? selectedDocument = original ? OriginalRows.ClosedJsonQuery(session) : CompiledRows.ClosedJsonQuery(session);
+            JsonText? wrappedDocument = original ? OriginalRows.ClosedJsonWrapper(session) : CompiledRows.ClosedJsonWrapper(session);
+            using (var selected = System.Text.Json.JsonDocument.Parse(selectedDocument!.Value.JsonData()))
+            using (var wrapped = System.Text.Json.JsonDocument.Parse(wrappedDocument!.Value.JsonData()))
+            {
+                if (selected.RootElement.GetArrayLength() != 2 || selected.RootElement[1].GetInt32() != 2 ||
+                    wrapped.RootElement.GetArrayLength() != 1 || wrapped.RootElement[0].GetArrayLength() != 2 ||
+                    wrapped.RootElement[0][0].GetInt32() != 1) throw new Exception("SQL/JSON query lost its path or wrapper.");
+            }
+            string replacedPath = original ? OriginalRows.ClosedJsonQueryPath(session) : CompiledRows.ClosedJsonQueryPath(session);
+            string queryTypeId = original ? OriginalRows.ClosedJsonQueryType(session) : CompiledRows.ClosedJsonQueryType(session);
+            if (replacedPath != "$[1]" || queryTypeId != "json") throw new Exception("The JSON query model changed its path or declared base type.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            try
+            {
+                var binaryQuery = original ? OriginalRows.ClosedBinaryQuery(session) : CompiledRows.ClosedBinaryQuery(session);
+                using var doc = System.Text.Json.JsonDocument.Parse(binaryQuery!.Value.JsonData());
+                if (db.GetType().Namespace != "Npgsql" || doc.RootElement.GetArrayLength() != 2 ||
+                    doc.RootElement[1].GetInt32() != 2) throw new Exception("Unexpected PostgreSQL JSONB query result.");
+            }
+            catch (KordaOrmException error) when (db.GetType().Namespace != "Npgsql" && error.Code == "KORM-DIALECT-001" && error.Operation == "jsonb.type") { }
+#endif
             var jsonList = original ? OriginalRows.ClosedJsonArray(session) : CompiledRows.ClosedJsonArray(session);
             using (var result = System.Text.Json.JsonDocument.Parse(jsonList.JsonData()))
             {

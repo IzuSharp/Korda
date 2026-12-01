@@ -142,6 +142,11 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonS
 accessRow.AsObject().Remove("ReceiverOperations");
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonString())), "missing JSON operand receiver routes");
 
+var wrapper = rows.Single(r => (string?)r!["MethodName"] == "WithConditionalWrapper")!.DeepClone();
+var wrapperTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(wrapper) };
+wrapper["ReceiverOperations"]![1]!["AvailabilityId"] = "document.json-query";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrapperTable.ToJsonString())), "A JSONB wrapper must select its own query availability");
+
 var jsonNull = rows.Single(row => (string?)row!["MethodName"] == "WithJsonNullOption")!.DeepClone();
 var jsonNullTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonNull) };
 jsonNull["ReceiverOperations"]!.AsArray().RemoveAt(2);

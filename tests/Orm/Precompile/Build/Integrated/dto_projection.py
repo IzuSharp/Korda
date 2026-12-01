@@ -41,6 +41,11 @@ def verify_published(app, env):
     assert selected == {"model.e13.jsongetattributeastext.replace-attribute", "model.e13.jsonbgetelementastext.replace-index",
                         "model.e13.jsonbgetelementastext.read-index"}
     sites = [s for s in sites if s not in document_access]
+    document_queries = [s for s in sites if "document.json-query" in s["bindingIds"]]
+    assert len(document_queries) == 4 and all(len(s["templates"]) == 1 for s in document_queries)
+    assert any({"model.e13.jsonquery.read-type", "model.e13.jsonquery.replace-type"} <= set(s["bindingIds"]) for s in document_queries)
+    assert any({"model.e13.jsonquery.read-path", "model.e13.jsonquery.replace-path"} <= set(s["bindingIds"]) for s in document_queries)
+    sites = [s for s in sites if s not in document_queries]
     documents = [s for s in sites if any(op.startswith(("document.json-", "model.e13.json")) for op in s["bindingIds"])]
     assert len(documents) == 7 and all(len(s["templates"]) == 1 for s in documents)
     assert any("model.e13.jsonarrayquery.replace-select" in s["bindingIds"] for s in documents)

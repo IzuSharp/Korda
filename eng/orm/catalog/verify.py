@@ -152,6 +152,14 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
     rename_ids = {f"M:Korda.Orm.DdlOperations.To({builder},{value})" for value in ("Korda.Orm.SqlName", "System.String")}
     for key, row in registered.items():
+        if row["DeclaringType"] == "Korda.Orm.Sql" and row["MethodName"] in {"WithoutWrapper", "WithConditionalWrapper", "WithUnconditionalWrapper"}:
+            arms = [{"ReceiverKind": kind, "OperationId": f"document.{kind}-query", "AvailabilityId": f"document.{kind}-query"}
+                    for kind in ("json", "jsonb")]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or row["ResultRuleId"] != "document.closed-query" or
+                    operations.get(key) != {arm["OperationId"] for arm in arms}):
+                raise ValueError("Incomplete JSON query wrapper receivers: " + row["DocumentationId"])
+            continue
         if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {
                 "GetJsonNullOption", "WithJsonNullOption", "GetJsonBaseType", "WithJsonBaseType"}:
             null_option = row["MethodName"].endswith("NullOption")
