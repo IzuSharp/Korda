@@ -212,7 +212,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                     return Reject(argument.Value, "ORMPC004", "A projected field alias requires a C# constant.");
                 string? alias = (string?)constant.Value;
                 try { _ = Sql.One().As(alias!); }
-                catch (KordaOrmException invalid) { return Reject(argument.Value, "ORMPC008", invalid.Message); }
+                catch (Exception invalid) when (invalid is KordaOrmException || invalid is ArgumentException && invalid.Data["KordaCode"] is string)
+                { return Reject(argument.Value, "ORMPC008", invalid.Message); }
                 structural = alias;
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;

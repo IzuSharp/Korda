@@ -291,24 +291,29 @@ internal sealed partial class ScalarFieldCompiler
 
     private Query<DynamicRecord> Subquery(ScalarExpressionPlan expression)
     {
-        if (expression.Binding.OperationId == "select.where")
-            return Subquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));
-        if (expression.Binding.OperationId is "select.projection" or "select.distinct-projection" &&
-            expression.Binding.ResultRuleId == "projection.scalar" && expression.Operands is [var field])
+        try
         {
-            var scalar = Sql.Select(QueryProjection.Create<DynamicRecord>([Field(field)], ordinalAliases: false));
-            return expression.Binding.OperationId == "select.distinct-projection" ? scalar.Distinct() : scalar;
+            if (expression.Binding.OperationId == "select.where")
+                return Subquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));
+            if (expression.Binding.OperationId is "select.projection" or "select.distinct-projection" &&
+                expression.Binding.ResultRuleId == "projection.scalar" && expression.Operands is [var field])
+            {
+                var scalar = Sql.Select(QueryProjection.Create<DynamicRecord>([Field(field)], ordinalAliases: false));
+                return expression.Binding.OperationId == "select.distinct-projection" ? scalar.Distinct() : scalar;
+            }
+            if (expression.Binding.OperationId == "select.projection" && expression.Invocation.TargetMethod.Name == nameof(Sql.SelectDynamic))
+                return Sql.SelectDynamic([.. expression.Operands.Select(Field)]);
+            if (expression.Binding.OperationId == "select.projection" && expression.Operands is [var shape] &&
+                shape.Binding.OperationId == "select.projection-shape")
+                return Sql.Select(QueryProjection.Create<DynamicRecord>([.. shape.Operands.Select(Field)], ordinalAliases: false));
+            if (expression.Binding.OperationId is not ("select.projection" or "select.distinct-projection") ||
+                expression.Binding.ResultRuleId != "projection.row")
+                throw new InvalidOperationException("A fixed row subquery requires a proved typed SELECT.");
+            var query = Sql.Select(QueryProjection.Create<DynamicRecord>([.. expression.Operands.Select(Field)], ordinalAliases: true));
+            return expression.Binding.OperationId == "select.distinct-projection" ? query.Distinct() : query;
         }
-        if (expression.Binding.OperationId == "select.projection" && expression.Invocation.TargetMethod.Name == nameof(Sql.SelectDynamic))
-            return Sql.SelectDynamic([.. expression.Operands.Select(Field)]);
-        if (expression.Binding.OperationId == "select.projection" && expression.Operands is [var shape] &&
-            shape.Binding.OperationId == "select.projection-shape")
-            return Sql.Select(QueryProjection.Create<DynamicRecord>([.. shape.Operands.Select(Field)], ordinalAliases: false));
-        if (expression.Binding.OperationId is not ("select.projection" or "select.distinct-projection") ||
-            expression.Binding.ResultRuleId != "projection.row")
-            throw new InvalidOperationException("A fixed row subquery requires a proved typed SELECT.");
-        var query = Sql.Select(QueryProjection.Create<DynamicRecord>([.. expression.Operands.Select(Field)], ordinalAliases: true));
-        return expression.Binding.OperationId == "select.distinct-projection" ? query.Distinct() : query;
+        catch (Exception error) when (error is KordaOrmException || error is ArgumentException && error.Data["KordaCode"] is string)
+        { throw new ScalarValidationException(expression.Invocation, error); }
     }
 
     private RowValueNode RightRow(ScalarExpressionPlan expression, RowValueNode left, int operand = 1)
