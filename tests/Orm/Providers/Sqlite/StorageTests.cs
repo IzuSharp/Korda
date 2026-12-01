@@ -5,6 +5,35 @@ using Microsoft.Data.Sqlite;
 
 internal static partial class Program
 {
+    private static async Task CurrentInstant(OrmSession session, SqliteConnection connection, SqliteServices services)
+    {
+        var clock = Sql.CurrentInstant();
+        var query = Sql.Select(clock.As("instant"));
+        var actual = await query.SingleAsync(session);
+        Check(actual.Offset == TimeSpan.Zero && actual.Ticks % TimeSpan.TicksPerSecond == 0);
+
+        using var command = connection.CreateCommand();
+        var template = SqlRenderer.Render(query, services.Profile);
+        command.CommandText = "SELECT typeof(instant), instant, " +
+            "strftime('%Y-%m-%dT%H:%M:%S.000000Z', 'now') FROM (" + template.Sql + ")";
+        using (var reader = command.ExecuteReader())
+        {
+            Check(reader.Read() && reader.GetString(0) == "text" && reader.GetString(1) == reader.GetString(2));
+        }
+
+        var past = DateTimeOffset.UnixEpoch.AddTicks(10);
+        var future = DateTimeOffset.MaxValue.AddTicks(-9);
+        command.CommandText = "CREATE TEMP TABLE instant_bounds(value TEXT); INSERT INTO instant_bounds VALUES (@past), (@future)";
+        var type = SqlTypes.TimestampTz;
+        command.Parameters.Add(services.Parameters.Create(command, type, past, new(default, -1, 0, "past", type.Descriptor)));
+        command.Parameters.Add(services.Parameters.Create(command, type, future, new(default, -1, 1, "future", type.Descriptor)));
+        command.ExecuteNonQuery();
+        var bounds = Table.Define(Sql.Name("instant_bounds"));
+        var value = bounds.Column("value", type);
+        Check(await Sql.Select(value).From(bounds).Where(value.Lt(clock)).SingleAsync(session) == past);
+        Check(await Sql.Select(value).From(bounds).Where(value.Gt(clock)).SingleAsync(session) == future);
+    }
+
     private static void Storage(SqliteConnection connection, SqliteServices services)
     {
         void RoundTrip<T>(SqlType<T> type,T value,Func<T,T,bool>? same = null)

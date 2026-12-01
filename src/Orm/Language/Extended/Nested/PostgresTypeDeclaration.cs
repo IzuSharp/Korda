@@ -41,13 +41,16 @@ public sealed class PostgresTypeDeclaration<T>
         (Family, Name, Type, CodecId, RangeElement) = (family, name, type, codecId, element);
 
     /// <summary>Captures the value as a typed SQL parameter using the declaration's own snapshot policy.</summary>
-    public Field<T> Value(T value) => ExpressionOperand.Capture(value, Type);
+    public Field<T> Value(T value) => WithCodec(ExpressionOperand.Capture(value, Type));
     /// <summary>Uses an explicit parameter with the same SQL/CLR identity and facets.</summary>
     public Field<T> Value(Param<T> value)
     {
         SqlSemanticBuilder.RequireMatch(Type.Descriptor, value.Type.Descriptor, "PostgresType.Parameter");
-        return ExpressionOperand.Parameter(value);
+        return WithCodec(ExpressionOperand.Parameter(value));
     }
+
+    private Field<T> WithCodec(Field<T> parameter) =>
+        new(Type, ((ParameterNode)parameter.Node) with { ConversionId = CodecId }, parameter.Captured);
 }
 
 public static partial class Sql
