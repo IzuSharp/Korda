@@ -20,7 +20,7 @@ internal static class DeclaredCommandEmitter
         var slots = groups.SelectMany((g, i) => g.Ordinals.Select(o => (Input: i, Ordinal: o))).OrderBy(slot => slot.Ordinal).ToArray();
         if (!slots.Select(s => s.Ordinal).SequenceEqual(Enumerable.Range(0, site.Captures.Length)))
             throw RewriteVerifier.Invalid("The declared SQL fields do not own all frozen captures.");
-        string Name(int index) => index == 0 ? "firstBinding" : "part" + index;
+        string Name(int index) => index switch { 0 => "firstBinding", 1 => "remainingBindings", _ => "part" + index };
         string inputs = string.Join(", ", groups.Select((g, i) => g.Type + " " + Name(i)));
         var parameters = slots.Select(s => orm + "CapturedParameter<" + ScalarValueType.Of(site.Captures[s.Ordinal].Descriptor).Keyword + "> c" + s.Ordinal);
         var members = slots.Select(s => $"internal readonly {orm}CapturedParameter<{ScalarValueType.Of(site.Captures[s.Ordinal].Descriptor).Keyword}> C{s.Ordinal} = c{s.Ordinal};");

@@ -49,11 +49,12 @@ internal static class DeclaredCommandCompiler
                             planner.Steps.Add(new(planner.Steps.Count, EvaluationStepKind.Value, child.Value.Syntax.Span, [], child.Value.Type));
                             break;
                         case 2:
-                            Add(child.Value);
+                            // Build in caller order, then position this operand at the first SQL hole.
+                            fields.Insert(0, Build(child.Value));
                             break;
                         case 3 when child.ArgumentKind == ArgumentKind.ParamArray &&
                             child.Value is IArrayCreationOperation { IsImplicit: true, Initializer: { } array }:
-                            foreach (var item in array.ElementValues) Add(item);
+                            foreach (var item in array.ElementValues) fields.Add(Build(item));
                             break;
                         default:
                             throw new ProfileLoweringException("ORMPC003", "The declared SQL field list must have a proved expansion.");
@@ -73,7 +74,7 @@ internal static class DeclaredCommandCompiler
             target => SqlRenderer.Render(command, target), profiles, rejected, token) with
             { DeclaredCommand = new(constructor, binding, text, fields.ToImmutable()) };
 
-        void Add(IOperation part)
+        ScalarExpressionPlan Build(IOperation part)
         {
             if (part is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) part = upcast.Operand;
             var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
@@ -82,7 +83,7 @@ internal static class DeclaredCommandCompiler
                 throw new ProfileLoweringException("ORMPC012", "The declared binding requires a known Int32 SQL field.");
             var expression = planner.Build(part);
             if (expression is null) throw new ProfileLoweringException(planner.Problem!.Code, planner.Problem.Reason);
-            fields.Add(expression);
+            return expression;
         }
     }
 }
