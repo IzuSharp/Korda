@@ -1,4 +1,5 @@
 using System.Data.Common;
+using System.Numerics;
 using Korda.Orm.Execution;
 using Microsoft.Data.Sqlite;
 
@@ -11,6 +12,11 @@ internal sealed partial class ScalarCodecs
 
     private ProviderCodecCatalog RegisterAll()
     {
+        Scalar<sbyte>("int8", SqliteType.Integer, v => (long)v, (r,i) => checked((sbyte)r.GetInt64(i)));
+        Scalar<byte>("uint8", SqliteType.Integer, v => (long)v, (r,i) => checked((byte)r.GetInt64(i)));
+        Scalar<ushort>("uint16", SqliteType.Integer, v => (long)v, (r,i) => checked((ushort)r.GetInt64(i)));
+        Scalar<uint>("uint32", SqliteType.Integer, v => (long)v, (r,i) => checked((uint)r.GetInt64(i)));
+        Scalar<BigInteger>("decimal-integer", SqliteType.Integer, v => (long)v, (r,i) => new BigInteger(r.GetInt64(i)));
         Scalar<short>("int16", SqliteType.Integer, v => (long)v, (r,i) => checked((short)r.GetInt64(i)), "cast.int16.checked");
         Scalar<int>("int32", SqliteType.Integer, v => (long)v, (r,i) => checked((int)r.GetInt64(i)), "cast.int32.checked");
         Scalar<long>("int64", SqliteType.Integer, v => v, (r,i) => r.GetInt64(i));

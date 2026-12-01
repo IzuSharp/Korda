@@ -57,6 +57,7 @@ def main():
             "epoch-negative": -86400, "epoch-large": 4102444800, "last-hour": 23, "last-minute": 59, "last-second": 59,
             "ws-frozen": "a::b", "ws-null-separator": None, "ws-null-values": "",
             "empty-concat": None, "concat-many": "a😀b", "concat-only-null": None, "concat-characters": "A😀",
+            "concat-number-text": "-42λ", "concat-null-number": None, "concat-null-text": None,
             "digits": "0000000043", "digits-null": None, "digits-min": "2147483648", "length-alias": 3,
             "trim-chars": "inner", "ltrim-chars": "inner..", "rtrim-chars": "..inner",
             "format-date-text": "2000-02-29",

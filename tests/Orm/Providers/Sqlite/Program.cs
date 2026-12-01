@@ -38,6 +38,7 @@ internal static partial class Program
             Storage(connection,services);
             await CurrentInstant(session, connection, services);
             await Intervals(session, connection, services);
+            await IntegerValues(session, connection, services);
             DdlScannerCases();
             await Catalog(connection);
             NestedPayload(connection, services);
