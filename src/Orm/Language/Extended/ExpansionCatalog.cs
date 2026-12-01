@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "f8236a6f18473c65554b0945afe58c9be992993a1482c97e81419c2bb8d9c25d";
+    internal const string Hash = "dedcf9f196276256f2b5fa62c3f07f276fed0821f6be582a2ef6bd22e60305fb";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -11968,8 +11968,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.currentCatalog.sqlite", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("scalar.currentDate", "scalar.currentDate", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.currentInstant", "scalar.currentInstant", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, "sqlite.utc-instant.exact-provider-pending", [], CommandTransportRequirement.Any),
+        new("scalar.currentInstant", "scalar.currentInstant", SqlCapabilityState.Emulated,
+            ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.currentInstant.sqlite.utc-text", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("scalar.currentLocalDate", "scalar.currentLocalDate", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentLocalDateTime", "scalar.currentLocalDateTime", SqlCapabilityState.Native,
