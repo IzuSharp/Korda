@@ -39,6 +39,8 @@ internal static class SqlTokens
         bool pg = profile == "postgres-18";
         bool mysql = profile is "mysql-8.4" or "mariadb-11.8";
         int cursor = 0;
+        int lastStringEnd = -1;
+        bool lastStringEscapes = false;
         while (cursor < sql.Length)
         {
             int start = cursor;
@@ -84,8 +86,11 @@ internal static class SqlTokens
             if (c is '\'' or '"' or '`' || (c == '[' && profile == "sqlite-3.45"))
             {
                 char end = c == '[' ? ']' : c;
-                bool escapes = pg && c == '\'' && start >= 1 && sql[start - 1] is 'E' or 'e' &&
-                    (start < 2 || !WordPart(sql[start - 2]));
+                bool pgString = pg && c == '\'';
+                bool continued = pgString && lastStringEnd >= 0 &&
+                    ContinuesPostgresString(sql.AsSpan(lastStringEnd, start - lastStringEnd));
+                bool escapes = continued ? lastStringEscapes :
+                    pgString && start >= 1 && sql[start - 1] is 'E' or 'e' && (start < 2 || !WordPart(sql[start - 2]));
                 bool closed = false;
                 while (cursor < sql.Length)
                 {
@@ -97,6 +102,12 @@ internal static class SqlTokens
                     break;
                 }
                 if (!closed) throw new InvalidDataException("SQL quoted token is unterminated.");
+                if (pgString)
+                {
+                    if (continued) result.Add("postgres:string-continuation");
+                    lastStringEnd = cursor;
+                    lastStringEscapes = escapes;
+                }
                 result.Add(sql[start..cursor]);
                 continue;
             }
@@ -173,6 +184,25 @@ internal static class SqlTokens
             }
             result.Add(sql[start..cursor]);
         }
+    }
+
+    // PostgreSQL joins successive quoted strings only across whitespace containing a newline.
+    // A line comment may contribute its terminator, while a block comment ends the literal.
+    private static bool ContinuesPostgresString(ReadOnlySpan<char> gap)
+    {
+        bool newline = false;
+        for (int i = 0; i < gap.Length; i++)
+        {
+            if (gap[i..].StartsWith("--", StringComparison.Ordinal))
+            {
+                int end = gap[i..].IndexOfAny('\n', '\r');
+                if (end < 0) return false;
+                i += end;
+            }
+            if (gap[i] is '\n' or '\r') newline = true;
+            else if (gap[i] is not (' ' or '\t' or '\f' or '\v')) return false;
+        }
+        return newline;
     }
 
     private static bool Letter(char ch) => ch == '_' || char.IsLetter(ch);
