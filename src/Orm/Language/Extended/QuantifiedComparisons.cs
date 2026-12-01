@@ -48,7 +48,7 @@ internal static partial class SqlSemanticBuilder
 
 public static partial class ExtendedRowOperations
 {
-    private static Condition Quantified<TRight>(ComparisonKind comparison, SqlNode left,
+    internal static Condition Quantified<TRight>(ComparisonKind comparison, SqlNode left,
         ImmutableArray<SqlTypeDescriptor> types, ImmutableArray<string?> conversions,
         ParameterValues captured, QuantifiedQuery<TRight> other)
     {

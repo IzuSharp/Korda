@@ -35,13 +35,15 @@ def verify(root, config, version, env, run):
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
     assert len(ranges) == 8 and len(nulls) == 2
-    empty = [s for s in sites if "row.membership" in s["bindingIds"]]
-    assert len(empty) == 2
+    memberships = [s for s in sites if "row.membership" in s["bindingIds"]]
+    assert len(memberships) == 9
+    subqueries = [s for s in sites if "row.subquery-compare" in s["bindingIds"] or "row.quantified" in s["bindingIds"]]
+    assert len(subqueries) == 2
     components = [s for s in sites if "row.components" in s["bindingIds"]]
     record_fields = [s for s in sites if "model.n01.record.read-field" in s["bindingIds"]]
     assert len(record_fields) == 1 and "row.record" in record_fields[0]["bindingIds"]
     assert len(components) == 1
-    sites = [s for s in sites if s not in rows + ranges + nulls + empty + components + record_fields]
+    sites = [s for s in sites if s not in rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])
