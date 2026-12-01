@@ -36,9 +36,9 @@ def verify_published(app, env):
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     windows = [site for site in sites if "window.definition" in site["bindingIds"]]
-    assert len(windows) == 3 and all("select.from" in site["bindingIds"] for site in windows)
+    assert len(windows) == 4 and all("select.from" in site["bindingIds"] for site in windows)
     assert {operation for site in windows for operation in site["bindingIds"]
-            if operation in ("window.rowNumber", "window.firstValue", "window.lag")} == {"window.rowNumber", "window.firstValue", "window.lag"}
+            if operation in ("window.rowNumber", "window.firstValue", "window.lag.windowArgs")} == {"window.rowNumber", "window.firstValue", "window.lag.windowArgs"}
     framed, = [site for site in windows if "window.firstValue" in site["bindingIds"]]
     assert "Korda.Orm.WindowFrameStart.And" in framed["replay"]["recipeIds"]
     sites = [site for site in sites if site not in windows]
