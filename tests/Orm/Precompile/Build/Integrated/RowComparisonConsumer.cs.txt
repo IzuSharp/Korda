@@ -140,6 +140,30 @@ internal static class RowComparisonConsumer
             }
             catch (FormatException e) when (e.Message == "original offset") { }
             if (!windowTrace.SequenceEqual(["fallback", "value", "offset"])) throw new Exception("Window evaluation crossed the thrown offset.");
+            if (hit)
+            {
+                int bindCalls = 0, openCalls = 0;
+                ParameterValues BindWindow(Param<int> amount, Param<int> offset)
+                {
+                    bindCalls++;
+                    return ParameterValues.Empty.With(offset, 0).With(amount, 67);
+                }
+                OrmSession OpenWindow() { openCalls++; return session; }
+                int? BoundWindow(Func<Param<int>, Param<int>, ParameterValues> values) =>
+                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.ExplicitWindowPostgres(values, OpenWindow) : CompiledRows.ExplicitWindowPostgres(values, OpenWindow)) :
+                    db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.ExplicitWindowSqlite(values, OpenWindow) : CompiledRows.ExplicitWindowSqlite(values, OpenWindow)) :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.ExplicitWindowMaria(values, OpenWindow) : CompiledRows.ExplicitWindowMaria(values, OpenWindow)) :
+                    (original ? OriginalRows.ExplicitWindowMySql(values, OpenWindow) : CompiledRows.ExplicitWindowMySql(values, OpenWindow));
+                if (BoundWindow(BindWindow) != 67 || bindCalls != 1 || openCalls != 1)
+                    throw new Exception("Distinct window parameter handles lost a value or crossed the bind boundary.");
+                try
+                {
+                    _ = BoundWindow((amount, _) => ParameterValues.Empty.With(amount, 67));
+                    throw new Exception("A missing explicit window offset was accepted.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
+                if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
+            }
             if (db is Microsoft.Data.Sqlite.SqliteConnection && hit) CheckExplicitPages(session, original);
             foreach (int key in new[] { 3, 5, 7 })
             {

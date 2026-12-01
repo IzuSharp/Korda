@@ -161,6 +161,38 @@ internal static class CompiledRows
     internal static int? NullableWindow(Func<int?> read, OrmSession session) =>
         Sql.Select(Sql.Lead(Sql.Value((int?)8), 1, read()).Over(Sql.Window().OrderBy(Sql.One().Asc()))).First(session);
 
+    internal static int? ExplicitWindowPostgres(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var amount = Sql.Param("window amount", SqlTypes.Int32);
+        var offset = Sql.Param("window offset", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), PostgreSqlProfile.Create()).Bind(bind(amount, offset)).First(open());
+    }
+
+    internal static int? ExplicitWindowSqlite(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var amount = Sql.Param("window amount", SqlTypes.Int32);
+        var offset = Sql.Param("window offset", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), SqliteProfile.Create()).Bind(bind(amount, offset)).First(open());
+    }
+
+    internal static int? ExplicitWindowMySql(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var amount = Sql.Param("window amount", SqlTypes.Int32);
+        var offset = Sql.Param("window offset", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), MySqlProfile.Create(0)).Bind(bind(amount, offset)).First(open());
+    }
+
+    internal static int? ExplicitWindowMaria(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var amount = Sql.Param("window amount", SqlTypes.Int32);
+        var offset = Sql.Param("window offset", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), MariaDbProfile.Create(0)).Bind(bind(amount, offset)).First(open());
+    }
+
     internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>
         Korda.Orm.Compilation.CompiledSqlReplay.Limit(Sql.Select(Sql.One()), in count).FirstOrDefault(open());
 
