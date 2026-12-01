@@ -140,6 +140,12 @@ if (suite is "all" or "semantics" or "filters")
 if (suite is "all" or "semantics" or "sources")
     StructuralJoinCases.VerifySources(compilation.RemoveAllSyntaxTrees(), profiles);
 
+if (suite is "all" or "semantics" or "session-control")
+{
+    StaticBlockCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    SessionControlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    ExplicitSettingCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+}
 if (suite is "all" or "semantics")
 {
     foreach (var profile in profiles)
@@ -165,8 +171,6 @@ if (suite is "all" or "semantics")
     ScalarComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarExpressionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     StaticDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
-    StaticBlockCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
-    SessionControlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     DeclaredCommandCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     TextMeasureCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     VariableRowCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

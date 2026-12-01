@@ -9,13 +9,14 @@ namespace Korda.Orm.Compiler.Analysis;
 
 // A direct Render(...).Bind(...).First(...) has one origin and one consumer. An
 // intermediate local, alias, member access, or unknown constructor cannot enter this proof.
-internal static class ExplicitBindingProof
+internal static partial class ExplicitBindingProof
 {
     internal static ExplicitScalarBinding? Recognize(IInvocationOperation terminal, SemanticModel model, KnownMethodMatcher matcher,
         CancellationToken token, out ScalarProblem? problem)
     {
         ScalarProblem? missing = null;
-        var binding = Find();
+        var binding = terminal.TargetMethod.ContainingType.Name == "MutationExecutionExtensions"
+            ? RecognizeSetting(terminal, model, matcher, token, out missing) : Find();
         problem = binding is null ? missing : null;
         return binding;
 

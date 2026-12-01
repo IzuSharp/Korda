@@ -52,7 +52,7 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
     internal StaticDdl? Ddl { get; init; }
     internal DeclaredCommandPlan? DeclaredCommand { get; init; }
     internal ClosedMutationCommand? ClosedMutationCommand { get; init; }
-    internal bool IsNonQuery => SchemaCommand is not null || Ddl is not null || DeclaredCommand is not null || ClosedMutationCommand is not null;
+    internal bool IsNonQuery => SchemaCommand is not null || Ddl is not null || DeclaredCommand is not null || ClosedMutationCommand is not null || ExplicitScalar?.Setting is not null;
     internal SchemaCommand? SchemaCommand { get; init; }
     internal ExplicitScalarBinding? ExplicitScalar { get; init; }
     internal ConditionalProjection? Conditional { get; init; }
