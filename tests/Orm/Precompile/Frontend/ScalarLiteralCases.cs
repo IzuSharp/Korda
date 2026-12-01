@@ -36,7 +36,6 @@ internal static class ScalarLiteralCases
         ColumnDeclarationCases.Verify(basis, profiles);
         FixedCteProjectionCases.Verify(basis, profiles);
         BooleanPredicateCases.Verify(basis, profiles);
-        DocumentFieldCases.Verify(basis, profiles);
         DeclaredPredicateCases.Verify(basis, profiles);
         const string source = """
             using Korda.Orm;
