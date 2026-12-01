@@ -16,6 +16,7 @@ internal static class ScalarBindingCases
         const ArgumentRole constant = ArgumentRole.StructuralConstant, value = ArgumentRole.RuntimeValue;
         const ArgumentRole child = ArgumentRole.SqlChild;
         Case[] cases = [
+            new("Sql.Value(p)", "atom.a02.value", "Korda.Orm.Sql.Value", child),
             new("Sql.Zero()", "atom.a02.zero", "Korda.Orm.Sql.Zero"),
             new("Sql.Two()", "atom.a02.two", "Korda.Orm.Sql.Two"),
             new("Sql.Literal(-3)", "atom.a02.literal", literal, constant),
@@ -72,7 +73,6 @@ internal static class ScalarBindingCases
             new("f.Subtract((int?)i)", null, null),
             new("Sql.Literal((short)i)", null, null),
             new("Sql.Literal(i, f)", null, null),
-            new("Sql.Value(p)", null, null),
             new("Sql.Value(SqlTypes.Int32)", null, null),
         ];
         var methods = cases.Select((c, index) => $"object Case{index}(int i, Field<int> f, Param<int> p, Field<string> textField) => {c.Call};");

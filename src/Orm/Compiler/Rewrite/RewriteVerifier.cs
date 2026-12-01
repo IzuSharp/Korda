@@ -6,7 +6,14 @@ using Microsoft.CodeAnalysis.Text;
 namespace Korda.Orm.Compiler.Rewrite;
 
 internal sealed record SiteReplacement(InvocationExpressionSyntax Original, InvocationExpressionSyntax Replacement,
-    string GeneratedPath, string GeneratedSource);
+    string GeneratedPath, string GeneratedSource)
+{
+    internal LocalQueryReplacement? Local { get; init; }
+    internal TextSpan Region => Local?.Region ?? Original.Span;
+}
+
+internal sealed record LocalQueryReplacement(InvocationExpressionSyntax OriginalInitializer, ExpressionSyntax Initializer,
+    TypeSyntax DeclaredType, TypeSyntax ArgumentType, TextSpan Region);
 
 internal sealed class RebindException(Diagnostic diagnostic) : InvalidOperationException("ORMPC017: " + diagnostic.Id)
 {
@@ -36,13 +43,19 @@ internal static class RewriteVerifier
             var markers = new Dictionary<ExpressionSyntax, SyntaxAnnotation>();
             var before = new Dictionary<ExpressionSyntax, Binding>();
             int previousEnd = 0;
-            foreach (var site in group.OrderBy(s => s.Original.SpanStart))
+            foreach (var site in group.OrderBy(s => s.Region.Start))
             {
                 if (!names.Add(site.GeneratedPath) || !replacements.TryAdd(site.Original, site.Replacement))
                     throw Invalid("Duplicate generated document or source replacement.");
-                if (site.Original.ContainsDirectives || site.Original.SpanStart < previousEnd)
+                if (site.Original.ContainsDirectives || site.Region.Start < previousEnd)
                     throw Invalid("A source region overlaps another owner or contains an active directive.");
-                previousEnd = site.Original.Span.End;
+                previousEnd = site.Region.End;
+                if (site.Local is { } local && (!site.Region.Contains(local.OriginalInitializer.Span) ||
+                    !site.Region.Contains(local.DeclaredType.Span) || !site.Region.Contains(site.Original.Span) ||
+                    local.DeclaredType.SyntaxTree != tree || local.OriginalInitializer.SyntaxTree != tree ||
+                    !replacements.TryAdd(local.OriginalInitializer, local.Initializer) ||
+                    !replacements.TryAdd(local.DeclaredType, local.ArgumentType.WithTriviaFrom(local.DeclaredType))))
+                    throw Invalid("Duplicate or stale query-local definition.");
                 foreach (var ancestor in site.Original.AncestorsAndSelf().OfType<ExpressionSyntax>())
                 {
                     if (!markers.TryAdd(ancestor, new SyntaxAnnotation())) continue;
@@ -56,11 +69,11 @@ internal static class RewriteVerifier
             // in a replacement or helper cannot inherit the normal generator's exemption.
             var locations = deferred[tree].ToLookup(d => root.FindNode(d.Location.SourceSpan, getInnermostNodeForTie: true));
             var pending = locations.ToDictionary(g => g.Key, _ => new SyntaxAnnotation());
-            var output = root.ReplaceNodes(markers.Keys.Cast<SyntaxNode>().Union(pending.Keys), (node, withChildren) =>
+            var output = root.ReplaceNodes(markers.Keys.Cast<SyntaxNode>().Union(replacements.Keys).Union(pending.Keys), (node, withChildren) =>
             {
-                SyntaxNode result = withChildren;
+                SyntaxNode result = replacements.GetValueOrDefault(node, withChildren);
                 if (node is ExpressionSyntax expression && markers.TryGetValue(expression, out var marker))
-                    result = (replacements.TryGetValue(node, out var replacement) ? replacement.WithTriviaFrom(node)
+                    result = (replacements.ContainsKey(node) ? result
                         : CallerInfoPreserver.Preserve(model, expression, (ExpressionSyntax)withChildren)).WithAdditionalAnnotations(marker);
                 return pending.TryGetValue(node, out var input) ? result.WithAdditionalAnnotations(input) : result;
             });

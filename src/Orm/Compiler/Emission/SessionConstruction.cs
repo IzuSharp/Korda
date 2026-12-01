@@ -25,7 +25,7 @@ internal static class SessionConstruction
         else
         {
             if (argument.Value is not IInvocationOperation call || call.Syntax is not InvocationExpressionSyntax construction ||
-                !IsSessionFactory(call, execution) || !IsDialectFactory(call.Arguments.Single(a => a.Parameter?.Name == "profile").Value))
+                !IsSessionFactory(call, execution) || !Analysis.ProviderProfileFactory.IsTrusted(call.Arguments.Single(a => a.Parameter?.Name == "profile").Value))
                 return false;
             operand = new(new(construction.Expression.Span, generatedOwner + ".Open"), OpenHelper(call));
         }

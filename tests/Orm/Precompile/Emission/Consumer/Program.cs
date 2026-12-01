@@ -266,6 +266,74 @@ internal static partial class Program
             throw new InvalidOperationException("Structural constant changed during dispatch or frozen replay.");
     }
 
+    private static void Between(ref long input, bool fail)
+    {
+        Events.Add("between");
+        input++;
+        if (fail) throw new FormatException("between");
+    }
+
+    private static int LocalCapture(SqliteConnection db, SqliteServices services, int limit, long input, bool fail)
+    {
+        var @event = Sql.Select(
+            field: Sql.Value(checked((int)Read(input, "capture")))
+        );
+        Between(ref input, fail);
+        return QueryExecutionExtensions.First(session: OrmSession.Borrow(db,
+            SqliteProfile.Create(Read(limit, "profile")), services), query: @event);
+    }
+
+    private static Task<long> FilteredLocal(SqliteConnection db, SqliteServices services, int limit, long input)
+    {
+        Query<
+            long> query = Sql.Select(Sql.Two().Add(checked((int)Read(input, "capture")))).Where(Sql.True());
+        Between(ref input, false);
+        return query.SingleAsync(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+    }
+
+    private static string LocalText(SqliteConnection db, SqliteServices services, int limit, string input)
+    {
+        Query<string> query = Sql.Select(Sql.Upper(Sql.Value(Read(input, "capture"))));
+        input = Read("later", "changed");
+        return query.First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+    }
+
+    private static void CheckLocalQueries(SqliteConnection db, SqliteServices services, int limit, bool original)
+    {
+        int Call(long input, bool fail) => original ? OriginalLocalCapture(db, services, limit, input, fail) :
+            LocalCapture(db, services, limit, input, fail);
+        long slots = !original && limit == 32766 ? 0 : 1;
+        Events.Clear();
+        long start = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if (Call(13, false) != 13 || string.Join(",", Events) != "capture,between,profile" ||
+            Sql.Param("probe", SqlTypes.Int32).Id.Value - start - 1 != slots)
+            throw new Exception("A named terminal moved the local capture past a mutation or selected the wrong route.");
+        Events.Clear();
+        start = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if ((original ? OriginalFilteredLocal(db, services, limit, 13) : FilteredLocal(db, services, limit, 13))
+            .GetAwaiter().GetResult() != 15 || string.Join(",", Events) != "capture,between,profile" ||
+            Sql.Param("probe", SqlTypes.Int32).Id.Value - start - 1 != slots)
+            throw new Exception("A filtered explicit query local lost its capture or result.");
+        string Text(string value) => original ? OriginalLocalText(db, services, limit, value) : LocalText(db, services, limit, value);
+        Events.Clear();
+        start = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if (Text("abc") != "ABC" || string.Join(",", Events) != "capture,changed,profile" ||
+            Sql.Param("probe", SqlTypes.Int32).Id.Value - start - 1 != slots)
+            throw new Exception("A typed local lost its definition-time text value.");
+        Events.Clear();
+        try { Text(null!); throw new Exception("Missing non-null capture guard."); }
+        catch (KordaOrmException e) when (e.Code == "KORM-BIND-004") { }
+        if (string.Join(",", Events) != "capture") throw new Exception("A local non-null guard moved past the definition.");
+        Events.Clear();
+        try { Call(13, true); throw new Exception("Expected an intervening exception."); }
+        catch (FormatException e) when (e.Message == "between") { }
+        if (string.Join(",", Events) != "capture,between") throw new Exception("The terminal evaluated after an intervening exception.");
+        Events.Clear();
+        try { Call(long.MaxValue, false); throw new Exception("Expected capture overflow."); }
+        catch (OverflowException) { }
+        if (string.Join(",", Events) != "capture") throw new Exception("The definition did not throw before later statements.");
+    }
+
     private static void CheckTextFunctions(SqliteConnection db, SqliteServices services, int limit)
     {
         (string Value, string Trace)[] expected = [
@@ -359,6 +427,9 @@ internal static partial class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            CheckBinding(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
+            CheckLocalQueries(connection, services, limit, original: true);
+            CheckLocalQueries(connection, services, limit, original: false);
             CheckTypedValues(connection, services, limit);
             CheckTextFunctions(connection, services, limit);
             CheckStructuralLiterals(connection, services, limit);
@@ -460,5 +531,50 @@ internal static partial class Program
             }
         }
         Console.WriteLine("Native compiled hit and runtime profile miss returned 1 with original caller information.");
+    }
+    private static ParameterValues BindInput(Param<int> slot, int mode)
+    {
+        Events.Add("values");
+        return mode switch { 0 => ParameterValues.Empty.With(slot, Read(37, "snapshot")),
+            1 => ParameterValues.Empty, _ => null! };
+    }
+
+    private static int ExplicitParameter(OrmSession session, int limit, int mode, bool repeated)
+    {
+        var slot = Sql.Param("customer", SqlTypes.Int32);
+        if (repeated)
+            return SqlRenderer.Render(Sql.Select(Sql.BitXor(Sql.Value(slot), Sql.Value(slot))),
+                SqliteProfile.Create(Read(limit, "profile"))).Bind(BindInput(slot, mode)).First(Read(session, "session"));
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(BindInput(slot, mode)).First(Read(session, "session"));
+    }
+
+    private static void CheckBinding(OrmSession session, int limit)
+    {
+        foreach (bool repeated in new[] { false, true })
+        foreach (int mode in new[] { 0, 1, 2 })
+        {
+            string Observe(Func<OrmSession,int,int,bool,int> run, int parameters)
+            {
+                Events.Clear();
+                string outcome;
+                try { outcome = run(session, parameters, mode, repeated).ToString(); }
+                catch (KordaOrmException e) { outcome = e.Code; }
+                catch (ArgumentNullException e) { outcome = "null " + e.ParamName; }
+                return outcome + "|" + string.Join(",", Events);
+            }
+            string expected = Observe(OriginalExplicitParameter, limit);
+            string actual = Observe(ExplicitParameter, limit);
+            if (actual != expected || (mode == 0 ? actual != (repeated ? "0" : "37") + "|profile,values,snapshot,session"
+                : actual.EndsWith("session", StringComparison.Ordinal)))
+                throw new Exception("Explicit bind changed the result, parameter identity or boundary: " + actual + " vs " + expected);
+            if (repeated)
+            {
+                // The four SQLite XOR occurrences exceed this render limit. Values and session must not execute.
+                string renderError = Observe(ExplicitParameter, 1);
+                if (renderError != Observe(OriginalExplicitParameter, 1) || !renderError.EndsWith("|profile", StringComparison.Ordinal))
+                    throw new Exception("A failed explicit render evaluated later binding inputs: " + renderError);
+            }
+        }
     }
 }

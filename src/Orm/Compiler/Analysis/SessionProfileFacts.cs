@@ -10,20 +10,18 @@ internal static class SessionProfileFacts
         call.TargetMethod is { Name: "Borrow" or "Own", IsStatic: true } &&
         SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, execution.GetTypeByMetadataName("Korda.Orm.Execution.OrmSession"));
 
-    internal static bool IsDialectFactory(IOperation? operation) => operation is IInvocationOperation
-        { TargetMethod: { Name: "Create", IsStatic: true } method } &&
-        method.ContainingType.ToDisplayString() is ("Korda.Orm.SqliteProfile" or "Korda.Orm.PostgreSqlProfile" or
-            "Korda.Orm.MySqlProfile" or "Korda.Orm.MariaDbProfile") &&
-        method.ContainingAssembly.Name == "Korda.Orm.Dialects." + method.ContainingType.Name[..^"Profile".Length];
-
     internal static SqlProfile? ExactProfile(IInvocationOperation terminal, SemanticModel model, CancellationToken token)
     {
         var argument = terminal.Arguments.Single(a => a.Parameter?.Name == "session");
         if (Initializer(argument.Value, model, token) is not IInvocationOperation open ||
-            !IsSessionFactory(open, terminal.TargetMethod.ContainingAssembly) ||
-            Initializer(open.Arguments.Single(a => a.Parameter?.Name == "profile").Value, model, token) is not IInvocationOperation profile ||
-            !IsDialectFactory(profile)) return null;
+            !IsSessionFactory(open, terminal.TargetMethod.ContainingAssembly)) return null;
+        return ExactFactoryProfile(open.Arguments.Single(a => a.Parameter?.Name == "profile").Value, model, token);
+    }
 
+    internal static SqlProfile? ExactFactoryProfile(IOperation source, SemanticModel model, CancellationToken token)
+    {
+        if (Initializer(source, model, token) is not IInvocationOperation profile || !ProviderProfileFactory.IsTrusted(profile))
+            return null;
         int? setting = profile.Arguments is [var arg] && arg.Value.ConstantValue is { HasValue: true, Value: int i } ? i : null;
         return profile.TargetMethod.ContainingType.Name switch
         {

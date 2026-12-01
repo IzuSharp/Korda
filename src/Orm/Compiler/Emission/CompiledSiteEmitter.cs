@@ -20,6 +20,12 @@ internal static class CompiledSiteEmitter
     internal static bool TryEmit(CSharpCompilation compilation, CompiledSitePlan plan,
         [NotNullWhen(true)] out SiteReplacement? output, [NotNullWhen(false)] out string? missReason)
     {
+        if (plan.ExplicitScalar is { } explicitBinding)
+        {
+            output = ExplicitScalarEmitter.Write(compilation, plan, explicitBinding);
+            missReason = null;
+            return true;
+        }
         output = null;
         missReason = "The emitter has no verified rewrite for this evaluation or replay recipe.";
         if (plan.Site.Root is not IInvocationOperation call || call.Syntax is not InvocationExpressionSyntax original ||
@@ -33,7 +39,12 @@ internal static class CompiledSiteEmitter
             boundary.Operation.BindingId != terminal.OperationId)
             return false;
 
-        if (call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation queryCall ||
+        var queryOperand = call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value;
+        var local = plan.Site.QueryLocal;
+        if (local is not null && (queryOperand is not ILocalReferenceOperation read || read.Syntax != local.Use ||
+            !SymbolEqualityComparer.Default.Equals(read.Local, local.Local)))
+            throw RewriteVerifier.Invalid("The query local does not match its proved terminal use.");
+        if ((local?.Initializer ?? queryOperand) is not IInvocationOperation queryCall ||
             queryCall.Syntax is not InvocationExpressionSyntax query || queryCall.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" ||
             plan.ScalarExpression is not { } expression || !ScalarExpressionEmitter.Supports(expression))
             return false;
@@ -67,17 +78,24 @@ internal static class CompiledSiteEmitter
             operand = new(null, "");
         else if (!SessionConstruction.TryDescribe(session, model, execution, qualified, out operand, out missReason))
             return false;
-        bool staticCall = query.Parent is ArgumentSyntax argument && argument.Parent == original.ArgumentList;
-        if (!staticCall && (original.Expression is not MemberAccessExpressionSyntax member || member.Expression != query))
+        var operandSyntax = queryOperand.Syntax;
+        bool staticCall = operandSyntax.Parent is ArgumentSyntax argument && argument.Parent == original.ArgumentList;
+        if (!staticCall && (original.Expression is not MemberAccessExpressionSyntax member || member.Expression != operandSyntax))
         {
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
         var scalar = ScalarExpressionEmitter.Build(expression, plan, variant, replay, qualified);
-        var replacement = QueryExpressionRewriter.Replace(original, qualified, query, scalar.Edits, operand.Rewrite, staticCall, filtered);
+        LocalQueryReplacement? localReplacement = null;
+        InvocationExpressionSyntax replacement;
+        if (local is null)
+            replacement = QueryExpressionRewriter.Replace(original, qualified, query, scalar.Edits, operand.Rewrite, staticCall, filtered);
+        else
+            (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, scalar.Edits,
+                operand.Rewrite, staticCall, filtered);
         string resultType = ScalarValueType.Find(terminal.RowType.SpecialType)!.Keyword;
         var source = EmitClass(className, plan, variant, boundary, operand, scalar, resultType, call.TargetMethod.Name, terminal.IsAsync);
-        output = new(original, replacement, className + ".g.cs", source);
+        output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement };
         missReason = null;
         return true;
     }

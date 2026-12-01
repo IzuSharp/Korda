@@ -45,6 +45,19 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
 PublicInventory.Verify(compilation, directory);
+foreach (var (id, operation) in new[]
+{
+    ("M:Korda.Orm.SqlRenderer.Render``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.RenderShape)", "execution.render"),
+    ("M:Korda.Orm.TemplateBindingExtensions.Bind``1(Korda.Orm.RenderedTemplate{``0},Korda.Orm.ParameterValues)", "execution.bind"),
+    ("M:Korda.Orm.Execution.QueryExecutionExtensions.First``1(Korda.Orm.BoundCommand{``0},Korda.Orm.Execution.OrmSession)", "execution.first"),
+    ("M:Korda.Orm.Sql.Param``1(System.String,Korda.Orm.SqlType{``0})", "atom.a02.param"),
+    ("M:Korda.Orm.Sql.Value``1(Korda.Orm.Param{``0})", "atom.a02.value")
+})
+{
+    var symbol = DocumentationCommentId.GetSymbolsForDeclarationId(id, compilation).OfType<IMethodSymbol>().Single();
+    var row = catalog.Bindings.Single(binding => catalog.Matches(symbol, binding));
+    Check(row.OperationId == operation, "Incorrect explicit scalar execution binding for " + id);
+}
 ScalarBindingCases.Verify(compilation, catalog);
 var model = compilation.GetSemanticModel(tree);
 var expected = test.GetProperty("Operations").EnumerateArray().Select(e => e.GetString()!).ToHashSet();
@@ -112,13 +125,14 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(duplicate.ToJsonSt
 var bad = Bindings();
 bad["Bindings"]![0]!["GenericArity"] = -1;
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(bad.ToJsonString())), "negative arity");
-var wrong = Bindings();
-wrong["Bindings"]!.AsArray().Single(row => (string?)row!["OperationId"] == "execution.first")!["ReturnType"] = "System.Void";
-var altered = MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrong.ToJsonString()));
 var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));
-Check(!altered.Bindings.Any(b => altered.Matches((IMethodSymbol)model.GetSymbolInfo(first).Symbol!, b)),
-    "Return-type substitution satisfied the ABI");
+var firstSymbol = (IMethodSymbol)model.GetSymbolInfo(first).Symbol!;
+string? firstId = (firstSymbol.ReducedFrom ?? firstSymbol).OriginalDefinition.GetDocumentationCommentId();
+var wrong = Bindings();
+wrong["Bindings"]!.AsArray().Single(row => (string?)row!["DocumentationId"] == firstId)!["ReturnType"] = "System.Void";
+var altered = MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrong.ToJsonString()));
+Check(!altered.Bindings.Any(b => altered.Matches(firstSymbol, b)), "Return-type substitution satisfied the ABI");
 
 Tamper("catalog.json", data => Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(data).Replace("0.4.0", "0.4.1")));
 Tamper("catalog.json", data => Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(data).Replace("\"Kind\":", "\"Kind\": \"package\",\n  \"Kind\":")));

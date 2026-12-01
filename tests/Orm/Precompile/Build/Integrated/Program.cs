@@ -45,6 +45,13 @@ internal static class Program
         Sql.Select(Sql.Literal(42)).Where(Sql.Value(Read(4, "left")).Ge(Read(threshold, "right"))).SingleOrDefaultAsync(
             cancellationToken: Read(token, "token"), session: OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
 
+    private static int CaptureAtDefinition(SqliteConnection db, SqliteServices services, int limit, int value)
+    {
+        var query = Sql.Select(Sql.Value(Read(value, "capture")).Add(Sql.One()));
+        value = Read(value + 10, "changed");
+        return checked((int)query.Single(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)));
+    }
+
 #if EXPLICIT_RUNTIME_DTO
     [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Exercise the generated DTO mapper at runtime.")]
 #endif
@@ -75,6 +82,10 @@ internal static class Program
             try { Query(connection, services, limit, long.MaxValue); throw new Exception("Overflow guard lost."); }
             catch (OverflowException) { }
             if (string.Join(',', Events) != "value") throw new Exception("Session ran after failed conversion.");
+            Events.Clear();
+            if (BoundScalar(OrmSession.Borrow(connection, profile, services), limit, limit + 19) != limit + 19 ||
+                string.Join(",", Events) != "snapshot,session")
+                throw new Exception("Explicit binding changed the installed consumer row or evaluation order.");
             foreach (int threshold in new[] { 4, 5 })
             {
                 Events.Clear();
@@ -85,6 +96,12 @@ internal static class Program
                     string.Join(',', Events) != "left,right,token,profile")
                     throw new Exception($"Filtered async route changed in {args[0]}, limit={limit}.");
             }
+            Events.Clear();
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            if (CaptureAtDefinition(connection, services, limit, 12) != 13 ||
+                Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1 != (compiled ? 0 : 1) ||
+                string.Join(',', Events) != "capture,changed,profile")
+                throw new Exception("An SDK consumer moved a local capture past the intervening statement.");
             var canceled = new CancellationToken(canceled: true);
             Events.Clear();
             try { _ = Filtered(connection, services, limit, 4, canceled); throw new Exception("Canceled call returned a task."); }
@@ -96,5 +113,11 @@ internal static class Program
         }
         File.WriteAllText(args[1], CurrentDocument() + "\n" + caller);
         Console.WriteLine($"{args[0]} native routes, capture effects, checked overflow and ordinary DTO mapping passed.");
+    }
+    private static int BoundScalar(OrmSession session, int limit, int input)
+    {
+        var slot = Sql.Param("input", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(limit))
+            .Bind(ParameterValues.Empty.With(slot, Read(input, "snapshot"))).First(Read(session, "session"));
     }
 }

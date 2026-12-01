@@ -23,6 +23,24 @@ def binding_key(row):
             tuple(zip(row["ParameterTypes"], row["RefKinds"], strict=True)), row["ReturnType"])
 
 
+
+def rendering_abi(row):
+    # These C07 boundaries consume a query/template. They do not contribute SQL signatures.
+    if row["Assembly"] != "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":
+        return False
+    generic = "`1<!!0>"
+    methods = {
+        "M:Korda.Orm.SqlRenderer.Render``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
+            ("Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.Query" + generic, "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
+             "Korda.Orm.RenderedTemplate" + generic, "execution.render"),
+        "M:Korda.Orm.TemplateBindingExtensions.Bind``1(Korda.Orm.RenderedTemplate{``0},Korda.Orm.ParameterValues)":
+            ("Korda.Orm.TemplateBindingExtensions", "Bind", ["Korda.Orm.RenderedTemplate" + generic, "Korda.Orm.ParameterValues"],
+             "Korda.Orm.BoundCommand" + generic, "execution.bind"),
+    }
+    actual = row["DeclaringType"], row["MethodName"], row["ParameterTypes"], row["ReturnType"], row["OperationId"]
+    return (actual == methods.get(row["DocumentationId"]) and row["GenericArity"] == 1 and
+            row["RefKinds"] == ["none"] * len(row["ParameterTypes"]))
+
 def inspect(root, binding_path=BINDINGS):
     dispositions = source_catalog.verify(root)
     source, source_hash = source_catalog.read(root / "catalog.json")
@@ -88,6 +106,8 @@ def inspect(root, binding_path=BINDINGS):
     for key, row in registered.items():
         if row["Assembly"].startswith("Korda.Orm.Execution,"):
             # Terminals belong to the C07 ABI. Resolve them against the real execution reference in the host test.
+            continue
+        if rendering_abi(row):
             continue
         if row["OperationId"] not in operations.get(key, ()):
             raise ValueError(f"ORMPC026 wrong method or operation {row['DocumentationId']}")

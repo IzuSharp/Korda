@@ -1,5 +1,6 @@
 using Korda.Orm.Compiler.Analysis;
 using System.Diagnostics.CodeAnalysis;
+using Korda.Orm.Compiler.Analysis;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -20,7 +21,7 @@ internal static class SessionLocalProof
             !SessionProfileFacts.IsSessionFactory(create, execution) ||
             create.Arguments.Single(a => a.Parameter?.Name == "profile").Value is not ILocalReferenceOperation profile ||
             Declaration(profile.Local) is not { } profileDeclaration ||
-            !SessionProfileFacts.IsDialectFactory(model.GetOperation(profileDeclaration.Initializer!.Value))) return false;
+            !Analysis.ProviderProfileFactory.IsTrusted(model.GetOperation(profileDeclaration.Initializer!.Value))) return false;
 
         var sessionStatement = (LocalDeclarationStatementSyntax)sessionDeclaration.Parent!.Parent!;
         var profileStatement = (LocalDeclarationStatementSyntax)profileDeclaration.Parent!.Parent!;
@@ -52,16 +53,33 @@ internal static class SessionLocalProof
                 if (symbol is ILocalSymbol or IParameterSymbol) return false;
                 continue;
             }
-            // Before dispatch the new session must not have escaped to unknown code,
-            // started another operation, or been disposed through an earlier read.
-            if (SymbolEqualityComparer.Default.Equals(symbol, session.Local) && identifier.SpanStart < session.Syntax.SpanStart)
-                return false;
             if (identifier.Ancestors().TakeWhile(a => a != block).Any(a => a is AnonymousFunctionExpressionSyntax or LocalFunctionStatementSyntax) ||
                 model.GetOperation(identifier) is not ILocalReferenceOperation read || !ReadByValue(read))
+                return false;
+            if (SymbolEqualityComparer.Default.Equals(symbol, session.Local) && identifier.SpanStart < session.Syntax.SpanStart &&
+                !CompletedQuery(read, terminal, block, model.Compilation))
                 return false;
         }
         profileIdentifier = profileDeclaration.Identifier.Text;
         return true;
+    }
+
+    // A prior synchronous query has returned before the next statement runs. An outstanding
+    // task, a provider callback and an arbitrary method receiving the session cannot establish this.
+    private static bool CompletedQuery(ILocalReferenceOperation read, StatementSyntax terminal, BlockSyntax block,
+        Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        if (read.Parent is not IArgumentOperation { Parameter: { Name: "session", RefKind: RefKind.None },
+                Parent: IInvocationOperation call } ||
+            !ScalarTerminal.TryResolve(call, compilation, out var endpoint) || endpoint.IsAsync ||
+            call.TargetMethod.Parameters[0].Type is not INamedTypeSymbol query ||
+            !SymbolEqualityComparer.Default.Equals(query.OriginalDefinition, compilation.GetTypeByMetadataName("Korda.Orm.Query`1")))
+            return false;
+
+        var previous = call.Syntax.FirstAncestorOrSelf<StatementSyntax>();
+        return previous?.Parent == block && previous.Span.End <= terminal.SpanStart &&
+            (call.Syntax.Parent == previous || call.Syntax.Parent is EqualsValueClauseSyntax
+                { Parent.Parent.Parent: LocalDeclarationStatementSyntax declaration } && declaration == previous);
     }
 
     private static VariableDeclaratorSyntax? Declaration(ILocalSymbol symbol) =>

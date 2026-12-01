@@ -43,6 +43,7 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
     string ResultMappingId, ImmutableArray<string> RuntimeValidations, ImmutableArray<ProfileCandidate> ProfileCandidates,
     CaptureReplayPlan? CaptureReplayPlan, string GeneratedEntrypoint)
 {
+    internal ExplicitScalarBinding? ExplicitScalar { get; init; }
     internal ScalarExpressionPlan? ScalarExpression { get; init; }
     public ImmutableArray<CaptureSlot> Captures { get; } = [.. Captures];
     public ImmutableArray<EvaluationStep> EvaluationSteps { get; } = [.. EvaluationSteps];

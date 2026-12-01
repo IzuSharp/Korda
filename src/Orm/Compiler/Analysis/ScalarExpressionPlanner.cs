@@ -79,7 +79,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var value = arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0);
         if (arguments.Length is not (1 or 2) || value?.Parameter?.Type.SpecialType != type.Carrier ||
             arguments.Any(a => a.Parameter?.RefKind != RefKind.None) ||
-            arguments.Length == 2 && !KnownDescriptor(arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member))
+            arguments.Length == 2 && !KnownDescriptor(model, arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member))
             return Reject(call, "ORMPC012", "The built-in scalar descriptor and capture policy must be proved.");
 
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
@@ -172,7 +172,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         return ordinal;
     }
 
-    private bool KnownDescriptor(IOperation input, string member) =>
+    internal static bool KnownDescriptor(SemanticModel model, IOperation input, string member) =>
         input is IPropertyReferenceOperation { Instance: null } property && property.Property.Name == member &&
         property.Property.ContainingAssembly.Name == "Korda.Orm.Types" &&
         SymbolEqualityComparer.Default.Equals(property.Property.ContainingType,

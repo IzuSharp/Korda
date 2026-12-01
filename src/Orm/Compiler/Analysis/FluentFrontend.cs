@@ -25,8 +25,10 @@ internal static class FluentFrontend
         var model = compilation.GetSemanticModel(tree);
         var matcher = new KnownMethodMatcher(bindings, signatureMatches);
         var result = ImmutableArray.CreateBuilder<FrontendSite>();
+        var owned = new HashSet<SyntaxNode>();
         foreach (var terminal in QueryLocator.Find(model, token))
         {
+            if (owned.Contains(terminal.Syntax)) continue;
             var id = KnownMethodMatcher.Definition(terminal.TargetMethod).GetDocumentationCommentId()!;
             string key = FormattableString.Invariant($"{logicalPath}\0{sourceChecksum}\0{terminal.Syntax.SpanStart}\0{terminal.Syntax.Span.Length}\0{id}");
             var site = new QuerySite(Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(key))),
@@ -48,22 +50,26 @@ internal static class FluentFrontend
                 result.Add(Reject(site, terminal, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan));
             }
             else
-                result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token));
-        }
-        // Candidates are visited in syntax pre-order. A nested terminal inside a value
-        // can itself be a legal query. Independent rewrites must not both own its text.
-        var enclosing = new Stack<int>();
-        for (int index = 0; index < result.Count; index++)
-        {
-            var span = result[index].Site.SourceSpan;
-            while (enclosing.TryPeek(out var previous) && !result[previous].Site.SourceSpan.Contains(span))
-                enclosing.Pop();
-            if (enclosing.TryPeek(out var parent))
+                result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token, missingInputs));
+            if (result[^1].Plan?.ExplicitScalar is { } binding)
             {
-                RetainOriginal(parent);
-                RetainOriginal(index);
+                owned.Add(binding.Bind.Syntax);
+                owned.Add(binding.Render.Syntax);
             }
-            enclosing.Push(index);
+        }
+        // A local initializer can precede another candidate's terminal. Check the
+        // entire ownership region in start order, including partially overlapping locals.
+        var regions = result.Select((candidate, index) => (Index: index, Span: candidate.Site.QueryLocal?.Span ?? candidate.Site.SourceSpan))
+            .OrderBy(item => item.Span.Start).ThenByDescending(item => item.Span.End);
+        int latest = -1, end = -1;
+        foreach (var item in regions.ToArray())
+        {
+            if (item.Span.Start < end)
+            {
+                RetainOriginal(latest);
+                RetainOriginal(item.Index);
+            }
+            if (item.Span.End > end) (latest, end) = (item.Index, item.Span.End);
         }
         return result.ToImmutable();
 
@@ -81,15 +87,32 @@ internal static class FluentFrontend
             d.Id is "CS0103" or "CS0246" or "CS0234" or "CS0117" or "CS1061")];
 
     private static FrontendSite AnalyzeSite(SemanticModel model, IInvocationOperation terminal, QuerySite site,
-        ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token)
+        ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token, ImmutableArray<Diagnostic> missingInputs)
     {
         var (endpoint, error) = matcher.Match(terminal.TargetMethod);
         if (error is not null) return Reject(site, terminal, error, "The terminal needs one exact catalogue binding.");
+        if (endpoint!.EvaluationRecipeId == "terminal.bound-command")
+        {
+            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            var binding = ExplicitBindingProof.Recognize(terminal, model, matcher, token, out var problem);
+            if (problem != null) return Reject(site, problem.Origin, problem.Code, problem.Reason);
+            return binding is null ? Reject(site, terminal, "ORMPC003", "The bound command and its single-use origin could not be proved.") :
+                Lower(rejected => ExplicitScalarCompiler.Compile(model, site, terminal, binding, profiles, rejected, token));
+        }
         if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var scalarTerminal) ||
             endpoint!.OperationId != scalarTerminal.OperationId)
             return Reject(site, terminal, "ORMPC012", "The terminal has no frozen scalar execution recipe.");
 
         var query = terminal.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value ?? terminal.Instance;
+        if (query is ILocalReferenceOperation read && LocalQueryProof.Resolve(model, read, terminal, token) is { } region)
+        {
+            site = site with { QueryLocal = region };
+            query = region.Initializer;
+            var missing = missingInputs.FirstOrDefault(d => region.Initializer.Syntax.Span.Contains(d.Location.SourceSpan));
+            if (missing is not null) return Reject(site, query, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan);
+        }
         if (query is not IInvocationOperation select)
             return Reject(site, query ?? terminal, "ORMPC003", "A query origin and single-use region could not be proved.");
         var (projection, projectionError) = matcher.Match(select.TargetMethod);
@@ -110,12 +133,14 @@ internal static class FluentFrontend
 
         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
         ScalarExpressionPlan? expression = null;
+        if (site.QueryLocal is not null && (expression = planner.Build(expressionRoot)) is null)
+            return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
         foreach (var argument in terminal.Arguments)
         {
             if (argument.ArgumentKind == ArgumentKind.DefaultValue) continue;
             if (argument.Parameter!.Ordinal != 0)
                 planner.TerminalArgument(argument);
-            else if ((expression = planner.Build(expressionRoot)) is null)
+            else if (site.QueryLocal is null && (expression = planner.Build(expressionRoot)) is null)
                 return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
         }
         if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
@@ -123,19 +148,21 @@ internal static class FluentFrontend
         if (profiles.IsEmpty)
             return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
 
-        var rejected = ImmutableArray.CreateBuilder<RejectedProfile>();
-        try
+        return Lower(rejected => TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType,
+            expression!, projection, planner, profiles, rejected, token));
+
+        FrontendSite Lower(Func<ImmutableArray<RejectedProfile>.Builder, CompiledSitePlan> compile)
         {
-            return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType, expression!, projection,
-                planner, profiles, rejected, token), null) { RejectedProfiles = rejected.ToImmutable() };
-        }
-        catch (ProfileLoweringException invalid)
-        {
-            return Reject(site, terminal, invalid.Code, invalid.Message) with { RejectedProfiles = rejected.ToImmutable() };
-        }
-        catch (ScalarValidationException invalid)
-        {
-            return Reject(site, invalid.Origin, "ORMPC008", invalid.Message);
+            var rejected = ImmutableArray.CreateBuilder<RejectedProfile>();
+            try { return new(site, compile(rejected), null) { RejectedProfiles = rejected.ToImmutable() }; }
+            catch (ProfileLoweringException invalid)
+            {
+                return Reject(site, terminal, invalid.Code, invalid.Message) with { RejectedProfiles = rejected.ToImmutable() };
+            }
+            catch (ScalarValidationException invalid)
+            {
+                return Reject(site, invalid.Origin, "ORMPC008", invalid.Message);
+            }
         }
     }
 
