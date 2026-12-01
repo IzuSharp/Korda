@@ -155,6 +155,9 @@ internal static class CompiledRows
         Sql.Select(Sql.Lag(fallback: read("fallback"), value: Sql.Value(read("value")), offset: read("offset"))
             .Over(Sql.Window().OrderBy(Sql.One().Asc()))).First(open());
 
+    internal static int? WindowOffset(Func<int> read, OrmSession session) =>
+        Sql.Select(Sql.Lag(Sql.Value(17), read()).Over(Sql.Window().OrderBy(Sql.One().Asc()))).First(session);
+
     internal static int? NullableWindow(Func<int?> read, OrmSession session) =>
         Sql.Select(Sql.Lead(Sql.Value((int?)8), 1, read()).Over(Sql.Window().OrderBy(Sql.One().Asc()))).First(session);
 
