@@ -353,18 +353,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "atom.a04.isTrue": return TruthTest(operands[0], true);
             case "atom.a04.isFalse": return TruthTest(operands[0], false);
         }
-        var left = Int32(operands[0]);
-        var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Parameter(capture) : Int32(operands[1]);
-        return expression.Binding.OperationId switch
-        {
-            "atom.a05.eq" => left.Eq(right),
-            "atom.a05.ne" => left.Ne(right),
-            "atom.a05.lt" => left.Lt(right),
-            "atom.a05.le" => left.Le(right),
-            "atom.a05.gt" => left.Gt(right),
-            "atom.a05.ge" => left.Ge(right),
-            _ => throw new InvalidOperationException("Unknown scalar predicate recipe.")
-        };
+        return Comparison(expression);
     }
 
     private SqlNode Conditional(ScalarExpressionPlan expression, ScalarConditional conditional, SqlTypeDescriptor resultType)
@@ -482,8 +471,6 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             throw new ScalarValidationException(expression.Invocation, e);
         }
     }
-
-    private Field<int> Parameter(int capture) => new(SqlTypes.Int32, Captured(capture, int32), ParameterValues.Empty);
 
     internal Field<int> Int32(ScalarExpressionPlan expression) => new(SqlTypes.Int32, Int32Node(expression), ParameterValues.Empty);
 

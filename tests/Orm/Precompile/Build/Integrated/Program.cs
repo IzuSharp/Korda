@@ -180,10 +180,11 @@ internal static class Program
         const string insert = "INSERT INTO counters (x, y, z) VALUES ({1}, {0}, {1})";
         Events.Clear();
         long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
-        int count = Sql.Command(SqliteProfile.Create(), insert, Sql.Value(Read(7, "first")), Sql.Value(Read(42, "second")))
+        int count = Sql.Command(remainingBindings: Sql.Value(Read(42, "second")), firstBinding: Sql.Value(Read(7, "first")),
+                text: insert, profile: SqliteProfile.Create())
             .Execute(Read(session, "session"));
         long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
-        if (count != 1 || slots != (compiled ? 0 : 2) || string.Join(',', Events) != "first,second,session")
+        if (count != 1 || slots != (compiled ? 0 : 2) || string.Join(',', Events) != "second,first,session")
             throw new Exception("Declared command changed the count, capture route or operand order.");
         Events.Clear();
         var token = new CancellationToken(canceled: true);

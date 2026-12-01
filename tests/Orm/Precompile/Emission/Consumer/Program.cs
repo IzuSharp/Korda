@@ -62,6 +62,22 @@ internal static partial class Program
         return result;
     }
 
+    private static string? WideScalarComparison(OrmSession session, long left, long right) =>
+        Sql.Select(Sql.Literal<string>("row")).Where(FieldOperations.Lt<long>(
+            right: Sql.Value(Read(right, "B")), left: Sql.Value(Read(left, "A")))).FirstOrDefault(Read(session, "session"));
+
+    private static string? NullableRawComparison(OrmSession session, string? left, string? right) =>
+        Sql.Select(Sql.Literal<string>("row")).Where(FieldOperations.IsNotDistinctFrom<string>(
+            right: Read(right, "B")!, left: Sql.Value<string>(Read(left, "A")!))).FirstOrDefault(Read(session, "session"));
+
+    private static string? NullableFieldComparison(OrmSession session, string? left, string? right) =>
+        Sql.Select(Sql.Literal<string>("row")).Where(Sql.Value<string>(Read(left, "A")!)
+            .IsDistinctFrom(Sql.Value<string>(Read(right, "B")!))).FirstOrDefault(Read(session, "session"));
+
+    private static string? RequiredRawComparison(OrmSession session, string left, string? right) =>
+        Sql.Select(Sql.Literal<string>("row")).Where(FieldOperations.Eq<string>(
+            right: Read(right, "B")!, left: Sql.Value(Read(left, "A"), SqlTypes.Text))).FirstOrDefault(Read(session, "session"));
+
     private static long CapturePair(CaptureProbe probe) =>
         Sql.Select(Sql.Value<int>(probe.Next()).Add(Sql.Value<int>(probe.Next()))).First(probe.Session);
 
@@ -980,6 +996,7 @@ internal static partial class Program
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
+            CheckScalarComparisons(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBoundRows(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckExplicitTypes(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckBinding(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);

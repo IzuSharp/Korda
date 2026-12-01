@@ -50,14 +50,15 @@ internal static class DeclaredCommandCompiler
                             planner.Steps.Add(new(planner.Steps.Count, EvaluationStepKind.Value, child.Value.Syntax.Span, [], child.Value.Type));
                             break;
                         case 2 when !templateParts:
-                            Add(child.Value, null);
+                            // Plan captures in caller order and address SQL holes in formal parameter order.
+                            operands.Insert(0, Build(child.Value, null));
                             break;
                         case 2 or 3 when child.ArgumentKind == ArgumentKind.ParamArray &&
                             child.Value is IArrayCreationOperation { IsImplicit: true, Initializer: { } array }:
                             foreach (var item in array.ElementValues)
                             {
                                 if (templateParts) AddTemplatePart(item);
-                                else Add(item, null);
+                                else operands.Add(Build(item, null));
                             }
                             break;
                         default:
@@ -91,10 +92,10 @@ internal static class DeclaredCommandCompiler
             if (part is not { OperationId: "declared.template-child", ReplayRecipeId: "Korda.Orm.SqlTemplatePart.From",
                     DocumentationId: "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.IField)" } || call.Arguments is not [var field])
                 throw new ProfileLoweringException("ORMPC012", "The SQL part requires a proved field replay recipe.");
-            Add(field.Value, new(call, part));
+            operands.Add(Build(field.Value, new(call, part)));
         }
 
-        void Add(IOperation part, DeclaredTemplatePart? wrapper)
+        DeclaredCommandOperand Build(IOperation part, DeclaredTemplatePart? wrapper)
         {
             if (part is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) part = upcast.Operand;
             var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
@@ -103,7 +104,7 @@ internal static class DeclaredCommandCompiler
                 throw new ProfileLoweringException("ORMPC012", "The declared binding requires a known Int32 SQL field.");
             var expression = planner.Build(part);
             if (expression is null) throw new ProfileLoweringException(planner.Problem!.Code, planner.Problem.Reason);
-            operands.Add(new(expression, wrapper));
+            return new(expression, wrapper);
         }
     }
 }

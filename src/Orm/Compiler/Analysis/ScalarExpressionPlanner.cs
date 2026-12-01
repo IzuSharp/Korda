@@ -51,7 +51,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or "atom.a04.noCondition" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
         if (id is "atom.a04.isTrue" or "atom.a04.isFalse" &&
-            (call.TargetMethod.TypeArguments is not [var operand] || ScalarValueType.Find(operand)?.Descriptor.Id.Value
+            (call.TargetMethod.TypeArguments is not [var truthCarrier] || ScalarValueType.Find(truthCarrier)?.Descriptor.Id.Value
                 is not ("boolean" or "int16" or "int32" or "int64" or "float64" or "decimal" or "text")))
             return Reject(call, "ORMPC012", "This truth test requires a proved Boolean, numeric or text operand.");
         if (id == "model.a04.operatormetadata.identity.connective")
@@ -82,11 +82,12 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, arity, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where")
             return Composite(call, binding, null, id == "select.where" ? 2 : 1, false, parentGroup);
-        if (id is "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge")
+        if (ScalarComparisonRecipe.Matches(id))
         {
-            if (field is null || call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_Int32 }])
-                return Reject(call, "ORMPC012", "This comparison requires a proved Int32 operand recipe.");
-            return Composite(call, binding, field, 2, true, parentGroup);
+            if (field is null || call.TargetMethod.TypeArguments is not [var operand] ||
+                operand.SpecialType == SpecialType.None || ScalarValueType.Find(operand) is null)
+                return Reject(call, "ORMPC012", "The comparison carrier has no proved scalar operand recipe.");
+            return Composite(call, binding, field, 2, true, parentGroup, operand.SpecialType);
         }
         if (field is null || call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
             !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
@@ -621,7 +622,16 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             inputs.Add(Input(argument, operation, inputs.Count, kind,
                 [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
         }
-        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        // The raw overload snapshots with left.Type; inferred SQL text can accept NULL.
+        SqlTypeDescriptor? receiverType = null;
+        if (childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId) &&
+            inputs.Any(i => i.Kind == EvaluationInputKind.RawValue))
+        {
+            var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
+            try { receiverType = fields.Text(children[0]!).TypeDescriptor; }
+            catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
+        }
+        var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: receiverType);
         return new(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures);
     }
 
