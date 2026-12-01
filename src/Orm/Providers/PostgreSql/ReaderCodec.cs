@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Data;
 using System.Data.Common;
 using Korda.Orm.Execution;
@@ -10,7 +11,7 @@ namespace Korda.Orm.PostgreSql;
 // The explicitly closed wire type is shared by ordinary and native batch commands.
 internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[] storageNames,
     Func<T, TStore> encode, Func<TStore, T> decode, SqlTypeId? element = null,
-    Func<DbDataReader,int,TStore>? read = null, Func<NpgsqlParameter>? createOutput = null)
+    Func<DbDataReader,int,TStore>? read = null, Func<NpgsqlParameter>? createOutput = null, string wireSchema = "pg_catalog")
     : IProviderReadCodec<T>, IProviderWriteCodec<T>, IProviderOutputCodec<T>
 {
     public void ValidateType(SqlTypeDescriptor type)
@@ -33,6 +34,15 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     {
         if (type.Descriptor != occurrence.Type) throw Diagnostics.Conflict();
         ParameterCapture.ValidateValue(type.Descriptor, value);
+        if (value is ImmutableDictionary<string,string?> entries)
+        {
+            foreach (var (key, entry) in entries)
+            {
+                ParameterCapture.ValidateValue(SqlTypes.Text.Descriptor, key);
+                ParameterCapture.ValidateValue(SqlTypes.NullableText.Descriptor, entry);
+                if (key.Contains('\0') || entry?.Contains('\0') == true) throw Diagnostics.Facet();
+            }
+        }
         if (value is System.Net.IPNetwork network && network.BaseAddress.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 &&
             network.BaseAddress.ScopeId != 0) throw Diagnostics.Facet();
         if (value is SqlOffsetTime clock && (clock.NanosecondsOfDay % 1000 != 0 || clock.OffsetSeconds is <= -57_600 or >= 57_600))
@@ -57,7 +67,10 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
         if (target.Parameters is not NpgsqlParameterCollection) throw OrmSession.Incompatible();
         parameter.ParameterName = occurrence.Name;
         parameter.Direction = direction;
-        parameter.NpgsqlDbType = id == "text" && type.Descriptor.Facets.Length.HasValue ? NpgsqlDbType.Varchar : dbType;
+        if (wireSchema == "pg_catalog")
+            parameter.NpgsqlDbType = id == "text" && type.Descriptor.Facets.Length.HasValue ? NpgsqlDbType.Varchar : dbType;
+        else
+            parameter.DataTypeName = wireSchema + "." + storageNames[0];
         parameter.Precision = (byte)(type.Descriptor.Facets.Precision ?? 0);
         parameter.Scale = (byte)(type.Descriptor.Facets.Scale ?? 0);
     }
@@ -92,7 +105,9 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     {
         if (reader is not NpgsqlDataReader pg) throw ProviderCodecCatalog.MissingRead();
         var wire = pg.GetPostgresType(ordinal);
-        if (wire.Namespace != "pg_catalog" || !storageNames.Contains(wire.InternalName, StringComparer.Ordinal))
+        if (wire.Namespace != wireSchema || !storageNames.Contains(wire.InternalName, StringComparer.Ordinal))
+            throw ProviderCodecCatalog.Mismatch(reader.GetName(ordinal), ordinal);
+        if (wireSchema != "pg_catalog" && wire is not Npgsql.PostgresTypes.PostgresBaseType)
             throw ProviderCodecCatalog.Mismatch(reader.GetName(ordinal), ordinal);
         // In Npgsql 11 an unknown-result text field reports string even when its backend OID is tid.
         if (id == "postgresql.tid" && (pg.GetDataTypeOID(ordinal) != wire.OID || pg.GetFieldType(ordinal) != typeof(NpgsqlTid)))

@@ -80,7 +80,9 @@ public sealed class PostgreSqlServices : ProviderServices
         if (reader is not NpgsqlDataReader pg || member.ClrType != typeof(T)) throw ProviderCodecCatalog.MissingRead();
         var wire = pg.GetPostgresType(ordinal);
         SqlTypeDescriptor type;
-        if (wire.Namespace == "pg_catalog" && wire.InternalName == "tid")
+        if (ExtensionType(wire) is { } extension)
+            type = extension with { Nullability = member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull };
+        else if (wire.Namespace == "pg_catalog" && wire.InternalName == "tid")
             type = member.IsNullable ? SqlTypes.NullableTupleId.Descriptor : SqlTypes.TupleId.Descriptor;
         else if (wire.Namespace == "pg_catalog" && wire.InternalName == "inet")
             type = member.IsNullable ? AdvancedTypeCatalog.Inet.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Inet.Type.Descriptor;
@@ -105,6 +107,8 @@ public sealed class PostgreSqlServices : ProviderServices
     {
         if (reader is not NpgsqlDataReader) throw ProviderCodecCatalog.MissingRead();
         var pg = ((NpgsqlDataReader)reader).GetPostgresType(ordinal);
+        if (ExtensionType(pg) is { } extension)
+            return BindDynamicReader(extension with { Nullability = SqlNullability.Nullable });
         if (pg.Namespace != "pg_catalog") throw ProviderCodecCatalog.MissingRead();
         return BindDynamicReader(pg.InternalName switch
         {
@@ -129,6 +133,15 @@ public sealed class PostgreSqlServices : ProviderServices
             _ => throw ProviderCodecCatalog.MissingRead()
         });
     }
+    private static SqlTypeDescriptor? ExtensionType(Npgsql.PostgresTypes.PostgresType type) =>
+        type is Npgsql.PostgresTypes.PostgresBaseType { Namespace: "public" } ? type.InternalName switch
+        {
+            "citext" => AdvancedTypeCatalog.Citext.Type.Descriptor,
+            "ltree" => AdvancedTypeCatalog.Ltree.Type.Descriptor,
+            "hstore" => AdvancedTypeCatalog.Hstore.Type.Descriptor,
+            _ => null
+        } : null;
+
     /// <inheritdoc/>
     public override void ValidateReaderColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member) =>
         codecs.GetRead(expected, member).ValidateColumn(reader, ordinal, expected, member);
