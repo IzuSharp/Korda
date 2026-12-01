@@ -509,8 +509,8 @@ internal static class RowComparisonConsumer
             }
 #endif
             short label = original ? OriginalRows.EnumLabel(session) : CompiledRows.EnumLabel(session);
-            bool missing = original ? OriginalRows.EnumMissing(session) : CompiledRows.EnumMissing(session);
-            if (label != -4 || missing) throw new Exception("The declared enum label lost one-based order or NULL.");
+            bool missingSequenceLabel = original ? OriginalRows.EnumMissing(session) : CompiledRows.EnumMissing(session);
+            if (label != -4 || missingSequenceLabel) throw new Exception("The declared enum label lost one-based order or NULL.");
             var keyTrace = new List<string>();
             var keyInput = CompositeKeyInput(session, three: true);
             DynamicRecord KeyInput() { keyTrace.Add("record"); return keyInput; }
