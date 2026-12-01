@@ -32,7 +32,7 @@ internal sealed partial class ScalarExpressionEmitter
     internal string Replay { get; private set; } = "";
 
     internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is ScopedTableRowQuery or ConstantPreference or WindowValueCall || node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
-        TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
+        node.Binding.OperationId is "document.json-array-length" or "document.jsonb-array-length" || TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarModelSlot.Replacement(node.Binding) is not null || ScalarModelSlot.Operand(node.Binding) is not null ||
         node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("nested.multiset" or "nested.collect" or "query.order" or "query.seek" or "order.key" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "metadata.a01.field.as" or "select.projection-shape" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
@@ -400,7 +400,8 @@ internal sealed partial class ScalarExpressionEmitter
                 parameters.Add("string " + name);
                 replayOperands.Add(Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(alias, true));
             }
-            else if ((declaration?.ValueType ?? ScalarValueType.Find(parameter.Type)) is { } scalar)
+            else if ((declaration?.ValueType ?? ScalarValueType.Find(parameter.Type) ??
+                (node.Binding.OperationId == "atom.a02.value" ? DocumentScalar.Find(parameter.Type) : null)) is { } scalar)
             {
                 string keyword = scalar.SourceKeyword(parameter.Type);
                 string value = name;
@@ -430,7 +431,7 @@ internal sealed partial class ScalarExpressionEmitter
                         (inferredText ? SqlTypes.NullableText.Descriptor : null);
                     var expectedDescriptor = referenceType ?? scalar.Descriptor;
                     if (slot.CaptureGuard is not null ||
-                        slot.ParameterOrdinal != i || (declaration is null ? ScalarValueType.Find(slot.ValueType) != scalar :
+                        slot.ParameterOrdinal != i || (declaration is null ? (ScalarValueType.Find(slot.ValueType) ?? DocumentScalar.Find(slot.ValueType)) != scalar :
                             !SymbolEqualityComparer.Default.Equals(slot.ValueType, parameter.Type)) ||
                         slot.Descriptor != expectedDescriptor || slot.Operation.SourceSpan != syntax.Span || slot.Ordinal != ordinal ||
                         !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Result.Slots.Any(s =>
@@ -439,9 +440,9 @@ internal sealed partial class ScalarExpressionEmitter
                     string descriptor = declaration is not null ? "declaration.Type" :
                         node.ConstantValue is ScalarConversion { RawMember: { } sourceMember } ? Orm + "SqlTypes." + sourceMember :
                         method.Parameters.Any(p => p.Name == "type") ? "@type" :
-                        referenceType is not null ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
+                        referenceType is not null || DocumentScalar.IsDocument(scalar) ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
                     if (node.ConstantValue is ScalarCaseStage)
-                        descriptor = referenceType is not null ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
+                        descriptor = referenceType is not null || DocumentScalar.IsDocument(scalar) ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
                     bool checkedCount = QueryOrderProof.RawCount(method, parameter) && parameter.Type.SpecialType == SpecialType.System_Int32;
                     sources.Add(ordinal, checkedCount
                         ? Orm + "ParameterCapture.NonNegativeInt32(" + descriptor + ", " + value + ", \"count\")"

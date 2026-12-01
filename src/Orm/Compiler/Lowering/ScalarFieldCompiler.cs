@@ -33,6 +33,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (expression.Binding.OperationId is "document.json-array-length" or "document.jsonb-array-length")
+            return (Field<T>)(IField)DocumentLength(expression);
         if (expression.ConstantValue is ScalarFieldModel) return (Field<T>)ReadConditionalModel(expression);
         if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<T>(expression, slot);
         if (AggregateFieldRecipes.Function(expression.Binding) is { } aggregate) return Aggregate(expression, aggregate, type);
@@ -243,6 +245,10 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             operand.ConstantValue is WindowValueCall ? (Field<T>)ValueWindow(operand) : makeField(operand));
         return type.Member switch
         {
+            nameof(Sql.JsonType) => Project<JsonText>(e => Leaf(e, Sql.JsonType)),
+            nameof(Sql.NullableJsonType) => Project<JsonText?>(e => Leaf(e, Sql.NullableJsonType)),
+            nameof(Sql.JsonbType) => Project<JsonbText>(e => Leaf(e, Sql.JsonbType)),
+            nameof(Sql.NullableJsonbType) => Project<JsonbText?>(e => Leaf(e, Sql.NullableJsonbType)),
             nameof(AdvancedTypeCatalog.Cidr) => Project<System.Net.IPNetwork>(e => Declared(e, AdvancedTypeCatalog.Cidr)),
             nameof(AdvancedTypeCatalog.Citext) => Project<string>(e => Declared(e, AdvancedTypeCatalog.Citext)),
             nameof(AdvancedTypeCatalog.Hstore) => Project<ImmutableDictionary<string, string?>>(e => Declared(e, AdvancedTypeCatalog.Hstore)),
@@ -443,11 +449,9 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "model.a04.conditionoperations.and.template": return ConditionOperand(operands[0]).And(Fragment(operands[1]));
             case "model.a04.conditionoperations.or.template": return ConditionOperand(operands[0]).Or(Fragment(operands[1]));
             case "model.a04.conditionoperations.xor.template": return ConditionOperand(operands[0]).Xor(Fragment(operands[1]));
-            case "document.is-json": return Text(operands[0]).IsJson();
-            case "document.is-not-json": return Text(operands[0]).IsNotJson();
-            case "model.e13.isjson.replace-field":
-                try { return Predicate(operands[0]).WithIsJsonField(Text(operands[1])); }
-                catch (KordaOrmException invalid) { throw new ScalarValidationException(expression.Invocation, invalid); }
+            case "document.is-json":
+            case "document.is-not-json":
+            case "model.e13.isjson.replace-field": return DocumentTest(expression);
             case "pg-type.range-contains": return PostgresRangeContains(expression);
             case "model.operator-converse":
                 try { return Predicate(operands.Single()).Converse(); }
