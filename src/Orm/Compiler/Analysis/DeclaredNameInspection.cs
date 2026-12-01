@@ -13,7 +13,7 @@ internal static partial class NameInspectionLiteral
             operand = conversion.Operand;
         if (operand is ILocalReferenceOperation local && local.Type is INamedTypeSymbol { ContainingNamespace.Name: "Orm" } carrier &&
             carrier.ContainingAssembly.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" &&
-            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(Asterisk))
+            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(Asterisk))
             return RetainedLocal(local, matcher, bindings);
         if (RecordResult(operand, matcher, bindings) is { } recordResult) return recordResult;
         if (operand is IInvocationOperation { TargetMethod.Name: nameof(Enumerable.Count), Arguments: [var source], SemanticModel: { } model } count &&
@@ -50,6 +50,10 @@ internal static partial class NameInspectionLiteral
                 ImmutableArray<ISqlSequenceDeclaration> sequences => ItemOrLength(sequences),
                 ImmutableArray<SqlConstraint> constraints => ItemOrLength(constraints),
                 ImmutableArray<SqlKeyColumn> keyColumns => ItemOrLength(keyColumns),
+                ImmutableArray<MergeModelAction> actions => ItemOrLength(actions),
+                ImmutableArray<MutationField> mutationFields => ItemOrLength(mutationFields),
+                ImmutableArray<MutationAssignment> assignments => ItemOrLength(assignments),
+                ImmutableArray<MutationRow> rows => ItemOrLength(rows),
                 ImmutableArray<SqlTypeDescriptor> types => ItemOrLength(types),
                 _ => null
             };
@@ -77,8 +81,14 @@ internal static partial class NameInspectionLiteral
             bindings.Add(binding);
             return name.Parts();
         }
+        if (call is not null && (binding.ResultRuleId == "insert.closed-rows" ||
+            binding.OperationId == "insert.target" && method.ContainingType.Name == nameof(Sql) ||
+            binding.OperationId == "insert.defaults" && method.ContainingType.Name == nameof(DmlOperations)))
+            return DeclaredInsert(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "ddl.constraint-model")
             return ConstraintModel(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "merge.action-model" && call is not null)
+            return DeclaredMergeModel(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "merge.declaration" && call is not null)
             return StandardMerge(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.cte-mutation" && call is not null)

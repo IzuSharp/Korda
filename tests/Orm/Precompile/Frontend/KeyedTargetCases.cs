@@ -31,30 +31,46 @@ internal static class KeyedTargetCases
             foreach (var stage in new [] { $"Sql.MergeInto(table,{collection})", $"Sql.MergeInto(table).Columns({collection})" })
                 samples.Add((mixed, stage + ".Key(id).Select(Sql.Select(Sql.Literal(7),Sql.Literal(\"label\",SqlTypes.Text)))"));
         AddStandardMerge(samples);
+        VerifyTemplates(basis, profiles, "KeyedTargets", samples, postgresOnly: true);
+    }
+
+    internal static void VerifyTemplates(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string name,
+        List<(string Setup, string Command)> samples, bool postgresOnly, params (string Source, string Diagnostic)[] negatives)
+    {
         var code = string.Join("\n", samples.Select((s,i) =>
             $"static int Q{i}(OrmSession session) {{ {s.Setup} return {s.Command}.Execute(session); }}\n" +
             $"public static Mutation Original{i}() {{ {s.Setup} return {s.Command}; }}"));
-        var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class KeyedTargets {" + code + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
-        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("KeyedTargets.cs"));
-        var compilation = basis.WithAssemblyName("KeyedTargetOracle").AddSyntaxTrees(tree);
+        code += string.Join("\n", negatives.Select(n => n.Source));
+        var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class " + name + " {" + code + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath(name + ".cs"));
+        var compilation = basis.WithAssemblyName(name + "Oracle").AddSyntaxTrees(tree);
         using var image = new MemoryStream();
         var emission = compilation.Emit(image);
         if (!emission.Success) throw new InvalidOperationException(string.Join("\n", emission.Diagnostics));
         image.Position = 0;
-        var original = AssemblyLoadContext.Default.LoadFromStream(image).GetType("KeyedTargets")!;
+        var original = AssemblyLoadContext.Default.LoadFromStream(image).GetType(name)!;
         var catalog = MethodBindingCatalog.Core;
         var analysis = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (analysis.Length != samples.Count) throw new InvalidOperationException("A keyed target overload was omitted.");
+        if (analysis.Length != samples.Count + negatives.Length ||
+            !analysis.Skip(samples.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(negatives.Select(n => n.Diagnostic)))
+            throw new InvalidOperationException(name + " rejected " + string.Join(",", analysis.Skip(samples.Count).Select(s => s.Diagnostic?.Code)));
         var replacements = new List<SiteReplacement>();
-        var postgres = profiles.Single(p => p.Profile.Family == DatabaseFamily.PostgreSql);
         for (int i = 0; i < samples.Count; i++)
         {
             var command = (Mutation)original.GetMethod("Original" + i)!.Invoke(null,null)!;
             var plan = analysis[i].Plan ?? throw new InvalidOperationException(samples[i].Command + ": " + analysis[i].Diagnostic?.Message);
-            var actual = plan.Variants.Single().Templates.Single();
-            if (actual.Key != postgres.Name || actual.Value.TemplateId != SqlRenderer.Render(command,postgres.Profile).Id ||
-                analysis[i].RejectedProfiles.Length != 3) throw new InvalidOperationException(samples[i].Command);
+            var templates = plan.Variants.Single().Templates;
+            foreach (var profile in profiles)
+            {
+                if (postgresOnly && profile.Profile.Family != DatabaseFamily.PostgreSql)
+                {
+                    if (templates.ContainsKey(profile.Name) || !analysis[i].RejectedProfiles.Any(r => r.Candidate.Name == profile.Name))
+                        throw new InvalidOperationException(samples[i].Command);
+                }
+                else if (!templates.TryGetValue(profile.Name, out var template) || template.TemplateId != SqlRenderer.Render(command, profile.Profile).Id)
+                    throw new InvalidOperationException(profile.Name + " " + samples[i].Command);
+            }
             if (!CompiledSiteEmitter.TryEmit(compilation,plan,out var replacement,out var reason) || replacement is null)
                 throw new InvalidOperationException(reason);
             replacements.Add(replacement);
