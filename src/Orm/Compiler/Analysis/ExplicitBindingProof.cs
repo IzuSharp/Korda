@@ -33,7 +33,7 @@ internal static class ExplicitBindingProof
             var recipes = ImmutableArray.CreateBuilder<string>();
             var handles = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();
             IInvocationOperation[] operands;
-            var xor = default(MethodBinding);
+            MethodBinding? xor = null;
             if (valueType.Carrier == SpecialType.System_Int32 && Match(field, "scalar.bitXor", out xor) &&
                 field.Arguments is [{ Value: IInvocationOperation left }, { Value: IInvocationOperation right }] && Positional(field))
                 operands = [left, right];
