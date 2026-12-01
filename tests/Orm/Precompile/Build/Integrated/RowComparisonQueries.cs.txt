@@ -230,6 +230,13 @@ internal static class CompiledRows
     internal static string ReadBinaryValueBaseType(OrmSession session) =>
         Sql.Select(Sql.Literal(Sql.JsonbValue(Sql.JsonbArray(Sql.One()), Sql.Literal("$[0]"))
             .WithJsonBaseType(Sql.GetDataType<JsonbText?>()).GetJsonBaseType().Id.Value)).First(session);
+    internal static int DeclaredMixedRangeSqlite(Func<short> read, Func<Param<short>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var high = Sql.Param("limit", SqlTypes.Int16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short)4).Between(upper: high, lower: read())),
+            SqliteProfile.Create(), bind(high)).FirstOrDefault(open());
+    }
+
     internal static long? DeclaredShortSumSqlite(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
     {
         var left = Sql.Param("lhs", SqlTypes.Int16);
@@ -252,6 +259,13 @@ internal static class CompiledRows
     }
 
 #if !KORDA_ORM_SQLITE_FIXTURE
+    internal static int DeclaredMixedRangePostgres(Func<short> read, Func<Param<short>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var high = Sql.Param("limit", SqlTypes.Int16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short)4).Between(upper: high, lower: read())),
+            PostgreSqlProfile.Create(), bind(high)).FirstOrDefault(open());
+    }
+
     internal static long? DeclaredShortSumPostgres(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
     {
         var left = Sql.Param("lhs", SqlTypes.Int16);
@@ -273,6 +287,13 @@ internal static class CompiledRows
         return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short?)7).Between(upper: high, lower: low)), PostgreSqlProfile.Create(), bind(low, high)).FirstOrDefault(open());
     }
 
+    internal static int DeclaredMixedRangeMySql(Func<short> read, Func<Param<short>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var high = Sql.Param("limit", SqlTypes.Int16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short)4).Between(upper: high, lower: read())),
+            MySqlProfile.Create(0), bind(high)).FirstOrDefault(open());
+    }
+
     internal static long? DeclaredShortSumMySql(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
     {
         var left = Sql.Param("lhs", SqlTypes.Int16);
@@ -292,6 +313,13 @@ internal static class CompiledRows
         var low = Sql.Param("bound", SqlTypes.NullableInt16);
         var high = Sql.Param("bound", SqlTypes.NullableInt16);
         return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short?)7).Between(upper: high, lower: low)), MySqlProfile.Create(0), bind(low, high)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredMixedRangeMaria(Func<short> read, Func<Param<short>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var high = Sql.Param("limit", SqlTypes.Int16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short)4).Between(upper: high, lower: read())),
+            MariaDbProfile.Create(0), bind(high)).FirstOrDefault(open());
     }
 
     internal static long? DeclaredShortSumMaria(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)

@@ -30,7 +30,8 @@ internal sealed partial class StructuralSqlOperand
         else if (owner == nameof(Sql) && binding.OperationId is "atom.a05.exists" or "atom.a05.unique" &&
             call.Arguments is [var sourceArgument] && Read(sourceArgument.Value, sourceArgument.Parameter!.Type) is Query<object> predicateQuery)
             result = method.Name == nameof(Sql.Exists) ? Sql.Exists(predicateQuery) : Sql.Unique(predicateQuery);
-        else if (binding.ResultRuleId == "comparison.closed" || windowHandles is not null && binding.ResultRuleId == "comparison.parameter")
+        else if (binding.ResultRuleId == "comparison.closed" || windowHandles is not null && binding.ResultRuleId == "comparison.parameter" ||
+            windowInput is not null && binding.ResultRuleId == "comparison.mixed")
         {
             object? receiver = call.Instance is { } instance ? Read(instance, instance.Type!) : null;
             var args = new object?[method.Parameters.Length];

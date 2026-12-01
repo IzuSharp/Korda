@@ -257,6 +257,25 @@ internal static class RowComparisonConsumer
                     throw new InvalidOperationException("The SDK fixture has only a SQLite provider.");
 #endif
 
+                int Mixed(Func<short> read, Func<Param<short>, ParameterValues> bind) =>
+                    db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.DeclaredMixedRangeSqlite(read, bind, OpenArithmetic) : CompiledRows.DeclaredMixedRangeSqlite(read, bind, OpenArithmetic)) :
+#if !KORDA_ORM_SQLITE_FIXTURE
+                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.DeclaredMixedRangePostgres(read, bind, OpenArithmetic) : CompiledRows.DeclaredMixedRangePostgres(read, bind, OpenArithmetic)) :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.DeclaredMixedRangeMaria(read, bind, OpenArithmetic) : CompiledRows.DeclaredMixedRangeMaria(read, bind, OpenArithmetic)) :
+                    (original ? OriginalRows.DeclaredMixedRangeMySql(read, bind, OpenArithmetic) : CompiledRows.DeclaredMixedRangeMySql(read, bind, OpenArithmetic));
+#else
+                    throw new InvalidOperationException("The SDK fixture has only a SQLite provider.");
+#endif
+                short LowerRange() { arithmeticTrace.Add("capture"); return -2; }
+                ParameterValues UpperRange(Param<short> upper) { arithmeticTrace.Add("bind"); return ParameterValues.Empty.With(upper, (short)4); }
+                if (Mixed(LowerRange, UpperRange) != 1 || !arithmeticTrace.SequenceEqual(["capture", "bind", "session"]))
+                    throw new Exception("A range with a declared and a captured bound changed its evaluation or equality boundary.");
+                arithmeticTrace.Clear();
+                short ThrowRange() { arithmeticTrace.Add("throw"); throw new ArithmeticException("bound"); }
+                try { _ = Mixed(ThrowRange, UpperRange); throw new Exception("The range discarded the throwing endpoint."); }
+                catch (ArithmeticException e) when (e.Message == "bound") { }
+                if (!arithmeticTrace.SequenceEqual(["throw"])) throw new Exception("A throwing endpoint advanced to bind or session.");
+                arithmeticTrace.Clear();
                 ParameterValues AddInputs(Param<short> left, Param<short?> right)
                 {
                     arithmeticTrace.Add("bind");
