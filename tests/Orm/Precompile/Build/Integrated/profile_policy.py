@@ -25,19 +25,26 @@ def verify(project, sqlite_asset, env, run):
         generation = store / "generations" / json.loads(current.read_bytes())["inputHash"]
         manifest_file = generation / "manifest.json"
         manifest = json.loads(manifest_file.read_bytes())
-        site, = (s for s in manifest["sites"] if s["classification"] == "Compiled")
-        template, = site["templates"]
-        candidate, = site["candidates"]
-        assert template["profileIdentity"] == candidate["profileIdentity"] and candidate["provenance"] == policy.name
+        sites = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
+        assert sorted(binding for site in sites for binding in site["bindingIds"] if binding.startswith("execution.")) == [
+            "execution.first", "execution.single-async"]
         generated = [obj / f["ownedRelativePath"] for f in manifest["generatedFiles"]]
-        helper, = (obj / f["ownedRelativePath"] for f in manifest["generatedFiles"] if f["kind"] == "Plan")
-        marker = re.escape('TemplateId("' + template["templateId"] + '"), ')
-        sql, = re.findall(marker + r'("(?:\\.|[^"\\])*")', helper.read_text(encoding="utf-8-sig"))
+        helpers = {path.name: path for path in generated if path.name.startswith("Site_")}
+        assert set(helpers) == {"Site_" + site["siteId"] + ".g.cs" for site in sites}
+        sql_by_site = {}
+        for site in sites:
+            template, = site["templates"]
+            candidate, = site["candidates"]
+            assert template["profileIdentity"] == candidate["profileIdentity"] and candidate["provenance"] == policy.name
+            helper = helpers["Site_" + site["siteId"] + ".g.cs"]
+            marker = re.escape('TemplateId("' + template["templateId"] + '"), ')
+            sql, = re.findall(marker + r'("(?:\\.|[^"\\])*")', helper.read_text(encoding="utf-8-sig"))
+            sql_by_site[site["siteId"]] = json.loads(sql)
         files = {}
         for path in (stamp, current, managed, native, manifest_file, *generated):
             with path.open("rb") as content:
                 files[path] = (hashlib.file_digest(content, "sha256").digest(), path.stat().st_mtime_ns)
-        return json.loads(sql), files
+        return sql_by_site, files
 
     def change(expected, previous=None):
         policy.write_text(json.dumps(config))
