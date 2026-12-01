@@ -581,7 +581,17 @@ internal static class RowComparisonConsumer
                 string.Join(",", events) != expected[i] + ",session")
                 throw new Exception($"A record predicate changed its value, slots or C# order: {i}/{result}/{slots}.");
         }
+        events.Clear();
+        long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        int BoundValueRow() => original ? OriginalRows.PhysicalValueRow(Read, Text, Session) : CompiledRows.PhysicalValueRow(Read, Text, Session);
+        if (BoundValueRow() != 1 || Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2) ||
+            !events.SequenceEqual(["record", "text", "session"]))
+            throw new Exception("The dynamic record row lost its captured value, schema, or evaluation order.");
         record = invalid;
+        events.Clear();
+        try { _ = BoundValueRow(); throw new Exception("An incompatible dynamic record reached the database."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002" && error.Operation == "Membership") { }
+        if (!events.SequenceEqual(["record", "text"])) throw new Exception("The record layout failure crossed the session evaluation.");
         for (int i = 0; i < expected.Length; i++)
         {
             events.Clear();

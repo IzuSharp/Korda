@@ -108,6 +108,8 @@ internal static class VariableRowCases
             recordCases.Add($"{left}.{name}({record}, {record})");
             recordCases.Add($"{left}.{name}((System.Collections.Generic.IEnumerable<DynamicRecord>)new[] {{ {record}, {record} }})");
         }
+        recordCases.Add($"{left}.Record({record}).FieldsRow.Eq({left})");
+        recordCases.Add($"{left}.Record({record}).ValuesRow.Eq({left})");
         const string makeRecord = """
             private static DynamicRecord Input(int[] values) => new(
                 ResultShape.Flat([new ResultColumn(0, "a", SqlTypes.Int32.Descriptor), new ResultColumn(1, "b", SqlTypes.Int32.Descriptor)]),

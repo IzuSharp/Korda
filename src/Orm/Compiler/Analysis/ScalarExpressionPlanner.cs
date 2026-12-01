@@ -974,7 +974,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 ScalarValueType.Find(witnessed) is not null)
                 value = fieldConversion.Operand;
             MethodBinding? recordRowProperty = null;
-            if (binding.OperationId == "row.components" && parameter.Ordinal == 0 && value is IPropertyReferenceOperation
+            if (parameter.Ordinal == 0 && (binding.OperationId == "row.components" ||
+                FixedRowComparison.IsVariableRow(parameter.Type)) && value is IPropertyReferenceOperation
                 { Property.GetMethod: { } getter, Instance: IInvocationOperation record })
             {
                 recordRowProperty = matcher.Match(getter).Binding;
