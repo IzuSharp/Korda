@@ -37,6 +37,7 @@ internal static partial class Program
             var services = new SqliteServices(SqliteProfile.Create(),SqliteServices.DefaultCodecs);
             Storage(connection,services);
             await Intervals(session, connection, services);
+            await IntegerValues(session, connection, services);
             DdlScannerCases();
             await Catalog(connection);
             NestedPayload(connection, services);

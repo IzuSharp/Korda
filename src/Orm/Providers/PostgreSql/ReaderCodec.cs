@@ -1,5 +1,6 @@
 using System.Data;
 using System.Data.Common;
+using System.Numerics;
 using Korda.Orm.Execution;
 using Npgsql;
 using NpgsqlTypes;
@@ -17,6 +18,8 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     {
         if (id == "interval-day-second" && type.Facets.Precision is < 0 or > 6)
             throw new KordaOrmException("KORM-DIALECT-001", "Bind", "PostgreSQL day-to-second intervals support precision 0 through 6.");
+        if (id is ("int8" or "uint8" or "uint16" or "uint32" or "decimal-integer") && type.Facets != new TypeFacets())
+            throw Diagnostics.Conflict();
         if (type.Id.Value != id || type.ClrIdentity != ClrTypeIdentity.FromRuntime(typeof(T)) ||
             type.Facets.ElementType != element || type.Facets.Length.HasValue && id is not ("text" or "binary") ||
             id == "timetz" && (type.Facets.Precision ?? 6) > 6 ||
@@ -33,6 +36,8 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
     {
         if (type.Descriptor != occurrence.Type) throw Diagnostics.Conflict();
         ParameterCapture.ValidateValue(type.Descriptor, value);
+        if (value is BigInteger integer && BigInteger.Abs(integer) >= ScalarCodecs.NumericRange.ExclusiveLimit)
+            throw new KordaOrmException("KORM-BIND-005", "Bind", "PostgreSQL NUMERIC supports at most 131072 integral digits.");
         if (value is SqlOffsetTime clock && (clock.NanosecondsOfDay % 1000 != 0 || clock.OffsetSeconds is <= -57_600 or >= 57_600))
             throw Diagnostics.Facet();
         if (value is string text && text.Contains('\0') ||
@@ -91,6 +96,9 @@ internal sealed class PgCodec<T, TStore>(string id, NpgsqlDbType dbType, string[
         if (reader is not NpgsqlDataReader pg) throw ProviderCodecCatalog.MissingRead();
         var wire = pg.GetPostgresType(ordinal);
         if (wire.Namespace != "pg_catalog" || !storageNames.Contains(wire.InternalName, StringComparer.Ordinal))
+            throw ProviderCodecCatalog.Mismatch(reader.GetName(ordinal), ordinal);
+        if (id is ("int8" or "uint8" or "uint16" or "uint32" or "decimal-integer") &&
+            (pg.GetDataTypeOID(ordinal) != wire.OID || pg.GetFieldType(ordinal) == typeof(string)))
             throw ProviderCodecCatalog.Mismatch(reader.GetName(ordinal), ordinal);
         // In Npgsql 11 an unknown-result text field reports string even when its backend OID is tid.
         if (id == "postgresql.tid" && (pg.GetDataTypeOID(ordinal) != wire.OID || pg.GetFieldType(ordinal) != typeof(NpgsqlTid)))

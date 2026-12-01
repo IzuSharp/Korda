@@ -56,7 +56,7 @@ internal static class Program
     [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Exercise the generated DTO mapper at runtime.")]
 #endif
     private static Reading ReadDto(OrmSession session) =>
-        Sql.Select(Sql.Project<Reading>(Sql.One().As("Value"))).First(session);
+        Sql.Select(Sql.Project<Reading>(Sql.One().As(_ => "Value"))).First(session);
 
     private static string FaultProbe(SqliteConnection db, SqliteServices services) =>
         Sql.Select(Sql.Upper(Sql.Value("abc"))).First(OrmSession.Borrow(db, SqliteProfile.Create(), services));

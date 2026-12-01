@@ -174,7 +174,7 @@ internal sealed class GenerationInventory
         return entries;
     }
 
-    internal ITaskItem[] Commit(RetainedGeneration next)
+    internal ITaskItem[] Commit(RetainedGeneration next, CancellationToken token)
     {
         var entries = Load(false);
         if (entries.FirstOrDefault(e => e.InputHash == next.InputHash) is { } existing)
@@ -182,6 +182,8 @@ internal sealed class GenerationInventory
             if (existing.ManifestSha256 != next.ManifestSha256) throw Invalid("An immutable generation changed.");
         }
         else entries.Add(next);
+        // Cancellation wins until publication starts. Finish the pointer update once ownership is recorded.
+        token.ThrowIfCancellationRequested();
         // A crash after recording ownership leaves the previous current pointer valid.
         Write(Inventory, new RetainedGenerations([.. entries.OrderBy(e => e.InputHash, StringComparer.Ordinal)]));
         Write(Current, new GenerationPointer(next.InputHash, next.ManifestSha256));

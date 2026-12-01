@@ -158,10 +158,11 @@ if (suite is "all" or "semantics")
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarValueCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ConditionalProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     SchemaCases.Run(compilation.RemoveAllSyntaxTrees(), profiles);
-    Check(ClrIdentityBuilder.FromSymbol(first.Type!, compilation) == ClrTypeIdentity.FromRuntime(typeof(int)), "Portable Int32 identity differs.");
+    ClrIdentityCases.Verify(compilation.RemoveAllSyntaxTrees());
 }
 
 Console.WriteLine("Passed frontend host checks for suite " + suite + ".");

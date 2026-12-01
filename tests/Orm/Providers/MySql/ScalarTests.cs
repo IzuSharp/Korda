@@ -37,6 +37,26 @@ internal static class ScalarTests
         Reject("KORM-MAP-002", () => readMicros(reader,2));
     }
 
+    internal static async Task FloatingFunctions(OrmSession session)
+    {
+        double adjacent = Math.BitIncrement(1d);
+        (Field<double> Field, double Expected)[] cases = [
+            (Sql.Abs(Sql.Value(-adjacent)), adjacent),
+            (Sql.Ceil(-12.25), -12d), (Sql.Floor(-12.25), -13d),
+            (Sql.Minus(-adjacent), adjacent), (Sql.Neg(adjacent), -adjacent),
+            (Sql.Round(-12.25), -12d), (Sql.Round(-12.375, 2), -12.38),
+            (Sql.Trunc(-12.25), -12d), (Sql.Trunc(-12.375, 2), -12.37)
+        ];
+        foreach (var (field, expected) in cases)
+        {
+            double actual = await Sql.Select(field).SingleAsync(session);
+            if (actual != expected)
+                throw new InvalidOperationException($"Float64 scalar returned {actual:R}, expected {expected:R}.");
+        }
+        if (await Sql.Select(Sql.AbsNullable((double?)null)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("ABS must preserve typed NULL.");
+    }
+
     internal static async Task VendorBinary(OrmSession session, DatabaseFamily family)
     {
         byte[] message = [0, 255];
