@@ -5,6 +5,8 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class FixedRowComparison
 {
+    internal static bool IsOperation(string? id) => id is "row.constructor" or "row.compare";
+
     internal static bool Supports(MethodBinding binding, IMethodSymbol method)
     {
         if (method.TypeArguments.IsEmpty || method.TypeArguments.Any(t => ScalarValueType.Find(t.SpecialType) is null)) return false;
