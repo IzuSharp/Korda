@@ -9,7 +9,7 @@ namespace Korda.Orm.Compiler.Lowering;
 internal static class StructuralQueryCompiler
 {
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher,
-        out ImmutableArray<IInvocationOperation> arrayInputs)
+        out ImmutableArray<IInvocationOperation> capturedCalls)
     {
         bool structuralField = false, capturedWindow = false;
         ImmutableArray<IInvocationOperation>.Builder? values = null;
@@ -17,10 +17,10 @@ internal static class StructuralQueryCompiler
         {
             var rule = matcher.Match(call.TargetMethod).Binding?.ResultRuleId;
             if (rule == "window.captured") capturedWindow = true;
-            if (rule == "array.captured") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
+            if (rule is "array.captured" or "document.captured-access") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
             if (rule is "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access") structuralField = true;
         }
-        arrayInputs = values?.ToImmutable() ?? [];
+        capturedCalls = values?.ToImmutable() ?? [];
         if (capturedWindow) return false;
         if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" ||
             structuralField && binding.OperationId is "select.projection" or "select.where")

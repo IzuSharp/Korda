@@ -9,6 +9,12 @@ namespace Korda.Orm.Compiler.Lowering;
 internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes,
     IReadOnlyDictionary<ILocalSymbol, WindowHandle>? windowHandles = null, (IOperation Source, IField Field)? windowInput = null)
 {
+    internal IInvocationOperation? CapturedCall { get; init; }
+    internal ImmutableArray<StructuralInputSlot> CapturedSlots { get; private set; }
+
+    internal static IField ParameterField<T>(SqlType<T> type, int ordinal) =>
+        new Field<T>(type, SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1), type.Descriptor), ParameterValues.Empty);
+
     internal List<ILocalReferenceOperation> TableReads { get; } = [];
 
     internal sealed class Unproved(IOperation input, string code, string detail) : Exception(detail)
