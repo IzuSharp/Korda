@@ -40,6 +40,11 @@ internal static class BooleanPredicateCases
         foreach (ConditionOperator connective in Enum.GetValues<ConditionOperator>())
             cases.Add(($"Sql.Condition(ConditionOperator.{connective}, Sql.True(), {left}, Sql.Unknown())",
                 Sql.Condition(connective, Sql.True(), constant, unknown)));
+        cases.Add(("Sql.And(new Condition[] { })", Sql.And(new Condition[] { })));
+        cases.Add(("Sql.Or(new Condition[] { Sql.Unknown() })", Sql.Or(new[] { Sql.Unknown() })));
+        cases.Add(($"Sql.Xor(new[] {{ {left}, Sql.False(), Sql.True() }})", Sql.Xor(new[] { constant, Sql.False(), Sql.True() })));
+        cases.Add(("Sql.Condition(conditions: (System.Collections.Generic.IEnumerable<Condition>)new[] { Sql.True(), Sql.Unknown() }, operation: ConditionOperator.Or)",
+            Sql.Condition(conditions: (IEnumerable<Condition>)new[] { Sql.True(), Sql.Unknown() }, operation: ConditionOperator.Or)));
         cases.Add(("Sql.NoCondition()", Sql.NoCondition()));
         cases.Add(("Sql.Condition(Sql.Not(Sql.Value(false)))", Sql.Condition(Sql.Not(required))));
         cases.Add(("Sql.Condition(Sql.Not(Sql.Value((bool?)null)))", Sql.Condition(Sql.Not(nullable))));
@@ -53,6 +58,8 @@ internal static class BooleanPredicateCases
         const string dynamicSites = """
             object Dynamic(OrmSession s, Condition[] list) => Sql.Select(Sql.Field(Sql.And(list))).First(s);
             object DynamicOperator(OrmSession s, ConditionOperator op) => Sql.Select(Sql.Field(Sql.Condition(op, Sql.True()))).First(s);
+            object Iterable(OrmSession s, System.Collections.Generic.IEnumerable<Condition> list) =>
+                Sql.Select(Sql.Field(Sql.Condition(ConditionOperator.And, list))).First(s);
             object InvalidOperator(OrmSession s) => Sql.Select(Sql.Field(Sql.Condition((ConditionOperator)77))).First(s);
             """;
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" + string.Join("\n", methods) + dynamicSites + "}",
@@ -64,9 +71,9 @@ internal static class BooleanPredicateCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Skip(cases.Count).Select(result => result.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC008"]))
+        if (!sites.Skip(cases.Count).Select(result => result.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008"]))
             throw new InvalidOperationException("Dynamic condition arrays and unproved connectives must retain their own diagnostics.");
-        if (sites.Length != cases.Count + 3) throw new InvalidOperationException("Boolean projection sites changed.");
+        if (sites.Length != cases.Count + 4) throw new InvalidOperationException("Boolean projection sites changed.");
         foreach (var (site, expected) in sites.Zip(cases))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(expected.Source + ": " + site.Diagnostic?.Message);

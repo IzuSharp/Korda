@@ -1,12 +1,14 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Emission;
 
@@ -165,21 +167,53 @@ internal sealed class ScalarExpressionEmitter
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (fold && parameter.IsParams)
+            if (fold && node.Binding.ParameterRoles[i].Role == ArgumentRole.SqlChildList)
             {
-                var elements = new List<string>();
-                foreach (var nested in children)
+                var list = call.Arguments.Single(a => a.Parameter!.Ordinal == i);
+                if (list.ArgumentKind == ArgumentKind.ParamArray)
                 {
-                    string element = name + child++;
-                    parameters.Add(nested.Type + " " + element);
-                    foreach (int slot in nested.Ordinals) sources.Add(slot, element + ".C" + slot);
-                    elements.Add(nested.Replay);
+                    foreach (var nested in children)
+                    {
+                        string element = name + child++;
+                        parameters.Add(nested.Type + " " + element);
+                        foreach (int slot in nested.Ordinals) sources.Add(slot, element + ".C" + slot);
+                    }
                 }
-                replayOperands.Add("new " + Orm + "Condition[] { " + string.Join(", ", elements) + " }");
+                else
+                {
+                    string tuple = children.Length switch
+                    {
+                        0 => "global::System.ValueTuple",
+                        1 => children[0].Type,
+                        _ => "(" + string.Join(", ", children.Select(c => c.Type)) + ")"
+                    };
+                    parameters.Add(tuple + " " + name);
+                    for (int index = 0; index < children.Length; index++)
+                    {
+                        string element = children.Length == 1 ? name : name + ".Item" + (index + 1);
+                        foreach (int slot in children[index].Ordinals) sources.Add(slot, element + ".C" + slot);
+                    }
+                    var span = RuntimeValuePlanner.SourceExpression(list).Span;
+                    if (children.Length == 0) edits.Add(new(span, "default(global::System.ValueTuple)"));
+                    else
+                    {
+                        int start = span.Start;
+                        foreach (var operand in node.Operands)
+                        {
+                            var item = operand.Invocation.Syntax.Span;
+                            edits.Add(new(TextSpan.FromBounds(start, item.Start), start == span.Start ? "(" : ", "));
+                            start = item.End;
+                        }
+                        edits.Add(new(TextSpan.FromBounds(start, span.End), ")"));
+                    }
+                }
+                string sequence = "new " + Orm + "Condition[] { " + string.Join(", ", children.Select(c => c.Replay)) + " }";
+                if (!parameter.IsParams) sequence = "(global::System.Collections.Generic.IEnumerable<" + Orm + "Condition>)" + sequence;
+                replayOperands.Add(sequence);
             }
             else if (fold && node.ConstantValue is ConditionOperator connective)
             {
-                if (call.Arguments.Single(a => !a.Parameter!.IsParams).Value.ConstantValue.Value is not int value ||
+                if (call.Arguments.Single(a => a.Parameter!.Ordinal == i).Value.ConstantValue.Value is not int value ||
                     value != (int)connective || !Enum.IsDefined(connective))
                     throw RewriteVerifier.Invalid("The condition fold connective changed.");
                 parameters.Add(Orm + "ConditionOperator " + name);

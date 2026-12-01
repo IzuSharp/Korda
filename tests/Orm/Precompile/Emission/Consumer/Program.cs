@@ -629,6 +629,20 @@ internal static partial class Program
             string.Join(",", Events) != "first,last,null,true")
             throw new Exception("Condition fold changed SQL truth, element order or capture ownership.");
         Events.Clear();
+        before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        bool? emptyList = Sql.Select(Sql.Field(Sql.Or(conditions: new Condition[] {})))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? single = Sql.Select(Sql.Field(Sql.And(new[] { Sql.Condition(Read((bool?)null, "only")) })))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? sequence = Sql.Select(Sql.Field(Sql.Condition(conditions: (IEnumerable<Condition>)new[] {
+            Sql.Condition(Read((bool?)true, "one")), Sql.False(), Sql.Condition(Read((bool?)false, "two")),
+            Sql.False(), Sql.False(), Sql.False(), Sql.False(), Sql.Condition(Read((bool?)true, "eight")) },
+            operation: ConditionOperator.Xor))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (emptyList != false || single.HasValue || sequence != false || slots != (limit == 32766 ? 0 : 4) ||
+            string.Join(",", Events) != "only,one,two,eight")
+            throw new Exception("The proved array or built-in enumerable changed its contents or evaluation order.");
+        Events.Clear();
         try
         {
             _ = Sql.Select(Sql.Field(Sql.Or(Sql.Condition(Read((bool?)true, "start")), Sql.Condition(FailFoldElement()),

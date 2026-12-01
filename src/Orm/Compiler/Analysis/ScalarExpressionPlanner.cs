@@ -93,28 +93,31 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
     private ScalarExpressionPlan? Fold(IInvocationOperation call, MethodBinding binding, int? parentGroup)
     {
-        var list = call.Arguments.Single(a => a.Parameter!.IsParams);
-        if (list.ArgumentKind != ArgumentKind.ParamArray ||
-            list.Value is not IArrayCreationOperation { IsImplicit: true, Initializer: { } initializer } ||
-            list.Parameter!.Type is not IArrayTypeSymbol array)
+        var list = call.Arguments.Single(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.SqlChildList);
+        var value = list.Value;
+        if (value is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } converted &&
+            SymbolEqualityComparer.Default.Equals(converted.Type, list.Parameter!.Type))
+            value = converted.Operand;
+        if (value is not IArrayCreationOperation { Type: IArrayTypeSymbol array, Initializer: { } initializer } ||
+            !SymbolEqualityComparer.Default.Equals(array.ElementType, model.Compilation.GetTypeByMetadataName("Korda.Orm.Condition")))
             return Reject(list.Value, "ORMPC004", "A condition fold requires a statically known sequence of conditions.");
 
         ConditionOperator? connective = null;
-        var structural = call.Arguments.SingleOrDefault(a => !a.Parameter!.IsParams);
+        var structural = call.Arguments.SingleOrDefault(a => a != list);
         if (structural is not null)
         {
-            if (structural.Value.ConstantValue is not { HasValue: true, Value: int value })
+            if (structural.Value.ConstantValue is not { HasValue: true, Value: int number })
                 return Reject(structural.Value, "ORMPC004", "A condition fold requires a constant connective.");
-            if (!Enum.IsDefined((ConditionOperator)value))
+            if (!Enum.IsDefined((ConditionOperator)number))
                 return Reject(structural.Value, "ORMPC008", "The declared condition connective is invalid.");
-            connective = (ConditionOperator)value;
+            connective = (ConditionOperator)number;
         }
 
         int id = nextGroup++;
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var children = ImmutableArray.CreateBuilder<ScalarExpressionPlan>();
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        if (structural is not null)
+        if (structural is not null && call.Arguments[0] == structural)
             inputs.Add(Input(structural, operation, 0, EvaluationInputKind.Barrier, [], null));
         foreach (var element in initializer.ElementValues)
         {
@@ -127,9 +130,14 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             int step = Steps.Count;
             Steps.Add(new(step, EvaluationStepKind.Value, syntax.Span, [.. Enumerable.Range(start, step - start)], array.ElementType));
             inputs.Add(new(inputs.Count, step, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier,
-                array.ElementType, element, syntax.Span, model.GetConversion(syntax, token), list.Parameter.Ordinal,
+                array.ElementType, element, syntax.Span, model.GetConversion(syntax, token), list.Parameter!.Ordinal,
                 children.Count, nested ? group : null, null));
             children.Add(child);
+        }
+        if (structural is not null && call.Arguments[^1] == structural)
+        {
+            var input = Input(structural, operation, call.Arguments.Length - 1, EvaluationInputKind.Barrier, [], null);
+            inputs.Add(input with { InputIndex = inputs.Count });
         }
         FinishGroup(call, binding, operation, inputs, id, parentGroup);
         return new(binding, call, connective, null, children.ToImmutable(), []);

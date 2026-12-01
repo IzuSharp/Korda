@@ -20174,6 +20174,45 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.Xor",
       "AvailabilityId": "atom.a04.xor"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Condition(Korda.Orm.ConditionOperator,System.Collections.Generic.IEnumerable{Korda.Orm.Condition})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Condition",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.ConditionOperator",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Condition>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a04.condition",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "condition-operator"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Condition",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Condition",
+      "AvailabilityId": "atom.a04.condition"
     }
   ]
 }
