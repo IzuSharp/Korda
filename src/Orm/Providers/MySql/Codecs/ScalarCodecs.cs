@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Text;
 using Korda.Orm.Execution;
 using MySqlConnector;
@@ -15,6 +16,13 @@ internal static class ScalarCodecs
     internal static ProviderCodecCatalog Build(DatabaseFamily family)
     {
         var b = new ProviderCodecCatalogBuilder();
+        Add<sbyte>("int8", MySqlDbType.Byte, IntegerCodecs.Read<sbyte>, output: IntegerCodecs.IntegralOutput<sbyte>, accepts: IntegerCodecs.IntegralWire);
+        Add<byte>("uint8", MySqlDbType.UByte, IntegerCodecs.Read<byte>, output: IntegerCodecs.IntegralOutput<byte>, accepts: IntegerCodecs.IntegralWire);
+        Add<ushort>("uint16", MySqlDbType.UInt16, IntegerCodecs.Read<ushort>, output: IntegerCodecs.IntegralOutput<ushort>, accepts: IntegerCodecs.IntegralWire);
+        Add<uint>("uint32", MySqlDbType.UInt32, IntegerCodecs.Read<uint>, output: IntegerCodecs.IntegralOutput<uint>, accepts: IntegerCodecs.IntegralWire);
+        Add<BigInteger>("decimal-integer", MySqlDbType.NewDecimal, IntegerCodecs.ReadBigInteger, output: IntegerCodecs.Output,
+            accepts: column => DecimalWire(column) || IntegerCodecs.IntegralWire(column),
+            conversions: [family == DatabaseFamily.MySql ? "mysql.decimal-integer.exact.v1" : "mariadb.decimal-integer.exact.v1"]);
         Add("int16", MySqlDbType.Int16, (r,i) => r.GetInt16(i));
         Add("int32", MySqlDbType.Int32, (r,i) => r.GetInt32(i));
         Add("int64", MySqlDbType.Int64, (r,i) => r.GetInt64(i));

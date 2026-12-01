@@ -10,7 +10,7 @@ internal static class SchemaProjectionEmitter
     private const string Orm = "global::Korda.Orm.";
 
     internal static (IReadOnlyList<TextChange> Edits, string Helpers, string Replay) Build(SchemaProjection schema,
-        CaptureReplayPlan replay, string owner, string row)
+        CaptureReplayPlan replay, string owner, ResultShape shape)
     {
         if (schema.Select.Syntax is not InvocationExpressionSyntax select || schema.From.Syntax is not InvocationExpressionSyntax from ||
             schema.SelectBinding.ReplayRecipeId != "Korda.Orm.Sql.Select" || schema.FromBinding.ReplayRecipeId != "Korda.Orm.QueryOperations.From" ||
@@ -23,16 +23,28 @@ internal static class SchemaProjectionEmitter
             edits.Add(new(TextSpan.FromBounds(method.Expression.Span.End, from.ArgumentList.OpenParenToken.Span.End), ","));
         }
         else edits.Add(new(from.Expression.Span, owner + ".From"));
-        string field = $"{Orm}Field<{row}>";
+        var parameters = schema.Select.TargetMethod.Parameters;
+        if (parameters.Length != shape.Columns.Length || parameters.Length != schema.Fields.Length)
+            throw RewriteVerifier.Invalid("The fixed SELECT arguments differ from the projected columns.");
+        var columns = shape.Columns.Select((column, i) =>
+            (Type: $"{Orm}Field<{ScalarValueType.Of(column.Type).Keyword}>", Parameter: "@" + parameters[i].Name, Member: $"C{i}")).ToArray();
+        string signature = string.Join(", ", columns.Select(c => $"{c.Type} {c.Parameter}"));
+        string values = string.Join(", ", columns.Select(c => c.Parameter));
+        string members = string.Join("\n", columns.Select(c => $"internal readonly {c.Type} {c.Member} = {c.Parameter};"));
+        string reads = string.Join(", ", columns.Select(c => $"field.Fields.{c.Member}"));
         string helpers = $$"""
-                internal readonly struct Args({{field}} field, {{Orm}}TableLike table)
+                internal readonly struct Columns({{signature}})
                 {
-                    internal readonly {{field}} Field = field;
+                    {{members}}
+                }
+                internal readonly struct Args(Columns fields, {{Orm}}TableLike table)
+                {
+                    internal readonly Columns Fields = fields;
                     internal readonly {{Orm}}TableLike Table = table;
                 }
-                internal static {{field}} Project({{field}} field) => field;
-                internal static Args From({{field}} query, {{Orm}}TableLike table) => new(query, table);
+                internal static Columns Project({{signature}}) => new({{values}});
+                internal static Args From(Columns query, {{Orm}}TableLike table) => new(query, table);
             """;
-        return (edits, helpers, $"{Orm}QueryOperations.From({Orm}Sql.Select(field.Field), field.Table)");
+        return (edits, helpers, $"{Orm}QueryOperations.From({Orm}Sql.Select({reads}), field.Table)");
     }
 }
