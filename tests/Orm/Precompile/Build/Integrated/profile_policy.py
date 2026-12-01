@@ -25,9 +25,9 @@ def verify(project, sqlite_asset, env, run):
     alternate = {**primary, "name": "alternate", "settings": dict(rules)}
     config = {"formatVersion": 1, "defaultProfiles": ["primary"], "profiles": [primary, alternate]}
 
-    def publish(expected):
+    def publish(expected, matching_limit):
         run("dotnet", "publish", project, "-c", "Release", "-m:1", "--no-restore", env=env)
-        run(native, expected, env=env)
+        run(native, expected, str(matching_limit), env=env)
         generation = store / "generations" / json.loads(current.read_bytes())["inputHash"]
         manifest_file = generation / "manifest.json"
         manifest = json.loads(manifest_file.read_bytes())
@@ -50,9 +50,9 @@ def verify(project, sqlite_asset, env, run):
                 files[path] = (hashlib.file_digest(content, "sha256").digest(), path.stat().st_mtime_ns)
         return sql_by_site, files
 
-    def change(expected, previous=None):
+    def change(expected, matching_limit, previous=None):
         policy.write_text(json.dumps(config))
-        sql, state = publish(expected)
+        sql, state = publish(expected, matching_limit)
         if previous is not None:
             old_sql, old_state = previous
             assert old_sql == sql
@@ -60,11 +60,11 @@ def verify(project, sqlite_asset, env, run):
                 assert state[file][0] != old_state[file][0], file
         return sql, state
 
-    state = change("Auto")
+    state = change("Auto", 32766)
     primary["settings"]["max_parameters"] = "41"
-    state = change("ProfileFallback", state)
+    state = change("ProfileFallback", 41, state)
     config["defaultProfiles"] = ["alternate"]
-    state = change("Auto", state)
+    state = change("Auto", 32766, state)
     alternate["minimumVersion"] = "3.46"
-    state = change("ProfileFallback", state)
-    assert publish("ProfileFallback") == state, "Unchanged profile republished a generated, managed or native output."
+    state = change("ProfileFallback", 0, state)
+    assert publish("ProfileFallback", 0) == state, "Unchanged profile republished a generated, managed or native output."
