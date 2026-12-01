@@ -922,6 +922,19 @@ internal static partial class Program
         return Sql.Select(rows.Column("two", SqlTypes.Int32)).From(rows).With(definition).Single(session);
     }
 
+    private static int ReadRetainedAsterisk(OrmSession session)
+    {
+        long before = Table.Define(Sql.Name("before")).Id.Value;
+        var table = Table.Define(Sql.Name("items"));
+        var first = table.Column("first", SqlTypes.Int32);
+        var second = table.Column("second", SqlTypes.Int32);
+        var star = table.Asterisk(first, second);
+        int count = Sql.Select(Sql.Literal(star.Except("first").Fields.Length)).Single(session);
+        long after = Table.Define(Sql.Name("after")).Id.Value;
+        if (after - before != 2) throw new InvalidOperationException("The retained table initializer did not allocate its original relation ID.");
+        return count;
+    }
+
     private static int ReadCoercedCte(OrmSession session)
     {
         var definition = Sql.Name("coerced").Fields("first", "second").As(
@@ -1085,6 +1098,8 @@ internal static partial class Program
             CheckConversionOperands(connection, services, limit);
             CheckStagedCases(connection, services, limit);
             CheckInspectedTypes(connection, services, limit);
+            if (ReadRetainedAsterisk(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 1)
+                throw new InvalidOperationException("The declared asterisk lost its physical exclusion.");
             if (ReadCoercedCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 16)
                 throw new Exception("Result coercion replaced the source column expression with its logical target.");
             if (ReadNestedCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != -41)

@@ -72,9 +72,17 @@ internal static partial class NameInspectionLiteral
             {
                 var owner = Known<Table>(args[0]);
                 if (args[1] is not IPropertyReferenceOperation { Property.Name: nameof(Query<int>.Projection), Instance: IInvocationOperation select } ||
-                    matcher.Match(select.TargetMethod).Binding is not { OperationId: "select.projection" } selectBinding ||
-                    select.TargetMethod.Name != nameof(Sql.SelectDynamic) || select.Arguments is not [var fields]) throw new UnprovenOperand();
-                var projection = Sql.SelectDynamic(Fields(fields.Value)).Projection;
+                    matcher.Match(select.TargetMethod).Binding is not { OperationId: "select.projection" } selectBinding)
+                    throw new UnprovenOperand();
+                IField[] fields = select.TargetMethod.Name switch
+                {
+                    nameof(Sql.SelectDynamic) when select.Arguments is [var sequence] => Fields(sequence.Value),
+                    nameof(Sql.Select) when select.Arguments.Length is >= 1 and <= 22 &&
+                        select.TargetMethod.Parameters.All(p => p.Type.Name == "Field") => [.. select.Arguments.OrderBy(a => a.Parameter!.Ordinal)
+                            .Select(a => ClosedField(a.Value, matcher, bindings))],
+                    _ => throw new UnprovenOperand()
+                };
+                var projection = Sql.SelectDynamic(fields).Projection;
                 bindings.Add(selectBinding);
                 result = Sql.TableRow(owner, projection);
             }

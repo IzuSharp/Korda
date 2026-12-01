@@ -19,7 +19,7 @@ internal static class RetainedTableCases
             var id = table.Column("id", SqlTypes.Int32);
             var tag = table.Column("tag", SqlTypes.NullableInt32);
             var star = table.Asterisk(id,tag);
-            var row = Sql.TableRow(table, Sql.SelectDynamic(id,tag).Projection);
+            var row = Sql.TableRow(table, Sql.Select(id,tag).Projection);
             var primary = Sql.PrimaryKey(id).WithName(Sql.Name("pk"));
             var unique = Sql.Unique((System.Collections.Generic.IEnumerable<IField>)new IField[]{tag}).WithName(Sql.Name("uk")).WithEnforced(false);
             var info = row.Describe(constraints: new[] { primary, unique }, identity: id, recordVersion: tag, comment: "retained");
@@ -44,6 +44,7 @@ internal static class RetainedTableCases
             ("schema.GetUniqueKeys().Length",1), ("schema.GetUniqueKeys(\"other\").Length",0),
             ("schema.GetUniqueKeys(Sql.Name(\"uk\")).Length",1), ("schema.PrimaryKeyStream().Count()",1),
             ("schema.UniqueKeyStream().Count()",1), ("info.GetKeys().Length",2), ("info.GetUniqueKeys().Length",1),
+            ("Sql.TableRow(table,Sql.SelectDynamic(id,tag).Projection).Describe(identity:id).Identity is not null",true),
             ("info.GetPrimaryKey()!.IsPrimary()",true), ("info.GetUniqueKeys()[0].Nullable()",true),
             ("info.GetPrimaryKey()!.Nullable()",false), ("info.GetUniqueKeys()[0].Enforced()",false),
             ("info.GetPrimaryKey()!.Name!.Last()","pk"), ("info.GetPrimaryKey()!.Constraint is not null",true),
@@ -91,7 +92,7 @@ internal static class RetainedTableCases
         var replacements = new List<SiteReplacement>();
         for (int i = 0; i < examples.Length; i++)
         {
-            var plan = sites[i].Plan ?? throw new InvalidOperationException(examples[i].Source + ": " + sites[i].Diagnostic?.Message);
+            var plan = sites[i].Plan ?? throw new InvalidOperationException(examples[i].Source + ": " + sites[i].Diagnostic?.Code + " " + sites[i].Diagnostic?.Message);
             foreach (var profile in profiles)
             {
                 var expected = examples[i].Expected switch
