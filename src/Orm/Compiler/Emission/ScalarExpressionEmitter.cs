@@ -253,7 +253,8 @@ internal sealed class ScalarExpressionEmitter
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
-            "row.range" when instanceRangeEnd && recipe == "Korda.Orm.RowBetweenAnd.And" && replayOperands.Count == 2 =>
+            "row.range" when replayOperands.Count == 2 && (instanceRangeEnd && recipe == "Korda.Orm.RowBetweenAnd.And" ||
+                recipe == "Korda.Orm.ExtendedRowOperations.And" && FixedRowComparison.IsRecord(method.Parameters[1].Type)) =>
                 replayOperands[0] + ".And(" + replayOperands[1] + ")",
             "row.constructor" when method.Name == nameof(Sql.RowValues) && recipe == "Korda.Orm.Sql.Row" &&
                 node.RawOperands.Length == method.Arity => Orm + "Sql.Row(" + string.Join(", ", replayOperands) + ")",
