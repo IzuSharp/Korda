@@ -305,9 +305,9 @@ internal static class RowComparisonConsumer
             {
                 string? binaryElement = original ? OriginalRows.CapturedBinaryElement(() => JsonbText.Parse("[0,\"b\"]"), AccessSession) :
                     CompiledRows.CapturedBinaryElement(() => JsonbText.Parse("[0,\"b\"]"), AccessSession);
-                if (db.GetType().Namespace != "Npgsql" || binaryElement != "b") throw new Exception("The JSONB input lost its binary document type.");
+                if (!postgresJson || binaryElement != "b") throw new Exception("The JSONB input lost its binary document type.");
             }
-            catch (KordaOrmException error) when (db.GetType().Namespace != "Npgsql" && error.Code == "KORM-DIALECT-001" && error.Operation == "jsonb.type") { }
+            catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == binaryAccessRejection) { }
 #endif
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
