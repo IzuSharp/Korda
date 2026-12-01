@@ -101,7 +101,12 @@ internal static class DocumentFieldCases
         Add(path + ".WithJsonValueJson(Sql.Value(j))", value.WithJsonValueJson(j));
         Add(path + ".WithJsonValuePath(Sql.Value(key, SqlTypes.Text))", value.WithJsonValuePath(text));
 
-        var methods = cases.Select((c, i) => $"object S{i}(OrmSession s, JsonText j, JsonText? n, JsonbText b, JsonbText? nb, string key) => Sql.Select({c.Source}).Single(s);");
+        var methods = cases.Select((c, i) =>
+        {
+            string terminal = $"Sql.Select({c.Source}).Single(s)";
+            if (c.Source == path) terminal = $"({terminal})!.Value.JsonData()";
+            return $"object S{i}(OrmSession s, JsonText j, JsonText? n, JsonbText b, JsonbText? nb, string key) => {terminal};";
+        });
         const string rejected = """
             object DynamicallyTyped(OrmSession s, JsonText j, SqlType<int?> result) =>
                 Sql.Select(Sql.JsonValue(Sql.Value(j), "$.x").Returning(result)).Single(s);
