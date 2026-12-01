@@ -26,7 +26,8 @@ internal sealed partial class ScalarFieldCompiler
             if (member.Member.Nested is not null)
             {
                 var carrier = ((INamedTypeSymbol)source.Invocation.Type!).TypeArguments.Single();
-                bool row = source.Binding.OperationId is "nested.row" or "row.static-mapping";
+                bool ownsRowOperand = source.Binding.OperationId is "row.static-mapping" or "metadata.a01.row.field";
+                bool row = ownsRowOperand || source.Binding.OperationId == "nested.row";
                 descriptor = SqlTypeDescriptor.FromMetadata(new(row ? "nested.row" : "nested.collection"), ClrIdentityBuilder.FromSymbol(carrier, compilation),
                     SqlNullability.NonNull, new());
                 if (NestedQueryProof.Collection(source.Invocation.TargetMethod))
@@ -45,7 +46,7 @@ internal sealed partial class ScalarFieldCompiler
                 {
                     bool declared = DtoProjectionProof.DeclaredNested(source.Invocation.TargetMethod);
                     var cells = declared ? source.Operands.Single().Operands : source.Operands;
-                    var fields = source.Binding.OperationId == "row.static-mapping" ? RowFields(source.Operands.Single()) : cells.Select(Field).ToArray();
+                    var fields = ownsRowOperand ? RowFields(source.Operands.Single()) : cells.Select(Field).ToArray();
                     var projected = QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: !declared);
                     var children = QueryProjection.Items(projected);
                     field = row ? SqlSemanticBuilder.NestedRow(children, member.Member.Nested.ElementIdentity, null) :

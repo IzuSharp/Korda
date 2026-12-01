@@ -444233,6 +444233,696 @@
       "EvaluationRecipeId": "structural.select-operands",
       "ReplayRecipeId": "Korda.Orm.QueryOperations.GroupBy",
       "AvailabilityId": "grouping.apply"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``1(Korda.Orm.RowExpression{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`1<!!0>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``10(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 10,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``11(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 11,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``12(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 12,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``13(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 13,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``14(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 14,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``15(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 15,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``16(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 16,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``17(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 17,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``18(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 18,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``19(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 19,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``2(Korda.Orm.RowExpression{``0,``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`2<!!0,!!1>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`2<!!0,!!1>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``20(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18,``19})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 20,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``21(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18,``19,``20})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 21,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``22(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8,``9,``10,``11,``12,``13,``14,``15,``16,``17,``18,``19,``20,``21})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 22,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``3(Korda.Orm.RowExpression{``0,``1,``2})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`3<!!0,!!1,!!2>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`3<!!0,!!1,!!2>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``4(Korda.Orm.RowExpression{``0,``1,``2,``3})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`4<!!0,!!1,!!2,!!3>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``5(Korda.Orm.RowExpression{``0,``1,``2,``3,``4})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`5<!!0,!!1,!!2,!!3,!!4>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``6(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`6<!!0,!!1,!!2,!!3,!!4,!!5>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``7(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``8(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 8,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField``9(Korda.Orm.RowExpression{``0,``1,``2,``3,``4,``5,``6,``7,``8})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RowField(Korda.Orm.RowExpressionN)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RowField",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.RowExpressionN"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "metadata.a01.row.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RowField",
+      "ResultRuleId": "nested.row",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RowField",
+      "AvailabilityId": "metadata.a01.row.field"
     }
   ]
 }

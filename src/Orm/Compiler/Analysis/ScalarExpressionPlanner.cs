@@ -70,7 +70,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (ScalarModelSlot.Operand(binding) is not null)
             return Composite(call, binding, field, 1, false, parentGroup, scalarOperands: true);
         if (id is "model.a00.field-operand.typed" or "declared.condition") return Witness(call, binding, parentGroup);
-        if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
+        if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] ||
+            ScalarValueType.Find(row) is null && !(id is "atom.a05.exists" or "atom.a05.notExists" && FixedRowComparison.IsDynamicRecord(row))))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
         if (id?.StartsWith("model.a03.castmodel.", StringComparison.Ordinal) == true) return CastModel(call, binding, parentGroup);
         if (ScalarFieldModel.Matches(binding))
@@ -170,8 +171,12 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         }
         if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && ScalarFieldCompiler.VariableAggregate(call.TargetMethod))
             return Composite(call, binding, null, 1, false, parentGroup);
-        if (id == "row.static-mapping" && RowMappingProof.Matches(call.TargetMethod))
+        if (id == "metadata.a01.field.as" && call.TargetMethod.Parameters is [_, { Type.SpecialType: SpecialType.System_String }] &&
+            call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is IInvocationOperation rowField && RowMappingProof.RuntimeDegree(rowField.TargetMethod))
             return Composite(call, binding, null, 2, false, parentGroup);
+        if (id == "row.static-mapping" && RowMappingProof.Matches(call.TargetMethod) ||
+            id == "metadata.a01.row.field" && (RowMappingProof.Positional(call.TargetMethod) || RowMappingProof.RuntimeDegree(call.TargetMethod)))
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" && DtoProjectionProof.DeclaredNested(call.TargetMethod))
             return Composite(call, binding, null, 3, false, parentGroup);
         if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && FixedRowComparison.PositionalAggregate(call.TargetMethod))

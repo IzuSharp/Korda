@@ -26,6 +26,7 @@ internal static class NestedProjectionCases
                 queries.Add(($"Sql.Select(Sql.Project<Batch{degree}>(Sql.{aggregate}({fields}).As(\"Items\")))", degree));
             string mapping = $"new SqlRowMapping<{row},{row}>(ClrTypeIdentity.FromRuntime(typeof({row})).CanonicalName)";
             queries.Add(($"Sql.Select(Sql.Project<Closed{degree}>(Sql.Row({fields}).Mapping({mapping}).As(\"Item\")))", degree));
+            queries.Add(($"Sql.Select(Sql.Project<Closed{degree}>(Sql.RowField(Sql.Row({fields})).As(\"Item\")))", degree));
             if (degree == 2)
                 queries.Add(($"Sql.Select(Sql.Project<Closed2>(Sql.Row(new IField[] {{Sql.Value(values[0]),Sql.Value(values[1])}})" +
                     $".Mapping(new SqlRowMapping<DynamicRecord,{row}>(ClrTypeIdentity.FromRuntime(typeof({row})).CanonicalName)).As(\"Item\")))", degree));

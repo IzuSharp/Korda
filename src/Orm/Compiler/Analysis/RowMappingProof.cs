@@ -13,6 +13,14 @@ internal static class RowMappingProof
         ContainingType.Name: nameof(ExtendedRowOperations), ContainingAssembly.Name: "Korda.Orm.Language",
         Parameters: [_, { Type: INamedTypeSymbol { Name: "SqlRowMapping", Arity: 2 } }] };
 
+    internal static bool Positional(IMethodSymbol method) => method is { Name: nameof(Sql.RowField),
+        ContainingType.Name: nameof(Sql), ContainingAssembly.Name: "Korda.Orm.Language",
+        Parameters: [{ Type: INamedTypeSymbol { Name: "RowExpression", IsGenericType: true } }] };
+
+    internal static bool RuntimeDegree(IMethodSymbol method) => method is { Name: nameof(Sql.RowField),
+        ContainingType.Name: nameof(Sql), ContainingAssembly.Name: "Korda.Orm.Language",
+        Parameters: [{ Type.Name: nameof(RowExpressionN) }] };
+
     internal static string? Identity(IInvocationOperation call, out string reason)
     {
         reason = "ORMPC004";
@@ -41,7 +49,13 @@ internal static class RowMappingProof
 
     internal static bool Prove(IInvocationOperation call, NestedMemberPlan nested, KnownMethodMatcher matcher, out string reason)
     {
-        if (Identity(call, out reason) != nested.ElementIdentity) return false;
+        reason = "ORMPC014";
+        if (Positional(call.TargetMethod))
+        {
+            if (call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } ||
+                PortableTypeIdentity.FromSymbol(carrier) != nested.ElementIdentity) return false;
+        }
+        else if (Identity(call, out reason) != nested.ElementIdentity) return false;
         reason = "ORMPC004";
         if (nested.Kind != "RequiredRow" || nested.Row is not { } mapped ||
             call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation row ||

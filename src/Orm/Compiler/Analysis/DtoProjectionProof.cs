@@ -59,7 +59,7 @@ internal static class DtoProjectionProof
                 {
                     if (!NestedQueryProof.Source(field, nested, matcher, out reason)) return null;
                 }
-                else if (RowMappingProof.Matches(field.TargetMethod))
+                else if (RowMappingProof.Matches(field.TargetMethod) || RowMappingProof.Positional(field.TargetMethod))
                 {
                     if (!RowMappingProof.Prove(field, nested, matcher, out reason)) return null;
                 }
