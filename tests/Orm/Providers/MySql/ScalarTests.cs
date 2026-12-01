@@ -114,6 +114,13 @@ internal static class ScalarTests
                 throw new Exception("Promoted Int64 arithmetic did not retain its signed result.");
         }
 
+        try
+        {
+            await Sql.Select(Sql.Value(long.MinValue).IntegerDivide(-1L)).SingleAsync(session);
+            throw new InvalidOperationException("An overflowing signed integer quotient was accepted.");
+        }
+        catch (MySqlException error) when (error.Number == 1690) { }
+
         if (profile.Family == DatabaseFamily.MariaDb)
         {
             await using var command = connection.CreateCommand();
