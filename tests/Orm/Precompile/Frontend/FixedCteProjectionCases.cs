@@ -54,7 +54,7 @@ internal static class FixedCteProjectionCases
             """;
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; public class ClosedCte {\n" + string.Join("\n", methods) + negative + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
-        var tree = CSharpSyntaxTree.ParseText(text, path: "ClosedCte.cs");
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("ClosedCte.cs"));
         var compilation = basis.WithAssemblyName("ClosedCteTests").AddSyntaxTrees(tree);
         using var buffer = new MemoryStream();
         var original = compilation.Emit(buffer);
