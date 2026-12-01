@@ -10,7 +10,7 @@ internal static class MySqlResultConversions
         FunctionId.BitGet or FunctionId.BitNand or FunctionId.BitNor or FunctionId.BitNot or FunctionId.BitOr or
         FunctionId.BitSet or FunctionId.BitXNor or FunctionId.BitXor or FunctionId.Shl or FunctionId.Shr;
 
-    internal static ResultShape Apply(SqlNode root, ImmutableArray<ProjectionItem> items, ResultShape shape)
+    internal static ResultShape Apply(SqlNode root, ImmutableArray<ProjectionItem> items, ResultShape shape, DatabaseFamily family)
     {
         ImmutableArray<ResultColumn>.Builder? physical = null;
         ProjectionOrigins? origins = null;
@@ -20,20 +20,24 @@ internal static class MySqlResultConversions
         {
             var column = shape.Columns[i];
             typeId = column.Type.Id.Value;
-            if (column.ConversionId is not null || typeId is not ("int16" or "int32" or "float32" or "uuid" or "timestamptz")) continue;
+            if (column.ConversionId is not null || typeId is not ("int16" or "int32" or "float32" or "uuid" or "timestamptz") &&
+                !(family == DatabaseFamily.MariaDb && typeId == "int64")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
             if (!requiresConversion) continue;
             physical ??= shape.Columns.ToBuilder();
             physical[i] = column with { ConversionId = typeId switch
             {
+                "int64" => "mariadb.signed.int64",
                 "float32" => "values.float32.exact",
                 "uuid" => "values.uuid.canonical",
                 "timestamptz" => "clock.utc-datetime",
                 _ => SqlSemanticBuilder.CheckedIntegerConversion(column.Type)
             } };
         }
-        return physical is null ? shape : shape with { Columns = physical.MoveToImmutable() };
+        if (physical is null) return shape;
+        var columns = physical.MoveToImmutable();
+        return new(columns, UpdateRowMembers(shape.Members, columns, 0));
 
         bool Carries(SqlNode node)
         {
@@ -42,7 +46,7 @@ internal static class MySqlResultConversions
             {
                 // Direct result parameters and literals may use a wider signed protocol type.
                 case ParameterNode { Type.Id.Value: var parameterType }
-                    when typeId == parameterType && typeId is "int16" or "int32":
+                    when typeId == parameterType && typeId is "int16" or "int32" or "int64":
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
@@ -74,6 +78,37 @@ internal static class MySqlResultConversions
                     return false;
             }
         }
+    }
+
+    // Each flattened row repeats its physical column descriptors relative to its own start.
+    // JSON collection contents use the JSON decoder and have a separate logical layout.
+    private static ImmutableArray<ResultMember> UpdateRowMembers(ImmutableArray<ResultMember> members,
+        ImmutableArray<ResultColumn> columns, int firstOrdinal)
+    {
+        ImmutableArray<ResultMember>.Builder? updated = null;
+        for (int i = 0; i < members.Length; i++)
+        {
+            var member = members[i];
+            if (member.Kind is not (ResultMemberKind.RequiredRow or ResultMemberKind.OptionalRow) ||
+                member.Nested is not { } nested) continue;
+            int start = firstOrdinal + member.FirstOrdinal;
+            ImmutableArray<ResultColumn>.Builder? relative = null;
+            for (int j = 0; j < member.Width; j++)
+            {
+                var conversion = columns[start + j].ConversionId;
+                if (nested.RowColumns[j].ConversionId == conversion) continue;
+                relative ??= nested.RowColumns.ToBuilder();
+                relative[j] = relative[j] with { ConversionId = conversion };
+            }
+            if (relative is null) continue;
+            updated ??= members.ToBuilder();
+            updated[i] = member with { Nested = nested with
+            {
+                RowColumns = relative.MoveToImmutable(),
+                RowMembers = UpdateRowMembers(nested.RowMembers, columns, start)
+            } };
+        }
+        return updated?.MoveToImmutable() ?? members;
     }
 
     private static ProjectionOrigins Collect(SqlNode root)

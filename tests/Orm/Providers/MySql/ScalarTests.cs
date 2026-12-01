@@ -70,6 +70,17 @@ internal static class ScalarTests
 
     internal static async Task SignedIntegerLiterals(OrmSession session, SqlProfile profile)
     {
+        foreach (long value in new long[] { -53, 53, (long)int.MaxValue + 1, long.MinValue, long.MaxValue })
+        {
+            var query = Sql.Select(Sql.Value(value, SqlTypes.Int64));
+            var conversion = SqlRenderer.Render(query, profile).Result.Columns[0].ConversionId;
+            if (conversion != (profile.Family == DatabaseFamily.MariaDb ? "mariadb.signed.int64" : null) ||
+                await query.SingleAsync(session) != value)
+                throw new InvalidOperationException("An Int64 result parameter changed its value or its profile reader.");
+        }
+        if (await Sql.Select(Sql.Value<long?>(null, SqlTypes.NullableInt64)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A projected nullable Int64 parameter lost SQL NULL.");
+
         foreach (int value in new[] { 2, int.MinValue, int.MaxValue })
         {
             if (await Sql.Select(Sql.Value(value, SqlTypes.Int32)).SingleAsync(session) != value)
@@ -117,6 +128,8 @@ internal static class ScalarTests
             throw new InvalidOperationException("A physical signed column changed type or value.");
         var wrong = Sql.SelectDynamic(table.Column("a", SqlTypes.Int16)).From(table);
         Reject("KORM-MAP-002", () => wrong.Single(session));
+        var wrongWide = Sql.Select(table.Column("a", SqlTypes.Int64)).From(table);
+        Reject("KORM-MAP-002", () => wrongWide.Single(session));
     }
 
     internal static async Task FloatingFunctions(OrmSession session)
