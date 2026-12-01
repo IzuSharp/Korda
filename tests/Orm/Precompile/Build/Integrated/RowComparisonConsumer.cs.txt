@@ -147,10 +147,14 @@ internal static class RowComparisonConsumer
                 ParameterValues CombinedBinding(Param<int> offset) { combinedTrace.Add("bind"); return ParameterValues.Empty.With(offset, 1); }
                 OrmSession CombinedSession() { combinedTrace.Add("session"); return session; }
                 int Combined(Func<int> read, Func<Param<int>, ParameterValues> bind) =>
-                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.CombinedWindowPostgres(read, bind, CombinedSession) : CompiledRows.CombinedWindowPostgres(read, bind, CombinedSession)) :
                     db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.CombinedWindowSqlite(read, bind, CombinedSession) : CompiledRows.CombinedWindowSqlite(read, bind, CombinedSession)) :
+#if !KORDA_ORM_SQLITE_FIXTURE
+                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.CombinedWindowPostgres(read, bind, CombinedSession) : CompiledRows.CombinedWindowPostgres(read, bind, CombinedSession)) :
                     db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.CombinedWindowMaria(0, read, bind, CombinedSession) : CompiledRows.CombinedWindowMaria(0, read, bind, CombinedSession)) :
                     (original ? OriginalRows.CombinedWindowMySql(read, bind, CombinedSession) : CompiledRows.CombinedWindowMySql(read, bind, CombinedSession));
+#else
+                    throw new InvalidOperationException("This SDK fixture was built for SQLite.");
+#endif
                 try
                 {
                     if (Combined(CombinedValue, CombinedBinding) != 83 || !windowDefault)
@@ -186,10 +190,14 @@ internal static class RowComparisonConsumer
                 }
                 OrmSession OpenWindow() { openCalls++; return session; }
                 int? BoundWindow(Func<Param<int>, Param<int>, ParameterValues> values) =>
-                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.ExplicitWindowPostgres(values, OpenWindow) : CompiledRows.ExplicitWindowPostgres(values, OpenWindow)) :
                     db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.ExplicitWindowSqlite(values, OpenWindow) : CompiledRows.ExplicitWindowSqlite(values, OpenWindow)) :
+#if !KORDA_ORM_SQLITE_FIXTURE
+                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.ExplicitWindowPostgres(values, OpenWindow) : CompiledRows.ExplicitWindowPostgres(values, OpenWindow)) :
                     db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.ExplicitWindowMaria(values, OpenWindow) : CompiledRows.ExplicitWindowMaria(values, OpenWindow)) :
                     (original ? OriginalRows.ExplicitWindowMySql(values, OpenWindow) : CompiledRows.ExplicitWindowMySql(values, OpenWindow));
+#else
+                    throw new InvalidOperationException("This SDK fixture was built for SQLite.");
+#endif
                 if (BoundWindow(BindWindow) != 67 || bindCalls != 1 || openCalls != 1)
                     throw new Exception("Distinct window parameter handles lost a value or crossed the bind boundary.");
                 try

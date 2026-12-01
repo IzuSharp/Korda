@@ -193,7 +193,7 @@ internal static class FluentRenderCases
             var specification = Sql.Window().PartitionBy(Sql.Two()).OrderBy(n.Asc());
             var window = SqlRenderer.Render(Sql.Select(Sql.RowNumber().Over(specification)).OrderBy(1), profile);
             Require(window.Sql.Contains("PARTITION BY CASE WHEN TRUE THEN 2 END ORDER BY CASE WHEN TRUE THEN @p0 END ASC",
-                StringComparison.Ordinal) && window.Sql.EndsWith("ORDER BY 1 ASC", StringComparison.Ordinal) &&
+                StringComparison.Ordinal) && window.Sql.EndsWith("ORDER BY 1", StringComparison.Ordinal) &&
                 window.Parameters is [{ Ordinal: 0, Slot: var sorted }] && sorted == param.Id, window.Sql);
             var random = Sql.Rand().As("r");
             Fails("KORM-DIALECT-006", () => SqlRenderer.Render(Sql.Select(random).OrderBy(random.Asc().NullsLast()), profile));

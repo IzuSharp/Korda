@@ -161,20 +161,28 @@ internal static class CompiledRows
     internal static int? NullableWindow(Func<int?> read, OrmSession session) =>
         Sql.Select(Sql.Lead(Sql.Value((int?)8), 1, read()).Over(Sql.Window().OrderBy(Sql.One().Asc()))).First(session);
 
-    internal static int? ExplicitWindowPostgres(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
-    {
-        var amount = Sql.Param("window amount", SqlTypes.Int32);
-        var offset = Sql.Param("window offset", SqlTypes.Int32);
-        return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
-            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), PostgreSqlProfile.Create()).Bind(bind(amount, offset)).First(open());
-    }
-
     internal static int? ExplicitWindowSqlite(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
     {
         var amount = Sql.Param("window amount", SqlTypes.Int32);
         var offset = Sql.Param("window offset", SqlTypes.Int32);
         return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
             .Over(Sql.Window().OrderBy(Sql.One().Asc()))), SqliteProfile.Create()).Bind(bind(amount, offset)).First(open());
+    }
+
+    internal static int CombinedWindowSqlite(Func<int> read, Func<Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var offset = Sql.Param("lag offset", SqlTypes.Int32);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.Lag(fallback: read(), value: Sql.One(), offset: offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), SqliteProfile.Create(), bind(offset)).First(open());
+    }
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static int? ExplicitWindowPostgres(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var amount = Sql.Param("window amount", SqlTypes.Int32);
+        var offset = Sql.Param("window offset", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), PostgreSqlProfile.Create()).Bind(bind(amount, offset)).First(open());
     }
 
     internal static int? ExplicitWindowMySql(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
@@ -200,13 +208,6 @@ internal static class CompiledRows
             .Over(Sql.Window().OrderBy(Sql.One().Asc()))), PostgreSqlProfile.Create(), bind(offset)).First(open());
     }
 
-    internal static int CombinedWindowSqlite(Func<int> read, Func<Param<int>, ParameterValues> bind, Func<OrmSession> open)
-    {
-        var offset = Sql.Param("lag offset", SqlTypes.Int32);
-        return SqlRenderer.RenderAndBind(Sql.Select(Sql.Lag(fallback: read(), value: Sql.One(), offset: offset)
-            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), SqliteProfile.Create(), bind(offset)).First(open());
-    }
-
     internal static int CombinedWindowMySql(Func<int> read, Func<Param<int>, ParameterValues> bind, Func<OrmSession> open)
     {
         var offset = Sql.Param("lag offset", SqlTypes.Int32);
@@ -220,6 +221,7 @@ internal static class CompiledRows
         return SqlRenderer.RenderAndBind(Sql.Select(Sql.Lag(fallback: read(), value: Sql.One(), offset: offset)
             .Over(Sql.Window().OrderBy(Sql.One().Asc()))), MariaDbProfile.Create(tableCasing), bind(offset)).First(open());
     }
+#endif
 
     internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>
         Korda.Orm.Compilation.CompiledSqlReplay.Limit(Sql.Select(Sql.One()), in count).FirstOrDefault(open());

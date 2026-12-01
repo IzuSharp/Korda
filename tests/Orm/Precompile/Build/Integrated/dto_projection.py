@@ -21,7 +21,7 @@ def verify(root, config, version, env, run):
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType>
 <RuntimeIdentifier>linux-x64</RuntimeIdentifier><PublishAot>true</PublishAot><Nullable>enable</Nullable>
-<ImplicitUsings>enable</ImplicitUsings><KordaOrmPrecompileMode>Require</KordaOrmPrecompileMode></PropertyGroup>
+<ImplicitUsings>enable</ImplicitUsings><KordaOrmPrecompileMode>Require</KordaOrmPrecompileMode><DefineConstants>$(DefineConstants);KORDA_ORM_SQLITE_FIXTURE</DefineConstants></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>""")
     run("dotnet", "publish", project, "-c", "Release", "-m:1", env=env)
     verify_published(app, env)
