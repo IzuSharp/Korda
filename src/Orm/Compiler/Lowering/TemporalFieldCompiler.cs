@@ -11,7 +11,7 @@ internal sealed partial class ScalarFieldCompiler
         int child = 0;
         foreach (var role in expression.Binding.ParameterRoles)
         {
-            if (role.Role == ArgumentRole.StructuralConstant) continue;
+            if (role.Role is ArgumentRole.StructuralConstant or ArgumentRole.SqlTypeReference) continue;
             if (expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == role.ParameterOrdinal) is { } raw)
             {
                 var type = captures[raw.CaptureOrdinal].Descriptor;

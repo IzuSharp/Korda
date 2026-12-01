@@ -18,11 +18,11 @@ internal static class StructuralQueryCompiler
             var nested = matcher.Match(call.TargetMethod).Binding;
             var rule = nested?.ResultRuleId;
             if (rule == "window.captured") capturedWindow = true;
-            if (rule is "document.table-input" or "comparison.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
+            if (rule is "document.table-input" or "comparison.captured" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
             if (nested?.ReplayRecipeId == "Korda.Orm.Sql.Sequence" && call.Parent is IPropertyReferenceOperation { Property.GetMethod: { } getter } &&
                 matcher.Match(getter).Binding?.ResultRuleId == "sequence.closed") structuralField = true;
             if (rule is "document.lexical" or "enum.closed-index" && !IsCapturedScalar(call, matcher)) structuralField = true;
-            if (rule is "document.table" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "comparison.closed" or "xml.closed" or "aggregate.closed-order" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size" or "sequence.closed-options") structuralField = true;
+            if (rule is "document.table" or "temporal.captured" or "temporal.closed-unit" or "temporal.closed-model" or "temporal.closed-clock" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "comparison.closed" or "xml.closed" or "aggregate.closed-order" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size" or "sequence.closed-options") structuralField = true;
         }
         capturedCalls = values?.ToImmutable() ?? [];
         if (capturedWindow) return false;
