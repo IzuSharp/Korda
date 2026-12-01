@@ -1,0 +1,21 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CompiledRows
+{
+    internal static int Pair(Func<string, string> text, Func<string, int> number, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(RowOperations.Eq(
+            right: Sql.Row(f2: Sql.Value(text("right text")), f1: Sql.Value(number("right number"))),
+            left: Sql.Row(f2: Sql.Value(text("left text")), f1: Sql.Value(number("left number"))))).SingleOrDefault(session());
+
+    internal static int Wide(int left, int right, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(
+            Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(),
+            Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(),
+            Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.Value(left))
+            .Gt(Sql.Row(
+            Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(),
+            Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(),
+            Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.One(), Sql.Value(right))))
+            .FirstOrDefault(session);
+}

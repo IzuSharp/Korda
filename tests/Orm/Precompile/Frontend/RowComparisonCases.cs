@@ -1,0 +1,71 @@
+using System.Collections.Immutable;
+using System.Runtime.Loader;
+using System.Text;
+using Korda.Orm;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.Text;
+
+internal static class RowComparisonCases
+{
+    internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        string[] comparisons = ["Eq", "Ne", "Lt", "Le", "Gt", "Ge"];
+        for (int degree = 1; degree <= 22; degree++)
+        {
+            var code = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; public static class Cases {\n");
+            string Row(string side) => "Sql.Row(" + string.Join(", ", Enumerable.Range(1, degree).Reverse().Select(i =>
+                $"f{i}: Sql.Value({side}[{i - 1}])")) + ")";
+            foreach (var op in comparisons)
+            {
+                string query = $"Sql.Select(Sql.One()).Where({Row("a")}.{op}({Row("b")}))";
+                code.AppendLine($"public static Query<int> Make{op}(int[] a, int[] b) => {query};");
+                code.AppendLine($"public static int {op}(int[] a, int[] b, OrmSession s) => {query}.FirstOrDefault(s);");
+            }
+            code.AppendLine("}");
+            var source = SourceText.From(code.ToString(), Encoding.UTF8, SourceHashAlgorithm.Sha256);
+            var tree = CSharpSyntaxTree.ParseText(source, path: $"Row{degree}.cs");
+            var compilation = basis.WithAssemblyName($"RowCase{degree}").WithOptions(basis.Options.WithOutputKind(OutputKind.DynamicallyLinkedLibrary))
+                .AddSyntaxTrees(tree);
+            using var image = new MemoryStream();
+            var emitted = compilation.Emit(image);
+            if (!emitted.Success) throw new InvalidOperationException(string.Join("\n", emitted.Diagnostics));
+            image.Position = 0;
+            var context = new AssemblyLoadContext($"row-{degree}", isCollectible: true);
+            try
+            {
+                var ordinary = context.LoadFromStream(image).GetType("Cases")!;
+                var catalog = MethodBindingCatalog.Core;
+                var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
+                    SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+                if (sites.Length != comparisons.Length) throw new InvalidOperationException($"Missing comparison for degree {degree}.");
+                foreach (var (site, op) in sites.Zip(comparisons))
+                {
+                    var plan = site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message);
+                    if (plan.Captures.Length != degree * 2) throw new InvalidOperationException("Distinct row captures were lost.");
+                    var make = ordinary.GetMethod("Make" + op)!.CreateDelegate<Func<int[], int[], Query<int>>>();
+                    var values = Enumerable.Range(1, degree).ToArray();
+                    var query = make(values, values);
+                    foreach (var profile in profiles)
+                    {
+                        var expected = SqlRenderer.Render(query, profile.Profile);
+                        var actual = plan.Variants.Single().Templates[profile.Name];
+                        var physical = plan.BindingBoundaries.Single().Layouts[new(0, profile.Name)].OccurrenceTokenMap;
+                        // Both row constructors evaluate named arguments in reverse order. Slot IDs reflect this source order.
+                        var firstSlot = expected.Parameters.Min(p => p.Slot.Value);
+                        if (expected.Sql != actual.Sql || expected.Id != actual.TemplateId ||
+                            !expected.AppliedRuleIds.SequenceEqual(actual.AppliedRuleIds) ||
+                            !expected.Parameters.Select(p => (p.Name, p.Ordinal, p.Type, p.Slot.Value - firstSlot))
+                                .SequenceEqual(actual.Parameters.Select(p => (p.Name, p.Ordinal, p.Type, p.Slot.Value - 1))) ||
+                            !physical.Select(p => (long)p.SourceId).SequenceEqual(expected.Parameters.Select(p => p.Slot.Value - firstSlot)))
+                            throw new InvalidOperationException($"Row {degree} {op} lost its layout or template on {profile.Name}.");
+                    }
+                }
+            }
+            finally { context.Unload(); }
+        }
+    }
+}

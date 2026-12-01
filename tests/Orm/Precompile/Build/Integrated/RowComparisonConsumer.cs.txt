@@ -1,0 +1,46 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class RowComparisonConsumer
+{
+    internal static void Verify(OrmSession session, bool hit)
+    {
+        foreach (bool original in new[] { true, false })
+        {
+            foreach (bool equal in new[] { true, false })
+            {
+                var events = new List<string>();
+                string Text(string name) { events.Add(name); return equal || name == "left text" ? "a" : "b"; }
+                int Number(string name) { events.Add(name); return 41; }
+                OrmSession Session() { events.Add("session"); return session; }
+                long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int row = original ? OriginalRows.Pair(Text, Number, Session) : CompiledRows.Pair(Text, Number, Session);
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                if (row != (equal ? 1 : 0) || slots != (!original && hit ? 0 : 4) ||
+                    string.Join(",", events) != "right text,right number,left text,left number,session")
+                    throw new Exception($"Row comparison changed capture order, template dispatch or truth value: {row}/{slots}.");
+            }
+
+            foreach (var (left, right, expected) in new[] { (2, 1, 1), (2, 2, 0), (1, 2, 0) })
+            {
+                long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int row = original ? OriginalRows.Wide(left, right, session) : CompiledRows.Wide(left, right, session);
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+                if (row != expected || slots != (!original && hit ? 0 : 2))
+                    throw new Exception($"Degree 22 changed row or dispatch: {row}/{slots}.");
+            }
+
+            var trace = new List<string>();
+            string Fail(string name) { trace.Add(name); throw new FormatException("row"); }
+            int Late(string name) { trace.Add(name); return 0; }
+            OrmSession Later() { trace.Add("session"); return session; }
+            try
+            {
+                _ = original ? OriginalRows.Pair(Fail, Late, Later) : CompiledRows.Pair(Fail, Late, Later);
+                throw new Exception("Expected first component failure.");
+            }
+            catch (FormatException error) when (error.Message == "row") { }
+            if (string.Join(",", trace) != "right text") throw new Exception("The row failure ran later inputs.");
+        }
+    }
+}

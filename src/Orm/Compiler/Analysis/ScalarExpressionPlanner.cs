@@ -50,6 +50,13 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return new(binding, call, null, null, [], []);
         if (id is "select.projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id is "row.constructor" or "row.compare")
+        {
+            if (call.TargetMethod.TypeArguments.Any(t => ScalarValueType.Find(t.SpecialType) is null))
+                return Reject(call, "ORMPC012", "The row contains a field without a typed scalar recipe.");
+            int arity = id == "row.constructor" ? call.TargetMethod.Arity : 2;
+            return Composite(call, binding, null, arity, false, parentGroup);
+        }
         if (id is "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge")
         {
             if (field is null || call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_Int32 }])

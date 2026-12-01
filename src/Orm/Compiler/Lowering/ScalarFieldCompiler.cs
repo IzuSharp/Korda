@@ -4,7 +4,7 @@ using Korda.Orm.Compiler.Model;
 namespace Korda.Orm.Compiler.Lowering;
 
 // Scalar functions consume immutable nodes. Typed handles connect their results to projection and predicate builders.
-internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, SqlTypeDescriptor int32, SqlTypeDescriptor text)
+internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, SqlTypeDescriptor int32, SqlTypeDescriptor text)
 {
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
@@ -61,6 +61,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         var operands = expression.Operands;
         switch (expression.Binding.OperationId)
         {
+            case "row.compare": return RowComparison(expression);
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();

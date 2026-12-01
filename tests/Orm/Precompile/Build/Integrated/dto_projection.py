@@ -10,6 +10,11 @@ def verify(root, config, version, env, run):
     app.mkdir()
     shutil.copy2(config, app / "NuGet.Config")
     shutil.copy2(Path(__file__).with_name("DtoProjectionConsumer.cs.txt"), app / "Program.cs")
+    shutil.copy2(Path(__file__).with_name("RowComparisonConsumer.cs.txt"), app / "RowComparisonConsumer.cs")
+    queries = Path(__file__).with_name("RowComparisonQueries.cs.txt").read_text()
+    (app / "CompiledRows.cs").write_text(queries)
+    (app / "OriginalRows.cs").write_text(queries.replace("internal static class CompiledRows",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary row comparison control.")]\ninternal static class OriginalRows'))
     project = app / "App.csproj"
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType>
@@ -24,6 +29,9 @@ def verify(root, config, version, env, run):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    rows = [s for s in sites if "row.compare" in s["bindingIds"]]
+    assert len(rows) == 2 and all("row.constructor" in s["bindingIds"] for s in rows)
+    sites = [s for s in sites if s not in rows]
     assert len(sites) == 7 and len({s["replay"]["resultMappingId"] for s in sites}) == 7
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])
