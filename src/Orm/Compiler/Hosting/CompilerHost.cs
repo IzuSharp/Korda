@@ -97,7 +97,8 @@ internal static class CompilerHost
                 }
                 string classification = plan is not null ? "Compiled" : site.Policy == SqlPrecompilePolicy.Off ? "RuntimeExplicit" :
                     diagnostic?.Code switch { "ORMPC027" => "RuntimeProfileUnknown", "ORMPC003" => "RuntimeDynamic", _ => "RuntimeOptimizationMiss" };
-                var profileEvidence = plan?.ProfileCandidates.Select(p => new CandidateEvidence(Identity(p.Profile), p.Provenance, null));
+                var profileEvidence = (candidate.Plan?.ProfileCandidates ?? []).Select(p => new CandidateEvidence(Identity(p.Profile), p.Provenance, null))
+                    .Concat(candidate.RejectedProfiles.Select(r => new CandidateEvidence(Identity(r.Candidate.Profile), r.Candidate.Provenance, r.Reason)));
                 var templateEvidence = plan?.Variants.SelectMany(v => v.Templates.OrderBy(p => p.Key, StringComparer.Ordinal)
                     .Select(pair => new TemplateEvidence(v.VariantIndex, Identity(pair.Value.Profile), pair.Value.TemplateId.Value)));
                 var replay = plan?.CaptureReplayPlan;
@@ -105,7 +106,7 @@ internal static class CompilerHost
                 if (site.QueryLocal is { } local) sourceOperations = local.Initializer.DescendantsAndSelf().Concat(sourceOperations);
                 evidence.Add(new(site.SiteId, span, classification,
                     [.. sourceOperations.OfType<IInvocationOperation>().Select(call => matcher.Match(call.TargetMethod).Binding?.OperationId)
-                        .OfType<string>().Distinct(StringComparer.Ordinal)], [.. profileEvidence ?? []], [.. templateEvidence ?? []],
+                        .OfType<string>().Distinct(StringComparer.Ordinal)], [.. profileEvidence], [.. templateEvidence ?? []],
                     replay is null ? null : new(replay.MethodIdentity, replay.ReplayRecipeIds,
                         JsonSerializer.Serialize(replay.RetainedEvaluationSteps), replay.ResultMappingId),
                     diagnostic is null ? [] : [diagnostic.Code], diagnostic is null ? [] : [diagnostic]));

@@ -20,15 +20,16 @@ internal static class ParameterFactoryEmitter
         foreach (var occurrence in plan.Parameters)
         {
             var token = layout.OccurrenceTokenMap[occurrence.Ordinal];
-            var descriptor = token.SourceKind switch
+            (SqlTypeDescriptor? descriptor, int? resultOrdinal) = token.SourceKind switch
             {
-                TokenSourceKind.CaptureSlot when (uint)token.SourceId < (uint)captures.Length => captures[token.SourceId].Descriptor,
+                TokenSourceKind.CaptureSlot when (uint)token.SourceId < (uint)captures.Length =>
+                    (captures[token.SourceId].Descriptor, captures[token.SourceId].ResultOrdinal),
                 TokenSourceKind.ExplicitParameterInput when !explicitInputs.IsDefault && (uint)token.SourceId < (uint)explicitInputs.Length =>
-                    explicitInputs[token.SourceId].Descriptor,
-                _ => null
+                    (explicitInputs[token.SourceId].Descriptor, explicitInputs[token.SourceId].ResultTokenOrdinal),
+                _ => (null, null)
             };
             if (descriptor != occurrence.Type || token.LogicalSlot != token.SourceId ||
-                occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != 0 || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
+                occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != resultOrdinal || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
                 throw RewriteVerifier.Invalid("The physical parameter does not identify the typed capture.");
             string keyword = ScalarValueType.Of(occurrence.Type).Keyword;
             int i = occurrence.Ordinal;

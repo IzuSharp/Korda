@@ -249,6 +249,23 @@ internal static partial class Program
         catch (InvalidOperationException) { }
     }
 
+    private static void CheckStructuralLiterals(SqliteConnection db, SqliteServices services, int limit)
+    {
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        long wide = Sql.Select(Sql.Literal(-9_000_000_001L)).Where(Sql.Value(1).Eq(1))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool flag = Sql.Select(Sql.Literal<bool>(true)).Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        string text = Sql.Select(Sql.Literal(type: SqlTypes.Text, value: "a'λ\n\""))
+            .Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        double number = Sql.Select(Sql.Literal<double>(-451.125d, SqlTypes.Float64))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        decimal exact = Sql.Select(Sql.Literal(99.1250m)).Single(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long runtimeSlots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (exact != 99.1250m || wide != -9_000_000_001L || !flag || text != "a'λ\n\"" || number != -451.125d ||
+            runtimeSlots != (limit == 32766 ? 0 : 2))
+            throw new InvalidOperationException("Structural constant changed during dispatch or frozen replay.");
+    }
+
     private static void Between(ref long input, bool fail)
     {
         Events.Add("between");
@@ -315,6 +332,45 @@ internal static partial class Program
         try { Call(long.MaxValue, false); throw new Exception("Expected capture overflow."); }
         catch (OverflowException) { }
         if (string.Join(",", Events) != "capture") throw new Exception("The definition did not throw before later statements.");
+    }
+
+    private static string RawReplace(SqliteConnection db, SqliteServices services, int limit, string text, string search) =>
+        Sql.Select(Sql.Replace(replacement: Read("λ", "replacement"), search: Sql.Lower(Read(search, "search")),
+            text: Read(text, "text"))).First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+
+    private static string ThrowingText() => throw new FormatException("text");
+
+    private static string RawThrow(SqliteConnection db, SqliteServices services, int limit) =>
+        Sql.Select(Sql.Replace(replacement: Read<string>(null!, "null"), search: Read("a", "search"), text: ThrowingText()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+
+    private static void CheckRawText(SqliteConnection db, SqliteServices services, int limit, bool original)
+    {
+        string Replace(string text, string search) => original ? OriginalRawReplace(db, services, limit, text, search) :
+            RawReplace(db, services, limit, text, search);
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        string result = Replace("a-a", "A");
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (result != "λ-λ" || slots != (!original && limit == 32766 ? 0 : 3) ||
+            string.Join(",", Events) != "replacement,search,text,profile")
+            throw new Exception("Named raw and Field arguments changed order, value, or route.");
+        Events.Clear();
+        try { Replace("a", null!); throw new Exception("Expected nested text capture to reject null."); }
+        catch (KordaOrmException e) when (e.Code == "KORM-BIND-004") { }
+        if (string.Join(",", Events) != "replacement,search") throw new Exception("A nested guard moved after a later argument.");
+        Events.Clear();
+        try { Replace(null!, "a"); throw new Exception("Expected outer text capture to reject null."); }
+        catch (KordaOrmException e) when (e.Code == "KORM-BIND-004") { }
+        if (string.Join(",", Events) != "replacement,search,text") throw new Exception("The terminal ran after a failed raw text capture.");
+        Events.Clear();
+        try
+        {
+            _ = original ? OriginalRawThrow(db, services, limit) : RawThrow(db, services, limit);
+            throw new Exception("Expected final text getter to throw.");
+        }
+        catch (FormatException e) when (e.Message == "text") { }
+        if (string.Join(",", Events) != "null,search") throw new Exception("An outer null guard ran before all its operands.");
     }
 
     private static void CheckTextFunctions(SqliteConnection db, SqliteServices services, int limit)
@@ -415,6 +471,9 @@ internal static partial class Program
             CheckLocalQueries(connection, services, limit, original: false);
             CheckTypedValues(connection, services, limit);
             CheckTextFunctions(connection, services, limit);
+            CheckRawText(connection, services, limit, original: true);
+            CheckRawText(connection, services, limit, original: false);
+            CheckStructuralLiterals(connection, services, limit);
             CheckExpressions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
