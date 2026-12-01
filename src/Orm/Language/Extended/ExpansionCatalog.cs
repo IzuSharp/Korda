@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "4233adc23e5796199e5b4e9f1770ac9bf56ba72b630ca42b09b4272ec2064301";
+    internal const string Hash = "1995a83364f23f474b528fd798ef05b7fcdcdaebd551eb8e2c5e246987857764";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5685,8 +5685,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentLocalTime", "scalar.currentLocalTime", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "postgresql.utc-instant.exact-provider-and-session-pending", [], CommandTransportRequirement.Any),
+        new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime", SqlCapabilityState.Native,
+            ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentOffsetDateTime", "scalar.currentOffsetDateTime.original-offset", SqlCapabilityState.Unsupported,
             ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "postgresql.temporal.original-offset-not-stored", [], CommandTransportRequirement.Any),
         new("scalar.currentOffsetTime", "scalar.currentOffsetTime", SqlCapabilityState.Native,
@@ -5787,8 +5787,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.octetLength", "scalar.octetLength", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.offsetDateTime", "scalar.offsetDateTime", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "postgresql.utc-instant.exact-provider-and-session-pending", [], CommandTransportRequirement.Any),
+        new("scalar.offsetDateTime", "scalar.offsetDateTime", SqlCapabilityState.Native,
+            ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.offsetDateTime", "scalar.offsetDateTime.original-offset", SqlCapabilityState.Unsupported,
             ["scalar.arity", "scalar.operands", "scalar.result", "temporal.utc-session"], null, ExpansionPhase.None, "postgresql.temporal.original-offset-not-stored", [], CommandTransportRequirement.Any),
         new("scalar.offsetTime", "scalar.offsetTime", SqlCapabilityState.Native,

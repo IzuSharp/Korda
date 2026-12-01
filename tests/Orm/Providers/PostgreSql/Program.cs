@@ -42,6 +42,7 @@ internal static partial class Program
             await Cidr(session, connection, services);
             await Inet(session, connection, services);
             await Elapsed(session);
+            await OffsetDateTimes(connection);
             await ExecuteSql("SET TIME ZONE 'Asia/Tokyo'");
             await OffsetTimeAndLocator(session);
             await TupleIdentifiers(connection, services);

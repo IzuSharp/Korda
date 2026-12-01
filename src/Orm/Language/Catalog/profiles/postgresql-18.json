@@ -39045,16 +39045,15 @@
     {
       "OperationId": "scalar.currentOffsetDateTime",
       "AvailabilityId": "scalar.currentOffsetDateTime",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
-        "scalar.result",
-        "temporal.utc-session"
+        "scalar.result"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.utc-instant.exact-provider-and-session-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -39810,16 +39809,15 @@
     {
       "OperationId": "scalar.offsetDateTime",
       "AvailabilityId": "scalar.offsetDateTime",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
-        "scalar.result",
-        "temporal.utc-session"
+        "scalar.result"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.utc-instant.exact-provider-and-session-pending",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

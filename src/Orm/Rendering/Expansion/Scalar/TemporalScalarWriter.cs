@@ -105,9 +105,10 @@ internal static class TemporalScalarWriter
                 return true;
             case FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime:
                 string clockId = node.Function == FunctionId.CurrentOffsetDateTime ? "scalar.currentOffsetDateTime" : "scalar.offsetDateTime";
-                if (!postgres || writer.Profile.MinimumVersion.Major != 18 || !writer.Profile.Settings.TryGetValue("TimeZone", out string? timeZone) ||
-                    timeZone != "UTC" || writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(clockId, clockId) is not { State: SqlCapabilityState.Native })
-                    throw new KordaOrmException("KORM-DIALECT-001", "OffsetDateTime", "The UTC-only constructor requires a PostgreSQL UTC session.");
+                if (!postgres || writer.Profile.MinimumVersion.Major != 18 ||
+                    writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(clockId, clockId) is not { State: SqlCapabilityState.Native })
+                    throw ExpansionSelect.Unsupported(writer.Profile, clockId);
+                // PostgreSQL transmits timestamptz as an instant. Session TimeZone changes its text display only.
                 if (node.Function == FunctionId.CurrentOffsetDateTime) Text("CURRENT_TIMESTAMP");
                 else Argument();
                 return true;
