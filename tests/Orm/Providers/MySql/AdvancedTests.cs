@@ -1,12 +1,19 @@
 using System.Data.Common;
 using Korda.Orm;
 using Korda.Orm.MySql;
+using Korda.Orm.Execution;
 using MySqlConnector;
 
 internal static class AdvancedTests
 {
     internal static async Task RoundTrip(MySqlConnection db, MySqlServices services)
     {
+        await using var session = OrmSession.Borrow(db, services.Profile, services);
+        var jsonNull = Sql.Select(Sql.Value(Sql.Json(null))).Single(session);
+        var sqlNull = Sql.Select(Sql.Value((JsonText?)null)).Single(session);
+        var length = Sql.Select(Sql.JsonArrayLength(Sql.Value(Sql.Json("[null,17]")))).Single(session);
+        if (jsonNull.JsonData() != "null" || sqlNull is not null || length != 2)
+            throw new Exception("A projected JSON parameter or its array length changed its SQL type or value.");
         string json = """{"n":17,"v":"O'Reilly"}""";
         var local = new DateTime(2032, 3, 4, 5, 6, 7, DateTimeKind.Unspecified).AddTicks(1234560);
         var instant = new DateTimeOffset(DateTime.SpecifyKind(local,DateTimeKind.Utc));
