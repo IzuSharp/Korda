@@ -39,7 +39,7 @@ internal static class RuntimeValuePlanner
             ordinals.Add(argument.Parameter.Ordinal);
             conversions.Add(model.GetConversion(SourceExpression(argument), token));
         }
-        return new(binding.OperationId, receiver, values.ToImmutable(), ordinals.ToImmutable(),
+        return new(binding.OperationId ?? binding.DocumentationId, receiver, values.ToImmutable(), ordinals.ToImmutable(),
             conversions.ToImmutable(), operation.Type!, operation.Syntax.Span);
     }
 }

@@ -45,6 +45,7 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
     string ResultMappingId, ImmutableArray<string> RuntimeValidations, ImmutableArray<ProfileCandidate> ProfileCandidates,
     CaptureReplayPlan? CaptureReplayPlan, string GeneratedEntrypoint)
 {
+    internal SchemaReturning? SchemaReturning { get; init; }
     internal SchemaCommand? SchemaCommand { get; init; }
     internal ExplicitScalarBinding? ExplicitScalar { get; init; }
     internal ConditionalProjection? Conditional { get; init; }

@@ -90,8 +90,10 @@ internal static class SchemaTableCompiler
                 },
                 _ => descriptor.Facets
             };
-            return table.Column(column.Column.Name, SqlTypes.Define<T>(new SqlTypeDescriptor(descriptor.Id, typeof(T),
-                column.Column.Nullable ? SqlNullability.Nullable : SqlNullability.NonNull, facets), type));
+            var declared = new SqlTypeDescriptor(descriptor.Id, typeof(T),
+                column.Column.Nullable ? SqlNullability.Nullable : SqlNullability.NonNull, facets);
+            var node = SqlSemanticBuilder.Column(table.Id, new SqlName([column.Column.Name]), declared);
+            return new Field<T>(new SqlType<T>(declared, type.Snapshot), node, ParameterValues.Empty, table.Node.Name, table, table.Node.Name);
         }
     }
 

@@ -45,7 +45,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Reject(call, "ORMPC012", "The field has no frozen replay recipe.");
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
-        string id = binding.OperationId;
+        string? id = binding.OperationId;
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
         if (id is "select.projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")

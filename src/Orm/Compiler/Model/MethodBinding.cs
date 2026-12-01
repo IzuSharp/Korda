@@ -23,12 +23,15 @@ internal sealed record ArgumentBinding(int ParameterOrdinal, ArgumentRole Role,
     CardinalityRule Cardinality, StaticValueDomainId? StaticDomain);
 
 internal sealed record MethodBinding(
-    string OperationId, string DocumentationId, AssemblyIdentity DeclaringAssembly, int GenericArity,
+    string? OperationId, string DocumentationId, AssemblyIdentity DeclaringAssembly, int GenericArity,
     ReceiverRole ReceiverRole, ImmutableArray<ArgumentBinding> ParameterRoles, string SemanticRecipeId,
-    string ResultRuleId, string EvaluationRecipeId, string? ReplayRecipeId, string AvailabilityId)
+    string ResultRuleId, string EvaluationRecipeId, string? ReplayRecipeId, string? AvailabilityId)
 {
+    internal ImmutableArray<ReceiverOperation> ReceiverOperations { get; init; } = [];
     public ImmutableArray<ArgumentBinding> ParameterRoles { get; } = [.. ParameterRoles];
 }
+
+internal sealed record ReceiverOperation(string ReceiverKind, string OperationId, string AvailabilityId);
 
 internal sealed record QuerySite(string SiteId, string SourceLogicalPath, string SourceChecksum,
     TextSpan SourceSpan, string TerminalSymbolId, ITypeSymbol ResultSymbol, SqlPrecompilePolicy Policy,
