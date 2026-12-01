@@ -881,6 +881,21 @@ internal static partial class Program
         }
     }
 
+    private static void CheckInspectedTypes(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var length = Sql.Select(Sql.Literal(SqlTypes.Text.Length(19).Length()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "length")), services));
+        var scale = Sql.Select(Sql.Literal(SqlTypes.Decimal.Precision(scale: 4, precision: 10).Scale(2).Scale()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "scale")), services));
+        var nullable = Sql.Select(Sql.Literal(SqlTypes.NullableInt32.Nullable()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "nullable")), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (length != 19 || scale != 2 || !nullable || slots != 0 || string.Join(",", Events) != "length,scale,nullable")
+            throw new Exception("Known SQL type inspections changed the literal, facets or session evaluation.");
+    }
+
     private static void CheckConditionalFunctions(SqliteConnection db, SqliteServices services, int limit)
     {
         Events.Clear();
@@ -989,6 +1004,7 @@ internal static partial class Program
             CheckRecordPredicate(connection, services, limit);
             CheckScalarConversions(connection, services, limit);
             CheckConversionOperands(connection, services, limit);
+            CheckInspectedTypes(connection, services, limit);
             CheckConditionalFunctions(connection, services, limit);
             CheckTextPatterns(connection, services, limit);
             CheckCastModel(connection, services, limit);

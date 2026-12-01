@@ -17,6 +17,7 @@ internal static class ScalarLiteralCases
         ScalarConversionCases.Verify(basis, profiles);
         TextPatternCases.Verify(basis, profiles);
         ConditionalFunctionCases.Verify(basis, profiles);
+        TypeInspectionCases.Verify(basis, profiles);
         BooleanPredicateCases.Verify(basis, profiles);
         DeclaredPredicateCases.Verify(basis, profiles);
         const string source = """

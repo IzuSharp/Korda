@@ -559,6 +559,13 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             var constant = ScalarLiteralConstant.Read(value.Value, site.MaxSqlBytes, out bool exceedsLimit);
             if (exceedsLimit)
                 return Reject(value.Value, "ORMPC010", $"The structural integer exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
+            if (!constant.HasValue && type.Carrier is SpecialType.System_Int32 or SpecialType.System_Boolean)
+            {
+                var inspection = TypeInspectionLiteral.Read(value.Value, matcher, out var invalid);
+                if (invalid is not null) return Reject(value.Value, invalid, "The type inspection requires a valid, known SQL descriptor.");
+                if (inspection is not null) return new ScalarExpressionPlan(binding, call, inspection.Value, null, [], [])
+                    { ConstantBindings = inspection.Bindings };
+            }
             if (!constant.HasValue && type.Carrier == SpecialType.System_String)
             {
                 var spelling = ConnectiveText.Read(value.Value, matcher, out string? diagnostic);
