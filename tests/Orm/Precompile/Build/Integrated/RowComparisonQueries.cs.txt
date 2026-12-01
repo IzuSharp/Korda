@@ -246,9 +246,11 @@ internal static class CompiledRows
     internal static JsonText? ClosedJsonQuery(OrmSession session) =>
         Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$"))).First(session);
 
+#if !KORDA_ORM_SQLITE_FIXTURE
     internal static JsonText? ClosedJsonWrapper(OrmSession session) =>
         Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$"))
             .WithUnconditionalWrapper()).First(session);
+#endif
 
     internal static string ClosedJsonQueryPath(OrmSession session) =>
         Sql.Select(Sql.JsonQuery(Sql.JsonArray(Sql.One(), Sql.Two()), Sql.Literal("$"))
