@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Lowering;
 
-internal sealed partial class StructuralDdlArgument
+internal sealed partial class StructuralSqlOperand
 {
     private bool TryInspect(IOperation input, out object? result)
     {

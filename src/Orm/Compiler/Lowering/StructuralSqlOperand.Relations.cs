@@ -1,0 +1,69 @@
+using Korda.Orm.Compiler.Analysis;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal sealed partial class StructuralSqlOperand
+{
+    internal bool IncludesJoin { get; private set; }
+
+    private bool TryReadRelational(IInvocationOperation call, out object? result)
+    {
+        result = null;
+        var method = call.TargetMethod;
+        if (ProviderProfileFactory.IsTrusted(call) && call.SemanticModel is { } model)
+        {
+            result = SessionProfileFacts.ExactFactoryProfile(call, model, default);
+            return result is not null;
+        }
+        if (method.ContainingAssembly.Name == "Korda.Orm.Contracts" &&
+            method.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.Table.Define(Korda.Orm.SqlName)" &&
+            call.Arguments is [var name] && Read(name.Value, name.Parameter!.Type) is SqlName identifier)
+        {
+            result = Table.Define(identifier);
+            return true;
+        }
+        var binding = matcher.Match(method).Binding;
+        if (binding is null) return false;
+        var id = binding.ReplayRecipeId;
+        if (binding.OperationId == "select.from" && method.ContainingType.Name == nameof(QueryOperations) &&
+            ReadArguments() is [Query<object> select, TableLike relation])
+            result = select.From(relation);
+        else if (binding.OperationId == "declared.template-child" && id == "Korda.Orm.SqlTemplatePart.From" &&
+            call.Arguments is [var child])
+            result = Read(child.Value, child.Parameter!.Type) switch
+            {
+                IField field => SqlTemplatePart.From(field),
+                Condition condition => SqlTemplatePart.From(condition),
+                _ => null
+            };
+        else if (binding.OperationId == "declared.fragment" && id == "Korda.Orm.Sql.Fragment" &&
+            ReadArguments() is [SqlProfile profile, string text, SqlTemplatePart[] children])
+            result = Sql.Fragment(profile, text, children);
+        else if (binding.ResultRuleId == "relation.closed-join" && id == binding.SemanticRecipeId &&
+            id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
+        {
+            if (call.Instance is { } receiver)
+            {
+                var stage = Read(receiver, receiver.Type!);
+                var arguments = ReadArguments();
+                result = stage switch
+                {
+                    JoinOnStep<Query<object>> q => StructuralJoinOperations.Complete(q, method.Name, arguments),
+                    JoinOnStep<JoinedTable> t => StructuralJoinOperations.Complete(t, method.Name, arguments),
+                    DivideByOnStep or DivideByCondition => StructuralJoinOperations.Division(stage, method.Name, arguments),
+                    _ => null
+                };
+            }
+            else result = StructuralJoinOperations.Apply(method.Name, ReadArguments());
+            if (result is null) throw new Unproved(call, "ORMPC004", "The join requires compatible structural operands.");
+            IncludesJoin = true;
+        }
+        if (result is null) return false;
+        recipes.Add(id!);
+        return true;
+
+        object?[] ReadArguments() => [.. call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => Read(a.Value, a.Parameter!.Type))];
+    }
+}

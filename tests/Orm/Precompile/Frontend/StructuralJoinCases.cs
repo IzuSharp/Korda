@@ -1,0 +1,113 @@
+using System.Collections.Immutable;
+using System.Runtime.CompilerServices;
+using System.Text;
+using Korda.Orm;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Emission;
+using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Rewrite;
+using Korda.Orm.Precompile.Protocol;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
+
+internal static partial class StructuralJoinCases
+{
+    private sealed record Fixture(string Expression, Func<Table, Table, Query<int>> Ordinary);
+
+    private static Fixture Case(Func<Table, Table, Query<int>> build, [CallerArgumentExpression(nameof(build))] string expression = "") =>
+        new(expression[(expression.IndexOf("=>", StringComparison.Ordinal) + 2)..].Trim(), build);
+
+    internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        Refusals(basis, profiles);
+        var catalog = MethodBindingCatalog.Core;
+        var required = catalog.Bindings.Where(b => b.ResultRuleId == "relation.closed-join").Select(b => b.DocumentationId).ToHashSet();
+        var covered = new HashSet<string>();
+        foreach (var batch in Cases().Chunk(25))
+        {
+            var methods = batch.Select((f, i) =>
+                $"int Site{i}(OrmSession session) {{ var left = Table.Define(Sql.Name(\"left_rows\")); var right = Table.Define(Sql.Name(\"right_rows\")); return {f.Expression}.First(session); }}");
+            var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Joins {" + string.Join("\n", methods) + "}",
+                Encoding.UTF8, SourceHashAlgorithm.Sha256);
+            var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("ClosedJoins.cs"));
+            var compilation = basis.AddSyntaxTrees(tree);
+            var model = compilation.GetSemanticModel(tree);
+            var errors = model.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
+            if (errors.Length != 0) throw new Exception(string.Join("\n", errors.Select(e => e.ToString())));
+            var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                SqlPrecompilePolicy.Require, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
+            if (sites.Length != batch.Length) throw new InvalidDataException("A joined query terminal did not bind.");
+            var edits = new List<SiteReplacement>();
+            foreach (var (site, fixture) in sites.Zip(batch))
+            {
+                var ordinary = fixture.Ordinary(Table.Define(Sql.Name("left_rows")), Table.Define(Sql.Name("right_rows")));
+                int available = 0;
+                foreach (var profile in profiles)
+                {
+                    try
+                    {
+                        var expected = SqlRenderer.Render(ordinary, profile.Profile);
+                        if (site.Plan is not { } plan)
+                            throw new InvalidDataException($"{fixture.Expression}: {site.Diagnostic?.Code} {site.Diagnostic?.Message}");
+                        var actual = plan.Variants.Single().Templates[profile.Name];
+                        if (actual.Sql != expected.Sql || actual.TemplateId != expected.Id || !actual.Parameters.IsEmpty ||
+                            !actual.AppliedRuleIds.SequenceEqual(expected.AppliedRuleIds) || actual.Result is null ||
+                            !actual.Result.Columns.SequenceEqual(expected.Result.Columns) || !actual.Result.Members.SequenceEqual(expected.Result.Members))
+                            throw new InvalidDataException($"Join template differs on {profile.Name}: {fixture.Expression} ({actual.TemplateId} / {expected.Id}; {actual.Sql} / {expected.Sql}).");
+                        available++;
+                    }
+                    catch (KordaOrmException error) when (error.Code.StartsWith("KORM-DIALECT-", StringComparison.Ordinal))
+                    {
+                        if (!site.RejectedProfiles.Any(r => r.Candidate.Name == profile.Name && r.Reason == error.Operation))
+                            throw new InvalidDataException($"Missing {profile.Name} refusal for {fixture.Expression}: {error.Operation}", error);
+                    }
+                }
+                if (available == 0) throw new InvalidDataException("Fixture has no executable profile: " + fixture.Expression);
+                foreach (var call in site.Site.Root.Syntax.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>())
+                    if (model.GetSymbolInfo(call).Symbol is IMethodSymbol method &&
+                        (method.ReducedFrom ?? method).OriginalDefinition.GetDocumentationCommentId() is { } id)
+                        covered.Add(id);
+                if (!CompiledSiteEmitter.TryEmit(compilation, site.Plan!, out var edit, out var reason)) throw new InvalidDataException(reason);
+                edits.Add(edit);
+            }
+            RewriteVerifier.Apply(compilation, edits);
+        }
+        required.ExceptWith(covered);
+        if (required.Count != 0) throw new InvalidDataException("Missing executed join overloads: " + string.Join(", ", required.Order()));
+    }
+
+    private static void Refusals(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        const string code = """
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            class UnprovedJoins
+            {
+                int RuntimeTarget(OrmSession s, string name) => JoinOperations.InnerJoin(
+                    Sql.Select(Sql.One()).From(Table.Define(Sql.Name("left_rows"))), Sql.Name(name)).On(Sql.True()).First(s);
+                int RuntimePredicate(OrmSession s, bool value)
+                {
+                    var left = Table.Define(Sql.Name("left_rows")); var right = Table.Define(Sql.Name("right_rows"));
+                    return JoinOperations.LeftJoin(Sql.Select(Sql.One()).From(left), right).On(Sql.Value(value)).First(s);
+                }
+                int WrongScope(OrmSession s)
+                {
+                    var left = Table.Define(Sql.Name("left_rows")); var right = Table.Define(Sql.Name("right_rows"));
+                    var other = Table.Define(Sql.Name("right_rows"));
+                    return JoinOperations.InnerJoin(Sql.Select(Sql.One()).From(left), right)
+                        .Using(Sql.JoinColumns(left.Column("id",SqlTypes.Int32), other.Column("id",SqlTypes.Int32))).First(s);
+                }
+            }
+            """;
+        var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("UnprovedJoins.cs"));
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+        if (!sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC008"]))
+            throw new InvalidDataException("Changed dynamic or cross-relation join refusals: " + string.Join(", ", sites.Select(s => s.Diagnostic?.Code)));
+    }
+}

@@ -47,6 +47,7 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
 {
     internal Korda.Orm.Compiler.Analysis.FixedCteProjection? FixedCte { get; init; }
     internal SchemaReturning? SchemaReturning { get; init; }
+    internal StructuralJoin? Join { get; init; }
     internal StaticDdl? Ddl { get; init; }
     internal DeclaredCommandPlan? DeclaredCommand { get; init; }
     internal bool IsNonQuery => SchemaCommand is not null || Ddl is not null || DeclaredCommand is not null;

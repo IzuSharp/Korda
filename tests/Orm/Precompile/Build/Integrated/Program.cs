@@ -166,6 +166,7 @@ internal static class Program
             if (string.Join(',', Events) != "left,right,token,profile") throw new Exception("Canceled filter changed argument order.");
             var session = OrmSession.Borrow(connection, profile, services);
             CheckDdl(connection, session);
+            CheckJoinedTables(connection, session);
             var reading = ReadDto(session);
             if (reading.Value != 1) throw new Exception("Ordinary generated DTO mapping failed.");
         }
@@ -241,6 +242,24 @@ internal static class Program
             row.GetDouble(2) != -1.25d || row.Read() || slots != (compiled ? 0 : 3) ||
             string.Join(',', Events) != "serial,scale,label")
             throw new Exception("Declared SQL changed a mixed scalar value, evaluation order or capture count.");
+    }
+
+    private static void CheckJoinedTables(SqliteConnection db, OrmSession session)
+    {
+        using var setup = db.CreateCommand();
+        setup.CommandText = "CREATE TABLE join_left (id INTEGER PRIMARY KEY, value INTEGER NOT NULL); " +
+            "CREATE TABLE join_right (id INTEGER PRIMARY KEY); INSERT INTO join_left VALUES(3, 17); INSERT INTO join_right VALUES(3)";
+        setup.ExecuteNonQuery();
+        var left = Table.Define(Sql.Name("join_left"));
+        var right = Table.Define(Sql.Name("join_right"));
+        var matching = JoinOperations.InnerJoin(Sql.Select(left.Column("value", SqlTypes.Int32)).From(left), right)
+            .Using(Sql.JoinColumns(left.Column("id", SqlTypes.Int32), right.Column("id", SqlTypes.Int32)));
+        if (matching.First(session) != 17) throw new Exception("The retained USING operands no longer select the matching row.");
+        long mark = Table.Define(Sql.Name("probe")).Id.Value;
+        int grouped = Sql.Select(left.Column("value", SqlTypes.Int32))
+            .From(JoinOperations.LeftJoin(left, Sql.Name("join_right")).On(Sql.True())).First(session);
+        if (grouped != 17 || Table.Define(Sql.Name("probe")).Id.Value != mark + 3)
+            throw new Exception("The grouped join changed its row or relation-allocation order.");
     }
 
     private static void CheckDdl(SqliteConnection db, OrmSession session)
