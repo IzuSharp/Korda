@@ -23,10 +23,39 @@ internal static partial class StructuralJoinCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         Refusals(basis, profiles);
+        VerifyCases(basis, profiles, Cases(), "relation.closed-join");
+    }
+
+    internal static void VerifyFilters(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        const string code = """
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            using System.Collections.Generic;
+            class FilterFailures
+            {
+                int RuntimeConnective(OrmSession session, ConditionOperator connective) =>
+                    SelectFilters.AddConditions(Sql.Select(Sql.One()), connective, Sql.True()).Single(session);
+                int UserList(OrmSession session, IEnumerable<Condition> terms) =>
+                    SelectFilters.Where(Sql.Select(Sql.One()), terms).Single(session);
+            }
+            """;
+        var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("DynamicFilters.cs"));
         var catalog = MethodBindingCatalog.Core;
-        var required = catalog.Bindings.Where(b => b.ResultRuleId == "relation.closed-join").Select(b => b.DocumentationId).ToHashSet();
+        var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+        if (sites.Length != 2 || sites.Any(site => site.Diagnostic?.Code != "ORMPC004"))
+            throw new InvalidDataException("A runtime connective or user enumerable was accepted as a closed filter.");
+        VerifyCases(basis, profiles, FilterCases(), "query.closed-filter");
+    }
+
+    private static void VerifyCases(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, Fixture[] cases, string rule)
+    {
+        var catalog = MethodBindingCatalog.Core;
+        var required = catalog.Bindings.Where(b => b.ResultRuleId == rule).Select(b => b.DocumentationId).ToHashSet();
         var covered = new HashSet<string>();
-        foreach (var batch in Cases().Chunk(25))
+        foreach (var batch in cases.Chunk(25))
         {
             var methods = batch.Select((f, i) =>
                 $"int Site{i}(OrmSession session) {{ var left = Table.Define(Sql.Name(\"left_rows\")); var right = Table.Define(Sql.Name(\"right_rows\")); return {f.Expression}.First(session); }}");
