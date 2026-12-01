@@ -142,12 +142,14 @@ def verify(root):
         assert {operation for site in ddl for operation in site["bindingIds"] if operation.startswith("execution.")} == {
             "execution.execute", "execution.execute-async"}
         declared = [site for site in compiled if "declared.command" in site["bindingIds"]]
-        assert len(declared) == 7 and all(site["templates"] and site["replay"] for site in declared)
+        assert len(declared) == 8 and all(site["templates"] and site["replay"] for site in declared)
         raw_commands = [site for site in declared if "declared.raw" in site["bindingIds"]]
         assert len(raw_commands) == 2 and all(
             set(site["bindingIds"]) == {"execution.execute", "declared.command", "declared.raw"} for site in raw_commands)
         with_children = [site for site in declared if "declared.template-child" in site["bindingIds"]]
-        assert len(with_children) == 2
+        assert len(with_children) == 3
+        fragment, = (site for site in with_children if "declared.fragment" in site["bindingIds"])
+        assert {"execution.execute", "atom.a05.lt", "atom.a02.value"} <= set(fragment["bindingIds"])
         assert {op for site in with_children for op in site["bindingIds"] if op.startswith("execution.")} == {
             "execution.execute", "execution.execute-async"}
         assert len(compiled) == 12 + len(ddl) + len(declared), [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
