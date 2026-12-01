@@ -14,9 +14,19 @@ internal static partial class ArrayQueryCases
     private static readonly DocumentTable RetainedXmlTable = Sql.XmlTable("/r").Passing(Sql.XmlElement("r", SqlXml.Type, Sql.One()))
         .As("entries", Sql.DocumentColumn("n", SqlTypes.NullableInt32));
 
+    private static SqlXml RuntimeTableXml => SqlXml.ValueOf("<r/>");
+
     internal static void VerifyDocumentTables(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         DocumentTableBoundaries(basis, profiles);
+        VerifyCases(basis, profiles,
+        [
+            Case(() => Sql.Select(Sql.One()).From(Sql.JsonTable(RuntimeJson, "$").As("d", Sql.ForOrdinality("n")))),
+            Case(() => Sql.Select(Sql.One()).From(Sql.JsonbTable(RuntimeJsonb, "$").As("d", Sql.ForOrdinality("n")))),
+            Case(() => Sql.Select(Sql.One()).From(Sql.XmlTable("/r").Passing(RuntimeTableXml, SqlXml.Type).As("d", Sql.ForOrdinality("n")))),
+            Case(() => Sql.Select(Sql.One()).From(Sql.XmlTable("/r").PassingByRef(RuntimeTableXml, SqlXml.Type).As("d", Sql.ForOrdinality("n")))),
+            Case(() => Sql.Select(Sql.One()).From(Sql.XmlTable("/r").PassingByValue(input: RuntimeTableXml, type: SqlXml.Type).As("d", Sql.ForOrdinality("n")))),
+        ], ["document.table-input"], "CapturedDocumentTables", ", JsonText RuntimeJson, JsonbText RuntimeJsonb, SqlXml RuntimeTableXml");
         const string declarations = """
             var RetainedJsonTable = Sql.JsonTable(Sql.JsonArray(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.One()))), "$[*]")
                 .As("entries", Sql.DocumentColumn("n", SqlTypes.NullableInt32));

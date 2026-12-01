@@ -132,7 +132,14 @@ internal static class StructuralInputEmitter
         callArguments.Add($"replay: static {state} => {body}");
         fields.Add($"private readonly {callback} replay;");
         assignments.Add("this.replay = replay;");
-        fields.Add($"internal {Orm}Query<{row}> Replay() => replay(this);");
+        string invoke = "replay(this)";
+        if (input.RelationCount != 0)
+        {
+            fields.Add($"private readonly {Orm}Execution.CompiledRelationCapture relations;");
+            assignments.Add($"relations = new {Orm}Execution.CompiledRelationCapture({input.RelationCount});");
+            invoke = "relations.Replay(this, replay)";
+        }
+        fields.Add($"internal {Orm}Query<{row}> Replay() => {invoke};");
         string helpers = "internal readonly struct Args {\n" + string.Join("\n", fields) + "\ninternal Args(" +
             string.Join(", ", declarations) + ") {\n" + string.Join("\n", assignments) + "\n}\n}";
         return ([new(query.Span, $"new {owner}.Args({string.Join(", ", callArguments)})")], helpers, "field.Replay()");

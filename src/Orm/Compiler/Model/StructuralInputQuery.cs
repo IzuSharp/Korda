@@ -23,6 +23,7 @@ internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argum
 internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocationOperation Call, MethodBinding Method,
     ImmutableArray<IArgumentOperation> Arguments, ImmutableArray<StructuralInputSlot> Slots, Query<object> Query, ImmutableArray<string> Recipes)
 {
+    internal int RelationCount { get; init; }
     internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;
     internal static bool IsRaw(ArgumentRole role) => role is ArgumentRole.RuntimeValue or ArgumentRole.RuntimeValueList;
 
@@ -35,7 +36,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
     internal IArgumentOperation? Declaration => Method.ResultRuleId switch
     {
         "array.captured" => Arguments.Single(a => a.Parameter!.Ordinal == 0),
-        "document.captured-change" or "document.captured-constructor" => ValueDeclaration(Call, Method),
+        "document.table-input" or "document.captured-change" or "document.captured-constructor" => ValueDeclaration(Call, Method),
         _ => null
     };
 }

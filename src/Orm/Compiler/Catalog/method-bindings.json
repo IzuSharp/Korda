@@ -514006,6 +514006,201 @@
           "AvailabilityId": "nested.xml-table.column-reference"
         }
       ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonTable(Korda.Orm.JsonText,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonText",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.json-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonTable",
+      "ResultRuleId": "document.table-input",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonTable",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonbTable(Korda.Orm.JsonbText,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonbTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JsonbText",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.json-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "document-table.text"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonbTable",
+      "ResultRuleId": "document.table-input",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonbTable",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.XmlTablePath.Passing``1(``0,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.XmlTablePath",
+      "MethodName": "Passing",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "!!0",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.xml-table",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.XmlTablePath.Passing",
+      "ResultRuleId": "document.table-input",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.XmlTablePath.Passing",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.XmlTablePath.PassingByRef``1(``0,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.XmlTablePath",
+      "MethodName": "PassingByRef",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "!!0",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.xml-table",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.XmlTablePath.PassingByRef",
+      "ResultRuleId": "document.table-input",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.XmlTablePath.PassingByRef",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.XmlTablePath.PassingByValue``1(``0,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.XmlTablePath",
+      "MethodName": "PassingByValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "!!0",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DocumentTableSource",
+      "OperationId": "nested.xml-table",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.XmlTablePath.PassingByValue",
+      "ResultRuleId": "document.table-input",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.XmlTablePath.PassingByValue",
+      "AvailabilityId": "default"
     }
   ]
 }

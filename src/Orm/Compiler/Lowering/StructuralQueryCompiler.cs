@@ -17,7 +17,7 @@ internal static class StructuralQueryCompiler
         {
             var rule = matcher.Match(call.TargetMethod).Binding?.ResultRuleId;
             if (rule == "window.captured") capturedWindow = true;
-            if (rule is "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
+            if (rule is "document.table-input" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
             if (rule == "document.lexical" && !IsCapturedScalar(call, matcher)) structuralField = true;
             if (rule is "document.table" or "comparison.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "xml.closed" or "aggregate.closed-order" or "composite.closed" or "composite.closed-path") structuralField = true;
         }
