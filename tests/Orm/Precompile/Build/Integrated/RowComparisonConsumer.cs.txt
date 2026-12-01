@@ -35,6 +35,9 @@ internal static class RowComparisonConsumer
             foreach (string sql in new[] {
                 "CREATE TEMPORARY TABLE IF NOT EXISTS orm_row_bag_data (id INTEGER NOT NULL, label VARCHAR(32) NOT NULL, check_id INTEGER NOT NULL)",
                 "DELETE FROM orm_row_bag_data",
+                "CREATE TEMPORARY TABLE IF NOT EXISTS orm_json_order (g INTEGER NOT NULL, r INTEGER NOT NULL, v INTEGER NULL)",
+                "DELETE FROM orm_json_order",
+                "INSERT INTO orm_json_order VALUES (2,2,9),(1,7,8),(2,4,9),(1,9,NULL)",
                 "INSERT INTO orm_row_bag_data (id, label, check_id) VALUES (21, 'tea', 21), (43, 'rye', 42)" })
             {
                 setup.CommandText = sql;
@@ -87,6 +90,27 @@ internal static class RowComparisonConsumer
             CheckOrderedPredicates(session, original, hit);
             CheckMappedFields(session, original, hit);
             CheckTableBags(session, original);
+            static void CheckJsonOrder(string json, string expected)
+            {
+                using var actual = System.Text.Json.JsonDocument.Parse(json);
+                using var wanted = System.Text.Json.JsonDocument.Parse(expected);
+                if (!System.Text.Json.JsonElement.DeepEquals(actual.RootElement, wanted.RootElement))
+                    throw new InvalidDataException($"Expected ordered JSON {expected}, received {json}.");
+            }
+            CheckJsonOrder((original ? OriginalRows.OrderedNullableJsonArray(session) : CompiledRows.OrderedNullableJsonArray(session))!.Value.JsonData(), "[null,8,9,9]");
+            CheckJsonOrder((original ? OriginalRows.DistinctOrderedJsonArray(session) : CompiledRows.DistinctOrderedJsonArray(session))!.Value.JsonData(), "[9,8,null]");
+            if ((original ? OriginalRows.EmptyOrderedJsonArray(session) : CompiledRows.EmptyOrderedJsonArray(session)) is not null)
+                throw new InvalidDataException("An empty ordered JSON aggregate must return SQL NULL.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            bool postgresJson = db.GetType().Namespace == "Npgsql";
+            try
+            {
+                var binaryOrder = original ? OriginalRows.OrderedJsonBinaryArray(session) : CompiledRows.OrderedJsonBinaryArray(session);
+                if (!postgresJson) throw new InvalidDataException("A PostgreSQL JSONB aggregate unexpectedly ran on another profile.");
+                CheckJsonOrder(binaryOrder!.Value.JsonData(), "[9,9,8,null]");
+            }
+            catch (KordaOrmException e) when (!postgresJson && e.Code == "KORM-DIALECT-001" && e.Operation == "document.aggregate.type") { }
+#endif
             CheckConvertedPages(session, original, hit);
             CheckFrozenPages(session, original, hit);
             int? firstId = original ? OriginalRows.WindowFirst(session) : CompiledRows.WindowFirst(session);

@@ -35,6 +35,9 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    ordered_json = [site for site in sites if "document.aggregate-order" in site["bindingIds"]]
+    assert len(ordered_json) == 3 and all(len(site["templates"]) == 1 for site in ordered_json)
+    sites = [site for site in sites if site not in ordered_json]
     serialized = [site for site in sites if "document.xml-lexical" in site["bindingIds"] or "value.serialized-data" in site["bindingIds"]]
     assert len(serialized) == 3 and all(len(site["templates"]) == 1 for site in serialized)
     assert sum("value.serialized-data" in site["bindingIds"] for site in serialized) == 1
