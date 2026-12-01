@@ -13,6 +13,13 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     {
         return type.Member switch
         {
+            nameof(AdvancedTypeCatalog.Cidr) => Typed<System.Net.IPNetwork>(e => Declared(e, AdvancedTypeCatalog.Cidr)),
+            nameof(AdvancedTypeCatalog.Citext) => Typed<string>(e => Declared(e, AdvancedTypeCatalog.Citext)),
+            nameof(AdvancedTypeCatalog.Hstore) => Typed<ImmutableDictionary<string,string?>>(e => Declared(e, AdvancedTypeCatalog.Hstore)),
+            nameof(AdvancedTypeCatalog.Ltree) => Typed<string>(e => Declared(e, AdvancedTypeCatalog.Ltree)),
+            nameof(AdvancedTypeCatalog.Inet) => Typed<SqlInet>(e => Declared(e, AdvancedTypeCatalog.Inet)),
+            nameof(AdvancedTypeCatalog.Int4Range) => Typed<SqlRange<int>>(e => Declared(e, AdvancedTypeCatalog.Int4Range)),
+            nameof(AdvancedTypeCatalog.Int8Range) => Typed<SqlRange<long>>(e => Declared(e, AdvancedTypeCatalog.Int8Range)),
             nameof(SqlTypes.Int8) => Typed<sbyte>(e => Leaf(e, SqlTypes.Int8)),
             nameof(SqlTypes.NullableInt8) => Typed<sbyte?>(e => Leaf(e, SqlTypes.NullableInt8)),
             nameof(SqlTypes.UInt8) => Typed<byte>(e => Leaf(e, SqlTypes.UInt8)),
@@ -74,6 +81,13 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         if (expression.ConstantValue is T constant) return Sql.Literal(constant, type);
         if (expression.CaptureOrdinal is not int ordinal) throw new InvalidOperationException("Missing scalar projection capture.");
         return new(type, Captured(ordinal, type.Descriptor), ParameterValues.Empty);
+    }
+
+    internal Field<T> Declared<T>(ScalarExpressionPlan expression, PostgresTypeDeclaration<T> declaration)
+    {
+        if (expression.Declaration?.CodecId != declaration.CodecId || expression.CaptureOrdinal is not int ordinal)
+            throw new InvalidOperationException("The scalar capture does not select the declared PostgreSQL type.");
+        return new(declaration.Type, Captured(ordinal, declaration.Type.Descriptor) with { ConversionId = declaration.CodecId }, ParameterValues.Empty);
     }
 
     private ParameterNode Captured(int ordinal, SqlTypeDescriptor expected)
@@ -190,6 +204,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         var operands = expression.Operands;
         switch (expression.Binding.OperationId)
         {
+            case "pg-type.range-contains": return PostgresRangeContains(expression);
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();

@@ -92,6 +92,7 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         type.IsReferenceType && type.NullableAnnotation == NullableAnnotation.Annotated ? Keyword + "?" : Keyword;
 
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
+        Array.Find(PostgresDeclarationRecipe.Closed, recipe => recipe.ValueType.Descriptor == descriptor)?.ValueType ??
         Array.Find(Types, entry => entry.Descriptor.ClrIdentity == descriptor.ClrIdentity) ??
         throw new InvalidOperationException("Unsupported portable scalar capture type.");
 }

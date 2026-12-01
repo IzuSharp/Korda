@@ -22,7 +22,7 @@ public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
     }
 
     private CompiledPreparedEntry<TArgs, TResult> PrepareMetadata(ProviderServices services)
-        => new(createFactory(services), (mapping ?? Mapping<TResult>.Get()).Bind(template.Result, services));
+        => new(createFactory(services), (mapping ?? Mapping<TResult>.Get(services)).Bind(template.Result, services));
 
     private CompiledInvocation<TArgs, TResult> Prepare(OrmSession session, in TArgs args, CancellationToken token)
     {

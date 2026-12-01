@@ -56,6 +56,17 @@ public static class Mapping<T>
             "KORM-MAP-001", "Mapping", $"No compiled mapping is registered for '{typeof(T)}'.");
     }
 
+    internal static CompiledMapping<T> Get(ProviderServices services)
+    {
+        if (!services.HasProviderScalar<T>()) return Get();
+        return Volatile.Read(ref registration)?.Mapping ?? ProviderScalar.Default;
+    }
+
+    private static class ProviderScalar
+    {
+        internal static readonly ScalarCompiledMapping<T> Default = new();
+    }
+
     private static KordaOrmException Duplicate() =>
         new("KORM-MAP-001", "Mapping", $"A compiled mapping is already registered for '{typeof(T)}'.");
 }

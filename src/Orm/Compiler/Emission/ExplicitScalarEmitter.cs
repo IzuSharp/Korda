@@ -48,6 +48,7 @@ internal static class ExplicitScalarEmitter
         // Only immutable local handle reads appear in this proved projection. Keep every
         // read in source order. The profile, values and session remain the caller's C#.
         string handles = string.Join(", ", binding.Handles.Select(h => h.Syntax.ToString()));
+        if (binding.Receiver is { } receiver) handles = receiver.Syntax + ", " + handles;
         var changes = new[] { Edit(render.Expression.Span, owner + ".Render"), Edit(query.Span, owner + ".Handles(" + handles + ")") };
         var replacement = (InvocationExpressionSyntax)SyntaxFactory.ParseExpression(originalText.WithChanges(changes).ToString(),
             options: (CSharpParseOptions)original.SyntaxTree.Options);
@@ -70,6 +71,13 @@ internal static class ExplicitScalarEmitter
             i++;
         }
         string replay = binding.Handles.Length == 2 ? $"{Orm}Sql.BitXor({Orm}Sql.Value(query), {Orm}Sql.Value(query))" : $"{Orm}Sql.Value(query)";
+        string receiverParameter = "";
+        if (binding.Declaration is { } declaration)
+        {
+            if (binding.Receiver is null || binding.Handles.Length != 1) throw RewriteVerifier.Invalid("Invalid declared parameter receiver.");
+            replay = Orm + "AdvancedTypeCatalog." + declaration.Member + ".Value(query)";
+            receiverParameter = Orm + "PostgresTypeDeclaration<" + row + "> declaration, ";
+        }
         string extra = binding.Handles.Length == 2 ? $", {Orm}Param<{row}> second" : "";
         string generated = $$"""
             #nullable enable
@@ -81,7 +89,7 @@ internal static class ExplicitScalarEmitter
                 {
                     internal readonly {{Orm}}CapturedParameter<{{row}}> C0 = token;
                 }
-                internal static {{Orm}}Param<{{row}}> Handles({{Orm}}Param<{{row}}> first{{extra}}) => first;
+                internal static {{Orm}}Param<{{row}}> Handles({{receiverParameter}}{{Orm}}Param<{{row}}> first{{extra}}) => first;
                 internal static Rendered Render({{Orm}}Param<{{row}}> query, {{Orm}}SqlProfile profile)
                 {
             {{profiles}}

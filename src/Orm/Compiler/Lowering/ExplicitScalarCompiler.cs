@@ -21,7 +21,7 @@ internal static class ExplicitScalarCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
         var slot = new SlotId(1);
-        var parameter = SqlSemanticBuilder.Parameter(slot, descriptor) with { DeclaredName = "explicit" };
+        var parameter = SqlSemanticBuilder.Parameter(slot, descriptor) with { DeclaredName = "explicit", ConversionId = source.Declaration?.CodecId };
         SqlNode expression = source.Handles.Length == 2
             ? SqlSemanticBuilder.ScalarFunction(FunctionId.BitXor, [parameter, parameter], [descriptor, descriptor], descriptor)
             : parameter;
@@ -30,7 +30,11 @@ internal static class ExplicitScalarCompiler
         var node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
         var statement = new CompiledStatement(node, shape);
         foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
-            p => SqlRenderer.Compile(statement, p, null), rejected, token, knownSource: "render"))
+            p =>
+            {
+                source.Declaration?.RequireProfile(p);
+                return SqlRenderer.Compile(statement, p, null);
+            }, rejected, token, knownSource: "render"))
         {
             if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != slot || p.Type != descriptor || p.ElementIndex != -1))
                 throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
@@ -47,7 +51,8 @@ internal static class ExplicitScalarCompiler
             steps.Add(new(index, kind, operation.Syntax.Span, [.. dependencies], operation.Type));
             return index;
         }
-        var handleSteps = source.Handles.Select(h => Step(EvaluationStepKind.Value, h)).ToArray();
+        int[] receiverSteps = source.Receiver is { } receiver ? [Step(EvaluationStepKind.Value, receiver)] : [];
+        var handleSteps = source.Handles.Select(h => Step(EvaluationStepKind.Value, h, receiverSteps)).ToArray();
         int profileStep = Step(EvaluationStepKind.Value, source.Profile);
         int renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. handleSteps, profileStep]);
         int valuesStep = Step(EvaluationStepKind.Value, source.Values, renderStep);

@@ -22,7 +22,7 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        var carrier = dto?.ColumnType ?? ScalarValueType.Find(rowType)
+        var carrier = dto?.ColumnType ?? expression.ProjectionDeclaration?.ValueType ?? ScalarValueType.Find(rowType) ?? PostgresDeclarationRecipe.Result(rowType, model.Compilation)
             ?? throw new InvalidOperationException("Unknown scalar projection carrier.");
         var (root, shape) = Render(fields.For(carrier));
         var steps = planner.Steps;
@@ -62,7 +62,7 @@ internal static class TemplateCompiler
             }
             var known = SessionProfileFacts.ExactProfile(terminal, model, token);
             foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
-                p => SqlRenderer.Compile(part, p, null), rejected, token))
+                p => { expression.RequireDeclarations(p); return SqlRenderer.Compile(part, p, null); }, rejected, token))
                 Record(profile, new(template.Id, template.Sql, profile.Profile, template.Parameters, template.Lists,
                     template.Result) { AppliedRuleIds = template.AppliedRules });
             return (part.StatementNode, part.DeclaredResult!);
