@@ -33,6 +33,7 @@ var source = $$"""
         int BoundFirstOrDefault(OrmSession session, BoundCommand<int> command) => command.FirstOrDefault(session);
         int BoundSingle(OrmSession session, BoundCommand<int> command) => command.Single(session);
         int BoundSingleOrDefault(OrmSession session, BoundCommand<int> command) => command.SingleOrDefault(session);
+        int Mapped(OrmSession session, BoundCommand<int> command, CompiledMapping<int> mapping) => command.Single(session, mapping);
         int Foreign() => One();
         int One() => 2;
     }
@@ -68,11 +69,13 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
     {
         var symbol = (IMethodSymbol)model.GetSymbolInfo(call).Symbol!;
         var binding = catalog.Bindings.SingleOrDefault(b => catalog.Matches(symbol, b));
-        if (method.Identifier.ValueText == "Foreign" || method.Identifier.ValueText.StartsWith("Bound", StringComparison.Ordinal))
+        if (method.Identifier.ValueText is "Foreign" or "Mapped")
             Check(binding is null, "A foreign method or a different receiver overload was accepted");
         else
         {
             seen.Add(binding?.OperationId ?? throw new Exception("Unbound public operation " + symbol));
+            if (method.Identifier.ValueText.StartsWith("Bound", StringComparison.Ordinal))
+                Check(binding.EvaluationRecipeId == "terminal.bound-command", "A bound receiver selected the query ABI");
             if (binding.OperationId == "atom.a02.value")
             {
                 var operation = (Microsoft.CodeAnalysis.Operations.IInvocationOperation)model.GetOperation(call)!;
@@ -86,10 +89,10 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
         Check(seen.SetEquals(expected), "Static, reduced or named operation mismatch");
     string? endpoint = method.Identifier.ValueText switch
     {
-        "ReadFirstOrDefault" => "execution.first-or-default", "ReadSingle" => "execution.single",
-        "ReadSingleOrDefault" => "execution.single-or-default",
+        "BoundFirstOrDefault" or "ReadFirstOrDefault" => "execution.first-or-default", "BoundSingle" or "ReadSingle" => "execution.single",
+        "BoundSingleOrDefault" or "ReadSingleOrDefault" => "execution.single-or-default",
         "FirstAsync" => "execution.first-async", "FirstOrDefaultAsync" => "execution.first-or-default-async",
-        "SingleAsync" => "execution.single-async", "SingleOrDefaultAsync" => "execution.single-or-default-async", _ => null
+        "BoundAsync" or "SingleAsync" => "execution.single-async", "SingleOrDefaultAsync" => "execution.single-or-default-async", _ => null
     };
     if (endpoint is not null) Check(seen.SetEquals([endpoint]), "Wrong cardinality endpoint: " + endpoint);
     if (method.Identifier.ValueText == "Capture")
