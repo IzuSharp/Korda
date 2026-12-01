@@ -28,19 +28,26 @@ internal static class ExplicitScalarCompiler
         var column = SqlSemanticBuilder.ProjectColumn(expression, descriptor, 0, ordinalAliases: false);
         var shape = ResultShape.Flat([column]);
         var node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
-        switch (source.ValueType.Carrier)
+        switch (source.ValueType.Member)
         {
-            case SpecialType.System_SByte: Render(SqlTypes.Int8); break;
-            case SpecialType.System_Byte: Render(SqlTypes.UInt8); break;
-            case SpecialType.System_Int16: Render(SqlTypes.Int16); break;
-            case SpecialType.System_UInt16: Render(SqlTypes.UInt16); break;
-            case SpecialType.System_UInt32: Render(SqlTypes.UInt32); break;
-            case SpecialType.System_Int32: Render(SqlTypes.Int32); break;
-            case SpecialType.System_Int64: Render(SqlTypes.Int64); break;
-            case SpecialType.System_String: Render(SqlTypes.Text); break;
-            case SpecialType.System_Boolean: Render(SqlTypes.Boolean); break;
-            case SpecialType.System_Decimal: Render(SqlTypes.Decimal); break;
-            case SpecialType.System_Double: Render(SqlTypes.Float64); break;
+            case nameof(SqlTypes.Int8): Render(SqlTypes.Int8); break;
+            case nameof(SqlTypes.NullableInt8): Render(SqlTypes.NullableInt8); break;
+            case nameof(SqlTypes.UInt8): Render(SqlTypes.UInt8); break;
+            case nameof(SqlTypes.DecimalInteger): Render(SqlTypes.DecimalInteger); break;
+            case nameof(SqlTypes.NullableDecimalInteger): Render(SqlTypes.NullableDecimalInteger); break;
+            case nameof(SqlTypes.NullableUInt8): Render(SqlTypes.NullableUInt8); break;
+            case nameof(SqlTypes.Int16): Render(SqlTypes.Int16); break;
+            case nameof(SqlTypes.NullableInt16): Render(SqlTypes.NullableInt16); break;
+            case nameof(SqlTypes.UInt16): Render(SqlTypes.UInt16); break;
+            case nameof(SqlTypes.NullableUInt16): Render(SqlTypes.NullableUInt16); break;
+            case nameof(SqlTypes.UInt32): Render(SqlTypes.UInt32); break;
+            case nameof(SqlTypes.NullableUInt32): Render(SqlTypes.NullableUInt32); break;
+            case nameof(SqlTypes.Int32): Render(SqlTypes.Int32); break;
+            case nameof(SqlTypes.Int64): Render(SqlTypes.Int64); break;
+            case nameof(SqlTypes.Text): Render(SqlTypes.Text); break;
+            case nameof(SqlTypes.Boolean): Render(SqlTypes.Boolean); break;
+            case nameof(SqlTypes.Decimal): Render(SqlTypes.Decimal); break;
+            case nameof(SqlTypes.Float64): Render(SqlTypes.Float64); break;
             default: throw new InvalidOperationException("Unsupported explicit parameter type.");
         }
 
