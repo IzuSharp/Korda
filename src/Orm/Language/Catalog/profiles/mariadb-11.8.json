@@ -14179,6 +14179,45 @@
     },
     {
       "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets.outer-column-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
       "AvailabilityId": "maria.json-value.singular-path.datetime6",
       "State": "Emulated",
       "ValidatorIds": [
@@ -14516,6 +14555,45 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets.outer-column-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -14863,6 +14941,45 @@
     },
     {
       "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets.outer-column-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
       "AvailabilityId": "maria.json-value.singular-path.datetime6",
       "State": "Emulated",
       "ValidatorIds": [
@@ -15200,6 +15317,45 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets.outer-column-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -15560,6 +15716,19 @@
     },
     {
       "OperationId": "document.error-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
       "AvailabilityId": "maria.json-value.singular-path.datetime6",
       "State": "Emulated",
       "ValidatorIds": [
@@ -15677,6 +15846,19 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -15881,6 +16063,19 @@
     },
     {
       "OperationId": "document.error-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
       "AvailabilityId": "maria.json-value.singular-path.datetime6",
       "State": "Emulated",
       "ValidatorIds": [
@@ -15998,6 +16193,19 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -16898,6 +17106,45 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets.outer-column-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "maria.json-value.singular-path.datetime6",
       "State": "Emulated",
       "ValidatorIds": [
@@ -17235,6 +17482,45 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets.bound-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets.outer-column-default",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -17868,6 +18154,19 @@
     },
     {
       "OperationId": "document.null-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
       "AvailabilityId": "maria.json-value.singular-path.datetime6",
       "State": "Emulated",
       "ValidatorIds": [
@@ -17985,6 +18284,19 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -18189,6 +18501,19 @@
     },
     {
       "OperationId": "document.null-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
       "AvailabilityId": "maria.json-value.singular-path.datetime6",
       "State": "Emulated",
       "ValidatorIds": [
@@ -18306,6 +18631,19 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -18549,6 +18887,19 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "maria.json-value.singular-path.datetime-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-datetime-facets",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "maria.json-value.singular-path.datetime6",
       "State": "Emulated",
       "ValidatorIds": [
@@ -18666,6 +19017,19 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.value",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "maria.json-value.singular-path.time-facets",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options"
+      ],
+      "LoweringRuleId": "maria.json-value.checked-time-facets",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],

@@ -7,6 +7,7 @@ import ordered_json_arrays
 import mysql_json_value
 import sqlite_json_paths
 import mysql_document_paths
+import mysql_temporal_precision
 import os
 import platform
 import shlex
@@ -115,6 +116,7 @@ def verify_mysql(client, family, version, directory):
     if family == "mysql":
         mysql_json_value.verify(prepared_client, directory)
     ordered_json_arrays.verify(prepared_client, family, directory)
+    mysql_temporal_precision.verify(prepared_client, family, directory)
     mysql_document_paths.verify(prepared_client, family, directory)
     label = "MySql" if family == "mysql" else "MariaDb"
     assert run((directory / (label + "-inspection.sql")).read_text()).split("\t") == ["17", "23", "<r/>", "29"]

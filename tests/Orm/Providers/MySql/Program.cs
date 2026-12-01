@@ -37,6 +37,7 @@ else
     await JsonTemporalTests.Run(session);
     await MySqlJsonDecimalTests.Run(session);
 }
+await JsonTemporalPrecisionTests.Run(session);
 await JsonIntegerTests.Run(session, family);
 var other = family == DatabaseFamily.MySql ? DatabaseFamily.MariaDb : DatabaseFamily.MySql;
 await Error("KORM-EXEC-001", async () => { await using var wrong = await MySqlSession.BorrowAsync(db,other); });

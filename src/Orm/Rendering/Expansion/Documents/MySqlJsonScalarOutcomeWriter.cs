@@ -8,6 +8,7 @@ internal static class MySqlJsonScalarOutcomeWriter
         string extracted = prefix + "s", converted = prefix + "j";
         string value = converted + ".v", typed = converted + ".w";
         bool single = node.Returning == SqlTypes.NullableFloat32.Descriptor;
+        string? wideTemporal = MySqlJsonTemporal.WiderTemporal(store);
         string? onEmpty = Outcome(node.OnEmpty, true);
         string? onError = Outcome(node.OnError, false);
         string literal = "'" + path.Replace("'", "''", StringComparison.Ordinal) + "'";
@@ -19,6 +20,8 @@ internal static class MySqlJsonScalarOutcomeWriter
         string? outside = bounded is { } width ? typed + " NOT BETWEEN " + width.Minimum + " AND " + width.Maximum :
             single ? "ABS(" + typed + ")>" + JsonNumberTarget.MaximumSingle :
             store is "SIGNED" or "UNSIGNED" or "DOUBLE" ? null : MySqlJsonTemporal.InvalidResult(typed, store);
+        if (wideTemporal is not null)
+            outside += " OR " + converted + ".full_value IS NULL OR " + MySqlJsonTemporal.InvalidResult(converted + ".full_value", store);
         writer.Write(" WHEN " + value + " IS NULL THEN NULL WHEN " + typed + " IS NULL" +
             (outside is null ? "" : " OR " + outside) + " THEN ");
         MySqlJsonOutcome.WriteOutcome(writer, onError, node.OnError, store);
@@ -36,7 +39,10 @@ internal static class MySqlJsonScalarOutcomeWriter
             if (bounded?.WideDecimal is { } wide) conversion = "CAST(" + conversion + " AS " + wide + ")";
             writer.Write(conversion);
         }
-        writer.Write(" AS w FROM JSON_TABLE(CAST(");
+        writer.Write(" AS w");
+        if (wideTemporal is not null)
+            writer.Write(", JSON_VALUE(" + extracted + ".v, '$' RETURNING " + wideTemporal + " NULL ON EMPTY NULL ON ERROR) AS full_value");
+        writer.Write(" FROM JSON_TABLE(CAST(");
         writer.Visit(document, 0);
         writer.Write(" AS JSON), '$' COLUMNS(present INT EXISTS PATH " + literal + ", v JSON PATH " + literal +
             " NULL ON EMPTY NULL ON ERROR)) AS " + extracted + " LIMIT 1) AS " + converted + ")");

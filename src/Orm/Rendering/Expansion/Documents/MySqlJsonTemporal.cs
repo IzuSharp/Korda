@@ -7,17 +7,28 @@ internal static class MySqlJsonTemporal
     private static readonly DateTime LastTimestamp = new(9999, 12, 31, 23, 59, 59, 499, 999);
     internal static string LastTimestampText => LastTimestamp.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture);
 
-    internal static string? Store(SqlTypeDescriptor? type) =>
-        type == SqlTypes.NullableDate.Descriptor ? "DATE" :
-        type == SqlTypes.NullableTime.Descriptor ? "TIME(6)" :
-        type == SqlTypes.NullableTimestamp.Descriptor ? "DATETIME(6)" : null;
+    internal static string? Store(SqlTypeDescriptor? type)
+    {
+        if (type == SqlTypes.NullableDate.Descriptor) return "DATE";
+        if (type?.Facets.Precision is not int places || places is < 0 or > 6 || type.Facets != new TypeFacets(Precision: places)) return null;
+        string precision = places.ToString(CultureInfo.InvariantCulture);
+        if (type == (SqlTypes.NullableTime.Descriptor with { Facets = type.Facets })) return "TIME(" + precision + ")";
+        if (type == (SqlTypes.NullableTimestamp.Descriptor with { Facets = type.Facets })) return "DATETIME(" + precision + ")";
+        return null;
+    }
+
+    internal static bool IsTime(string store) => store.StartsWith("TIME(", StringComparison.Ordinal);
+
+    internal static string? WiderTemporal(string store) =>
+        IsTime(store) && store != "TIME(6)" ? "TIME(6)" :
+        store.StartsWith("DATETIME(", StringComparison.Ordinal) && store != "DATETIME(6)" ? "DATETIME(6)" : null;
 
     internal static string InvalidResult(string value, string store)
     {
-        if (store == "TIME(6)")
+        if (IsTime(store))
             return value + "<CAST('00:00:00' AS TIME(6)) OR " + value + ">=CAST('24:00:00' AS TIME(6))";
         string invalid = InvalidDate(value);
-        return store == "DATETIME(6)" ? invalid + " OR " + value + ">CAST('" + LastTimestampText + "' AS DATETIME(6))" : invalid;
+        return store.StartsWith("DATETIME(", StringComparison.Ordinal) ? invalid + " OR " + value + ">CAST('" + LastTimestampText + "' AS DATETIME(6))" : invalid;
     }
 
     internal static string InvalidDate(string value) => "YEAR(" + value + ")<1000 OR MONTH(" + value + ")=0 OR DAY(" + value +
@@ -27,9 +38,10 @@ internal static class MySqlJsonTemporal
     {
         ("DATE", LiteralNode { Value: TypedLiteral.DateValue date }) when date.Value.Year >= 1000 =>
             date.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-        ("TIME(6)", LiteralNode { Value: TypedLiteral.TimeValue time }) when time.Value.Ticks % 10 == 0 =>
+        (_, LiteralNode { Value: TypedLiteral.TimeValue time }) when IsTime(store) && time.Value.Ticks % 10 == 0 =>
             time.Value.ToString("HH:mm:ss.ffffff", CultureInfo.InvariantCulture),
-        ("DATETIME(6)", LiteralNode { Value: TypedLiteral.TimestampValue stamp }) when stamp.Value.Kind == DateTimeKind.Unspecified &&
+        (_, LiteralNode { Value: TypedLiteral.TimestampValue stamp }) when store.StartsWith("DATETIME(", StringComparison.Ordinal) &&
+            stamp.Value.Kind == DateTimeKind.Unspecified &&
             stamp.Value.Year >= 1000 && stamp.Value <= LastTimestamp && stamp.Value.Ticks % 10 == 0 =>
             stamp.Value.ToString("yyyy-MM-dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture),
         _ => null

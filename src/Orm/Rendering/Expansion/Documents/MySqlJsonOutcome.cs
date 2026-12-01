@@ -18,9 +18,17 @@ internal static class MySqlJsonOutcome
         if (sql is not null) { writer.Write(sql); return; }
         // MySQL prepares a bare CAST(? AS UNSIGNED) using a signed intermediate for a text-protocol
         // parameter. DECIMAL(20,0) keeps all UInt64 digits before the final unsigned conversion.
-        bool wideUnsignedParameter = store == "UNSIGNED" && outcome.DefaultValue is ParameterNode { Type.Id.Value: "uint64" };
-        writer.Write(wideUnsignedParameter ? "CAST(CAST(" : "CAST(");
+        // A TIME parameter such as 01:02:03 can also be inferred as a date and become midnight.
+        // Preserve its clock spelling in the text protocol and its fractional digits in the binary protocol.
+        string? intermediate = outcome.DefaultValue is ParameterNode parameter ? store switch
+        {
+            "UNSIGNED" when parameter.Type.Id.Value == "uint64" => "DECIMAL(20,0)",
+            _ when writer.Profile.Family == DatabaseFamily.MySql && MySqlJsonTemporal.IsTime(store) => "CHAR",
+            _ => null
+        } : null;
+        writer.Write(intermediate is null ? "CAST(" : "CAST(CAST(");
         writer.Visit(outcome.DefaultValue!, 0);
-        writer.Write(wideUnsignedParameter ? " AS DECIMAL(20,0)) AS UNSIGNED)" : " AS " + store + ")");
+        if (intermediate is not null) writer.Write(" AS " + intermediate + ")");
+        writer.Write(" AS " + store + ")");
     }
 }

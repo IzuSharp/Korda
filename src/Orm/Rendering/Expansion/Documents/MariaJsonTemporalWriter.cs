@@ -19,11 +19,14 @@ internal static class MariaJsonTemporalWriter
         string? onError = Outcome(node.OnError);
         string val = alias + ".w";
         string text = alias + ".t";
-        bool time = store == "TIME(6)";
+        bool time = MySqlJsonTemporal.IsTime(store);
+        string? wide = MySqlJsonTemporal.WiderTemporal(store);
         string lexical = time ? "(?:" + Clock + "|" + Date + Separator + Clock + ")" : DateTime;
         string invalid = "JSON_TYPE(" + alias + ".v)<>'STRING' OR " + val + " IS NULL OR NOT (BINARY " +
             text + " REGEXP BINARY '^[[:space:]]*" + lexical + "[[:space:]]*$')";
         invalid += " OR " + MySqlJsonTemporal.InvalidResult(val, store);
+        if (wide is not null)
+            invalid += " OR " + alias + ".full_value IS NULL OR " + MySqlJsonTemporal.InvalidResult(alias + ".full_value", store);
         if (time)
             invalid += " OR (BINARY " + text + " REGEXP BINARY '^[[:space:]]*" + Date + Separator + "' AND (" +
                 alias + ".stamp IS NULL OR " + MySqlJsonTemporal.InvalidDate(alias + ".stamp") + "))";
@@ -36,6 +39,7 @@ internal static class MariaJsonTemporalWriter
         writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
             "' NULL ON EMPTY NULL ON ERROR, t LONGTEXT PATH '" + path + "' NULL ON EMPTY NULL ON ERROR, w " +
             store + " PATH '" + path + "' NULL ON EMPTY NULL ON ERROR" +
+            (wide is null ? "" : ", full_value " + wide + " PATH '" + path + "' NULL ON EMPTY NULL ON ERROR") +
             (time ? ", stamp DATETIME(6) PATH '" + path + "' NULL ON EMPTY NULL ON ERROR" : "") + ")) AS " + alias + ")");
 
         string? Outcome(DocumentOutcome outcome) => outcome.Policy == DocumentOnOutcome.Error
