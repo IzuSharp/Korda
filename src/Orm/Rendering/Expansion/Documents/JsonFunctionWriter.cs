@@ -161,7 +161,14 @@ internal static class JsonFunctionWriter
             else
             {
                 if (asText) writer.Write(mysql ? "JSON_UNQUOTE(NULLIF(" : "JSON_UNQUOTE(NULLIF(CAST(");
-                writer.Write("JSON_EXTRACT("); Arg(0); writer.Write(", "); Path(index); writer.Write(")");
+                // MariaDB derives JSON_EXTRACT's wire charset from its input. A document
+                // made entirely of NULL values otherwise arrives as binary data.
+                bool encodeDocument = family == DatabaseFamily.MariaDb && !asText;
+                writer.Write(encodeDocument ? "JSON_EXTRACT(CONVERT(" : "JSON_EXTRACT(");
+                Arg(0);
+                writer.Write(encodeDocument ? " USING utf8mb4), " : ", ");
+                Path(index);
+                writer.Write(")");
                 if (asText) writer.Write(mysql ? ", CAST('null' AS JSON)))" : " AS CHAR), 'null'))");
             }
         }

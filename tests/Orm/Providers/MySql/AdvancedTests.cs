@@ -7,6 +7,14 @@ internal static class AdvancedTests
 {
     internal static async Task RoundTrip(MySqlConnection db, MySqlServices services)
     {
+        await using (var jsonSession = OrmSession.Borrow(db, services.Profile, services))
+        {
+            var array = Sql.JsonArray(Sql.Literal<string?>(null));
+            var present = Sql.Select(Sql.JsonGetElement(array, Sql.Zero())).Single(jsonSession);
+            var missing = Sql.Select(Sql.JsonGetElement(array, Sql.One())).Single(jsonSession);
+            if (present?.JsonData() != "null" || missing.HasValue)
+                throw new Exception("JSON extraction lost a JSON null or assigned a value to a missing element.");
+        }
         string json = """{"n":17,"v":"O'Reilly"}""";
         var local = new DateTime(2032, 3, 4, 5, 6, 7, DateTimeKind.Unspecified).AddTicks(1234560);
         var instant = new DateTimeOffset(DateTime.SpecifyKind(local,DateTimeKind.Utc));
