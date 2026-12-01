@@ -47,6 +47,21 @@ def verify_published(app, env):
     value_types = [s for s in sites if "model.e13.jsonvalue.read-type" in s["bindingIds"]]
     assert len(value_types) == 2 and all("model.e13.jsonvalue.replace-type" in s["bindingIds"] for s in value_types)
     sites = [s for s in sites if s not in value_types]
+    scalar_comparisons = [
+        {"atom.a05.and.upper"},
+        {"atom.a01.field.condition", "atom.a05.between"},
+        {"model.a05.predicatemodel.withquantifier.query"},
+        {"model.a05.predicatemodel.withnulltestfield"},
+        {"model.a05.operatormetadata.inverse", "model.a05.operatormetadata.tokeyword"},
+        {"atom.a05.any", "atom.a05.eq.quantified"},
+        {"model.a05.predicatemodel.witharray.array"},
+        {"model.a05.predicatemodel.getinlist", "model.a00.sqlmodellist.at"},
+        {"model.a05.predicatemodel.withexistsquery", "model.a00.query-operand.columns"},
+    ]
+    for required in scalar_comparisons:
+        matching = [site for site in sites if required <= set(site["bindingIds"])]
+        assert len(matching) == 1 and len(matching[0]["templates"]) == 1, required
+        sites.remove(matching[0])
     document_access = [s for s in sites if any(op.startswith(("document.json-get-", "document.jsonb-get-")) for op in s["bindingIds"])]
     assert len(document_access) == 9 and all(len(s["templates"]) == 1 for s in document_access)
     selected = {op for s in document_access for op in s["bindingIds"] if op.startswith("model.e13.")}

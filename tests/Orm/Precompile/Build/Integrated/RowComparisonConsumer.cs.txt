@@ -211,6 +211,19 @@ internal static class RowComparisonConsumer
             string jsonValueType = original ? OriginalRows.ReadJsonValueBaseType(session) : CompiledRows.ReadJsonValueBaseType(session);
             string jsonbValueType = original ? OriginalRows.ReadBinaryValueBaseType(session) : CompiledRows.ReadBinaryValueBaseType(session);
             if (jsonValueType != "json" || jsonbValueType != "pg.jsonb") throw new Exception("JSON_VALUE models lost their declared document types.");
+            int stagedRange = original ? OriginalRows.ScalarStagedRange(session) : CompiledRows.ScalarStagedRange(session);
+            bool? unknownRange = original ? OriginalRows.ScalarUnknownRange(session) : CompiledRows.ScalarUnknownRange(session);
+            int quantified = original ? OriginalRows.ScalarQuantifiedComparison(session) : CompiledRows.ScalarQuantifiedComparison(session);
+            int replacedNull = original ? OriginalRows.ScalarReplacedNullTest(session) : CompiledRows.ScalarReplacedNullTest(session);
+            string inverse = original ? OriginalRows.ScalarInverseKeyword(session) : CompiledRows.ScalarInverseKeyword(session);
+            if (stagedRange != 1 || unknownRange.HasValue || quantified != 1 || replacedNull != 0 || inverse != "<=")
+                throw new Exception("Closed scalar comparisons lost NULL, quantified order, bounds or operator metadata.");
+            bool? unknownAny = original ? OriginalRows.ScalarUnknownAny(session) : CompiledRows.ScalarUnknownAny(session);
+            int all = original ? OriginalRows.ScalarArrayAll(session) : CompiledRows.ScalarArrayAll(session);
+            if (unknownAny.HasValue || all != 1) throw new Exception("Quantified arrays lost their nullable element or replacement ordering.");
+            int secondMember = original ? OriginalRows.ScalarOrderedListField(session) : CompiledRows.ScalarOrderedListField(session);
+            int columns = original ? OriginalRows.ScalarExistenceColumns(session) : CompiledRows.ScalarExistenceColumns(session);
+            if (secondMember != 1 || columns != 2) throw new Exception("Predicate replacement lost projection degree or input order.");
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }
             string MemberKey() { memberTrace.Add("key"); return "a.b"; }

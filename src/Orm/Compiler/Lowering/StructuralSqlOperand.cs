@@ -72,6 +72,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 return constant.Value;
             if (constant.Value is int flag && type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Contracts")
             {
+                if (type.Name == nameof(ComparisonKind)) return (ComparisonKind)flag;
+                if (type.Name == nameof(Quantifier)) return (Quantifier)flag;
                 if (type.Name == nameof(WindowExclusion)) return (WindowExclusion)flag;
                 if (type.Name == nameof(WindowFrameUnit)) return (WindowFrameUnit)flag;
                 if (type.Name == nameof(WindowValueOrigin)) return (WindowValueOrigin)flag;
@@ -87,6 +89,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 return type.ToDisplayString() switch
                 {
                     "Korda.Orm.XmlPassingMode" => (XmlPassingMode)number,
+                    "Korda.Orm.SqlComparator" => (SqlComparator)number,
                     "Korda.Orm.JsonNullOption" => (JsonNullOption)number,
                     "Korda.Orm.JsonPathOutcome" => (JsonPathOutcome)number,
                     "Korda.Orm.ConditionOperator" when Enum.IsDefined((ConditionOperator)number) => (ConditionOperator)number,
@@ -118,6 +121,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
         if (TryReadXml(input, out var xml)) return xml;
+        if (TryReadComparison(input, out var comparison)) return comparison;
         if (TryReadDocument(input, out var document)) return document;
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
