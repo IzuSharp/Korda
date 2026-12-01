@@ -22,7 +22,7 @@ internal static class FluentFrontend
         string logicalPath, string sourceChecksum, SqlPrecompilePolicy policy, ImmutableArray<ProfileCandidate> profiles,
         IEnumerable<MethodBinding> bindings, Func<IMethodSymbol, MethodBinding, bool> signatureMatches, CancellationToken token,
         ImmutableArray<string>? defaultProfiles = null, ImmutableArray<Diagnostic> missingInputs = default,
-        ImmutableArray<CompiledSchemaModel> schemas = default)
+        ImmutableArray<CompiledSchemaModel> schemas = default, int maxVariants = 32)
     {
         var model = compilation.GetSemanticModel(tree);
         var matcher = new KnownMethodMatcher(bindings, signatureMatches);
@@ -52,7 +52,7 @@ internal static class FluentFrontend
                 result.Add(Reject(site, terminal, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan));
             }
             else
-                result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token, missingInputs, schemas));
+                result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token, missingInputs, schemas, maxVariants));
             if (result[^1].Plan?.ExplicitScalar is { } binding)
             {
                 owned.Add(binding.Bind.Syntax);
@@ -90,7 +90,7 @@ internal static class FluentFrontend
 
     private static FrontendSite AnalyzeSite(SemanticModel model, IInvocationOperation terminal, QuerySite site,
         ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token, ImmutableArray<Diagnostic> missingInputs,
-        ImmutableArray<CompiledSchemaModel> schemas)
+        ImmutableArray<CompiledSchemaModel> schemas, int maxVariants)
     {
         var (endpoint, error) = matcher.Match(terminal.TargetMethod);
         if (error is not null) return Reject(site, terminal, error, "The terminal needs one exact catalogue binding.");
@@ -144,7 +144,7 @@ internal static class FluentFrontend
         }
         IOperation expressionRoot;
         if (projection!.OperationId == "select.where") expressionRoot = select;
-        else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: IInvocationOperation field }])
+        else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: var field }] && field is IInvocationOperation or IConditionalOperation)
             expressionRoot = field;
         else return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
 
@@ -152,6 +152,29 @@ internal static class FluentFrontend
             return Reject(site, terminal, "ORMPC012", "This terminal has no proved scalar result recipe.");
         if (projection.ReplayRecipeId is null)
             return Reject(site, select, "ORMPC012", "The catalogue is missing a projection replay recipe.");
+
+        if (expressionRoot is IConditionalOperation choice)
+        {
+            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            if (site.QueryLocal != null || choice.IsRef || choice.WhenFalse is null || scalarTerminal.RowType.SpecialType != SpecialType.System_Int32)
+                return Reject(site, choice, "ORMPC012", "The conditional projection needs a direct Int32 scalar terminal.");
+            var proof = new ScalarExpressionPlanner(model, site, matcher, token);
+            var yes = proof.Build(choice.WhenTrue);
+            if (yes is null) return Reject(site, proof.Problem!.Origin, proof.Problem.Code, proof.Problem.Reason);
+            var no = proof.Build(choice.WhenFalse);
+            if (no is null) return Reject(site, proof.Problem!.Origin, proof.Problem.Code, proof.Problem.Reason);
+            if (!NamedConstant(yes) || !NamedConstant(no))
+                return Reject(site, choice, "ORMPC012", "Both structural arms need a frozen constant replay recipe.");
+            if (maxVariants < 2)
+                return Reject(site, choice, "ORMPC010", $"The conditional requires two variants, exceeding KordaOrmMaxVariants={maxVariants}.");
+            return Lower(rejected => TemplateCompiler.CompileConditional(model, site, terminal, endpoint, scalarTerminal.RowType,
+                choice, yes, no, projection, matcher, profiles, rejected, token));
+        }
+
+        static bool NamedConstant(ScalarExpressionPlan arm) =>
+            arm.Binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && arm.Invocation.Arguments.IsEmpty;
 
         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
         ScalarExpressionPlan? expression = null;
