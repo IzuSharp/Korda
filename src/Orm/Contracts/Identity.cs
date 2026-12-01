@@ -24,13 +24,14 @@ public readonly record struct RelationId(long Value)
         return unchecked(Interlocked.Add(ref next, count) - count);
     }
 
-    // Only the compiler's closed DDL proof and its synchronous replay install a scope.
-    // Each replay receives a disjoint range reserved at the original command argument.
+    // Replays use a disjoint range reserved at the original argument. A renderer can
+    // count allocations while retaining the enclosing allocator and its relation identities.
     internal sealed class AllocationScope : IDisposable
     {
         private readonly AllocationScope? previous;
         private readonly long start;
         private readonly int limit;
+        private readonly bool countOnly;
         internal int Used { get; private set; }
 
         internal AllocationScope(long start = 0, int limit = int.MaxValue)
@@ -41,8 +42,17 @@ public readonly record struct RelationId(long Value)
             scope = this;
         }
 
+        private AllocationScope(bool countOnly) : this() => this.countOnly = countOnly;
+
+        internal static AllocationScope CountAllocations() => new(countOnly: true);
+
         internal RelationId Take()
         {
+            if (countOnly)
+            {
+                Used = checked(Used + 1);
+                return previous?.Take() ?? new(Interlocked.Increment(ref next));
+            }
             if (Used == limit) throw new InvalidOperationException("The DDL replay exceeded its reserved relation identities.");
             return new(unchecked(start + ++Used));
         }

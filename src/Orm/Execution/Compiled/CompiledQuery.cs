@@ -10,6 +10,7 @@ public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
     private readonly CompiledArgumentValidator<TArgs> validateArguments;
     private readonly Func<ProviderServices, CompiledArgumentFactory<TArgs>> createFactory;
     private readonly CompiledMapping<TResult>? mapping;
+    private int RenderRelationCount { get; init; }
 
     /// <summary>Stores reusable query metadata. The plan retains no captured invocation values.</summary>
     public CompiledQuery(RenderedTemplate<TResult> template, CompiledArgumentValidator<TArgs> validateArguments,
@@ -21,6 +22,16 @@ public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
         this.mapping = mapping;
     }
 
+    /// <summary>Creates a compiled query that preserves relation identities allocated by the selected profile during rendering.</summary>
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public static CompiledQuery<TArgs, TResult> ForRenderedRelations(RenderedTemplate<TResult> template,
+        CompiledArgumentValidator<TArgs> validateArguments, Func<ProviderServices, CompiledArgumentFactory<TArgs>> createFactory,
+        int relationCount)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(relationCount);
+        return new(template, validateArguments, createFactory) { RenderRelationCount = relationCount };
+    }
+
     private CompiledPreparedEntry<TArgs, TResult> PrepareMetadata(ProviderServices services)
         => new(createFactory(services), (mapping ?? Mapping<TResult>.Get(services)).Bind(template.Result, services));
 
@@ -28,6 +39,7 @@ public sealed class CompiledQuery<TArgs, TResult> where TArgs : struct
     {
         ExecutionArgument.NotNull(session);
         session.Before(token);
+        if (RenderRelationCount != 0) RelationId.Reserve(RenderRelationCount);
         session.ValidateProfile(template.Profile);
         validateArguments(args);
         var prepared = session.Prepare(this, PrepareMetadata);
