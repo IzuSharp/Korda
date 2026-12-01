@@ -51,6 +51,9 @@ internal static class VariableRowCases
             cases.Add($"Sql.Row({typed}.Fields()).Eq({variable})");
             cases.Add($"Sql.Row({variable}.Fields()).Eq({variable})");
         }
+        foreach (string cell in new[] { "Sql.Value((short?)values[0], SqlTypes.NullableInt16)",
+            "Sql.Value((uint?)values[0], SqlTypes.NullableUInt32)" })
+            cases.Add($"Sql.Row(new IField[] {{ {cell} }}).Eq(Sql.SelectDynamic({cell}.As(\"value\")))");
         cases.Add($"{left}.Eq(Sql.SelectDynamic(Sql.Value(values[0])))");
         cases.Add($"{left}.In(Sql.SelectDynamic(new IField[] {{ }}))");
         cases.Add("Sql.Row(new IField[] { Sql.One(), Sql.Literal(\"value\") }).Eq(" +
