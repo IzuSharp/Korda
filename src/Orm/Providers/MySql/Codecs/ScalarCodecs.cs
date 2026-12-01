@@ -29,7 +29,7 @@ internal static class ScalarCodecs
         Add("uint64", MySqlDbType.UInt64, (r,i) => r.GetUInt64(i));
         Add("float32", MySqlDbType.Float, (r,i) => r.GetFloat(i));
         Add("float64", MySqlDbType.Double, (r,i) => r.GetDouble(i), conversions: ["aggregate.floating.double"]);
-        Add("boolean", MySqlDbType.Byte, (r,i) => Boolean(r.GetSByte(i)), v => (sbyte)(v ? 1 : 0),
+        Add("boolean", MySqlDbType.Byte, (r,i) => Boolean(IntegerCodecs.Read<sbyte>(r,i)), v => (sbyte)(v ? 1 : 0),
             v => Boolean((sbyte)v));
         Add("decimal", MySqlDbType.NewDecimal, (r,i) => ExactDecimal.Parse(r.GetMySqlDecimal(i).ToString()),
             accepts: DecimalWire, conversions: ["aggregate.int-sum.decimal", "aggregate.decimal-sum.decimal", "aggregate.numeric-avg.decimal"]);

@@ -92,6 +92,9 @@ internal sealed class ScalarCodec<T>(string id, MySqlDbType native, Func<MySqlDb
         // A projected parameter can have the protocol's NULL-only column type. The declared reader
         // handles its DBNull and reports KORM-MAP-003 for a required result.
         if (column.ProviderType == MySqlDbType.Null) return;
+        // A projected SQL predicate has a declared Boolean identity even when its wire
+        // integer is wider than the prepared TINYINT parameter or stored column.
+        if (id == "boolean" && IntegerCodecs.IntegralWire(column)) return;
         CheckWire(column);
     }
 
