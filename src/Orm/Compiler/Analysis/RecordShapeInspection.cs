@@ -16,7 +16,7 @@ internal static partial class NameInspectionLiteral
     {
         if (operand is IIsPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } or
                 INegatedPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } } } pattern &&
-            Declaration(pattern.Value, matcher, bindings) is { } member && member is Type or IField or SqlQueryOperand or Query<int> or string or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or Collation or Enum or SqlTypeDescriptor or SqlType<int> or ISqlSequenceDeclaration)
+            Declaration(pattern.Value, matcher, bindings) is { } member && member is Table or SqlIdentity or SqlTableMetadata or SqlConstraint or SqlConstraintMetadata or Type or IField or SqlQueryOperand or Query<int> or string or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or Collation or Enum or SqlTypeDescriptor or SqlType<int> or ISqlSequenceDeclaration)
             return (member is MissingMetadataMember) == (pattern.Pattern is IConstantPatternOperation);
         if (operand is IPropertyReferenceOperation { Property.Name: "HasValue", Instance: { } nullable } &&
             nullable.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } &&
@@ -27,20 +27,25 @@ internal static partial class NameInspectionLiteral
             Declaration(optionalValue, matcher, bindings) is Enum enumValue) return enumValue;
         if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32 } numeric &&
             Declaration(numeric.Operand, matcher, bindings) is Enum flag) return Convert.ToInt32(flag);
-        if (operand is IArrayElementReferenceOperation { Indices: [{ ConstantValue: { HasValue: true, Value: int ordinal } }] } read &&
-            Declaration(read.ArrayReference, matcher, bindings) is Type[] types)
-            return (uint)ordinal < (uint)types.Length ? types[ordinal] : throw new UnprovenOperand();
+        if (operand is IArrayElementReferenceOperation { Indices: [{ ConstantValue: { HasValue: true, Value: int index } }] } access)
+            return Declaration(access.ArrayReference, matcher, bindings) switch
+            {
+                Type[] types when (uint)index < (uint)types.Length => types[index],
+                string[] names when (uint)index < (uint)names.Length => names[index],
+                IField[] fields when (uint)index < (uint)fields.Length => fields[index],
+                _ => throw new UnprovenOperand()
+            };
         if (operand is not IPropertyReferenceOperation { Instance: { } owner } property) return null;
         if (property.Property.ContainingAssembly.Name == "Korda.Orm.Language" &&
             property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "Korda.Orm.SqlArrayType<TArray, T>" &&
             Declaration(owner, matcher, bindings) is ClosedArray array)
             return property.Property.Name switch { "Type" => array.Descriptor, "Element" => array.Element, _ => null };
-        if (property.Property.Name == nameof(SqlType<int>.Descriptor) && property.Property.ContainingAssembly.Name == "Korda.Orm.Types" &&
+        if (property.Property.Name == nameof(SqlType<int>.Descriptor) && property.Property.ContainingAssembly.Name == "Korda.Orm.Contracts" &&
             Declaration(owner, matcher, bindings) is SqlTypeDescriptor derived) return derived;
         if (property.Property is { Name: "Text", ContainingType.Name: nameof(SqlKeyword) } &&
             Declaration(owner, matcher, bindings) is SqlKeyword keyword) return keyword.Text;
         if (property.Property.Name == nameof(Array.Length) && owner.Type is IArrayTypeSymbol &&
-            Declaration(owner, matcher, bindings) is Type[] elements) return elements.Length;
+            Declaration(owner, matcher, bindings) is Array items) return items.Length;
         if (property.Property.Name is nameof(RowExpressionN.Degree) or nameof(RowExpressionN.Types) &&
             Declaration(owner, matcher, bindings) is RowExpressionN row)
             return property.Property.Name == nameof(RowExpressionN.Degree) ? row.Degree : row.Types;

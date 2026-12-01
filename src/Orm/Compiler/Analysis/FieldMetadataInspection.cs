@@ -11,6 +11,10 @@ internal static partial class NameInspectionLiteral
     {
         if (source is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } reference)
             source = reference.Operand;
+        if (source is ILocalReferenceOperation local)
+            return RetainedLocal(local, matcher, bindings) as IField ?? throw new UnprovenOperand();
+        if (source is IInvocationOperation { TargetMethod.ContainingType.Name: nameof(Table), TargetMethod.Name: nameof(Table.Column) } column)
+            return PhysicalColumn(column, matcher, bindings);
         if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding)
             throw new UnprovenOperand();
         if (binding.ResultRuleId is "field.alias" or "metadata.closed-field")

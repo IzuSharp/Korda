@@ -23,6 +23,7 @@ internal static class ScalarLiteralCases
         CteDeclarationCases.Verify(basis, profiles);
         WithClauseListCases.Verify(basis, profiles);
         RecordShapeCases.Verify(basis, profiles);
+        RetainedTableCases.Verify(basis, profiles);
         ColumnDeclarationCases.Verify(basis, profiles);
         FixedCteProjectionCases.Verify(basis, profiles);
         BooleanPredicateCases.Verify(basis, profiles);
