@@ -70,6 +70,10 @@ internal static class ScalarTests
 
     internal static async Task SignedIntegerLiterals(OrmSession session, SqlProfile profile)
     {
+        var ordered = Sql.Select(Sql.One()).OrderBy(Sql.Value(2).Desc().NullsLast());
+        if (await ordered.SingleAsync(session) != 1)
+            throw new InvalidOperationException("A bound integer sort key changed the selected column.");
+
         foreach (long value in new long[] { -53, 53, (long)int.MaxValue + 1, long.MinValue, long.MaxValue })
         {
             var query = Sql.Select(Sql.Value(value, SqlTypes.Int64));
