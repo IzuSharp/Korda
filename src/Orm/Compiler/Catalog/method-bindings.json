@@ -529068,6 +529068,559 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlViewField.get_Name",
       "AvailabilityId": "public.d05.view-field.get-name"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.GetAggregateBy``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "GetAggregateBy",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.e08.getAggregateBy",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.GetAggregateBy",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.GetAggregateBy",
+      "AvailabilityId": "model.e08.getAggregateBy"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.GetAggregateCondition``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "GetAggregateCondition",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.e09.getAggregateCondition",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.GetAggregateCondition",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.GetAggregateCondition",
+      "AvailabilityId": "model.e09.getAggregateCondition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.GetAggregateDistinct``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "GetAggregateDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.GetAggregateDistinct",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.GetAggregateDistinct",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "general",
+          "OperationId": "model.e07.getAggregateDistinct",
+          "AvailabilityId": "model.e07.getAggregateDistinct"
+        },
+        {
+          "ReceiverKind": "collection",
+          "OperationId": "model.e09.getAggregateDistinct",
+          "AvailabilityId": "model.e09.getAggregateDistinct"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.GetAggregateField``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "GetAggregateField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.GetAggregateField",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.GetAggregateField",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "general",
+          "OperationId": "model.e07.getAggregateField",
+          "AvailabilityId": "model.e07.getAggregateField"
+        },
+        {
+          "ReceiverKind": "statistical",
+          "OperationId": "model.e08.getAggregateField",
+          "AvailabilityId": "model.e08.getAggregateField"
+        },
+        {
+          "ReceiverKind": "collection",
+          "OperationId": "model.e09.getAggregateField",
+          "AvailabilityId": "model.e09.getAggregateField"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.GetAggregateSeparator``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "GetAggregateSeparator",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.e09.getAggregateSeparator",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.GetAggregateSeparator",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.GetAggregateSeparator",
+      "AvailabilityId": "model.e09.getAggregateSeparator"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.GetAggregateValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "GetAggregateValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.GetAggregateValue",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.GetAggregateValue",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "statistical",
+          "OperationId": "model.e08.getAggregateValue",
+          "AvailabilityId": "model.e08.getAggregateValue"
+        },
+        {
+          "ReceiverKind": "collection",
+          "OperationId": "model.e09.getAggregateValue",
+          "AvailabilityId": "model.e09.getAggregateValue"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.GetFilterWhere``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "GetFilterWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.e00.getFilterWhere",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.GetFilterWhere",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.GetFilterWhere",
+      "AvailabilityId": "model.e00.getFilterWhere"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.WithAggregateBy``1(Korda.Orm.Field{``0},Korda.Orm.IField)",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "WithAggregateBy",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.IField"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.e08.withAggregateBy",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.WithAggregateBy",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.WithAggregateBy",
+      "AvailabilityId": "model.e08.withAggregateBy"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.WithAggregateCondition``1(Korda.Orm.Field{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "WithAggregateCondition",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.e09.withAggregateCondition",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.WithAggregateCondition",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.WithAggregateCondition",
+      "AvailabilityId": "model.e09.withAggregateCondition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.WithAggregateDistinct``1(Korda.Orm.Field{``0},System.Boolean)",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "WithAggregateDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.e07.withAggregateDistinct",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "boolean"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.WithAggregateDistinct",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.WithAggregateDistinct",
+      "AvailabilityId": "model.e07.withAggregateDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.WithAggregateField``1(Korda.Orm.Field{``0},Korda.Orm.IField)",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "WithAggregateField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.IField"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.WithAggregateField",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.WithAggregateField",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "general",
+          "OperationId": "model.e07.withAggregateField",
+          "AvailabilityId": "model.e07.withAggregateField"
+        },
+        {
+          "ReceiverKind": "statistical",
+          "OperationId": "model.e08.withAggregateField",
+          "AvailabilityId": "model.e08.withAggregateField"
+        },
+        {
+          "ReceiverKind": "collection",
+          "OperationId": "model.e09.withAggregateField",
+          "AvailabilityId": "model.e09.withAggregateField"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.WithAggregateSeparator``1(Korda.Orm.Field{``0},Korda.Orm.IField)",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "WithAggregateSeparator",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.IField"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.e09.withAggregateSeparator",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.WithAggregateSeparator",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.WithAggregateSeparator",
+      "AvailabilityId": "model.e09.withAggregateSeparator"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.WithAggregateValue``1(Korda.Orm.Field{``0},Korda.Orm.IField)",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "WithAggregateValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.IField"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.WithAggregateValue",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.WithAggregateValue",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "statistical",
+          "OperationId": "model.e08.withAggregateValue",
+          "AvailabilityId": "model.e08.withAggregateValue"
+        },
+        {
+          "ReceiverKind": "collection",
+          "OperationId": "model.e09.withAggregateValue",
+          "AvailabilityId": "model.e09.withAggregateValue"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModel.WithFilterWhere``1(Korda.Orm.Field{``0},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.AggregateModel",
+      "MethodName": "WithFilterWhere",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.e00.withFilterWhere",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModel.WithFilterWhere",
+      "ResultRuleId": "aggregate.closed-model",
+      "EvaluationRecipeId": "evaluate-children",
+      "ReplayRecipeId": "Korda.Orm.AggregateModel.WithFilterWhere",
+      "AvailabilityId": "model.e00.withFilterWhere"
     }
   ]
 }
