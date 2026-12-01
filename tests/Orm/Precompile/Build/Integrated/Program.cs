@@ -211,6 +211,20 @@ internal static class Program
         int removed = Sql.Command(text: "DELETE FROM counters WHERE y=7", profile: SqliteProfile.Create()).Execute(session);
         control.CommandText = "SELECT count(*) FROM counters";
         if (removed != 1 || (long)control.ExecuteScalar()! != 0L) throw new Exception("Zero-hole declared command lost its effect.");
+        control.CommandText = "CREATE TABLE typed_input (label TEXT, serial INTEGER, scale REAL)";
+        control.ExecuteNonQuery();
+        Events.Clear();
+        before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        int added = Sql.Command(SqliteProfile.Create(), "INSERT INTO typed_input VALUES ({2},{0},{1})",
+            SqlTemplatePart.From(Sql.Value(Read(4294967297L, "serial"))), SqlTemplatePart.From(Sql.Value(Read(-1.25d, "scale"))),
+            SqlTemplatePart.From(Sql.Value(Read("north", "label")))).Execute(session);
+        slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        control.CommandText = "SELECT label,serial,scale FROM typed_input";
+        using var row = control.ExecuteReader();
+        if (added != 1 || !row.Read() || row.GetString(0) != "north" || row.GetInt64(1) != 4294967297L ||
+            row.GetDouble(2) != -1.25d || row.Read() || slots != (compiled ? 0 : 3) ||
+            string.Join(',', Events) != "serial,scale,label")
+            throw new Exception("Declared SQL changed a mixed scalar value, evaluation order or capture count.");
     }
 
     private static void CheckDdl(SqliteConnection db, OrmSession session)

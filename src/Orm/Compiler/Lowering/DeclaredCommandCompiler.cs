@@ -69,7 +69,7 @@ internal static class DeclaredCommandCompiler
             else if (argument.ArgumentKind != ArgumentKind.DefaultValue) planner.TerminalArgument(argument);
         }
         var compiler = new ScalarFieldCompiler(planner.Captures.ToImmutable(), planner.Int32Descriptor, planner.TextDescriptor);
-        IField[] children = [.. operands.Select(operand => compiler.Int32(operand.Field))];
+        IField[] children = [.. operands.Select(operand => compiler.For(operand.Type).Field(operand.Field))];
         DeclaredSqlCommand command;
         try
         {
@@ -99,12 +99,12 @@ internal static class DeclaredCommandCompiler
         {
             if (part is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) part = upcast.Operand;
             var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
-            if (part.Type is not INamedTypeSymbol { TypeArguments: [{ SpecialType: SpecialType.System_Int32 }] } type ||
-                !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
-                throw new ProfileLoweringException("ORMPC012", "The declared binding requires a known Int32 SQL field.");
+            if (part.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
+                !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field) || ScalarValueType.Find(carrier) is not { } scalar)
+                throw new ProfileLoweringException("ORMPC012", "The declared binding requires a known scalar SQL field.");
             var expression = planner.Build(part);
             if (expression is null) throw new ProfileLoweringException(planner.Problem!.Code, planner.Problem.Reason);
-            return new(expression, wrapper);
+            return new(expression, scalar, wrapper);
         }
     }
 }
