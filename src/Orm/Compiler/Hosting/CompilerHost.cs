@@ -62,7 +62,7 @@ internal static class CompilerHost
             var missing = FluentFrontend.MissingSymbols(schema.Compilation.GetSemanticModel(tree), token);
             deferredInputs.AddRange(missing);
             var found = FluentFrontend.Analyze(schema.Compilation, tree, source.File.LogicalPath, source.File.Sha256,
-                policy, profiles, catalog.Bindings, catalog.Matches, token, declared?.DefaultProfiles, missing, schemas, request.MaxVariants);
+                policy, profiles, catalog.Bindings, catalog.Matches, token, declared?.DefaultProfiles, missing, schemas, request.MaxVariants, request.MaxSqlBytes);
             var evidence = new List<SiteEvidence>();
             foreach (var candidate in found)
             {
