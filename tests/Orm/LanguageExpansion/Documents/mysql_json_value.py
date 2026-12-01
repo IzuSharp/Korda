@@ -41,6 +41,7 @@ def verify(client, directory, env=None):
         ("double", {"n": "-1e-99999999999999"}, "-0"),
         ("double", {"n": "5e-324"}, "5e-324"), ("double", {"n": "1_5"}, "-7.25"),
         ("double", {}, "-1.5"), ("double", None, "NULL"), ("double", {"n": None}, "NULL"),
+        ("double", b'{"n":1e309}', "3141 (22032)"),
         ("double-null", {"n": str(upper)}, "NULL"), ("double-error", {"n": str(upper)}, "1690 (22003)"),
         ("double-error", {}, "3966 (22035)"), ("double-multiple", [], "3966 (22035)"),
         ("double-multiple", ["2", "3"], "3967 (22034)"), ("double-multiple", ["2"], "2"),
@@ -62,13 +63,14 @@ def verify(client, directory, env=None):
     for label, document, expected in cases:
         select = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
         query = "CONVERT(0x" + select.encode().hex() + " USING utf8mb4)"
-        payload = "NULL" if document is None else "CONVERT(0x" + json.dumps(document).encode().hex() + " USING utf8mb4)"
+        encoded = document if isinstance(document, bytes) else json.dumps(document).encode()
+        payload = "NULL" if document is None else "CONVERT(0x" + encoded.hex() + " USING utf8mb4)"
         script = ("SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=" + query + ", @doc=" + payload + "; PREPARE j FROM @stmt; "
                   "EXECUTE j USING @doc; DEALLOCATE PREPARE j;")
         result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 text=True, input=script, capture_output=True, env=env)
-        if expected in {"1690 (22003)", "3966 (22035)", "3967 (22034)"}:
+        if expected in {"1690 (22003)", "3141 (22032)", "3966 (22035)", "3967 (22034)"}:
             assert result.returncode and expected in result.stderr, (label, result.stderr)
         else:
             assert result.returncode == 0 and result.stdout.strip() == expected, (label, result.stdout, result.stderr)
