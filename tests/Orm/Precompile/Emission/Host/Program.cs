@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows")
+    .Where(m => m.Identifier.ValueText is "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "ExplicitParameter")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 var baseline = unit.WithMembers([consumer.WithMembers([.. originalMethods])]);
 var oracle = CSharpSyntaxTree.Create(baseline, (CSharpParseOptions)tree.Options, "OriginalAsync.g.cs", Encoding.UTF8);
@@ -29,7 +29,7 @@ var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
     [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-if (sites.Length != 56) throw new Exception("Expected all original scalar terminal and expression sites.");
+if (sites.Length != 58) throw new Exception("Expected all original scalar terminal and expression sites.");
 var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {
@@ -63,6 +63,18 @@ foreach (var replacement in replacements)
         .Cast<ExpressionElementSyntax>().Select(element => (string)model.GetConstantValue(element.Expression).Value!);
     if (!rules.SequenceEqual(site.Plan!.Variants.Single().Templates["sqlite"].AppliedRuleIds))
         throw new Exception("Restoring the compiled template lost the shared renderer's lowering rule identities.");
+    if (site.Plan!.ExplicitScalar is { } explicitBinding)
+    {
+        var layout = site.Plan.BindingBoundaries.Single().Layouts[new(0, "sqlite")];
+        int expectedOccurrences = explicitBinding.Handles.Length == 2 ? 4 : 1;
+        if (layout.OccurrenceTokenMap.Length != expectedOccurrences || layout.OccurrenceTokenMap.Any(t =>
+            t.SourceKind != Korda.Orm.Compiler.Model.TokenSourceKind.ExplicitParameterInput || t.SourceId != 0) ||
+            methods.Count(method => method.Name == "GetCaptured") != 1 ||
+            methods.Count(method => method.Name == "First" && method.ContainingType.Name == "CompiledQuery") != 1 ||
+            !methods.Any(method => method.Name == "First" && method.OriginalDefinition.GetDocumentationCommentId() == expected.GetDocumentationCommentId()))
+            throw new Exception("Explicit binding did not use its single frozen token, compiled terminal and original bound replay.");
+        continue;
+    }
     var compiled = methods.Single(method => method.ContainingType.OriginalDefinition.GetDocumentationCommentId() ==
         "T:Korda.Orm.Execution.CompiledQuery`2");
     var replay = methods.Single(method => method.ContainingType.GetDocumentationCommentId() ==
@@ -77,6 +89,7 @@ var first = replacements[0];
 Reject(() => RewriteVerifier.Apply(compilation, [first, first]));
 Reject(() => RewriteVerifier.Apply(compilation, [first with { GeneratedSource = first.GeneratedSource + "#error invalid" }]));
 CheckOverloadChange();
+ExplicitBindingCases.Verify(compilation, catalog);
 SessionLocalCases.Verify(compilation, catalog);
 
 void CheckOverloadChange()

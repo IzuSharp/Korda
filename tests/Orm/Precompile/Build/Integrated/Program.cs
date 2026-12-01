@@ -75,6 +75,10 @@ internal static class Program
             try { Query(connection, services, limit, long.MaxValue); throw new Exception("Overflow guard lost."); }
             catch (OverflowException) { }
             if (string.Join(',', Events) != "value") throw new Exception("Session ran after failed conversion.");
+            Events.Clear();
+            if (BoundScalar(OrmSession.Borrow(connection, profile, services), limit, limit + 19) != limit + 19 ||
+                string.Join(",", Events) != "snapshot,session")
+                throw new Exception("Explicit binding changed the installed consumer row or evaluation order.");
             foreach (int threshold in new[] { 4, 5 })
             {
                 Events.Clear();
@@ -96,5 +100,11 @@ internal static class Program
         }
         File.WriteAllText(args[1], CurrentDocument() + "\n" + caller);
         Console.WriteLine($"{args[0]} native routes, capture effects, checked overflow and ordinary DTO mapping passed.");
+    }
+    private static int BoundScalar(OrmSession session, int limit, int input)
+    {
+        var slot = Sql.Param("input", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(limit))
+            .Bind(ParameterValues.Empty.With(slot, Read(input, "snapshot"))).First(Read(session, "session"));
     }
 }

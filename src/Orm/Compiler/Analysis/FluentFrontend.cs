@@ -22,8 +22,10 @@ internal static class FluentFrontend
         var model = compilation.GetSemanticModel(tree);
         var matcher = new KnownMethodMatcher(bindings, signatureMatches);
         var result = ImmutableArray.CreateBuilder<FrontendSite>();
+        var owned = new HashSet<SyntaxNode>();
         foreach (var terminal in QueryLocator.Find(model, token))
         {
+            if (owned.Contains(terminal.Syntax)) continue;
             var id = KnownMethodMatcher.Definition(terminal.TargetMethod).GetDocumentationCommentId()!;
             string key = FormattableString.Invariant($"{logicalPath}\0{sourceChecksum}\0{terminal.Syntax.SpanStart}\0{terminal.Syntax.Span.Length}\0{id}");
             var site = new QuerySite(Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(key))),
@@ -46,6 +48,11 @@ internal static class FluentFrontend
             }
             else
                 result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token));
+            if (result[^1].Plan?.ExplicitScalar is { } binding)
+            {
+                owned.Add(binding.Bind.Syntax);
+                owned.Add(binding.Render.Syntax);
+            }
         }
         // Candidates are visited in syntax pre-order. A nested terminal inside a value
         // can itself be a legal query. Independent rewrites must not both own its text.
@@ -82,6 +89,16 @@ internal static class FluentFrontend
     {
         var (endpoint, error) = matcher.Match(terminal.TargetMethod);
         if (error is not null) return Reject(site, terminal, error, "The terminal needs one exact catalogue binding.");
+        if (endpoint!.EvaluationRecipeId == "terminal.bound-command")
+        {
+            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            var binding = ExplicitBindingProof.Recognize(terminal, model, matcher, token, out var problem);
+            if (problem != null) return Reject(site, problem.Origin, problem.Code, problem.Reason);
+            return binding is null ? Reject(site, terminal, "ORMPC003", "The bound command and its single-use origin could not be proved.") :
+                new(site, Lowering.ExplicitScalarCompiler.Compile(model, site, terminal, binding, profiles, token), null);
+        }
         if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var scalarTerminal) ||
             endpoint!.OperationId != scalarTerminal.OperationId)
             return Reject(site, terminal, "ORMPC012", "The terminal has no frozen scalar execution recipe.");

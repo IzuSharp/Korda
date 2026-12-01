@@ -19,7 +19,7 @@ internal static class SessionLocalProof
             !SessionConstruction.IsSessionFactory(create, execution) ||
             create.Arguments.Single(a => a.Parameter?.Name == "profile").Value is not ILocalReferenceOperation profile ||
             Declaration(profile.Local) is not { } profileDeclaration ||
-            !SessionConstruction.IsDialectFactory(model.GetOperation(profileDeclaration.Initializer!.Value))) return false;
+            !Analysis.ProviderProfileFactory.IsTrusted(model.GetOperation(profileDeclaration.Initializer!.Value))) return false;
 
         var sessionStatement = (LocalDeclarationStatementSyntax)sessionDeclaration.Parent!.Parent!;
         var profileStatement = (LocalDeclarationStatementSyntax)profileDeclaration.Parent!.Parent!;

@@ -342,6 +342,7 @@ internal static partial class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            CheckBinding(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckTypedValues(connection, services, limit);
             CheckTextFunctions(connection, services, limit);
             CheckExpressions(connection, services, limit);
@@ -427,5 +428,50 @@ internal static partial class Program
             }
         }
         Console.WriteLine("Native compiled hit and runtime profile miss returned 1 with original caller information.");
+    }
+    private static ParameterValues BindInput(Param<int> slot, int mode)
+    {
+        Events.Add("values");
+        return mode switch { 0 => ParameterValues.Empty.With(slot, Read(37, "snapshot")),
+            1 => ParameterValues.Empty, _ => null! };
+    }
+
+    private static int ExplicitParameter(OrmSession session, int limit, int mode, bool repeated)
+    {
+        var slot = Sql.Param("customer", SqlTypes.Int32);
+        if (repeated)
+            return SqlRenderer.Render(Sql.Select(Sql.BitXor(Sql.Value(slot), Sql.Value(slot))),
+                SqliteProfile.Create(Read(limit, "profile"))).Bind(BindInput(slot, mode)).First(Read(session, "session"));
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(BindInput(slot, mode)).First(Read(session, "session"));
+    }
+
+    private static void CheckBinding(OrmSession session, int limit)
+    {
+        foreach (bool repeated in new[] { false, true })
+        foreach (int mode in new[] { 0, 1, 2 })
+        {
+            string Observe(Func<OrmSession,int,int,bool,int> run, int parameters)
+            {
+                Events.Clear();
+                string outcome;
+                try { outcome = run(session, parameters, mode, repeated).ToString(); }
+                catch (KordaOrmException e) { outcome = e.Code; }
+                catch (ArgumentNullException e) { outcome = "null " + e.ParamName; }
+                return outcome + "|" + string.Join(",", Events);
+            }
+            string expected = Observe(OriginalExplicitParameter, limit);
+            string actual = Observe(ExplicitParameter, limit);
+            if (actual != expected || (mode == 0 ? actual != (repeated ? "0" : "37") + "|profile,values,snapshot,session"
+                : actual.EndsWith("session", StringComparison.Ordinal)))
+                throw new Exception("Explicit bind changed the result, parameter identity or boundary: " + actual + " vs " + expected);
+            if (repeated)
+            {
+                // The four SQLite XOR occurrences exceed this render limit. Values and session must not execute.
+                string renderError = Observe(ExplicitParameter, 1);
+                if (renderError != Observe(OriginalExplicitParameter, 1) || !renderError.EndsWith("|profile", StringComparison.Ordinal))
+                    throw new Exception("A failed explicit render evaluated later binding inputs: " + renderError);
+            }
+        }
     }
 }
