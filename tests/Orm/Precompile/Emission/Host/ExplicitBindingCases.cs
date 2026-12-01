@@ -1,7 +1,9 @@
+using System.Collections.Immutable;
 using System.Text;
 using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Model;
 using Korda.Orm.Precompile.Protocol;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -11,6 +13,7 @@ internal static class ExplicitBindingCases
 {
     internal static void Verify(CSharpCompilation original, MethodBindingCatalog catalog)
     {
+        VerifyTypedProfiles(original, catalog);
         const string text = """
             using Korda.Orm;
             using Korda.Orm.Execution;
@@ -72,5 +75,39 @@ internal static class ExplicitBindingCases
             [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
         if (rejected.Any(s => s.Plan?.ExplicitScalar != null))
             throw new Exception("The application-owned SqlTypes.Int32 property was trusted.");
+    }
+
+    private static void VerifyTypedProfiles(CSharpCompilation compilation, MethodBindingCatalog catalog)
+    {
+        var tree = compilation.SyntaxTrees.First();
+        var profiles = ImmutableArray.Create<ProfileCandidate>(
+            new("pg", PostgreSqlProfile.Create(), "fixture"), new("sqlite", SqliteProfile.Create(), "fixture"),
+            new("my", MySqlProfile.Create(0), "fixture"), new("ma", MariaDbProfile.Create(0), "fixture"));
+        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(tree.GetText().GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Auto, profiles, catalog.Bindings, catalog.Matches, default);
+        var model = compilation.GetSemanticModel(tree);
+        Check(SqlTypes.Int64, "ExplicitInt64");
+        Check(SqlTypes.Text, "ExplicitText");
+        Check(SqlTypes.Boolean, "ExplicitBoolean");
+        Check(SqlTypes.Decimal, "ExplicitDecimal");
+        Check(SqlTypes.Float64, "ExplicitFloat64");
+
+        void Check<T>(SqlType<T> type, string method)
+        {
+            var site = sites.Single(s => model.GetEnclosingSymbol(s.Site.SourceSpan.Start)?.Name == method);
+            var plan = site.Plan ?? throw new Exception(site.Diagnostic?.Message);
+            if (plan.ExplicitInputs is not [var input] || input.Descriptor != type.Descriptor)
+                throw new Exception("Incorrect explicit parameter type for " + method);
+            var query = Sql.Select(Sql.Value(Sql.Param("input", type)));
+            foreach (var profile in profiles)
+            {
+                var expected = SqlRenderer.Render(query, profile.Profile);
+                var actual = plan.Variants.Single().Templates[profile.Name];
+                if (actual.TemplateId != expected.Id || actual.Sql != expected.Sql ||
+                    actual.Parameters.Single().Type != expected.Parameters.Single().Type ||
+                    actual.Result?.Columns.Single().Type != expected.Result?.Columns.Single().Type)
+                    throw new Exception($"The explicit {method} template differs from the runtime renderer for {profile.Name}.");
+            }
+        }
     }
 }

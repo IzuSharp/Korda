@@ -510,6 +510,7 @@ internal static partial class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            CheckExplicitTypes(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckBinding(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckLocalQueries(connection, services, limit, original: true);
             CheckLocalQueries(connection, services, limit, original: false);
@@ -624,6 +625,57 @@ internal static partial class Program
         Events.Add("values");
         return mode switch { 0 => ParameterValues.Empty.With(slot, Read(37, "snapshot")),
             1 => ParameterValues.Empty, _ => null! };
+    }
+
+    private static long ExplicitInt64(OrmSession session, int limit, long input)
+    {
+        var handle = Sql.Param("input", SqlTypes.Int64);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(handle)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(ParameterValues.Empty.With(handle, Read(input, "snapshot"))).First(Read(session, "session"));
+    }
+
+    private static string ExplicitText(OrmSession session, int limit, string input)
+    {
+        var handle = Sql.Param("input", SqlTypes.Text);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(handle)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(ParameterValues.Empty.With(handle, Read(input, "snapshot"))).First(Read(session, "session"));
+    }
+
+    private static bool ExplicitBoolean(OrmSession session, int limit, bool input)
+    {
+        var handle = Sql.Param("input", SqlTypes.Boolean);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(handle)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(ParameterValues.Empty.With(handle, Read(input, "snapshot"))).First(Read(session, "session"));
+    }
+
+    private static decimal ExplicitDecimal(OrmSession session, int limit, decimal input)
+    {
+        var handle = Sql.Param("input", SqlTypes.Decimal);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(handle)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(ParameterValues.Empty.With(handle, Read(input, "snapshot"))).First(Read(session, "session"));
+    }
+
+    private static double ExplicitFloat64(OrmSession session, int limit, double input)
+    {
+        var handle = Sql.Param("input", SqlTypes.Float64);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(handle)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(ParameterValues.Empty.With(handle, Read(input, "snapshot"))).First(Read(session, "session"));
+    }
+
+    private static void CheckExplicitTypes(OrmSession session, int limit)
+    {
+        void Check<T>(Func<T> read, T expected)
+        {
+            Events.Clear();
+            T value = read();
+            if (!EqualityComparer<T>.Default.Equals(value, expected) || string.Join(",", Events) != "profile,snapshot,session")
+                throw new Exception("Explicit parameter changed value or evaluation order: " + typeof(T));
+        }
+        Check(() => ExplicitInt64(session, limit, 4_294_967_307L), 4_294_967_307L);
+        Check(() => ExplicitText(session, limit, "éß"), "éß");
+        Check(() => ExplicitBoolean(session, limit, true), true);
+        Check(() => ExplicitDecimal(session, limit, 19.625m), 19.625m);
+        Check(() => ExplicitFloat64(session, limit, -19.625d), -19.625d);
     }
 
     private static int ExplicitParameter(OrmSession session, int limit, int mode, bool repeated)
