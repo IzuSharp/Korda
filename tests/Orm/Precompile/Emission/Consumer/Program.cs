@@ -673,6 +673,21 @@ internal static partial class Program
         }
     }
 
+    private static void CheckConditionModel(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var row = Sql.Select(Sql.Field(Sql.Condition(Read((bool?)true, "original")).Not()
+            .WithNotField(Sql.Value(Read((bool?)null, "replacement"))).GetNotCondition()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var changed = Sql.Select(Sql.Value(Read((bool?)false, "old")).WithCondition(Sql.Condition(Read((bool?)true, "new"))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (row.HasValue || changed != true || slots != (limit == 32766 ? 0 : 4) ||
+            string.Join(",", Events) != "original,replacement,old,new")
+            throw new Exception("Replacing a condition must evaluate discarded operands and preserve the replacement's SQL NULL.");
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -701,6 +716,7 @@ internal static partial class Program
             CheckBigIntegers(connection, services, limit);
             CheckBooleanRows(connection, services, limit);
             CheckConditionFold(connection, services, limit);
+            CheckConditionModel(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
             CheckAsync(connection, services, limit, original: true);

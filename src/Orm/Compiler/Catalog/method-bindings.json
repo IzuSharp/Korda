@@ -20213,6 +20213,300 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.Condition",
       "AvailabilityId": "atom.a04.condition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.GetCondition(Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "GetCondition",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.getcondition",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.GetCondition",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.GetCondition",
+      "AvailabilityId": "model.a04.conditionoperations.getcondition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.GetNotCondition(Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "GetNotCondition",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.getnotcondition",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.GetNotCondition",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.GetNotCondition",
+      "AvailabilityId": "model.a04.conditionoperations.getnotcondition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.WithBooleanField(Korda.Orm.Condition,Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "WithBooleanField",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.withbooleanfield",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.WithBooleanField",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.WithBooleanField",
+      "AvailabilityId": "model.a04.conditionoperations.withbooleanfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.WithBooleanField(Korda.Orm.Condition,Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "WithBooleanField",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.withbooleanfield",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.WithBooleanField",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.WithBooleanField",
+      "AvailabilityId": "model.a04.conditionoperations.withbooleanfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.WithCondition(Korda.Orm.Field{System.Nullable{System.Boolean}},Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "WithCondition",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>",
+      "OperationId": "model.a04.conditionoperations.withcondition",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.WithCondition",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.WithCondition",
+      "AvailabilityId": "model.a04.conditionoperations.withcondition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.WithNotCondition(Korda.Orm.Condition,Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "WithNotCondition",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.withnotcondition",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.WithNotCondition",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.WithNotCondition",
+      "AvailabilityId": "model.a04.conditionoperations.withnotcondition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.WithNotField(Korda.Orm.Condition,Korda.Orm.Field{System.Boolean})",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "WithNotField",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.Field`1<System.Boolean>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.withnotfield",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.WithNotField",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.WithNotField",
+      "AvailabilityId": "model.a04.conditionoperations.withnotfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.WithNotField(Korda.Orm.Condition,Korda.Orm.Field{System.Nullable{System.Boolean}})",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "WithNotField",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.withnotfield",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.WithNotField",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.WithNotField",
+      "AvailabilityId": "model.a04.conditionoperations.withnotfield"
     }
   ]
 }

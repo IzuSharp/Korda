@@ -99,6 +99,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     {
         "atom.a04.not" => Sql.Not(NullableBoolean(expression.Operands[0])),
         "atom.a01.field.condition" => Sql.Field(Predicate(expression.Operands[0])),
+        "model.a04.conditionoperations.withcondition" => NullableBoolean(expression.Operands[0]).WithCondition(Predicate(expression.Operands[1])),
         _ => Leaf(expression, SqlTypes.NullableBoolean)
     };
 
@@ -144,6 +145,10 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
                 _ => Sql.Condition((ConditionOperator)expression.ConstantValue!, conditions)
             };
         }
+        if (expression.Binding.OperationId is "model.a04.conditionoperations.getcondition" or
+            "model.a04.conditionoperations.getnotcondition" or "model.a04.conditionoperations.withnotcondition" or
+            "model.a04.conditionoperations.withnotfield" or "model.a04.conditionoperations.withbooleanfield")
+            return ModelPredicate(expression);
         switch (expression.Binding.OperationId)
         {
             case "atom.a04.true": return Sql.True();
@@ -175,6 +180,32 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
             "atom.a05.ge" => left.Ge(right),
             _ => throw new InvalidOperationException("Unknown scalar predicate recipe.")
         };
+    }
+
+    private Condition ModelPredicate(ScalarExpressionPlan expression)
+    {
+        var operation = expression.Binding.OperationId;
+        var source = expression.Operands[0];
+        if (operation == "model.a04.conditionoperations.getcondition") return NullableBoolean(source).GetCondition();
+        var condition = Predicate(source);
+        try
+        {
+            if (operation == "model.a04.conditionoperations.getnotcondition") return condition.GetNotCondition();
+            var replacement = expression.Operands[1];
+            if (operation == "model.a04.conditionoperations.withnotcondition") return condition.WithNotCondition(Predicate(replacement));
+            bool negated = operation == "model.a04.conditionoperations.withnotfield";
+            if (FieldCarrier(replacement)?.Member == nameof(SqlTypes.Boolean))
+            {
+                var field = Boolean(replacement);
+                return negated ? condition.WithNotField(field) : condition.WithBooleanField(field);
+            }
+            var nullable = NullableBoolean(replacement);
+            return negated ? condition.WithNotField(nullable) : condition.WithBooleanField(nullable);
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002")
+        {
+            throw new ScalarValidationException(expression.Invocation, e);
+        }
     }
 
     private Field<int> Parameter(int capture) => new(SqlTypes.Int32, Captured(capture, int32), ParameterValues.Empty);
