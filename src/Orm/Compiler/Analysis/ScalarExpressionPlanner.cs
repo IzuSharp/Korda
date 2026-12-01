@@ -92,8 +92,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         {
             if (!FixedRowComparison.Supports(binding, call.TargetMethod))
                 return Reject(call, "ORMPC012", "The row operation requires fixed SQL fields with typed scalar recipes.");
-            int arity = call.TargetMethod.Parameters.Length;
-            return Composite(call, binding, null, arity, false, parentGroup);
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         }
         if (ScalarComparisonRecipe.Matches(id))
         {
@@ -629,9 +628,9 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             var parameter = argument.Parameter!;
             if (binding.OperationId == "row.compare" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
             {
-                if (argument.Value.ConstantValue is not { HasValue: true, Value: int value })
+                if (argument.Value.ConstantValue is not { HasValue: true, Value: int comparatorValue })
                     return Reject(argument.Value, "ORMPC004", "A row comparator requires a C# constant.");
-                rowComparator = (ComparisonKind)value;
+                rowComparator = (ComparisonKind)comparatorValue;
                 if (!Enum.IsDefined(rowComparator.Value))
                     return Reject(argument.Value, "ORMPC008", SqlSemanticBuilder.UnsupportedType("Row.Compare").Message);
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
