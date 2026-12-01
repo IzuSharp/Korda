@@ -34,6 +34,8 @@ internal static class MySqlDocumentPathCases
                 Outside(query.NullOnEmpty(), "document.json-table-path.version");
                 if (family == DatabaseFamily.MySql)
                     Outside(Sql.JsonValue(input,path).Returning(SqlTypes.NullableInt64), "document.mysql.json-value.version");
+                else
+                    Outside(Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32), "document.json-table-path.version");
             }
             Emit("query", query.WithoutWrapper().NullOnEmpty().ErrorOnError());
             Emit("quoted-member", Sql.JsonQuery(input, Sql.Literal("$.\"o'clock.🍑\"", SqlTypes.Text)).NullOnEmpty());
@@ -103,7 +105,41 @@ internal static class MySqlDocumentPathCases
                 Emit("missing-error", text.ErrorOnEmpty());
                 Reject(text.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
                 if (family == DatabaseFamily.MariaDb)
-                    Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt64), "document.maria.json-value.conversion-warning");
+                    Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "document.maria.json-value.conversion-warning");
+            }
+            if (family == DatabaseFamily.MariaDb)
+            {
+                Integer(SqlTypes.NullableInt8, (sbyte)7, (sbyte)11);
+                Integer(SqlTypes.NullableUInt8, (byte)7, (byte)11);
+                Integer(SqlTypes.NullableInt16, (short)7, (short)11);
+                Integer(SqlTypes.NullableUInt16, (ushort)7, (ushort)11);
+                Integer(SqlTypes.NullableInt32, 7, 11);
+                Integer(SqlTypes.NullableUInt32, 7u, 11u);
+                Integer(SqlTypes.NullableInt64, 7L, 11L);
+                Integer(SqlTypes.NullableUInt64, 7UL, 11UL);
+                var number = Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32);
+                Reject(number.DefaultOnError(Sql.Value((int?)7, SqlTypes.NullableInt32)), "document.maria.json-value.integer-default");
+                Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
+                    "document.json-table-path.path-parameter");
+                Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
+                    "document.json-table-path.path-cardinality");
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int32), "document.maria.json-value.conversion-warning");
+
+                void Integer<T>(SqlType<T?> type, T missing, T invalid) where T : struct
+                {
+                    var field = Sql.JsonValue(input, path).Returning(type);
+                    var target = type.Descriptor.Id.Value;
+                    foreach (string operation in new[] { "document.json-value", "document.returning", "document.null-on-empty",
+                        "document.error-on-empty", "document.default-on-empty", "document.null-on-error",
+                        "document.error-on-error", "document.default-on-error" })
+                    {
+                        if (caps.Require(operation, "maria.json-value.singular-path." + target).State != SqlCapabilityState.Emulated)
+                            throw new Exception("Missing MariaDB integer JSON_VALUE capability " + operation + "/" + target);
+                    }
+                    Emit("integer-default-" + target, field.DefaultOnEmpty(Sql.Literal<T?>(missing, type)).DefaultOnError(Sql.Literal<T?>(invalid, type)));
+                    Emit("integer-null-" + target, field.NullOnEmpty().NullOnError());
+                    Emit("integer-error-" + target, field.ErrorOnEmpty().ErrorOnError());
+                }
             }
             if (family == DatabaseFamily.MySql)
             {

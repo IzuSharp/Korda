@@ -13,6 +13,8 @@ internal static class JsonIntegerTests
         await Check(SqlTypes.NullableUInt16, ushort.MinValue, ushort.MaxValue);
         await Check(SqlTypes.NullableInt32, int.MinValue, int.MaxValue);
         await Check(SqlTypes.NullableUInt32, uint.MinValue, uint.MaxValue);
+        await Check(SqlTypes.NullableInt64, long.MinValue, long.MaxValue);
+        await Check(SqlTypes.NullableUInt64, ulong.MinValue, ulong.MaxValue);
 
         async Task Check<T>(SqlType<T?> type, T minimum, T maximum) where T : struct, IBinaryInteger<T>
         {

@@ -26,11 +26,8 @@ await using (var settings = db.CreateCommand())
         reader.GetUInt64(1).ToString(System.Globalization.CultureInfo.InvariantCulture)) };
 }
 var services = new MySqlServices(profile,MySqlServices.DefaultCodecs(family));
-if (family == DatabaseFamily.MySql)
-{
-    await JsonSingleTests.Run(session);
-    await JsonIntegerTests.Run(session);
-}
+if (family == DatabaseFamily.MySql) await JsonSingleTests.Run(session);
+await JsonIntegerTests.Run(session);
 var other = family == DatabaseFamily.MySql ? DatabaseFamily.MariaDb : DatabaseFamily.MySql;
 await Error("KORM-EXEC-001", async () => { await using var wrong = await MySqlSession.BorrowAsync(db,other); });
 await Error("KORM-EXEC-001", () => { _ = new MySqlServices(profile,MySqlServices.DefaultCodecs(other)); return Task.CompletedTask; });
