@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "9d070a0e0fc26b715d0b029249d7217bb81f283b7be0fe35c9a74a9232d85d66";
+    internal const string Hash = "355854affaa184ea2ec7f64e6c8ba0df403119218efe26a8203c59c5c5ab38d2";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -18626,6 +18626,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "decimal", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "decimal-integer", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["mysql.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("relation.values", "default", SqlCapabilityState.Unimplemented,
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "values.parameter-result-wire", [], CommandTransportRequirement.Any),
         new("relation.values", "float32", SqlCapabilityState.Emulated,
@@ -18636,6 +18638,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("relation.values", "int32", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["cast.int32.checked"], CommandTransportRequirement.Any),
+        new("relation.values", "int8", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "integral", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor", "relation.values-native-int64"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "text", SqlCapabilityState.Emulated,
@@ -18643,6 +18647,12 @@ internal static class ExpansionCatalog
         new("relation.values", "time", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "timestamp", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "uint16", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "uint32", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "uint8", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.with-ordinality", "default", SqlCapabilityState.Emulated,
             ["relation.series-closed-bounds", "relation.series-safe-cardinality", "relation.source"], "series.checked-recursion", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
@@ -25395,6 +25405,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "decimal", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "decimal-integer", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
         new("relation.values", "default", SqlCapabilityState.Unimplemented,
             ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "values.parameter-result-wire", [], CommandTransportRequirement.Any),
         new("relation.values", "float32", SqlCapabilityState.Emulated,
@@ -25405,6 +25417,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("relation.values", "int32", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["cast.int32.checked"], CommandTransportRequirement.Any),
+        new("relation.values", "int8", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "integral", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor", "relation.values-native-int64"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "text", SqlCapabilityState.Emulated,
@@ -25412,6 +25426,12 @@ internal static class ExpansionCatalog
         new("relation.values", "time", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "timestamp", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "uint16", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "uint32", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.values", "uint8", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.with-ordinality", "default", SqlCapabilityState.Emulated,
             ["relation.series-closed-bounds", "relation.series-safe-cardinality", "relation.source"], "series.checked-recursion", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),

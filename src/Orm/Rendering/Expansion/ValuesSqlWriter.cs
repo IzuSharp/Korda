@@ -47,6 +47,11 @@ internal static class ValuesSqlWriter
         }
         var target = type.Id.Value switch
         {
+            "int8" when type == SqlTypes.Int8.Descriptor || type == SqlTypes.NullableInt8.Descriptor => "SIGNED",
+            "uint8" when type == SqlTypes.UInt8.Descriptor || type == SqlTypes.NullableUInt8.Descriptor => "UNSIGNED",
+            "uint16" when type == SqlTypes.UInt16.Descriptor || type == SqlTypes.NullableUInt16.Descriptor => "UNSIGNED",
+            "uint32" when type == SqlTypes.UInt32.Descriptor || type == SqlTypes.NullableUInt32.Descriptor => "UNSIGNED",
+            "decimal-integer" when type == SqlTypes.DecimalInteger.Descriptor || type == SqlTypes.NullableDecimalInteger.Descriptor => "DECIMAL(65,0)",
             "int64" when type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor => "SIGNED",
             "uint64" when type == SqlTypes.UInt64.Descriptor || type == SqlTypes.NullableUInt64.Descriptor => "UNSIGNED",
             "float64" when type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor => "DOUBLE",
@@ -61,10 +66,10 @@ internal static class ValuesSqlWriter
                 FormattableString.Invariant($"DECIMAL({precision},{facets.Scale ?? 0})"),
             _ => throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire")
         };
-        var availability = target switch
+        var availability = type.Id.Value switch
         {
-            "SIGNED" or "UNSIGNED" => "integral",
-            "DOUBLE" => "float64",
+            "int8" or "uint8" or "uint16" or "uint32" or "decimal-integer" or "float64" => type.Id.Value,
+            "int64" or "uint64" => "integral",
             _ => null
         };
         if (availability is not null && capabilities.Require("relation.values", availability).State != SqlCapabilityState.Emulated)
