@@ -20,6 +20,7 @@ def verify():
             assert result.returncode and failure in result.stdout, result.stdout
         elif result.returncode:
             raise RuntimeError(result.stdout)
+        return result.stdout
 
     for project in ["Compiler", "Precompile.Build", "Generation"]:
         run("dotnet", "build", ORM / project, "-c", "Release", "-m:1", "-p:RestoreLockedMode=true")
@@ -81,7 +82,7 @@ public class App {
         path = app / "App.csproj"
         XML.ElementTree(project).write(path, encoding="utf-8")
         def build(*args, **kw):
-            run("dotnet", "build", path, "-c", "Release", "-m:1", *args, **kw)
+            return run("dotnet", "build", path, "-c", "Release", "-m:1", *args, **kw)
         build()
         obj = app / "obj/Release/net11.0"
         store = obj / "KordaOrm"
@@ -227,6 +228,9 @@ public class App {
         explicit.write_bytes(accepted)
         build("--no-restore")
         assert (store / "current.json").read_bytes() == pointer
+        from site_profiles import verify as verify_site_profiles
+        verify_site_profiles(app, profile, approved["sites"][0], build)
+        pointer = (store / "current.json").read_bytes()
         schema.write_bytes(b"{}")
         build("--no-restore", failure="ORMPC007")
         assert (store / "current.json").read_bytes() == pointer
