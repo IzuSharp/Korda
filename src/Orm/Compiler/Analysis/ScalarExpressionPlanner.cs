@@ -583,6 +583,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             {
                 var spelling = ConnectiveText.Read(value.Value, matcher, out string? diagnostic);
                 if (diagnostic is not null) return Reject(value.Value, diagnostic, "The connective spelling requires its bound metadata and a valid constant.");
+                if (spelling is not null && System.Text.Encoding.UTF8.GetByteCount(spelling.Text) > site.MaxSqlBytes)
+                    return Reject(value.Value, "ORMPC010", $"The structural text exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
                 if (spelling is not null) return new ScalarExpressionPlan(binding, call, spelling.Text, null, [], [])
                     { ConstantBindings = spelling.Bindings };
             }

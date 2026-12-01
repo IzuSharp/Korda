@@ -85,8 +85,10 @@ internal static class TextPatternCases
             object Invalid(char escape, OrmSession session) => Sql.Select(Sql.Field(Sql.Value("x", SqlTypes.Text).Like("x", escape))).First(session);
             object Wrong(OrmSession session) => Sql.Select(Sql.Field(Sql.True().Escape('!'))).First(session);
             """;
+        string expanded = "object Wide(OrmSession s) => Sql.Select(Sql.Literal(Sql.Escape(\"" +
+            new string('_', 300) + "\", '!'), SqlTypes.Text)).First(s);";
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
-            string.Join("\n", cases.Select((x, i) => $"object Q{i}(OrmSession s) => Sql.Select(Sql.Field({x.Source})).First(s);")) + invalid + "}",
+            string.Join("\n", cases.Select((x, i) => $"object Q{i}(OrmSession s) => Sql.Select(Sql.Field({x.Source})).First(s);")) + invalid + expanded + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(source, path: "Patterns.cs");
         var compilation = basis.AddSyntaxTrees(tree);
@@ -94,8 +96,9 @@ internal static class TextPatternCases
             throw new InvalidOperationException(error.ToString());
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
-            SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 2 || sites[^2].Diagnostic?.Code != "ORMPC004" || sites[^1].Diagnostic?.Code != "ORMPC008")
+            SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default, maxSqlBytes: 512);
+        if (sites.Length != cases.Count + 3 || sites[^3].Diagnostic?.Code != "ORMPC004" ||
+            sites[^2].Diagnostic?.Code != "ORMPC008" || sites[^1].Diagnostic?.Code != "ORMPC010")
             throw new InvalidOperationException("Unexpected structural escape diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         foreach (var (site, sample) in sites.Zip(cases))
         {
