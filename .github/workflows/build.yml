@@ -117,11 +117,14 @@ jobs:
         if: steps.pg.outputs.key
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
         with:
-          key: postgres-full-ubuntu24-x64-${{ steps.pg.outputs.key }}
+          key: postgres-full-ubuntu24-x64-${{ steps.pg.outputs.key }}${{ contains(fromJSON(inputs.resources), 'orm-postgres-server') && format('-orm-{0}', hashFiles('tests/Orm/Providers/PostgreSql/prepare_contrib.py')) || '' }}
           path: artifacts/postgres-tools/install
       - name: Prepare pinned PostgreSQL tools for real TLS and process fault oracles
         if: steps.pg.outputs.key
         run: bash eng/postgres-tools.sh
+      - name: Prepare PostgreSQL extensions for the ORM fixtures
+        if: contains(fromJSON(inputs.resources), 'orm-postgres-server')
+        run: python3 tests/Orm/Providers/PostgreSql/prepare_contrib.py artifacts/postgres-tools
       - name: Restore verified mysql tool archives
         if: contains(fromJSON(inputs.resources), 'orm-mysql-server')
         uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25

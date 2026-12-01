@@ -19,8 +19,11 @@ internal static class RowComparisonCases
         for (int degree = 1; degree <= 22; degree++)
         {
             var code = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; public static class Cases {\n");
+            string[] carriers = ["sbyte", "byte", "short", "ushort", "uint"];
+            string Value(string side, int i) => degree == carriers.Length
+                ? $"({carriers[i - 1]}){side}[{i - 1}]" : $"{side}[{i - 1}]";
             string Row(string side) => "Sql.Row(" + string.Join(", ", Enumerable.Range(1, degree).Reverse().Select(i =>
-                $"f{i}: Sql.Value({side}[{i - 1}])")) + ")";
+                $"f{i}: Sql.Value({Value(side, i)})")) + ")";
             foreach (var op in comparisons)
             {
                 string condition = op switch
@@ -53,13 +56,19 @@ internal static class RowComparisonCases
                 if (sites.Length != comparisons.Length) throw new InvalidOperationException($"Missing comparison for degree {degree}.");
                 foreach (var (site, op) in sites.Zip(comparisons))
                 {
+                    var make = ordinary.GetMethod("Make" + op)!.CreateDelegate<Func<int[], int[], Query<int>>>();
+                    var values = Enumerable.Range(1, degree).ToArray();
+                    Query<int> query;
+                    try { query = make(values, values); }
+                    catch (KordaOrmException error) when (error.Code == "KORM-TYPE-004")
+                    {
+                        if (site.Plan is not null || site.Diagnostic is not { Code: "ORMPC008" } diagnostic || diagnostic.Message != error.Message)
+                            throw new InvalidOperationException($"Row {degree} {op} hid ordinary type validation.");
+                        continue;
+                    }
                     var plan = site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message);
                     int rowCount = op is "IsNull" or "IsNotNull" ? 1 : op.Contains("Between", StringComparison.Ordinal) ? 3 : 2;
                     if (plan.Captures.Length != degree * rowCount) throw new InvalidOperationException("Distinct row captures were lost.");
-                    var make = ordinary.GetMethod("Make" + op)!.CreateDelegate<Func<int[], int[], Query<int>>>();
-                    var values = Enumerable.Range(1, degree).ToArray();
-                    long firstSlot = Sql.Param("first", SqlTypes.Int32).Id.Value + 1;
-                    var query = make(values, values);
                     foreach (var profile in profiles)
                     {
                         var expected = SqlRenderer.Render(query, profile.Profile);

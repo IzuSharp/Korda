@@ -555,6 +555,22 @@ internal static partial class Program
         if (string.Join(",", Events) != "null") throw new InvalidOperationException("The null guard moved past session creation.");
     }
 
+    private static void CheckSmallIntegers(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var signed = Sql.Select(Sql.Value(Read(sbyte.MinValue, "signed"))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var octet = Sql.Select(Sql.Literal(byte.MaxValue)).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var small = Sql.Select(Sql.Literal(short.MinValue)).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var unsigned = Sql.Select(Sql.Value(Read(ushort.MaxValue, "unsigned"), SqlTypes.UInt16)).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var wide = Sql.Select(Sql.Literal(uint.MaxValue)).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (signed != sbyte.MinValue || octet != byte.MaxValue || small != short.MinValue ||
+            unsigned != ushort.MaxValue || wide != uint.MaxValue || string.Join(",", Events) != "signed,unsigned" ||
+            slots != (limit == 32766 ? 0 : 2))
+            throw new Exception("Integer width, capture order or frozen replay differs at parameter limit " + limit);
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -579,6 +595,7 @@ internal static partial class Program
             CheckConditional(connection, services, limit, original: false);
             CheckStructuralLiterals(connection, services, limit);
             CheckExpressions(connection, services, limit);
+            CheckSmallIntegers(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
             CheckAsync(connection, services, limit, original: true);
