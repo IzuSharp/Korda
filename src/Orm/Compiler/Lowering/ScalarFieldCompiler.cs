@@ -32,8 +32,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
-        if (expression.Binding.OperationId is "document.json-array-length" or "document.jsonb-array-length")
-            return (Field<T>)(IField)DocumentLength(expression);
+        if (DocumentScalar.Function(expression.Binding.OperationId) is { } length && length is FunctionId.JsonArrayLength or FunctionId.JsonbArrayLength)
+            return (Field<T>)(IField)DocumentFunction(expression, length, SqlTypes.NullableInt32);
         if (expression.ConstantValue is ScalarFieldModel) return (Field<T>)ReadConditionalModel(expression);
         if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<T>(expression, slot);
         if (AggregateFieldRecipes.Function(expression.Binding) is { } aggregate) return Aggregate(expression, aggregate, type);
@@ -425,6 +425,11 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
                 condition = condition.And(new Condition(comparison, ParameterValues.Empty));
             }
             return condition;
+        }
+        if (DocumentScalar.Function(expression.Binding.OperationId) is { } documentFunction)
+        {
+            var result = DocumentFunction(expression, documentFunction, SqlTypes.NullableBoolean);
+            return new(result.Node, result.Captured);
         }
         if (BooleanRecipe.IsFold(expression.Binding))
         {

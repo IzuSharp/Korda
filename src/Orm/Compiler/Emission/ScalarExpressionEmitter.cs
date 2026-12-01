@@ -32,7 +32,7 @@ internal sealed partial class ScalarExpressionEmitter
     internal string Replay { get; private set; } = "";
 
     internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is ScopedTableRowQuery || node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
-        node.Binding.OperationId is "document.json-array-length" or "document.jsonb-array-length" || TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
+        DocumentScalar.Function(node.Binding.OperationId).HasValue || TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarModelSlot.Replacement(node.Binding) is not null || ScalarModelSlot.Operand(node.Binding) is not null ||
         node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("nested.multiset" or "nested.collect" or "query.order" or "query.seek" or "order.key" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "metadata.a01.row.field" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "metadata.a01.field.as" or "select.projection-shape" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
@@ -391,7 +391,7 @@ internal sealed partial class ScalarExpressionEmitter
                 replayOperands.Add(Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(alias, true));
             }
             else if ((declaration?.ValueType ?? ScalarValueType.Find(parameter.Type) ??
-                (node.Binding.OperationId == "atom.a02.value" ? DocumentScalar.Find(parameter.Type) : null)) is { } scalar)
+                (node.Binding.OperationId == "atom.a02.value" || DocumentScalar.Function(node.Binding.OperationId).HasValue ? DocumentScalar.Find(parameter.Type) : null)) is { } scalar)
             {
                 string keyword = scalar.SourceKeyword(parameter.Type);
                 string value = name;

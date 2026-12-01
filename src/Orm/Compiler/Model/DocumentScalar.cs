@@ -23,8 +23,20 @@ internal static class DocumentScalar
         return Array.Find(Carriers, c => c.Keyword == keyword);
     }
 
+    internal static FunctionId? Function(string? operation) => operation switch
+    {
+        "document.json-array-length" => FunctionId.JsonArrayLength,
+        "document.jsonb-array-length" => FunctionId.JsonbArrayLength,
+        "document.json-exists" => FunctionId.JsonExists,
+        "document.jsonb-exists" => FunctionId.JsonbExists,
+        "document.json-key-exists" => FunctionId.JsonKeyExists,
+        "document.jsonb-key-exists" => FunctionId.JsonbKeyExists,
+        _ => null
+    };
+
     internal static bool IsDocument(ScalarValueType type) => type.Descriptor.Id.Value is "json" or "pg.jsonb";
 
     internal static ScalarValueType? Field(ITypeSymbol? type) =>
-        type is INamedTypeSymbol { TypeArguments: [var carrier] } ? Find(carrier) : null;
+        type is INamedTypeSymbol { Name: "Field", Arity: 1, ContainingAssembly.Name: "Korda.Orm.Contracts",
+            TypeArguments: [var carrier] } ? Find(carrier) : null;
 }

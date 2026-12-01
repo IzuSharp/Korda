@@ -18,7 +18,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
     private static SqlTypeDescriptor Metadata(ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation, SqlTypeDescriptor? builtin = null)
     {
-        builtin ??= ScalarValueType.Find(carrier)!.Descriptor;
+        builtin ??= (ScalarValueType.Find(carrier) ?? DocumentScalar.Find(carrier))!.Descriptor;
         var identity = ClrIdentityBuilder.FromSymbol(carrier, compilation);
         return SqlTypeDescriptor.FromMetadata(builtin.Id, identity, builtin.Nullability, builtin.Facets);
     }
@@ -216,6 +216,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             try { return plannedRow with { ConstantValue = fields.Row(plannedRow.Operands.Single()).Types.Length }; }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
+        if (DocumentScalar.Function(id).HasValue)
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (ScalarComparisonRecipe.Matches(id))
         {
             if (field is null || call.TargetMethod.TypeArguments is not [var operand] ||
@@ -248,8 +250,6 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         }
         if (id == "atom.a02.value" && call.TargetMethod.Parameters.Length == 1 && DocumentScalar.Find(carrier) is { } documentType)
             return Leaf(call, binding, parentGroup, documentType);
-        if (id is "document.json-array-length" or "document.jsonb-array-length")
-            return Composite(call, binding, null, 1, false, parentGroup);
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
         if ((TemporalFieldRecipes.Function(binding).HasValue || AggregateFieldRecipes.Function(binding).HasValue ||
@@ -997,6 +997,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 liftedArithmetic ? ScalarValueType.Find(value)?.Carrier == childCarrier : value.SpecialType == childCarrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
                 (QueryOrderProof.RawCount(call.TargetMethod, parameter) ||
+                 DocumentScalar.Function(binding.OperationId).HasValue &&
+                    (DocumentScalar.Find(parameter.Type) is not null || parameter.Type.SpecialType == SpecialType.System_String) ||
                  binding.OperationId == "query.seek" && QueryOrderProof.ScalarCursorInput(parameter.Type) ||
                  binding.OperationId is "row.constructor" or "row.compare" or "row.overlaps" or "row.range" or "row.record" ||
                  binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||
