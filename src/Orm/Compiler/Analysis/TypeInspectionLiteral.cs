@@ -51,6 +51,22 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
             "atom.a01.scale.descriptor" => SqlTypeInspection.Scale(input),
             "atom.a01.scaleDefined.descriptor" => SqlTypeInspection.ScaleDefined(input),
             "atom.a01.nullable.descriptor" => SqlTypeInspection.Nullable(input),
+            "atom.a01.isArray.descriptor" => SqlTypeInspection.IsArray(input),
+            "atom.a01.isJson.descriptor" => SqlTypeInspection.IsJson(input),
+            "atom.a01.isXml.descriptor" => SqlTypeInspection.IsXml(input),
+            "metadata.a01.datatype.hasfixedlength" => SqlTypeInspection.HasFixedLength(input),
+            "metadata.a01.datatype.isassociativearray" => SqlTypeInspection.IsAssociativeArray(input),
+            "metadata.a01.datatype.isenum" => SqlTypeInspection.IsEnum(input),
+            "metadata.a01.datatype.islob" => SqlTypeInspection.IsLob(input),
+            "metadata.a01.datatype.ismultiset" => SqlTypeInspection.IsMultiset(input),
+            "metadata.a01.datatype.isnstring" => SqlTypeInspection.IsNString(input),
+            "metadata.a01.datatype.isother" => SqlTypeInspection.IsOther(input),
+            "metadata.a01.datatype.isqualifiedrecord" => SqlTypeInspection.IsQualifiedRecord(input),
+            "metadata.a01.datatype.isrecord" => SqlTypeInspection.IsRecord(input),
+            "metadata.a01.datatype.isrowid" => SqlTypeInspection.IsRowId(input),
+            "metadata.a01.datatype.isspatial" => SqlTypeInspection.IsSpatial(input),
+            "metadata.a01.datatype.isudt" => SqlTypeInspection.IsUdt(input),
+            "metadata.a01.datatype.isudtrecord" => SqlTypeInspection.IsUdtRecord(input),
             _ => null
         };
         if (result is null) return null;
@@ -78,9 +94,18 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
         ImmutableArray<MethodBinding>.Builder bindings, out string? diagnostic)
     {
         diagnostic = null;
-        if (input is IPropertyReferenceOperation { Instance: null } property && property.Property.ContainingAssembly.Name == "Korda.Orm.Types" &&
-            property.Property.ContainingType.ToDisplayString() == "Korda.Orm.SqlTypes")
-            return BuiltIn(property.Property.Name);
+        if (input is IPropertyReferenceOperation { Instance: null } property)
+        {
+            var member = property.Property;
+            return (member.ContainingAssembly.Name, member.ContainingType.ToDisplayString(), member.Name) switch
+            {
+                ("Korda.Orm.Types", "Korda.Orm.SqlTypes", var name) => BuiltIn(name),
+                ("Korda.Orm.Language", "Korda.Orm.SqlXml", nameof(SqlXml.Type)) => SqlXml.Type.Descriptor,
+                ("Korda.Orm.AdvancedTypes", "Korda.Orm.AdvancedTypeCatalog", nameof(AdvancedTypeCatalog.Json)) => AdvancedTypeCatalog.Json.Descriptor,
+                ("Korda.Orm.AdvancedTypes", "Korda.Orm.AdvancedTypeCatalog", nameof(AdvancedTypeCatalog.Jsonb)) => AdvancedTypeCatalog.Jsonb.Descriptor,
+                _ => null
+            };
+        }
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.type-inspection" } facet ||
             call.Arguments.Length is < 2 or > 3) return null;
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
