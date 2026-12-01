@@ -20,6 +20,11 @@ internal static class ScalarBindingCases
             new("Sql.Zero()", "atom.a02.zero", "Korda.Orm.Sql.Zero"),
             new("Sql.Two()", "atom.a02.two", "Korda.Orm.Sql.Two"),
             new("Sql.Literal(-3)", "atom.a02.literal", literal, constant),
+            new("Sql.Literal(5L)", "atom.a02.literal", literal, constant),
+            new("Sql.Literal(true)", "atom.a02.literal", literal, constant),
+            new("Sql.Literal(\"text\")", "atom.a02.literal", literal, constant),
+            new("Sql.Literal(1.5d)", "atom.a02.literal", literal, constant),
+            new("Sql.Literal(3.50m)", "atom.a02.literal", literal, constant),
             new("Sql.Literal<int>(-3)", "atom.a02.literal", literal, constant),
             new("Sql.Literal(type: SqlTypes.Int32, value: -3)", "atom.a02.literal", literal, ArgumentRole.SqlTypeReference, constant),
             new("Sql.Value(i)", "atom.a02.value", captured, value),
@@ -33,6 +38,9 @@ internal static class ScalarBindingCases
             new("Sql.Value((double)i)", "atom.a02.value", "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured", value),
             new("Sql.Value((decimal)i)", "atom.a02.value", "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured", value),
             new("Sql.Concat(textField, textField)", "scalar.concat", "Korda.Orm.Sql.Concat", child, child),
+            new("Sql.Replace(replacement: \"x\", search: textField, text: \"A\")", "scalar.replace", "Korda.Orm.Sql.Replace", value, child, value),
+            new("Sql.Lower(\"v\")", "scalar.lower", "Korda.Orm.Sql.Lower", value),
+            new("Sql.LowerNullable((string?)null)", null, null),
             new("Sql.Lower(textField)", "scalar.lower", "Korda.Orm.Sql.Lower", child),
             new("Sql.Ltrim(textField)", "scalar.ltrim", "Korda.Orm.Sql.Ltrim", child),
             new("Sql.Ltrim(textField, textField)", "scalar.ltrim", "Korda.Orm.Sql.Ltrim", child, child),
@@ -66,7 +74,7 @@ internal static class ScalarBindingCases
             new("NumericFields.Multiply(f, i)", "arithmetic.multiply", "Korda.Orm.NumericFields.Multiply", child, value),
             new("f.Add(p)", null, null),
             new("f.Subtract((int?)i)", null, null),
-            new("Sql.Literal((long)i)", null, null),
+            new("Sql.Literal((short)i)", null, null),
             new("Sql.Literal(i, f)", null, null),
             new("Sql.Value(SqlTypes.Int32)", null, null),
         ];
@@ -86,7 +94,7 @@ internal static class ScalarBindingCases
             if (row is null) continue;
             var roles = call.Arguments.Select(a => row.ParameterRoles[a.Parameter!.Ordinal]);
             if (!roles.Select(r => r.Role).SequenceEqual(sample.Roles) ||
-                roles.Any(r => r.Role == constant && r.StaticDomain?.Value != "literal.int32"))
+                roles.Any(r => r.Role == constant && r.StaticDomain?.Value != row.ResultRuleId))
                 throw new Exception($"Wrong operand roles in C# evaluation order for {sample.Call}");
         }
     }

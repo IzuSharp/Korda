@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Korda.Orm.Compiler.Analysis;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -24,18 +25,13 @@ internal static class SessionConstruction
         else
         {
             if (argument.Value is not IInvocationOperation call || call.Syntax is not InvocationExpressionSyntax construction ||
-                !IsSessionFactory(call, execution) || !Analysis.ProviderProfileFactory.IsTrusted(call.Arguments.Single(a => a.Parameter?.Name == "profile").Value))
+                !SessionProfileFacts.IsSessionFactory(call, execution) || !ProviderProfileFactory.IsTrusted(call.Arguments.Single(a => a.Parameter?.Name == "profile").Value))
                 return false;
             operand = new(new(construction.Expression.Span, generatedOwner + ".Open"), OpenHelper(call));
         }
         reason = null;
         return true;
     }
-
-    internal static bool IsSessionFactory(IInvocationOperation call, IAssemblySymbol execution) =>
-        call.TargetMethod is { Name: "Borrow" or "Own", IsStatic: true } &&
-        SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, execution.GetTypeByMetadataName("Korda.Orm.Execution.OrmSession"));
-
 
     private static string OpenHelper(IInvocationOperation call)
     {

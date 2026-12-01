@@ -10,7 +10,10 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Analysis;
 
-internal sealed record FrontendSite(QuerySite Site, CompiledSitePlan? Plan, CompilerDiagnostic? Diagnostic);
+internal sealed record FrontendSite(QuerySite Site, CompiledSitePlan? Plan, CompilerDiagnostic? Diagnostic)
+{
+    internal ImmutableArray<RejectedProfile> RejectedProfiles { get; init; } = [];
+}
 
 internal static class FluentFrontend
 {
@@ -96,7 +99,7 @@ internal static class FluentFrontend
             var binding = ExplicitBindingProof.Recognize(terminal, model, matcher, token, out var problem);
             if (problem != null) return Reject(site, problem.Origin, problem.Code, problem.Reason);
             return binding is null ? Reject(site, terminal, "ORMPC003", "The bound command and its single-use origin could not be proved.") :
-                new(site, Lowering.ExplicitScalarCompiler.Compile(model, site, terminal, binding, profiles, token), null);
+                Lower(rejected => ExplicitScalarCompiler.Compile(model, site, terminal, binding, profiles, rejected, token));
         }
         if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var scalarTerminal) ||
             endpoint!.OperationId != scalarTerminal.OperationId)
@@ -145,14 +148,21 @@ internal static class FluentFrontend
         if (profiles.IsEmpty)
             return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
 
-        try
+        return Lower(rejected => TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType,
+            expression!, projection, planner, profiles, rejected, token));
+
+        FrontendSite Lower(Func<ImmutableArray<RejectedProfile>.Builder, CompiledSitePlan> compile)
         {
-            return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType, expression!, projection,
-                planner, profiles, token), null);
-        }
-        catch (ScalarValidationException invalid)
-        {
-            return Reject(site, invalid.Origin, "ORMPC008", invalid.Message);
+            var rejected = ImmutableArray.CreateBuilder<RejectedProfile>();
+            try { return new(site, compile(rejected), null) { RejectedProfiles = rejected.ToImmutable() }; }
+            catch (ProfileLoweringException invalid)
+            {
+                return Reject(site, terminal, invalid.Code, invalid.Message) with { RejectedProfiles = rejected.ToImmutable() };
+            }
+            catch (ScalarValidationException invalid)
+            {
+                return Reject(site, invalid.Origin, "ORMPC008", invalid.Message);
+            }
         }
     }
 
@@ -168,7 +178,7 @@ internal static class FluentFrontend
         var position = origin.Syntax.SyntaxTree.GetLineSpan(span).Span;
         var range = new SourceRange(site.SourceLogicalPath, span.Start, span.Length,
             position.Start.Line + 1, position.Start.Character + 1, position.End.Line + 1, position.End.Character + 1);
-        var severity = site.Policy == SqlPrecompilePolicy.Require || code is "ORMPC006" or "ORMPC008" or "ORMPC026"
+        var severity = site.Policy == SqlPrecompilePolicy.Require || code is "ORMPC006" or "ORMPC008" or "ORMPC009" or "ORMPC026"
             ? ProtocolSeverity.Error : ProtocolSeverity.Info;
         string? id = origin is IInvocationOperation call ?
             KnownMethodMatcher.Definition(call.TargetMethod).GetDocumentationCommentId() : null;

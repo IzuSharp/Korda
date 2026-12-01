@@ -17,10 +17,10 @@ internal static class SessionLocalProof
         profileIdentifier = null;
         if (Declaration(session.Local) is not { } sessionDeclaration ||
             model.GetOperation(sessionDeclaration.Initializer!.Value) is not IInvocationOperation create ||
-            !SessionConstruction.IsSessionFactory(create, execution) ||
+            !SessionProfileFacts.IsSessionFactory(create, execution) ||
             create.Arguments.Single(a => a.Parameter?.Name == "profile").Value is not ILocalReferenceOperation profile ||
             Declaration(profile.Local) is not { } profileDeclaration ||
-            !Analysis.ProviderProfileFactory.IsTrusted(model.GetOperation(profileDeclaration.Initializer!.Value))) return false;
+            !ProviderProfileFactory.IsTrusted(model.GetOperation(profileDeclaration.Initializer!.Value))) return false;
 
         var sessionStatement = (LocalDeclarationStatementSyntax)sessionDeclaration.Parent!.Parent!;
         var profileStatement = (LocalDeclarationStatementSyntax)profileDeclaration.Parent!.Parent!;

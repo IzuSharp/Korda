@@ -76,18 +76,30 @@ internal static class ScalarValueCases
             ("Replace", 2, Sql.Select(Sql.Replace(Sql.Value("abracadabra"), Sql.Value("a")))),
             ("Replace", 3, Sql.Select(Sql.Replace(Sql.Value("aa-bb"), Sql.Value("a"), Sql.Value("λ"))))
         ];
+        var calls = rows.SelectMany(row => Enumerable.Range(0, 1 << row.Arity).Select(mask => (row, mask))).ToArray();
         var source = "using Korda.Orm; using Korda.Orm.Execution; class Functions {" + string.Join("\n",
-            rows.Select((r, i) => $"string Q{i}(string value, OrmSession s) => Sql.Select(Sql.{r.Name}(" +
-                string.Join(", ", Enumerable.Repeat("Sql.Value(value)", r.Arity)) + ")).First(s);")) + "}";
+            calls.Select((c, i) => $"string Q{i}(string value, OrmSession s) => Sql.Select(Sql.{c.row.Name}(" +
+                string.Join(", ", Enumerable.Range(0, c.row.Arity).Select(p => (c.mask & (1 << p)) == 0 ?
+                    "Sql.Value(value)" : "value")) + ")).First(s);")) + "}";
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: "TextFunctions.cs");
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != rows.Length) throw new InvalidOperationException("Missing text function site.");
-        foreach (var (site, row) in sites.Zip(rows))
+        if (sites.Length != calls.Length) throw new InvalidOperationException("Missing text function site.");
+        foreach (var (site, (row, mask)) in sites.Zip(calls))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message);
+            var group = plan.EvaluationGroups.Single(g => g.ParentGroupId == null);
+            var raw = Enumerable.Range(0, row.Arity).Where(p => (mask & (1 << p)) != 0).ToArray();
+            if (!group.PostInputStepOrdinals.Select(step => plan.Captures.Single(c => c.EvaluationStepOrdinal == step).ParameterOrdinal)
+                    .SequenceEqual(raw) ||
+                !group.Result.Slots.Select(slot => slot.ResultOrdinal).SequenceEqual(Enumerable.Range(0, raw.Length)))
+                throw new InvalidOperationException($"Incorrect body snapshots for {row.Name}/{mask}.");
+            foreach (var layout in plan.BindingBoundaries.Single().Layouts.Values)
+                foreach (var occurrence in layout.OccurrenceTokenMap)
+                    if (occurrence.ResultTokenOrdinal != plan.Captures[occurrence.SourceId].ResultOrdinal)
+                        throw new InvalidOperationException("The renderer occurrence lost its capture's group result ordinal.");
             foreach (var profile in profiles)
             {
                 var expected = SqlRenderer.Render(row.Query, profile.Profile);
