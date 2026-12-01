@@ -106,7 +106,7 @@ def recipes():
             add(
                 "postgres.driver",
                 resources,
-                py("Providers/PostgreSql/check.py", "--mode", "native", *connection),
+                py("Providers/PostgreSql/check.py", "--mode", "native", "--extensions", *connection),
             )
         if family in {"mysql", "mariadb"}:
             add(
