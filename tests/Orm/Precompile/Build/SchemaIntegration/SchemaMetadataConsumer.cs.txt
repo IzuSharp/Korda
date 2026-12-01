@@ -1,0 +1,31 @@
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using Korda.Orm;
+using Korda.Orm.Schema;
+
+var model = SchemaSnapshotCodec.Read(File.ReadAllBytes(args.Single())).Snapshot!;
+var bytes = SchemaSnapshotCodec.Write(model);
+var hash = Convert.ToHexStringLower(SHA256.HashData(bytes));
+var attributes = typeof(Example.Archive.Rows.Archive).Assembly.GetCustomAttributes<CompiledSchemaAttribute>()
+    .OrderBy(a => a.ChunkIndex).ToArray();
+if (attributes.Length != 2) throw new Exception("Expected one two-chunk schema attribute group.");
+var utf8 = new UTF8Encoding(false, true);
+for (int i = 0; i < attributes.Length; i++)
+{
+    var chunk = attributes[i];
+    if (chunk.SchemaId != "korda-schema-v1:Example.Archive" || chunk.CanonicalHash != hash ||
+        chunk.ChunkIndex != i || chunk.ChunkCount != 2 || chunk.CanonicalJsonChunk.Length > 16_384)
+        throw new Exception("Wrong schema group, hash, order or size.");
+    _ = utf8.GetByteCount(chunk.CanonicalJsonChunk);
+}
+var first = attributes[0].CanonicalJsonChunk;
+var second = attributes[1].CanonicalJsonChunk;
+if (first.Length != 16_384 || !first.EndsWith(@"\uD83D", StringComparison.OrdinalIgnoreCase) ||
+    !second.StartsWith(@"\uDE00", StringComparison.OrdinalIgnoreCase))
+    throw new Exception("The supplementary Unicode escape must cross the real metadata boundary.");
+var recovered = utf8.GetBytes(first + second);
+if (!bytes.SequenceEqual(recovered) ||
+    !SchemaSnapshotCodec.Read(recovered).Snapshot!.Profile.Settings.Single().Value.EndsWith("😀tail", StringComparison.Ordinal))
+    throw new Exception("Assembly metadata did not preserve the exact canonical UTF-8 payload.");
+Console.WriteLine(hash);
