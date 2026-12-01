@@ -15167,7 +15167,7 @@ public static partial class SqlRows
 internal static class RowValueType<T>
 {
     internal static Field<T> Capture(T value) => ExpressionOperand.Capture(value, Type());
-    private static SqlType<T> Type()
+    internal static SqlType<T> Type()
     {
         if (typeof(T) == typeof(short)) return (SqlType<T>)(object)SqlTypes.Int16;
         if (typeof(T) == typeof(short?)) return (SqlType<T>)(object)SqlTypes.NullableInt16;
