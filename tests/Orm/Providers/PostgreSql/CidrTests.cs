@@ -56,6 +56,13 @@ internal static partial class Program
         Check(services.BindReader<IPNetwork?>(cidr.Type.AsNullable().Descriptor, cidr.CodecId)(rows, 2) == null);
         var int4 = AdvancedTypeCatalog.Int4Range;
         var int8 = AdvancedTypeCatalog.Int8Range;
+        Check(services.BindRawDynamicReader(rows, 3)(rows, 3) is DynamicCell<SqlRange<int>?> { Value: { IsEmpty: true } });
+        try
+        {
+            services.BindRawReader<SqlRange<long>>(rows, 3, new(0, "wrong", typeof(SqlRange<long>), false));
+            throw new Exception("The int4range wire type was accepted as int8range.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-MAP-002") { }
         Check(services.BindReader<SqlRange<int>>(int4.Type.Descriptor, int4.CodecId)(rows, 3).IsEmpty);
         var range = services.BindReader<SqlRange<long>>(int8.Type.Descriptor, int8.CodecId)(rows, 4);
         Check(range.Lower.IsInfinite && range.Upper.IsInfinite);

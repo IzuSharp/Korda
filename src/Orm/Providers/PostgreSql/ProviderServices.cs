@@ -87,6 +87,8 @@ public sealed class PostgreSqlServices : ProviderServices
             type = new(EnumId(wire), typeof(T), member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull, new());
         else if (ExtensionType(wire) is { } extension)
             type = extension with { Nullability = member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull };
+        else if (IntegerRangeType(wire, member.IsNullable) is { } range)
+            type = range;
         else if (wire.Namespace == "pg_catalog" && wire.InternalName == "tid")
             type = member.IsNullable ? SqlTypes.NullableTupleId.Descriptor : SqlTypes.TupleId.Descriptor;
         else if (wire.Namespace == "pg_catalog" && wire.InternalName == "inet")
@@ -128,6 +130,7 @@ public sealed class PostgreSqlServices : ProviderServices
         }
         if (ExtensionType(pg) is { } extension)
             return BindDynamicReader(extension with { Nullability = SqlNullability.Nullable });
+        if (IntegerRangeType(pg, nullable: true) is { } range) return BindDynamicReader(range);
         if (pg.Namespace != "pg_catalog") throw ProviderCodecCatalog.MissingRead();
         return BindDynamicReader(pg.InternalName switch
         {
@@ -152,6 +155,14 @@ public sealed class PostgreSqlServices : ProviderServices
             _ => throw ProviderCodecCatalog.MissingRead()
         });
     }
+    private static SqlTypeDescriptor? IntegerRangeType(Npgsql.PostgresTypes.PostgresType wire, bool nullable) =>
+        wire is Npgsql.PostgresTypes.PostgresRangeType { Namespace: "pg_catalog" } ? wire.InternalName switch
+        {
+            "int4range" => nullable ? AdvancedTypeCatalog.Int4Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int4Range.Type.Descriptor,
+            "int8range" => nullable ? AdvancedTypeCatalog.Int8Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int8Range.Type.Descriptor,
+            _ => null
+        } : null;
+
     private static SqlTypeId EnumId(Npgsql.PostgresTypes.PostgresType wire) =>
         SqlSemanticBuilder.QualifiedTypeId("pg.enum", Sql.Name(wire.Namespace, wire.InternalName));
 
