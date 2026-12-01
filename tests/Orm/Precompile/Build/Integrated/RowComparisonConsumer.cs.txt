@@ -225,7 +225,7 @@ internal static class RowComparisonConsumer
                 if (!postgresTables || position != 1) throw new Exception("JSONB table ordinality changed.");
             }
             catch (KordaOrmException e) when (!postgresTables && e.Code == "KORM-DIALECT-001" &&
-                e.Operation == (sqliteTables ? "json-table.sqlite" : "json-table.jsonb")) { }
+                e.Operation == (sqliteTables ? "Sqlite.Type" : "json-table.jsonb")) { }
             try
             {
                 var value = original ? OriginalRows.XmlTableValue(session) : CompiledRows.XmlTableValue(session);
