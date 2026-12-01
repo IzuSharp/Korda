@@ -14,8 +14,7 @@ internal static class SchemaReturningCompiler
         ImmutableArray<CompiledSchemaModel> schemas, out string reason)
     {
         reason = "ORMPC003";
-        if (call.Arguments.Length != 2 || binding.ReceiverOperations.IsEmpty ||
-            call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value is not IPropertyReferenceOperation field) return null;
+        if (binding.ReceiverOperations.IsEmpty || call.Arguments.Length != call.TargetMethod.Arity + 1) return null;
         var root = call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
         CastExpressionSyntax? cast = null;
         if (root is IConversionOperation { Conversion.IsReference: true, Type.Name: "Mutation" } conversion)
@@ -26,10 +25,12 @@ internal static class SchemaReturningCompiler
         }
         if (root is IInvocationOperation application && FluentFrontend.IsApplicationOperation(model, application)) return null;
         var command = SchemaCommandCompiler.Prove(root, matcher, schemas, out reason);
-        if (command == null || command.Comparison is not null || SchemaTableCompiler.Resolve(command.Table, schemas) is not { } relation ||
-            SchemaTableCompiler.ResolveColumn(relation, command.Table, field) is not { Column.Nullable: false } column) return null;
+        if (command == null || command.Comparison is not null || SchemaTableCompiler.Resolve(command.Table, schemas) is not { } relation)
+            return null;
+        var fields = SchemaTableCompiler.ResolveFields(call, 1, command.Table, relation);
+        if (fields.IsEmpty || fields.Any(f => f.Column.Column.Nullable)) return null;
         if (binding.ReplayRecipeId != "Korda.Orm.DmlOperations.ReturningResult") { reason = "ORMPC012"; return null; }
-        return new(call, binding, command, field, column, cast);
+        return new(call, binding, command, fields, cast);
     }
 
     internal static CompiledSitePlan? Compile(SemanticModel model, QuerySite site, IInvocationOperation terminal, MethodBinding endpoint,
@@ -37,9 +38,8 @@ internal static class SchemaReturningCompiler
         CancellationToken token)
     {
         var command = proof.Command;
-        var table = SchemaTableCompiler.Declare(command.Relation, proof.Column, out var column);
-        if (table == null || column is not IFieldPayload { Node: ColumnNode node } ||
-            ScalarValueType.Find(result.RowType.SpecialType)?.Descriptor.ClrIdentity != node.Type.ClrIdentity) return null;
+        if (SchemaTableCompiler.Project(command.Relation, proof.Fields, proof.Call.TargetMethod.TypeArguments) is not { } projection) return null;
+        var (table, items, shape) = projection;
         DmlNode mutation = command.PredicateRecipe switch
         {
             null when command.Assignment is { } assignment => SchemaUpdateCompiler.Apply(table.Node, assignment),
@@ -49,9 +49,8 @@ internal static class SchemaReturningCompiler
         };
         string kind = mutation switch { InsertNode => "insert", UpdateNode => "update", DeleteNode => "delete", _ => throw new InvalidOperationException("Unexpected mutation kind.") };
         var operation = proof.Binding.ReceiverOperations.Single(o => o.ReceiverKind == kind);
-        var projection = SqlSemanticBuilder.ProjectColumn(node, node.Type, 0, ordinalAliases: false);
-        var shape = ResultShape.Flat([projection]);
-        var returning = SqlSemanticBuilder.Returning(mutation, [new ProjectionItem(node, projection.Alias, node.Type)]);
+        var returning = SqlSemanticBuilder.Returning(mutation, items);
+        var part = new CompiledStatement(returning, shape);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
@@ -61,7 +60,7 @@ internal static class SchemaReturningCompiler
             foreach (var input in proof.Call.Arguments)
             {
                 if (input.Parameter!.Ordinal == 0) SchemaCommandCompiler.Evaluate(command, planner);
-                else planner.SchemaBarrier(proof.Field);
+                else planner.SchemaBarrier(proof.Fields[input.Parameter.Ordinal - 1].Getter);
             }
         }
         var steps = planner.Steps;
@@ -94,20 +93,8 @@ internal static class SchemaReturningCompiler
             var cell = rules.DescribeCapabilities(profile).Require(operation.OperationId, operation.AvailabilityId);
             if (cell.State is SqlCapabilityState.Unsupported or SqlCapabilityState.Unimplemented)
                 throw new KordaOrmException("KORM-DIALECT-001", cell.ReasonId ?? operation.OperationId, $"Unavailable {operation.OperationId} for {profile.Family}.") { Profile = profile };
-            return column switch
-            {
-                Field<int> value => RenderRow(value), Field<long> value => RenderRow(value),
-                Field<bool> value => RenderRow(value), Field<string> value => RenderRow(value),
-                Field<double> value => RenderRow(value), Field<decimal> value => RenderRow(value),
-                _ => throw new InvalidOperationException("Unknown RETURNING scalar.")
-            };
-
-            RenderedPlan RenderRow<T>(Field<T> value)
-            {
-                var part = new ReturningMutation<T>(returning, ParameterValues.Empty, new Projection<T>(shape, [value]));
-                var t = SqlRenderer.Render(part, profile);
-                return new(t.Id, t.Sql, profile, t.Parameters, t.ListParameters, t.Result) { AppliedRuleIds = t.AppliedRuleIds };
-            }
+            var t = SqlRenderer.Compile(part, profile, null);
+            return new(t.Id, t.Sql, profile, t.Parameters, t.Lists, t.Result) { AppliedRuleIds = t.AppliedRules };
         }
     }
 }
