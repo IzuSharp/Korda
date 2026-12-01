@@ -80,6 +80,14 @@ internal static class BooleanPredicateCases
             Sql.Value("{}", SqlTypes.Text).IsNotJson().WithIsJsonField(Sql.Value("bad", SqlTypes.Text))));
         cases.Add(("Sql.Value(\"[1]\",SqlTypes.Text).IsNotJson().GetIsJsonField().AsField(SqlTypes.Text).IsJson()",
             Sql.Value("[1]", SqlTypes.Text).IsNotJson().GetIsJsonField().AsField(SqlTypes.Text).IsJson()));
+        cases.Add(("Sql.Literal(Sql.Json(null).JsonData(),SqlTypes.Text).IsJson()",
+            Sql.Literal(Sql.Json(null).JsonData(), SqlTypes.Text).IsJson()));
+        cases.Add(("Sql.Literal(Sql.Jsonb(\" [ 1, 2 ] \").JsonData(),SqlTypes.Text).IsJson()",
+            Sql.Literal(Sql.Jsonb(" [ 1, 2 ] ").JsonData(), SqlTypes.Text).IsJson()));
+        cases.Add(("Sql.Literal(Sql.JsonOrNull(\"{}\")!.Value.JsonData(),SqlTypes.Text).IsNotJson()",
+            Sql.Literal(Sql.JsonOrNull("{}")!.Value.JsonData(), SqlTypes.Text).IsNotJson()));
+        cases.Add(("Sql.Literal(Sql.JsonbOrNull(\"null\")!.Value.JsonData(),SqlTypes.Text).IsNotJson()",
+            Sql.Literal(Sql.JsonbOrNull("null")!.Value.JsonData(), SqlTypes.Text).IsNotJson()));
         foreach (ConditionOperator op in Enum.GetValues<ConditionOperator>())
             cases.Add(($"ConditionOperator.{op}.Identity()", op.Identity()));
         cases.Add(("Sql.Condition(Sql.Condition(Sql.Value(true)).GetBooleanField().AsField(SqlTypes.Boolean))",
@@ -156,6 +164,9 @@ internal static class BooleanPredicateCases
             object WrongJsonOperand(OrmSession s) => Sql.Select(Sql.Field(Sql.One().IsJson())).First(s);
             object WrongJsonGetter(OrmSession s) => Sql.Select(Sql.True().GetIsJsonField().AsField(SqlTypes.Text)).First(s);
             object WrongJsonRebuild(OrmSession s) => Sql.Select(Sql.Field(Sql.True().WithIsJsonField(Sql.Value("[]")))).First(s);
+            object RuntimeJson(OrmSession s, string text) => Sql.Select(Sql.Literal(Sql.Json(text).JsonData())).First(s);
+            object MalformedJson(OrmSession s) => Sql.Select(Sql.Literal(Sql.Json("{").JsonData())).First(s);
+            object NullUnwrap(OrmSession s) => Sql.Select(Sql.Literal(Sql.JsonbOrNull(null)!.Value.JsonData())).First(s);
             object OpaqueRowCells(OrmSession s, IField[] fields) => Sql.Select(Sql.Field(Sql.Exists(Sql.Select(Sql.RowField(Sql.Row(fields)))))).First(s);
             """;
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" + string.Join("\n", methods) + dynamicSites + "}",
@@ -167,9 +178,9 @@ internal static class BooleanPredicateCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Skip(cases.Count).Select(result => result.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC012", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC008", "ORMPC008", "ORMPC004"]))
+        if (!sites.Skip(cases.Count).Select(result => result.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC003", "ORMPC003", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC004", "ORMPC012", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004"]))
             throw new InvalidOperationException("Dynamic condition arrays and unproved connectives must retain their own diagnostics.");
-        if (sites.Length != cases.Count + 26) throw new InvalidOperationException("Boolean projection sites changed.");
+        if (sites.Length != cases.Count + 29) throw new InvalidOperationException("Boolean projection sites changed.");
         foreach (var (site, expected) in sites.Zip(cases))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(expected.Source + ": " + site.Diagnostic?.Message);
