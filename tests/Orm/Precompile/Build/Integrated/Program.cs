@@ -129,7 +129,7 @@ internal static class Program
             if (conditional != (limit == 32766 ? 2 : 0) || string.Join(',', Events) != "selector,profile")
                 throw new Exception("The conditional projection selected the wrong template or evaluated the selector twice.");
             Events.Clear();
-            int position = Sql.Select(Sql.Position(search: Read("B", "search"), source: Sql.Upper(Read("ab", "source"))))
+            int position = Sql.Select(Sql.Position(search: Read("b", "search"), source: Sql.Lower(Read("AB", "source"))))
                 .Where(Sql.CharLength(Sql.Literal("ace")).Eq(Sql.Literal(3)))
                 .First(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
             if (position != 2 || string.Join(',', Events) != "search,source,profile")
