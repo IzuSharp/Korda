@@ -58,12 +58,25 @@ internal static class Program
     private static Reading ReadDto(OrmSession session) =>
         Sql.Select(Sql.Project<Reading>(Sql.One().As("Value"))).First(session);
 
+    private static string FaultProbe(SqliteConnection db, SqliteServices services) =>
+        Sql.Select(Sql.Upper(Sql.Value("abc"))).First(OrmSession.Borrow(db, SqliteProfile.Create(), services));
+
     public static void Main(string[] args)
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected a native executable.");
         bool enabled = args[0] is "Auto" or "Require";
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
+        var probeServices = new SqliteServices(SqliteProfile.Create(), SqliteServices.DefaultCodecs);
+        try
+        {
+            string value = FaultProbe(connection, probeServices);
+            if (!enabled || value != "ABC") throw new Exception($"{args[0]} unexpectedly returned '{value}' from the fault probe.");
+        }
+        catch (NotSupportedException) when (!enabled)
+        {
+            // The Off binary executes the specific Fluent method removed by the linker.
+        }
         foreach (int limit in new[] { 32766, 41 })
         {
             var profile = SqliteProfile.Create(limit);
