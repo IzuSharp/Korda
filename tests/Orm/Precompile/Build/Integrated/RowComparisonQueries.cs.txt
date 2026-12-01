@@ -236,6 +236,18 @@ internal static class CompiledRows
     internal static int ScalarRawOperator(Func<string?> read, Func<OrmSession> open) =>
         Sql.Select(Sql.One()).Where(Sql.Literal("oak").CompareWith(SqlComparator.IsDistinctFrom, read()!)).FirstOrDefault(open());
 
+    internal static int CapturedJsonTable(Func<JsonText> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).From(Sql.JsonTable(path: "$[*]", input: read())
+            .As("objects", Sql.ForOrdinality("pos"))).Single(open());
+
+    internal static int CapturedBinaryTable(Func<JsonbText> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).From(Sql.JsonbTable(read(), "$[*]")
+            .As("objects", Sql.ForOrdinality("pos"))).Single(open());
+
+    internal static int CapturedXmlTable(Func<SqlXml> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).From(Sql.XmlTable("/root/r").PassingByValue(type: SqlXml.Type, input: read())
+            .As("items", Sql.ForOrdinality("pos"))).Single(open());
+
     internal static int? DocumentTableValue(OrmSession session)
     {
         var rows = Sql.JsonTable(Sql.JsonArray(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.Literal(29)))), "$[*]")

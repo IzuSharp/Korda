@@ -36,7 +36,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
     internal IArgumentOperation? Declaration => Method.ResultRuleId switch
     {
         "array.captured" or "comparison.captured" => Arguments.Single(a => a.Parameter!.Ordinal == 0),
-        "document.captured-change" or "document.captured-constructor" => ValueDeclaration(Call, Method),
+        "document.table-input" or "document.captured-change" or "document.captured-constructor" => ValueDeclaration(Call, Method),
         _ => null
     };
 }

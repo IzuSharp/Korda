@@ -12,7 +12,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
     internal IInvocationOperation? CapturedCall { get; init; }
     internal ImmutableArray<StructuralInputSlot> CapturedSlots { get; private set; }
 
-    internal static IField ParameterField<T>(SqlType<T> type, int ordinal) =>
+    internal static Field<T> ParameterField<T>(SqlType<T> type, int ordinal) =>
         new Field<T>(type, SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1), type.Descriptor), ParameterValues.Empty);
 
     internal List<ILocalReferenceOperation> TableReads { get; } = [];

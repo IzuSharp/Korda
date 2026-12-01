@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -75,6 +76,44 @@ internal sealed partial class StructuralSqlOperand
         public object Run<T>(SqlType<T> type) => Table.Column(Name, type);
     }
 
+    private object ReadDocumentTableInput(IInvocationOperation call, MethodBinding binding)
+    {
+        if (!ReferenceEquals(call, CapturedCall) || binding.ReplayRecipeId != binding.SemanticRecipeId ||
+            binding.ReplayRecipeId != call.TargetMethod.ContainingType.ToDisplayString() + "." + call.TargetMethod.Name)
+            throw UnknownDocumentColumn(call);
+        var arguments = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        var raw = arguments[0];
+        var option = Read(arguments[1].Value, arguments[1].Parameter!.Type);
+        (DocumentSource Source, SqlTypeDescriptor Descriptor, StructuralInputType Type) value;
+        if (call.Instance is null && option is string path)
+        {
+            value = call.TargetMethod.Name switch
+            {
+                nameof(Sql.JsonTable) => (new(Sql.JsonTable(ParameterField(Sql.JsonType, 0), path), false), Sql.JsonType.Descriptor, StructuralInputType.Json),
+                nameof(Sql.JsonbTable) => (new(Sql.JsonbTable(ParameterField(Sql.JsonbType, 0), path), false), Sql.JsonbType.Descriptor, StructuralInputType.Jsonb),
+                _ => throw UnknownDocumentColumn(call)
+            };
+        }
+        else if (call.Instance is { } instance && Read(instance, instance.Type!) is XmlTablePath xml &&
+            option is SqlTypeDescriptor type && type == SqlXml.Type.Descriptor && IsXmlType(raw.Parameter!.Type, typeof(SqlXml)))
+        {
+            var document = ParameterField(SqlXml.Type, 0);
+            var source = call.TargetMethod.Name switch
+            {
+                nameof(XmlTablePath.Passing) => xml.Passing(document),
+                nameof(XmlTablePath.PassingByValue) => xml.PassingByValue(document),
+                nameof(XmlTablePath.PassingByRef) => xml.PassingByRef(document),
+                _ => throw UnknownDocumentColumn(call)
+            };
+            value = (new(source, true), type, StructuralInputType.DeclaredType);
+        }
+        else throw UnknownDocumentColumn(call);
+        CapturedSlots = [new(0, raw, value.Descriptor, value.Type)];
+        IncludesStructuralQuery = true;
+        recipes.Add(binding.ReplayRecipeId);
+        return value.Source;
+    }
+
     private bool? documentTableXml;
 
     private bool TryReadDocumentTable(IOperation source, out object? result)
@@ -85,6 +124,11 @@ internal sealed partial class StructuralSqlOperand
             local.Local.Type.ContainingAssembly.Identity.GetDisplayName() == typeof(DocumentTable).Assembly.FullName)
         {
             result = RetainedDocument(local);
+            return true;
+        }
+        if (source is IInvocationOperation captured && matcher.Match(captured.TargetMethod).Binding is { ResultRuleId: "document.table-input" } inputBinding)
+        {
+            result = ReadDocumentTableInput(captured, inputBinding);
             return true;
         }
         if (source is not IInvocationOperation call ||

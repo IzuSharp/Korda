@@ -17,7 +17,7 @@ internal static class StructuralInputPlanner
         if (calls.Length != 1) return null;
         var call = calls[0];
         if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
-            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "comparison.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
+            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "document.table-input" or "comparison.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
         var reader = new StructuralSqlOperand(matcher, recipes) { CapturedCall = call };
@@ -25,9 +25,14 @@ internal static class StructuralInputPlanner
         {
             if (reader.Read(root, root.Type!) is not Query<object> query || !reader.IncludesStructuralQuery ||
                 reader.TableReads.Count != 0 || reader.CapturedSlots.IsDefault || !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
-            // NextVals allocates its generated series after the raw size has been evaluated.
-            // Other relation allocations in the surrounding expression can interleave with captures.
-            if (ids.Used != 0 && (binding.ResultRuleId != "sequence.captured-size" || !ReferenceEquals(root, call))) return null;
+            if (binding.ResultRuleId == "document.table-input")
+            {
+                // As allocates the row source after its document has been evaluated and captured.
+                // No other allocation may cross this capture boundary.
+                if (ids.Used != 1 || call.Parent is not IInvocationOperation alias ||
+                    matcher.Match(alias.TargetMethod).Binding?.ReplayRecipeId != "Korda.Orm.DocumentTableSource.As") return null;
+            }
+            else if (ids.Used != 0 && (binding.ResultRuleId != "sequence.captured-size" || !ReferenceEquals(root, call))) return null;
             foreach (var slot in reader.CapturedSlots)
                 if (ClrIdentityBuilder.FromSymbol(slot.Carrier, model.Compilation) != slot.Descriptor.ClrIdentity)
                     return null;

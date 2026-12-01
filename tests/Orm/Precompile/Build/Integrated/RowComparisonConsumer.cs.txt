@@ -270,6 +270,46 @@ internal static class RowComparisonConsumer
                 if (!postgresTables || value != 53) throw new Exception("XMLTABLE lost its typed attribute path.");
             }
             catch (KordaOrmException e) when (!postgresTables && e.Code == "KORM-DIALECT-001" && e.Operation == "xml-table.profile") { }
+            var tableTrace = new List<string>();
+            JsonText ReadDocument() { tableTrace.Add("json"); return JsonText.Parse("[29]"); }
+            JsonbText ReadBinary() { tableTrace.Add("jsonb"); return JsonbText.Parse("[31]"); }
+            SqlXml ReadXml() { tableTrace.Add("xml"); return SqlXml.ValueOf("<root><r/></root>"); }
+            OrmSession OpenTable() { tableTrace.Add("session"); return session; }
+            foreach (string carrier in new[] { "json", "jsonb", "xml" })
+            {
+                tableTrace.Clear();
+                long startTable = Table.Define(Sql.Name("before_doc")).Id.Value;
+                try
+                {
+                    int observed = carrier switch
+                    {
+                        "json" => original ? OriginalRows.CapturedJsonTable(ReadDocument, OpenTable) : CompiledRows.CapturedJsonTable(ReadDocument, OpenTable),
+                        "jsonb" => original ? OriginalRows.CapturedBinaryTable(ReadBinary, OpenTable) : CompiledRows.CapturedBinaryTable(ReadBinary, OpenTable),
+                        _ => original ? OriginalRows.CapturedXmlTable(ReadXml, OpenTable) : CompiledRows.CapturedXmlTable(ReadXml, OpenTable)
+                    };
+                    if (sqliteTables || carrier != "json" && !postgresTables || observed != 1)
+                        throw new Exception("The document source returned an incorrect row.");
+                }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && carrier switch
+                {
+                    "json" => sqliteTables && e.Operation == "json-table.sqlite",
+                    "jsonb" => !postgresTables && e.Operation == (sqliteTables ? "Sqlite.Type" : "json-table.jsonb"),
+                    _ => !postgresTables && e.Operation == "xml-table.profile"
+                }) { }
+                if (!tableTrace.SequenceEqual([carrier, "session"]) || Table.Define(Sql.Name("after_doc")).Id.Value != startTable + 2)
+                    throw new Exception("The document source changed evaluation order, capture count or relation identity.");
+            }
+            tableTrace.Clear();
+            long startThrowing = Table.Define(Sql.Name("before_throw")).Id.Value;
+            JsonText ThrowingDocument() { tableTrace.Add("throw"); throw new ArithmeticException("document"); }
+            try
+            {
+                _ = original ? OriginalRows.CapturedJsonTable(ThrowingDocument, OpenTable) : CompiledRows.CapturedJsonTable(ThrowingDocument, OpenTable);
+                throw new Exception("A throwing document source was lost.");
+            }
+            catch (ArithmeticException e) when (e.Message == "document") { }
+            if (!tableTrace.SequenceEqual(["throw"]) || Table.Define(Sql.Name("after_throw")).Id.Value != startThrowing + 1)
+                throw new Exception("A failed capture accessed a session or allocated its table.");
             int stagedRange = original ? OriginalRows.ScalarStagedRange(session) : CompiledRows.ScalarStagedRange(session);
             bool? unknownRange = original ? OriginalRows.ScalarUnknownRange(session) : CompiledRows.ScalarUnknownRange(session);
             int quantified = original ? OriginalRows.ScalarQuantifiedComparison(session) : CompiledRows.ScalarQuantifiedComparison(session);
