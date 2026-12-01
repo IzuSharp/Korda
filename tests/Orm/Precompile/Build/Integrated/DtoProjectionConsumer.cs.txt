@@ -72,6 +72,7 @@ internal static class Program
             after = Sql.Param("after", SqlTypes.Int32).Id.Value;
             if (after - before != (limit == 32766 ? 1 : 7)) throw new Exception("Unexpected DTO dispatch route.");
             MixedIntegerProjection.Check(session, limit == 32766);
+            MembershipConsumer.Verify(session, limit == 32766);
             session.DisposeAsync().GetAwaiter().GetResult();
             fail = true;
             Events.Clear();

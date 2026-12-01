@@ -37,6 +37,11 @@ def verify(root, config, version, env, run):
     (app / "OrdinaryTemporalQueries.cs").write_text(temporal.replace("internal static class CompiledTemporalQueries",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary temporal control.")]\ninternal static class OrdinaryTemporalQueries'))
     (app / "RequireByDefault.cs").write_text("[assembly: Korda.Orm.SqlPrecompile(Korda.Orm.SqlPrecompilePolicy.Require)]")
+    shutil.copyfile(Path(__file__).with_name("MembershipConsumer.cs.txt"), app / "MembershipConsumer.cs")
+    membership = Path(__file__).with_name("MembershipQueries.cs.txt").read_text()
+    (app / "CompiledMembershipQueries.cs").write_text(membership)
+    (app / "OrdinaryMembershipQueries.cs").write_text(membership.replace("internal static class CompiledMembershipQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary membership control.")]\ninternal static class OrdinaryMembershipQueries'))
     project = app / "App.csproj"
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType>
@@ -63,6 +68,12 @@ def verify_published(app, env):
     assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    membership = [s for s in sites if s["source"]["logicalPath"] == "CompiledMembershipQueries.cs"]
+    assert len(membership) == 6 and all(len(s["templates"]) == 1 for s in membership)
+    assert sum("atom.a05.and.upper" in s["bindingIds"] for s in membership) == 1
+    assert sum("atom.a05.in" in s["bindingIds"] for s in membership) == 2
+    assert sum("atom.a05.notIn" in s["bindingIds"] for s in membership) == 3
+    sites = [s for s in sites if s not in membership]
     temporal = [s for s in sites if s["source"]["logicalPath"].endswith("CompiledTemporalQueries.cs")]
     assert len(temporal) == 21 and all(len(s["templates"]) == 1 for s in temporal)
     assert sum("temporal.extract" in s["bindingIds"] for s in temporal) == 9

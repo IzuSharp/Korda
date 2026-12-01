@@ -89,7 +89,7 @@ internal static partial class StaticTemplateEmitter
     internal static string Flat(RenderedPlan template, string profileField, string resultType, string? singleColumnType, PostgresDeclarationRecipe? declaredEnum = null)
     {
         if (template.Result is not { } result || result.Columns.IsEmpty || result.Columns.Length != result.Members.Length ||
-            singleColumnType is not null && result.Columns.Length != 1 || !template.ListParameters.IsEmpty ||
+            singleColumnType is not null && result.Columns.Length != 1 ||
             template.TemplateId.Value is not { Length: 64 } id || id.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')))
             throw RewriteVerifier.Invalid("Inconsistent flat template metadata.");
 
@@ -117,7 +117,9 @@ internal static partial class StaticTemplateEmitter
     private static string QueryTemplate(RenderedPlan template, string profileField, string resultType, string shape, PostgresDeclarationRecipe? declaredEnum = null)
     {
         string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
+        string lists = string.Join(", ", template.ListParameters.Select(s => FormattableString.Invariant(
+            $"new {Orm}ListParameterShape(new {Orm}SlotId({s.Slot.Value}L), {Descriptor(s.ElementType, null, declaredEnum)}, {s.Count})")));
         return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(template.TemplateId.Value)}), {Literal(template.Sql)}, " +
-            $"{profileField}, [{Parameters(template, declaredEnum)}], [], {shape}, \"0.4.0\", [{rules}])";
+            $"{profileField}, [{Parameters(template, declaredEnum)}], [{lists}], {shape}, \"0.4.0\", [{rules}])";
     }
 }

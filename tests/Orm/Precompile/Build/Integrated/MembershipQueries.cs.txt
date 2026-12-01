@@ -1,0 +1,24 @@
+using System.Collections.Immutable;
+using Korda.Orm;
+using Korda.Orm.Compilation;
+using Korda.Orm.Execution;
+
+internal static class CompiledMembershipQueries
+{
+    internal static bool? Raw(Func<int> first, Func<int> second, Func<OrmSession> session) =>
+        Sql.Select(Sql.Field(Sql.One().In((IEnumerable<int>)[first(), second()]))).First(session());
+
+    internal static bool? Nullable(int? x, OrmSession session) =>
+        Sql.Select(Sql.Field(Sql.Literal((int?)2).NotIn(new int?[] { x, null }))).First(session);
+
+    internal static bool? Empty(OrmSession session) => Sql.Select(Sql.Field(Sql.One().NotIn(new int[0]))).First(session);
+
+    internal static bool? Frozen(Func<CapturedParameter<int>> first, Func<CapturedParameter<int>> second, Func<OrmSession> session) =>
+        Sql.Select(Sql.Field(CompiledSqlValues.In(Sql.One(), [first(), second()]))).First(session());
+
+    internal static bool? FrozenEmpty(OrmSession session) =>
+        Sql.Select(Sql.Field(CompiledSqlValues.NotIn(Sql.Two(), ImmutableArray<CapturedParameter<int>>.Empty))).First(session);
+
+    internal static bool? Staged(Func<int> bound, Func<OrmSession> session) =>
+        Sql.Select(Sql.Field(Sql.Two().Between(Sql.One()).And(bound()))).First(session());
+}
