@@ -470,6 +470,28 @@ internal static class CompiledRows
         var table = Table.Define(Sql.Name("orm_aggregate_set"));
         return Sql.Select(Sql.BitOrAgg(Sql.Literal((short)-3))).From(table).Where(Sql.False()).Single(session);
     }
+
+    internal static int? FilteredMinimum(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Min(table.Column("n", SqlTypes.Int32))
+            .WithFilterWhere(table.Column("n", SqlTypes.Int32).Gt(Sql.One()))).From(table).Single(session);
+    }
+
+    internal static int ModelOrderKey(OrmSession session) =>
+        Sql.Select(Sql.MaxBy(Sql.One(), Sql.Two()).WithAggregateBy(Sql.Literal(17)).GetAggregateBy()!.AsField(SqlTypes.Int32)).Single(session);
+
+    internal static int ReplacedBitOperand(OrmSession session) =>
+        Sql.Select(Sql.BitOrAgg(Sql.One()).WithAggregateValue(Sql.Literal(-11)).GetAggregateValue()!.AsField(SqlTypes.Int32)).Single(session);
+
+    internal static string ModelSeparator(OrmSession session) =>
+        Sql.Select(Sql.ListAgg(Sql.Literal("field")).WithAggregateSeparator(Sql.Literal("/")).GetAggregateSeparator()!.AsField(SqlTypes.Text)).Single(session);
+
+    internal static bool ModelDistinct(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.MinDistinct(Sql.One()).WithAggregateDistinct(false).GetAggregateDistinct())).Single(session);
+
+    internal static int SelectedField(OrmSession session) =>
+        Sql.Select(Sql.Mode(Sql.One()).WithAggregateField(Sql.Two()).GetAggregateField()!.AsField(SqlTypes.Int32)).Single(session);
 #endif
 
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>

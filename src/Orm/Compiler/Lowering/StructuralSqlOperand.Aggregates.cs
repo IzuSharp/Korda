@@ -25,19 +25,22 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(binding.ReplayRecipeId);
             return true;
         }
-        if (binding.ResultRuleId is not ("aggregate.row-count" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "aggregate.table-count") ||
+        if (binding.ResultRuleId is not ("aggregate.row-count" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "aggregate.table-count" or "aggregate.closed-model") ||
             binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{method.ContainingType.Name}.{method.Name}") return false;
         var operands = Arguments();
         result = binding.ResultRuleId switch
         {
             "aggregate.row-count" when operands is [RowExpressionN row] => method.Name == nameof(Sql.CountDistinct)
                 ? Sql.CountDistinct(row) : Sql.CountLargeDistinct(row),
+            "aggregate.closed-model" => StructuralFieldDispatch.Visit(operands[0], new StructuralAggregateModel(method.Name, operands, call), call),
             "aggregate.table-count" => StructuralSetAggregate.Count(method.Name, operands[0], call),
             "aggregate.boolean-value" => StructuralSetAggregate.Boolean(method.Name, operands[0], call),
             "aggregate.stored-value" => StructuralSetAggregate.Scalar(method.Name, operands, call),
             "aggregate.text-value" => StructuralFieldDispatch.Visit(operands[0], new StructuralSetAggregate.Text(method.Name, operands, call), call),
             _ => throw StructuralSetAggregate.Unknown(call)
         };
+        if (!binding.ReceiverOperations.IsEmpty)
+            RecordReceiverOperation(binding, input, StructuralAggregateModel.Receiver(operands[0], call));
         IncludesStructuralQuery = true;
         recipes.Add(binding.ReplayRecipeId);
         return true;

@@ -62,11 +62,12 @@ internal sealed class MethodBindingCatalog
                 bool sharedData = SharedDataBinding.NeedsReceivers(signature);
                 bool documentTable = DocumentTableBinding.Requires(signature);
                 bool sequenceOptions = SequenceOptionsBinding.Requires(signature);
+                bool aggregateOperand = AggregateOperandBinding.Requires(signature);
                 bool compositeQualifier = CompositeQualifierBinding.Requires(signature);
                 bool xmlModel = XmlDocumentBinding.NeedsReceivers(signature);
-                if (!contextual && (documentTable || sequenceOptions || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningBinding.IsFixed(signature)))
+                if (!contextual && (aggregateOperand || documentTable || sequenceOptions || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningBinding.IsFixed(signature)))
                     throw CatalogValidator.Invalid("The operation requires its receiver table.");
-                var receivers = !contextual ? [] : declaredValue ? PostgresValueBinding.Read(row, signature) :
+                var receivers = !contextual ? [] : aggregateOperand ? AggregateOperandBinding.Read(row, signature) : declaredValue ? PostgresValueBinding.Read(row, signature) :
                     ddl ? DdlReceiverBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) :
                     documentTable ? DocumentTableBinding.Read(row, signature) : wrapper ? JsonWrapperBinding.Read(row, signature) : sequenceOptions ? SequenceOptionsBinding.Read(row, signature) : compositeQualifier ? CompositeQualifierBinding.Read(row, signature) : sharedData ? SharedDataBinding.Read(row, signature) : xmlModel ? XmlDocumentBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) :
                     jsonOutcome ? JsonOutcomeBinding.Read(row, signature) : ReturningBinding.Read(row, signature);

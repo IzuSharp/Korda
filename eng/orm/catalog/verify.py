@@ -267,6 +267,22 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
                 raise ValueError(f"ORMPC026 invalid shared JSON operand routes for {row['DocumentationId']}")
             continue
+        if row["DeclaringType"] == "Korda.Orm.AggregateModel" and row["MethodName"] in {
+                "GetAggregateDistinct", "GetAggregateField", "WithAggregateField", "GetAggregateValue", "WithAggregateValue"}:
+            name = row["MethodName"]
+            kinds = [("general", "e07"), ("statistical", "e08"), ("collection", "e09")]
+            if name == "GetAggregateDistinct":
+                kinds = [kinds[0], kinds[2]]
+            elif name.endswith("Value"):
+                kinds = kinds[1:]
+            routes = [(kind, f"model.{family}.{name[0].lower()}{name[1:]}") for kind, family in kinds]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or row["ResultRuleId"] != "aggregate.closed-model" or
+                    operations.get(key) != {op for _, op in routes} or
+                    any((op, op) not in cells for _, op in routes for cells in profile_cells.values())):
+                raise ValueError(f"ORMPC026 invalid aggregate model receiver families {row['DocumentationId']}")
+            continue
         if row["DeclaringType"] == "Korda.Orm.PostgresTypeDeclaration`1" and row["MethodName"] == "Value":
             if (row["ParameterTypes"] not in (["!0"], ["Korda.Orm.Param`1<!0>"]) or row["ReceiverRole"] != "Descriptor" or
                     row["OperationId"] is not None or row["AvailabilityId"] is not None or

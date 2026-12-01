@@ -431,6 +431,14 @@ internal static class RowComparisonConsumer
             short? emptyBits = original ? OriginalRows.EmptySmallBitAggregate(session) : CompiledRows.EmptySmallBitAggregate(session);
             if (smallMode != -7 || emptyBits is not null)
                 throw new Exception($"Narrow signed aggregate mapping changed its negative or empty-group result: {smallMode}, {emptyBits}.");
+            int? filteredMin = original ? OriginalRows.FilteredMinimum(session) : CompiledRows.FilteredMinimum(session);
+            int key = original ? OriginalRows.ModelOrderKey(session) : CompiledRows.ModelOrderKey(session);
+            int bitsValue = original ? OriginalRows.ReplacedBitOperand(session) : CompiledRows.ReplacedBitOperand(session);
+            string separator = original ? OriginalRows.ModelSeparator(session) : CompiledRows.ModelSeparator(session);
+            bool distinctFlag = original ? OriginalRows.ModelDistinct(session) : CompiledRows.ModelDistinct(session);
+            int selectedField = original ? OriginalRows.SelectedField(session) : CompiledRows.SelectedField(session);
+            if (filteredMin != 2 || key != 17 || bitsValue != -11 || separator != "/" || distinctFlag || selectedField != 2)
+                throw new Exception($"Aggregate model replacements lost values: {filteredMin}, {key}, {bitsValue}, {separator}, {distinctFlag}, {selectedField}.");
 #endif
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }
