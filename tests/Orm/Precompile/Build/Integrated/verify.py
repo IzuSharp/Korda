@@ -92,6 +92,9 @@ def verify(root):
     expected_caller = "/_/映射/Program.cs\n/_/映射/Views/Orders.korda\n81\n" + expression + "\ncafé"
     source_link = source_folder / "sourcelink.json"
     source_link.write_text(json.dumps({"documents": {"/_/映射/*": "https://example.invalid/korda-fixture/*"}}))
+    # The native linker removes exactly one runtime query factory. All normal
+    # compiler/renderer/driver assets in the installed cohort retain their hashes.
+    shutil.copy(HERE / "ConstructionFault.xml", app)
     reader = root / "PdbReader.cs"
     shutil.copy(HERE / "PdbReader.cs", reader)
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
@@ -100,7 +103,8 @@ def verify(root):
 <SourceLink Condition="Exists('$(MSBuildProjectDirectory)/订单/sourcelink.json')">$(MSBuildProjectDirectory)/订单/sourcelink.json</SourceLink>
 <DebugType>portable</DebugType>
 <PublishAot>true</PublishAot><RuntimeIdentifier>linux-x64</RuntimeIdentifier><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
-</PropertyGroup><ItemGroup><PackageReference Include="Korda.Orm" Version="[{VERSION}]" /></ItemGroup>
+</PropertyGroup><ItemGroup><PackageReference Include="Korda.Orm" Version="[{VERSION}]" />
+<IlcArg Include="--substitution:$(MSBuildProjectDirectory)/ConstructionFault.xml" Condition="Exists('$(MSBuildProjectDirectory)/ConstructionFault.xml')" /></ItemGroup>
 <Target Name="ObserveCompilerInputs" AfterTargets="CoreCompile">
 <WriteLinesToFile File="$(IntermediateOutputPath)observed-compile.txt" Lines="@(Compile->'%(FullPath)')" Overwrite="true" />
 </Target></Project>""")
@@ -129,7 +133,7 @@ def verify(root):
         manifest = json.loads((folder / "manifest.json").read_bytes())
         assert manifest["outcome"] == "Completed" and manifest["inputHash"] == pointer["inputHash"]
         compiled = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
-        assert len(compiled) == 5 and all(site["templates"] and site["replay"] for site in compiled)
+        assert len(compiled) == 6 and all(site["templates"] and site["replay"] for site in compiled)
         assert any({"select.where", "atom.a05.ge", "execution.single-or-default-async"} <= set(site["bindingIds"])
                    for site in compiled)
         assert any({"execution.render", "execution.bind", "execution.first", "atom.a02.value"} <= set(site["bindingIds"])
@@ -153,7 +157,7 @@ def verify(root):
     generated_input.verify(root, env)
     failed_host.verify(root, env)
     build_folder, build_files = generation()
-    assert len(build_files) == 6 and all(path.is_file() for path in build_files)
+    assert len(build_files) == 7 and all(path.is_file() for path in build_files)
     from overlapping_builds import verify as verify_overlapping_builds
     verify_overlapping_builds(root, env)
 
