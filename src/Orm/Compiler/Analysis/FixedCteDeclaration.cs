@@ -53,7 +53,7 @@ internal static partial class NameInspectionLiteral
                 fields.Arguments.Length is < 1 or > 22) throw new UnprovenOperand();
             var values = fields.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => Field(a.Value)).ToArray();
             bindings.Add(select);
-            return Sql.SelectDynamic(values);
+            return Sql.Select(QueryProjection.Create<DynamicRecord>(values, ordinalAliases: values.Length > 1));
         }
 
         IField Field(IOperation input)
