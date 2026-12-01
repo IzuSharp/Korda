@@ -65,9 +65,9 @@ internal sealed partial class StructuralSqlOperand
         }
         if (method.ContainingType.Name != nameof(Sql) || method.Name != nameof(Sql.Literal) ||
             matcher.Match(method).Binding is not { OperationId: "atom.a02.literal", ReplayRecipeId: "Korda.Orm.Sql.Literal" } binding ||
-            call.Arguments is not [{ Value.ConstantValue: { HasValue: true } constant, Parameter: { } parameter }])
+            call.Arguments is not [{ Value: { } input, Parameter: { } parameter }])
             return null;
-        IField? field = (parameter.Type.SpecialType, constant.Value) switch
+        IField? field = (parameter.Type.SpecialType, Read(input, parameter.Type)) switch
         {
             (SpecialType.System_Int16, short n) => Sql.Literal(n),
             (SpecialType.System_Int32, int n) => Sql.Literal(n),

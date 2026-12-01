@@ -425138,6 +425138,705 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlKeyColumn.get_Name",
       "AvailabilityId": "public.d07.key-column.get-name"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinKindMetadata.Correlated(Korda.Orm.JoinKind)",
+      "DeclaringType": "Korda.Orm.JoinKindMetadata",
+      "MethodName": "Correlated",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinKind"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": "join.kind-metadata.correlated",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "join.structural-input"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinKindMetadata.Correlated",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinKindMetadata.Correlated",
+      "AvailabilityId": "join.kind-metadata.correlated"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinKindMetadata.Qualified(Korda.Orm.JoinKind)",
+      "DeclaringType": "Korda.Orm.JoinKindMetadata",
+      "MethodName": "Qualified",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinKind"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": "join.kind-metadata.qualified",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "join.structural-input"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinKindMetadata.Qualified",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinKindMetadata.Qualified",
+      "AvailabilityId": "join.kind-metadata.qualified"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinKindMetadata.ToKeyword(Korda.Orm.JoinKind)",
+      "DeclaringType": "Korda.Orm.JoinKindMetadata",
+      "MethodName": "ToKeyword",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinKind"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlKeyword",
+      "OperationId": "join.kind-metadata",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "join.structural-input"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinKindMetadata.ToKeyword",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinKindMetadata.ToKeyword",
+      "AvailabilityId": "join.kind-metadata"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinKindMetadata.ToKeyword(Korda.Orm.JoinKind,System.Boolean)",
+      "DeclaringType": "Korda.Orm.JoinKindMetadata",
+      "MethodName": "ToKeyword",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinKind",
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlKeyword",
+      "OperationId": "join.kind-metadata.optional-keywords",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "join.structural-input"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "join.structural-input"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinKindMetadata.ToKeyword",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinKindMetadata.ToKeyword",
+      "AvailabilityId": "join.kind-metadata.optional-keywords"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinKindMetadata.ToSql(Korda.Orm.JoinKind)",
+      "DeclaringType": "Korda.Orm.JoinKindMetadata",
+      "MethodName": "ToSql",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinKind"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "join.kind-metadata.sql",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "join.structural-input"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinKindMetadata.ToSql",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinKindMetadata.ToSql",
+      "AvailabilityId": "join.kind-metadata.sql"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.GetHint(Korda.Orm.JoinedTable)",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "GetHint",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Nullable`1<Korda.Orm.JoinHint>",
+      "OperationId": "join.model-hint.read",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.GetHint",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.GetHint",
+      "AvailabilityId": "join.model-hint.read"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.GetOn(Korda.Orm.JoinedTable)",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "GetOn",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "join.model-on.read",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.GetOn",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.GetOn",
+      "AvailabilityId": "join.model-on.read"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.GetPartitionBy1(Korda.Orm.JoinedTable)",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "GetPartitionBy1",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>",
+      "OperationId": "join.model-partition.read-left",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.GetPartitionBy1",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.GetPartitionBy1",
+      "AvailabilityId": "join.model-partition.read-left"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.GetPartitionBy2(Korda.Orm.JoinedTable)",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "GetPartitionBy2",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>",
+      "OperationId": "join.model-partition.read-right",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.GetPartitionBy2",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.GetPartitionBy2",
+      "AvailabilityId": "join.model-partition.read-right"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.GetTable1(Korda.Orm.JoinedTable)",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "GetTable1",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.TableLike",
+      "OperationId": "join.model-table1.read",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.GetTable1",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.GetTable1",
+      "AvailabilityId": "join.model-table1.read"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.GetTable2(Korda.Orm.JoinedTable)",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "GetTable2",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.TableLike",
+      "OperationId": "join.model-table2.read",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.GetTable2",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.GetTable2",
+      "AvailabilityId": "join.model-table2.read"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.GetUsing(Korda.Orm.JoinedTable)",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "GetUsing",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>",
+      "OperationId": "join.model-using.read",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.GetUsing",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.GetUsing",
+      "AvailabilityId": "join.model-using.read"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.WithHint(Korda.Orm.JoinedTable,System.Nullable{Korda.Orm.JoinHint})",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "WithHint",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable",
+        "System.Nullable`1<Korda.Orm.JoinHint>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JoinedTable",
+      "OperationId": "join.model-hint",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "join.structural-input"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.WithHint",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.WithHint",
+      "AvailabilityId": "join.model-hint"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.WithOn(Korda.Orm.JoinedTable,Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "WithOn",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JoinedTable",
+      "OperationId": "join.model-on",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.WithOn",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.WithOn",
+      "AvailabilityId": "join.model-on"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.WithPartitionBy1(Korda.Orm.JoinedTable,System.Collections.Generic.IEnumerable{Korda.Orm.IField})",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "WithPartitionBy1",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JoinedTable",
+      "OperationId": "join.model-partition",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.WithPartitionBy1",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.WithPartitionBy1",
+      "AvailabilityId": "join.model-partition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.WithPartitionBy2(Korda.Orm.JoinedTable,System.Collections.Generic.IEnumerable{Korda.Orm.IField})",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "WithPartitionBy2",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JoinedTable",
+      "OperationId": "join.model-partition.replace-right",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.WithPartitionBy2",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.WithPartitionBy2",
+      "AvailabilityId": "join.model-partition.replace-right"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.WithTable1(Korda.Orm.JoinedTable,Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "WithTable1",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JoinedTable",
+      "OperationId": "join.model-table1",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.WithTable1",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.WithTable1",
+      "AvailabilityId": "join.model-table1"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.WithTable2(Korda.Orm.JoinedTable,Korda.Orm.TableLike)",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "WithTable2",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable",
+        "Korda.Orm.TableLike"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JoinedTable",
+      "OperationId": "join.model-table2",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.WithTable2",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.WithTable2",
+      "AvailabilityId": "join.model-table2"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinModel.WithUsing(Korda.Orm.JoinedTable,System.Collections.Generic.IEnumerable{Korda.Orm.JoinColumnPair})",
+      "DeclaringType": "Korda.Orm.JoinModel",
+      "MethodName": "WithUsing",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.JoinedTable",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.JoinColumnPair>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.JoinedTable",
+      "OperationId": "join.model-using",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinModel.WithUsing",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinModel.WithUsing",
+      "AvailabilityId": "join.model-using"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinPath.get_Endpoint",
+      "DeclaringType": "Korda.Orm.JoinPath",
+      "MethodName": "get_Endpoint",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Table",
+      "OperationId": "join.path-endpoint",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.JoinPath.get_Endpoint",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinPath.get_Endpoint",
+      "AvailabilityId": "join.path-endpoint"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.JoinedTable.As``1(System.String,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.JoinedTable",
+      "MethodName": "As",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!!0>",
+      "OperationId": "join.project-as",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "join.structural-input"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.JoinedTable.As",
+      "ResultRuleId": "relation.closed-join",
+      "EvaluationRecipeId": "structural.join-operands",
+      "ReplayRecipeId": "Korda.Orm.JoinedTable.As",
+      "AvailabilityId": "join.project-as"
     }
   ]
 }

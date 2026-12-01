@@ -266,6 +266,11 @@ internal static class Program
             new JoinPath(right, Sql.ForeignKey(left.Column("id", SqlTypes.Int32))
                 .References(right, right.Column("id", SqlTypes.Int32)))).Single(session);
         if (keyed != 17) throw new Exception("The declared foreign key did not isolate the matching row.");
+        int usingColumns = Sql.Select(Sql.Literal(JoinOperations.InnerJoin(left, right).Using(
+            Sql.JoinColumns(left.Column("id", SqlTypes.Int32), right.Column("id", SqlTypes.Int32))).GetUsing().Length))
+            .From(JoinOperations.InnerJoin(left, right).Using(
+                Sql.JoinColumns(left.Column("id", SqlTypes.Int32), right.Column("id", SqlTypes.Int32)))).Single(session);
+        if (usingColumns != 1) throw new Exception("Joined table inspection lost its USING column.");
     }
 
     private static void CheckDdl(SqliteConnection db, OrmSession session)

@@ -291,6 +291,36 @@ internal static class StructuralJoinOperations
             _ => null
         };
 
+    internal static object? Kind(string method, object?[] operands) => (method, operands) switch
+    {
+        (nameof(JoinKindMetadata.Correlated), [JoinKind kind]) => kind.Correlated(),
+        (nameof(JoinKindMetadata.Qualified), [JoinKind kind]) => kind.Qualified(),
+        (nameof(JoinKindMetadata.ToSql), [JoinKind kind]) => kind.ToSql(),
+        (nameof(JoinKindMetadata.ToKeyword), [JoinKind kind]) => kind.ToKeyword(),
+        (nameof(JoinKindMetadata.ToKeyword), [JoinKind kind, bool optional]) => kind.ToKeyword(optional),
+        _ => null
+    };
+
+    internal static object? Model(string method, object?[] operands) => (method, operands) switch
+    {
+        (nameof(JoinModel.GetTable1), [JoinedTable table]) => table.GetTable1(),
+        (nameof(JoinModel.GetTable2), [JoinedTable table]) => table.GetTable2(),
+        (nameof(JoinModel.GetOn), [JoinedTable table]) => table.GetOn(),
+        (nameof(JoinModel.GetHint), [JoinedTable table]) => table.GetHint(),
+        (nameof(JoinModel.GetUsing), [JoinedTable table]) => table.GetUsing(),
+        (nameof(JoinModel.GetPartitionBy1), [JoinedTable table]) => table.GetPartitionBy1(),
+        (nameof(JoinModel.GetPartitionBy2), [JoinedTable table]) => table.GetPartitionBy2(),
+        (nameof(JoinModel.WithTable1), [JoinedTable table, TableLike left]) => table.WithTable1(left),
+        (nameof(JoinModel.WithTable2), [JoinedTable table, TableLike right]) => table.WithTable2(right),
+        (nameof(JoinModel.WithOn), [JoinedTable table, Condition on]) => table.WithOn(on),
+        (nameof(JoinModel.WithHint), [JoinedTable table, JoinHint hint]) => table.WithHint(hint),
+        (nameof(JoinModel.WithHint), [JoinedTable table, null]) => table.WithHint(null),
+        (nameof(JoinModel.WithUsing), [JoinedTable table, IEnumerable<JoinColumnPair> columns]) => table.WithUsing(columns),
+        (nameof(JoinModel.WithPartitionBy1), [JoinedTable table, IEnumerable<IField> fields]) => table.WithPartitionBy1(fields),
+        (nameof(JoinModel.WithPartitionBy2), [JoinedTable table, IEnumerable<IField> fields]) => table.WithPartitionBy2(fields),
+        _ => throw new ArgumentException("Invalid operands for the joined table model.")
+    };
+
     internal static object? Division(object receiver, string method, object?[] operands) =>
         (method, receiver, operands) switch
         {
