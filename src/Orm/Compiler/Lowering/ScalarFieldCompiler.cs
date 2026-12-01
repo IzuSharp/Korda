@@ -253,15 +253,16 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private TResult VisitField<TResult>(ScalarExpressionPlan operand, ScalarValueType type, IFieldReader<TResult> reader)
     {
-        TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField) => reader.Read(
-            operand.ConstantValue is WindowValueCall ? (Field<T>)ValueWindow(operand) : makeField(operand));
-        if (operand.Declaration is { DomainName: { } name } domain)
+        TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField)
         {
-            if (type.Member == nameof(SqlTypes.Int32))
-                return reader.Read(Declared(operand, Sql.Domain(name, SqlTypes.Int32).AsDomainDataType(domain.CodecId)));
-            if (type.Member == nameof(SqlTypes.Int64))
-                return reader.Read(Declared(operand, Sql.Domain(name, SqlTypes.Int64).AsDomainDataType(domain.CodecId)));
-            throw new InvalidOperationException("Unproved domain store type.");
+            if (operand.Declaration is { DomainName: { } name } domain)
+            {
+                var descriptor = domain.ValueType.Descriptor;
+                var declared = Sql.PostgresType<T>(PostgresTypeFamily.Domain, name, domain.CodecId,
+                    static value => value, descriptor.Nullability, descriptor.Facets);
+                return reader.Read(Declared(operand, declared));
+            }
+            return reader.Read(operand.ConstantValue is WindowValueCall ? (Field<T>)ValueWindow(operand) : makeField(operand));
         }
         return type.Member switch
         {
