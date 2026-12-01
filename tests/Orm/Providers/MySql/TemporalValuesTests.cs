@@ -12,6 +12,11 @@ internal static class TemporalValuesTests
         var instant = new DateTimeOffset(2024, 2, 29, 12, 34, 56, TimeSpan.Zero).AddMicroseconds(123456);
         var duration = TimeSpan.FromDays(-2).Subtract(TimeSpan.FromMicroseconds(1));
         var zero = DateTimeOffset.FromUnixTimeSeconds(1);
+        var direct = await Sql.Select(Sql.Literal(instant, SqlTypes.TimestampTz)).SingleAsync(session);
+        if (!direct.EqualsExact(instant)) throw new Exception("The direct structural UTC literal lost its offset or precision.");
+        var utcType = SqlTypes.Define<DateTime>(new(new("timestamptz"), typeof(DateTime), SqlNullability.NonNull, new(Precision: 6)));
+        var utc = await Sql.Select(Sql.Literal(instant.UtcDateTime, utcType)).SingleAsync(session);
+        if (utc.Kind != DateTimeKind.Utc || utc != instant.UtcDateTime) throw new Exception("The direct UTC DateTime literal lost its kind or precision.");
         var table = Sql.Values(
             Sql.Row(Sql.Literal(1), Sql.Value<DateTimeOffset?>(null, tz), Sql.Value<TimeSpan?>(null, interval)),
             Sql.Row(Sql.Literal(2), Sql.Value<DateTimeOffset?>(instant, tz), Sql.Value<TimeSpan?>(duration, interval)),

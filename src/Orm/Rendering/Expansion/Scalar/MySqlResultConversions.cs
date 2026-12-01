@@ -41,6 +41,8 @@ internal static class MySqlResultConversions
             switch (node)
             {
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
+                case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
+                    when typeId == "timestamptz":
                 case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }
                     when typeId == "timestamptz":
                 case CastNode { ValuesParameterType: true, ResultType.Id.Value: var id } when id == typeId && id is "float32" or "uuid" or "timestamptz":
