@@ -460,6 +460,73 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static long DecfloatLimit(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("1e180").LongValue())).First(session);
+
+    internal static int DecfloatRuntime(Func<string> value, Func<OrmSession> session) =>
+        Sql.Select(Sql.Value(SqlDecfloat.ValueOf(value()).IntValue())).First(session());
+
+    internal static bool DecfloatSpecial(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("-inf").IsNegativeInfinity)).First(session);
+
+    internal static double DecfloatBinary(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("0x1.0000000000001p+0").DoubleValue())).First(session);
+
+    internal static int CompositeArity(OrmSession session) => Sql.Select(Sql.Literal(
+        Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32))
+            .Constructor(Sql.One()).Arguments.Length)).First(session);
+
+    internal static bool CompositeAssignable(OrmSession session) => Sql.Select(Sql.Literal(
+        Sql.CompositeHierarchy((Sql.Composite<int>(Sql.Name("child"), static x => x, Sql.CompositeAttribute("n", SqlTypes.Int32)),
+                                Sql.Composite<string>(Sql.Name("root"), static x => x, true, Sql.CompositeAttribute("s", SqlTypes.Text))),
+                               (Sql.Composite<string>(Sql.Name("root"), static x => x, true, Sql.CompositeAttribute("s", SqlTypes.Text)), null))
+            .IsAssignableFrom(Sql.Composite<string>(Sql.Name("root"), static x => x, true, Sql.CompositeAttribute("s", SqlTypes.Text)),
+                              Sql.Composite<int>(Sql.Name("child"), static x => x, Sql.CompositeAttribute("n", SqlTypes.Int32))))).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static int CompositeMember(OrmSession session) => Sql.Select(
+        Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32))
+            .Member(Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32))
+                    .Construct(Sql.Literal(41)), Sql.CompositeAttribute("key", SqlTypes.Int32))).First(session);
+#endif
+
+    internal static bool RootQualifier(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_composite_row"));
+        return Sql.Select(Sql.Literal(Sql.CompositePath(
+            Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)), table,
+            table.Column("record", Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)).Type))
+            .Qualifier.Path is null)).First(session);
+    }
+
+    internal static bool MemberQualifier(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_composite_row"));
+        return Sql.Select(Sql.Literal(Sql.CompositePath(
+            Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)), table,
+            table.Column("record", Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)).Type))
+            .Member(Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)),
+                Sql.CompositeAttribute("key", SqlTypes.Int32)).Qualifier.Path is null)).First(session);
+    }
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static double DecfloatNegativeZero(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("-0x0p0").DoubleValue())).First(session);
+
+    internal static double DecfloatLargeExponent(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("1e20").DoubleValue())).First(session);
+
+    internal static int PhysicalCompositePath(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_composite_row"));
+        return Sql.Select(Sql.CompositePath(
+            Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)), table,
+            table.Column("record", Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)).Type))
+            .Member(Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)),
+                Sql.CompositeAttribute("key", SqlTypes.Int32)).Field).From(table).First(session);
+    }
+#endif
+
     internal static int ArrayAppendOperand(OrmSession session) =>
         Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())
             .WithArrayAppendAppend(Sql.Literal(17)).GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(session);

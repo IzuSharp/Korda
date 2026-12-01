@@ -63,13 +63,13 @@ internal static partial class ArrayQueryCases
     }
 
     private static void VerifyCases(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, IEnumerable<ArrayCase> examples,
-        string[] resultRules, string fixtureName, string arguments = "", IReadOnlyDictionary<ArrayCase, string[]>? receiverRoutes = null)
+        string[] resultRules, string fixtureName, string arguments = "", IReadOnlyDictionary<ArrayCase, string[]>? receiverRoutes = null, string declarations = "")
     {
         var catalog = MethodBindingCatalog.Core;
         var uncovered = catalog.Bindings.Where(b => resultRules.Contains(b.ResultRuleId)).Select(b => b.DocumentationId).ToHashSet();
         foreach (var cases in examples.Chunk(16))
         {
-            var methods = cases.Select((example, i) => $"object? M{i}(OrmSession s{arguments}) => {example.Source}.FirstOrDefault(s);");
+            var methods = cases.Select((example, i) => $"object? M{i}(OrmSession s{arguments}) {{ {declarations} return {example.Source}.FirstOrDefault(s); }}");
             var text = SourceText.From("#nullable enable\nusing System.Collections.Generic; using Korda.Orm; using Korda.Orm.Execution; class Test {" +
                 string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
             var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath(fixtureName + ".cs"));

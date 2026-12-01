@@ -19,11 +19,11 @@ internal static class StructuralQueryCompiler
             if (rule == "window.captured") capturedWindow = true;
             if (rule is "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
             if (rule == "document.lexical" && !IsCapturedScalar(call, matcher)) structuralField = true;
-            if (rule is "comparison.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "xml.closed" or "aggregate.closed-order") structuralField = true;
+            if (rule is "comparison.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "xml.closed" or "aggregate.closed-order" or "composite.closed" or "composite.closed-path") structuralField = true;
         }
         capturedCalls = values?.ToImmutable() ?? [];
         if (capturedWindow) return false;
-        if (binding.ResultRuleId is "comparison.closed" or "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "xml.closed" or "aggregate.closed-order" ||
+        if (binding.ResultRuleId is "comparison.closed" or "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "xml.closed" or "aggregate.closed-order" or "composite.closed" or "composite.closed-path" ||
             structuralField && binding.OperationId is "select.projection" or "select.where")
             return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&

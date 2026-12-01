@@ -150,6 +150,11 @@ var orderRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonA
 aggregateOrder["ReceiverOperations"]![2]!["AvailabilityId"] = "aggregate.modifier.orderBy";
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(orderRows.ToJsonString())), "the ordered aggregate requires the combined-aggregate availability");
 
+var qualifierRow = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlCompositePath.get_Qualifier")!.DeepClone();
+var qualifierRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(qualifierRow) };
+qualifierRow["ReceiverOperations"]![0]!["OperationId"] = qualifierRow["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(qualifierRows.ToJsonString())), "composite member qualifier cannot claim the table field");
+
 var xmlDocument = rows.Single(row => (string?)row!["MethodName"] == "GetXmlDocumentField")!.DeepClone();
 var xmlRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(xmlDocument) };
 xmlDocument["ReceiverOperations"]![1]!["OperationId"] = xmlDocument["ReceiverOperations"]![0]!["OperationId"]!.DeepClone();

@@ -181,12 +181,20 @@ internal static class CoreSqlWriter
             TypedLiteral.UnsignedValue value => value.Value.ToString(CultureInfo.InvariantCulture),
             TypedLiteral.DecimalValue value when w.Profile.Family != DatabaseFamily.Sqlite => value.Value.ToString(CultureInfo.InvariantCulture),
             TypedLiteral.FloatValue value when float.IsFinite(value.Value) => value.Value.ToString("R", CultureInfo.InvariantCulture),
-            TypedLiteral.DoubleValue value when double.IsFinite(value.Value) => value.Value.ToString("R", CultureInfo.InvariantCulture),
+            TypedLiteral.DoubleValue value when double.IsFinite(value.Value) => DoubleToken(value.Value, w.Profile.Family),
             TypedLiteral.TextValue value when !value.Value.Contains('\0') =>
                 "'" + value.Value.Replace("'", "''", StringComparison.Ordinal) + "'",
             _ => throw ExpansionSelect.Unsupported(w.Profile, "literal.requires-dialect-encoder")
         };
         w.Write(token);
+    }
+
+    private static string DoubleToken(double value, DatabaseFamily family)
+    {
+        var token = value.ToString("R", CultureInfo.InvariantCulture);
+        // MySQL and MariaDB return an integer or DECIMAL for an exact numeric token.
+        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && !token.Contains('E')) return token + "E0";
+        return token;
     }
 
     private static KordaOrmException Unknown(SqlNode node) =>

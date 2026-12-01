@@ -512146,6 +512146,876 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlQueryOperand.get_Columns",
       "AvailabilityId": "model.a00.query-operand.columns"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDecfloat.DoubleValue",
+      "DeclaringType": "Korda.Orm.SqlDecfloat",
+      "MethodName": "DoubleValue",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Double",
+      "OperationId": "value.decfloat",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDecfloat.DoubleValue",
+      "ResultRuleId": "value.closed-decfloat",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDecfloat.DoubleValue",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDecfloat.FloatValue",
+      "DeclaringType": "Korda.Orm.SqlDecfloat",
+      "MethodName": "FloatValue",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Single",
+      "OperationId": "value.decfloat",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDecfloat.FloatValue",
+      "ResultRuleId": "value.closed-decfloat",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDecfloat.FloatValue",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDecfloat.IntValue",
+      "DeclaringType": "Korda.Orm.SqlDecfloat",
+      "MethodName": "IntValue",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Int32",
+      "OperationId": "value.decfloat",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDecfloat.IntValue",
+      "ResultRuleId": "value.closed-decfloat",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDecfloat.IntValue",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDecfloat.LongValue",
+      "DeclaringType": "Korda.Orm.SqlDecfloat",
+      "MethodName": "LongValue",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Int64",
+      "OperationId": "value.decfloat",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDecfloat.LongValue",
+      "ResultRuleId": "value.closed-decfloat",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDecfloat.LongValue",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDecfloat.get_IsNaN",
+      "DeclaringType": "Korda.Orm.SqlDecfloat",
+      "MethodName": "get_IsNaN",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Boolean",
+      "OperationId": "value.decfloat",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDecfloat.get_IsNaN",
+      "ResultRuleId": "value.closed-decfloat",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDecfloat.get_IsNaN",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDecfloat.get_IsNegativeInfinity",
+      "DeclaringType": "Korda.Orm.SqlDecfloat",
+      "MethodName": "get_IsNegativeInfinity",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Boolean",
+      "OperationId": "value.decfloat",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDecfloat.get_IsNegativeInfinity",
+      "ResultRuleId": "value.closed-decfloat",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDecfloat.get_IsNegativeInfinity",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDecfloat.get_IsPositiveInfinity",
+      "DeclaringType": "Korda.Orm.SqlDecfloat",
+      "MethodName": "get_IsPositiveInfinity",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Boolean",
+      "OperationId": "value.decfloat",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlDecfloat.get_IsPositiveInfinity",
+      "ResultRuleId": "value.closed-decfloat",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDecfloat.get_IsPositiveInfinity",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Composite``1(Korda.Orm.SqlName,System.Func{``0,``0},Korda.Orm.SqlCompositeAttribute[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Composite",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "System.Func`2<!!0,!!0>",
+        "Korda.Orm.SqlCompositeAttribute[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlComposite`1<!!0>",
+      "OperationId": "model.n04.composite.declare",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "qualified-name"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "composite.identity-snapshot"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Composite",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Composite",
+      "AvailabilityId": "model.n04.composite.declare"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Composite``1(Korda.Orm.SqlName,System.Func{``0,``0},System.Boolean,Korda.Orm.SqlCompositeAttribute[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Composite",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "System.Func`2<!!0,!!0>",
+        "System.Boolean",
+        "Korda.Orm.SqlCompositeAttribute[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlComposite`1<!!0>",
+      "OperationId": "model.n04.composite.declare",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "qualified-name"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "composite.identity-snapshot"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "boolean.literal"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Composite",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Composite",
+      "AvailabilityId": "model.n04.composite.declare"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CompositeAttribute``1(System.String,Korda.Orm.SqlType{``0},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CompositeAttribute",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.SqlType`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCompositeAttribute`1<!!0>",
+      "OperationId": "model.n04.composite.declare",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CompositeAttribute",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CompositeAttribute",
+      "AvailabilityId": "model.n04.composite.declare"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CompositeHierarchy(System.ValueTuple{Korda.Orm.SqlCompositeDeclaration,Korda.Orm.SqlCompositeDeclaration}[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CompositeHierarchy",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.ValueTuple`2<Korda.Orm.SqlCompositeDeclaration,Korda.Orm.SqlCompositeDeclaration>[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCompositeHierarchy",
+      "OperationId": "composite.hierarchy",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CompositeHierarchy",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CompositeHierarchy",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeConstructor`1.get_Arguments",
+      "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+      "MethodName": "get_Arguments",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>",
+      "OperationId": "model.n04.udtconstructor.read-args",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeConstructor`1.get_Arguments",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeConstructor`1.get_Arguments",
+      "AvailabilityId": "model.n04.udtconstructor.read-args"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeConstructor`1.get_Field",
+      "DeclaringType": "Korda.Orm.SqlCompositeConstructor`1",
+      "MethodName": "get_Field",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<!0>",
+      "OperationId": "composite.construct.read-field",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeConstructor`1.get_Field",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeConstructor`1.get_Field",
+      "AvailabilityId": "composite.construct.read-field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeDeclaration.get_Descriptor",
+      "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+      "MethodName": "get_Descriptor",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTypeDescriptor",
+      "OperationId": "model.n04.recordqualifier.read-getdatatype",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeDeclaration.get_Descriptor",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeDeclaration.get_Descriptor",
+      "AvailabilityId": "model.n04.recordqualifier.read-getdatatype"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeDeclaration.get_IsSqlUsable",
+      "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+      "MethodName": "get_IsSqlUsable",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Boolean",
+      "OperationId": "composite.hierarchy.flags",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeDeclaration.get_IsSqlUsable",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeDeclaration.get_IsSqlUsable",
+      "AvailabilityId": "composite.hierarchy.flags"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeDeclaration.get_IsSynthetic",
+      "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+      "MethodName": "get_IsSynthetic",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Boolean",
+      "OperationId": "composite.hierarchy.flags",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeDeclaration.get_IsSynthetic",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeDeclaration.get_IsSynthetic",
+      "AvailabilityId": "composite.hierarchy.flags"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeDeclaration.get_Package",
+      "DeclaringType": "Korda.Orm.SqlCompositeDeclaration",
+      "MethodName": "get_Package",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlName",
+      "OperationId": "model.n04.recordqualifier.read-getpackage",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeDeclaration.get_Package",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeDeclaration.get_Package",
+      "AvailabilityId": "model.n04.recordqualifier.read-getpackage"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeHierarchy.IsAssignableFrom(Korda.Orm.SqlCompositeDeclaration,Korda.Orm.SqlCompositeDeclaration)",
+      "DeclaringType": "Korda.Orm.SqlCompositeHierarchy",
+      "MethodName": "IsAssignableFrom",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlCompositeDeclaration",
+        "Korda.Orm.SqlCompositeDeclaration"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": "composite.hierarchy",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeHierarchy.IsAssignableFrom",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeHierarchy.IsAssignableFrom",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeHierarchy.ParentOf(Korda.Orm.SqlCompositeDeclaration)",
+      "DeclaringType": "Korda.Orm.SqlCompositeHierarchy",
+      "MethodName": "ParentOf",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlCompositeDeclaration"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCompositeDeclaration",
+      "OperationId": "composite.hierarchy",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeHierarchy.ParentOf",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeHierarchy.ParentOf",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeHierarchy.SubtypesOf(Korda.Orm.SqlCompositeDeclaration)",
+      "DeclaringType": "Korda.Orm.SqlCompositeHierarchy",
+      "MethodName": "SubtypesOf",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlCompositeDeclaration"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlCompositeDeclaration>",
+      "OperationId": "composite.hierarchy",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeHierarchy.SubtypesOf",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeHierarchy.SubtypesOf",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlComposite`1.Construct(Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SqlComposite`1",
+      "MethodName": "Construct",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!0>",
+      "OperationId": "composite.construct",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlComposite`1.Construct",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlComposite`1.Construct",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlComposite`1.Constructor(Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SqlComposite`1",
+      "MethodName": "Constructor",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCompositeConstructor`1<!0>",
+      "OperationId": "composite.construct",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlComposite`1.Constructor",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlComposite`1.Constructor",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlComposite`1.Member``1(Korda.Orm.Field{`0},Korda.Orm.SqlCompositeAttribute{``0})",
+      "DeclaringType": "Korda.Orm.SqlComposite`1",
+      "MethodName": "Member",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!0>",
+        "Korda.Orm.SqlCompositeAttribute`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "composite.member",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlComposite`1.Member",
+      "ResultRuleId": "composite.closed",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlComposite`1.Member",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CompositePath``1(Korda.Orm.SqlComposite{``0},Korda.Orm.TableLike,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CompositePath",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlComposite`1<!!0>",
+        "Korda.Orm.TableLike",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCompositePath`1<!!0>",
+      "OperationId": "composite.path",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CompositePath",
+      "ResultRuleId": "composite.closed-path",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CompositePath",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositePath.get_Declaration",
+      "DeclaringType": "Korda.Orm.SqlCompositePath",
+      "MethodName": "get_Declaration",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlCompositeDeclaration",
+      "OperationId": "model.n04.udtfield.read-getudt",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositePath.get_Declaration",
+      "ResultRuleId": "composite.closed-path",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositePath.get_Declaration",
+      "AvailabilityId": "model.n04.udtfield.read-getudt"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositePath.get_ParentField",
+      "DeclaringType": "Korda.Orm.SqlCompositePath",
+      "MethodName": "get_ParentField",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlCompositePath",
+      "OperationId": "model.n04.udtpathfield.read-getparentfield",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositePath.get_ParentField",
+      "ResultRuleId": "composite.closed-path",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositePath.get_ParentField",
+      "AvailabilityId": "model.n04.udtpathfield.read-getparentfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositePath.get_Qualifier",
+      "DeclaringType": "Korda.Orm.SqlCompositePath",
+      "MethodName": "get_Qualifier",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlCompositeQualifier",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositePath.get_Qualifier",
+      "ResultRuleId": "composite.closed-path",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositePath.get_Qualifier",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "path-field",
+          "OperationId": "model.n04.udtpathfield.read-getqualifier",
+          "AvailabilityId": "model.n04.udtpathfield.read-getqualifier"
+        },
+        {
+          "ReceiverKind": "table-field",
+          "OperationId": "model.n04.udtpathtablefield.read-getqualifier",
+          "AvailabilityId": "model.n04.udtpathtablefield.read-getqualifier"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositePath.get_TableField",
+      "DeclaringType": "Korda.Orm.SqlCompositePath",
+      "MethodName": "get_TableField",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.IField",
+      "OperationId": "model.n04.udtpathfield.read-gettablefield",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositePath.get_TableField",
+      "ResultRuleId": "composite.closed-path",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositePath.get_TableField",
+      "AvailabilityId": "model.n04.udtpathfield.read-gettablefield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositePath`1.AsQualifier(Korda.Orm.SqlComposite{`0})",
+      "DeclaringType": "Korda.Orm.SqlCompositePath`1",
+      "MethodName": "AsQualifier",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlComposite`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCompositeQualifier",
+      "OperationId": "model.n04.udtpathfield.read-asqualifier",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositePath`1.AsQualifier",
+      "ResultRuleId": "composite.closed-path",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositePath`1.AsQualifier",
+      "AvailabilityId": "model.n04.udtpathfield.read-asqualifier"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositePath`1.Member``1(Korda.Orm.SqlComposite{`0},Korda.Orm.SqlCompositeAttribute{``0})",
+      "DeclaringType": "Korda.Orm.SqlCompositePath`1",
+      "MethodName": "Member",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlComposite`1<!0>",
+        "Korda.Orm.SqlCompositeAttribute`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlCompositePath`1<!!0>",
+      "OperationId": "composite.path",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositePath`1.Member",
+      "ResultRuleId": "composite.closed-path",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositePath`1.Member",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositePath`1.get_Field",
+      "DeclaringType": "Korda.Orm.SqlCompositePath`1",
+      "MethodName": "get_Field",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<!0>",
+      "OperationId": "composite.path.read-field",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositePath`1.get_Field",
+      "ResultRuleId": "composite.closed-path",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositePath`1.get_Field",
+      "AvailabilityId": "composite.path.read-field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeQualifier.get_Path",
+      "DeclaringType": "Korda.Orm.SqlCompositeQualifier",
+      "MethodName": "get_Path",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlCompositePath",
+      "OperationId": "composite.path.read-path",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeQualifier.get_Path",
+      "ResultRuleId": "composite.closed-path",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeQualifier.get_Path",
+      "AvailabilityId": "composite.path.read-path"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlCompositeQualifier.get_Table",
+      "DeclaringType": "Korda.Orm.SqlCompositeQualifier",
+      "MethodName": "get_Table",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.TableLike",
+      "OperationId": "composite.path.read-table",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlCompositeQualifier.get_Table",
+      "ResultRuleId": "composite.closed-path",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlCompositeQualifier.get_Table",
+      "AvailabilityId": "composite.path.read-table"
     }
   ]
 }
