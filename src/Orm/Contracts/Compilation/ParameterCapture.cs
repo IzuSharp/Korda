@@ -1,5 +1,6 @@
 using System;
 using System.Buffers;
+using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
 
@@ -29,6 +30,30 @@ public static class ParameterCapture
         }
         ValidateValue(type.Descriptor, copy);
         return new(type, copy);
+    }
+
+    /// <summary>Enumerates and snapshots the elements of one SQL list in order.</summary>
+    public static ImmutableArray<CapturedParameter<T>> CaptureList<T>(SqlType<T> type, IEnumerable<T> values)
+    {
+        ArgumentNullException.ThrowIfNull(type);
+        ArgumentNullException.ThrowIfNull(values);
+        var tokens = ImmutableArray.CreateBuilder<CapturedParameter<T>>();
+        foreach (var item in values) tokens.Add(Capture(type, item));
+        return tokens.DrainToImmutable();
+    }
+
+    /// <summary>Freezes and checks an existing SQL list without snapshotting its tokens again.</summary>
+    public static ImmutableArray<CapturedParameter<T>> FreezeList<T>(SqlType<T> type, ImmutableArray<CapturedParameter<T>> tokens)
+    {
+        ArgumentNullException.ThrowIfNull(type);
+        if (tokens.IsDefault) throw Diagnostics.Missing();
+        var frozen = ImmutableArray.Create(tokens.AsSpan());
+        foreach (var token in frozen)
+        {
+            if (!token.IsInitialized) throw Diagnostics.Missing();
+            if (token.Type.Descriptor != type.Descriptor) throw Diagnostics.Conflict();
+        }
+        return frozen;
     }
 
     /// <summary>Enforces the pagination guard at its source operation before capturing the value.</summary>

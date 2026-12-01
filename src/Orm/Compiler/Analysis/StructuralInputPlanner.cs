@@ -17,7 +17,7 @@ internal static class StructuralInputPlanner
         if (calls.Length != 1) return null;
         var call = calls[0];
         if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
-            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
+            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
         var reader = new StructuralSqlOperand(matcher, recipes) { CapturedCall = call };
@@ -39,7 +39,7 @@ internal static class StructuralInputPlanner
             if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
             problem = null;
             return new(root, call, binding, [.. call.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue)],
-                reader.CapturedSlots, query, recipes.ToImmutable()) { ReceiverOperations = reader.ReceiverOperations.ToImmutable(), RelationCount = ids.Used };
+                reader.CapturedSlots, query, recipes.ToImmutable()) { ReceiverOperations = reader.ReceiverOperations.ToImmutable(), RelationCount = ids.Used, MembershipList = reader.MembershipList };
         }
         catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }
         catch (Exception error) when (error is ArgumentException or KordaOrmException)
@@ -65,13 +65,15 @@ internal sealed partial class ScalarExpressionPlanner
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
         foreach (var argument in source.Arguments)
         {
-            var kind = raw.Contains(argument.Parameter!.Ordinal) ? EvaluationInputKind.RawValue : EvaluationInputKind.Barrier;
+            var kind = !raw.Contains(argument.Parameter!.Ordinal) ? EvaluationInputKind.Barrier :
+                source.Method.ResultRuleId == "comparison.fixed-tokens" ? EvaluationInputKind.ExistingCapture : EvaluationInputKind.RawValue;
             inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
         }
         // Each fresh sequence is a single C# operand. Its elements are snapshotted
         // only after all C# arguments, in the order used by the ordinary array body.
         var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
-        var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers(nameof(ParameterCapture.Capture)).OfType<IMethodSymbol>().Single();
+        string snapshot = source.Method.ResultRuleId == "comparison.fixed-tokens" ? nameof(ParameterCapture.FreezeList) : nameof(ParameterCapture.Capture);
+        var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers(snapshot).OfType<IMethodSymbol>().Single();
         var steps = ImmutableArray.CreateBuilder<int>();
         var result = ImmutableArray.CreateBuilder<GroupResultSlot>();
         foreach (var slot in source.Slots)

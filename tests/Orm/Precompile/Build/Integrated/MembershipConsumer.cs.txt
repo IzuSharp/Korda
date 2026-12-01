@@ -1,0 +1,44 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class MembershipConsumer
+{
+    internal static void Verify(OrmSession session, bool exactProfile)
+    {
+        foreach (bool compiled in new[] { true, false })
+        {
+            var trace = new List<string>();
+            int Read(string name, int value) { trace.Add(name); return value; }
+            OrmSession Open() { trace.Add("session"); return session; }
+            bool? value = compiled ? CompiledMembershipQueries.Raw(() => Read("first", 3), () => Read("second", 1), Open) :
+                OrdinaryMembershipQueries.Raw(() => Read("first", 3), () => Read("second", 1), Open);
+            if (value != true || string.Join(",", trace) != "first,second,session") throw new Exception("Raw membership changed source order.");
+            trace.Clear();
+            CapturedParameter<int> Token(string name, int v) => ParameterCapture.Capture(SqlTypes.Int32, Read(name, v));
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            value = compiled ? CompiledMembershipQueries.Frozen(() => Token("first", 1), () => Token("second", 2), Open) :
+                OrdinaryMembershipQueries.Frozen(() => Token("first", 1), () => Token("second", 2), Open);
+            long after = Sql.Param("after", SqlTypes.Int32).Id.Value;
+            if (value != true || string.Join(",", trace) != "first,second,session" || (after == before + 1) != (compiled && exactProfile))
+                throw new Exception("Frozen list tokens, dispatch or source order changed.");
+            trace.Clear();
+            try
+            {
+                if (compiled) CompiledMembershipQueries.Frozen(() => default, () => Token("second", 2), Open);
+                else OrdinaryMembershipQueries.Frozen(() => default, () => Token("second", 2), Open);
+                throw new Exception("An uninitialized token was accepted.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-BIND-001" && string.Join(",", trace) == "second") { }
+            trace.Clear();
+            bool? upper = compiled ? CompiledMembershipQueries.Staged(() => Read("upper", 3), Open) :
+                OrdinaryMembershipQueries.Staged(() => Read("upper", 3), Open);
+            if (upper != true || string.Join(",", trace) != "upper,session") throw new Exception("The staged bound changed.");
+            bool? nullableMiss = compiled ? CompiledMembershipQueries.Nullable(1, session) : OrdinaryMembershipQueries.Nullable(1, session);
+            bool? nullableHit = compiled ? CompiledMembershipQueries.Nullable(2, session) : OrdinaryMembershipQueries.Nullable(2, session);
+            bool? empty = compiled ? CompiledMembershipQueries.Empty(session) : OrdinaryMembershipQueries.Empty(session);
+            bool? frozenEmpty = compiled ? CompiledMembershipQueries.FrozenEmpty(session) : OrdinaryMembershipQueries.FrozenEmpty(session);
+            if (nullableMiss is not null || nullableHit != false || empty != true || frozenEmpty != true)
+                throw new Exception("Membership lost its null, match or empty-list semantics.");
+        }
+    }
+}

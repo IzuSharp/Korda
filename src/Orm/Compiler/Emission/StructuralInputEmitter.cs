@@ -18,6 +18,7 @@ internal static class StructuralInputEmitter
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery input, CompiledSitePlan site, string owner, string row)
     {
         if (!input.RoutineValues.IsEmpty) return RoutineValueEmitter.Build(input, site, owner, row);
+        if (input.MembershipList is not null) return FixedMembershipEmitter.Build(input, site, owner, row);
         if (input.Call.Syntax is not InvocationExpressionSyntax original || input.Root.Syntax is not ExpressionSyntax query ||
             !query.Span.Contains(original.Span) || input.Slots.Length != site.Captures.Length)
             throw RewriteVerifier.Invalid("The captured SQL operands do not belong to the proved query.");
@@ -103,6 +104,7 @@ internal static class StructuralInputEmitter
             string? sqlType = slot.TypeSource switch
             {
                 StructuralInputType.Temporal => null,
+                StructuralInputType.StagedUpper => Orm + "SqlTypes." + ScalarValueType.Find(slot.Carrier)!.DescriptorMember(slot.Descriptor),
                 StructuralInputType.ArrayType => "declaration.Type",
                 StructuralInputType.ElementType => "declaration.Element",
                 StructuralInputType.DeclaredType => "declaration",

@@ -15,7 +15,10 @@ using Microsoft.CodeAnalysis.Text;
 internal static partial class ArrayQueryCases
 {
     private sealed record ArrayCase(string Source, Func<SqlProfile, Rendered> Render);
-    private sealed record Rendered(TemplateId Id, string Sql, ResultShape Shape, ImmutableArray<ParameterOccurrence> Parameters);
+    private sealed record Rendered(TemplateId Id, string Sql, ResultShape Shape, ImmutableArray<ParameterOccurrence> Parameters)
+    {
+        internal ImmutableArray<ListParameterShape> Lists { get; init; } = [];
+    }
 
     private static SqlArrayType<SqlArray<int>, int> Integers => Sql.ArrayType(SqlTypes.Int32);
     private static SqlArrayType<SqlArray<string?>, string?> Strings => Sql.ArrayType(SqlTypes.NullableText);
@@ -99,6 +102,7 @@ internal static partial class ArrayQueryCases
                     if (!plan.Variants.Single().Templates.TryGetValue(profile.Name, out var actual) ||
                         actual.Sql != expected.Sql || actual.TemplateId != expected.Id || actual.Result is null ||
                         !actual.Result.Columns.SequenceEqual(expected.Shape.Columns) || !actual.Result.Members.SequenceEqual(expected.Shape.Members) ||
+                        !actual.ListParameters.Select(l => (l.ElementType, l.Count)).SequenceEqual(expected.Lists.Select(l => (l.ElementType, l.Count))) ||
                         !Occurrences(actual.Parameters).SequenceEqual(Occurrences(expected.Parameters))) throw new InvalidDataException($"{profile.Name}: {fixture.Source}");
                 }
                 foreach (var call in site.Site.Root.Syntax.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>())

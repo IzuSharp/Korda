@@ -38,7 +38,10 @@ internal static class CompiledSiteEmitter
             !compilation.ContainsSyntaxTree(original.SyntaxTree) || original.ContainsDirectives ||
             original.ArgumentList.Arguments.Count is < 1 or > 3 ||
             plan.Site.Policy == SqlPrecompilePolicy.Off || plan.Variants.IsEmpty || !plan.ExplicitInputs.IsEmpty ||
-            !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true, ListShapes.IsEmpty: true } replay ||
+            !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true } replay ||
+            (plan.StructuralInputQuery?.MembershipList is { } list
+                ? replay.ListShapes is not [{ LogicalSlot: 0, SourceId: 0, ElementIndex: null, ExpectedCount: var count }] || count != list.Count
+                : !replay.ListShapes.IsEmpty) ||
             plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.TerminalInternalBind, RequiresValidationMarker: false } boundary] ||
             boundary.TerminalSiteId != plan.Site.SiteId)
             return false;

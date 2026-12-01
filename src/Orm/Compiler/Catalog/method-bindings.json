@@ -529981,6 +529981,192 @@
       "EvaluationRecipeId": "capture-value",
       "ReplayRecipeId": "Korda.Orm.Sql.PercentileDisc",
       "AvailabilityId": "aggregate.percentileDisc"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.BetweenAndStep`1.And(`0)",
+      "DeclaringType": "Korda.Orm.BetweenAndStep`1",
+      "MethodName": "And",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "!0"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.and.upper",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.BetweenAndStep.And",
+      "ResultRuleId": "comparison.staged-upper",
+      "EvaluationRecipeId": "capture.comparison-operands",
+      "ReplayRecipeId": "Korda.Orm.BetweenAndStep.And",
+      "AvailabilityId": "atom.a05.and.upper"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.In``1(Korda.Orm.Field{``0},System.Collections.Generic.IEnumerable{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "In",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.in",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.In",
+      "ResultRuleId": "comparison.fixed-values",
+      "EvaluationRecipeId": "capture.fixed-list",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.In",
+      "AvailabilityId": "atom.a05.in"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Compilation.CompiledSqlValues.In``1(Korda.Orm.Field{``0},System.Collections.Immutable.ImmutableArray{Korda.Orm.CapturedParameter{``0}})",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlValues",
+      "MethodName": "In",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.CapturedParameter`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.in",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.In",
+      "ResultRuleId": "comparison.fixed-tokens",
+      "EvaluationRecipeId": "retain.fixed-list-tokens",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.In",
+      "AvailabilityId": "atom.a05.in"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.NotIn``1(Korda.Orm.Field{``0},System.Collections.Generic.IEnumerable{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "NotIn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.notIn",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.NotIn",
+      "ResultRuleId": "comparison.fixed-values",
+      "EvaluationRecipeId": "capture.fixed-list",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.NotIn",
+      "AvailabilityId": "atom.a05.notIn"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Compilation.CompiledSqlValues.NotIn``1(Korda.Orm.Field{``0},System.Collections.Immutable.ImmutableArray{Korda.Orm.CapturedParameter{``0}})",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlValues",
+      "MethodName": "NotIn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.CapturedParameter`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a05.notIn",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.NotIn",
+      "ResultRuleId": "comparison.fixed-tokens",
+      "EvaluationRecipeId": "retain.fixed-list-tokens",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.NotIn",
+      "AvailabilityId": "atom.a05.notIn"
     }
   ]
 }
