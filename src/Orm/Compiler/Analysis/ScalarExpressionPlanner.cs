@@ -48,8 +48,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         string? id = binding.OperationId;
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
-        if (id is "select.projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
-            return Composite(call, binding, null, id is "select.projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
+            return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
         if (id is "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge")
         {
             if (field is null || call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_Int32 }])
