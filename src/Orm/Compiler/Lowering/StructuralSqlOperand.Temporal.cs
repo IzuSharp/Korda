@@ -42,9 +42,11 @@ internal sealed partial class StructuralSqlOperand
             return true;
         }
         bool metadata = binding.ResultRuleId is "temporal.closed-unit" or "temporal.closed-model" or "temporal.closed-clock";
-        if (!metadata && binding.OperationId is not ("scalar.currentDate" or "scalar.currentLocalDate" or "scalar.currentTime" or
+        bool compact = ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarModel.CompactPart(function) is not null;
+        if (!metadata && !compact && binding.OperationId is not ("scalar.currentDate" or "scalar.currentLocalDate" or "scalar.currentTime" or
             "scalar.currentTimestamp" or "scalar.currentLocalDateTime" or "scalar.currentInstant" or "scalar.currentOffsetTime" or
-            "scalar.now" or "temporal.extract" or "temporal.dateAdd" or "scalar.dateAdd")) return false;
+            "scalar.now" or "temporal.extract" or "temporal.extractLarge" or "temporal.dateAdd" or "scalar.dateAdd" or
+            "scalar.localDateAdd" or "temporal.localDateAdd" or "temporal.timestampAdd" or "temporal.localDateTimeAdd")) return false;
 
         object? owner = input is IPropertyReferenceOperation { Instance: { } receiver } ? Read(receiver, receiver.Type!) : null;
         var arguments = new object?[symbol.Parameters.Length];
@@ -65,12 +67,32 @@ internal sealed partial class StructuralSqlOperand
             ("clock.currentLocalDateTime", [Field<int> p], _) => Sql.CurrentLocalDateTime(p),
             ("clock.now", [Field<int> p], _) => Sql.Now(p),
             ("scalar.dateAdd", [Field<DateOnly> date, Field<int> amount], _) => Sql.DateAdd(date, amount),
+            ("scalar.dateAdd", [Field<DateOnly?> date, Field<int?> amount], _) => Sql.DateAddNullable(date, amount),
             ("temporal.dateAdd", [Field<DateOnly> date, Field<int> amount, SqlDatePart part], _) => Sql.DateAdd(date, amount, part),
-            ("temporal.extract", [Field<DateOnly> date, SqlDatePart part], _) => Sql.Extract(date, part),
-            ("temporal.extract", [Field<DateTime> stamp, SqlDatePart part], _) => Sql.Extract(stamp, part),
-            ("model.scalar.getDateAddDatePart", [Field<DateOnly?> date], _) => date.GetDateAddDatePart(),
+            ("temporal.dateAdd", [Field<DateOnly?> date, Field<int?> amount, SqlDatePart part], _) => Sql.DateAddNullable(date, amount, part),
+            ("scalar.localDateAdd", [Field<DateOnly> date, Field<int> amount], _) => Sql.LocalDateAdd(date, amount),
+            ("scalar.localDateAdd", [Field<DateOnly?> date, Field<int?> amount], _) => Sql.LocalDateAddNullable(date, amount),
+            ("temporal.localDateAdd", [Field<DateOnly> date, Field<int> amount, SqlDatePart part], _) => Sql.LocalDateAdd(date, amount, part),
+            ("temporal.localDateAdd", [Field<DateOnly?> date, Field<int?> amount, SqlDatePart part], _) => Sql.LocalDateAddNullable(date, amount, part),
+            ("temporal.timestampAdd", [Field<DateTime> stamp, Field<int> amount], _) => Sql.TimestampAdd(stamp, amount),
+            ("temporal.timestampAdd", [Field<DateTime?> stamp, Field<int?> amount], _) => Sql.TimestampAddNullable(stamp, amount),
+            ("temporal.timestampAdd", [Field<DateTime> stamp, Field<int> amount, SqlDatePart part], _) => Sql.TimestampAdd(stamp, amount, part),
+            ("temporal.timestampAdd", [Field<DateTime?> stamp, Field<int?> amount, SqlDatePart part], _) => Sql.TimestampAddNullable(stamp, amount, part),
+            ("temporal.localDateTimeAdd", [Field<DateTime> stamp, Field<int> amount], _) => Sql.LocalDateTimeAdd(stamp, amount),
+            ("temporal.localDateTimeAdd", [Field<DateTime?> stamp, Field<int?> amount], _) => Sql.LocalDateTimeAddNullable(stamp, amount),
+            ("temporal.localDateTimeAdd", [Field<DateTime> stamp, Field<int> amount, SqlDatePart part], _) => Sql.LocalDateTimeAdd(stamp, amount, part),
+            ("temporal.localDateTimeAdd", [Field<DateTime?> stamp, Field<int?> amount, SqlDatePart part], _) => Sql.LocalDateTimeAddNullable(stamp, amount, part),
+            ("temporal.extract" or "temporal.extractLarge", [IField source, SqlDatePart part], _) =>
+                ExtractField(source, part, ResultType(), binding.OperationId == "temporal.extractLarge", input),
+            ("temporal.extract", [IField source, SqlDatePart part, SqlTypeDescriptor descriptor], _) =>
+                ExtractField(source, part, descriptor, large: false, input),
+            (_, [IField source], _) when compact =>
+                BuildTemporalField(source, ResultType(), (payload, result) =>
+                    SqlSemanticBuilder.ScalarFunction(function, [payload.Node], [source.TypeDescriptor], result), input),
+            ("model.scalar.getDateAddDatePart", [IField field], _) => ScalarModel.DatePart(field, FunctionId.DateAdd),
             ("model.scalar.withDateAddDatePart", [Field<DateOnly?> date, var part], _) => date.WithDateAddDatePart((SqlDatePart?)part),
-            ("model.scalar.getExtractDatePart", [Field<int> extract], _) => extract.GetExtractDatePart(),
+            ("model.scalar.withDateAddDatePart", [Field<DateTime?> stamp, var part], _) => stamp.WithDateAddDatePart((SqlDatePart?)part),
+            ("model.scalar.getExtractDatePart", [IField field], _) => ScalarModel.DatePart(field, FunctionId.Extract)!.Value,
             (_, [SqlDatePart part], _) when symbol.Name == nameof(DatePartNames.ToSql) => part.ToSql(),
             (_, [SqlDatePart part], _) when symbol.Name == nameof(DatePartNames.ToKeyword) => part.ToKeyword(),
             (_, [SqlDatePart part], _) when symbol.Name == nameof(DatePartNames.ToName) => part.ToName(),
@@ -83,6 +105,21 @@ internal sealed partial class StructuralSqlOperand
         IncludesStructuralQuery = true;
         recipes.Add(binding.ReplayRecipeId);
         return true;
+
+        SqlTypeDescriptor ResultType() => symbol.ReturnType is INamedTypeSymbol { TypeArguments: [var carrier] } &&
+            Model.ScalarValueType.Find(carrier) is { } found ? found.Descriptor :
+            throw new Unproved(input, "ORMPC004", "The temporal model requires a declared result type.");
+    }
+
+    private static IField ExtractField(IField source, SqlDatePart part, SqlTypeDescriptor type, bool large, IOperation at) =>
+        BuildTemporalField(source, type, (payload, result) => SqlSemanticBuilder.TemporalExtract(
+            large ? FunctionId.ExtractLarge : FunctionId.Extract, payload.Node, source.TypeDescriptor, part, result), at);
+
+    private static IField BuildTemporalField(IField source, SqlTypeDescriptor result, Func<IFieldPayload, SqlTypeDescriptor, SqlNode> build, IOperation at)
+    {
+        var payload = QueryProjection.Payload(source);
+        var operand = new SqlFieldOperand(build(payload, result), payload.Captured, result);
+        return StructuralArrayModel.RecoverField(operand, result, at);
     }
 
     private static (SqlTypeDescriptor Type, IField Field) CapturedTemporal(string name, IOperation at) => name switch

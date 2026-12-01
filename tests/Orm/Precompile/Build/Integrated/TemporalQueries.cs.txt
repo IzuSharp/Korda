@@ -31,7 +31,34 @@ internal static class CompiledTemporalQueries
     internal static DateTime RequestedClock(Func<int> precision, Func<OrmSession> session) =>
         Sql.Select(Sql.CurrentLocalDateTime(precision())).First(session());
 
+    internal static string NumericDatePart(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.Extract(Sql.CurrentDate(), SqlDatePart.Month, SqlTypes.Decimal).GetExtractDatePart().ToSql())).First(session);
+    internal static string CompactEpochPart(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.EpochLarge(Sql.CurrentDate()).GetExtractDatePart().ToKeyword().Text)).First(session);
+    internal static string UpdatedClockUnit(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.TimestampAdd(Sql.CurrentTimestamp(), Sql.One(), SqlDatePart.Day)
+            .WithDateAddDatePart(SqlDatePart.Hour).GetDateAddDatePart()!.Value.ToName().Segment)).First(session);
+    internal static string CapturedClockUnit(Func<string?> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.Literal(Sql.ExtractNullable(Sql.LocalTime(text()), SqlDatePart.Minute, SqlTypes.NullableDecimal)
+            .GetExtractDatePart().ToSql())).First(session());
+
+    internal static short SmallResult(OrmSession session) =>
+        Sql.Select(Sql.Extract(new DateOnly(2024, 2, 29), SqlDatePart.Month, SqlTypes.Int16)).First(session);
+    internal static short? NullableSmall(DateOnly? date, OrmSession session) =>
+        Sql.Select(Sql.ExtractNullable(date, SqlDatePart.Month, SqlTypes.NullableInt16)).First(session);
+    internal static float SingleResult(OrmSession session) =>
+        Sql.Select(Sql.Extract(new DateOnly(2024, 2, 29), SqlDatePart.Year, SqlTypes.Float32)).First(session);
+    internal static double DoubleResult(OrmSession session) =>
+        Sql.Select(Sql.Extract(new DateOnly(2024, 2, 29), SqlDatePart.Day, SqlTypes.Float64)).First(session);
+
 #if !KORDA_ORM_SQLITE_FIXTURE
+    internal static ulong UnsignedResult(OrmSession session) =>
+        Sql.Select(Sql.Extract(new DateOnly(2024, 2, 29), SqlDatePart.Year, SqlTypes.UInt64)).First(session);
+    internal static ulong? NullableUnsigned(DateOnly? date, OrmSession session) =>
+        Sql.Select(Sql.ExtractNullable(date, SqlDatePart.Year, SqlTypes.NullableUInt64)).First(session);
+    internal static decimal DecimalResult(OrmSession session) =>
+        Sql.Select(Sql.Extract(new DateOnly(2024, 2, 29), SqlDatePart.Month, SqlTypes.Decimal)).First(session);
+
     internal static DateTimeOffset? Instant(string? value, OrmSession session) => Sql.Select(Sql.Instant(value)).First(session);
     internal static DateTimeOffset? OffsetStamp(string? value, OrmSession session) => Sql.Select(Sql.OffsetDateTime(value)).First(session);
     internal static SqlOffsetTime OffsetClock(string value, OrmSession session) => Sql.Select(Sql.OffsetTime(value)).First(session);

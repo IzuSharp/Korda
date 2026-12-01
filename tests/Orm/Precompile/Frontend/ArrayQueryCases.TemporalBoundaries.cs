@@ -22,6 +22,8 @@ internal static partial class ArrayQueryCases
                 string TextResult(OrmSession s) => Sql.Select(Sql.Extract(new DateOnly(2024, 2, 29), SqlDatePart.Month, SqlTypes.Text)).First(s);
                 int Required(OrmSession s) => Sql.Select(Sql.ExtractNullable((DateOnly?)null, SqlDatePart.Month, SqlTypes.Int32)).First(s);
                 DateTime BadFieldPrecision(OrmSession s) => Sql.Select(Sql.CurrentTimestamp(Sql.Literal(-2))).First(s);
+                string WrongModel(OrmSession s) => Sql.Select(Sql.Literal(Sql.One().GetExtractDatePart().ToSql())).First(s);
+                string InvalidReplacement(OrmSession s) => Sql.Select(Sql.Literal(Sql.LocalDateAdd(Sql.CurrentDate(), Sql.One()).WithDateAddDatePart(SqlDatePart.Epoch).GetDateAddDatePart()!.Value.ToSql())).First(s);
                 string UnknownKeyword(OrmSession s) => Sql.Select(Sql.Literal(((SqlDatePart)90).ToKeyword().Text)).First(s);
             }
             """;
@@ -35,8 +37,8 @@ internal static partial class ArrayQueryCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 mode, profiles, catalog.Bindings, catalog.Matches, default);
-            string[] codes = ["ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"];
-            if (sites.Length != codes.Length) throw new InvalidDataException("Expected six temporal boundary sites.");
+            string[] codes = ["ORMPC004", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"];
+            if (sites.Length != codes.Length) throw new InvalidDataException("Unexpected number of temporal boundary sites.");
             for (int i = 0; i < sites.Length; i++)
             {
                 var site = sites[i];
