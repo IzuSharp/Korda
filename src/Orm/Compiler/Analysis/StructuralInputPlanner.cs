@@ -17,7 +17,7 @@ internal static class StructuralInputPlanner
         if (calls.Length != 1) return null;
         var call = calls[0];
         if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
-            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
+            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-separator" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
         var reader = new StructuralSqlOperand(matcher, recipes) { CapturedCall = call };

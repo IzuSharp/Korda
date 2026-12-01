@@ -79,7 +79,7 @@ internal static class StructuralInputEmitter
                     names[ordinal] = slot.ElementIndex is null ? Field(slot) : $"{Orm}Sql.Array({Orm}Sql.ArrayType({Orm}SqlTypes.Int32), {Field(slot)})";
                 else throw RewriteVerifier.Invalid("The scalar array input has an unexpected number of snapshots.");
             }
-            else if (input.Method.ResultRuleId == "comparison.captured")
+            else if (input.Method.ResultRuleId is "comparison.captured" or "aggregate.captured-separator")
             {
                 string type = argument.Parameter!.Type.ToDisplayString(TypeName);
                 string local = "argument" + ordinal;
@@ -113,6 +113,7 @@ internal static class StructuralInputEmitter
                 StructuralInputType.Numeric => Orm + "SqlTypes." + ScalarValueType.Of(slot.Descriptor).Member,
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
                 StructuralInputType.Text => Orm + "SqlTypes.Text",
+                StructuralInputType.Binary => Orm + "SqlTypes.Binary",
                 StructuralInputType.Xml => Orm + "SqlXml.Type",
                 StructuralInputType.Json => Orm + "Sql.GetDataType<" + Orm + "JsonText>()",
                 StructuralInputType.Jsonb => Orm + "Sql.GetDataType<" + Orm + "JsonbText>()",
@@ -170,7 +171,7 @@ internal static class StructuralInputEmitter
                 target = member.WithName(SyntaxFactory.IdentifierName(nameof(XmlExistsPassingStep.PassingByRef)));
         }
         var replayCall = original.WithExpression(target).WithArgumentList(SyntaxFactory.ArgumentList(SyntaxFactory.SeparatedList(replayArguments)));
-        if (input.Method.ResultRuleId == "comparison.captured" && input.Call.TargetMethod.IsExtensionMethod)
+        if (input.Method.ResultRuleId is "comparison.captured" or "aggregate.captured-separator" && input.Call.TargetMethod.IsExtensionMethod)
         {
             string name = original.Expression switch
             {
