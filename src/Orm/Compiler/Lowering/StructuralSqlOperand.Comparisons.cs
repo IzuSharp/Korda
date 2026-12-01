@@ -30,7 +30,7 @@ internal sealed partial class StructuralSqlOperand
         else if (owner == nameof(Sql) && binding.OperationId is "atom.a05.exists" or "atom.a05.unique" &&
             call.Arguments is [var sourceArgument] && Read(sourceArgument.Value, sourceArgument.Parameter!.Type) is Query<object> predicateQuery)
             result = method.Name == nameof(Sql.Exists) ? Sql.Exists(predicateQuery) : Sql.Unique(predicateQuery);
-        else if (binding.ResultRuleId == "comparison.closed" || windowHandles is not null && binding.ResultRuleId == "comparison.parameter")
+        else if (binding.ResultRuleId == "comparison.closed" || AreClosedFields() || windowHandles is not null && binding.ResultRuleId == "comparison.parameter")
         {
             object? receiver = call.Instance is { } instance ? Read(instance, instance.Type!) : null;
             var args = new object?[method.Parameters.Length];
@@ -86,6 +86,12 @@ internal sealed partial class StructuralSqlOperand
         else return false;
         recipes.Add(binding.ReplayRecipeId);
         return true;
+
+        bool AreClosedFields() =>
+            binding.ResultRuleId == "condition.three-valued" && owner == nameof(FieldOperations) &&
+            method.Name is nameof(FieldOperations.Eq) or nameof(FieldOperations.Ne) or nameof(FieldOperations.Gt) or nameof(FieldOperations.Ge)
+                or nameof(FieldOperations.Lt) or nameof(FieldOperations.Le) &&
+            method.Parameters.Length == 2 && method.Parameters.All(p => p.Type is INamedTypeSymbol { Name: nameof(Field<int>), Arity: 1 });
     }
 
     private sealed record ClosedComparison(string Name, object?[] Arguments, object? Receiver, IOperation At) : IStructuralFieldOperation

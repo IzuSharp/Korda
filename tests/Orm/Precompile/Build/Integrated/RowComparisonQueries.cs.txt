@@ -388,6 +388,51 @@ internal static class CompiledRows
         Sql.Select(Sql.Literal(Sql.Exists(Sql.Select(Sql.One())).WithExistsQuery(Sql.Select(Sql.One(), Sql.Two()))
             .GetExistsQuery().Columns.Length)).Single(session);
 
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static long DistinctAggregatePairs(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountDistinct(Sql.Row(table.Column("n", SqlTypes.Int32), table.Column("s", SqlTypes.NullableText))))
+            .From(table).Single(session);
+    }
+
+    internal static long DistinctAggregateColumn(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountLargeDistinct(Sql.Row(table.Column("n", SqlTypes.Int32)))).From(table).Single(session);
+    }
+
+    internal static int? SmallestAggregate(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Min(table.Column("n", SqlTypes.Int32))).From(table).Single(session);
+    }
+
+    internal static string? LargestDistinctText(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.MaxDistinctReference(table.Column("s", SqlTypes.NullableText))).From(table).Single(session);
+    }
+
+    internal static bool? AggregateTruth(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Every(table.Column("n", SqlTypes.Int32).Gt(Sql.Zero()))).From(table).Single(session);
+    }
+
+    internal static int? AggregateBits(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.BitOrAgg(table.Column("n", SqlTypes.Int32))).From(table).Single(session);
+    }
+
+    internal static string? AggregateText(OrmSession session) =>
+        Sql.Select(Sql.StringAgg(Sql.Literal("cedar"), Sql.Literal(","))).Single(session);
+
+    internal static int? ModalAggregate(OrmSession session) =>
+        Sql.Select(Sql.Mode(Sql.Literal((int?)19))).Single(session);
+#endif
+
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
         Sql.Select(Sql.JsonObject(Sql.JsonEntry(value: value(), type: SqlTypes.Int32, key: key()))).First(open());
 

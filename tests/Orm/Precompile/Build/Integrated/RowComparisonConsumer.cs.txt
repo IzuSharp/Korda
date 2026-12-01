@@ -376,6 +376,46 @@ internal static class RowComparisonConsumer
             int secondMember = original ? OriginalRows.ScalarOrderedListField(session) : CompiledRows.ScalarOrderedListField(session);
             int columns = original ? OriginalRows.ScalarExistenceColumns(session) : CompiledRows.ScalarExistenceColumns(session);
             if (secondMember != 1 || columns != 2) throw new Exception("Predicate replacement lost projection degree or input order.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            using (var setData = db.CreateCommand())
+            {
+                foreach (string text in new[] {
+                    "CREATE TEMPORARY TABLE IF NOT EXISTS orm_aggregate_set (n INTEGER NOT NULL, s VARCHAR(20))",
+                    "DELETE FROM orm_aggregate_set",
+                    "INSERT INTO orm_aggregate_set VALUES (1,'a'),(1,'a'),(2,NULL),(2,'b')" })
+                {
+                    setData.CommandText = text;
+                    setData.ExecuteNonQuery();
+                }
+            }
+            bool postgresSet = db.GetType().Namespace == "Npgsql";
+            bool sqliteSet = db is Microsoft.Data.Sqlite.SqliteConnection;
+            try
+            {
+                long pairs = original ? OriginalRows.DistinctAggregatePairs(session) : CompiledRows.DistinctAggregatePairs(session);
+                if (sqliteSet || pairs != (postgresSet ? 3 : 2)) throw new Exception($"Unexpected count of distinct tuples: {pairs}.");
+            }
+            catch (KordaOrmException error) when (sqliteSet && error.Code == "KORM-DIALECT-001" && error.Operation == "count.distinct-tuple") { }
+            long distinctColumn = original ? OriginalRows.DistinctAggregateColumn(session) : CompiledRows.DistinctAggregateColumn(session);
+            int? smallest = original ? OriginalRows.SmallestAggregate(session) : CompiledRows.SmallestAggregate(session);
+            string? largest = original ? OriginalRows.LargestDistinctText(session) : CompiledRows.LargestDistinctText(session);
+            bool? truth = original ? OriginalRows.AggregateTruth(session) : CompiledRows.AggregateTruth(session);
+            string? list = original ? OriginalRows.AggregateText(session) : CompiledRows.AggregateText(session);
+            if (distinctColumn != 2 || smallest != 1 || largest != "b" || truth != true || list != "cedar")
+                throw new Exception($"Set aggregates changed the duplicate, NULL, or input values: {distinctColumn}, {smallest}, {largest}, {truth}, {list}.");
+            try
+            {
+                int? bits = original ? OriginalRows.AggregateBits(session) : CompiledRows.AggregateBits(session);
+                if (sqliteSet || bits != 3) throw new Exception($"Unexpected aggregate bits: {bits}.");
+            }
+            catch (KordaOrmException error) when (sqliteSet && error.Code == "KORM-DIALECT-001" && error.Operation == "aggregate.grammar") { }
+            try
+            {
+                int? modal = original ? OriginalRows.ModalAggregate(session) : CompiledRows.ModalAggregate(session);
+                if (!postgresSet || modal != 19) throw new Exception($"Unexpected ordered mode: {modal}.");
+            }
+            catch (KordaOrmException error) when (!postgresSet && error.Code == "KORM-DIALECT-001" && error.Operation == "ordered-set") { }
+#endif
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }
             string MemberKey() { memberTrace.Add("key"); return "a.b"; }
