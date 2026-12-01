@@ -30,13 +30,30 @@ internal static class RecordShapeCases
         methods.Add(($"{record}.Field<bool>(Sql.Name(\"flag\")) is not null", true));
         methods.Add(($"{record}.Field<long>(3) is not null", false));
         methods.Add(("Sql.RecordType().Fields.Length", 0));
+        const string catalog = "Sql.Catalog(\"cat\").WithSchemas(Sql.Schema(\"first\"), Sql.Schema(\"second\"))";
+        const string schema = "Sql.Schema(\"s\").WithContents(domains: new SqlDomain[] { Sql.Domain<int>(\"a\"), Sql.Domain(Sql.Name(\"b\"), SqlTypes.Int32) }, sequences: new ISqlSequenceDeclaration[] { Sql.Sequence(Sql.Name(\"a\")), Sql.Sequence<int>(Sql.Name(\"b\")), Sql.Sequence(Sql.Name(\"d\"), SqlTypes.Int32) })";
+        methods.Add(($"{catalog}.GetSchemas()[1].GetName()", "second"));
+        methods.Add(($"{catalog}.SchemaStream().Count()", 2));
+        methods.Add(($"{schema}.GetDomains()[1].GetUnqualifiedName().Last()", "b"));
+        methods.Add(($"{schema}.DomainStream().Count()", 2));
+        methods.Add(($"{schema}.GetSequences().Length", 3));
+        methods.Add(($"{schema}.SequenceStream().Count()", 3));
+        methods.Add(($"{schema}.GetSequence(\"b\") is not null", true));
+        methods.Add(($"{schema}.GetSequence(Sql.Name(\"absent\")) is null", true));
+        methods.Add(("Sql.Domain(Sql.Name(\"no_type\")).BaseType is null", true));
+        methods.Add(("Sql.Domain<int>(Sql.Name(\"n\")).Type is not null", true));
+        methods.Add(("Sql.Domain(\"typed\", SqlTypes.Int32).GetChecks().Length", 0));
+        methods.Add(("Sql.Name(\"s\", \"n\").Parts()[1].Last()", "n"));
+        methods.Add(("(int)Sql.Name(\"simple\").As(Sql.Select(Sql.Literal(3))).GetMaterialized()", (int)CteMaterialization.Default));
+        methods.Add(("(int)Sql.Name(\"simple\").AsMaterialized(Sql.Select(Sql.Literal(3))).GetMaterialized()", (int)CteMaterialization.Materialized));
+        methods.Add(("(int)Sql.Name(\"simple\").AsNotMaterialized(Sql.Select(Sql.Literal(3))).GetMaterialized()", (int)CteMaterialization.NotMaterialized));
         var source = methods.Select((m, i) =>
             $"object Q{i}(OrmSession s) => Sql.Select(Sql.Literal({m.Query}{(m.Expected is string ? ", SqlTypes.Text" : "")})).Single(s);");
         const string controls = """
             object Missing(OrmSession s) => Sql.Select(Sql.Literal(Sql.RecordType(Sql.Literal(1).As("present")).Type("absent").Name, SqlTypes.Text)).Single(s);
             int Custom(OrmSession s, System.Collections.Generic.IEnumerable<IField> fields) => Sql.Select(Sql.Literal(Sql.RecordType(fields).Fields.Length)).Single(s);
             """;
-        var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Records { " + string.Join("\n", source) + controls + "}",
+        var text = SourceText.From("using System.Linq; using Korda.Orm; using Korda.Orm.Execution; class Records { " + string.Join("\n", source) + controls + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: "ClosedRecords.cs");
         var compilation = basis.AddSyntaxTrees(tree);

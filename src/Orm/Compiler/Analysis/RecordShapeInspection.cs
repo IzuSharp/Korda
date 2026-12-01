@@ -16,7 +16,7 @@ internal static partial class NameInspectionLiteral
     {
         if (operand is IIsPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } or
                 INegatedPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } } } pattern &&
-            Declaration(pattern.Value, matcher, bindings) is { } member && member is Type or IField or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or Collation or Enum)
+            Declaration(pattern.Value, matcher, bindings) is { } member && member is Type or IField or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or Collation or Enum or SqlTypeDescriptor or SqlType<int> or ISqlSequenceDeclaration)
             return (member is MissingMetadataMember) == (pattern.Pattern is IConstantPatternOperation);
         if (operand is IPropertyReferenceOperation { Property.Name: "HasValue", Instance: { } nullable } &&
             nullable.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } &&

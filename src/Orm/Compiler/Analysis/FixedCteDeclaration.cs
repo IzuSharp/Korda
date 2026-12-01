@@ -93,6 +93,18 @@ internal static partial class NameInspectionLiteral
                     throw new UnprovenOperand();
             }
         }
+        else if (call.TargetMethod.ContainingType.Name == nameof(NameOperations) && call.TargetMethod.Name is
+            nameof(NameOperations.As) or nameof(NameOperations.AsMaterialized) or nameof(NameOperations.AsNotMaterialized))
+        {
+            var relation = Name(args[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
+            var body = Projection(args[1].Value);
+            result = call.TargetMethod.Name switch
+            {
+                nameof(NameOperations.AsMaterialized) => relation.AsMaterialized(body),
+                nameof(NameOperations.AsNotMaterialized) => relation.AsNotMaterialized(body),
+                _ => relation.As(body)
+            };
+        }
         else if (call.TargetMethod.Name == nameof(NameOperations.Fields))
         {
             var relation = Name(args[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
