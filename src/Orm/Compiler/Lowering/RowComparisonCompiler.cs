@@ -340,6 +340,16 @@ internal sealed partial class ScalarFieldCompiler
     {
         try
         {
+            if (expression.Binding.OperationId == "model.n01.multisetsource.read-query")
+            {
+                var original = expression.Operands[0].Operands.Single();
+                var query = Subquery(original.Operands[0]);
+                var bag = Sql.Multiset(query);
+                if (original.Operands.Length == 2) bag = bag.As(Sql.ColumnName(Field(original.Operands[1])));
+                else if (original.ConstantValue is string alias) bag = bag.As(alias);
+                var projection = Sql.Project<DynamicRecord>([.. expression.Operands[1].Operands.Select(Field)]);
+                return bag.GetMultisetSource().AsQuery(projection);
+            }
             if (expression.Binding.OperationId == "select.where")
                 return Subquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));
             if (expression.Binding.OperationId is "select.projection" or "select.distinct-projection" &&

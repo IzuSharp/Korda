@@ -31,7 +31,7 @@ internal sealed partial class ScalarExpressionEmitter
 
     internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
-        ("nested.multiset" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
+        ("nested.multiset" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "metadata.a01.field.as" or "select.where" or "select.projection" or "select.projection-shape" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
         "atom.a04.and" or "atom.a04.or" or "atom.a04.not") ||
         node.Collector is not null || FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
@@ -150,7 +150,8 @@ internal sealed partial class ScalarExpressionEmitter
         if (node.Collector is { } collector) return EmitCollector(node, collector, syntax, function, type);
         bool instanceRangeEnd = FixedRowComparison.IsInstanceRangeEnd(method);
         bool instanceOperand = ScalarFieldCompiler.OperandRead(method);
-        if (syntax.Expression is MemberAccessExpressionSyntax access && (instanceRangeEnd || instanceOperand ||
+        bool sourceRecovery = NestedQueryProof.Recovery(method);
+        if (syntax.Expression is MemberAccessExpressionSyntax access && (instanceRangeEnd || instanceOperand || sourceRecovery ||
             method.IsExtensionMethod && call.Arguments.Any(a => a.Parameter?.Ordinal == 0 &&
                 access.Expression.Span.Contains(a.Value.Syntax.Span))))
         {
@@ -172,7 +173,7 @@ internal sealed partial class ScalarExpressionEmitter
             foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
             replayOperands.Add(nested.Replay);
         }
-        if (instanceRangeEnd || instanceOperand) AddChild("@step");
+        if (instanceRangeEnd || instanceOperand || sourceRecovery) AddChild("@step");
         for (int i = 0; i < method.Parameters.Length; i++)
         {
             var parameter = method.Parameters[i];
@@ -366,6 +367,8 @@ internal sealed partial class ScalarExpressionEmitter
             // A record field reads the schema row. Construct the frozen values row too, with ordinary slot allocation and validation.
             "row.record" when recipe == "Korda.Orm.ExtendedRowOperations.Record" && replayOperands.Count == 2 =>
                 "(" + replayOperands[0] + ", " + replayOperands[1] + ").Item1",
+            "model.n01.multisetsource.read-query" when sourceRecovery && replayOperands.Count == 2 =>
+                replayOperands[0] + ".AsQuery(" + replayOperands[1] + ")",
             "row.components" when instanceOperand && replayOperands.Count == 3 =>
                 replayOperands[0] + ".Field(" + replayOperands[1] + ", " + replayOperands[2] + ")",
             "row.range" when replayOperands.Count == 2 && (instanceRangeEnd && recipe == "Korda.Orm.RowBetweenAnd.And" ||

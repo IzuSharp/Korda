@@ -53,6 +53,18 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (id == "select.projection" && call.TargetMethod.Name == nameof(Sql.SelectDynamic) &&
             call.TargetMethod.Parameters is [var dynamicFields] && FixedRowComparison.FieldSequence(dynamicFields.Type) is not null)
             return Composite(call, binding, null, 1, false, parentGroup);
+        if (id == "model.n01.multisetsource.read-query" && NestedQueryProof.Recovery(call.TargetMethod))
+        {
+            if (NestedQueryProof.OriginalQuery(call, matcher) is null || call.Arguments is not [{ Value: IInvocationOperation shape }] ||
+                matcher.Match(shape.TargetMethod).Binding?.OperationId != "select.projection-shape")
+                return Reject(call, "ORMPC003", "Recovering a multiset requires its original query and an explicit projection.");
+            return Composite(call, binding, null, 1, false, parentGroup);
+        }
+        if (id == "model.n01.multiset.read-table" && call.Arguments is [{ Value: IInvocationOperation nested }] && NestedQueryProof.Collection(nested.TargetMethod))
+            return Composite(call, binding, null, 1, false, parentGroup);
+        if (id == "select.projection-shape" && call.Parent is IArgumentOperation { Parent: IInvocationOperation recovery } &&
+            NestedQueryProof.Recovery(recovery.TargetMethod))
+            return Composite(call, binding, null, 1, false, parentGroup);
         if (id == "select.projection-shape" && (dto?.WholeProject?.Syntax == call.Syntax || dto is not null && dto.NestedProjects.Any(p => p.Syntax == call.Syntax)))
             return Composite(call, binding, null, 1, false, parentGroup);
         if (id == "select.projection-shape" && call.TargetMethod.TypeArguments is [INamedTypeSymbol shape] &&
@@ -204,7 +216,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         int id = nextGroup++;
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) || ScalarFieldCompiler.OperandRead(call.TargetMethod) ? 1 : 0;
+        int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) || ScalarFieldCompiler.OperandRead(call.TargetMethod) || NestedQueryProof.Recovery(call.TargetMethod) ? 1 : 0;
         var children = new ScalarExpressionPlan?[arity + receiverCount];
         if (receiverCount == 1)
         {

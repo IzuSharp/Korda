@@ -19,7 +19,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     internal FiniteRowCollector? Collector { get; init; }
     internal ImmutableArray<string?> RecordConversions { get; init; }
 
-    internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where";
+    internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where" or "model.n01.multisetsource.read-query";
 
     internal IEnumerable<string> ReplayRecipes()
     {

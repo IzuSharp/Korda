@@ -202790,6 +202790,66 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.AsMultiset",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ExtendedRowOperations.GetMultisetSource``1(Korda.Orm.Field{System.Collections.Immutable.ImmutableArray{``0}})",
+      "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+      "MethodName": "GetMultisetSource",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlMultisetSource`1<!!0>",
+      "OperationId": "model.n01.multiset.read-table",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ExtendedRowOperations.GetMultisetSource",
+      "ResultRuleId": "model.multiset-source",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.GetMultisetSource",
+      "AvailabilityId": "model.n01.multiset.read-table"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlMultisetSource`1.AsQuery(Korda.Orm.Projection{`0})",
+      "DeclaringType": "Korda.Orm.SqlMultisetSource`1",
+      "MethodName": "AsQuery",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!0>",
+      "OperationId": "model.n01.multisetsource.read-query",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlMultisetSource`1.AsQuery",
+      "ResultRuleId": "model.multiset-query",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlMultisetSource`1.AsQuery",
+      "AvailabilityId": "model.n01.multisetsource.read-query"
     }
   ]
 }
