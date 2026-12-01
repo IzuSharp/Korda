@@ -58,6 +58,7 @@ internal static class RowComparisonCases
                 {
                     var make = ordinary.GetMethod("Make" + op)!.CreateDelegate<Func<int[], int[], Query<int>>>();
                     var values = Enumerable.Range(1, degree).ToArray();
+                    long firstSlot = Sql.Param("first", SqlTypes.Int32).Id.Value + 1;
                     Query<int> query;
                     try { query = make(values, values); }
                     catch (KordaOrmException error) when (error.Code == "KORM-TYPE-004")
