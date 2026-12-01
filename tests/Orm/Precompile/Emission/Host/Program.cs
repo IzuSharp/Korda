@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText")
+    .Where(m => m.Identifier.ValueText is "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
@@ -36,7 +36,7 @@ var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
     [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-if (sites.Length != 66) throw new Exception("Expected all original scalar terminal and expression sites.");
+if (sites.Length != 68) throw new Exception("Expected all original scalar terminal and expression sites.");
 var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {

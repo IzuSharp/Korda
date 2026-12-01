@@ -10,7 +10,7 @@ internal enum EvaluationInputKind { RawValue, NestedResult, ExistingCapture, Bar
 
 internal sealed record CaptureSlot(int Ordinal, ITypeSymbol ValueType, SqlTypeDescriptor Descriptor,
     IOperation Expression, BoundOperation Operation, int ParameterOrdinal, ISymbol SnapshotSymbol,
-    string? CaptureGuard, int EvaluationStepOrdinal);
+    string? CaptureGuard, int EvaluationStepOrdinal, int ResultOrdinal = 0);
 
 internal sealed record EvaluationStep(int Ordinal, EvaluationStepKind Kind, TextSpan SourceSpan,
     ImmutableArray<int> Dependencies, ITypeSymbol? ResultType)

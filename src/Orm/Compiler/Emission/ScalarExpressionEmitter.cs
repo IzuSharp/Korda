@@ -102,38 +102,42 @@ internal sealed class ScalarExpressionEmitter
         var children = node.Operands.Select(child => Emit(child, root: false)).ToArray();
         var sources = new SortedDictionary<int, string>();
         var parameters = new List<string>();
+        var replayOperands = new List<string>();
+        int child = 0;
         for (int i = 0; i < method.Parameters.Length; i++)
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (i < children.Length)
+            if (ScalarValueType.Find(parameter.Type.SpecialType) is { } scalar)
             {
-                parameters.Add(children[i].Type + " " + name);
-                foreach (int slot in children[i].Ordinals) sources.Add(slot, name + ".C" + slot);
-            }
-            else if (ScalarValueType.Find(parameter.Type.SpecialType) is { } scalar)
                 parameters.Add(scalar.Keyword + " " + name);
+                int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
+                if (capture is int ordinal)
+                {
+                    if ((uint)ordinal >= (uint)site.Captures.Length || site.Captures[ordinal] is not { CaptureGuard: null } slot ||
+                        slot.ParameterOrdinal != i || slot.ValueType.SpecialType != scalar.Carrier ||
+                        slot.Descriptor != scalar.Descriptor || slot.Operation.SourceSpan != syntax.Span || slot.Ordinal != ordinal ||
+                        !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Result.Slots.Any(s =>
+                            s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
+                        throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
+                    string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" : Orm + "SqlTypes." + scalar.Member;
+                    sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
+                    replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
+                }
+            }
+            else if (child < children.Length)
+            {
+                var nested = children[child++];
+                parameters.Add(nested.Type + " " + name);
+                foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
+                replayOperands.Add(nested.Replay);
+            }
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
                 TypeArguments: [var carrier] } && ScalarValueType.Find(carrier.SpecialType) is { } declared)
                 parameters.Add(Orm + "SqlType<" + declared.Keyword + "> " + name);
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
         }
 
-        var replayOperands = children.Select(child => child.Replay).ToList();
-        int? capture = node.CaptureOrdinal ?? node.RawOperandCaptureOrdinal;
-        if (capture is int ordinal)
-        {
-            if ((uint)ordinal >= (uint)site.Captures.Length || site.Captures[ordinal] is not
-                { CaptureGuard: null } slot || ScalarValueType.Find(slot.ValueType.SpecialType) is not { } typeInfo ||
-                slot.Descriptor != typeInfo.Descriptor || slot.Operation.SourceSpan != syntax.Span ||
-                slot.Ordinal != ordinal || !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span &&
-                    g.Result.Slots.Any(s => s.CaptureOrdinal == ordinal)))
-                throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
-            string value = node.RawOperandCaptureOrdinal.HasValue ? "@right" : "@value";
-            string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" : Orm + "SqlTypes." + typeInfo.Member;
-            sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + value + ")");
-            replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
-        }
         string replay = node.Binding.OperationId switch
         {
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
@@ -142,7 +146,7 @@ internal sealed class ScalarExpressionEmitter
                 Orm + "Sql.Literal(" + LiteralOperand(literal) + ")",
             "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
-            _ when children.Length > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
+            _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
         };
