@@ -410,10 +410,22 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
             int group = nextGroup;
+            var operand = argument.Value;
+            MethodBinding? recordRowProperty = null;
+            if (binding.OperationId == "row.components" && parameter.Ordinal == 0 && operand is IPropertyReferenceOperation
+                { Property.GetMethod: { } getter, Instance: IInvocationOperation record })
+            {
+                recordRowProperty = matcher.Match(getter).Binding;
+                if (recordRowProperty?.OperationId is not ("model.n01.record.read-fieldsrow" or "model.n01.record.read-valuesrow") ||
+                    matcher.Match(record.TargetMethod).Binding?.OperationId != "row.record")
+                    return Reject(operand, "ORMPC003", "The requested record row requires a closed record construction.");
+                operand = record;
+            }
             var child = binding.OperationId == "row.constructor" || (binding.OperationId is "query.order" or "order.key" or "query.seek" || QueryOrderProof.Page(binding.OperationId)) && parameter.Ordinal > 0 ||
                 binding.OperationId == "nested.multiset" && parameter.Type.Name == nameof(IField)
-                ? ProjectedField(argument.Value, id) : Build(argument.Value, id);
+                ? ProjectedField(operand, id) : Build(operand, id);
             if (child is null) return null;
+            if (recordRowProperty is not null) child = child with { RecordRowProperty = recordRowProperty };
             children[parameter.Ordinal + receiverCount] = child;
             bool nested = nextGroup != group;
             var kind = nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier;

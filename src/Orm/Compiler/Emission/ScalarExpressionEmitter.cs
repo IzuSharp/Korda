@@ -400,7 +400,8 @@ internal sealed partial class ScalarExpressionEmitter
                 Orm + "Sql.Project<" + projected.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + ">(" + replayOperands.Single() + ")",
             // A record field reads the schema row. Construct the frozen values row too, with ordinary slot allocation and validation.
             "row.record" when recipe == "Korda.Orm.ExtendedRowOperations.Record" && replayOperands.Count == 2 =>
-                "(" + replayOperands[0] + ", " + replayOperands[1] + ").Item1",
+                "(" + replayOperands[0] + ", " + replayOperands[1] + ")." +
+                    (node.RecordRowProperty?.OperationId == "model.n01.record.read-valuesrow" ? "Item2" : "Item1"),
             "model.n01.multisetsource.read-query" when sourceRecovery && replayOperands.Count == 2 =>
                 replayOperands[0] + ".AsQuery(" + replayOperands[1] + ")",
             "row.components" when instanceOperand && replayOperands.Count == 3 =>
@@ -416,6 +417,15 @@ internal sealed partial class ScalarExpressionEmitter
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
         };
         recipes.Add(recipe);
+        if (node.RecordRowProperty is { } recordProperty)
+        {
+            if (call.Parent is not IPropertyReferenceOperation { Property.GetMethod: { } getter, Syntax: MemberAccessExpressionSyntax selection } ||
+                getter.OriginalDefinition.GetDocumentationCommentId() != recordProperty.DocumentationId ||
+                recordProperty.ReplayRecipeId is null)
+                throw RewriteVerifier.Invalid("The compiled record row must be selected by its original bound getter.");
+            edits.Add(new(TextSpan.FromBounds(selection.Expression.Span.End, selection.Span.End), ""));
+            recipes.Add(recordProperty.ReplayRecipeId);
+        }
         EmitHelper(type, function, parameters, sources);
         return new(type, [.. sources.Keys], replay);
     }

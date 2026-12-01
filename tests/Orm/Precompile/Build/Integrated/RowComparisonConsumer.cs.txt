@@ -358,6 +358,14 @@ internal static class RowComparisonConsumer
         if (value != "declared" || slots != (!original && hit ? 0 : 4) || !trace.SequenceEqual(["values", "schema", "session"]))
             throw new Exception("The record field read a captured value or lost its unused record operand.");
         trace.Clear();
+        before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var fields = original ? OriginalRows.ReadFieldsRow(Read, Schema, Session) : CompiledRows.ReadFieldsRow(Read, Schema, Session);
+        var values = original ? OriginalRows.ReadValuesRow(Read, Schema, Session) : CompiledRows.ReadValuesRow(Read, Schema, Session);
+        slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+        if (fields != "declared" || values != "captured" || slots != (!original && hit ? 0 : 8) ||
+            !trace.SequenceEqual(["values", "schema", "session", "values", "schema", "session"]))
+            throw new Exception("The record row getter changed its selected operand, capture order or dispatch.");
+        trace.Clear();
         unused = null;
         try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }

@@ -217226,6 +217226,42 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.QueryOrderModel.WithOffset",
       "AvailabilityId": "query.offset"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRowRecord`1.get_FieldsRow",
+      "DeclaringType": "Korda.Orm.SqlRowRecord`1",
+      "MethodName": "get_FieldsRow",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "!0",
+      "OperationId": "model.n01.record.read-fieldsrow",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlRowRecord`1.get_FieldsRow",
+      "ResultRuleId": "model.row-operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlRowRecord`1.get_FieldsRow",
+      "AvailabilityId": "model.n01.record.read-fieldsrow"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRowRecord`1.get_ValuesRow",
+      "DeclaringType": "Korda.Orm.SqlRowRecord`1",
+      "MethodName": "get_ValuesRow",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "!0",
+      "OperationId": "model.n01.record.read-valuesrow",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlRowRecord`1.get_ValuesRow",
+      "ResultRuleId": "model.row-operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlRowRecord`1.get_ValuesRow",
+      "AvailabilityId": "model.n01.record.read-valuesrow"
     }
   ]
 }

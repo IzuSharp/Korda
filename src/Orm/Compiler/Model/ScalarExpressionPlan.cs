@@ -18,6 +18,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
 {
     internal FiniteRowCollector? Collector { get; init; }
     internal MethodBinding? ReceiverProperty { get; init; }
+    internal MethodBinding? RecordRowProperty { get; init; }
     internal ImmutableArray<string?> RecordConversions { get; init; }
 
     internal static bool IsQueryLayer(string? operation) => operation is "query.order" or "query.seek" or "query.limit" or "query.offset" or "query.fetch-percent" or "query.fetch-ties" or
@@ -34,5 +35,6 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
             foreach (var selector in collector.Selectors) yield return selector.Binding.ReplayRecipeId!;
         if (ReceiverProperty is { } property) yield return property.ReplayRecipeId!;
         yield return Binding.ReplayRecipeId!;
+        if (RecordRowProperty is { } recordProperty) yield return recordProperty.ReplayRecipeId!;
     }
 }

@@ -42,6 +42,12 @@ internal static class OrderedCursorCases
         pages.Add($"{left}.LimitLiteral(101).SetLimitPercent(true)");
         RowSubqueryCases.VerifyCases(basis, profiles, "PagedQueryTerminals", 2, pages, directQuery: true);
 
+        var record = "ExtendedRowOperations.Record(values: new Row<int, int>(values[1], values[0]), left: Sql.Row(Sql.Value(values[0]), Sql.Value(values[1])))";
+        RowSubqueryCases.VerifyCases(basis, profiles, "SelectedRecordRows", 2, [
+            $"Sql.Select({record}.FieldsRow.Field1())", $"Sql.Select({record}.ValuesRow.Field1())",
+            $"Sql.Select({record}.FieldsRow.Field2())", $"Sql.Select({record}.ValuesRow.Field2())"
+        ], directQuery: true);
+
         for (int degree = 1; degree <= 22; degree++)
         {
             var indexes = Enumerable.Range(1, degree).Reverse().ToArray();
