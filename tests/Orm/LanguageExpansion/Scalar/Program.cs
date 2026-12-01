@@ -263,8 +263,8 @@ internal static partial class Program
         Check(Render(Sql.Power(2D, 3D), DatabaseFamily.PostgreSql).Sql == "POWER(?, ?)", "POWER has two data occurrences.");
         Check(Render(Sql.Sin(0D), DatabaseFamily.MySql).Sql == "SIN(?)", "SIN argument must be bound.");
         Check(Render(Sql.DateAdd(new DateOnly(2024, 2, 28), 1), DatabaseFamily.MariaDb).Sql ==
-            "DATE_ADD(?, INTERVAL ? DAY)", "DATE_ADD days are data, the unit is grammar.");
-        Check(Render(Sql.CurrentSchema(), DatabaseFamily.PostgreSql).Sql == "CURRENT_SCHEMA", "PG system expression.");
+            "CAST(DATE_ADD(?, INTERVAL ? DAY) AS DATE)", "DATE_ADD days are data, the unit is grammar.");
+        Check(Render(Sql.CurrentSchema(), DatabaseFamily.PostgreSql).Sql == "CAST(CURRENT_SCHEMA AS text)", "PG system expression.");
         Check(Render(Sql.CurrentSchema(), DatabaseFamily.MySql).Sql == "DATABASE()", "MySQL uses the active database.");
         Check(Render(Sql.UuidToBin(uuid), DatabaseFamily.PostgreSql).Sql ==
             "DECODE(REPLACE(CAST(? AS TEXT), '-', ''), 'hex')", "PG UUID network byte order.");

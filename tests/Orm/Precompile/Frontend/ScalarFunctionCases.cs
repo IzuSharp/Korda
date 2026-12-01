@@ -16,6 +16,13 @@ internal static class ScalarFunctionCases
 
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        var advertised = profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            .Select(p => p with { Name = p.Name + "-vendor", Profile = p.Profile with
+            {
+                Settings = p.Profile.Settings.SetItem("block_encryption_mode", "aes-128-ecb")
+                    .SetItem("have_compress", "YES").SetItem("old_passwords", "0")
+            } });
+        profiles = [.. profiles, .. advertised];
         var indices = new Dictionary<SlotId, int>();
         Field<T>[] Fields<T>(SqlType<T> type) => Enumerable.Range(0, 4).Select(index =>
         {
@@ -23,10 +30,180 @@ internal static class ScalarFunctionCases
             indices.Add(parameter.Id, index);
             return Sql.Value(parameter);
         }).ToArray();
+        var binaries = Fields(SqlTypes.Binary);
+        var nullableBinaries = Fields(SqlTypes.NullableBinary);
         var texts = Fields(SqlTypes.Text);
+        var nullableTexts = Fields(SqlTypes.NullableText);
         var integers = Fields(SqlTypes.Int32);
         var doubles = Fields(SqlTypes.Float64);
+        var liftedIntegers = Fields(SqlTypes.NullableInt32);
+        var liftedDoubles = Fields(SqlTypes.NullableFloat64);
+        var dates = Fields(SqlTypes.Date);
+        var nullableDates = Fields(SqlTypes.NullableDate);
+        var times = Fields(SqlTypes.Time);
+        var nullableTimes = Fields(SqlTypes.NullableTime);
+        var timestamps = Fields(SqlTypes.Timestamp);
+        var nullableTimestamps = Fields(SqlTypes.NullableTimestamp);
+        var instants = Fields(SqlTypes.TimestampTz);
+        var nullableInstants = Fields(SqlTypes.NullableTimestampTz);
+        var uuids = Fields(SqlTypes.Uuid);
+        var nullableUuids = Fields(SqlTypes.NullableUuid);
         Shape[] shapes = [
+            new("BinToUuid", "b", Sql.BinToUuid(binaries[0])),
+            new("BinToUuidNullable", "B", Sql.BinToUuidNullable(nullableBinaries[0])),
+            new("Century", "a", Sql.Century(dates[0])),
+            new("CenturyNullable", "A", Sql.CenturyNullable(nullableDates[0])),
+            new("CurrentCatalog", "", Sql.CurrentCatalog()),
+            new("CurrentDate", "", Sql.CurrentDate()),
+            new("CurrentInstant", "", Sql.CurrentInstant()),
+            new("CurrentLocalDate", "", Sql.CurrentLocalDate()),
+            new("CurrentLocalDateTime", "", Sql.CurrentLocalDateTime()),
+            new("CurrentLocalTime", "", Sql.CurrentLocalTime()),
+            new("CurrentOffsetDateTime", "", Sql.CurrentOffsetDateTime()),
+            new("CurrentSchema", "", Sql.CurrentSchema()),
+            new("CurrentTime", "", Sql.CurrentTime()),
+            new("CurrentTimestamp", "", Sql.CurrentTimestamp()),
+            new("CurrentUser", "", Sql.CurrentUser()),
+            new("Date", "a", Sql.Date(dates[0])),
+            new("DateAdd", "ai", Sql.DateAdd(dates[0], integers[1])),
+            new("DateAddNullable", "AI", Sql.DateAddNullable(nullableDates[0], liftedIntegers[1])),
+            new("DateDiff", "aa", Sql.DateDiff(dates[0], dates[1])),
+            new("DateDiffNullable", "AA", Sql.DateDiffNullable(nullableDates[0], nullableDates[1])),
+            new("DateNullable", "A", Sql.DateNullable(nullableDates[0])),
+            new("DateSub", "ai", Sql.DateSub(dates[0], integers[1])),
+            new("DateSubNullable", "AI", Sql.DateSubNullable(nullableDates[0], liftedIntegers[1])),
+            new("Day", "a", Sql.Day(dates[0])),
+            new("DayNullable", "A", Sql.DayNullable(nullableDates[0])),
+            new("DayOfWeek", "a", Sql.DayOfWeek(dates[0])),
+            new("DayOfWeekNullable", "A", Sql.DayOfWeekNullable(nullableDates[0])),
+            new("DayOfYear", "a", Sql.DayOfYear(dates[0])),
+            new("DayOfYearNullable", "A", Sql.DayOfYearNullable(nullableDates[0])),
+            new("Decade", "a", Sql.Decade(dates[0])),
+            new("DecadeNullable", "A", Sql.DecadeNullable(nullableDates[0])),
+            new("Epoch", "a", Sql.Epoch(dates[0])),
+            new("EpochLarge", "a", Sql.EpochLarge(dates[0])),
+            new("EpochLargeNullable", "A", Sql.EpochLargeNullable(nullableDates[0])),
+            new("EpochNullable", "A", Sql.EpochNullable(nullableDates[0])),
+            new("Hour", "t", Sql.Hour(times[0])),
+            new("HourNullable", "T", Sql.HourNullable(nullableTimes[0])),
+            new("Instant", "z", Sql.Instant(instants[0])),
+            new("InstantNullable", "Z", Sql.InstantNullable(nullableInstants[0])),
+            new("IsoDayOfWeek", "a", Sql.IsoDayOfWeek(dates[0])),
+            new("IsoDayOfWeekNullable", "A", Sql.IsoDayOfWeekNullable(nullableDates[0])),
+            new("LocalDate", "a", Sql.LocalDate(dates[0])),
+            new("LocalDateAdd", "ai", Sql.LocalDateAdd(dates[0], integers[1])),
+            new("LocalDateAddNullable", "AI", Sql.LocalDateAddNullable(nullableDates[0], liftedIntegers[1])),
+            new("LocalDateDiff", "aa", Sql.LocalDateDiff(dates[0], dates[1])),
+            new("LocalDateDiffNullable", "AA", Sql.LocalDateDiffNullable(nullableDates[0], nullableDates[1])),
+            new("LocalDateNullable", "A", Sql.LocalDateNullable(nullableDates[0])),
+            new("LocalDateSub", "ai", Sql.LocalDateSub(dates[0], integers[1])),
+            new("LocalDateSubNullable", "AI", Sql.LocalDateSubNullable(nullableDates[0], liftedIntegers[1])),
+            new("LocalDateTime", "c", Sql.LocalDateTime(timestamps[0])),
+            new("LocalDateTimeNullable", "C", Sql.LocalDateTimeNullable(nullableTimestamps[0])),
+            new("LocalTime", "t", Sql.LocalTime(times[0])),
+            new("LocalTimeNullable", "T", Sql.LocalTimeNullable(nullableTimes[0])),
+            new("Microsecond", "t", Sql.Microsecond(times[0])),
+            new("MicrosecondNullable", "T", Sql.MicrosecondNullable(nullableTimes[0])),
+            new("Millennium", "a", Sql.Millennium(dates[0])),
+            new("MillenniumNullable", "A", Sql.MillenniumNullable(nullableDates[0])),
+            new("Millisecond", "t", Sql.Millisecond(times[0])),
+            new("MillisecondNullable", "T", Sql.MillisecondNullable(nullableTimes[0])),
+            new("Minute", "t", Sql.Minute(times[0])),
+            new("MinuteNullable", "T", Sql.MinuteNullable(nullableTimes[0])),
+            new("Month", "a", Sql.Month(dates[0])),
+            new("MonthNullable", "A", Sql.MonthNullable(nullableDates[0])),
+            new("Now", "", Sql.Now()),
+            new("OffsetDateTime", "z", Sql.OffsetDateTime(instants[0])),
+            new("OffsetDateTimeNullable", "Z", Sql.OffsetDateTimeNullable(nullableInstants[0])),
+            new("Quarter", "a", Sql.Quarter(dates[0])),
+            new("QuarterNullable", "A", Sql.QuarterNullable(nullableDates[0])),
+            new("Second", "t", Sql.Second(times[0])),
+            new("SecondNullable", "T", Sql.SecondNullable(nullableTimes[0])),
+            new("Time", "t", Sql.Time(times[0])),
+            new("TimeNullable", "T", Sql.TimeNullable(nullableTimes[0])),
+            new("Timestamp", "c", Sql.Timestamp(timestamps[0])),
+            new("TimestampNullable", "C", Sql.TimestampNullable(nullableTimestamps[0])),
+            new("ToChar", "a", Sql.ToChar(dates[0])),
+            new("ToChar", "as", Sql.ToChar(dates[0], texts[1])),
+            new("ToCharNullable", "A", Sql.ToCharNullable(nullableDates[0])),
+            new("ToCharNullable", "AS", Sql.ToCharNullable(nullableDates[0], nullableTexts[1])),
+            new("ToDate", "ss", Sql.ToDate(texts[0], texts[1])),
+            new("ToDateNullable", "SS", Sql.ToDateNullable(nullableTexts[0], nullableTexts[1])),
+            new("ToLocalDate", "ss", Sql.ToLocalDate(texts[0], texts[1])),
+            new("ToLocalDateNullable", "SS", Sql.ToLocalDateNullable(nullableTexts[0], nullableTexts[1])),
+            new("ToLocalDateTime", "ss", Sql.ToLocalDateTime(texts[0], texts[1])),
+            new("ToLocalDateTimeNullable", "SS", Sql.ToLocalDateTimeNullable(nullableTexts[0], nullableTexts[1])),
+            new("ToTimestamp", "ss", Sql.ToTimestamp(texts[0], texts[1])),
+            new("ToTimestampNullable", "SS", Sql.ToTimestampNullable(nullableTexts[0], nullableTexts[1])),
+            new("Uuid", "", Sql.Uuid()),
+            new("UuidToBin", "g", Sql.UuidToBin(uuids[0])),
+            new("UuidToBinNullable", "G", Sql.UuidToBinNullable(nullableUuids[0])),
+            new("Week", "a", Sql.Week(dates[0])),
+            new("WeekNullable", "A", Sql.WeekNullable(nullableDates[0])),
+            new("Year", "a", Sql.Year(dates[0])),
+            new("YearNullable", "A", Sql.YearNullable(nullableDates[0])),
+            new("BinaryBitLength", "b", Sql.BinaryBitLength(binaries[0])),
+            new("BinaryBitLengthNullable", "B", Sql.BinaryBitLengthNullable(nullableBinaries[0])),
+            new("BinaryConcat", "bb", Sql.BinaryConcat(binaries[0], binaries[1])),
+            new("BinaryConcatNullable", "BB", Sql.BinaryConcatNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("BinaryLength", "b", Sql.BinaryLength(binaries[0])),
+            new("BinaryLengthNullable", "B", Sql.BinaryLengthNullable(nullableBinaries[0])),
+            new("BinaryLtrim", "bb", Sql.BinaryLtrim(binaries[0], binaries[1])),
+            new("BinaryLtrimNullable", "BB", Sql.BinaryLtrimNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("BinaryMd5", "b", Sql.BinaryMd5(binaries[0])),
+            new("BinaryMd5Nullable", "B", Sql.BinaryMd5Nullable(nullableBinaries[0])),
+            new("BinaryOctetLength", "b", Sql.BinaryOctetLength(binaries[0])),
+            new("BinaryOctetLengthNullable", "B", Sql.BinaryOctetLengthNullable(nullableBinaries[0])),
+            new("BinaryOverlay", "bbi", Sql.BinaryOverlay(binaries[0], binaries[1], integers[2])),
+            new("BinaryOverlay", "bbii", Sql.BinaryOverlay(binaries[0], binaries[1], integers[2], integers[3])),
+            new("BinaryOverlayNullable", "BBI", Sql.BinaryOverlayNullable(nullableBinaries[0], nullableBinaries[1], liftedIntegers[2])),
+            new("BinaryOverlayNullable", "BBII", Sql.BinaryOverlayNullable(nullableBinaries[0], nullableBinaries[1], liftedIntegers[2], liftedIntegers[3])),
+            new("BinaryPosition", "bb", Sql.BinaryPosition(binaries[0], binaries[1])),
+            new("BinaryPosition", "bbi", Sql.BinaryPosition(binaries[0], binaries[1], integers[2])),
+            new("BinaryPositionNullable", "BB", Sql.BinaryPositionNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("BinaryPositionNullable", "BBI", Sql.BinaryPositionNullable(nullableBinaries[0], nullableBinaries[1], liftedIntegers[2])),
+            new("BinaryRtrim", "bb", Sql.BinaryRtrim(binaries[0], binaries[1])),
+            new("BinaryRtrimNullable", "BB", Sql.BinaryRtrimNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("BinarySubstring", "bi", Sql.BinarySubstring(binaries[0], integers[1])),
+            new("BinarySubstring", "bii", Sql.BinarySubstring(binaries[0], integers[1], integers[2])),
+            new("BinarySubstringNullable", "BI", Sql.BinarySubstringNullable(nullableBinaries[0], liftedIntegers[1])),
+            new("BinarySubstringNullable", "BII", Sql.BinarySubstringNullable(nullableBinaries[0], liftedIntegers[1], liftedIntegers[2])),
+            new("BinaryTrim", "bb", Sql.BinaryTrim(binaries[0], binaries[1])),
+            new("BinaryTrimNullable", "BB", Sql.BinaryTrimNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorAesDecrypt", "bb", Sql.VendorAesDecrypt(binaries[0], binaries[1])),
+            new("VendorAesDecryptNullable", "BB", Sql.VendorAesDecryptNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorAesEncrypt", "bb", Sql.VendorAesEncrypt(binaries[0], binaries[1])),
+            new("VendorAesEncryptNullable", "BB", Sql.VendorAesEncryptNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorCompress", "b", Sql.VendorCompress(binaries[0])),
+            new("VendorCompressNullable", "B", Sql.VendorCompressNullable(nullableBinaries[0])),
+            new("VendorDecode", "bb", Sql.VendorDecode(binaries[0], binaries[1])),
+            new("VendorDecodeNullable", "BB", Sql.VendorDecodeNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorDesDecrypt", "b", Sql.VendorDesDecrypt(binaries[0])),
+            new("VendorDesDecrypt", "bb", Sql.VendorDesDecrypt(binaries[0], binaries[1])),
+            new("VendorDesDecryptNullable", "B", Sql.VendorDesDecryptNullable(nullableBinaries[0])),
+            new("VendorDesDecryptNullable", "BB", Sql.VendorDesDecryptNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorDesEncrypt", "b", Sql.VendorDesEncrypt(binaries[0])),
+            new("VendorDesEncrypt", "bb", Sql.VendorDesEncrypt(binaries[0], binaries[1])),
+            new("VendorDesEncryptNullable", "B", Sql.VendorDesEncryptNullable(nullableBinaries[0])),
+            new("VendorDesEncryptNullable", "BB", Sql.VendorDesEncryptNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorEncode", "bb", Sql.VendorEncode(binaries[0], binaries[1])),
+            new("VendorEncodeNullable", "BB", Sql.VendorEncodeNullable(nullableBinaries[0], nullableBinaries[1])),
+            new("VendorPassword", "b", Sql.VendorPassword(binaries[0])),
+            new("VendorPassword", "s", Sql.VendorPassword(texts[0])),
+            new("VendorPasswordNullable", "B", Sql.VendorPasswordNullable(nullableBinaries[0])),
+            new("VendorPasswordNullable", "S", Sql.VendorPasswordNullable(nullableTexts[0])),
+            new("VendorSha1", "b", Sql.VendorSha1(binaries[0])),
+            new("VendorSha1", "s", Sql.VendorSha1(texts[0])),
+            new("VendorSha1Nullable", "B", Sql.VendorSha1Nullable(nullableBinaries[0])),
+            new("VendorSha1Nullable", "S", Sql.VendorSha1Nullable(nullableTexts[0])),
+            new("VendorSha2", "bi", Sql.VendorSha2(binaries[0], integers[1])),
+            new("VendorSha2", "si", Sql.VendorSha2(texts[0], integers[1])),
+            new("VendorSha2Nullable", "BI", Sql.VendorSha2Nullable(nullableBinaries[0], liftedIntegers[1])),
+            new("VendorSha2Nullable", "SI", Sql.VendorSha2Nullable(nullableTexts[0], liftedIntegers[1])),
+            new("VendorUncompress", "b", Sql.VendorUncompress(binaries[0])),
+            new("VendorUncompressNullable", "B", Sql.VendorUncompressNullable(nullableBinaries[0])),
+            new("VendorUncompressedLength", "b", Sql.VendorUncompressedLength(binaries[0])),
+            new("VendorUncompressedLengthNullable", "B", Sql.VendorUncompressedLengthNullable(nullableBinaries[0])),
             new("Abs", "d", Sql.Abs(doubles[0])),
             new("Ceil", "d", Sql.Ceil(doubles[0])),
             new("Floor", "d", Sql.Floor(doubles[0])),
@@ -36,6 +213,154 @@ internal static class ScalarFunctionCases
             new("Round", "di", Sql.Round(doubles[0], integers[1])),
             new("Trunc", "d", Sql.Trunc(doubles[0])),
             new("Trunc", "di", Sql.Trunc(doubles[0], integers[1])),
+            new("Acos", "d", Sql.Acos(doubles[0])),
+            new("AcosNullable", "D", Sql.AcosNullable(liftedDoubles[0])),
+            new("Asin", "d", Sql.Asin(doubles[0])),
+            new("AsinNullable", "D", Sql.AsinNullable(liftedDoubles[0])),
+            new("Atan", "d", Sql.Atan(doubles[0])),
+            new("AtanNullable", "D", Sql.AtanNullable(liftedDoubles[0])),
+            new("Acosh", "d", Sql.Acosh(doubles[0])),
+            new("AcoshNullable", "D", Sql.AcoshNullable(liftedDoubles[0])),
+            new("Asinh", "d", Sql.Asinh(doubles[0])),
+            new("AsinhNullable", "D", Sql.AsinhNullable(liftedDoubles[0])),
+            new("Atanh", "d", Sql.Atanh(doubles[0])),
+            new("AtanhNullable", "D", Sql.AtanhNullable(liftedDoubles[0])),
+            new("Cos", "d", Sql.Cos(doubles[0])),
+            new("CosNullable", "D", Sql.CosNullable(liftedDoubles[0])),
+            new("Cosh", "d", Sql.Cosh(doubles[0])),
+            new("CoshNullable", "D", Sql.CoshNullable(liftedDoubles[0])),
+            new("Sin", "d", Sql.Sin(doubles[0])),
+            new("SinNullable", "D", Sql.SinNullable(liftedDoubles[0])),
+            new("Sinh", "d", Sql.Sinh(doubles[0])),
+            new("SinhNullable", "D", Sql.SinhNullable(liftedDoubles[0])),
+            new("Tan", "d", Sql.Tan(doubles[0])),
+            new("TanNullable", "D", Sql.TanNullable(liftedDoubles[0])),
+            new("Tanh", "d", Sql.Tanh(doubles[0])),
+            new("TanhNullable", "D", Sql.TanhNullable(liftedDoubles[0])),
+            new("Exp", "d", Sql.Exp(doubles[0])),
+            new("ExpNullable", "D", Sql.ExpNullable(liftedDoubles[0])),
+            new("Ln", "d", Sql.Ln(doubles[0])),
+            new("LnNullable", "D", Sql.LnNullable(liftedDoubles[0])),
+            new("Log10", "d", Sql.Log10(doubles[0])),
+            new("Log10Nullable", "D", Sql.Log10Nullable(liftedDoubles[0])),
+            new("Sqrt", "d", Sql.Sqrt(doubles[0])),
+            new("SqrtNullable", "D", Sql.SqrtNullable(liftedDoubles[0])),
+            new("Power", "dd", Sql.Power(doubles[0], doubles[1])),
+            new("PowerNullable", "DD", Sql.PowerNullable(liftedDoubles[0], liftedDoubles[1])),
+            new("Atan2", "dd", Sql.Atan2(doubles[0], doubles[1])),
+            new("Atan2Nullable", "DD", Sql.Atan2Nullable(liftedDoubles[0], liftedDoubles[1])),
+            new("CeilNullable", "D", Sql.CeilNullable(liftedDoubles[0])),
+            new("FloorNullable", "D", Sql.FloorNullable(liftedDoubles[0])),
+            new("Cbrt", "d", Sql.Cbrt(doubles[0])),
+            new("CbrtNullable", "D", Sql.CbrtNullable(liftedDoubles[0])),
+            new("Cot", "d", Sql.Cot(doubles[0])),
+            new("CotNullable", "D", Sql.CotNullable(liftedDoubles[0])),
+            new("Deg", "d", Sql.Deg(doubles[0])),
+            new("DegNullable", "D", Sql.DegNullable(liftedDoubles[0])),
+            new("Rad", "d", Sql.Rad(doubles[0])),
+            new("RadNullable", "D", Sql.RadNullable(liftedDoubles[0])),
+            new("Square", "d", Sql.Square(doubles[0])),
+            new("SquareNullable", "D", Sql.SquareNullable(liftedDoubles[0])),
+            new("Acot", "d", Sql.Acot(doubles[0])),
+            new("AcotNullable", "D", Sql.AcotNullable(liftedDoubles[0])),
+            new("Acoth", "d", Sql.Acoth(doubles[0])),
+            new("AcothNullable", "D", Sql.AcothNullable(liftedDoubles[0])),
+            new("Coth", "d", Sql.Coth(doubles[0])),
+            new("CothNullable", "D", Sql.CothNullable(liftedDoubles[0])),
+            new("Root", "dd", Sql.Root(doubles[0], doubles[1])),
+            new("RootNullable", "DD", Sql.RootNullable(liftedDoubles[0], liftedDoubles[1])),
+            new("Log", "di", Sql.Log(doubles[0], integers[1])),
+            new("LogNullable", "DI", Sql.LogNullable(liftedDoubles[0], liftedIntegers[1])),
+            new("Sign", "d", Sql.Sign(doubles[0])),
+            new("SignNullable", "D", Sql.SignNullable(liftedDoubles[0])),
+            new("MinusNullable", "D", Sql.MinusNullable(liftedDoubles[0])),
+            new("NegNullable", "D", Sql.NegNullable(liftedDoubles[0])),
+            new("AbsNullable", "D", Sql.AbsNullable(liftedDoubles[0])),
+            new("RoundNullable", "D", Sql.RoundNullable(liftedDoubles[0])),
+            new("RoundNullable", "DI", Sql.RoundNullable(liftedDoubles[0], liftedIntegers[1])),
+            new("TruncNullable", "D", Sql.TruncNullable(liftedDoubles[0])),
+            new("TruncNullable", "DI", Sql.TruncNullable(liftedDoubles[0], liftedIntegers[1])),
+            new("WidthBucket", "dddi", Sql.WidthBucket(doubles[0], doubles[1], doubles[2], integers[3])),
+            new("WidthBucketNullable", "DDDI", Sql.WidthBucketNullable(liftedDoubles[0], liftedDoubles[1], liftedDoubles[2], liftedIntegers[3])),
+            new("BitAnd", "ii", Sql.BitAnd(integers[0], integers[1])),
+            new("BitAndNullable", "II", Sql.BitAndNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitOr", "ii", Sql.BitOr(integers[0], integers[1])),
+            new("BitOrNullable", "II", Sql.BitOrNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitXor", "ii", Sql.BitXor(integers[0], integers[1])),
+            new("BitXorNullable", "II", Sql.BitXorNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitNot", "i", Sql.BitNot(integers[0])),
+            new("BitNotNullable", "I", Sql.BitNotNullable(liftedIntegers[0])),
+            new("BitNand", "ii", Sql.BitNand(integers[0], integers[1])),
+            new("BitNandNullable", "II", Sql.BitNandNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitNor", "ii", Sql.BitNor(integers[0], integers[1])),
+            new("BitNorNullable", "II", Sql.BitNorNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitXNor", "ii", Sql.BitXNor(integers[0], integers[1])),
+            new("BitXNorNullable", "II", Sql.BitXNorNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitCount", "i", Sql.BitCount(integers[0])),
+            new("BitCountNullable", "I", Sql.BitCountNullable(liftedIntegers[0])),
+            new("Ascii", "s", Sql.Ascii(texts[0])),
+            new("AsciiNullable", "S", Sql.AsciiNullable(nullableTexts[0])),
+            new("BitLength", "s", Sql.BitLength(texts[0])),
+            new("BitLengthNullable", "S", Sql.BitLengthNullable(nullableTexts[0])),
+            new("CharLength", "s", Sql.CharLength(texts[0])),
+            new("CharLengthNullable", "S", Sql.CharLengthNullable(nullableTexts[0])),
+            new("Chr", "i", Sql.Chr(integers[0])),
+            new("ChrNullable", "I", Sql.ChrNullable(liftedIntegers[0])),
+            new("Concat", "ss", Sql.Concat(texts[0], texts[1])),
+            new("ConcatNullable", "SS", Sql.ConcatNullable(nullableTexts[0], nullableTexts[1])),
+            new("DigitsNullable", "I", Sql.DigitsNullable(liftedIntegers[0])),
+            new("LeftNullable", "SI", Sql.LeftNullable(nullableTexts[0], liftedIntegers[1])),
+            new("Length", "s", Sql.Length(texts[0])),
+            new("LengthNullable", "S", Sql.LengthNullable(nullableTexts[0])),
+            new("Lower", "s", Sql.Lower(texts[0])),
+            new("LowerNullable", "S", Sql.LowerNullable(nullableTexts[0])),
+            new("LpadNullable", "SI", Sql.LpadNullable(nullableTexts[0], liftedIntegers[1])),
+            new("LpadNullable", "SIS", Sql.LpadNullable(nullableTexts[0], liftedIntegers[1], nullableTexts[2])),
+            new("Ltrim", "s", Sql.Ltrim(texts[0])),
+            new("Ltrim", "ss", Sql.Ltrim(texts[0], texts[1])),
+            new("LtrimNullable", "S", Sql.LtrimNullable(nullableTexts[0])),
+            new("LtrimNullable", "SS", Sql.LtrimNullable(nullableTexts[0], nullableTexts[1])),
+            new("Md5Nullable", "S", Sql.Md5Nullable(nullableTexts[0])),
+            new("MidNullable", "SI", Sql.MidNullable(nullableTexts[0], liftedIntegers[1])),
+            new("MidNullable", "SII", Sql.MidNullable(nullableTexts[0], liftedIntegers[1], liftedIntegers[2])),
+            new("OctetLength", "s", Sql.OctetLength(texts[0])),
+            new("OctetLengthNullable", "S", Sql.OctetLengthNullable(nullableTexts[0])),
+            new("OverlayNullable", "SSI", Sql.OverlayNullable(nullableTexts[0], nullableTexts[1], liftedIntegers[2])),
+            new("OverlayNullable", "SSII", Sql.OverlayNullable(nullableTexts[0], nullableTexts[1], liftedIntegers[2], liftedIntegers[3])),
+            new("Position", "ss", Sql.Position(texts[0], texts[1])),
+            new("Position", "ssi", Sql.Position(texts[0], texts[1], integers[2])),
+            new("PositionNullable", "SS", Sql.PositionNullable(nullableTexts[0], nullableTexts[1])),
+            new("PositionNullable", "SSI", Sql.PositionNullable(nullableTexts[0], nullableTexts[1], liftedIntegers[2])),
+            new("RegexpReplaceAllNullable", "SSS", Sql.RegexpReplaceAllNullable(nullableTexts[0], nullableTexts[1], nullableTexts[2])),
+            new("RegexpReplaceFirstNullable", "SSS", Sql.RegexpReplaceFirstNullable(nullableTexts[0], nullableTexts[1], nullableTexts[2])),
+            new("RepeatNullable", "SI", Sql.RepeatNullable(nullableTexts[0], liftedIntegers[1])),
+            new("Replace", "ss", Sql.Replace(texts[0], texts[1])),
+            new("Replace", "sss", Sql.Replace(texts[0], texts[1], texts[2])),
+            new("ReplaceNullable", "SS", Sql.ReplaceNullable(nullableTexts[0], nullableTexts[1])),
+            new("ReplaceNullable", "SSS", Sql.ReplaceNullable(nullableTexts[0], nullableTexts[1], nullableTexts[2])),
+            new("Reverse", "s", Sql.Reverse(texts[0])),
+            new("ReverseNullable", "S", Sql.ReverseNullable(nullableTexts[0])),
+            new("RightNullable", "SI", Sql.RightNullable(nullableTexts[0], liftedIntegers[1])),
+            new("RpadNullable", "SI", Sql.RpadNullable(nullableTexts[0], liftedIntegers[1])),
+            new("RpadNullable", "SIS", Sql.RpadNullable(nullableTexts[0], liftedIntegers[1], nullableTexts[2])),
+            new("Rtrim", "s", Sql.Rtrim(texts[0])),
+            new("Rtrim", "ss", Sql.Rtrim(texts[0], texts[1])),
+            new("RtrimNullable", "S", Sql.RtrimNullable(nullableTexts[0])),
+            new("RtrimNullable", "SS", Sql.RtrimNullable(nullableTexts[0], nullableTexts[1])),
+            new("Space", "i", Sql.Space(integers[0])),
+            new("SpaceNullable", "I", Sql.SpaceNullable(liftedIntegers[0])),
+            new("SplitPartNullable", "SSI", Sql.SplitPartNullable(nullableTexts[0], nullableTexts[1], liftedIntegers[2])),
+            new("SubstringIndexNullable", "SSI", Sql.SubstringIndexNullable(nullableTexts[0], nullableTexts[1], liftedIntegers[2])),
+            new("SubstringNullable", "SI", Sql.SubstringNullable(nullableTexts[0], liftedIntegers[1])),
+            new("SubstringNullable", "SII", Sql.SubstringNullable(nullableTexts[0], liftedIntegers[1], liftedIntegers[2])),
+            new("ToHexNullable", "I", Sql.ToHexNullable(liftedIntegers[0])),
+            new("TranslateNullable", "SSS", Sql.TranslateNullable(nullableTexts[0], nullableTexts[1], nullableTexts[2])),
+            new("Trim", "s", Sql.Trim(texts[0])),
+            new("Trim", "ss", Sql.Trim(texts[0], texts[1])),
+            new("TrimNullable", "S", Sql.TrimNullable(nullableTexts[0])),
+            new("TrimNullable", "SS", Sql.TrimNullable(nullableTexts[0], nullableTexts[1])),
+            new("Upper", "s", Sql.Upper(texts[0])),
+            new("UpperNullable", "S", Sql.UpperNullable(nullableTexts[0])),
             new("Digits", "i", Sql.Digits(integers[0])),
             new("Left", "si", Sql.Left(texts[0], integers[1])),
             new("Lpad", "si", Sql.Lpad(texts[0], integers[1])),
@@ -59,16 +384,46 @@ internal static class ScalarFunctionCases
             new("Translate", "sss", Sql.Translate(texts[0], texts[1], texts[2])),
         ];
         var calls = shapes.SelectMany(shape => Enumerable.Range(0, 1 << shape.Arguments.Length)
-            .Select(mask => (Shape: shape, Mask: mask))).ToArray();
-        string Keyword(char kind) => kind switch { 's' => "string", 'i' => "int", 'd' => "double", _ => throw new InvalidOperationException() };
+            .Select(mask => (Shape: shape, Mask: mask)));
+        foreach (var batch in calls.Chunk(80))
+            CheckOverloads(basis, profiles, batch, indices);
+        VerifyTextDescriptorMismatch(basis, profiles);
+    }
+
+    private static void CheckOverloads(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles,
+        (Shape Shape, int Mask)[] calls, Dictionary<SlotId, int> indices)
+    {
+        static string Keyword(char kind)
+        {
+            string carrier = char.ToLowerInvariant(kind) switch
+            {
+                'a' => "DateOnly", 't' => "TimeOnly", 'c' => "DateTime", 'z' => "DateTimeOffset", 'g' => "Guid",
+                'b' => "byte[]", 's' => "string", 'i' => "int", 'd' => "double", 'l' => "long",
+                _ => throw new InvalidOperationException("Unexpected scalar fixture type.")
+            };
+            return char.IsUpper(kind) ? carrier + "?" : carrier;
+        }
         var methods = calls.Select((call, index) =>
         {
-            var parameters = call.Shape.Arguments.Select((kind, i) => Keyword(kind) + " p" + i);
-            var arguments = call.Shape.Arguments.Select((_, i) => (call.Mask & (1 << i)) == 0 ? $"Sql.Value(p{i})" : $"p{i}");
-            string result = call.Shape.Field is Field<double> ? "double" : "string";
-            return $"{result} Q{index}({string.Join(", ", parameters)}, System.Data.Common.DbConnection db, ProviderServices services, int limit) => Sql.Select(Sql.{call.Shape.Name}({string.Join(", ", arguments)})).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));";
+            var parameters = call.Shape.Arguments.Select((kind, i) => Keyword(kind) + " p" + i)
+                .Concat(["System.Data.Common.DbConnection db", "ProviderServices services", "int limit"]);
+            var arguments = call.Shape.Arguments.Select((_, i) => (call.Mask & (1 << i)) != 0 ? $"p{i}" :
+                call.Shape.Arguments[i] == 'B' ? $"Sql.Value<byte[]?>(p{i})" : call.Shape.Arguments[i] == 'S' ? $"Sql.Value<string?>(p{i})" : $"Sql.Value(p{i})");
+            string result = call.Shape.Field switch
+            {
+                Field<DateOnly> => "DateOnly", Field<DateOnly?> => "DateOnly?",
+                Field<TimeOnly> => "TimeOnly", Field<TimeOnly?> => "TimeOnly?",
+                Field<DateTime> => "DateTime", Field<DateTime?> => "DateTime?",
+                Field<DateTimeOffset> => "DateTimeOffset", Field<DateTimeOffset?> => "DateTimeOffset?",
+                Field<Guid> => "Guid", Field<Guid?> => "Guid?",
+                Field<long> => "long", Field<long?> => "long?",
+                Field<byte[]> => call.Shape.Field.TypeDescriptor.Nullability == SqlNullability.Nullable ? "byte[]?" : "byte[]",
+                Field<int> => "int", Field<int?> => "int?", Field<double> => "double",
+                Field<double?> => "double?", Field<string> => call.Shape.Field.TypeDescriptor.Nullability == SqlNullability.Nullable ? "string?" : "string", _ => throw new InvalidOperationException()
+            };
+            return $"{result} Q{index}({string.Join(", ", parameters)}) => Sql.Select(Sql.{call.Shape.Name}({string.Join(", ", arguments)})).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));";
         });
-        var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Cases {" + string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var text = SourceText.From("#nullable enable\nusing System; using Korda.Orm; using Korda.Orm.Execution; class Cases {" + string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("ScalarFunctions.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
         var catalog = MethodBindingCatalog.Core;
@@ -82,8 +437,28 @@ internal static class ScalarFunctionCases
             {
                 try
                 {
-                    if (call.Shape.Field is Field<double> numeric) Compare(SqlRenderer.Render(Sql.Select(numeric), profile.Profile));
-                    else Compare(SqlRenderer.Render(Sql.Select((Field<string>)call.Shape.Field), profile.Profile));
+                    switch (call.Shape.Field)
+                    {
+                        case Field<int> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<int?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<double> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<double?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<DateOnly> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<DateOnly?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<TimeOnly> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<TimeOnly?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<DateTime> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<DateTime?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<DateTimeOffset> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<DateTimeOffset?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<Guid> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<Guid?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<long> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<long?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<byte[]> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<string> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        default: throw new InvalidOperationException();
+                    }
                 }
                 catch (KordaOrmException error) when (error.Code.StartsWith("KORM-DIALECT-", StringComparison.Ordinal))
                 {
@@ -108,8 +483,38 @@ internal static class ScalarFunctionCases
                 if (!CompiledSiteEmitter.TryEmit(compilation, accepted, out var replacement, out var reason)) throw new Exception(reason);
                 replacements.Add(replacement);
             }
-            else if (site.Diagnostic?.Code != "ORMPC009") throw new Exception($"Unexpected scalar miss for {call.Shape.Name}: {site.Diagnostic?.Message}");
+            else if (site.Diagnostic?.Code != "ORMPC009" &&
+                !(site.Diagnostic?.Code == "ORMPC027" && site.RejectedProfiles.Length == profiles.Length))
+                throw new Exception($"Unexpected scalar miss for {call.Shape.Name}: {site.Diagnostic?.Message}");
         }
         RewriteVerifier.Apply(compilation, replacements);
+    }
+
+    private static void VerifyTextDescriptorMismatch(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        // A C# reference annotation permits passing a required text field to this overload.
+        // The shared SQL type rule rejects its declared nullable result for that actual input.
+        try
+        {
+            Sql.LowerNullable(Sql.Value<string?>("required", SqlTypes.Text!));
+            throw new Exception("Ordinary SQL accepted the mismatched nullable text result.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002") { }
+
+        var source = SourceText.From("""
+            #nullable enable
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            class Cases {
+                string? Query(OrmSession s) => Sql.Select(Sql.LowerNullable(Sql.Value("required"))).Single(s);
+            }
+            """, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(source, path: "NullableTextMismatch.cs");
+        var catalog = MethodBindingCatalog.Core;
+        var site = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
+            Convert.ToHexStringLower(source.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles,
+            catalog.Bindings, catalog.Matches, default).Single();
+        if (site.Plan is not null || site.Diagnostic?.Code != "ORMPC008")
+            throw new Exception("The invalid SQL text descriptor lost its semantic diagnostic.");
     }
 }

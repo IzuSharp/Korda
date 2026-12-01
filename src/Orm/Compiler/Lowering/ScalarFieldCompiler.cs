@@ -102,10 +102,15 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal static SqlType<string> TextType(ScalarExpressionPlan expression) =>
         expression.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConditional { ResultMember: nameof(SqlTypes.NullableText) } or ScalarCaseStage { Result.Nullability: SqlNullability.Nullable } ||
-        ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
+        expression.Binding.ResultRuleId == "scalar.nullable-text" ||
+        ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
     internal Field<string> Text(ScalarExpressionPlan expression) => FixedRowComparison.IsComponent(expression.Binding.OperationId)
         ? Component<string>(expression) : new(TextType(expression), TextNode(expression), ParameterValues.Empty);
+
+    internal Field<byte[]> Binary(ScalarExpressionPlan expression) => Leaf(expression,
+        expression.Binding.ResultRuleId == "scalar.nullable-binary" || ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod)
+            ? Sql.GetDataType<byte[]>() : SqlTypes.Binary);
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
@@ -118,8 +123,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         if (expression.Binding.OperationId == "model.a00.field-operand.typed")
             return Leaf(expression, SqlTypes.Text).Node;
         if (FixedRowComparison.IsComponent(expression.Binding.OperationId)) return Component<string>(expression).Node;
-        if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
         var type = TextType(expression);
+        if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, type.Descriptor);
         if (expression.Binding.OperationId == "atom.a02.literal")
             return SqlSemanticBuilder.Literal(LiteralValue.Create((string)expression.ConstantValue!, type), type.Descriptor);
         if (expression.CaptureOrdinal is { } capture) return Captured(capture, type.Descriptor);
@@ -140,26 +145,54 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode ScalarNode(ScalarExpressionPlan expression, FunctionId function, SqlTypeDescriptor result)
     {
-        var signature = ScalarFunctions.Signature(function)!;
+        var signature = ScalarFunctionRecipes.Signature(function, expression.Invocation.TargetMethod)!;
         var operands = ImmutableArray.CreateBuilder<SqlNode>(expression.Binding.ParameterRoles.Length);
         int child = 0;
         for (int i = 0; i < expression.Binding.ParameterRoles.Length; i++)
         {
-            var type = signature.Inputs[i];
+            var type = ScalarFunctionRecipes.Input(signature, i);
             if (expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i) is { } raw)
-                operands.Add(Captured(raw.CaptureOrdinal, ScalarFunctions.Descriptor(type, false)));
+            {
+                var capture = captures[raw.CaptureOrdinal];
+                operands.Add(Captured(raw.CaptureOrdinal, ScalarFunctions.Descriptor(type, capture.Descriptor.Nullability == SqlNullability.Nullable)));
+            }
             else
             {
                 var input = expression.Operands[child++];
-                operands.Add(type switch
+                var field = (INamedTypeSymbol)input.Invocation.Type!;
+                bool lifted = field.TypeArguments[0].OriginalDefinition.SpecialType == SpecialType.System_Nullable_T;
+                operands.Add((type, lifted) switch
                 {
-                    ScalarType.Int32 => Int32Node(input), ScalarType.Text => TextNode(input),
-                    ScalarType.Int64 => Int64(input).Node, ScalarType.Float64 => Leaf(input, SqlTypes.Float64).Node,
+                    (ScalarType.Int32, false) => Int32Node(input),
+                    (ScalarType.Int32, true) => Leaf(input, SqlTypes.NullableInt32).Node,
+                    (ScalarType.Binary, false) => Binary(input).Node,
+                    (ScalarType.Text, false) => TextNode(input),
+                    (ScalarType.Int64, false) => Int64(input).Node,
+                    (ScalarType.Date, false) => Leaf(input, SqlTypes.Date).Node,
+                    (ScalarType.Date, true) => Leaf(input, SqlTypes.NullableDate).Node,
+                    (ScalarType.Time, false) => Leaf(input, SqlTypes.Time).Node,
+                    (ScalarType.Time, true) => Leaf(input, SqlTypes.NullableTime).Node,
+                    (ScalarType.Timestamp, false) => Leaf(input, SqlTypes.Timestamp).Node,
+                    (ScalarType.Timestamp, true) => Leaf(input, SqlTypes.NullableTimestamp).Node,
+                    (ScalarType.TimestampTz, false) => Leaf(input, SqlTypes.TimestampTz).Node,
+                    (ScalarType.TimestampTz, true) => Leaf(input, SqlTypes.NullableTimestampTz).Node,
+                    (ScalarType.Uuid, false) => Leaf(input, SqlTypes.Uuid).Node,
+                    (ScalarType.Uuid, true) => Leaf(input, SqlTypes.NullableUuid).Node,
+                    (ScalarType.Int64, true) => Leaf(input, SqlTypes.NullableInt64).Node,
+                    (ScalarType.Float64, false) => Leaf(input, SqlTypes.Float64).Node,
+                    (ScalarType.Float64, true) => Leaf(input, SqlTypes.NullableFloat64).Node,
                     _ => throw new InvalidOperationException("Unexpected registered scalar operand.")
                 });
             }
         }
-        return Function(function, operands.MoveToImmutable(), result);
+        try
+        {
+            return Function(function, operands.MoveToImmutable(), result);
+        }
+        catch (KordaOrmException error) when (error.Code is "KORM-QUERY-002" or "KORM-TYPE-001")
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
     }
 
     private static FunctionNode Function(FunctionId function, ImmutableArray<SqlNode> nodes, SqlTypeDescriptor result)
@@ -197,6 +230,19 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             nameof(SqlTypes.Boolean) => Project(Boolean),
             nameof(SqlTypes.NullableBoolean) => Project(NullableBoolean),
             nameof(SqlTypes.Text) => Project(Text),
+            nameof(SqlTypes.Binary) => Project(Binary),
+            nameof(SqlTypes.Float32) => Project<float>(e => Leaf(e, SqlTypes.Float32)),
+            nameof(SqlTypes.NullableFloat32) => Project<float?>(e => Leaf(e, SqlTypes.NullableFloat32)),
+            nameof(SqlTypes.Date) => Project<System.DateOnly>(e => Leaf(e, SqlTypes.Date)),
+            nameof(SqlTypes.NullableDate) => Project<System.DateOnly?>(e => Leaf(e, SqlTypes.NullableDate)),
+            nameof(SqlTypes.Time) => Project<System.TimeOnly>(e => Leaf(e, SqlTypes.Time)),
+            nameof(SqlTypes.NullableTime) => Project<System.TimeOnly?>(e => Leaf(e, SqlTypes.NullableTime)),
+            nameof(SqlTypes.Timestamp) => Project<System.DateTime>(e => Leaf(e, SqlTypes.Timestamp)),
+            nameof(SqlTypes.NullableTimestamp) => Project<System.DateTime?>(e => Leaf(e, SqlTypes.NullableTimestamp)),
+            nameof(SqlTypes.TimestampTz) => Project<System.DateTimeOffset>(e => Leaf(e, SqlTypes.TimestampTz)),
+            nameof(SqlTypes.NullableTimestampTz) => Project<System.DateTimeOffset?>(e => Leaf(e, SqlTypes.NullableTimestampTz)),
+            nameof(SqlTypes.Uuid) => Project<System.Guid>(e => Leaf(e, SqlTypes.Uuid)),
+            nameof(SqlTypes.NullableUuid) => Project<System.Guid?>(e => Leaf(e, SqlTypes.NullableUuid)),
             nameof(SqlTypes.NullableFloat64) => Project<double?>(e => Leaf(e, SqlTypes.NullableFloat64)),
             nameof(SqlTypes.Float64) => Project<double>(e => Leaf(e, SqlTypes.Float64)),
             nameof(SqlTypes.NullableDecimal) => Project<decimal?>(e => Leaf(e, SqlTypes.NullableDecimal)),
@@ -544,19 +590,33 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode Arithmetic(ScalarExpressionPlan expression, ArithmeticKind kind, SqlTypeDescriptor result)
     {
-        var carrier = ArithmeticRecipe.Input(expression.Invocation.TargetMethod)!;
-        var input = ScalarValueType.Find(carrier)!.Descriptor;
-        SqlNode Child(ScalarExpressionPlan operand) => carrier.SpecialType switch
+        var left = NumericOperand(expression.Operands[0]);
+        var leftType = SqlSemanticBuilder.RelationalFieldType(left)!;
+        SqlNode? right = expression.RawOperands is [{ CaptureOrdinal: var capture }]
+            ? Captured(capture, captures[capture].Descriptor)
+            : expression.Operands.Length == 2 ? NumericOperand(expression.Operands[1]) : null;
+        var rightType = right is null ? null : SqlSemanticBuilder.RelationalFieldType(right);
+        return SqlSemanticBuilder.PromotedArithmetic(kind, left, leftType, right, rightType, result);
+    }
+
+    private SqlNode NumericOperand(ScalarExpressionPlan operand)
+    {
+        var field = (INamedTypeSymbol)operand.Invocation.Type!;
+        return ScalarValueType.Find(field.TypeArguments[0])?.Member switch
         {
-            SpecialType.System_Int32 => Int32Node(operand),
-            SpecialType.System_Int64 => Int64(operand).Node,
-            SpecialType.System_Double => Leaf(operand, SqlTypes.Float64).Node,
-            SpecialType.System_Decimal => Leaf(operand, SqlTypes.Decimal).Node,
-            _ => throw new InvalidOperationException("Unsupported arithmetic input descriptor.")
+            nameof(SqlTypes.Int16) => Leaf(operand, SqlTypes.Int16).Node,
+            nameof(SqlTypes.NullableInt16) => Leaf(operand, SqlTypes.NullableInt16).Node,
+            nameof(SqlTypes.Int32) => Int32Node(operand),
+            nameof(SqlTypes.NullableInt32) => Leaf(operand, SqlTypes.NullableInt32).Node,
+            nameof(SqlTypes.Int64) => Int64(operand).Node,
+            nameof(SqlTypes.NullableInt64) => Leaf(operand, SqlTypes.NullableInt64).Node,
+            nameof(SqlTypes.Float32) => Leaf(operand, SqlTypes.Float32).Node,
+            nameof(SqlTypes.NullableFloat32) => Leaf(operand, SqlTypes.NullableFloat32).Node,
+            nameof(SqlTypes.Float64) => Leaf(operand, SqlTypes.Float64).Node,
+            nameof(SqlTypes.NullableFloat64) => Leaf(operand, SqlTypes.NullableFloat64).Node,
+            nameof(SqlTypes.Decimal) => Leaf(operand, SqlTypes.Decimal).Node,
+            nameof(SqlTypes.NullableDecimal) => Leaf(operand, SqlTypes.NullableDecimal).Node,
+            _ => throw new InvalidOperationException("Unregistered arithmetic operand.")
         };
-        var left = Child(expression.Operands[0]);
-        var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Captured(capture, input)
-            : expression.Operands.Length == 2 ? Child(expression.Operands[1]) : null;
-        return SqlSemanticBuilder.PromotedArithmetic(kind, left, input, right, right is null ? null : input, result);
     }
 }

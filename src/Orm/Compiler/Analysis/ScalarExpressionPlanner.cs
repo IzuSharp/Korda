@@ -107,10 +107,10 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
-        if (ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarFunctions.Signature(function) is { } signature)
+        if (ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarFunctionRecipes.Signature(function, call.TargetMethod) is { } signature)
         {
-            if (call.Arguments.Length < signature.MinimumArguments || call.Arguments.Length > signature.Inputs.Length ||
-                ScalarValueType.Find(carrier)?.Descriptor != ScalarFunctions.Descriptor(signature.Result, false))
+            if (call.Arguments.Length < signature.MinimumArguments || (!signature.Variadic && call.Arguments.Length > signature.Inputs.Length) ||
+                !MatchesScalarType(carrier, signature.Result))
                 return Reject(call, "ORMPC012", "The scalar signature does not match the registered function.");
             return Composite(call, binding, field, call.Arguments.Length, false, parentGroup, signature: signature);
         }
@@ -119,13 +119,20 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, field, binding.ParameterRoles.Length, false, parentGroup, SpecialType.System_String);
         if (ArithmeticRecipe.Kind(binding) is { } kind)
         {
-            var input = ArithmeticRecipe.Input(call.TargetMethod)?.SpecialType ?? SpecialType.None;
-            var result = input == SpecialType.System_Int32 ? SpecialType.System_Int64 : input;
-            if (result is not (SpecialType.System_Int64 or SpecialType.System_Double or SpecialType.System_Decimal) ||
-                carrier.SpecialType != result)
+            var input = ArithmeticRecipe.Input(call.TargetMethod);
+            if (input is null || ScalarValueType.Find(input) is not { } operand)
+                return Reject(call, "ORMPC012", "The arithmetic input has no typed field recipe.");
+            var promoted = operand.Carrier switch
+            {
+                SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 => SpecialType.System_Int64,
+                SpecialType.System_Single or SpecialType.System_Double => SpecialType.System_Double,
+                SpecialType.System_Decimal => SpecialType.System_Decimal,
+                _ => SpecialType.None
+            };
+            if (promoted == SpecialType.None || ScalarValueType.Find(carrier)?.Carrier != promoted)
                 return Reject(call, "ORMPC012", "The promoted arithmetic result does not match the field.");
             int count = kind is ArithmeticKind.Abs or ArithmeticKind.Negate ? 1 : 2;
-            return Composite(call, binding, field, count, allowRawRight: true, parentGroup, input);
+            return Composite(call, binding, field, count, true, parentGroup, operand.Carrier, liftedArithmetic: true);
         }
         if (carrier.SpecialType != SpecialType.System_Int32)
             return Reject(call, "ORMPC012", "This scalar carrier has no typed result recipe.");
@@ -591,7 +598,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             if (!constant.HasValue)
                 return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# constant.");
             if (constant.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
-                !ScalarValueType.UsesInferredText(binding, call.TargetMethod))
+                !ScalarValueType.UsesInferredReference(binding, call.TargetMethod))
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
             return new(binding, call, constant.Value, null, [], []);
         }
@@ -600,9 +607,13 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         return new(binding, call, null, captured, [], []);
     }
 
+    private static bool MatchesScalarType(ITypeSymbol carrier, ScalarType expected) =>
+        ScalarValueType.Find(carrier) is { Descriptor: var descriptor } &&
+        descriptor == ScalarFunctions.Descriptor(expected, descriptor.Nullability == SqlNullability.Nullable);
+
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
         int arity, bool allowRawRight, int? parentGroup, SpecialType childCarrier = SpecialType.System_Int32,
-        ScalarFunctionSignature? signature = null)
+        ScalarFunctionSignature? signature = null, bool liftedArithmetic = false)
     {
         if (call.Arguments.Length != arity || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
             return Reject(call, "ORMPC012", "Unexpected scalar operation inputs.");
@@ -637,17 +648,19 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
-            var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
+            bool MatchesCarrier(ITypeSymbol value) =>
+                signature is not null ? MatchesScalarType(value, ScalarFunctionRecipes.Input(signature, parameter.Ordinal)) :
+                liftedArithmetic ? ScalarValueType.Find(value)?.Carrier == childCarrier : value.SpecialType == childCarrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
                 (binding.OperationId is "row.constructor" or "row.compare" or "row.range" or "row.record" ||
                  binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||
-                 (signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
-                 allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
+                 MatchesCarrier(parameter.Type) &&
+                 (signature is not null || childCarrier == SpecialType.System_String || allowRawRight && parameter.Ordinal == 1)))
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            if (field is not null && (parameter.Type is not INamedTypeSymbol { TypeArguments: [var childValue] } childType || childValue.SpecialType != expected ||
+            if (field is not null && (parameter.Type is not INamedTypeSymbol { TypeArguments: [var childValue] } childType || !MatchesCarrier(childValue) ||
                 !SymbolEqualityComparer.Default.Equals(childType.OriginalDefinition, field)))
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
@@ -748,7 +761,6 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         var result = ImmutableArray.CreateBuilder<GroupResultSlot>();
         var steps = ImmutableArray.CreateBuilder<int>();
         var raw = ImmutableArray.CreateBuilder<RawOperandCapture>();
-        var inferredType = ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null;
         foreach (var value in inputs.Where(i => i.Kind == EvaluationInputKind.RawValue).OrderBy(i => i.ParameterOrdinal))
         {
             var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
@@ -766,7 +778,9 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 var descriptor = Metadata(component, model.Compilation,
                     elementTypes is not null ? elementTypes[value.ExpandedElementIndex!.Value] :
                     rawTypes?.GetValueOrDefault(value.ParameterOrdinal) ?? scalarType ??
-                    (receiverTypes.IsDefault ? inferredType : receiverTypes[record ? index : result.Count]));
+                    (receiverTypes.IsDefault ?
+                        ScalarFunctionRecipes.ReferenceCapture(binding, call.TargetMethod, call.TargetMethod.Parameters[value.ParameterOrdinal]) :
+                        receiverTypes[record ? index : result.Count]));
                 Captures.Add(new(ordinal, component, descriptor, value.Expression, operation, value.ParameterOrdinal,
                     capture, null, step, result.Count));
                 result.Add(new(result.Count, ordinal, component, descriptor));
