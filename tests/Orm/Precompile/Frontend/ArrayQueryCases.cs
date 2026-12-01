@@ -57,9 +57,10 @@ internal static partial class ArrayQueryCases
     {
         Boundaries(basis, profiles);
         LambdaBoundaries(basis, profiles);
+        ShapeBoundaries(basis, profiles);
         var catalog = MethodBindingCatalog.Core;
         var uncovered = catalog.Bindings.Where(b => b.ResultRuleId is "array.closed" or "array.closed-lambda" or "array.captured").Select(b => b.DocumentationId).ToHashSet();
-        foreach (var cases in ModelCases().Concat(Functions()).Concat(LambdaCases()).Concat(RawCases()).Chunk(16))
+        foreach (var cases in ModelCases().Concat(Functions()).Concat(LambdaCases()).Concat(RawCases()).Concat(ShapeCases()).Chunk(16))
         {
             var methods = cases.Select((fixture, i) => $"object? M{i}(OrmSession s, SqlArray<int> RuntimeArray, int RuntimeElement, string RuntimeText) => {fixture.Source}.FirstOrDefault(s);");
             var text = SourceText.From("#nullable enable\nusing System.Collections.Generic; using Korda.Orm; using Korda.Orm.Execution; class Test {" +
