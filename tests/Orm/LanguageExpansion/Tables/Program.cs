@@ -157,8 +157,9 @@ foreach (var path in Directory.GetFiles(args[1], "*.json"))
         utcWriter.Visit(utcValues.Node, 0);
         if (!utcWriter.Slots.SequenceEqual([((ParameterNode)instant.Node).Slot]))
             throw new Exception("UTC VALUES changed its bound operand.");
-        var utcRow = ExpansionCatalog.Describe(profile).Require("relation.values", "timestamptz");
-        var missingClock = new DialectCapabilitySet("fixture", "fixture", profile, [utcRow with { RequiredCodecIds = [] }]);
+        var missingClock = new DialectCapabilitySet("fixture", "fixture", profile,
+            [new("relation.values", "timestamptz", SqlCapabilityState.Emulated, [], "values.typed-union-all",
+                ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any)]);
         Reject("KORM-DIALECT-001", () => new Writer(profile, missingClock).Visit(utcValues.Node, 0));
     }
     if (profile.Family == DatabaseFamily.Sqlite)
