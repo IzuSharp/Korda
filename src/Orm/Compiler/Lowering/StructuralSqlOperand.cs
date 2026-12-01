@@ -126,6 +126,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadSequence(input, out var sequenceValue)) return sequenceValue;
         if (TryReadComposite(input, out var composite)) return composite;
         if (TryReadDecfloat(input, out var decfloatValue)) return decfloatValue;
+        if (TryReadPercentile(input, out var percentile)) return percentile;
         if (TryReadAggregate(input, out var aggregate)) return aggregate;
         if (TryReadXml(input, out var xml)) return xml;
         if (TryReadComparison(input, out var comparison)) return comparison;

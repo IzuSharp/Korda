@@ -527520,6 +527520,366 @@
           "AvailabilityId": "model.d05.dropview.WithView"
         }
       ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ApproxPercentileCont``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ApproxPercentileCont",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>",
+      "OperationId": "aggregate.approxPercentileCont",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ApproxPercentileCont",
+      "ResultRuleId": "aggregate.percentile",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ApproxPercentileCont",
+      "AvailabilityId": "aggregate.approxPercentileCont"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ApproxPercentileCont``1(Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ApproxPercentileCont",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>",
+      "OperationId": "aggregate.approxPercentileCont",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ApproxPercentileCont",
+      "ResultRuleId": "aggregate.percentile-parameter",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ApproxPercentileCont",
+      "AvailabilityId": "aggregate.approxPercentileCont"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ApproxPercentileCont``1(``0)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ApproxPercentileCont",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "!!0"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>",
+      "OperationId": "aggregate.approxPercentileCont",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ApproxPercentileCont",
+      "ResultRuleId": "aggregate.captured-percentile",
+      "EvaluationRecipeId": "capture-value",
+      "ReplayRecipeId": "Korda.Orm.Sql.ApproxPercentileCont",
+      "AvailabilityId": "aggregate.approxPercentileCont"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ApproxPercentileDisc``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ApproxPercentileDisc",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>",
+      "OperationId": "aggregate.approxPercentileDisc",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ApproxPercentileDisc",
+      "ResultRuleId": "aggregate.percentile",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ApproxPercentileDisc",
+      "AvailabilityId": "aggregate.approxPercentileDisc"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ApproxPercentileDisc``1(Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ApproxPercentileDisc",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>",
+      "OperationId": "aggregate.approxPercentileDisc",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ApproxPercentileDisc",
+      "ResultRuleId": "aggregate.percentile-parameter",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.ApproxPercentileDisc",
+      "AvailabilityId": "aggregate.approxPercentileDisc"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ApproxPercentileDisc``1(``0)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ApproxPercentileDisc",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "!!0"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>",
+      "OperationId": "aggregate.approxPercentileDisc",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ApproxPercentileDisc",
+      "ResultRuleId": "aggregate.captured-percentile",
+      "EvaluationRecipeId": "capture-value",
+      "ReplayRecipeId": "Korda.Orm.Sql.ApproxPercentileDisc",
+      "AvailabilityId": "aggregate.approxPercentileDisc"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.PercentileCont``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "PercentileCont",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>",
+      "OperationId": "aggregate.percentileCont",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.PercentileCont",
+      "ResultRuleId": "aggregate.percentile",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.PercentileCont",
+      "AvailabilityId": "aggregate.percentileCont"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.PercentileCont``1(Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "PercentileCont",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>",
+      "OperationId": "aggregate.percentileCont",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.PercentileCont",
+      "ResultRuleId": "aggregate.percentile-parameter",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.PercentileCont",
+      "AvailabilityId": "aggregate.percentileCont"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.PercentileCont``1(``0)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "PercentileCont",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "!!0"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>",
+      "OperationId": "aggregate.percentileCont",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.PercentileCont",
+      "ResultRuleId": "aggregate.captured-percentile",
+      "EvaluationRecipeId": "capture-value",
+      "ReplayRecipeId": "Korda.Orm.Sql.PercentileCont",
+      "AvailabilityId": "aggregate.percentileCont"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.PercentileDisc``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "PercentileDisc",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>",
+      "OperationId": "aggregate.percentileDisc",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.PercentileDisc",
+      "ResultRuleId": "aggregate.percentile",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.PercentileDisc",
+      "AvailabilityId": "aggregate.percentileDisc"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.PercentileDisc``1(Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "PercentileDisc",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>",
+      "OperationId": "aggregate.percentileDisc",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.PercentileDisc",
+      "ResultRuleId": "aggregate.percentile-parameter",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.PercentileDisc",
+      "AvailabilityId": "aggregate.percentileDisc"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.PercentileDisc``1(``0)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "PercentileDisc",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "!!0"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>",
+      "OperationId": "aggregate.percentileDisc",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.PercentileDisc",
+      "ResultRuleId": "aggregate.captured-percentile",
+      "EvaluationRecipeId": "capture-value",
+      "ReplayRecipeId": "Korda.Orm.Sql.PercentileDisc",
+      "AvailabilityId": "aggregate.percentileDisc"
     }
   ]
 }
