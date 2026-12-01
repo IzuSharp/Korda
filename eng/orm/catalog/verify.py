@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -26,6 +27,18 @@ def binding_key(row):
 
 def rendering_abi(row):
     # These C07 boundaries consume a query/template. They do not contribute SQL signatures.
+    nonquery = {
+        "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
+            ("Rendering", "Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.SqlStatement", "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
+             "Korda.Orm.RenderedMutationTemplate", "execution.render"),
+        "M:Korda.Orm.RenderedMutationTemplate.Bind(Korda.Orm.ParameterValues)":
+            ("Contracts", "Korda.Orm.RenderedMutationTemplate", "Bind", ["Korda.Orm.ParameterValues"], "Korda.Orm.BoundMutation", "execution.bind"),
+    }
+    if row["DocumentationId"] in nonquery:
+        assembly, *expected = nonquery[row["DocumentationId"]]
+        return (row["Assembly"] == f"Korda.Orm.{assembly}, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null" and
+                [row[key] for key in ("DeclaringType", "MethodName", "ParameterTypes", "ReturnType", "OperationId")] == expected and
+                row["GenericArity"] == 0 and row["RefKinds"] == ["none"] * len(row["ParameterTypes"]))
     if row["Assembly"] != "Korda.Orm.Rendering, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null":
         return False
     generic = "`1<!!0>"
@@ -33,6 +46,9 @@ def rendering_abi(row):
         "M:Korda.Orm.SqlRenderer.Render``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
             ("Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.Query" + generic, "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
              "Korda.Orm.RenderedTemplate" + generic, "execution.render"),
+        "M:Korda.Orm.SqlRenderer.RenderAndBind``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)":
+            ("Korda.Orm.SqlRenderer", "RenderAndBind", ["Korda.Orm.Query" + generic, "Korda.Orm.SqlProfile", "Korda.Orm.ParameterValues"],
+             "Korda.Orm.BoundCommand" + generic, "execution.render-and-bind"),
         "M:Korda.Orm.TemplateBindingExtensions.Bind``1(Korda.Orm.RenderedTemplate{``0},Korda.Orm.ParameterValues)":
             ("Korda.Orm.TemplateBindingExtensions", "Bind", ["Korda.Orm.RenderedTemplate" + generic, "Korda.Orm.ParameterValues"],
              "Korda.Orm.BoundCommand" + generic, "execution.bind"),
@@ -79,7 +95,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
         registered[key] = row
         doc_ids.add(doc)
     operations = defaultdict(set)
-    profile_cells = []
+    profile_cells = {}
     operation_families = defaultdict(set)
     method_metadata = {}
     core_names = set()
@@ -93,7 +109,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
         path = Path(entry["Path"])
         data = json.loads((root / path).read_bytes())
         if path.parts[0] == "profiles":
-            profile_cells.append({(r["OperationId"], r["AvailabilityId"]) for r in data["Entries"]})
+            profile_cells[path.stem] = {(r["OperationId"], r["AvailabilityId"]) for r in data["Entries"]}
             unfinished[path.stem] = sum(r["State"] == "Unimplemented" for r in data["Entries"])
             continue
         verify_source_boundaries(data)
@@ -137,11 +153,130 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     pairs = [{"ReceiverKind": kind, "OperationId": f"returning.{kind}.fixed", "AvailabilityId": f"returning.{kind}.fixed"}
              for kind in kinds]
     expected = {entry["OperationId"] for entry in pairs}
+    declared_receivers = [
+        {"ReceiverKind": member, "OperationId": "pg-type." + family, "AvailabilityId": schema + "." + member.lower()}
+        for member, family, schema in (("Cidr", "cidr", "pg_catalog"), ("Citext", "citext", "public"),
+                                       ("Hstore", "hstore", "public"), ("Inet", "inet", "pg_catalog"),
+                                       ("Int4Range", "range", "pg_catalog"), ("Int8Range", "range", "pg_catalog"), ("Ltree", "ltree", "public"))
+    ]
+    partial = {}
+    builder = "Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table}"
+    set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
+    rename_ids = {f"M:Korda.Orm.DdlOperations.To({builder},{value})" for value in ("Korda.Orm.SqlName", "System.String")}
     for key, row in registered.items():
+        if row["DeclaringType"] == "Korda.Orm.Sql" and row["MethodName"] in {"WithoutWrapper", "WithConditionalWrapper", "WithUnconditionalWrapper"}:
+            arms = [{"ReceiverKind": kind, "OperationId": f"document.{kind}-query", "AvailabilityId": f"document.{kind}-query"}
+                    for kind in ("json", "jsonb")]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or row["ResultRuleId"] != "document.closed-query" or
+                    operations.get(key) != {arm["OperationId"] for arm in arms}):
+                raise ValueError("Incomplete JSON query wrapper receivers: " + row["DocumentationId"])
+            continue
+        if (row["ResultRuleId"] in {"xml.closed", "xml.captured-text", "xml.captured-value", "document.lexical", "document.runtime-value",
+                                    "aggregate.closed-order"} and row["OperationId"] is not None and
+                any((row["OperationId"], row["AvailabilityId"]) not in cells for cells in profile_cells.values())):
+            raise ValueError(f"ORMPC026 unavailable SQL/XML or aggregate binding for {row['DocumentationId']}")
+        shared = (row["DeclaringType"], row["MethodName"])
+        if shared in {("Korda.Orm.SqlData", "get_Data"), ("Korda.Orm.AggregateModifierOperations", "OrderBy")}:
+            data = shared[1] == "get_Data"
+            routes = ([("serialized", "value.serialized-data"), ("xml", "document.xml-lexical")] if data else [
+                ("array-or-group-concat", "aggregate.orderBy"), ("json-array", "document.aggregate-order"),
+                ("ordered", "aggregate.modifier.orderBy"), ("xml", "document.xml-aggregate-order")])
+            base_cells = {"array-or-group-concat": "aggregate.orderBy", "ordered": "combined-aggregate"}
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": base_cells.get(kind, "default")} for kind, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != ("Descriptor" if data else "Field") or operations.get(key) != {op for _, op in routes} or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                raise ValueError(f"ORMPC026 invalid shared serialized-data or aggregate-order routes for {row['DocumentationId']}")
+            continue
+        if row["DeclaringType"] == "Korda.Orm.XmlModelOperations" and row["MethodName"] in {"GetXmlDocumentField", "WithXmlDocumentField"}:
+            suffix = "replace-field" if row["MethodName"].startswith("With") else "read-field"
+            arms = [{"ReceiverKind": kind, "OperationId": f"model.e14.{kind}.{suffix}", "AvailabilityId": f"model.e14.{kind}.{suffix}"}
+                    for kind in ("isdocument", "isnotdocument")]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or operations.get(key) != {arm["OperationId"] for arm in arms} or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                raise ValueError(f"ORMPC026 invalid XML document test routes for {row['DocumentationId']}")
+            continue
+        if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {
+                "GetJsonOnEmpty", "WithJsonOnEmpty", "GetJsonOnError", "WithJsonOnError", "GetJsonReturning", "WithoutJsonReturning"}:
+            name = row["MethodName"]
+            returning = name.endswith("Returning")
+            kinds = (["jsonarray", "jsonarrayagg", "jsonarrayquery", "jsonobject", "jsonobjectagg", "jsonquery", "jsonvalue"]
+                     if returning else ["jsonquery", "jsonvalue"])
+            role = "returning" if returning else "onempty" if name.endswith("Empty") else "onerror"
+            verb = "read" if name.startswith("Get") else "replace"
+            ids = [f"model.e13.{kind}.{verb}-{role}" for kind in kinds]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in zip(kinds, ids)]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or row["ResultRuleId"] != "document.closed-outcome" or operations.get(key) != set(ids)):
+                raise ValueError("Incomplete SQL/JSON result receiver routes: " + row["DocumentationId"])
+            continue
+        if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {
+                "GetJsonNullOption", "WithJsonNullOption", "GetJsonBaseType", "WithJsonBaseType"}:
+            null_option = row["MethodName"].endswith("NullOption")
+            kinds = (["jsonarray", "jsonarrayagg", "jsonarrayquery", "jsonobject", "jsonobjectagg"] if null_option
+                     else ["jsonarray", "jsonarrayquery", "jsonobject", "jsonquery", "jsonvalue"])
+            suffix = ("replace-" if row["MethodName"].startswith("With") else "read-") + ("onnull" if null_option else "type")
+            ops = [f"model.e13.{kind}.{suffix}" for kind in kinds]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in zip(kinds, ops)]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or operations.get(key) != set(ops) or
+                    any((op, op) not in cells for cells in profile_cells.values() for op in ops)):
+                raise ValueError(f"ORMPC026 invalid shared JSON constructor routes for {row['DocumentationId']}")
+            continue
+        if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and (access := re.fullmatch(
+                r"(Get|With)Json(GetAttribute|GetElement|Keys|Insert|Remove|Replace|Set)(AsText)?(Field|Attribute|Index|Path|Value)", row["MethodName"])):
+            verb, function, text, member = access.groups()
+            stem = (function + (text or "")).lower()
+            action = ("read-" if verb == "Get" else "replace-") + member.lower()
+            routes = [(kind, f"model.e13.{kind}{stem}.{action}") for kind in ("json", "jsonb")]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or operations.get(key) != {op for _, op in routes} or
+                    any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError(f"ORMPC026 invalid shared JSON operand routes for {row['DocumentationId']}")
+            continue
+        if row["DeclaringType"] == "Korda.Orm.PostgresTypeDeclaration`1" and row["MethodName"] == "Value":
+            if (row["ParameterTypes"] not in (["!0"], ["Korda.Orm.Param`1<!0>"]) or row["ReceiverRole"] != "Descriptor" or
+                    row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row.get("ReceiverOperations") != declared_receivers):
+                raise ValueError(f"ORMPC026 invalid declared PostgreSQL receiver entries {row['DocumentationId']}")
+            supported = {entry["OperationId"] for entry in declared_receivers}
+            if (not supported <= operations.get(key, set()) or
+                    any((entry["OperationId"], entry["AvailabilityId"]) not in profile_cells["postgresql-18"] for entry in declared_receivers) or
+                    any((operation, "default") not in cells for cells in profile_cells.values() for operation in supported)):
+                raise ValueError(f"ORMPC026 missing declared PostgreSQL profile row {row['DocumentationId']}")
+            # The same CLR overload is shared by all eight declaration families. Its unknown receiver
+            # families stay in both the strict count and the detailed work inventory.
+            remaining = operations[key] - supported
+            if remaining:
+                partial[key] = remaining
+            continue
+        if row["DeclaringType"] == "Korda.Orm.ControlStatementModel" and row["MethodName"] in ("GetName", "WithName"):
+            suffix = ".name.replace" if row["MethodName"] == "WithName" else ".name"
+            routes = [(kind, f"r02.model.{kind}{suffix}") for kind in ("releasesavepoint", "savepoint", "setcommand")]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row["OperationId"] is not None or row["AvailabilityId"] is not None or row["ReceiverRole"] != "Statement" or
+                    row.get("ReceiverOperations") != arms or operations.get(key) != {op for _, op in routes} or
+                    any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError(f"ORMPC026 invalid control statement name receivers {row['DocumentationId']}")
+            continue
+        set_column = row["DocumentationId"] == set_id
+        rename = row["DocumentationId"] in rename_ids
+        if set_column or rename:
+            routes = ([(f"{kind}-column", f"d01.alter-table-{kind}.set") for kind in ("alter", "change")] if set_column else
+                      [(f"rename-{kind}", f"d01.alter-table-rename-{kind}-to.to") for kind in ("column", "constraint", "index")])
+            ddl = [{"ReceiverKind": kind, "OperationId": operation, "AvailabilityId": operation} for kind, operation in routes]
+            if (row["OperationId"] is not None or row["AvailabilityId"] is not None or row["ReceiverRole"] != "DdlBuilder" or
+                    row.get("ReceiverOperations") != ddl or operations.get(key) != {arm["OperationId"] for arm in ddl} or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in ddl)):
+                raise ValueError(f"ORMPC026 invalid DDL table action receivers {row['DocumentationId']}")
+            continue
         if operations.get(key) == expected or "ReceiverOperations" in row:
             if (operations.get(key) != expected or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or
                     row["AvailabilityId"] is not None or row.get("ReceiverOperations") != pairs or
-                    any((entry["OperationId"], entry["AvailabilityId"]) not in cells for cells in profile_cells for entry in pairs)):
+                    any((entry["OperationId"], entry["AvailabilityId"]) not in cells for cells in profile_cells.values() for entry in pairs)):
                 raise ValueError(f"ORMPC026 invalid RETURNING receiver entries {row['DocumentationId']}")
             continue
         if row["Assembly"].startswith("Korda.Orm.Execution,"):
@@ -151,11 +286,11 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
             continue
         if row["OperationId"] not in operations.get(key, ()):
             raise ValueError(f"ORMPC026 wrong method or operation {row['DocumentationId']}")
-    missing = operations.keys() - registered.keys()
+    missing = (operations.keys() - registered.keys()) | partial.keys()
     if missing_report is not None:
         signatures = []
         for key in sorted(missing):
-            owners = [{"OperationId": op, "Families": sorted(operation_families[op])} for op in sorted(operations[key])]
+            owners = [{"OperationId": op, "Families": sorted(operation_families[op])} for op in sorted(partial.get(key, operations[key]))]
             signatures.append({**method_metadata[key], "Operations": owners})
         report = {"SourceCatalogHash": source_hash, "MethodBindingsHash": binding_hash,
                   "PublicSqlSignatures": len(operations), "MissingBindings": signatures}

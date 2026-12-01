@@ -11,64 +11,118 @@ internal static class StaticDdlCompiler
     internal static bool IsTerminal(IInvocationOperation call, string? operation)
     {
         const string prefix = "M:Korda.Orm.Execution.DdlExecutionExtensions.";
+        const string statements = "M:Korda.Orm.Execution.SqlStatementExecutionExtensions.";
         return call.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Execution" &&
             (operation, call.TargetMethod.OriginalDefinition.GetDocumentationCommentId()) is
             ("execution.execute", prefix + "Execute(Korda.Orm.DdlCommand,Korda.Orm.Execution.OrmSession)") or
-            ("execution.execute-async", prefix + "ExecuteAsync(Korda.Orm.DdlCommand,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)");
+            ("execution.execute-async", prefix + "ExecuteAsync(Korda.Orm.DdlCommand,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)") or
+            ("execution.execute", statements + "Execute(Korda.Orm.SqlStatement,Korda.Orm.Execution.OrmSession)") or
+            ("execution.execute-async", statements + "ExecuteAsync(Korda.Orm.SqlStatement,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)");
     }
 
     internal static StaticDdl? Prove(IOperation operand, KnownMethodMatcher matcher, out ScalarProblem? problem)
     {
         problem = new(operand, "ORMPC003", "The DDL command must have a proved builder and completion.");
+        if (operand is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } cast)
+            operand = cast.Operand;
         if (operand is not IInvocationOperation completion) return null;
         var (finish, finishError) = matcher.Match(completion.TargetMethod);
         if (finishError is not null) { problem = new(completion, finishError, "The DDL completion needs an exact binding."); return null; }
-        if (finish!.OperationId != "public.d01.complete-command" || finish.ReplayRecipeId != "Korda.Orm.DdlOperations.ToCommand" ||
-            completion.Arguments is not [{ Value: IInvocationOperation entry }]) return null;
-        var (start, startError) = matcher.Match(entry.TargetMethod);
-        if (startError is not null) { problem = new(entry, startError, "The DDL builder needs an exact binding."); return null; }
-        if (start!.OperationId is not ("d01.entry.drop-table" or "d01.entry.drop-table-if-exists" or
-            "d05.entry.drop-view" or "d05.entry.drop-view-if-exists") ||
-            start.ReplayRecipeId != "Korda.Orm.Sql." + entry.TargetMethod.Name ||
-            entry.Arguments is not [{ Parameter.Type.SpecialType: SpecialType.System_String } name]) return null;
-        if (!name.Value.ConstantValue.HasValue)
+        var recipes = ImmutableArray.CreateBuilder<string>();
+        using var relations = new RelationId.AllocationScope();
+        var operands = new StructuralSqlOperand(matcher, recipes);
+        if (finish!.ResultRuleId == "statement.part")
         {
-            problem = new(name.Value, "ORMPC004", "The DDL identifier needs a structural string constant.");
+            var statement = operands.ProveStatement(completion, out problem);
+            return statement is null ? null : new(completion, statement, recipes.ToImmutable(), relations.Used, [.. operands.TableReads]);
+        }
+        if (finish.OperationId != "public.d01.complete-command" || finish.ReplayRecipeId != "Korda.Orm.DdlOperations.ToCommand" ||
+            completion.Arguments is not [{ Value: IInvocationOperation builder }]) return null;
+
+        var result = Builder(builder, matcher, recipes, operands, out problem);
+        if (result is null) return null;
+        try
+        {
+            var command = result.Complete();
+            recipes.Add(finish.ReplayRecipeId);
+            return new(completion, command, recipes.ToImmutable(), relations.Used, [.. operands.TableReads]);
+        }
+        catch (KordaOrmException error)
+        {
+            problem = new(completion, "ORMPC008", error.Message);
             return null;
         }
-        if (name.Value.ConstantValue.Value is not string segment)
+    }
+
+    internal static StructuralDdlBuilder? Builder(IInvocationOperation call, KnownMethodMatcher matcher,
+        ImmutableArray<string>.Builder recipes, StructuralSqlOperand operands, out ScalarProblem? problem)
+    {
+        var (binding, diagnostic) = matcher.Match(call.TargetMethod);
+        problem = new(call, diagnostic ?? "ORMPC003", "The DDL builder needs a proved structural recipe.");
+        if (diagnostic is not null || binding is not { ResultRuleId: "ddl.builder" } ||
+            binding.ReplayRecipeId != binding.SemanticRecipeId ||
+            binding.ReplayRecipeId != call.TargetMethod.ContainingType.ToDisplayString() + "." + call.TargetMethod.Name) return null;
+        bool entry = binding.ReceiverRole == ReceiverRole.None;
+        var arguments = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        StructuralDdlBuilder? parent = null;
+        if (!entry)
         {
-            problem = new(name.Value, "ORMPC008", "A SQL identifier cannot be null.");
+            if (binding.ReceiverRole != ReceiverRole.DdlBuilder || arguments is not [{ Value: IInvocationOperation receiver }, ..]) return null;
+            parent = Builder(receiver, matcher, recipes, operands, out problem);
+            if (parent is null) return null;
+        }
+
+        var values = new List<object?>();
+        foreach (var arg in arguments.Skip(entry ? 0 : 1))
+        {
+            if (!operands.TryRead(arg, out var value, out problem)) return null;
+            values.Add(value);
+        }
+        try
+        {
+            string? operation = binding.OperationId;
+            if (operation is null && parent?.Receiver is DdlBuilder<Ddl.Alter, Ddl.Table> alter &&
+                alter.Node.Actions is [PendingDdlSelection pending])
+            {
+                string? receiver = pending.Selection switch
+                {
+                    DdlSelection.AlterColumn => "alter-column",
+                    DdlSelection.ChangeColumn => "change-column",
+                    DdlSelection.RenameColumn => "rename-column",
+                    DdlSelection.RenameConstraint => "rename-constraint",
+                    DdlSelection.RenameIndex => "rename-index",
+                    _ => null
+                };
+                operation = binding.ReceiverOperations.SingleOrDefault(route => route.ReceiverKind == receiver)?.OperationId;
+            }
+            if (operation is null)
+            {
+                problem = new(call, "ORMPC008", "The selected DDL action cannot apply this operation.");
+                return null;
+            }
+            var result = entry ? StructuralDdlBuilder.Start(operation, [.. values]) : parent!.Apply(operation, [.. values]);
+            if (result is null) { problem = new(call, "ORMPC026", "The bound DDL operation has no matching builder recipe."); return null; }
+            recipes.Add(binding.ReplayRecipeId);
+            problem = null;
+            return result;
+        }
+        catch (Exception error) when (error is ArgumentException or KordaOrmException)
+        {
+            problem = new(call, "ORMPC008", error.Message);
             return null;
         }
-        problem = null;
-        return new(entry, completion, segment, [start.ReplayRecipeId, finish.ReplayRecipeId]);
     }
 
     internal static CompiledSitePlan Compile(SemanticModel model, QuerySite site, IInvocationOperation terminal,
         MethodBinding endpoint, StaticDdl ddl, KnownMethodMatcher matcher, ImmutableArray<ProfileCandidate> profiles,
         ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
-        DdlCommand command;
-        try
-        {
-            command = ddl.Entry.TargetMethod.Name switch
-            {
-                nameof(Sql.DropTable) => Sql.DropTable(ddl.Name).ToCommand(),
-                nameof(Sql.DropTableIfExists) => Sql.DropTableIfExists(ddl.Name).ToCommand(),
-                nameof(Sql.DropView) => Sql.DropView(ddl.Name).ToCommand(),
-                nameof(Sql.DropViewIfExists) => Sql.DropViewIfExists(ddl.Name).ToCommand(),
-                _ => throw new InvalidOperationException("Unknown closed DDL builder.")
-            };
-        }
-        catch (ArgumentException error) when (error.Data["KordaCode"] is "KORM-SCOPE-002")
-        {
-            throw new ScalarValidationException(ddl.Entry, error);
-        }
+        var command = ddl.Command;
         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
         foreach (var argument in terminal.Arguments)
             if (argument.ArgumentKind != ArgumentKind.DefaultValue && argument.Parameter!.Ordinal != 0) planner.TerminalArgument(argument);
-        return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, command.Node, ddl.Recipes,
-            profile => SqlRenderer.Render(command, profile), profiles, rejected, token) with { Ddl = ddl };
+        return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, command.StatementNode, ddl.Recipes,
+            profile => command is SqlStatement statement ? SqlRenderer.Render(statement, profile) : SqlRenderer.Render((DdlCommand)command, profile),
+            profiles, rejected, token) with { Ddl = ddl };
     }
 }

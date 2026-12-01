@@ -1,0 +1,314 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes,
+    IReadOnlyDictionary<ILocalSymbol, WindowHandle>? windowHandles = null, (IOperation Source, IField Field)? windowInput = null)
+{
+    internal IInvocationOperation? CapturedCall { get; init; }
+    internal ImmutableArray<StructuralInputSlot> CapturedSlots { get; private set; }
+
+    internal static IField ParameterField<T>(SqlType<T> type, int ordinal) =>
+        new Field<T>(type, SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1), type.Descriptor), ParameterValues.Empty);
+
+    internal List<ILocalReferenceOperation> TableReads { get; } = [];
+
+    internal sealed class Unproved(IOperation input, string code, string detail) : Exception(detail)
+    {
+        internal ScalarProblem Problem { get; } = new(input, code, detail);
+    }
+
+    internal bool TryRead(IArgumentOperation argument, out object? value, out ScalarProblem? problem)
+    {
+        try
+        {
+            value = Read(argument.Value, argument.Parameter!.Type);
+            if (value is null && argument.Parameter.NullableAnnotation != NullableAnnotation.Annotated)
+                throw new Unproved(argument.Value, "ORMPC008", "The DDL argument must be non-null.");
+            problem = null;
+            return true;
+        }
+        catch (Unproved failure) { problem = failure.Problem; }
+        catch (Exception error) when (error is KordaOrmException or ArgumentException)
+        {
+            problem = new(argument.Value, "ORMPC008", error.Message);
+        }
+        value = null;
+        return false;
+    }
+
+    internal object? Read(IOperation input, ITypeSymbol type)
+    {
+        if (windowInput is { } captured && ReferenceEquals(captured.Source, input)) return captured.Field;
+        if (windowHandles is not null && input is ILocalReferenceOperation handle && windowHandles.TryGetValue(handle.Local, out var parameter) &&
+            type is INamedTypeSymbol { Name: "Param", TypeArguments: [var carrier] } && SymbolEqualityComparer.Default.Equals(parameter.Carrier, carrier))
+            return parameter.Field;
+        if (windowHandles is not null && input is IInvocationOperation { Arguments: [var handleArgument] } read &&
+            matcher.Match(read.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "parameter.reference", ReplayRecipeId: { } valueRecipe } &&
+            Read(handleArgument.Value, handleArgument.Parameter!.Type) is IField field)
+        {
+            recipes.Add(valueRecipe);
+            return field;
+        }
+        if (input is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } reference &&
+            type is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
+            input = reference.Operand;
+        if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var underlying] })
+        {
+            if (input.ConstantValue is { HasValue: true, Value: null }) return null;
+            if (input is IConversionOperation { OperatorMethod: null } lift) input = lift.Operand;
+            type = underlying;
+        }
+        type = type.WithNullableAnnotation(NullableAnnotation.NotAnnotated);
+
+        if (input.ConstantValue is { HasValue: true } constant)
+        {
+            if (constant.Value is null) return null;
+            if (type.SpecialType is SpecialType.System_String or SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_Boolean or SpecialType.System_Double or SpecialType.System_Single or SpecialType.System_Decimal)
+                return constant.Value;
+            if (constant.Value is int flag && type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Contracts")
+            {
+                if (type.Name == nameof(WindowExclusion)) return (WindowExclusion)flag;
+                if (type.Name == nameof(WindowFrameUnit)) return (WindowFrameUnit)flag;
+                if (type.Name == nameof(WindowValueOrigin)) return (WindowValueOrigin)flag;
+                if (type.Name == nameof(NullTreatment)) return (NullTreatment)flag;
+                if (type.Name == nameof(JoinKind) && Enum.IsDefined((JoinKind)flag)) return (JoinKind)flag;
+                if (type.Name == nameof(SampleMethod) && Enum.IsDefined((SampleMethod)flag)) return (SampleMethod)flag;
+                if (type.Name == nameof(SampleSizeType) && Enum.IsDefined((SampleSizeType)flag)) return (SampleSizeType)flag;
+                if (type.Name == nameof(NullOrder) && Enum.IsDefined((NullOrder)flag)) return (NullOrder)flag;
+                if (type.Name == nameof(JoinHint) && Enum.IsDefined((JoinHint)flag)) return (JoinHint)flag;
+            }
+            if (type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Language" && constant.Value is int number)
+            {
+                return type.ToDisplayString() switch
+                {
+                    "Korda.Orm.XmlPassingMode" => (XmlPassingMode)number,
+                    "Korda.Orm.JsonNullOption" => (JsonNullOption)number,
+                    "Korda.Orm.JsonPathOutcome" => (JsonPathOutcome)number,
+                    "Korda.Orm.ConditionOperator" when Enum.IsDefined((ConditionOperator)number) => (ConditionOperator)number,
+                    "Korda.Orm.SqlPrivilege" when Enum.IsDefined((SqlPrivilege)number) => (SqlPrivilege)number,
+                    "Korda.Orm.SqlDependencyMode" when Enum.IsDefined((SqlDependencyMode)number) => (SqlDependencyMode)number,
+                    "Korda.Orm.SqlTableData" when Enum.IsDefined((SqlTableData)number) => (SqlTableData)number,
+                    "Korda.Orm.SqlTableCommitAction" when Enum.IsDefined((SqlTableCommitAction)number) => (SqlTableCommitAction)number,
+                    "Korda.Orm.SqlIdentityRestart" when Enum.IsDefined((SqlIdentityRestart)number) => (SqlIdentityRestart)number,
+                    "Korda.Orm.SqlCommentObjectType" when Enum.IsDefined((SqlCommentObjectType)number) => (SqlCommentObjectType)number,
+                    "Korda.Orm.SqlTableScope" when Enum.IsDefined((SqlTableScope)number) => (SqlTableScope)number,
+                    _ => throw new Unproved(input, "ORMPC008", "Invalid structural DDL enum value.")
+                };
+            }
+        }
+        if (input is IPropertyReferenceOperation { Property.Name: nameof(Query<int>.Projection), Instance: { } origin } projectionRead &&
+            IsContractProperty(projectionRead, "Query") && Read(origin, origin.Type!) is Query<object> selectQuery)
+            return selectQuery.Projection;
+        if (input is IPropertyReferenceOperation { Property.Name: nameof(Projection<int>.Shape), Instance: IPropertyReferenceOperation
+            { Property.Name: nameof(Query<int>.Projection), Instance: { } shapeSource } projection } shape &&
+            IsContractProperty(shape, "Projection") && IsContractProperty(projection, "Query") &&
+            Read(shapeSource, shapeSource.Type!) is Query<object> projected)
+            return projected.Projection.Shape;
+        if (input is IObjectCreationOperation { Constructor: { } constructor } path &&
+            constructor.ContainingAssembly.Name == "Korda.Orm.Language" &&
+            constructor.GetDocumentationCommentId() == "M:Korda.Orm.JoinPath.#ctor(Korda.Orm.Table,Korda.Orm.SqlConstraint[])")
+        {
+            var args = path.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => Read(a.Value, a.Parameter!.Type)).ToArray();
+            if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
+            throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
+        }
+        if (TryReadXml(input, out var xml)) return xml;
+        if (TryReadDocument(input, out var document)) return document;
+        if (TryReadArray(input, out var arrayValue)) return arrayValue;
+        if (TryReadWindow(input, out var window)) return window;
+        if (TryReadControl(input, out var control)) return control;
+        if (TryInspect(input, out var inspected)) return inspected;
+        if (input is IInvocationOperation operationCall && TryReadRelational(operationCall, out var relational))
+            return relational;
+        if (type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString() == "Korda.Orm.SqlName")
+        {
+            var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+            var name = NameInspectionLiteral.ReadIdentifier(input, matcher, bindings, out var reason)
+                ?? throw new Unproved(input, reason, "The DDL name requires a structural identifier.");
+            recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
+            return name;
+        }
+        if (type is IArrayTypeSymbol { Rank: 1 } array)
+            return ReadArray(input, array.ElementType, enumerable: false);
+        if (type is INamedTypeSymbol { TypeArguments: [var element], OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
+        {
+            if (input is IConversionOperation { OperatorMethod: null, Operand.Type: IArrayTypeSymbol, Conversion.IsReference: true } cast)
+                input = cast.Operand;
+            if (input is IConversionOperation { OperatorMethod: null, Operand: { Type: INamedTypeSymbol actual } source } &&
+                actual.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
+                actual.ContainingAssembly.Name == "System.Collections.Immutable" && SymbolEqualityComparer.Default.Equals(actual.TypeArguments[0], element))
+            {
+                var frozen = Read(source, actual);
+                return frozen switch
+                {
+                    ImmutableArray<SqlJsonEntry> entries => Array.AsReadOnly(entries.ToArray()),
+                    ImmutableArray<NamedWindow> windows => Array.AsReadOnly(windows.ToArray()),
+                    ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
+                    ImmutableArray<SqlViewField> fields => Array.AsReadOnly(fields.ToArray()),
+                    ImmutableArray<SqlKeyColumn> columns => Array.AsReadOnly(columns.ToArray()),
+                    ImmutableArray<SqlNamedType> types => Array.AsReadOnly(types.ToArray()),
+                    ImmutableArray<Field<string>> values => Array.AsReadOnly(values.ToArray()),
+                    ImmutableArray<RoutineParameterMetadata> parameters => Array.AsReadOnly(parameters.ToArray()),
+                    _ => throw new Unproved(input, "ORMPC004", "The DDL collection has no immutable model recipe.")
+                };
+            }
+            return ReadArray(input, element, enumerable: true);
+        }
+        if (type.ToDisplayString() == "Korda.Orm.SqlTypeDescriptor" && input is IPropertyReferenceOperation
+            { Property.Name: nameof(SqlType<int>.Descriptor), Instance: { } instance } property &&
+            property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "Korda.Orm.SqlType<T>" &&
+            property.Property.ContainingAssembly.Name == "Korda.Orm.Contracts")
+            return Read(instance, instance.Type!);
+        if (type is INamedTypeSymbol { OriginalDefinition.Name: "SqlType" } && type.ContainingAssembly.Name == "Korda.Orm.Contracts")
+        {
+            var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+            var descriptor = TypeInspectionLiteral.Descriptor(input, matcher, bindings, out var diagnostic)
+                ?? throw new Unproved(input, diagnostic ?? "ORMPC004", "The DDL SQL type requires a known descriptor.");
+            recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
+            return descriptor;
+        }
+        if (input is ILocalReferenceOperation { Type: { } localType } local && localType.ToDisplayString() == "Korda.Orm.Table")
+        {
+            var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+            var retained = NameInspectionLiteral.ReadRetainedPhysicalTable(local, matcher, bindings)
+                ?? throw new Unproved(local, "ORMPC004", "The table must be an unchanged physical declaration.");
+            recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
+            TableReads.Add(local);
+            return retained;
+        }
+        if (input is IInvocationOperation fieldCall && ReadField(fieldCall) is { } scalarField) return scalarField;
+        if (input is IInvocationOperation sql && matcher.Match(sql.TargetMethod).Binding is { } operation &&
+            operation.ReplayRecipeId == "Korda.Orm.Sql." + sql.TargetMethod.Name)
+        {
+            if (sql.Arguments.IsEmpty && operation.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two")
+            {
+                recipes.Add(operation.ReplayRecipeId);
+                return operation.OperationId == "atom.a02.one" ? Sql.One() : operation.OperationId == "atom.a02.two" ? Sql.Two() : Sql.Zero();
+            }
+            if (sql.TargetMethod.Name == nameof(Sql.Select) && sql.Arguments.Length is 1 or 2)
+            {
+                var fields = sql.Arguments.OrderBy(a => a.Parameter!.Ordinal)
+                    .Select(a => Read(a.Value, a.Parameter!.Type)).ToArray();
+                Query<object>? query = fields switch
+                {
+                    [IField first] => Projection(first, null),
+                    [IField first, IField second] => Projection(first, second),
+                    _ => null
+                };
+                if (query is not null)
+                {
+                    recipes.Add(operation.ReplayRecipeId);
+                    return query;
+                }
+            }
+        }
+        if (input is IInvocationOperation condition && condition.Arguments.IsEmpty &&
+            matcher.Match(condition.TargetMethod).Binding is { } truth && truth.ReplayRecipeId == "Korda.Orm.Sql." + condition.TargetMethod.Name &&
+            truth.OperationId is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown")
+        {
+            recipes.Add(truth.ReplayRecipeId);
+            return truth.OperationId switch
+            {
+                "atom.a04.true" => Sql.True(),
+                "atom.a04.false" => Sql.False(),
+                _ => Sql.Unknown()
+            };
+        }
+        if (input is IInvocationOperation call && matcher.Match(call.TargetMethod).Binding is { } binding &&
+            (binding.ResultRuleId is "ddl.declaration" or "metadata.named-declaration" or "metadata.column-declaration" ||
+             binding.ResultRuleId == "ddl.foreign-key" && call.TargetMethod.Name == nameof(Sql.Constraint) ||
+             binding.ResultRuleId == "ddl.constraint-model" && call.TargetMethod.Name == nameof(Sql.Check)) &&
+            binding.ReplayRecipeId == binding.SemanticRecipeId &&
+            binding.ReplayRecipeId == call.TargetMethod.ContainingType.ToDisplayString() + "." + call.TargetMethod.Name)
+        {
+            var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal)
+                .Select(a => Read(a.Value, a.Parameter!.Type)).ToArray();
+            var result = Declaration(binding, args);
+            if (result is not null)
+            {
+                recipes.Add(binding.ReplayRecipeId);
+                return result;
+            }
+        }
+        throw new Unproved(input, "ORMPC004", "DDL requires a closed structural declaration.");
+    }
+
+    private static bool IsContractProperty(IPropertyReferenceOperation operation, string owner) =>
+        operation.Property.ContainingAssembly.Name == "Korda.Orm.Contracts" && operation.Property.ContainingType.Name == owner;
+
+    private object ReadArray(IOperation input, ITypeSymbol element, bool enumerable)
+    {
+        if (input is IConversionOperation { OperatorMethod: null, Operand: ICollectionExpressionOperation literal })
+            input = literal;
+        var source = input switch
+        {
+            IArrayCreationOperation { Initializer: { } initializer } => initializer.ElementValues,
+            ICollectionExpressionOperation collection when collection.Elements.All(item => item is not ISpreadOperation) => collection.Elements,
+            _ => throw new Unproved(input, "ORMPC004", "The DDL collection must have explicit, ordered elements.")
+        };
+        var values = source.Select(item => Read(item, element));
+        object Materialize<T>()
+        {
+            var items = values.Cast<T>().ToArray();
+            return enumerable ? Array.AsReadOnly(items) : items;
+        }
+        if (element.ContainingAssembly.Name == "Korda.Orm.Contracts" && element.Name is "RowExpression" or "RowExpressionN")
+            return Materialize<RowExpressionN>();
+        return element.ToDisplayString() switch
+        {
+            "string" => Materialize<string>(),
+            "Korda.Orm.NamedWindow" => Materialize<NamedWindow>(),
+            "Korda.Orm.SqlJsonEntry" => Materialize<SqlJsonEntry>(),
+            "Korda.Orm.JoinColumnPair" => Materialize<JoinColumnPair>(),
+            "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),
+            "Korda.Orm.SqlName" => Materialize<SqlName>(),
+            "Korda.Orm.SqlStatement" => Materialize<SqlStatement>(),
+            "Korda.Orm.Table" => Materialize<Table>(),
+            "Korda.Orm.TableFunction" => Materialize<TableFunction>(),
+            "Korda.Orm.TableLike" => Materialize<TableLike>(),
+            "Korda.Orm.IField" => Materialize<IField>(),
+            "Korda.Orm.SortField" => Materialize<SortField>(),
+            "Korda.Orm.ISelectFieldOrAsterisk" => Materialize<ISelectFieldOrAsterisk>(),
+            "Korda.Orm.Condition" => Materialize<Condition>(),
+            "Korda.Orm.SqlTableElement" => Materialize<SqlTableElement>(),
+            "Korda.Orm.SqlIndex" => Materialize<SqlIndex>(),
+            "Korda.Orm.Field<string>" => Materialize<Field<string>>(),
+            _ when element is INamedTypeSymbol { Name: "Field", Arity: 1 } field && field.ContainingAssembly.Name == "Korda.Orm.Contracts" => Materialize<IField>(),
+            "Korda.Orm.SqlViewField" => Materialize<SqlViewField>(),
+            "Korda.Orm.SqlNamedType" => Materialize<SqlNamedType>(),
+            "Korda.Orm.SqlKeyColumn" => Materialize<SqlKeyColumn>(),
+            "Korda.Orm.RoutineParameterMetadata" => Materialize<RoutineParameterMetadata>(),
+            "Korda.Orm.SqlTypeDescriptor" => Materialize<SqlTypeDescriptor>(),
+            "Korda.Orm.SqlPrivilege" => Materialize<SqlPrivilege>(),
+            "Korda.Orm.SqlConstraint" => Materialize<SqlConstraint>(),
+            "Korda.Orm.SqlColumnDefinition" => Materialize<SqlColumnDefinition>(),
+            _ => throw new Unproved(input, "ORMPC004", "The DDL collection has no structural element recipe.")
+        };
+    }
+
+    private static object? Declaration(MethodBinding binding, object?[] args) => (binding.ReplayRecipeId, args) switch
+    {
+        ("Korda.Orm.Sql.NamedTable", [SqlName name, string comment]) => Sql.NamedTable(name, comment),
+        ("Korda.Orm.Sql.NamedTable", [SqlName name, null]) => Sql.NamedTable(name),
+        ("Korda.Orm.Sql.Column", [SqlName name, SqlTypeDescriptor type]) => Sql.DeclareColumn(name, type),
+        ("Korda.Orm.Sql.Comment", [string text]) => Sql.Comment(text),
+        ("Korda.Orm.Sql.Privilege", [string keyword]) => Sql.Privilege(keyword),
+        ("Korda.Orm.Sql.Index", [SqlName name]) => Sql.Index(name),
+        ("Korda.Orm.Sql.User", [SqlName name]) => Sql.User(name),
+        ("Korda.Orm.Sql.User", [string name]) => Sql.User(name),
+        ("Korda.Orm.Sql.Role", [SqlName name]) => Sql.Role(name),
+        ("Korda.Orm.Sql.Role", [string name]) => Sql.Role(name),
+        ("Korda.Orm.Sql.PrimaryKey", [SqlName[] names]) => Sql.PrimaryKey(names),
+        ("Korda.Orm.Sql.PrimaryKey", [string[] names]) => Sql.PrimaryKey(names),
+        ("Korda.Orm.Sql.Unique", [SqlName[] names]) => Sql.Unique(names),
+        ("Korda.Orm.Sql.Unique", [string[] names]) => Sql.Unique(names),
+        ("Korda.Orm.Sql.Check", [Condition condition]) => Sql.Check(condition),
+        ("Korda.Orm.Sql.Constraint", [SqlName name, SqlConstraint constraint]) => Sql.Constraint(name, constraint),
+        _ => null
+    };
+}

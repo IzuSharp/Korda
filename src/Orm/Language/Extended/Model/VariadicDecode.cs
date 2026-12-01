@@ -31,17 +31,18 @@ public static partial class Sql
         return fields;
     }
 
-    private static Field<TResult> VariadicDecode<TValue,T,TResult>(Field<TValue> value,Field<TValue> search,Field<T> result,SqlType<TResult> output,IField[] more)
+    internal static Field<TResult> VariadicDecode<TResult>(IField value,IField search,IField result,SqlType<TResult> output,IField[] more)
     {
         ArgumentNullException.ThrowIfNull(more);
         var args=ImmutableArray.CreateBuilder<SqlNode>();
-        var captures=value.Captured;
-        args.Add(value.Node);
+        var input=QueryProjection.Payload(value);
+        var captures=input.Captured;
+        args.Add(input.Node);
         Add(search,value);Add(result,result);
         for(int i=0;i<more.Length;i++)Add(more[i],(i%2==0 && i+1<more.Length)?value:result);
         bool implicitElse=more.Length%2==0;
         if(implicitElse)args.Add(new LiteralNode(new TypedLiteral.NullValue(),output.Descriptor));
-        var node=SqlSemanticBuilder.Function(FunctionId.Decode,args.ToImmutable(),output.Descriptor,SqlSemanticBuilder.EffectiveConversion(result.Node),false)
+        var node=SqlSemanticBuilder.Function(FunctionId.Decode,args.ToImmutable(),output.Descriptor,SqlSemanticBuilder.EffectiveConversion(QueryProjection.Payload(result).Node),false)
             with {DecodeHasImplicitElse=implicitElse};
         return new(output,node,captures);
 

@@ -11,6 +11,7 @@ internal sealed record RenderedPlan(TemplateId TemplateId, string Sql, SqlProfil
 {
     internal StatementSessionRequirement SessionRequirement { get; init; }
     internal bool RequiresZeroRowsets { get; init; }
+    internal int RenderRelationCount { get; init; }
     internal ImmutableArray<string> AppliedRuleIds { get; init; } = [];
     public ImmutableArray<ParameterOccurrence> Parameters { get; } = [.. Parameters];
     public ImmutableArray<ListParameterShape> ListParameters { get; } = [.. ListParameters];
@@ -47,9 +48,12 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
 {
     internal Korda.Orm.Compiler.Analysis.FixedCteProjection? FixedCte { get; init; }
     internal SchemaReturning? SchemaReturning { get; init; }
+    internal StructuralQuery? StructuralQuery { get; init; }
+    internal StructuralInputQuery? StructuralInputQuery { get; init; }
     internal StaticDdl? Ddl { get; init; }
     internal DeclaredCommandPlan? DeclaredCommand { get; init; }
-    internal bool IsNonQuery => SchemaCommand is not null || Ddl is not null || DeclaredCommand is not null;
+    internal ClosedMutationCommand? ClosedMutationCommand { get; init; }
+    internal bool IsNonQuery => SchemaCommand is not null || Ddl is not null || DeclaredCommand is not null || ClosedMutationCommand is not null || ExplicitScalar?.Setting is not null;
     internal SchemaCommand? SchemaCommand { get; init; }
     internal ExplicitScalarBinding? ExplicitScalar { get; init; }
     internal ConditionalProjection? Conditional { get; init; }

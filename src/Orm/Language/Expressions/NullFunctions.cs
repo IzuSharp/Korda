@@ -115,7 +115,7 @@ public static partial class FieldOperations
     public static Field<T?> NullIfReference<T>(this Field<T> value, Field<T> other) where T : class? =>
         NullWhenEqual(value, other, Sql.ReferenceResult(value.Type));
 
-    private static Field<TOut> Fallback<T, TOut>(Field<T> value, Field<TOut> fallback, SqlType<TOut> result)
+    internal static Field<TOut> Fallback<T, TOut>(Field<T> value, Field<TOut> fallback, SqlType<TOut> result)
     {
         if (result.Descriptor.Nullability != SqlNullability.NonNull)
             throw SqlSemanticBuilder.TypeMismatch("Coalesce.Fallback");

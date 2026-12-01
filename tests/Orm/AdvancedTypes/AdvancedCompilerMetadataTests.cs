@@ -63,6 +63,26 @@ internal static class AdvancedCompilerMetadataTests
         Check(first.Type.Facets == invoice.Type.Descriptor.Facets && callbacks == 0);
     }
 
+    internal static void FrozenDeclaredParameter()
+    {
+        int snapshots = 0;
+        var name = Sql.Name("public", "citext");
+        var declared = Sql.PostgresType<string>(PostgresTypeFamily.Citext, name, "fixture.citext", value =>
+        {
+            snapshots++;
+            return value.ToUpperInvariant();
+        });
+        var token = ParameterCapture.Capture(declared.Type, "mixed");
+        var replay = Compilation.CompiledSqlValues.FromCaptured(declared, in token);
+        var parameter = (ParameterNode)replay.Node;
+        var handle = new Param<string>(parameter.Slot, "value", declared.Type);
+        Check(snapshots == 1 && parameter.ConversionId == declared.CodecId &&
+            replay.Captured.GetCaptured(handle).Value == "MIXED" && replay.TypeDescriptor == declared.Type.Descriptor);
+        var different = Sql.PostgresType<string>(PostgresTypeFamily.Ltree, Sql.Name("public", "ltree"), "fixture.ltree", value => value);
+        Reject("KORM-TYPE-003", () => Compilation.CompiledSqlValues.FromCaptured(different, in token));
+        Check(snapshots == 1);
+    }
+
     internal static void ArrayAndRange()
     {
         var decl = AdvancedTypeCatalog.Array(SqlTypes.NullableInt32);

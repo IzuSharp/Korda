@@ -45,18 +45,22 @@ public static partial class Sql
 
     private static Field<ImmutableArray<T>> CollectionAggregate<T>(Projection<T> projection, string? mappingId, NestedBudget? budget, bool distinct)
     {
-        var items = QueryProjection.Items(projection);
-        var shape = SqlSemanticBuilder.CollectionShape(items, Mapping<T>(mappingId), budget);
         var type = CollectionType<T>();
-        var fields = items.Select(x => x.Expression).ToImmutableArray();
-        var n = SqlSemanticBuilder.AggregateCall(distinct ? AggregateId.MultisetAggDistinct : AggregateId.MultisetAgg,
-            fields, distinct, null, [], type.Descriptor, null) with { CollectionShape = shape };
-        return new(type, n, projection.Captured);
+        var node = SqlSemanticBuilder.CollectionAggregate(QueryProjection.Items(projection), Mapping<T>(mappingId), budget, type.Descriptor, distinct);
+        return new(type, node, projection.Captured);
     }
 }
 
 internal static partial class SqlSemanticBuilder
 {
+    internal static AggregateCallNode CollectionAggregate(ImmutableArray<ProjectionItem> items, string mapping,
+        NestedBudget? budget, SqlTypeDescriptor type, bool distinct)
+    {
+        var shape = CollectionShape(items, mapping, budget);
+        return AggregateCall(distinct ? AggregateId.MultisetAggDistinct : AggregateId.MultisetAgg,
+            [.. items.Select(item => item.Expression)], distinct, null, [], type, null) with { CollectionShape = shape };
+    }
+
     private static readonly NestedBudget DefaultNestedBudget = new(1_048_576, 10_000, 32);
 
     // jOOQ 3.21.10 Multiset, MultisetAgg and RowAsField, commit 3c58109e7ab69772de75e640852935ee7e284177.
@@ -67,7 +71,7 @@ internal static partial class SqlSemanticBuilder
     {
         var sort = source switch
         {
-            SelectNode select => select.OrderBy,
+            SelectNode select => ResolvePositions(select).OrderBy,
             SetNode set => set.OrderBy,
             _ => throw new KordaOrmException("KORM-NESTED-004", "Multiset", "Unsupported nested query shape.")
         };

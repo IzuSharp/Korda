@@ -36,12 +36,14 @@ public static partial class DdlOperations
     }
 
     /// <summary>Changes the SQL type of the selected column.</summary>
-    public static DdlBuilder<D.Alter, D.Table> Set<T>(this DdlBuilder<D.Alter, D.Table> b, SqlType<T> type) =>
+    public static DdlBuilder<D.Alter, D.Table> Set<T>(this DdlBuilder<D.Alter, D.Table> b, SqlType<T> type) => SetColumnType(b, type.Descriptor);
+
+    internal static DdlBuilder<D.Alter, D.Table> SetColumnType(DdlBuilder<D.Alter, D.Table> b, SqlTypeDescriptor type) =>
         State<PendingDdlSelection>(b.Node) is { Selection: DdlSelection.ChangeColumn, ReplacementName: { } newName } change
-            ? change.SelectedType is null || change.SelectedType.ClrIdentity == type.Descriptor.ClrIdentity
-                ? With(b, new ChangeColumnDefinition(change.Name!, Sql.Column(newName, type).Column, change.Existence))
+            ? change.SelectedType is null || change.SelectedType.ClrIdentity == type.ClrIdentity
+                ? With(b, new ChangeColumnDefinition(change.Name!, Sql.DeclareColumn(newName, type).Column, change.Existence))
                 : throw Invalid("The replacement type requires the declared CLR carrier of the new column.")
-            : FinishColumn(b, p => new ChangeColumnType(p.Name!, type.Descriptor, null));
+            : FinishColumn(b, p => new ChangeColumnType(p.Name!, type, null));
 
     /// <summary>Sets the default expression of the selected column.</summary>
     public static DdlBuilder<D.Alter, D.Table> SetDefault<T>(this DdlBuilder<D.Alter, D.Table> b, Field<T> value) =>

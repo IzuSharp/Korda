@@ -4,16 +4,16 @@ namespace Korda.Orm;
 
 internal static class ScalarModel
 {
-    internal static SqlFieldOperand? Read<TResult>(Field<TResult> model, FunctionId operation, int index, bool optional)
+    internal static SqlFieldOperand? Read(IField model, FunctionId operation, int index, bool optional)
     {
         var node = Require(model, operation);
-        if (index < node.Arguments.Length) return new SqlFieldOperand(node.Arguments[index], model.Captured);
+        if (index < node.Arguments.Length) return new SqlFieldOperand(node.Arguments[index], QueryProjection.Payload(model).Captured);
         if (optional && index == node.Arguments.Length) return null;
         throw Invalid();
     }
 
-    internal static Field<TResult> Replace<TResult, TValue>(Field<TResult> model, FunctionId operation, int index,
-        Field<TValue>? value, bool optional)
+    internal static Field<TResult> Replace<TResult>(Field<TResult> model, FunctionId operation, int index,
+        IField? value, bool optional)
     {
         var node = Require(model, operation);
         if (!optional) ArgumentNullException.ThrowIfNull(value);
@@ -25,9 +25,15 @@ internal static class ScalarModel
             if (index == args.Length) return model;
             args = args.RemoveAt(index);
         }
-        else args = index == args.Length ? args.Add(value.Node) : args.SetItem(index, value.Node);
+        var captures = ParameterValues.Empty;
+        if (value is not null)
+        {
+            var replacement = QueryProjection.Payload(value);
+            args = index == args.Length ? args.Add(replacement.Node) : args.SetItem(index, replacement.Node);
+            captures = replacement.Captured;
+        }
         var retained = ModelCaptures.From(model.Captured, node.Arguments.Where((_, ordinal) => ordinal != index));
-        return Rebuild(model, node.Function, args, ParameterValues.MergeCaptured(retained, value?.Captured ?? ParameterValues.Empty));
+        return Rebuild(model, node.Function, args, ParameterValues.MergeCaptured(retained, captures));
     }
 
     internal static ImmutableArray<SqlFieldOperand> Values<TResult>(Field<TResult> model)
@@ -113,10 +119,10 @@ internal static class ScalarModel
 
     private static SqlTypeDescriptor TypeOf(SqlNode value) => SqlSemanticBuilder.RelationalFieldType(value) ?? throw Invalid();
 
-    private static FunctionNode Require<TResult>(Field<TResult> model, FunctionId operation)
+    private static FunctionNode Require(IField model, FunctionId operation)
     {
         ArgumentNullException.ThrowIfNull(model);
-        if (model.Node is not FunctionNode node) throw Invalid();
+        if (QueryProjection.Payload(model).Node is not FunctionNode node) throw Invalid();
         bool matches = operation switch
         {
             FunctionId.Trunc => node.Function == operation && node.ResultType.Id.Value is not ("date" or "timestamp"),

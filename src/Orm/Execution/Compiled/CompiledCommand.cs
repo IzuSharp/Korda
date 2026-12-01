@@ -7,6 +7,7 @@ namespace Korda.Orm.Execution;
 public sealed class CompiledCommand<TArgs> where TArgs : struct
 {
     private readonly RenderedMutationTemplate template;
+    private bool AllocatesKeyedSource { get; init; }
     private readonly CompiledArgumentValidator<TArgs> validateArguments;
     private readonly Func<ProviderServices, CompiledArgumentFactory<TArgs>> createFactory;
 
@@ -19,10 +20,17 @@ public sealed class CompiledCommand<TArgs> where TArgs : struct
         this.createFactory = ExecutionArgument.NotNull(createFactory);
     }
 
+    /// <summary>Creates a compiled keyed MERGE which allocates its derived relation at the ordinary render boundary.</summary>
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public static CompiledCommand<TArgs> ForKeyedQuery(RenderedMutationTemplate template, CompiledArgumentValidator<TArgs> validateArguments,
+        Func<ProviderServices, CompiledArgumentFactory<TArgs>> createFactory) =>
+        new(template, validateArguments, createFactory) { AllocatesKeyedSource = true };
+
     private Command<TArgs> Prepare(OrmSession session, in TArgs args, CancellationToken token)
     {
         ExecutionArgument.NotNull(session);
         session.Before(token);
+        if (AllocatesKeyedSource) RelationId.Allocate();
         session.ValidateProfile(template.Profile);
         session.CheckRequirement(template.SessionRequirement);
         validateArguments(args);

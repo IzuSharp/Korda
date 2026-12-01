@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Korda.Orm.Compiler.Emission;
 
-internal static class StaticTemplateEmitter
+internal static partial class StaticTemplateEmitter
 {
     private const string Orm = "global::Korda.Orm.";
     private static string Literal(string? value) => value is null ? "null" : SymbolDisplay.FormatLiteral(value, quote: true);
@@ -42,16 +42,22 @@ internal static class StaticTemplateEmitter
     };
 
     private static string RuntimeType(SqlTypeDescriptor descriptor) =>
-        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : ScalarValueType.Of(descriptor).Keyword;
+        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : ArrayCaptureCarrier.Keyword(descriptor) ?? ScalarValueType.Of(descriptor).Keyword;
 
     internal static string FieldType(SqlTypeDescriptor descriptor) =>
         descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity && descriptor.Nullability == SqlNullability.Nullable
-            ? "string?" : RuntimeType(descriptor);
+            ? "string?" : descriptor.Id.Value == "xml" && descriptor.Nullability == SqlNullability.Nullable
+                ? RuntimeType(descriptor) + "?" : RuntimeType(descriptor);
 
     private static string Descriptor(SqlTypeDescriptor descriptor, string type)
     {
         if (RuntimeType(descriptor) != type)
             throw RewriteVerifier.Invalid("The scalar template requires a different CLR carrier.");
+        return WriteDescriptor(descriptor, type);
+    }
+
+    private static string WriteDescriptor(SqlTypeDescriptor descriptor, string type)
+    {
         var facets = descriptor.Facets;
         string element = facets.ElementType is { } elementType ? $"new {Orm}SqlTypeId({Literal(elementType.Value)})" : "null";
         return $"new {Orm}SqlTypeDescriptor(new {Orm}SqlTypeId({Literal(descriptor.Id.Value)}), typeof({type}), " +
@@ -60,7 +66,7 @@ internal static class StaticTemplateEmitter
     }
 
     private static string Parameters(RenderedPlan template) => string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
-            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, ScalarValueType.Of(p.Type).Keyword)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
+            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, RuntimeType(p.Type))}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
 
     internal static string Command(RenderedPlan template, string profileField)
     {
@@ -88,13 +94,19 @@ internal static class StaticTemplateEmitter
             if (member.Kind != ResultMemberKind.Scalar || member.Nested is not null || member.FirstOrdinal != i ||
                 member.Width != 1 || column.Ordinal != i)
                 throw RewriteVerifier.Invalid("The SQL result does not have contiguous scalar columns.");
-            var type = singleColumnType == "string?" ? "string" : singleColumnType ?? RuntimeType(column.Type);
+            var type = singleColumnType is { } carrier && carrier.EndsWith('?') && column.Type.RuntimeClrType is { IsValueType: false }
+                ? carrier[..^1] : singleColumnType ?? RuntimeType(column.Type);
             columns.Add($"new {Orm}ResultColumn({i}, {Literal(column.Alias)}, {Descriptor(column.Type, type)}, {Literal(column.ConversionId)})");
             members.Add($"new {Orm}ResultMember({Literal(member.Name)}, {i}, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, type)})");
         }
         string shape = $"new {Orm}ResultShape([{string.Join(", ", columns)}], [{string.Join(", ", members)}])";
+        return QueryTemplate(template, profileField, resultType, shape);
+    }
+
+    private static string QueryTemplate(RenderedPlan template, string profileField, string resultType, string shape)
+    {
         string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
-        return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(id)}), {Literal(template.Sql)}, " +
+        return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(template.TemplateId.Value)}), {Literal(template.Sql)}, " +
             $"{profileField}, [{Parameters(template)}], [], {shape}, \"0.4.0\", [{rules}])";
     }
 }

@@ -33,6 +33,10 @@ var source = $$"""
         int BoundFirstOrDefault(OrmSession session, BoundCommand<int> command) => command.FirstOrDefault(session);
         int BoundSingle(OrmSession session, BoundCommand<int> command) => command.Single(session);
         int BoundSingleOrDefault(OrmSession session, BoundCommand<int> command) => command.SingleOrDefault(session);
+        System.Collections.Generic.List<int> ReadList(OrmSession s, Query<int> q) => q.ToList(s);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<int>> ReadListAsync(OrmSession s, Query<int> q) => q.ToListAsync(s, default);
+        System.Collections.Generic.List<int> BoundList(OrmSession s, BoundCommand<int> command) => command.ToList(s);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<int>> BoundListAsync(OrmSession s, BoundCommand<int> command) => command.ToListAsync(s);
         int Mapped(OrmSession session, BoundCommand<int> command, CompiledMapping<int> mapping) => command.Single(session, mapping);
         int Foreign() => One();
         int One() => 2;
@@ -48,7 +52,12 @@ Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
 PublicInventory.Verify(compilation, directory);
 foreach (var (id, operation) in new[]
 {
+    ("M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)", "execution.render"),
+    ("M:Korda.Orm.RenderedMutationTemplate.Bind(Korda.Orm.ParameterValues)", "execution.bind"),
+    ("M:Korda.Orm.Execution.MutationExecutionExtensions.Execute(Korda.Orm.BoundMutation,Korda.Orm.Execution.OrmSession)", "execution.execute"),
+    ("M:Korda.Orm.Execution.MutationExecutionExtensions.ExecuteAsync(Korda.Orm.BoundMutation,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)", "execution.execute-async"),
     ("M:Korda.Orm.SqlRenderer.Render``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.RenderShape)", "execution.render"),
+    ("M:Korda.Orm.SqlRenderer.RenderAndBind``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)", "execution.render-and-bind"),
     ("M:Korda.Orm.TemplateBindingExtensions.Bind``1(Korda.Orm.RenderedTemplate{``0},Korda.Orm.ParameterValues)", "execution.bind"),
     ("M:Korda.Orm.Execution.QueryExecutionExtensions.First``1(Korda.Orm.BoundCommand{``0},Korda.Orm.Execution.OrmSession)", "execution.first"),
     ("M:Korda.Orm.Sql.Param``1(System.String,Korda.Orm.SqlType{``0})", "atom.a02.param"),
@@ -91,6 +100,7 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
     {
         "BoundFirstOrDefault" or "ReadFirstOrDefault" => "execution.first-or-default", "BoundSingle" or "ReadSingle" => "execution.single",
         "BoundSingleOrDefault" or "ReadSingleOrDefault" => "execution.single-or-default",
+        "ReadList" or "BoundList" => "execution.to-list", "ReadListAsync" or "BoundListAsync" => "execution.to-list-async",
         "FirstAsync" => "execution.first-async", "FirstOrDefaultAsync" => "execution.first-or-default-async",
         "BoundAsync" or "SingleAsync" => "execution.single-async", "SingleOrDefaultAsync" => "execution.single-or-default-async", _ => null
     };
@@ -128,6 +138,52 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(duplicate.ToJsonSt
 var bad = Bindings();
 bad["Bindings"]![0]!["GenericArity"] = -1;
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(bad.ToJsonString())), "negative arity");
+var getControlName = rows.Single(row =>
+    (string?)row!["DocumentationId"] == "M:Korda.Orm.ControlStatementModel.GetName(Korda.Orm.SqlStatement)")!.DeepClone();
+var controlNames = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(getControlName) };
+getControlName["ReceiverOperations"]![0]!["OperationId"] = "r02.model.savepoint.name";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(controlNames.ToJsonString())), "release and savepoint control receiver mix-up");
+
+var aggregateOrder = rows.First(row => (string?)row!["DeclaringType"] == "Korda.Orm.AggregateModifierOperations" &&
+    (string?)row["MethodName"] == "OrderBy")!.DeepClone();
+var orderRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(aggregateOrder) };
+aggregateOrder["ReceiverOperations"]![2]!["AvailabilityId"] = "aggregate.modifier.orderBy";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(orderRows.ToJsonString())), "the ordered aggregate requires the combined-aggregate availability");
+
+var xmlDocument = rows.Single(row => (string?)row!["MethodName"] == "GetXmlDocumentField")!.DeepClone();
+var xmlRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(xmlDocument) };
+xmlDocument["ReceiverOperations"]![1]!["OperationId"] = xmlDocument["ReceiverOperations"]![0]!["OperationId"]!.DeepClone();
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(xmlRows.ToJsonString())), "negated XML test cannot claim the positive test operation");
+
+var accessRow = rows.Single(row => (string?)row!["MethodName"] == "GetJsonGetElementAsTextIndex")!.DeepClone();
+var jsonAccess = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(accessRow) };
+accessRow["ReceiverOperations"]![1]!["AvailabilityId"] = accessRow["ReceiverOperations"]![0]!["AvailabilityId"]!.DeepClone();
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonString())), "JSONB operand cannot inherit the JSON availability");
+accessRow.AsObject().Remove("ReceiverOperations");
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonAccess.ToJsonString())), "missing JSON operand receiver routes");
+
+var jsonOutcome = rows.Single(r => (string?)r!["MethodName"] == "GetJsonReturning")!.DeepClone();
+var outcomeTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonOutcome) };
+jsonOutcome["ReceiverOperations"]!.AsArray().RemoveAt(4);
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(outcomeTable.ToJsonString())), "missing JSON object aggregate RETURNING receiver");
+jsonOutcome.AsObject().Remove("ReceiverOperations");
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(outcomeTable.ToJsonString())), "shared JSON RETURNING cannot use a direct operation");
+
+var jsonChange = rows.Single(r => (string?)r!["MethodName"] == "WithJsonReplaceValue")!.DeepClone();
+var changeTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonChange) };
+jsonChange["ReceiverOperations"]![1]!["OperationId"] = "model.e13.jsonreplace.replace-value";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(changeTable.ToJsonString())), "JSONB replacement requires its original registry operation");
+
+var wrapper = rows.Single(r => (string?)r!["MethodName"] == "WithConditionalWrapper")!.DeepClone();
+var wrapperTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(wrapper) };
+wrapper["ReceiverOperations"]![1]!["AvailabilityId"] = "document.json-query";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrapperTable.ToJsonString())), "A JSONB wrapper must select its own query availability");
+
+var jsonNull = rows.Single(row => (string?)row!["MethodName"] == "WithJsonNullOption")!.DeepClone();
+var jsonNullTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonNull) };
+jsonNull["ReceiverOperations"]!.AsArray().RemoveAt(2);
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonNullTable.ToJsonString())), "JSON array subqueries require their own null-option route");
+
 var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));
 var firstSymbol = (IMethodSymbol)model.GetSymbolInfo(first).Symbol!;
@@ -145,6 +201,26 @@ foreach (Action<JsonObject> corrupt in new Action<JsonObject>[] {
     var fixedDegree = metadata["Bindings"]!.AsArray().Single(row => row!["ReceiverOperations"] != null && (int)row["GenericArity"]! == 22)!.AsObject();
     corrupt(fixedDegree);
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "malformed fixed RETURNING receiver metadata");
+}
+foreach (Action<JsonObject> corrupt in new Action<JsonObject>[] {
+    row => row["ReceiverOperations"]![0]!["AvailabilityId"] = "default",
+    row => row["ReceiverOperations"]![1]!["ReceiverKind"] = "Cidr",
+    row => row["EvaluationRecipeId"] = "parameter.reference",
+    row => row["ParameterRoles"]![0]!["Role"] = "SqlChild" })
+{
+    var metadata = Bindings();
+    var declared = metadata["Bindings"]!.AsArray().Single(row =>
+        (string?)row!["EvaluationRecipeId"] == "postgres.declaration.capture")!.AsObject();
+    corrupt(declared);
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "malformed PostgreSQL declared capture metadata");
+}
+foreach (string method in new[] { "Set", "To" })
+{
+    var metadata = Bindings();
+    var ddl = metadata["Bindings"]!.AsArray().First(row => (string?)row!["ReceiverRole"] == "DdlBuilder" &&
+        (string?)row["MethodName"] == method && row["ReceiverOperations"] is JsonArray)!;
+    ddl["ReceiverOperations"]!.AsArray().RemoveAt(0);
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "missing DDL " + method + " receiver");
 }
 var wrong = Bindings();
 wrong["Bindings"]!.AsArray().Single(row => (string?)row!["DocumentationId"] == firstId)!["ReturnType"] = "System.Void";

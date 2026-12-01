@@ -7,6 +7,10 @@ namespace Korda.Orm.Compiler.Model;
 internal sealed record ConditionalProjection(IConditionalOperation Source, ScalarExpressionPlan WhenTrue,
     ScalarExpressionPlan WhenFalse, int SelectorStep);
 
+internal sealed record CollectorSelector(IInvocationOperation Value, MethodBinding Binding, ScalarValueType Carrier,
+    SqlTypeDescriptor Descriptor);
+internal sealed record FiniteRowCollector(int Count, ImmutableArray<CollectorSelector> Selectors);
+
 internal sealed record RawOperandCapture(int ParameterOrdinal, int CaptureOrdinal);
 
 internal sealed record DeclaredPredicate(SqlProfile Profile, string Text)
@@ -33,6 +37,17 @@ internal sealed record ScalarCaseStage(SqlTypeDescriptor? Value, SqlTypeDescript
         "atom.a07.choose.deferred" or "atom.a07.choose.operand" or "atom.a07.decode.deferred" or "atom.a07.value.start" or
         "atom.a07.when" or "atom.a07.when.first" or "atom.a07.when.searched" or "atom.a07.when.simple" or "atom.a07.when.start" or
         "atom.a07.else.searched" or "atom.a07.else.simple" or "atom.a07.end.searched" or "atom.a07.end.simple";
+}
+
+internal static class ConditionalFieldRecipe
+{
+    internal static bool Raw(MethodBinding binding) => binding.ResultRuleId is "scalar.conditional-values" or "scalar.required-value";
+
+    internal static bool Matches(MethodBinding binding) => Raw(binding) || binding.ResultRuleId is "scalar.field-list" or "scalar.required-fallback" or "scalar.decode-fields" or "scalar.decode-tail" or "scalar.choose-fields";
+
+    internal static INamedTypeSymbol? ArrayElement(MethodBinding binding, ITypeSymbol type) =>
+        binding.ResultRuleId is "scalar.field-list" or "scalar.choose-fields" && type is IArrayTypeSymbol { Rank: 1, ElementType: INamedTypeSymbol { Name: "Field", Arity: 1 } field }
+            ? field : null;
 }
 
 internal sealed record ScalarConditional(string ResultMember, string RawMember)
@@ -63,14 +78,47 @@ internal sealed record ScalarCastModel(ScalarValueType Receiver, string TargetMe
 internal sealed record RecordPredicateField(ScalarValueType Type, string? ConversionId);
 internal sealed record RecordPredicate(ImmutableArray<RecordPredicateField> Fields);
 
+internal sealed record RetainedRecordSource(ILocalReferenceOperation Handle, ImmutableArray<IField> Columns);
+
+internal sealed record RetainedTableBag(ILocalReferenceOperation Source, Query<DynamicRecord> Query, string? Alias, ImmutableArray<MethodBinding> AliasBindings);
+
+internal sealed record MultisetAlias(string Segment, ImmutableArray<MethodBinding> Bindings);
+
 internal sealed record ConditionMap(ScalarValueType ValueType, ImmutableArray<IOperation> Entries);
 
 // Operands follow parameter order. The evaluation groups retain source order independently.
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
+    internal SqlDatePart? DatePart { get; init; }
+    internal SqlTypeDescriptor? ConditionalResult { get; init; }
+
     internal ImmutableArray<MethodBinding> ConstantBindings { get; init; } = [];
-    internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where";
+    internal PostgresDeclarationRecipe? Declaration { get; init; }
+    internal PostgresDeclarationRecipe? RangePredicate { get; init; }
+    internal PostgresDeclarationRecipe? ProjectionDeclaration => IsQuery && !Operands.IsEmpty ? Operands[0].ProjectionDeclaration : Declaration;
+    internal FiniteRowCollector? Collector { get; init; }
+    internal MethodBinding? ReceiverProperty { get; init; }
+    internal MethodBinding? TableRecordRow { get; init; }
+    internal MethodBinding? RecordRowProperty { get; init; }
+    internal ImmutableArray<string?> RecordConversions { get; init; }
+
+    internal static bool IsQueryLayer(string? operation) => operation is "query.order" or "query.seek" or "query.limit" or "query.offset" or "query.fetch-percent" or "query.fetch-ties" or
+        "set.union" or "set.unionall" or "set.except" or "set.exceptall" or "set.intersect" or "set.intersectall";
+
+    internal bool IsQuery => ConstantValue is Korda.Orm.Compiler.Analysis.ScopedTableRowQuery || IsQueryLayer(Binding.OperationId) || Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where" or "model.n01.multisetsource.read-query";
+
+    internal void RequireDeclarations(SqlProfile profile)
+    {
+        Declaration?.RequireProfile(profile);
+        if (RangePredicate is not null)
+        {
+            var row = profile.Rules?.DescribeCapabilities(profile).Require(Binding.OperationId!, Binding.AvailabilityId!);
+            if (row?.State is not (SqlCapabilityState.Native or SqlCapabilityState.Emulated))
+                throw new KordaOrmException("KORM-DIALECT-001", Binding.OperationId!, "The profile cannot use PostgreSQL range membership.") { Profile = profile };
+        }
+        foreach (var operand in Operands) operand.RequireDeclarations(profile);
+    }
 
     internal IEnumerable<string> ReplayRecipes()
     {
@@ -78,6 +126,15 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
             foreach (var recipe in operand.ReplayRecipes())
                 yield return recipe;
         foreach (var constant in ConstantBindings) yield return constant.ReplayRecipeId!;
+        if (ConstantValue is RetainedTableBag bag)
+            foreach (var method in bag.AliasBindings) yield return method.ReplayRecipeId!;
+        if (ConstantValue is MultisetAlias alias)
+            foreach (var method in alias.Bindings) yield return method.ReplayRecipeId!;
+        if (Collector is { } collector)
+            foreach (var selector in collector.Selectors) yield return selector.Binding.ReplayRecipeId!;
+        if (ReceiverProperty is { } property) yield return property.ReplayRecipeId!;
         yield return Binding.ReplayRecipeId!;
+        if (TableRecordRow is { } tableRow) yield return tableRow.ReplayRecipeId!;
+        if (RecordRowProperty is { } recordProperty) yield return recordProperty.ReplayRecipeId!;
     }
 }

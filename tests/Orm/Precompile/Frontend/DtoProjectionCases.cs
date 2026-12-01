@@ -12,6 +12,7 @@ internal static class DtoProjectionCases
 {
     private sealed record Oracle(int Value);
     private sealed record MixedOracle(byte Octet, ushort? Missing, uint Wide);
+    private sealed record Pair(int Id, string Name);
 
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
@@ -50,16 +51,53 @@ internal static class DtoProjectionCases
             auto.Skip(3).Where((_, i) => i != 2).Any(s => s.Diagnostic?.Severity != Korda.Orm.Precompile.Protocol.ProtocolSeverity.Error))
             throw new InvalidOperationException("A dynamic alias can fall back in Auto, while a provably incorrect mapping must fail.");
         var mixed = sites[5].Plan ?? throw new InvalidOperationException(sites[5].Diagnostic?.Message);
-        var ordinary = Sql.Select(Sql.Project<MixedOracle>(Sql.Literal(uint.MaxValue).As("Wide"),
+        var mixedQuery = Sql.Select(Sql.Project<MixedOracle>(Sql.Literal(uint.MaxValue).As("Wide"),
             Sql.Value((byte)128).As("Octet"), Sql.Literal((ushort?)null).As("Missing")));
         foreach (var profile in profiles)
         {
-            var expected = SqlRenderer.Render(ordinary, profile.Profile);
+            var expected = SqlRenderer.Render(mixedQuery, profile.Profile);
             var actual = mixed.Variants.Single().Templates[profile.Name];
             if (actual.TemplateId != expected.Id || actual.Sql != expected.Sql || actual.Result is null ||
                 !actual.Result.Columns.SequenceEqual(expected.Result.Columns) || !actual.Result.Members.SequenceEqual(expected.Result.Members) ||
                 actual.Parameters is not [{ Ordinal: 0, ElementIndex: -1 } item] || item.Type != SqlTypes.UInt8.Descriptor)
                 throw new InvalidOperationException("Mixed DTO columns and parameter identities changed across rendering routes.");
+        }
+        const string pairSource = """
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            public sealed record MappedPair(int Id, string Name);
+            class Calls {
+                MappedPair Read(string name, int id, OrmSession s) => Sql.Select(Sql.Project<MappedPair>(
+                    Sql.Value(name, SqlTypes.Text).As("Name"), Sql.Value(id).As("Id"))).Single(s);
+                MappedPair Sequence(string name, int id, OrmSession s) => Sql.Select(Sql.Project<MappedPair>(new IField[] {
+                    Sql.Value(id).As("Id"), Sql.Value(name, SqlTypes.Text).As("Name") })).Single(s);
+                MappedPair Unknown(IField[] columns, OrmSession s) => Sql.Select(Sql.Project<MappedPair>(columns)).Single(s);
+                MappedPair Missing(int id, OrmSession s) => Sql.Select(Sql.Project<MappedPair>(Sql.Value(id).As("Id"))).Single(s);
+                MappedPair Repeated(int id, OrmSession s) => Sql.Select(Sql.Project<MappedPair>(Sql.Value(id).As("Id"), Sql.Value(id).As("Id"))).Single(s);
+            }
+            """;
+        var pairText = SourceText.From(pairSource, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var pairTree = CSharpSyntaxTree.ParseText(pairText, path: "MappedPair.cs");
+        var pairs = FluentFrontend.Analyze(basis.AddSyntaxTrees(pairTree), pairTree, pairTree.FilePath,
+            Convert.ToHexStringLower(pairText.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles,
+            catalog.Bindings, catalog.Matches, default);
+        if (pairs.Length != 5 || pairs[2].Diagnostic?.Code != "ORMPC004" ||
+            pairs.Skip(3).Any(value => value.Diagnostic?.Code != "ORMPC014"))
+            throw new InvalidOperationException("A DTO projection lost its shape or alias refusal.");
+        var nameField = Sql.Value("typed", SqlTypes.Text).As("Name");
+        var idField = Sql.Value(7).As("Id");
+        for (int i = 0; i < 2; i++)
+        {
+            var pair = pairs[i].Plan ?? throw new InvalidOperationException(pairs[i].Diagnostic?.Message);
+            var ordinary = i == 0 ? Sql.Select(Sql.Project<Pair>(nameField, idField)) : Sql.Select(Sql.Project<Pair>(idField, nameField));
+            foreach (var profile in profiles)
+            {
+                var expected = SqlRenderer.Render(ordinary, profile.Profile);
+                var actual = pair.Variants.Single().Templates[profile.Name];
+                if (expected.Sql != actual.Sql || !expected.Result.Columns.SequenceEqual(actual.Result!.Columns) ||
+                    !expected.Result.Members.SequenceEqual(actual.Result.Members))
+                    throw new InvalidOperationException("A mapped DTO changed the ordinary physical order or conversion.");
+            }
         }
         var runtime = Sql.Select(Sql.Project<Oracle>(Sql.Value(41).As("Value")));
         foreach (var (site, row) in sites.Take(2).Zip(new[] { "Reading", "Sibling" }))

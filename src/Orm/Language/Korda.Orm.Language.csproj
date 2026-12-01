@@ -8,6 +8,7 @@
     <ProjectReference Include="../Contracts/Korda.Orm.Contracts.csproj" />
     <ProjectReference Include="../Types/Korda.Orm.Types.csproj" />
     <InternalsVisibleTo Include="Korda.Orm.Compiler" />
+    <InternalsVisibleTo Include="Korda.Orm.Execution" />
     <InternalsVisibleTo Include="Korda.Orm.Rendering" />
     <InternalsVisibleTo Include="Korda.Orm.AdvancedTypes" />
     <InternalsVisibleTo Include="Korda.Orm.Nested" />

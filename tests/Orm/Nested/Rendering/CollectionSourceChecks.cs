@@ -8,6 +8,12 @@ using Microsoft.Data.Sqlite;
 [DbRow]
 internal sealed record IntGroup([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);
 
+[DbRow]
+internal sealed record RequiredTextRows([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, string>> Items);
+
+[DbRow]
+internal sealed record NullableTextRows([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, string?>> Items);
+
 internal static partial class CollectionSourceChecks
 {
     internal static void Run()
@@ -49,6 +55,22 @@ internal static partial class CollectionSourceChecks
         }
 
         CheckPairedRows(db, parents, children, profile, services);
+        var nullable = Sql.Multiset(Sql.Select(Sql.One(), Sql.Literal<string?>(null, SqlTypes.NullableText))).As("Items");
+        T ReadTextRow<T>()
+        {
+            var template = SqlRenderer.Render(Sql.Select(Sql.Project<T>(nullable)), profile);
+            var reader = Mapping<T>.Get().Bind(template.Result, services);
+            var command = DapperAotExtensions.Command(db, template.Sql, CommandType.Text, -1, CommandFactory.Simple);
+            return command.QuerySingle(default, reader);
+        }
+        if (ReadTextRow<NullableTextRows>().Items is not [{ Value1: 1, Value2: null }])
+            throw new Exception("The nested nullable positional string lost its SQL NULL.");
+        try
+        {
+            _ = ReadTextRow<RequiredTextRows>();
+            throw new Exception("A required positional string accepted a nested SQL NULL.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-NESTED-003") { }
         CheckNestedCaptures(db, parents, children, profile, services);
         try
         {

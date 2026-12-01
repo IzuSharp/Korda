@@ -16,12 +16,19 @@ internal static partial class NameInspectionLiteral
             {
                 OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
                 Operand: IInvocationOperation quoted
-            } && quoted.TargetMethod.Name is nameof(NameOperations.Quoted) or nameof(CteModel.GetMaterialized))
+            } && quoted.TargetMethod.Name is nameof(NameOperations.Quoted) or nameof(CteModel.GetMaterialized) or
+                nameof(SortFieldModel.GetSortOrder) or nameof(SortFieldModel.GetNullOrdering))
             operand = quoted;
+        if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
+                Operand: IPropertyReferenceOperation { Property.GetMethod: { } getter } member } &&
+            matcher.Match(getter).Binding?.OperationId is "order.operand.direction" or "order.operand.nulls")
+            operand = member;
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
         {
             var declared = Declaration(operand, matcher, bindings);
+            if (declared is SortDirection direction) return new((int)direction, bindings.ToImmutable());
+            if (declared is NullOrder nulls) return new((int)nulls, bindings.ToImmutable());
             if (declared is string or int or bool) return new(declared, bindings.ToImmutable());
             if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier-inspection" } read)
                 return null;
@@ -46,6 +53,19 @@ internal static partial class NameInspectionLiteral
         }
         catch (UnprovenOperand) { diagnostic = "ORMPC004"; return null; }
         catch (Exception e) when (e is KordaOrmException or ArgumentException) { diagnostic = "ORMPC008"; return null; }
+    }
+
+    internal static SqlName? ReadIdentifier(IOperation expression, KnownMethodMatcher matcher,
+        ImmutableArray<MethodBinding>.Builder bindings, out string diagnostic)
+    {
+        diagnostic = "ORMPC004";
+        try { return Name(expression, matcher, bindings); }
+        catch (UnprovenOperand) { return null; }
+        catch (Exception error) when (error is KordaOrmException or ArgumentException)
+        {
+            diagnostic = "ORMPC008";
+            return null;
+        }
     }
 
     private static SqlName? Name(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
@@ -107,6 +127,7 @@ internal static partial class NameInspectionLiteral
         return input switch
         {
             IArrayCreationOperation { Initializer: { } items } => items.ElementValues,
+            IArrayCreationOperation { Initializer: null, DimensionSizes: [{ ConstantValue: { HasValue: true, Value: 0 } }] } => [],
             ICollectionExpressionOperation collection => collection.Elements,
             _ => throw new UnprovenOperand()
         };

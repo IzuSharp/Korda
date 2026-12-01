@@ -166,6 +166,7 @@ internal static class Program
             if (string.Join(',', Events) != "left,right,token,profile") throw new Exception("Canceled filter changed argument order.");
             var session = OrmSession.Borrow(connection, profile, services);
             CheckDdl(connection, session);
+            CheckJoinedTables(connection, session);
             var reading = ReadDto(session);
             if (reading.Value != 1) throw new Exception("Ordinary generated DTO mapping failed.");
         }
@@ -243,8 +244,97 @@ internal static class Program
             throw new Exception("Declared SQL changed a mixed scalar value, evaluation order or capture count.");
     }
 
+    private static void CheckJoinedTables(SqliteConnection db, OrmSession session)
+    {
+        using var setup = db.CreateCommand();
+        setup.CommandText = "CREATE TABLE join_left (id INTEGER PRIMARY KEY, value INTEGER NOT NULL); " +
+            "CREATE TABLE join_right (id INTEGER PRIMARY KEY); INSERT INTO join_left VALUES(3, 17); INSERT INTO join_right VALUES(3)";
+        setup.ExecuteNonQuery();
+        var left = Table.Define(Sql.Name("join_left"));
+        var right = Table.Define(Sql.Name("join_right"));
+        var matching = JoinOperations.InnerJoin(Sql.Select(left.Column("value", SqlTypes.Int32)).From(left), right)
+            .Using(Sql.JoinColumns(left.Column("id", SqlTypes.Int32), right.Column("id", SqlTypes.Int32)));
+        if (matching.First(session) != 17) throw new Exception("The retained USING operands no longer select the matching row.");
+        long mark = Table.Define(Sql.Name("probe")).Id.Value;
+        int grouped = Sql.Select(left.Column("value", SqlTypes.Int32))
+            .From(JoinOperations.LeftJoin(left, Sql.Name("join_right")).On(Sql.True())).First(session);
+        if (grouped != 17 || Table.Define(Sql.Name("probe")).Id.Value != mark + 3)
+            throw new Exception("The grouped join changed its row or relation-allocation order.");
+        setup.CommandText = "INSERT INTO join_left VALUES(5, 31); INSERT INTO join_right VALUES(11)";
+        setup.ExecuteNonQuery();
+        int keyed = JoinOperations.InnerJoin(Sql.Select(left.Column("value", SqlTypes.Int32)).From(left),
+            new JoinPath(right, Sql.ForeignKey(left.Column("id", SqlTypes.Int32))
+                .References(right, right.Column("id", SqlTypes.Int32)))).Single(session);
+        if (keyed != 17) throw new Exception("The declared foreign key did not isolate the matching row.");
+        int usingColumns = Sql.Select(Sql.Literal(JoinOperations.InnerJoin(left, right).Using(
+            Sql.JoinColumns(left.Column("id", SqlTypes.Int32), right.Column("id", SqlTypes.Int32))).GetUsing().Length))
+            .From(JoinOperations.InnerJoin(left, right).Using(
+                Sql.JoinColumns(left.Column("id", SqlTypes.Int32), right.Column("id", SqlTypes.Int32)))).Single(session);
+        if (usingColumns != 1) throw new Exception("Joined table inspection lost its USING column.");
+        long beforeFilters = Table.Define(Sql.Name("filter_before")).Id.Value;
+        int qualified = SelectFilters.Qualify(Sql.Select(left.Column("value", SqlTypes.Int32)).From(left),
+            Sql.Literal(true)).OrderBy(left.Column("value", SqlTypes.Int32).Desc()).First(session);
+        int distinct = QueryOperations.DistinctOn(Sql.Select(left.Column("value", SqlTypes.Int32)).From(left),
+            left.Column("id", SqlTypes.Int32)).OrderBy(left.Column("id", SqlTypes.Int32).Asc()).First(session);
+        long afterFilters = Table.Define(Sql.Name("filter_after")).Id.Value;
+        if ((qualified, distinct) != (31, 17) || afterFilters - beforeFilters != 4)
+            throw new Exception($"QUALIFY or DISTINCT ON changed ordered rows or render allocations: {qualified}, {distinct}, {afterFilters - beforeFilters}.");
+        long beforeCancel = Table.Define(Sql.Name("cancel_before")).Id.Value;
+        try
+        {
+            _ = SelectFilters.Qualify(Sql.Select(left.Column("value", SqlTypes.Int32)).From(left), Sql.Literal(true))
+                .FirstAsync(session, new CancellationToken(canceled: true)).GetAwaiter().GetResult();
+            throw new Exception("The canceled filter query executed.");
+        }
+        catch (OperationCanceledException) { }
+        if (Table.Define(Sql.Name("cancel_after")).Id.Value != beforeCancel + 1)
+            throw new Exception("A canceled terminal reserved renderer identities.");
+        setup.CommandText = "DROP TABLE join_right; DROP TABLE join_left";
+        setup.ExecuteNonQuery();
+    }
+
     private static void CheckDdl(SqliteConnection db, OrmSession session)
     {
+        long before = Sql.NamedTable(Sql.Name("probe")).Id.Value;
+        Sql.CreateTable(Sql.NamedTable(Sql.Name("operand table"))).Column(Sql.Name("v"), SqlTypes.Int32)
+            .PrimaryKey("v").ToCommand().Execute(session);
+        long after = Sql.NamedTable(Sql.Name("probe")).Id.Value;
+        if (after != before + 3) throw new Exception("Creating a physical table did not evaluate the original table declaration once.");
+        var retained = Table.Define(Sql.Name("operand table"));
+        Sql.CreateIndex("retained_index").On(retained, new IField[] { retained.Column("v", SqlTypes.Int32) })
+            .ToCommand().Execute(session);
+        Sql.CreateView("checked_view", new string[] { "payload" }).As(Sql.Select(Sql.Literal(29)))
+            .WithOrReplace(Sql.CreateTable("source").Column("id", SqlTypes.Int32).GetTableElements().IsEmpty)
+            .ToCommand().Execute(session);
+        using (var evidence = db.CreateCommand())
+        {
+            evidence.CommandText = "SELECT payload FROM checked_view WHERE EXISTS (SELECT 1 FROM sqlite_schema WHERE type='index' AND name='retained_index')";
+            if (Convert.ToInt32(evidence.ExecuteScalar()) != 29)
+                throw new Exception("The retained index or the inspected view projection changed.");
+            evidence.CommandText = "DROP VIEW checked_view";
+            evidence.ExecuteNonQuery();
+        }
+        Sql.DropTable(Sql.NamedTable(Sql.Name("operand table"))).ToCommand().Execute(session);
+
+        static OrmSession FailSession() => throw new InvalidOperationException("DDL session probe");
+        long mark = Sql.NamedTable(Sql.Name("probe")).Id.Value;
+        try
+        {
+            DdlExecutionExtensions.Execute(session: FailSession(), command: Sql.DropTable(Sql.NamedTable(Sql.Name("unused"))).ToCommand());
+            throw new Exception("The failing session returned.");
+        }
+        catch (InvalidOperationException error) when (error.Message == "DDL session probe") { }
+        if (Sql.NamedTable(Sql.Name("probe")).Id.Value != mark + 1) throw new Exception("A later named argument ran before the failing session.");
+
+        mark = Sql.NamedTable(Sql.Name("probe")).Id.Value;
+        try
+        {
+            DdlExecutionExtensions.Execute(command: Sql.DropTable(Sql.NamedTable(Sql.Name("unused"))).ToCommand(), session: FailSession());
+            throw new Exception("The failing session returned.");
+        }
+        catch (InvalidOperationException error) when (error.Message == "DDL session probe") { }
+        if (Sql.NamedTable(Sql.Name("probe")).Id.Value != mark + 3) throw new Exception("A preceding table declaration did not run exactly once.");
+
         using var control = db.CreateCommand();
         control.CommandText = "CREATE TABLE \"Mi x.ed\"(v INTEGER)";
         control.ExecuteNonQuery();
@@ -265,7 +355,12 @@ internal static class Program
         catch (OperationCanceledException error) when (error.CancellationToken == canceled.Token) { }
         control.CommandText = "SELECT COUNT(*) FROM sqlite_schema WHERE name IN ('Mi view','Mi x.ed')";
         if ((long)control.ExecuteScalar()! != 1L) throw new Exception("The table changed before cancellation.");
-        int asyncCount = Sql.DropTable("Mi x.ed").ToCommand().ExecuteAsync(session).GetAwaiter().GetResult();
+        const string oldName = "Mi x.ed", newName = "Mi renamed";
+        int renamed = Sql.AlterTable(Sql.Name(oldName)).RenameTo(Sql.Name(newName)).ToCommand().Execute(session);
+        control.CommandText = "SELECT COUNT(*) FROM sqlite_schema WHERE name = 'Mi renamed'";
+        if (renamed != expected || (long)control.ExecuteScalar()! != 1L)
+            throw new Exception("Compiled ALTER TABLE did not rename the quoted identifier.");
+        int asyncCount = Sql.DropTable(Sql.Name(newName)).ToCommand().ExecuteAsync(session).GetAwaiter().GetResult();
         if (asyncCount != expected || (long)control.ExecuteScalar()! != 0L)
             throw new Exception("DDL did not preserve the provider count and table state.");
     }

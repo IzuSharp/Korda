@@ -9,7 +9,8 @@ namespace Korda.Orm.Compiler.Analysis;
 // and row mapping use T in both cases. Keep these identities separate through emit.
 internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, bool IsAsync)
 {
-    internal bool HasSupportedRow => ScalarValueType.Find(RowType) is not null;
+    internal ScalarValueType? ValueType { get; private init; }
+    internal bool HasSupportedRow => ValueType is not null;
 
     internal static bool TryResolve(IInvocationOperation call, Microsoft.CodeAnalysis.Compilation compilation,
         [NotNullWhen(true)] out ScalarTerminal? terminal)
@@ -25,6 +26,7 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
         {
             "First" or "FirstAsync" => "execution.first",
             "FirstOrDefault" or "FirstOrDefaultAsync" => "execution.first-or-default",
+            "ToList" or "ToListAsync" => "execution.to-list",
             "Single" or "SingleAsync" => "execution.single",
             "SingleOrDefault" or "SingleOrDefaultAsync" => "execution.single-or-default",
             _ => null
@@ -43,8 +45,20 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
             operation += "-async";
             result = element;
         }
+        if (method.Name is "ToList" or "ToListAsync")
+        {
+            if (result is not INamedTypeSymbol { TypeArguments: [var item] } list ||
+                !SymbolEqualityComparer.Default.Equals(list.OriginalDefinition, compilation.GetTypeByMetadataName("System.Collections.Generic.List`1")))
+                return false;
+            result = item;
+        }
         if (!SymbolEqualityComparer.Default.Equals(result, row)) return false;
-        terminal = new(operation, row, isAsync);
+        terminal = new(operation, row, isAsync) { ValueType = ResultType(row, compilation) };
         return true;
     }
+
+    internal static ScalarValueType? ResultType(ITypeSymbol row, Microsoft.CodeAnalysis.Compilation compilation) =>
+        ScalarValueType.Find(row) ?? DocumentScalar.Find(row) ??
+        (SymbolEqualityComparer.Default.Equals(row, compilation.GetTypeByMetadataName("Korda.Orm.SqlXml")) ? ScalarValueType.Xml : null) ??
+        PostgresDeclarationRecipe.Result(row, compilation);
 }

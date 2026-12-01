@@ -62,6 +62,11 @@ internal static partial class Program
         return result;
     }
 
+    private static string? ReplacedJsonPredicate(OrmSession session, string source, string? text) =>
+        Sql.Select(Sql.Literal<string>("row")).Where(Sql.Value(Read(source, "original"), SqlTypes.Text)
+            .IsNotJson().WithIsJsonField(Sql.Value<string?>(Read(text, "replacement"))))
+            .FirstOrDefault(Read(session, "session"));
+
     private static string? WideScalarComparison(OrmSession session, long left, long right) =>
         Sql.Select(Sql.Literal<string>("row")).Where(FieldOperations.Lt<long>(
             right: Sql.Value(Read(right, "B")), left: Sql.Value(Read(left, "A")))).FirstOrDefault(Read(session, "session"));
@@ -1060,6 +1065,39 @@ internal static partial class Program
         catch (KordaOrmException e) when (e.Code == "KORM-TYPE-003" && e.ExpressionPath == "Condition.RecordColumn") { }
     }
 
+    private static int FrozenInsertNamed(OrmSession session, long key)
+    {
+        var table = Table.Define(Sql.Name("frozen_writes"));
+        var id = table.Column("id", SqlTypes.Int32);
+        var tag = table.Column("tag", SqlTypes.Text);
+        return Sql.InsertInto(table).Columns(id, tag)
+            .Values(v2: Read("first", "tag"), v1: checked((int)Read(key, "key")))
+            .Execute(Read(session, "session"));
+    }
+
+    private static int FrozenInsertRecords(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("frozen_writes"));
+        var id = table.Column("id", SqlTypes.Int32);
+        var tag = table.Column("tag", SqlTypes.Text);
+        return Sql.InsertInto(table).Columns(id, tag)
+            .ValuesOfRecords((IEnumerable<Row<int,string>>)new[]
+            {
+                new Row<int,string>(Read(2,"key2"),Read("second","tag2")),
+                new Row<int,string>(Read(3,"key3"),Read("third","tag3"))
+            }).Execute(Read(session, "session"));
+    }
+
+    private static string? ConditionalFieldList(OrmSession session, long index) =>
+        Sql.Select(Sql.ChooseReference(Sql.Value(checked((int)Read(index, "index"))),
+            Sql.Coalesce(rest: new[] { Sql.Value<string?>(Read("tail", "tail")) },
+                second: Sql.Value<string?>(Read("second", "second")), first: Sql.Value<string?>(Read<string?>(null, "first"))),
+            Sql.DecodeReference(Sql.Value(2), Sql.One(), Sql.Value("one", SqlTypes.Text),
+                new IField[] { Sql.Two(), Sql.Value(Read("two", "other"), SqlTypes.Text) }))).First(Read(session, "session"));
+
+    private static int? EmptyChoices(OrmSession session, long index) =>
+        Sql.Select(Sql.Choose<int, int?>(Sql.Value(checked((int)Read(index, "index"))), SqlTypes.NullableInt32)).First(Read(session, "session"));
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -1068,7 +1106,9 @@ internal static partial class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            CheckFrozenWrites(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), connection, limit == 32766);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
+            CheckConditionalFieldList(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
             CheckScalarComparisons(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             foreach (double? value in new double?[] { Math.BitIncrement(1d), null })
             {
@@ -1077,6 +1117,8 @@ internal static partial class Program
                     string.Join(",", Events) != "profile,snapshot,session") throw new Exception("Explicit nullable double lost its value or binding order.");
             }
             CheckLiftedNumbers(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            CheckReplacedSearch(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
+            CheckNumericAggregates(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckTemporalScalars(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBinarySnapshots(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             CheckBoundRows(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
@@ -1524,9 +1566,80 @@ internal static partial class Program
         }
     }
 
+    private static string ReplacedSearch(OrmSession session, bool fail) =>
+        Sql.Select(ScalarModelOperations.WithReplaceSearch(
+            value: Sql.Value(Read("b", "new")),
+            model: Sql.Replace(Sql.Value(Read("abc", "input")), Sql.Value(DiscardedSearch(fail)), Sql.Value(Read("!", "suffix")))))
+            .Single(Read(session, "session"));
+
+    private static string ReadModelOperand(OrmSession session, bool fail) =>
+        Sql.Select(Sql.Replace(Sql.Value(Read("abc", "input")), Sql.Value(DiscardedSearch(fail)), Sql.Value(Read("!", "replacement")))
+            .GetReplaceString().AsField(SqlTypes.Text)).Single(Read(session, "session"));
+
+    private static string DiscardedSearch(bool fail)
+    {
+        Read(0, "discarded");
+        return fail ? throw new FormatException("discarded getter") : "x";
+    }
+
+    private static void CheckReplacedSearch(OrmSession session, bool matched)
+    {
+        foreach (bool ordinary in new[] { true, false })
+        {
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            string text = ordinary ? OriginalReplacedSearch(session, false) : ReplacedSearch(session, false);
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (text != "a!c" || slots != (ordinary || !matched ? 4 : 0) ||
+                string.Join(",", Events) != "new,input,discarded,suffix,session")
+                throw new Exception("Replacing an operand changed the surviving value, capture count or evaluation order.");
+            Events.Clear();
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            text = ordinary ? OriginalReadModelOperand(session, false) : ReadModelOperand(session, false);
+            slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (text != "abc" || slots != (ordinary || !matched ? 3 : 0) ||
+                string.Join(",", Events) != "input,discarded,replacement,session")
+                throw new Exception("Reading an operand changed the returned SQL value or skipped a sibling expression.");
+            Events.Clear();
+            try
+            {
+                _ = ordinary ? OriginalReplacedSearch(session, true) : ReplacedSearch(session, true);
+                throw new Exception("A discarded operand's throwing getter was skipped.");
+            }
+            catch (FormatException error) when (error.Message == "discarded getter") { }
+            if (string.Join(",", Events) != "new,input,discarded") throw new Exception("Evaluation continued past the failing getter.");
+        }
+    }
+
+    private static long CountPresent(OrmSession session, int? value) =>
+        Sql.Select(Sql.CountDistinct(Sql.Value(Read(value, "input")))).Single(Read(session, "count"));
+
+    private static double? DistinctMean(OrmSession session, double? value) =>
+        Sql.Select(Sql.AvgDistinct(Sql.Value(Read(value, "input")))).Single(Read(session, "avg"));
+
+    private static void CheckNumericAggregates(OrmSession session, bool matched)
+    {
+        foreach (bool ordinary in new[] { true, false })
+        foreach (int? value in new int?[] { -17, null })
+        {
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            long count = ordinary ? OriginalCountPresent(session, value) : CountPresent(session, value);
+            double? mean = ordinary ? OriginalDistinctMean(session, value) : DistinctMean(session, value);
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (count != (value.HasValue ? 1 : 0) || mean != value || slots != (ordinary || !matched ? 2 : 0) ||
+                string.Join(",", Events) != "input,count,input,avg")
+                throw new Exception($"Distinct aggregates changed their row, NULL, or evaluation trace: {count}, {mean}, {slots} slots.");
+        }
+    }
+
     private static DateOnly? ShiftDay(OrmSession s, DateOnly? date, int? days) =>
         Sql.Select(Sql.DateAddNullable(days: Read(days, "days"), date: Sql.Value(Read(date, "date"))))
             .Single(Read(s, "session"));
+
+    private static DateOnly? ShiftCalendarMonth(OrmSession s, DateOnly? date, int? months) =>
+        Sql.Select(Sql.DateAddNullable(amount: Read(months, "months"), part: SqlDatePart.Month,
+            value: Sql.Value(Read(date, "date")))).Single(Read(s, "session"));
 
     private static string? CurrentSqlCatalog(OrmSession s) =>
         Sql.Select(Sql.CurrentCatalog()).Single(Read(s, "session"));
@@ -1543,6 +1656,14 @@ internal static partial class Program
             if (actual != date?.AddDays(1) || slots != (ordinary || !matched ? 2 : 0) ||
                 string.Join(",", Events) != "days,date,session")
                 throw new Exception("Temporal dispatch lost the leap day, SQL NULL or source order.");
+            Events.Clear();
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            DateOnly? monthEnd = date.HasValue ? new DateOnly(2024, 1, 31) : null;
+            actual = ordinary ? OriginalShiftCalendarMonth(session, monthEnd, 1) : ShiftCalendarMonth(session, monthEnd, 1);
+            slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (actual != monthEnd?.AddMonths(1) || slots != (ordinary || !matched ? 2 : 0) ||
+                string.Join(",", Events) != "months,date,session")
+                throw new Exception("Calendar month shifting lost its structural unit, source order or NULL.");
             Events.Clear();
             if ((ordinary ? OriginalCurrentSqlCatalog(session) : CurrentSqlCatalog(session)) != "" ||
                 string.Join(",", Events) != "session") throw new Exception("The SQLite current-catalog expression changed.");

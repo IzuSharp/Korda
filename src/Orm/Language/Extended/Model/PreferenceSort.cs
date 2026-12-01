@@ -13,9 +13,11 @@ public static class PreferenceSort
     /// <summary>Orders listed values in reverse list order.</summary>
     public static SortField SortDesc<T>(this Field<T> field, IEnumerable<T> values) => Rank(field, values, true);
 
-    private static SortField Rank<T>(Field<T> field, IEnumerable<T> values, bool reverse)
+    private static SortField Rank<T>(Field<T> field, IEnumerable<T> values, bool reverse) =>
+        field.Sort(RankedValues(values.ToArray(), reverse), SqlTypes.Int32);
+
+    internal static IEnumerable<KeyValuePair<T, int>> RankedValues<T>(T[] list, bool reverse)
     {
-        var list = values.ToArray();
         // The source uses an insertion-ordered map: a duplicate changes its rank without moving its first entry.
         // ValueTuple wraps a nullable key without excluding NULL from the map.
         var keys = new List<T>();
@@ -26,7 +28,7 @@ public static class PreferenceSort
             if (!ranks.ContainsKey(key)) keys.Add(list[i]);
             ranks[key] = reverse ? list.Length - i : i;
         }
-        return field.Sort(keys.Select(key => KeyValuePair.Create(key, ranks[ValueTuple.Create(key)])), SqlTypes.Int32);
+        return keys.Select(key => KeyValuePair.Create(key, ranks[ValueTuple.Create(key)]));
     }
 
     /// <summary>Sorts by mapped value ranks; absent matches produce SQL NULL.</summary>

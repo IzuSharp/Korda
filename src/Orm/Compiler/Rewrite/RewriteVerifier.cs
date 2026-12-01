@@ -102,7 +102,20 @@ internal static class RewriteVerifier
                 }
             }
             foreach (var (node, marker) in markers)
-                checks.Add((changed, marker, before[node], !replacements.ContainsKey(node)));
+            {
+                // Roslyn reports an operand's symbol through parentheses and postfix !.
+                // The terminal changes method intentionally; the wrappers still retain their
+                // own type and conversion, and all enclosing member bindings are checked.
+                var operand = node;
+                while (true)
+                {
+                    if (operand is ParenthesizedExpressionSyntax parentheses) operand = parentheses.Expression;
+                    else if (operand is PostfixUnaryExpressionSyntax postfix && postfix.IsKind(SyntaxKind.SuppressNullableWarningExpression))
+                        operand = postfix.Operand;
+                    else break;
+                }
+                checks.Add((changed, marker, before[node], !replacements.ContainsKey(operand)));
+            }
         }
         var error = rewritten.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error &&
             !allowed.Contains((d.Location.SourceTree!, d.Location.SourceSpan, d.Id, d.GetMessage())));

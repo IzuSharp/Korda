@@ -18,9 +18,15 @@ internal sealed partial class ScalarCodecs
         Identity<long>("int64", NpgsqlDbType.Bigint, "int8");
         Identity<bool>("boolean", NpgsqlDbType.Boolean, "bool");
         Identity<float>("float32", NpgsqlDbType.Real, "float4");
-        Identity<double>("float64", NpgsqlDbType.Double, "float8", "aggregate.floating.double");
+        Identity<double>("float64", NpgsqlDbType.Double, "float8");
+        const string floatingAggregate = "aggregate.floating.double";
+        builder.AddRead<double>(new("float64"), floatingAggregate, new PgCodec<double, double>(
+            "float64", NpgsqlDbType.Double, ["float4", "float8"], v => v, v => v, read: ReadFloatingAggregate));
+        builder.AddRead<double?>(new("float64"), floatingAggregate, new PgCodec<double?, double?>(
+            "float64", NpgsqlDbType.Double, ["float4", "float8"], v => v, v => v, read: (reader, i) => ReadFloatingAggregate(reader, i)));
         Identity<decimal>("decimal", NpgsqlDbType.Numeric, "numeric", "aggregate.numeric-avg.decimal", "aggregate.decimal-sum.decimal");
         Identity<Guid>("uuid", NpgsqlDbType.Uuid, "uuid");
+        Add<SqlXml, string>("xml", NpgsqlDbType.Xml, ["xml"], value => value.Data, SqlXml.ValueOf);
         Add<string, string>("text", NpgsqlDbType.Text, ["text", "varchar", "bpchar"], v => v, v => v);
         Add<byte[], byte[]>("binary", NpgsqlDbType.Bytea, ["bytea"], v => v, v => v.AsSpan().ToArray());
         builder.AddRead<decimal?>(new("decimal"), "aggregate.int-sum.decimal", new PgCodec<decimal?, decimal?>(
@@ -44,6 +50,11 @@ internal sealed partial class ScalarCodecs
         RegisterRanges();
         return builder.Build();
     }
+
+    // PostgreSQL preserves real for SUM(real), while AVG(real) and SUM(double precision) return float8.
+    private static double ReadFloatingAggregate(DbDataReader reader, int ordinal) =>
+        ((Npgsql.NpgsqlDataReader)reader).GetPostgresType(ordinal).InternalName == "float4"
+            ? reader.GetFloat(ordinal) : reader.GetDouble(ordinal);
 
     // NpgsqlDataReader.GetBytes with no destination returns the original field length
     // without consuming its payload. The pinned NpgsqlTid reader owns network-order decoding.

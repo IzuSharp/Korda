@@ -138,7 +138,7 @@ def verify(root):
         assert manifest["outcome"] == "Completed" and manifest["inputHash"] == pointer["inputHash"]
         compiled = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
         ddl = [site for site in compiled if "public.d01.complete-command" in site["bindingIds"]]
-        assert len(ddl) == 3 and all(site["templates"] and site["replay"] for site in ddl)
+        assert len(ddl) == 10 and all(site["templates"] and site["replay"] for site in ddl)
         assert {operation for site in ddl for operation in site["bindingIds"] if operation.startswith("execution.")} == {
             "execution.execute", "execution.execute-async"}
         declared = [site for site in compiled if "declared.command" in site["bindingIds"]]
@@ -152,7 +152,18 @@ def verify(root):
         assert {"execution.execute", "atom.a05.lt", "atom.a02.value"} <= set(fragment["bindingIds"])
         assert {op for site in with_children for op in site["bindingIds"] if op.startswith("execution.")} == {
             "execution.execute", "execution.execute-async"}
-        assert len(compiled) == 12 + len(ddl) + len(declared), [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
+        joined_and_filtered = (
+            {"join.using", "execution.first"}, {"join.on", "join.stage.left", "execution.first"},
+            {"join.inner", "d07.entry.foreign-key", "execution.single"}, {"join.model-using.read", "execution.single"},
+            {"query.qualify", "query.order", "execution.first"}, {"query.distinct-on", "query.order", "execution.first"},
+            {"query.qualify", "execution.first-async"},
+        )
+        matched = []
+        for operations in joined_and_filtered:
+            site, = [s for s in compiled if operations <= set(s["bindingIds"])]
+            matched.append(site["siteId"])
+        assert len(set(matched)) == len(joined_and_filtered)
+        assert len(compiled) == 12 + len(ddl) + len(declared) + len(matched), [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
         assert any({"scalar.substring", "scalar.lower", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert any({"scalar.abs", "atom.a02.value", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert any({"arithmetic.subtract", "arithmetic.negate", "execution.single"} <= set(site["bindingIds"]) for site in compiled)

@@ -1,4 +1,5 @@
-"""Run scalar and mixed-carrier DTO queries through the installed precompiler, mapper and SQLite."""
+"""Verify mixed-carrier DTOs and row queries through the installed precompiler, generated mapper and SQLite."""
+from collections import Counter
 import json
 from pathlib import Path
 import shutil
@@ -20,9 +21,13 @@ def verify(root, config, version, env, run):
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType>
 <RuntimeIdentifier>linux-x64</RuntimeIdentifier><PublishAot>true</PublishAot><Nullable>enable</Nullable>
-<ImplicitUsings>enable</ImplicitUsings><KordaOrmPrecompileMode>Require</KordaOrmPrecompileMode></PropertyGroup>
+<ImplicitUsings>enable</ImplicitUsings><KordaOrmPrecompileMode>Require</KordaOrmPrecompileMode><DefineConstants>$(DefineConstants);KORDA_ORM_SQLITE_FIXTURE</DefineConstants></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>""")
     run("dotnet", "publish", project, "-c", "Release", "-m:1", env=env)
+    verify_published(app, env)
+
+
+def verify_published(app, env):
     native = app / "bin/Release/net11.0/linux-x64/publish/App"
     runtime_id, row_identity = subprocess.check_output([native], env=env, text=True).splitlines()
     obj = app / "obj/Release/net11.0/linux-x64"
@@ -30,20 +35,127 @@ def verify(root, config, version, env, run):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    serialized = [site for site in sites if "document.xml-lexical" in site["bindingIds"] or "value.serialized-data" in site["bindingIds"]]
+    assert len(serialized) == 3 and all(len(site["templates"]) == 1 for site in serialized)
+    assert sum("value.serialized-data" in site["bindingIds"] for site in serialized) == 1
+    sites = [site for site in sites if site not in serialized]
+    xml = [s for s in sites if any(op.startswith("model.e14.") for op in s["bindingIds"])]
+    assert len(xml) == 3 and all(len(site["templates"]) == 1 for site in xml)
+    assert sum("model.e14.xmlexists.read-passingmechanism" in site["bindingIds"] for site in xml) == 2
+    assert any("model.e14.xmlelement.read-attributes" in site["bindingIds"] for site in xml)
+    sites = [site for site in sites if site not in xml]
+    value_types = [s for s in sites if "model.e13.jsonvalue.read-type" in s["bindingIds"]]
+    assert len(value_types) == 2 and all("model.e13.jsonvalue.replace-type" in s["bindingIds"] for s in value_types)
+    sites = [s for s in sites if s not in value_types]
+    document_access = [s for s in sites if any(op.startswith(("document.json-get-", "document.jsonb-get-")) for op in s["bindingIds"])]
+    assert len(document_access) == 9 and all(len(s["templates"]) == 1 for s in document_access)
+    selected = {op for s in document_access for op in s["bindingIds"] if op.startswith("model.e13.")}
+    assert selected == {"model.e13.jsongetattributeastext.replace-attribute", "model.e13.jsonbgetelementastext.replace-index",
+                        "model.e13.jsonbgetelementastext.read-index", "model.e13.jsongetattributeastext.read-attribute"}
+    sites = [s for s in sites if s not in document_access]
+    document_changes = [s for s in sites if set(s["bindingIds"]) & {
+        "document.json-keys", "document.json-set", "document.json-replace", "document.json-insert", "document.json-remove",
+        "model.e13.jsonbreplace.replace-value", "model.e13.jsonbinsert.read-value"}]
+    assert len(document_changes) == 9 and all(len(s["templates"]) == 1 for s in document_changes)
+    assert any({"model.e13.jsonbreplace.replace-value", "model.e13.jsonbreplace.read-value"} <= set(s["bindingIds"]) for s in document_changes)
+    assert any("model.e13.jsonbinsert.read-value" in s["bindingIds"] for s in document_changes)
+    sites = [s for s in sites if s not in document_changes]
+    document_queries = [s for s in sites if "document.json-query" in s["bindingIds"]]
+    assert len(document_queries) == 4 and all(len(s["templates"]) == 1 for s in document_queries)
+    assert any({"model.e13.jsonquery.read-type", "model.e13.jsonquery.replace-type"} <= set(s["bindingIds"]) for s in document_queries)
+    assert any({"model.e13.jsonquery.read-path", "model.e13.jsonquery.replace-path"} <= set(s["bindingIds"]) for s in document_queries)
+    sites = [s for s in sites if s not in document_queries]
+    documents = [s for s in sites if any(op.startswith(("document.json-", "model.e13.json")) for op in s["bindingIds"])]
+    assert len(documents) == 10 and all(len(s["templates"]) == 1 for s in documents)
+    assert any("model.e13.jsonarrayquery.replace-select" in s["bindingIds"] for s in documents)
+    assert any("model.e13.jsonobjectagg.replace-entry" in s["bindingIds"] for s in documents)
+    sites = [s for s in sites if s not in documents]
+    arrays = [s for s in sites if "array.construct" in s["bindingIds"]]
+    assert len(arrays) == 2 and any("array.append" in s["bindingIds"] for s in arrays)
+    assert all(len(s["templates"]) == 1 for s in arrays)
+    sites = [s for s in sites if s not in arrays]
+    combined_windows = [site for site in sites if "execution.render-and-bind" in site["bindingIds"]]
+    assert len(combined_windows) == 1 and "window.lag.windowArgs" in combined_windows[0]["bindingIds"]
+    sites = [site for site in sites if site not in combined_windows]
+    explicit_windows = [site for site in sites if "window.definition" in site["bindingIds"] and "execution.bind" in site["bindingIds"]]
+    assert len(explicit_windows) == 1 and "window.lag.windowArgs" in explicit_windows[0]["bindingIds"]
+    sites = [site for site in sites if site not in explicit_windows]
+    captured_windows = [site for site in sites if "window.definition" in site["bindingIds"] and "select.from" not in site["bindingIds"]]
+    assert len(captured_windows) == 3 and all("Korda.Orm.Compilation.CompiledSqlValues.FromCaptured" in site["replay"]["recipeIds"] for site in captured_windows)
+    assert {op for site in captured_windows for op in site["bindingIds"]
+            if op in ("window.lag.windowArgs", "window.lead.windowArgs")} == {"window.lag.windowArgs", "window.lead.windowArgs"}
+    sites = [site for site in sites if site not in captured_windows]
+    windows = [site for site in sites if "window.definition" in site["bindingIds"]]
+    assert len(windows) == 4 and all("select.from" in site["bindingIds"] for site in windows)
+    assert {operation for site in windows for operation in site["bindingIds"]
+            if operation in ("window.rowNumber", "window.firstValue", "window.lag.windowArgs")} == {"window.rowNumber", "window.firstValue", "window.lag.windowArgs"}
+    framed, = [site for site in windows if "window.firstValue" in site["bindingIds"]]
+    assert "Korda.Orm.WindowFrameStart.And" in framed["replay"]["recipeIds"]
+    sites = [site for site in sites if site not in windows]
+    table_rows = [s for s in sites if {"select.from", "row.compare"} <= set(s["bindingIds"])]
+    assert len(table_rows) == 2 and sum("model.n01.tableasfield.read-table" in s["bindingIds"] for s in table_rows) == 1
+    sites = [s for s in sites if s not in table_rows]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
-    assert len(rows) == 14 and all("row.constructor" in s["bindingIds"] for s in rows)
+    assert len(rows) == 21 and all("row.constructor" in s["bindingIds"] for s in rows)
+    explicit_pages = [site for site in sites if {"execution.bind", "execution.render"} <= set(site["bindingIds"])
+                      and {"query.limit", "query.offset"} & set(site["bindingIds"])]
+    assert len(explicit_pages) == 4
+    frozen_pages = [site for site in sites if any(recipe in ("Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+                      "Korda.Orm.Compilation.CompiledSqlReplay.Offset") for recipe in site["replay"]["recipeIds"])
+                    and not {"query.limit", "query.offset"} <= set(site["bindingIds"])]
+    assert len(frozen_pages) == 2
+    sites = [site for site in sites if site not in explicit_pages + frozen_pages]
+    ranked = [site for site in sites if "order.preference" in site["bindingIds"]]
+    assert len(ranked) == 2 and all({"query.seek", "query.order"} <= set(site["bindingIds"]) for site in ranked)
+    sites = [site for site in sites if site not in ranked]
+    erased = [site for site in sites if "Korda.Orm.SeekOperations.SeekValues" in site["replay"]["recipeIds"]]
+    assert len(erased) == 2 and all({"query.seek", "query.order", "atom.a02.literal"} <= set(site["bindingIds"]) for site in erased)
+    sites = [site for site in sites if site not in erased]
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
-    assert len(ranges) == 8 and len(nulls) == 2
+    assert len(ranges) == 10 and len(nulls) == 3
     memberships = [s for s in sites if "row.membership" in s["bindingIds"]]
-    assert len(memberships) == 9
+    assert len(memberships) == 16 and sum("query.seek" in s["bindingIds"] for s in memberships) == 1
     subqueries = [s for s in sites if "row.subquery-compare" in s["bindingIds"] or "row.quantified" in s["bindingIds"]]
-    assert len(subqueries) == 2
+    assert len(subqueries) == 4
     components = [s for s in sites if "row.components" in s["bindingIds"]]
     record_fields = [s for s in sites if "model.n01.record.read-field" in s["bindingIds"]]
     assert len(record_fields) == 1 and "row.record" in record_fields[0]["bindingIds"]
-    assert len(components) == 1
-    sites = [s for s in sites if s not in rows + ranges + nulls + memberships + components + record_fields + subqueries]
+    accessors = {"Korda.Orm.SqlRowOperand.Field", "Korda.Orm.ExtendedRowOperations.Size",
+                 "Korda.Orm.ExtendedRowOperations.Fields", "Korda.Orm.ExtendedRowOperations.Field2"}
+    component_reads = Counter(recipe for site in components for recipe in site["replay"]["recipeIds"] if recipe in accessors)
+    assert len(components) == sum(component_reads.values()) and component_reads == {
+        "Korda.Orm.SqlRowOperand.Field": 3, "Korda.Orm.ExtendedRowOperations.Size": 2,
+        "Korda.Orm.ExtendedRowOperations.Fields": 1, "Korda.Orm.ExtendedRowOperations.Field2": 3,
+    }
+    variable_fields, = [site for site in components if "Korda.Orm.ExtendedRowOperations.Fields" in site["replay"]["recipeIds"]]
+    assert variable_fields["replay"]["recipeIds"][-2:] == ["Korda.Orm.ExtendedRowOperations.Eq", "Korda.Orm.QueryOperations.Where"]
+    for operation in ("model.n01.record.read-fieldsrow", "model.n01.record.read-valuesrow"):
+        assert sum(operation in s["bindingIds"] for s in components) == 1
+    operands = [s for s in components if any(op in s["bindingIds"] for op in ("model.n01.rowisnull.read-field", "model.n01.multisetagg.read-row", "model.n01.multisetsource.read-fields"))]
+    assert len(operands) == 3
+    overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
+    assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
+    nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.collect", "nested.multiset", "nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
+    assert len(nested) == 21 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
+    converted_pages = [s for s in sites if "query.page-count" in s["bindingIds"]]
+    assert len(converted_pages) == 2 and all("query.limit" in s["bindingIds"] and
+        s["replay"]["recipeIds"].count("Korda.Orm.PageCount.op_Implicit") == 2 for s in converted_pages)
+    sites = [s for s in sites if s not in converted_pages]
+    raw_pages = [s for s in sites if {"query.limit", "query.offset"} <= set(s["bindingIds"]) and "set.unionall" not in s["bindingIds"]]
+    assert len(raw_pages) == 2
+    page_metadata = [s for s in sites if "query.fetch-ties.get-limit-with-ties" in s["bindingIds"]]
+    assert len(page_metadata) == 1 and {"query.order", "query.limit", "query.fetch-ties"} <= set(page_metadata[0]["bindingIds"])
+    sort_metadata = [s for s in sites if "order.directed.term" in s["bindingIds"]]
+    assert len(sort_metadata) == 1 and {"order.key.get-sort-order", "order.key.to-keyword", "model.a04.keyword.text"} <= set(sort_metadata[0]["bindingIds"])
+    direct_sets = [s for s in sites if "set.unionall" in s["bindingIds"] and s not in nested]
+    assert len(direct_sets) == 1 and "query.order" in direct_sets[0]["bindingIds"]
+    integers, = [site for site in sites if site["source"]["logicalPath"] == "MixedIntegerProjection.cs"]
+    integer_replay = integers["replay"]["recipeIds"]
+    assert integer_replay.count("Korda.Orm.FieldOperations.As") == 15
+    assert integer_replay.count("Korda.Orm.Compilation.CompiledSqlValues.FromCaptured") == 5
+    assert integer_replay.count("Korda.Orm.Sql.Literal") == 10 and integer_replay[-2:] == ["Korda.Orm.Sql.Project", "Korda.Orm.Sql.Select"]
+    sites = [s for s in sites if s is not integers and s not in raw_pages + page_metadata + sort_metadata + direct_sets + nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])

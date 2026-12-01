@@ -39,9 +39,8 @@ internal static class SchemaCommandCases
         var schemas = CompiledSchemaReader.Read(compilation, references, inputs, default);
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default, schemas: schemas);
-        if (sites.Length != 8 || sites[5].Diagnostic?.Code != "ORMPC003" || sites[6].Diagnostic?.Code != "ORMPC003" ||
-            sites[7].Diagnostic?.Code != "ORMPC002")
-            throw new Exception("An unowned table, condition or mutation terminal overload was accepted.");
+        if (sites.Length != 8 || sites.Skip(5).Any(site => site is not { Plan: null, Diagnostic.Code: "ORMPC003" }))
+            throw new Exception("An unowned table, predicate or bound mutation must keep its ordinary construction.");
         var baseTable = Table.Define(new SqlName(["Archive"]));
         var table = baseTable.WithColumns(baseTable.Column("Id", SqlTypes.Int64));
         var insert = Sql.InsertInto(table).DefaultValues();

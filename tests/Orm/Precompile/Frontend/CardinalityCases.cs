@@ -33,7 +33,7 @@ internal static class CardinalityCases
                 string UnknownSource(Query<string> opaque, OrmSession s) => opaque.First(s);
                 Task<string> TextRow(OrmSession s) => Sql.Select(Sql.Value("text")).FirstAsync(s);
                 Task<System.Guid> UuidRow(OrmSession s) => Sql.Select(Sql.Value(System.Guid.Empty)).FirstAsync(s);
-                Task<System.TimeSpan> UnsupportedRow(OrmSession s) => Sql.Select(Sql.Value(System.TimeSpan.Zero)).FirstAsync(s);
+                Task<char> UnsupportedRow(OrmSession s) => Sql.Select(Sql.Value('x')).FirstAsync(s);
             }
             """;
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
