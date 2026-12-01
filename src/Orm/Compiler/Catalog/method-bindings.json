@@ -393686,6 +393686,222 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.AsMultiset",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DirectedOrder`1.get_Field",
+      "DeclaringType": "Korda.Orm.DirectedOrder`1",
+      "MethodName": "get_Field",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<!0>",
+      "OperationId": "order.directed.field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DirectedOrder`1.get_Field",
+      "ResultRuleId": "metadata.sort-inspection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DirectedOrder`1.get_Field",
+      "AvailabilityId": "order.directed.field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DirectedOrder`1.get_Term",
+      "DeclaringType": "Korda.Orm.DirectedOrder`1",
+      "MethodName": "get_Term",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SortField",
+      "OperationId": "order.directed.term",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DirectedOrder`1.get_Term",
+      "ResultRuleId": "metadata.sort-inspection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DirectedOrder`1.get_Term",
+      "AvailabilityId": "order.directed.term"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SortFieldModel.GetField(Korda.Orm.SortField)",
+      "DeclaringType": "Korda.Orm.SortFieldModel",
+      "MethodName": "GetField",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SortField"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.IField",
+      "OperationId": "order.key.get-field",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SortFieldModel.GetField",
+      "ResultRuleId": "metadata.sort-inspection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SortFieldModel.GetField",
+      "AvailabilityId": "order.key.get-field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SortFieldModel.GetName(Korda.Orm.SortField)",
+      "DeclaringType": "Korda.Orm.SortFieldModel",
+      "MethodName": "GetName",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SortField"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "order.key.get-name",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SortFieldModel.GetName",
+      "ResultRuleId": "metadata.sort-inspection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SortFieldModel.GetName",
+      "AvailabilityId": "order.key.get-name"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SortFieldModel.GetNullOrdering(Korda.Orm.SortField)",
+      "DeclaringType": "Korda.Orm.SortFieldModel",
+      "MethodName": "GetNullOrdering",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SortField"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.NullOrder",
+      "OperationId": "order.key.get-null-ordering",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SortFieldModel.GetNullOrdering",
+      "ResultRuleId": "metadata.sort-inspection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SortFieldModel.GetNullOrdering",
+      "AvailabilityId": "order.key.get-null-ordering"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SortFieldModel.GetSortOrder(Korda.Orm.SortField)",
+      "DeclaringType": "Korda.Orm.SortFieldModel",
+      "MethodName": "GetSortOrder",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SortField"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SortDirection",
+      "OperationId": "order.key.get-sort-order",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SortFieldModel.GetSortOrder",
+      "ResultRuleId": "metadata.sort-inspection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SortFieldModel.GetSortOrder",
+      "AvailabilityId": "order.key.get-sort-order"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SortFieldModel.ToKeyword(Korda.Orm.SortDirection)",
+      "DeclaringType": "Korda.Orm.SortFieldModel",
+      "MethodName": "ToKeyword",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SortDirection"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlKeyword",
+      "OperationId": "order.key.to-keyword",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "SortDirection"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SortFieldModel.ToKeyword",
+      "ResultRuleId": "metadata.sort-inspection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SortFieldModel.ToKeyword",
+      "AvailabilityId": "order.key.to-keyword"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SortFieldModel.ToSql(Korda.Orm.SortDirection)",
+      "DeclaringType": "Korda.Orm.SortFieldModel",
+      "MethodName": "ToSql",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SortDirection"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.String",
+      "OperationId": "order.key.to-sql",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "SortDirection"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SortFieldModel.ToSql",
+      "ResultRuleId": "metadata.sort-inspection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SortFieldModel.ToSql",
+      "AvailabilityId": "order.key.to-sql"
     }
   ]
 }

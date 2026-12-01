@@ -476,6 +476,8 @@ internal static class RowComparisonConsumer
         if (namedByIdentifier.Items is not [19] || scalar.Items is not [19] || !empty.Items.IsEmpty || namedByField.Items is not [19] || recovered.Items is not [1] || ordered.Items is not [3] || sorted.Items is not [3] || set.Items is not [-3, 8] || min != -5 || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
             slots != (!original && hit ? 0 : 21) || !events.SequenceEqual(["number", "session", "number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "item", "discarded", "replacement", "second", "session", "right", "left", "session", "last", "first", "count", "session", "text", "number", "session"]))
             throw new Exception($"A nested query changed its empty bag, mapped values, evaluation order or hot slot count ({slots}).");
+        string spelling = original ? OriginalRows.SortSpelling(session) : CompiledRows.SortSpelling(session);
+        if (spelling != "desc") throw new Exception("The directed sort term changed its structural SQL spelling.");
     }
 
     private static void CheckMappedFields(OrmSession session, bool original, bool hit)
