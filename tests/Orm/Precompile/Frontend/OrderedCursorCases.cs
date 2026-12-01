@@ -36,6 +36,9 @@ internal static class OrderedCursorCases
             pages.Add($"{left}.{name}(Sql.Value((long)values[1]))");
             pages.Add($"{left}.With{name}(Sql.Value(values[1])).With{name}(null)");
         }
+        pages.Add($"QueryOrderModel.Limit(count: (long)values[1], query: {left}, offset: values[0])");
+        pages.Add($"QueryOrderModel.Limit({left}, Sql.Value((long)values[0]), Sql.Value(values[1]))");
+        pages.Add($"{left}.Limit(offset: values[1], count: Sql.Value((long)values[0]))");
         pages.Add($"{left}.OrderBy(1).LimitLiteral(7).WithTies()");
         pages.Add($"{left}.LimitLiteral(25).Percent()");
         pages.Add($"{left}.OrderBy(1).LimitLiteral(7).SetLimitPercent(false).SetLimitWithTies(true)");

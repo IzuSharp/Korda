@@ -87,6 +87,7 @@ internal static class RowComparisonConsumer
             CheckOrderedPredicates(session, original, hit);
             CheckMappedFields(session, original, hit);
             CheckTableBags(session, original);
+            CheckConvertedPages(session, original, hit);
             long tableStart = Table.Define(Sql.Name("scope_id_probe")).Id.Value;
             int equalId = original ? OriginalRows.TableEqual(session) : CompiledRows.TableEqual(session);
             int unequalId = original ? OriginalRows.TableUnequal(session) : CompiledRows.TableUnequal(session);
@@ -512,6 +513,30 @@ internal static class RowComparisonConsumer
             throw new Exception("The structural query lost its FETCH WITH TIES policy.");
         string spelling = original ? OriginalRows.SortSpelling(session) : CompiledRows.SortSpelling(session);
         if (spelling != "desc") throw new Exception("The directed sort term changed its structural SQL spelling.");
+    }
+
+    private static void CheckConvertedPages(OrmSession session, bool original, bool hit)
+    {
+        var events = new List<string>();
+        long limit = 1, offset = 0;
+        long Read(string name) { events.Add(name); return name == "limit" ? limit : offset; }
+        OrmSession Open() { events.Add("session"); return session; }
+        int Converted() => original ? OriginalRows.ConvertedPage(Read, Open) : CompiledRows.ConvertedPage(Read, Open);
+        int WithFields() => original ? OriginalRows.FieldPage(Read, Open) : CompiledRows.FieldPage(Read, Open);
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        if (Converted() != 1 || WithFields() != 1 || !events.SequenceEqual(["limit", "offset", "session", "offset", "limit", "session"]) ||
+            Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1 != (!original && hit ? 0 : 4))
+            throw new Exception("PageCount did not preserve captures and named argument evaluation.");
+        foreach (bool invalidLimit in new[] { true, false })
+        {
+            events.Clear();
+            limit = invalidLimit ? -1 : 1;
+            offset = invalidLimit ? 0 : -1;
+            try { _ = Converted(); throw new Exception("A negative implicit page count completed."); }
+            catch (ArgumentOutOfRangeException invalid) when (invalid.ParamName == "value" && (string?)invalid.Data["KordaCode"] == "KORM-QUERY-001") { }
+            if (!events.SequenceEqual(invalidLimit ? new[] { "limit" } : new[] { "limit", "offset" }))
+                throw new Exception("A throwing page conversion evaluated a later operand.");
+        }
     }
 
     private static void CheckTableBags(OrmSession session, bool original)

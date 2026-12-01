@@ -13,6 +13,14 @@ internal sealed partial class ScalarFieldCompiler
             if (QueryOrderProof.Page(expression.Binding.OperationId))
             {
                 var source = input(expression.Operands[0]);
+                if (expression.ConstantValue is PageCountPair)
+                {
+                    int fieldIndex = 1;
+                    IField Operand(int parameter) => expression.RawOperands.SingleOrDefault(input => input.ParameterOrdinal == parameter) is { } pageCapture
+                        ? RawRowField(captures[pageCapture.CaptureOrdinal].ValueType.SpecialType, pageCapture.CaptureOrdinal, captures[pageCapture.CaptureOrdinal].Descriptor)
+                        : Field(expression.Operands[fieldIndex++]);
+                    return source.WithOffset(Operand(1)).WithLimit(Operand(2));
+                }
                 if (expression.Invocation.TargetMethod.Name == nameof(QueryOperations.LimitLiteral))
                     return source.LimitLiteral((int)expression.ConstantValue!);
                 if (expression.Binding.OperationId == "query.fetch-percent")

@@ -118,6 +118,12 @@ internal static class CompiledRows
     internal static ScalarList IdentifierBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.AsMultiset(alias: Sql.Name("bag name").QuotedName(), query: Sql.Select(Sql.Value(number()))).As("Items"))).Single(open());
 
+    internal static int ConvertedPage(Func<string,long> read, Func<OrmSession> open) =>
+        QueryOrderModel.Limit(count: read("limit"), query: Sql.Select(Sql.One()), offset: checked((int)read("offset"))).FirstOrDefault(open());
+
+    internal static int FieldPage(Func<string,long> read, Func<OrmSession> open) =>
+        QueryOrderModel.Limit(Sql.Select(Sql.One()), Sql.Value(checked((int)read("offset"))), Sql.Value(read("limit"))).FirstOrDefault(open());
+
     internal static int CountPage32(Func<string,int> read, Func<OrmSession> open) =>
         QueryOperations.Offset(query: QueryOperations.Limit(count: read("limit"), query: Sql.Select(Sql.Value(read("item")))),
             count: read("offset")).FirstOrDefault(open());
