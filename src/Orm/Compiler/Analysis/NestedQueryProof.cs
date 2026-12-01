@@ -34,7 +34,7 @@ internal static class NestedQueryProof
         while (true)
         {
             if (OriginalQuery(query, matcher) is { } recovered) { query = recovered; continue; }
-            if (matcher.Match(query.TargetMethod).Binding?.OperationId is not ("select.where" or "query.order")) break;
+            if (matcher.Match(query.TargetMethod).Binding?.OperationId is not ("select.where" or "query.order" or "query.seek")) break;
             if (query.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation source) return false;
             query = source;
         }

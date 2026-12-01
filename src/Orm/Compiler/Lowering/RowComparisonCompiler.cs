@@ -336,7 +336,7 @@ internal sealed partial class ScalarFieldCompiler
                 _ => throw new InvalidOperationException("Unknown row comparison binding.")
             };
 
-    private Query<DynamicRecord> Subquery(ScalarExpressionPlan expression)
+    internal Query<DynamicRecord> Subquery(ScalarExpressionPlan expression)
     {
         try
         {
@@ -347,6 +347,8 @@ internal sealed partial class ScalarFieldCompiler
                 var projection = Sql.Project<DynamicRecord>([.. expression.Operands[1].Operands.Select(Field)]);
                 return bag.GetMultisetSource().AsQuery(projection);
             }
+            if (expression.Binding.OperationId == "query.seek" && QueryOrderProof.Cursor(expression.Invocation.TargetMethod))
+                return Cursor(expression);
             if (expression.Binding.OperationId == "query.order" && QueryOrderProof.Supported(expression.Invocation.TargetMethod))
             {
                 var source = Subquery(expression.Operands[0]);
@@ -433,25 +435,25 @@ internal sealed partial class ScalarFieldCompiler
         }
     }
 
-    private IField RawRowField(SpecialType carrier, int slot) => carrier switch
+    private IField RawRowField(SpecialType carrier, int slot, SqlTypeDescriptor? declared = null) => carrier switch
     {
-        SpecialType.System_SByte => RawRowField<sbyte>(slot),
-        SpecialType.System_Byte => RawRowField<byte>(slot),
-        SpecialType.System_Int16 => RawRowField<short>(slot),
-        SpecialType.System_UInt16 => RawRowField<ushort>(slot),
-        SpecialType.System_UInt32 => RawRowField<uint>(slot),
-        SpecialType.System_Int32 => RawRowField<int>(slot),
-        SpecialType.System_Int64 => RawRowField<long>(slot),
-        SpecialType.System_String => RawRowField<string>(slot),
-        SpecialType.System_Boolean => RawRowField<bool>(slot),
-        SpecialType.System_Double => RawRowField<double>(slot),
-        SpecialType.System_Decimal => RawRowField<decimal>(slot),
+        SpecialType.System_SByte => RawRowField<sbyte>(slot, declared),
+        SpecialType.System_Byte => RawRowField<byte>(slot, declared),
+        SpecialType.System_Int16 => RawRowField<short>(slot, declared),
+        SpecialType.System_UInt16 => RawRowField<ushort>(slot, declared),
+        SpecialType.System_UInt32 => RawRowField<uint>(slot, declared),
+        SpecialType.System_Int32 => RawRowField<int>(slot, declared),
+        SpecialType.System_Int64 => RawRowField<long>(slot, declared),
+        SpecialType.System_String => RawRowField<string>(slot, declared),
+        SpecialType.System_Boolean => RawRowField<bool>(slot, declared),
+        SpecialType.System_Double => RawRowField<double>(slot, declared),
+        SpecialType.System_Decimal => RawRowField<decimal>(slot, declared),
         _ => throw new InvalidOperationException("Expected a proved scalar row carrier.")
     };
 
-    private Field<T> RawRowField<T>(int slot)
+    private Field<T> RawRowField<T>(int slot, SqlTypeDescriptor? declared)
     {
-        var type = RowValueType<T>.Type();
+        var type = declared is null ? RowValueType<T>.Type() : SqlTypes.Define<T>(declared);
         return new(type, Captured(slot, type.Descriptor), ParameterValues.Empty);
     }
 

@@ -162,6 +162,7 @@ if (suite is "all" or "semantics")
     VariableRowCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowSubqueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    OrderedCursorCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarValueCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

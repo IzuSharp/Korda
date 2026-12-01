@@ -5,6 +5,32 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class ScalarFieldCompiler
 {
+    private Query<DynamicRecord> Cursor(ScalarExpressionPlan expression)
+    {
+        var source = Subquery(expression.Operands[0]);
+        var method = expression.Invocation.TargetMethod;
+        bool before = method.Name is nameof(SeekOperations.SeekBefore) or nameof(SeekOperations.AddSeekBefore);
+        if (FixedRowComparison.FieldSequence(method.Parameters[^1].Type) is not null)
+        {
+            IField[] fields = [.. expression.Operands.Skip(1).Select(Field)];
+            return method.Name switch
+            {
+                nameof(SeekOperations.AddSeekAfter) => source.AddSeekAfter(fields),
+                nameof(SeekOperations.AddSeekBefore) => source.AddSeekBefore(fields),
+                _ => before ? source.SeekBefore(fields) : source.SeekAfter(fields)
+            };
+        }
+        var values = new IField[method.Parameters.Length - 1];
+        int child = 1;
+        for (int i = 0; i < values.Length; i++)
+        {
+            int? slot = expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i + 1)?.CaptureOrdinal;
+            values[i] = slot is int ordinal ? RawRowField(captures[ordinal].ValueType.SpecialType, ordinal, captures[ordinal].Descriptor)
+                : Field(expression.Operands[child++]);
+        }
+        return SeekOperations.BindKnownCursorFields(source, before ? SeekDirection.Before : SeekDirection.After, values);
+    }
+
     private SortField SortKey(ScalarExpressionPlan expression)
     {
         if (expression.Binding.OperationId != "order.key")

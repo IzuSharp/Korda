@@ -76,6 +76,13 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id == "query.seek" && QueryOrderProof.Cursor(call.TargetMethod))
+        {
+            if (call.TargetMethod.Parameters.Skip(1).Any(p => !QueryOrderProof.ScalarCursorInput(p.Type) &&
+                FixedRowComparison.FieldSequence(p.Type) is null && p.Type is not INamedTypeSymbol { Name: "Field", Arity: 1, ContainingAssembly.Name: "Korda.Orm.Contracts" }))
+                return Reject(call, "ORMPC012", "The cursor needs a statically typed SQL field or scalar.");
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+        }
         if (id == "order.key" || id == "query.order" && QueryOrderProof.Supported(call.TargetMethod))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "nested.multiset" or "nested.collect" && NestedQueryProof.Collection(call.TargetMethod))
@@ -369,7 +376,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             }
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                (binding.OperationId is "row.constructor" or "row.compare" or "row.overlaps" or "row.range" or "row.record" ||
+                (binding.OperationId == "query.seek" && QueryOrderProof.ScalarCursorInput(parameter.Type) ||
+                 binding.OperationId is "row.constructor" or "row.compare" or "row.overlaps" or "row.range" or "row.record" ||
                  (signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
                  allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == expected))
             {
@@ -381,7 +389,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
             int group = nextGroup;
-            var child = binding.OperationId == "row.constructor" || binding.OperationId is "query.order" or "order.key" && parameter.Ordinal > 0 ||
+            var child = binding.OperationId == "row.constructor" || binding.OperationId is "query.order" or "order.key" or "query.seek" && parameter.Ordinal > 0 ||
                 binding.OperationId == "nested.multiset" && parameter.Type.Name == nameof(IField)
                 ? ProjectedField(argument.Value, id) : Build(argument.Value, id);
             if (child is null) return null;
@@ -394,6 +402,28 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         // Ordinary scalar and row comparisons use the left field descriptors to snapshot raw operands.
         ImmutableArray<SqlTypeDescriptor> receiverTypes = default;
         ImmutableArray<string?> recordConversions = default;
+        if (binding.OperationId == "query.seek" && inputs.Any(i => i.Kind == EvaluationInputKind.RawValue))
+        {
+            var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
+            try
+            {
+                var witnesses = SeekOperations.CursorWitnesses(fields.Subquery(children[0]!), arity - 1);
+                var descriptors = ImmutableArray.CreateBuilder<SqlTypeDescriptor>();
+                foreach (var input in inputs.Where(i => i.Kind == EvaluationInputKind.RawValue).OrderBy(i => i.ParameterOrdinal))
+                {
+                    var scalar = ScalarValueType.Find(input.ParameterType)!;
+                    var descriptor = witnesses[input.ParameterOrdinal - 1]?.TypeDescriptor ??
+                        (scalar.Carrier == SpecialType.System_String ? SqlTypes.NullableText.Descriptor : scalar.Descriptor);
+                    if (descriptor != scalar.Descriptor && !(scalar.Carrier == SpecialType.System_String && descriptor == SqlTypes.NullableText.Descriptor))
+                        return Reject(input.Expression, "ORMPC012", "The ordered SQL witness needs its exact cursor carrier and codec.");
+                    descriptors.Add(descriptor);
+                }
+                receiverTypes = descriptors.ToImmutable();
+            }
+            catch (ScalarValidationException failure) { return Reject(failure.Origin, "ORMPC008", failure.Message); }
+            catch (Exception failure) when (failure is KordaOrmException || failure is ArgumentException && failure.Data["KordaCode"] is string)
+            { return Reject(call, "ORMPC008", failure.Message); }
+        }
         if (inputs.Any(i => i.Kind == EvaluationInputKind.RawValue) &&
             (binding.OperationId is "row.compare" or "row.overlaps" or "row.range" or "row.record" or "row.membership" || childCarrier == SpecialType.System_String && ScalarComparisonRecipe.Matches(binding.OperationId)))
         {
