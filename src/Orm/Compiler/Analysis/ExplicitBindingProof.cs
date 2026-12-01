@@ -22,7 +22,7 @@ internal static class ExplicitBindingProof
         ExplicitScalarBinding? Find()
         {
             if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var endpoint) ||
-                ScalarValueType.Find(endpoint.RowType.SpecialType) is not { } valueType ||
+                ScalarValueType.Find(endpoint.RowType) is not { } valueType ||
                 !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
                 !Receiver(bind, out var render) || !Match(render, "execution.render", out var renderMethod) ||
                 render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile },

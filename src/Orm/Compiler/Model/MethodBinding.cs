@@ -37,6 +37,8 @@ internal sealed record QuerySite(string SiteId, string SourceLogicalPath, string
     TextSpan SourceSpan, string TerminalSymbolId, ITypeSymbol ResultSymbol, SqlPrecompilePolicy Policy,
     IOperation Root)
 {
+    internal const int DefaultMaxSqlBytes = 4 * 1024 * 1024;
+    internal int MaxSqlBytes { get; init; } = DefaultMaxSqlBytes;
     internal LocalQueryRegion? QueryLocal { get; init; }
 }
 
