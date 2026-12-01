@@ -41,10 +41,10 @@ def rendering_abi(row):
     return (actual == methods.get(row["DocumentationId"]) and row["GenericArity"] == 1 and
             row["RefKinds"] == ["none"] * len(row["ParameterTypes"]))
 
-def inspect(root, binding_path=BINDINGS):
+def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     dispositions = source_catalog.verify(root)
     source, source_hash = source_catalog.read(root / "catalog.json")
-    bindings, _ = source_catalog.read(binding_path)
+    bindings, binding_hash = source_catalog.read(binding_path)
     source_catalog.keys(bindings, "FormatVersion", "Bindings")
     source_catalog.require(bindings["FormatVersion"] == 1, "Unknown binding format")
     registered = {}
@@ -59,6 +59,8 @@ def inspect(root, binding_path=BINDINGS):
         registered[key] = row
         doc_ids.add(doc)
     operations = defaultdict(set)
+    operation_families = defaultdict(set)
+    method_metadata = {}
     core_names = set()
     dialect_names = set()
     qom_names = set()
@@ -73,8 +75,13 @@ def inspect(root, binding_path=BINDINGS):
             unfinished[path.stem] = sum(r["State"] == "Unimplemented" for r in data["Entries"])
             continue
         for operation in data["Operations"]:
+            if missing_report is not None:
+                operation_families[operation["OperationId"]].add(data["FamilyId"])
             for method in operation["CSharpMethods"]:
-                operations[source_catalog.public_method_key(method)].add(operation["OperationId"])
+                key = source_catalog.public_method_key(method)
+                operations[key].add(operation["OperationId"])
+                if missing_report is not None:
+                    method_metadata.setdefault(key, method)
         for signature in data["Signatures"]:
             owner = signature["DeclaringType"]
             method = signature["Id"][len(owner) + 1:].rsplit(".", 1)[0]
@@ -112,6 +119,18 @@ def inspect(root, binding_path=BINDINGS):
         if row["OperationId"] not in operations.get(key, ()):
             raise ValueError(f"ORMPC026 wrong method or operation {row['DocumentationId']}")
     missing = operations.keys() - registered.keys()
+    if missing_report is not None:
+        signatures = []
+        for key in sorted(missing):
+            owners = [{"OperationId": op, "Families": sorted(operation_families[op])} for op in sorted(operations[key])]
+            signatures.append({**method_metadata[key], "Operations": owners})
+        report = {"SourceCatalogHash": source_hash, "MethodBindingsHash": binding_hash,
+                  "PublicSqlSignatures": len(operations), "MissingBindings": signatures}
+        missing_report.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=missing_report.parent) as directory:
+            file = Path(directory) / "report.json"
+            file.write_bytes(source_catalog.canonical(report))
+            file.replace(missing_report)
     return source, source_hash, {"FormatVersion": 1, "Families": families}, {
         "PinnedSurface": denominator,
         "PublicSqlSignatures": len(operations),
@@ -154,13 +173,14 @@ def stage(root, destination, source, source_hash, coverage):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, default=source_catalog.ROOT)
+    parser.add_argument("--missing-bindings", type=Path, metavar="FILE", help="write the exact missing CLR signatures and their SQL operations, including on strict failure")
     parser.add_argument("--strict", action="store_true", help="require complete implementation and binding coverage")
     parser.add_argument("--upstream", type=Path, help="audit the pinned local jOOQ checkout")
     parser.add_argument("--package-output", type=Path, help="stage a new host catalogue from the checked source")
     args = parser.parse_args()
     if args.upstream:
         audit_upstream(args.upstream.resolve())
-    source, digest, coverage, summary = inspect(args.catalog)
+    source, digest, coverage, summary = inspect(args.catalog, missing_report=args.missing_bindings)
     print(json.dumps(summary, indent=2))
     if args.strict and (summary["MissingBindings"] or summary["SignatureDispositions"].get("required-planned")
                         or any(summary["UnimplementedProfileCells"].values())):

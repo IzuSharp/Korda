@@ -8,7 +8,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "eng/orm/catalog"))
 from changes import report
-from verify import BINDINGS, inspect, source_catalog
+from verify import BINDINGS, binding_key, inspect, source_catalog
 
 
 def verify():
@@ -43,7 +43,20 @@ def verify():
         bindings["Bindings"].remove(value)
         selected = Path(folder) / "bindings.json"
         selected.write_bytes(source_catalog.canonical(bindings))
-        if inspect(root, selected)[3]["MissingBindings"] != original["MissingBindings"] + 1:
+        report_file = Path(folder) / "missing" / "bindings.json"
+        summary = inspect(root, selected, missing_report=report_file)[3]
+        gaps, _ = source_catalog.read(report_file)
+        rows = gaps["MissingBindings"]
+        def identity(row):
+            return source_catalog.public_method_key({key: val for key, val in row.items() if key != "Operations"})
+        keys = [identity(row) for row in rows]
+        assert keys == sorted(set(keys)) and len(keys) == summary["MissingBindings"]
+        assert gaps["SourceCatalogHash"] == source_catalog.read(root / "catalog.json")[1]
+        assert gaps["MethodBindingsHash"] == source_catalog.read(selected)[1]
+        removed = rows[keys.index(binding_key(value))]
+        assert {"OperationId": "atom.a02.value", "Families": ["A02"]} in removed["Operations"]
+        assert any(len(row["Operations"]) > 1 for row in rows), "Lost shared operation ownership"
+        if summary["MissingBindings"] != original["MissingBindings"] + 1:
             raise ValueError("Removing an available method did not reduce binding coverage")
         bindings["Bindings"].append({**value, "ReturnType": "System.Void"})
         selected.write_bytes(source_catalog.canonical(bindings))
