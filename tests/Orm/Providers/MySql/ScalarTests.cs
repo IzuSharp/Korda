@@ -169,6 +169,36 @@ internal static class ScalarTests
         }
     }
 
+    internal static async Task WindowIntegerResults(OrmSession session, SqlProfile profile, MySqlConnection connection, MySqlServices services)
+    {
+        var order = Sql.Window().OrderBy(Sql.One().Asc());
+        foreach (var rank in new[] { Sql.RowNumber(), Sql.Rank(), Sql.DenseRank(), Sql.Ntile(Sql.One()) })
+        {
+            var query = Sql.Select(rank.Over(order));
+            string? expected = profile.Family == DatabaseFamily.MySql ? "mysql.window-rank.int64" : null;
+            if (SqlRenderer.Render(query, profile).Result.Columns[0].ConversionId != expected || await query.SingleAsync(session) != 1L)
+                throw new InvalidOperationException("A ranking result lost its signed logical value.");
+        }
+        var physical = Table.Define(Sql.Name("numbers"));
+        var integer = physical.Column("n", SqlTypes.Int32);
+        var navigated = Sql.Select(Sql.FirstValue(integer).Over(order)).From(physical);
+        if (SqlRenderer.Render(navigated, profile).Result.Columns[0].ConversionId != (profile.Family == DatabaseFamily.MySql ? "cast.int32.checked" : null) ||
+            SqlRenderer.Render(Sql.Select(integer).From(physical), profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("An INTEGER column lost its distinction from the window result.");
+
+        if (profile.Family != DatabaseFamily.MySql) return;
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT CAST(18446744073709551615 AS UNSIGNED) AS oversized, CAST(-1 AS SIGNED) AS signed_value";
+        await using var reader = await command.ExecuteReaderAsync();
+        if (!await reader.ReadAsync()) throw new InvalidOperationException("Missing rank width controls.");
+        var read = services.BindReader<long>(SqlTypes.Int64.Descriptor, "mysql.window-rank.int64");
+        var oversized = new ResultColumn(0, "oversized", SqlTypes.Int64.Descriptor, "mysql.window-rank.int64");
+        var signed = new ResultColumn(1, "signed_value", SqlTypes.Int64.Descriptor, "mysql.window-rank.int64");
+        services.ValidateReaderColumn(reader, 0, oversized, new(0, "oversized", typeof(long), false));
+        Reject("KORM-TYPE-005", () => read(reader, 0));
+        Reject("KORM-MAP-002", () => services.ValidateReaderColumn(reader, 1, signed, new(1, "signed_value", typeof(long), false)));
+    }
+
     internal static async Task NullableTextFunctions(OrmSession session)
     {
         foreach (var (input, expected) in new (string?, string?)[] { ("abçx", "b界"), (null, null), ("", "") })

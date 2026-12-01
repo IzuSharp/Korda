@@ -25,7 +25,15 @@ internal static class MySqlResultConversions
         {
             var column = shape.Columns[i];
             typeId = column.Type.Id.Value;
-            if (column.ConversionId is not null ||
+            if (column.ConversionId is not null) continue;
+            if (family == DatabaseFamily.MySql && typeId == "int64" && root is not SetNode &&
+                WindowFunction(items[i].Expression)?.Function is FunctionId.RowNumber or FunctionId.Rank or FunctionId.DenseRank or FunctionId.Ntile)
+            {
+                physical ??= shape.Columns.ToBuilder();
+                physical[i] = column with { ConversionId = "mysql.window-rank.int64" };
+                continue;
+            }
+            if (
                 typeId is not ("int16" or "int32" or "float32" or "uuid" or "timestamptz") &&
                 !(family == DatabaseFamily.MariaDb && typeId == "int64")) continue;
             visited?.Clear();
@@ -51,6 +59,9 @@ internal static class MySqlResultConversions
         bool Carries(SqlNode node)
         {
             node = SqlSemanticBuilder.Unalias(node);
+            if (typeId is "int16" or "int32" && WindowFunction(node) is { Arguments: [var first], Function:
+                    FunctionId.FirstValue or FunctionId.LastValue or FunctionId.NthValue or FunctionId.Lead or FunctionId.Lag })
+                return family == DatabaseFamily.MySql || Carries(first);
             switch (node)
             {
                 // Direct result parameters and literals may use a wider signed protocol type.
@@ -94,6 +105,14 @@ internal static class MySqlResultConversions
             }
         }
     }
+
+    private static FunctionNode? WindowFunction(SqlNode node) => SqlSemanticBuilder.Unalias(node) switch
+    {
+        WindowCallNode { Function: FunctionNode function } => function,
+        OverNode { Function: FunctionNode function } => function,
+        OverNode { Function: WindowCallNode { Function: FunctionNode function } } => function,
+        _ => null
+    };
 
     // Each flattened row repeats its physical column descriptors relative to its own start.
     // JSON collection contents use the JSON decoder and have a separate logical layout.

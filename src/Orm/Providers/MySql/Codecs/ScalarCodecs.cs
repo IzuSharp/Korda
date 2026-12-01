@@ -64,6 +64,8 @@ internal static class ScalarCodecs
         Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)),
             accepts: SignedCast, readOnly: "cast.int32.checked");
 
+        if (family == DatabaseFamily.MySql)
+            Add("int64", MySqlDbType.UInt64, (r,i) => checked((long)r.GetUInt64(i)), readOnly: "mysql.window-rank.int64");
         if (family == DatabaseFamily.MariaDb)
             Add("int64", MySqlDbType.Int64, (r,i) => r.GetInt64(i), accepts: SignedCast, readOnly: "mariadb.signed.int64");
 

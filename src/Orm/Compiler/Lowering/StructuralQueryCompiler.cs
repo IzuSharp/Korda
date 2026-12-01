@@ -8,12 +8,33 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class StructuralQueryCompiler
 {
-    internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher)
+    internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher,
+        out ImmutableArray<IInvocationOperation> arrayInputs)
     {
+        bool arrayQuery = false, capturedWindow = false;
+        ImmutableArray<IInvocationOperation>.Builder? values = null;
+        foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
+        {
+            var rule = matcher.Match(call.TargetMethod).Binding?.ResultRuleId;
+            if (rule == "window.captured") capturedWindow = true;
+            if (rule == "array.captured") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
+            if (rule is "array.closed" or "array.closed-lambda") arrayQuery = true;
+        }
+        arrayInputs = values?.ToImmutable() ?? [];
+        if (capturedWindow) return false;
+        if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" ||
+            arrayQuery && binding.OperationId is "select.projection" or "select.where")
+            return true;
+        if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&
+            Unwrap(projection.Value) is IInvocationOperation window &&
+            (matcher.Match(window.TargetMethod).Binding?.ResultRuleId == "window.closed" ||
+             matcher.Match(window.TargetMethod).Binding?.OperationId == "atom.a02.literal" &&
+             window.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.closed")))
+            return true;
         if (binding.ResultRuleId is "relation.closed-join" or "query.closed-filter" or "relation.closed-source") return true;
-        if (binding.OperationId == "query.order" && source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
-            is IInvocationOperation before && matcher.Match(before.TargetMethod).Binding is { } prior)
-            return IsStructural(before, prior, matcher);
+        if (binding.OperationId is "query.order" or "select.from" && source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
+            is IInvocationOperation before && matcher.Match(before.TargetMethod).Binding is { } prior && IsStructural(before, prior, matcher, out _))
+            return true;
         return binding.OperationId == "select.from" && source.Arguments.Any(arg =>
             arg.Parameter?.Ordinal == 1 && Unwrap(arg.Value) switch
             {
@@ -35,6 +56,7 @@ internal static class StructuralQueryCompiler
         {
             if (reader.Read(source, source.Type!) is Query<object> query && reader.IncludesStructuralQuery)
             {
+                if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
                 problem = null;
                 return new(source, query, recipes.ToImmutable(), ids.Used, [.. reader.TableReads]);
             }

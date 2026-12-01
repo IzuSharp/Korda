@@ -1,0 +1,78 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Lowering;
+using Korda.Orm.Compiler.Metadata;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Analysis;
+
+internal static class ArrayInputPlanner
+{
+    internal static ArrayInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> calls, KnownMethodMatcher matcher,
+        SemanticModel model, out ScalarProblem? problem)
+    {
+        problem = new(root, "ORMPC004", "The array query requires one reachable fixed-layout invocation and closed surrounding expressions.");
+        if (calls.Length != 1) return null;
+        var call = calls[0];
+        if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
+            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "array.captured" } binding) return null;
+        var recipes = ImmutableArray.CreateBuilder<string>();
+        using var ids = new RelationId.AllocationScope();
+        var reader = new StructuralSqlOperand(matcher, recipes) { ArrayInputCall = call };
+        try
+        {
+            if (reader.Read(root, root.Type!) is not Query<object> query || !reader.IncludesStructuralQuery ||
+                reader.TableReads.Count != 0 || ids.Used != 0 || reader.ArrayInputSlots.IsDefault || !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
+            foreach (var slot in reader.ArrayInputSlots)
+                if (ClrIdentityBuilder.FromSymbol(slot.Carrier, model.Compilation) != slot.Descriptor.ClrIdentity)
+                    return null;
+            if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
+            problem = null;
+            return new(root, call, binding, [.. call.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue)],
+                reader.ArrayInputSlots, query, recipes.ToImmutable());
+        }
+        catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }
+        catch (Exception error) when (error is ArgumentException or KordaOrmException)
+        {
+            problem = new(call, "ORMPC008", error.Message);
+        }
+        return null;
+    }
+}
+
+internal sealed partial class ScalarExpressionPlanner
+{
+    internal void FreezeArrayInputs(ArrayInputQuery source)
+    {
+        var operation = RuntimeValuePlanner.Describe(source.Call, source.Method, model, token);
+        var raw = source.Method.ParameterRoles.Where(r => ArrayInputQuery.IsRaw(r.Role)).Select(r => r.ParameterOrdinal).ToHashSet();
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        foreach (var argument in source.Arguments)
+        {
+            var kind = raw.Contains(argument.Parameter!.Ordinal) ? EvaluationInputKind.RawValue : EvaluationInputKind.Barrier;
+            inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
+        }
+        // Each fresh sequence is a single C# operand. Its elements are snapshotted
+        // only after all C# arguments, in the order used by the ordinary array body.
+        var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
+        var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers(nameof(ParameterCapture.Capture)).OfType<IMethodSymbol>().Single();
+        var steps = ImmutableArray.CreateBuilder<int>();
+        var result = ImmutableArray.CreateBuilder<GroupResultSlot>();
+        foreach (var slot in source.Slots)
+        {
+            var carrier = slot.Carrier;
+            int index = Captures.Count, step = Steps.Count;
+            Steps.Add(new(step, EvaluationStepKind.Capture, source.Call.Syntax.Span, [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], carrier));
+            var descriptor = Metadata(carrier, model.Compilation, slot.Descriptor);
+            Captures.Add(new(index, carrier, descriptor, slot.Argument.Value, operation, slot.Argument.Parameter!.Ordinal,
+                capture.Construct(carrier), null, step, result.Count));
+            result.Add(new(result.Count, index, carrier, descriptor));
+            steps.Add(step);
+        }
+        int group = nextGroup++;
+        groups.Add(new(group, operation, source.Call.Syntax.Span, null, inputs.ToImmutable(), source.Method.EvaluationRecipeId,
+            steps.ToImmutable(), new(group, GroupName(group), result.ToImmutable())));
+    }
+}

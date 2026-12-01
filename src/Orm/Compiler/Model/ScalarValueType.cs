@@ -61,7 +61,10 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
         method.TypeArguments is [{ SpecialType: SpecialType.System_String }] && UsesInferredReference(binding, method);
 
-    internal static string CaptureKeyword(CaptureSlot slot) => Of(slot.Descriptor).SourceKeyword(slot.ValueType);
+    internal static string CaptureKeyword(CaptureSlot slot) => ArrayCaptureCarrier.Keyword(slot.Descriptor) is not null
+        ? slot.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
+            .WithMiscellaneousOptions(SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier))
+        : Of(slot.Descriptor).SourceKeyword(slot.ValueType);
 
     internal static ScalarValueType? Find(ITypeSymbol type)
     {

@@ -87,6 +87,240 @@ internal static class RowComparisonConsumer
             CheckOrderedPredicates(session, original, hit);
             CheckMappedFields(session, original, hit);
             CheckTableBags(session, original);
+            CheckConvertedPages(session, original, hit);
+            CheckFrozenPages(session, original, hit);
+            int? firstId = original ? OriginalRows.WindowFirst(session) : CompiledRows.WindowFirst(session);
+            int? previousId = original ? OriginalRows.WindowPrevious(session) : CompiledRows.WindowPrevious(session);
+            if (db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    _ = original ? OriginalRows.WindowLag(session) : CompiledRows.WindowLag(session);
+                    throw new Exception("MariaDB unexpectedly accepted a navigation default.");
+                }
+                catch (KordaOrmException e) when (e.Operation == "window.default") { }
+            }
+            else if ((original ? OriginalRows.WindowLag(session) : CompiledRows.WindowLag(session)) != 21)
+                throw new Exception("The preceding window value changed.");
+            long rowNumber = original ? OriginalRows.WindowRank(session) : CompiledRows.WindowRank(session);
+            if (firstId != 21 || previousId != 21 || rowNumber != 2)
+                throw new Exception($"Window frame, preceding value or named ordering changed: {firstId}, {previousId}, {rowNumber}.");
+            var windowTrace = new List<string>();
+            int WindowArgument(string name) { windowTrace.Add(name); return name switch { "value" => 13, "offset" => 1, _ => 77 }; }
+            OrmSession WindowSession() { windowTrace.Add("session"); return session; }
+            long beforeWindow = Sql.Param("before window", SqlTypes.Int32).Id.Value;
+            bool windowDefault = !db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase);
+            try
+            {
+                int lagged = original ? OriginalRows.CapturedWindow(WindowArgument, WindowSession) : CompiledRows.CapturedWindow(WindowArgument, WindowSession);
+                if (!windowDefault || lagged != 77) throw new Exception("Window fallback changed.");
+            }
+            catch (KordaOrmException e) when (!windowDefault && e.Operation == "window.default") { }
+            if (!windowTrace.SequenceEqual(["fallback", "value", "offset", "session"]) ||
+                Sql.Param("after window", SqlTypes.Int32).Id.Value - beforeWindow - 1 != (!original && hit && windowDefault ? 0 : 3))
+                throw new Exception("Window argument order or frozen slot count changed.");
+            int windowCalls = 0;
+            int CurrentOffset() { windowCalls++; return 0; }
+            int? current = original ? OriginalRows.WindowOffset(CurrentOffset, session) : CompiledRows.WindowOffset(CurrentOffset, session);
+            if (current != 17 || windowCalls != 1) throw new Exception("The window offset was evaluated more than once or selected another row.");
+            int? NullDefault() { windowCalls++; return null; }
+            try
+            {
+                int? missing = original ? OriginalRows.NullableWindow(NullDefault, session) : CompiledRows.NullableWindow(NullDefault, session);
+                if (!windowDefault || missing.HasValue) throw new Exception("The nullable window fallback changed.");
+            }
+            catch (KordaOrmException e) when (!windowDefault && e.Operation == "window.default") { }
+            if (windowCalls != 2) throw new Exception("The nullable window default was evaluated more than once.");
+            windowTrace.Clear();
+            int ThrowInOffset(string name) { windowTrace.Add(name); return name == "offset" ? throw new FormatException("original offset") : 3; }
+            try
+            {
+                _ = original ? OriginalRows.CapturedWindow(ThrowInOffset, WindowSession) : CompiledRows.CapturedWindow(ThrowInOffset, WindowSession);
+                throw new Exception("Window offset exception was lost.");
+            }
+            catch (FormatException e) when (e.Message == "original offset") { }
+            if (!windowTrace.SequenceEqual(["fallback", "value", "offset"])) throw new Exception("Window evaluation crossed the thrown offset.");
+            if (hit)
+            {
+                var combinedTrace = new List<string>();
+                int CombinedValue() { combinedTrace.Add("capture"); return 83; }
+                ParameterValues CombinedBinding(Param<int> offset) { combinedTrace.Add("bind"); return ParameterValues.Empty.With(offset, 1); }
+                OrmSession CombinedSession() { combinedTrace.Add("session"); return session; }
+                int Combined(Func<int> read, Func<Param<int>, ParameterValues> bind) =>
+                    db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.CombinedWindowSqlite(read, bind, CombinedSession) : CompiledRows.CombinedWindowSqlite(read, bind, CombinedSession)) :
+#if !KORDA_ORM_SQLITE_FIXTURE
+                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.CombinedWindowPostgres(read, bind, CombinedSession) : CompiledRows.CombinedWindowPostgres(read, bind, CombinedSession)) :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.CombinedWindowMaria(0, read, bind, CombinedSession) : CompiledRows.CombinedWindowMaria(0, read, bind, CombinedSession)) :
+                    (original ? OriginalRows.CombinedWindowMySql(read, bind, CombinedSession) : CompiledRows.CombinedWindowMySql(read, bind, CombinedSession));
+#else
+                    throw new InvalidOperationException("This SDK fixture was built for SQLite.");
+#endif
+                try
+                {
+                    if (Combined(CombinedValue, CombinedBinding) != 83 || !windowDefault)
+                        throw new Exception("The combined parameter/capture window returned the wrong fallback.");
+                }
+                catch (KordaOrmException e) when (!windowDefault && e.Operation == "window.default") { }
+                if (!combinedTrace.SequenceEqual(windowDefault ? new[] { "capture", "bind", "session" } : new[] { "capture", "bind" }))
+                    throw new Exception("RenderAndBind did not retain source and explicit-values evaluation before rendering.");
+                combinedTrace.Clear();
+                try
+                {
+                    Combined(() => { combinedTrace.Add("capture"); throw new FormatException("window source"); }, CombinedBinding);
+                    throw new Exception("The combined window lost the original source exception.");
+                }
+                catch (FormatException e) when (e.Message == "window source") { }
+                if (!combinedTrace.SequenceEqual(["capture"])) throw new Exception("A failed window capture advanced to explicit values.");
+                if (windowDefault)
+                {
+                    combinedTrace.Clear();
+                    try
+                    {
+                        Combined(CombinedValue, _ => { combinedTrace.Add("bind"); return ParameterValues.Empty; });
+                        throw new Exception("A missing window offset was accepted after a raw fallback.");
+                    }
+                    catch (KordaOrmException e) when (e.Code == "KORM-BIND-001") { }
+                    if (!combinedTrace.SequenceEqual(["capture", "bind"])) throw new Exception("Missing explicit values advanced to the session.");
+                }
+                int bindCalls = 0, openCalls = 0;
+                ParameterValues BindWindow(Param<int> amount, Param<int> offset)
+                {
+                    bindCalls++;
+                    return ParameterValues.Empty.With(offset, 0).With(amount, 67);
+                }
+                OrmSession OpenWindow() { openCalls++; return session; }
+                int? BoundWindow(Func<Param<int>, Param<int>, ParameterValues> values) =>
+                    db is Microsoft.Data.Sqlite.SqliteConnection ? (original ? OriginalRows.ExplicitWindowSqlite(values, OpenWindow) : CompiledRows.ExplicitWindowSqlite(values, OpenWindow)) :
+#if !KORDA_ORM_SQLITE_FIXTURE
+                    db.GetType().Namespace == "Npgsql" ? (original ? OriginalRows.ExplicitWindowPostgres(values, OpenWindow) : CompiledRows.ExplicitWindowPostgres(values, OpenWindow)) :
+                    db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? (original ? OriginalRows.ExplicitWindowMaria(values, OpenWindow) : CompiledRows.ExplicitWindowMaria(values, OpenWindow)) :
+                    (original ? OriginalRows.ExplicitWindowMySql(values, OpenWindow) : CompiledRows.ExplicitWindowMySql(values, OpenWindow));
+#else
+                    throw new InvalidOperationException("This SDK fixture was built for SQLite.");
+#endif
+                if (BoundWindow(BindWindow) != 67 || bindCalls != 1 || openCalls != 1)
+                    throw new Exception("Distinct window parameter handles lost a value or crossed the bind boundary.");
+                try
+                {
+                    _ = BoundWindow((amount, _) => ParameterValues.Empty.With(amount, 67));
+                    throw new Exception("A missing explicit window offset was accepted.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
+                if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
+            }
+            int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
+            int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
+            if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            bool postgresArrays = db.GetType().Namespace == "Npgsql";
+            VerifyArrayResult<int?>(() => original ? OriginalRows.SqlArrayReplacement(session) : CompiledRows.SqlArrayReplacement(session), 9, "ArrayGet");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.SqlArrayEmptyLength(session) : CompiledRows.SqlArrayEmptyLength(session), null, "ArrayLength");
+            VerifyArrayResult(() => original ? OriginalRows.SqlArrayContainsReplacement(session) : CompiledRows.SqlArrayContainsReplacement(session), 1, "ArrayContains");
+            VerifyArrayResult<string?>(() => original ? OriginalRows.SqlArraySplit(session) : CompiledRows.SqlArraySplit(session), "green", "ArrayGet");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.SqlArrayFilteredCount(session) : CompiledRows.SqlArrayFilteredCount(session), 1, "array.sql-type");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.SqlArrayMappedElement(session) : CompiledRows.SqlArrayMappedElement(session), 2, "array.sql-type");
+            var arrayTrace = new List<string>();
+            int Replacement() { arrayTrace.Add("replace"); return 37; }
+            int Search() { arrayTrace.Add("search"); return 1; }
+            SqlArray<int> ReadArray() { arrayTrace.Add("array"); return SqlArray<int>.Create(SqlTypes.Int32, [1, 2]); }
+            OrmSession ArraySession() { arrayTrace.Add("session"); return session; }
+            int? ReplaceArray(Func<SqlArray<int>> input, Func<int> search) => original
+                ? OriginalRows.RawArrayReplacement(input, search, Replacement, ArraySession)
+                : CompiledRows.RawArrayReplacement(input, search, Replacement, ArraySession);
+            VerifyArrayResult<int?>(() => ReplaceArray(ReadArray, Search), 37, "ArrayGet");
+            if (!arrayTrace.SequenceEqual(["replace", "array", "search", "session"])) throw new Exception("Raw array argument order.");
+            arrayTrace.Clear();
+            try { ReplaceArray(() => { arrayTrace.Add("array"); return default; }, Search); throw new Exception("Uninitialized array accepted."); }
+            catch (KordaOrmException e) when (e.Code == "KORM-BIND-005" && e.Operation == "Capture") { }
+            if (!arrayTrace.SequenceEqual(["replace", "array", "search"])) throw new Exception("The array failed before all arguments or after the session.");
+            arrayTrace.Clear();
+            try
+            {
+                ReplaceArray(ReadArray, () => { arrayTrace.Add("search"); throw new FormatException("search"); });
+                throw new Exception("The array search getter did not throw.");
+            }
+            catch (FormatException e) when (e.Message == "search") { }
+            if (!arrayTrace.SequenceEqual(["replace", "array", "search"])) throw new Exception("Evaluation continued past the search getter.");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawArrayIndex(() => 2, ArraySession) : CompiledRows.RawArrayIndex(() => 2, ArraySession), 2, "ArrayGet");
+            SqlArray<string?> ReadText() => SqlArray<string?>.Create(SqlTypes.NullableText, ["red", null, "green"]);
+            VerifyArrayResult<string?>(() => original ? OriginalRows.RawTextArray(ReadText, ArraySession) : CompiledRows.RawTextArray(ReadText, ArraySession), "red|green", "ArrayToString");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawMappedArray(ReadArray, ArraySession) : CompiledRows.RawMappedArray(ReadArray, ArraySession), 2, "array.sql-type");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawSplitArray(() => "_", ArraySession) : CompiledRows.RawSplitArray(() => "_", ArraySession), 2, "Cardinality");
+            arrayTrace.Clear();
+            try
+            {
+                _ = original ? OriginalRows.RawSplitArray(() => null!, ArraySession) : CompiledRows.RawSplitArray(() => null!, ArraySession);
+                throw new Exception("A required split marker was accepted.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-BIND-004" && e.Operation == "Capture") { }
+            if (arrayTrace.Count != 0) throw new Exception("A failed split marker advanced to the session.");
+            var shapeTrace = new List<int>();
+            int ReadShape(int value) { shapeTrace.Add(value); return value; }
+            OrmSession ShapeSession() { shapeTrace.Add(-1); return session; }
+            int? Sequence(Func<int, int> read) => original ? OriginalRows.RawSequence(read, ShapeSession) : CompiledRows.RawSequence(read, ShapeSession);
+            VerifyArrayResult<int?>(() => Sequence(ReadShape), 2, "ArrayGet");
+            if (!shapeTrace.SequenceEqual([1, 2, -1])) throw new Exception("Sequence elements must be evaluated exactly once before the session.");
+            shapeTrace.Clear();
+            try
+            {
+                Sequence(x => { shapeTrace.Add(x); return x == 2 ? throw new FormatException("second") : x; });
+                throw new Exception("A failing array element was accepted.");
+            }
+            catch (FormatException e) when (e.Message == "second") { }
+            if (!shapeTrace.SequenceEqual([1, 2])) throw new Exception("An element getter advanced to the session.");
+            shapeTrace.Clear();
+            string? MissingText(int i) { shapeTrace.Add(i); return i == 1 ? null : "second"; }
+            try
+            {
+                _ = original ? OriginalRows.NonNullSequence(MissingText, ShapeSession) : CompiledRows.NonNullSequence(MissingText, ShapeSession);
+                throw new Exception("An SQL array accepted a null for its non-null text element.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && error.Operation == "Capture") { }
+            if (!shapeTrace.SequenceEqual([1, 2])) throw new Exception("The array element was snapshotted before the C# initializer finished.");
+            shapeTrace.Clear();
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawVectorFill(ReadShape, ShapeSession) : CompiledRows.RawVectorFill(ReadShape, ShapeSession), 7, "ArrayGet");
+            if (!shapeTrace.SequenceEqual([0, 7, 2, -1])) throw new Exception("Named lower bound, element and dimension arguments were reordered.");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.RawEmptySequence(session) : CompiledRows.RawEmptySequence(session), 0, "Cardinality");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.FieldVectorFill(session) : CompiledRows.FieldVectorFill(session), 3, "Cardinality");
+            VerifyArrayResult<string?>(() => original ? OriginalRows.SplitMarker(session) : CompiledRows.SplitMarker(session), null, "ArrayGet");
+            VerifyArrayResult<string?>(() => original ? OriginalRows.SplitWithoutMarker(session) : CompiledRows.SplitWithoutMarker(session), "_", "ArrayGet");
+            void VerifyArrayResult<T>(Func<T> read, T expected, string operation)
+            {
+                try
+                {
+                    var actual = read();
+                    if (!postgresArrays || !EqualityComparer<T>.Default.Equals(actual, expected))
+                        throw new Exception("Unexpected SQL array result for " + operation);
+                }
+                catch (KordaOrmException e) when (!postgresArrays && e.Code == "KORM-DIALECT-001" && e.Operation == operation) { }
+            }
+#endif
+            if (db is Microsoft.Data.Sqlite.SqliteConnection && hit) CheckExplicitPages(session, original);
+            foreach (int key in new[] { 3, 5, 7 })
+            {
+                var rankTrace = new List<string>();
+                int Read() { rankTrace.Add("key"); return key; }
+                OrmSession Open() { rankTrace.Add("session"); return session; }
+                long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int ranked = original ? OriginalRows.RankedSeek(Read, Open) : CompiledRows.RankedSeek(Read, Open);
+                int text = original ? OriginalRows.NamedRankSeek(Read, Open) : CompiledRows.NamedRankSeek(Read, Open);
+                if (ranked != (key == 3 ? 1 : 0) || text != ranked || !rankTrace.SequenceEqual(["key", "session", "key", "session"]) ||
+                    Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 10))
+                    throw new Exception("Duplicate or absent preference keys changed their SQL rank, captures, or evaluation order.");
+            }
+            foreach (int point in new[] { 0, 1, 2 })
+            {
+                var cursorTrace = new List<string>();
+                int Read() { cursorTrace.Add("point"); return point; }
+                OrmSession Open() { cursorTrace.Add("session"); return session; }
+                long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int before = original ? OriginalRows.ErasedBefore(Read, Open) : CompiledRows.ErasedBefore(Read, Open);
+                int after = original ? OriginalRows.ErasedAfter(Read, Open) : CompiledRows.ErasedAfter(Read, Open);
+                if (before != (point > 1 ? 1 : 0) || after != (point < 1 ? 1 : 0) ||
+                    !cursorTrace.SequenceEqual(["point", "session", "point", "session"]) ||
+                    Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2))
+                    throw new Exception("The projected witness, direction or captured cursor point changed.");
+            }
             long tableStart = Table.Define(Sql.Name("scope_id_probe")).Id.Value;
             int equalId = original ? OriginalRows.TableEqual(session) : CompiledRows.TableEqual(session);
             int unequalId = original ? OriginalRows.TableUnequal(session) : CompiledRows.TableUnequal(session);
@@ -512,6 +746,67 @@ internal static class RowComparisonConsumer
             throw new Exception("The structural query lost its FETCH WITH TIES policy.");
         string spelling = original ? OriginalRows.SortSpelling(session) : CompiledRows.SortSpelling(session);
         if (spelling != "desc") throw new Exception("The directed sort term changed its structural SQL spelling.");
+    }
+
+    private static void CheckFrozenPages(OrmSession session, bool original, bool hit)
+    {
+        int sessions = 0;
+        OrmSession Open() { sessions++; return session; }
+        int Limit(in CapturedParameter<int> token) => original ? OriginalRows.FrozenLimit(in token, Open) : CompiledRows.FrozenLimit(in token, Open);
+        int Offset(in CapturedParameter<int> token) => original ? OriginalRows.FrozenOffset(in token, Open) : CompiledRows.FrozenOffset(in token, Open);
+        var one = ParameterCapture.Capture(SqlTypes.Int32, 1);
+        var negative = ParameterCapture.Capture(SqlTypes.Int32, -1);
+        long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        if (Limit(in one) != 1 || Offset(in one) != 0 || sessions != 2 ||
+            Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2))
+            throw new Exception("A frozen page operand was lost or captured again.");
+        try { _ = Limit(default); throw new Exception("An absent page token was accepted."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
+        try { _ = Offset(in negative); throw new Exception("A negative frozen offset was accepted."); }
+        catch (ArgumentOutOfRangeException error) when (error.ParamName == "count" && (string?)error.Data["KordaCode"] == "KORM-QUERY-001") { }
+        if (sessions != 2) throw new Exception("A frozen page validation ran after session evaluation.");
+    }
+
+    private static void CheckExplicitPages(OrmSession session, bool original)
+    {
+        int sessions = 0;
+        OrmSession Open() { sessions++; return session; }
+        var limited = original ? OriginalRows.BoundLimitInt32(2, Open) : CompiledRows.BoundLimitInt32(2, Open);
+        var wide = original ? OriginalRows.BoundLimitInt64(3L, Open) : CompiledRows.BoundLimitInt64(3L, Open);
+        var offset = original ? OriginalRows.BoundOffsetInt32(1, Open) : CompiledRows.BoundOffsetInt32(1, Open);
+        var wideOffset = original ? OriginalRows.BoundOffsetInt64(1L, Open) : CompiledRows.BoundOffsetInt64(1L, Open);
+        if (limited != 2 || wide != 3L || offset != 0 || wideOffset != 0L || sessions != 4)
+            throw new Exception("The explicit handle did not bind every projection and page occurrence.");
+        try
+        {
+            _ = original ? OriginalRows.BoundOffsetInt64(-1L, Open) : CompiledRows.BoundOffsetInt64(-1L, Open);
+            throw new Exception("A negative explicitly bound offset was accepted.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-005" && error.Operation == "Bind" && sessions == 4) { }
+    }
+
+    private static void CheckConvertedPages(OrmSession session, bool original, bool hit)
+    {
+        var events = new List<string>();
+        long limit = 1, offset = 0;
+        long Read(string name) { events.Add(name); return name == "limit" ? limit : offset; }
+        OrmSession Open() { events.Add("session"); return session; }
+        int Converted() => original ? OriginalRows.ConvertedPage(Read, Open) : CompiledRows.ConvertedPage(Read, Open);
+        int WithFields() => original ? OriginalRows.FieldPage(Read, Open) : CompiledRows.FieldPage(Read, Open);
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        if (Converted() != 1 || WithFields() != 1 || !events.SequenceEqual(["limit", "offset", "session", "offset", "limit", "session"]) ||
+            Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1 != (!original && hit ? 0 : 4))
+            throw new Exception("PageCount did not preserve captures and named argument evaluation.");
+        foreach (bool invalidLimit in new[] { true, false })
+        {
+            events.Clear();
+            limit = invalidLimit ? -1 : 1;
+            offset = invalidLimit ? 0 : -1;
+            try { _ = Converted(); throw new Exception("A negative implicit page count completed."); }
+            catch (ArgumentOutOfRangeException invalid) when (invalid.ParamName == "value" && (string?)invalid.Data["KordaCode"] == "KORM-QUERY-001") { }
+            if (!events.SequenceEqual(invalidLimit ? new[] { "limit" } : new[] { "limit", "offset" }))
+                throw new Exception("A throwing page conversion evaluated a later operand.");
+        }
     }
 
     private static void CheckTableBags(OrmSession session, bool original)

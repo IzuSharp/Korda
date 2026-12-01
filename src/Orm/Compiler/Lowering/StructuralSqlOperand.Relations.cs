@@ -102,6 +102,14 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(id);
             return true;
         }
+        else if (binding.OperationId == "select.where" && id == "Korda.Orm.QueryOperations.Where" &&
+            method.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.QueryOperations.Where``1(Korda.Orm.Query{``0},Korda.Orm.Condition)")
+        {
+            var operands = new object?[2];
+            foreach (var argument in call.Arguments)
+                operands[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
+            if (operands is [Query<object> filteredSelect, Condition predicate]) result = filteredSelect.Where(predicate);
+        }
         else if (binding.OperationId == "query.order" && id == "Korda.Orm.QueryOperations.OrderBy" &&
             ReadArguments() is [Query<object> sorted, SortField[] order])
             result = QueryOperations.OrderBy(sorted, order);

@@ -22,7 +22,10 @@ internal static class WindowSpecificationWriter
             for (int i = 0; i < window.Partition.Length; i++)
             {
                 if (i > 0) writer.Write(", ");
-                writer.Visit(window.Partition[i], 0);
+                var input = window.Partition[i];
+                if (writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && IsWindowPosition(input))
+                    CheckedGroupConcat.WriteOrderKey(input, writer);
+                else writer.Visit(input, 0);
             }
         }
         if (!window.Order.IsEmpty)
@@ -32,7 +35,7 @@ internal static class WindowSpecificationWriter
             for (int i = 0; i < window.Order.Length; i++)
             {
                 if (i > 0) writer.Write(", ");
-                Sort(window.Order[i], boundedRange, writer);
+                Sort(window.Order[i], boundedRange, writer, windowKey: true);
             }
         }
         if (window.Frame is { } frame)
@@ -100,7 +103,10 @@ internal static class WindowSpecificationWriter
         });
     }
 
-    internal static void Sort(SortNode sort, bool boundedRange, ISqlWriter writer)
+    private static bool IsWindowPosition(SqlNode node) => SqlSemanticBuilder.Unalias(node) is
+        ParameterNode or LiteralNode { Value: TypedLiteral.IntegerValue };
+
+    internal static void Sort(SortNode sort, bool boundedRange, ISqlWriter writer, bool windowKey = false)
     {
         bool mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         bool ascending = sort.Direction != SortDirection.Descending;
@@ -121,7 +127,7 @@ internal static class WindowSpecificationWriter
         }
         // MySqlConnector may inline a numeric parameter as a bare column position.
         // Explicit positional ORDER BY literals keep their ordinary query meaning.
-        if (mysql && SqlSemanticBuilder.Unalias(sort.Expression) is ParameterNode)
+        if (mysql && (SqlSemanticBuilder.Unalias(sort.Expression) is ParameterNode || windowKey && IsWindowPosition(sort.Expression)))
             CheckedGroupConcat.WriteOrderKey(sort.Expression, writer);
         else
             writer.Visit(sort.Expression, 0);

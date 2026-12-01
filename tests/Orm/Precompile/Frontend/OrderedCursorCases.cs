@@ -26,6 +26,27 @@ internal static class OrderedCursorCases
             $"QueryOperations.Except(other: {right}, query: {left}).AddOrderBy(1)"
         };
         RowSubqueryCases.VerifyCases(basis, profiles, "TerminalQueryOperators", 2, terminalQueries, directQuery: true);
+        string witnessed = "Sql.Select(Sql.Literal(1)).OrderBy(key1: Sql.Literal(1))";
+        RowSubqueryCases.VerifyCases(basis, profiles, "BoxedCursor", 2, [
+            $"{witnessed}.SeekValues(true, values[0])",
+            $"SeekOperations.SeekValues(values: new object?[] {{ values[0] }}, before: false, query: {witnessed})",
+            $"{witnessed}.AddOrderBy(1).SeekValues(true, values[0], values[1])",
+            $"{witnessed}.SeekValues(false, values[0], values[1])"
+        ], directQuery: true);
+
+        var preferences = new List<string>();
+        string ranked = "Sql.Value(values[0])";
+        foreach (string name in new[] { "SortAsc", "SortDesc" })
+        {
+            preferences.Add($"{left}.OrderBy({ranked}.{name}(1, 7, 1))");
+            preferences.Add($"{left}.OrderBy({ranked}.{name}((System.Collections.Generic.IEnumerable<int>)new int[] {{ 1, 7, 1 }}))");
+        }
+        foreach (var (type, value, descriptor, method) in new[] {
+            ("int", "2", "Int32", "Sort"), ("int?", "null", "NullableInt32", "Sort"), ("string", "\"high\"", "Text", "SortReference") })
+            preferences.Add($"{left}.OrderBy({ranked}.{method}(new System.Collections.Generic.KeyValuePair<int,{type}>[] {{ new(1, {value}) }}, SqlTypes.{descriptor}))");
+        preferences.Add($"{left}.OrderBy({ranked}.SortAsc())");
+        preferences.Add($"{left}.OrderBy({ranked}.SortAsc(3, 5, 3).NullsFirst()).SeekAfter(Sql.Literal((int?)1))");
+        RowSubqueryCases.VerifyCases(basis, profiles, "PreferenceOrderKeys", 2, preferences, directQuery: true);
 
         var pages = new List<string>();
         foreach (string name in new[] { "Limit", "Offset" })
@@ -36,6 +57,9 @@ internal static class OrderedCursorCases
             pages.Add($"{left}.{name}(Sql.Value((long)values[1]))");
             pages.Add($"{left}.With{name}(Sql.Value(values[1])).With{name}(null)");
         }
+        pages.Add($"QueryOrderModel.Limit(count: (long)values[1], query: {left}, offset: values[0])");
+        pages.Add($"QueryOrderModel.Limit({left}, Sql.Value((long)values[0]), Sql.Value(values[1]))");
+        pages.Add($"{left}.Limit(offset: values[1], count: Sql.Value((long)values[0]))");
         pages.Add($"{left}.OrderBy(1).LimitLiteral(7).WithTies()");
         pages.Add($"{left}.LimitLiteral(25).Percent()");
         pages.Add($"{left}.OrderBy(1).LimitLiteral(7).SetLimitPercent(false).SetLimitWithTies(true)");

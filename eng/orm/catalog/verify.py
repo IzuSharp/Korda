@@ -45,6 +45,9 @@ def rendering_abi(row):
         "M:Korda.Orm.SqlRenderer.Render``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
             ("Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.Query" + generic, "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
              "Korda.Orm.RenderedTemplate" + generic, "execution.render"),
+        "M:Korda.Orm.SqlRenderer.RenderAndBind``1(Korda.Orm.Query{``0},Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)":
+            ("Korda.Orm.SqlRenderer", "RenderAndBind", ["Korda.Orm.Query" + generic, "Korda.Orm.SqlProfile", "Korda.Orm.ParameterValues"],
+             "Korda.Orm.BoundCommand" + generic, "execution.render-and-bind"),
         "M:Korda.Orm.TemplateBindingExtensions.Bind``1(Korda.Orm.RenderedTemplate{``0},Korda.Orm.ParameterValues)":
             ("Korda.Orm.TemplateBindingExtensions", "Bind", ["Korda.Orm.RenderedTemplate" + generic, "Korda.Orm.ParameterValues"],
              "Korda.Orm.BoundCommand" + generic, "execution.bind"),

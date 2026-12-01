@@ -118,6 +118,253 @@ internal static class CompiledRows
     internal static ScalarList IdentifierBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.AsMultiset(alias: Sql.Name("bag name").QuotedName(), query: Sql.Select(Sql.Value(number()))).As("Items"))).Single(open());
 
+    internal static int? WindowFirst(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.FirstValue(data.Column("id", SqlTypes.Int32)).Over(Sql.Window()
+            .OrderBy(data.Column("id", SqlTypes.Int32).Asc())
+            .RowsBetween(WindowBound.UnboundedPreceding).And(WindowBound.CurrentRow))).From(data)
+            .OrderBy(data.Column("id", SqlTypes.Int32).Desc()).First(session);
+    }
+
+    internal static int? WindowPrevious(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.Lag(data.Column("id", SqlTypes.Int32), Sql.One())
+            .Over(Sql.Window().OrderBy(data.Column("id", SqlTypes.Int32).Asc()))).From(data)
+            .OrderBy(data.Column("id", SqlTypes.Int32).Desc()).First(session);
+    }
+
+    internal static int WindowLag(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.Lag(data.Column("id", SqlTypes.Int32), Sql.One(), Sql.Literal(-7))
+            .Over(Sql.Window().OrderBy(data.Column("id", SqlTypes.Int32).Asc()))).From(data)
+            .OrderBy(data.Column("id", SqlTypes.Int32).Desc()).First(session);
+    }
+
+    internal static long WindowRank(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.RowNumber().Over(Sql.Name("seq"))).From(data)
+            .Window(Sql.Window().OrderBy(data.Column("id", SqlTypes.Int32).Asc()).As("seq"))
+            .OrderBy(data.Column("id", SqlTypes.Int32).Desc()).First(session);
+    }
+
+    internal static int CapturedWindow(Func<string, int> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.Lag(fallback: read("fallback"), value: Sql.Value(read("value")), offset: read("offset"))
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))).First(open());
+
+    internal static int? WindowOffset(Func<int> read, OrmSession session) =>
+        Sql.Select(Sql.Lag(Sql.Value(17), read()).Over(Sql.Window().OrderBy(Sql.One().Asc()))).First(session);
+
+    internal static int? NullableWindow(Func<int?> read, OrmSession session) =>
+        Sql.Select(Sql.Lead(Sql.Value((int?)8), 1, read()).Over(Sql.Window().OrderBy(Sql.One().Asc()))).First(session);
+
+    internal static int? ExplicitWindowSqlite(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var amount = Sql.Param("window amount", SqlTypes.Int32);
+        var offset = Sql.Param("window offset", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), SqliteProfile.Create()).Bind(bind(amount, offset)).First(open());
+    }
+
+    internal static int CombinedWindowSqlite(Func<int> read, Func<Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var offset = Sql.Param("lag offset", SqlTypes.Int32);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.Lag(fallback: read(), value: Sql.One(), offset: offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), SqliteProfile.Create(), bind(offset)).First(open());
+    }
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static int? ExplicitWindowPostgres(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var amount = Sql.Param("window amount", SqlTypes.Int32);
+        var offset = Sql.Param("window offset", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), PostgreSqlProfile.Create()).Bind(bind(amount, offset)).First(open());
+    }
+
+    internal static int? ExplicitWindowMySql(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var amount = Sql.Param("window amount", SqlTypes.Int32);
+        var offset = Sql.Param("window offset", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), MySqlProfile.Create(0)).Bind(bind(amount, offset)).First(open());
+    }
+
+    internal static int? ExplicitWindowMaria(Func<Param<int>, Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var amount = Sql.Param("window amount", SqlTypes.Int32);
+        var offset = Sql.Param("window offset", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Lag(Sql.Value(amount), offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), MariaDbProfile.Create(0)).Bind(bind(amount, offset)).First(open());
+    }
+
+    internal static int CombinedWindowPostgres(Func<int> read, Func<Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var offset = Sql.Param("lag offset", SqlTypes.Int32);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.Lag(fallback: read(), value: Sql.One(), offset: offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), PostgreSqlProfile.Create(), bind(offset)).First(open());
+    }
+
+    internal static int CombinedWindowMySql(Func<int> read, Func<Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var offset = Sql.Param("lag offset", SqlTypes.Int32);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.Lag(fallback: read(), value: Sql.One(), offset: offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), MySqlProfile.Create(0), bind(offset)).First(open());
+    }
+
+    internal static int CombinedWindowMaria(int tableCasing, Func<int> read, Func<Param<int>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var offset = Sql.Param("lag offset", SqlTypes.Int32);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.Lag(fallback: read(), value: Sql.One(), offset: offset)
+            .Over(Sql.Window().OrderBy(Sql.One().Asc()))), MariaDbProfile.Create(tableCasing), bind(offset)).First(open());
+    }
+#endif
+
+    internal static int ArrayAppendOperand(OrmSession session) =>
+        Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())
+            .WithArrayAppendAppend(Sql.Literal(17)).GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(session);
+
+    internal static int ArrayElementCount(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()).GetArrayElements().Length)).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static int? SqlArrayReplacement(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayReplace(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()), Sql.One(), Sql.Literal(9)),
+            Sql.One(), SqlTypes.NullableInt32)).First(session);
+
+    internal static int? SqlArrayEmptyLength(OrmSession session) =>
+        Sql.Select(Sql.ArrayLength(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32)))).First(session);
+
+    internal static int SqlArrayContainsReplacement(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.ArrayContains(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()), Sql.Zero()).WithArrayContainsValue(Sql.Two())).First(session);
+
+    internal static string? SqlArraySplit(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.NullableText),
+            Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), Sql.Literal("red,green"), Sql.Literal(",")),
+            Sql.Two(), SqlTypes.NullableText)).First(session);
+
+    internal static int? SqlArrayFilteredCount(OrmSession session) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayFilter(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.Zero(), Sql.One(), Sql.Two()),
+            Sql.Lambda("same", SqlTypes.Int32, value => value.Gt(Sql.Zero())))
+            .WithArrayFilterPredicate(Sql.Lambda("same", SqlTypes.Int32, value => value.Eq(Sql.Two()))))).First(session);
+
+    internal static int? SqlArrayMappedElement(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayMap(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()), Sql.ArrayType(SqlTypes.Int32), value => value),
+            Sql.Two(), SqlTypes.NullableInt32)).First(session);
+
+    internal static int? RawArrayReplacement(Func<SqlArray<int>> readArray, Func<int> search, Func<int> replacement, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32),
+            Sql.ArrayReplace(replacement: replacement(), array: readArray(), type: Sql.ArrayType(SqlTypes.Int32), search: search()),
+            Sql.One(), SqlTypes.NullableInt32)).First(open());
+
+    internal static int? RawArrayIndex(Func<int> index, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()),
+            index(), SqlTypes.NullableInt32)).First(open());
+
+    internal static string? RawTextArray(Func<SqlArray<string?>> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayToString(Sql.ArrayType(SqlTypes.NullableText), read(), Sql.Literal("|"))).First(open());
+
+    internal static int? RawMappedArray(Func<SqlArray<int>> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayMap(Sql.ArrayType(SqlTypes.Int32),
+            read(), Sql.ArrayType(SqlTypes.Int32), v => v), Sql.Two(), SqlTypes.NullableInt32)).First(open());
+
+    internal static int? RawSplitArray(Func<string> marker, Func<OrmSession> open) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.NullableText),
+            Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), "red,green", ",", marker()))).First(open());
+
+    internal static int? RawSequence(Func<int, int> value, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(values: new int[] { value(1), value(2) }, type: Sql.ArrayType(SqlTypes.Int32)),
+            Sql.Two(), SqlTypes.NullableInt32)).First(open());
+
+    internal static int? NonNullSequence(Func<int, string?> value, Func<OrmSession> open) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Text),
+            Sql.Array(Sql.ArrayType(SqlTypes.Text), new string[] { value(1)!, value(2)! }))).First(open());
+
+    internal static int? RawEmptySequence(OrmSession session) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), new int[0]))).First(session);
+
+    internal static int? RawVectorFill(Func<int, int> value, Func<OrmSession> open) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayFill(bounds: new[] { value(0) },
+            value: value(7), dimensions: new[] { value(2) }, type: Sql.ArrayType(SqlTypes.Int32)), Sql.Zero(), SqlTypes.NullableInt32)).First(open());
+
+    internal static int? FieldVectorFill(OrmSession session) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayFill(Sql.ArrayType(SqlTypes.Int32), Sql.One(), [3]))).First(session);
+
+    internal static string? SplitMarker(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.NullableText),
+            Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), Sql.Literal("a|_"), "|", "_"),
+            Sql.Two(), SqlTypes.NullableText)).First(session);
+
+    internal static string? SplitWithoutMarker(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.NullableText),
+            Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), Sql.Literal("a|_"), "|"),
+            Sql.Two(), SqlTypes.NullableText)).First(session);
+#endif
+
+    internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>
+        Korda.Orm.Compilation.CompiledSqlReplay.Limit(Sql.Select(Sql.One()), in count).FirstOrDefault(open());
+
+    internal static int FrozenOffset(in CapturedParameter<int> count, Func<OrmSession> open) =>
+        Korda.Orm.Compilation.CompiledSqlReplay.Offset(Sql.Select(Sql.One()), in count).FirstOrDefault(open());
+
+    internal static int BoundLimitInt32(int input, Func<OrmSession> open)
+    {
+        var slot = Sql.Param("page", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)).Limit(slot), SqliteProfile.Create())
+            .Bind(ParameterValues.Empty.With(slot, input)).FirstOrDefault(open());
+    }
+
+    internal static long BoundLimitInt64(long input, Func<OrmSession> open)
+    {
+        var slot = Sql.Param("page", SqlTypes.Int64);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)).Limit(slot), SqliteProfile.Create())
+            .Bind(ParameterValues.Empty.With(slot, input)).FirstOrDefault(open());
+    }
+
+    internal static int BoundOffsetInt32(int input, Func<OrmSession> open)
+    {
+        var slot = Sql.Param("page", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)).Offset(slot), SqliteProfile.Create())
+            .Bind(ParameterValues.Empty.With(slot, input)).FirstOrDefault(open());
+    }
+
+    internal static long BoundOffsetInt64(long input, Func<OrmSession> open)
+    {
+        var slot = Sql.Param("page", SqlTypes.Int64);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)).Offset(slot), SqliteProfile.Create())
+            .Bind(ParameterValues.Empty.With(slot, input)).FirstOrDefault(open());
+    }
+
+    internal static int RankedSeek(Func<int> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).OrderBy(Sql.Value(read()).SortAsc(3, 5, 3).NullsFirst())
+            .SeekAfter(Sql.Literal((int?)1)).FirstOrDefault(open());
+
+    internal static int NamedRankSeek(Func<int> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).OrderBy(Sql.Value(read()).SortReference(
+            new KeyValuePair<int,string>[] { new(3, "b"), new(5, "a") }, SqlTypes.Text).NullsFirst())
+            .SeekAfter(Sql.Literal<string>("a")).FirstOrDefault(open());
+
+    internal static int ErasedBefore(Func<int> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.Literal(1)).OrderBy(key1: Sql.Literal(1)).SeekValues(true, read()).FirstOrDefault(open());
+
+    internal static int ErasedAfter(Func<int> read, Func<OrmSession> open) =>
+        SeekOperations.SeekValues(values: new object?[] { read() }, before: false,
+            query: Sql.Select(Sql.Literal(1)).OrderBy(key1: Sql.Literal(1))).FirstOrDefault(open());
+
+    internal static int ConvertedPage(Func<string,long> read, Func<OrmSession> open) =>
+        QueryOrderModel.Limit(count: read("limit"), query: Sql.Select(Sql.One()), offset: checked((int)read("offset"))).FirstOrDefault(open());
+
+    internal static int FieldPage(Func<string,long> read, Func<OrmSession> open) =>
+        QueryOrderModel.Limit(Sql.Select(Sql.One()), Sql.Value(checked((int)read("offset"))), Sql.Value(read("limit"))).FirstOrDefault(open());
+
     internal static int CountPage32(Func<string,int> read, Func<OrmSession> open) =>
         QueryOperations.Offset(query: QueryOperations.Limit(count: read("limit"), query: Sql.Select(Sql.Value(read("item")))),
             count: read("offset")).FirstOrDefault(open());

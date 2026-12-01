@@ -22,15 +22,39 @@ internal static partial class ExplicitBindingProof
 
         ExplicitScalarBinding? Find()
         {
+            if (ScalarTerminal.TryResolve(terminal, model.Compilation, out var combinedEndpoint) &&
+                combinedEndpoint.ValueType is { } combinedResult && Receiver(terminal, out var combined) &&
+                Match(combined, "execution.render-and-bind", out var combinedMethod) && Positional(terminal) &&
+                combined.Arguments is [{ Value: IInvocationOperation mixedQuery }, { Value: IInvocationOperation selected }, { }] &&
+                Positional(combined) && ProviderProfileFactory.IsTrusted(selected) &&
+                mixedQuery.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.mixed"))
+                return ExplicitWindowProof.Read(terminal, combined, combined, mixedQuery, selected, combinedMethod!, combinedMethod!, combinedResult, model, matcher, token);
             if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var endpoint) ||
                 endpoint.ValueType is not { } valueType ||
                 !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
                 !Receiver(bind, out var render) || !Match(render, "execution.render", out var renderMethod) ||
                 render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile },
                     { ArgumentKind: ArgumentKind.DefaultValue }] ||
-                !ProviderProfileFactory.IsTrusted(profile) || !Match(query, "select.projection", out var selectMethod) ||
-                query.Arguments is not [{ Value: IInvocationOperation field }] || !Positional(render) || !Positional(query) ||
+                !ProviderProfileFactory.IsTrusted(profile) || !Positional(render) || !Positional(query) ||
                 !Positional(terminal) || !Positional(bind)) return null;
+            var completeQuery = query;
+            MethodBinding? page = null;
+            ILocalReferenceOperation? pageHandle = null;
+            if (query.TargetMethod.ContainingType.Name == nameof(FetchOperations) &&
+                query.TargetMethod.Name is nameof(FetchOperations.Limit) or nameof(FetchOperations.Offset))
+            {
+                if (query.Arguments is not [{ Value: IInvocationOperation select }, { Value: ILocalReferenceOperation count }] ||
+                    !Match(query, query.TargetMethod.Name == nameof(FetchOperations.Limit) ? "query.limit" : "query.offset", out page) ||
+                    count.Type is not INamedTypeSymbol { Name: "Param", TypeArguments: [var number] } ||
+                    number.SpecialType is not (SpecialType.System_Int32 or SpecialType.System_Int64)) return null;
+                pageHandle = count;
+                query = select;
+            }
+            if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
+                query.Arguments is not [{ Value: IInvocationOperation field }]) return null;
+
+            if (page is null && query.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.parameter"))
+                return ExplicitWindowProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, valueType, model, matcher, token);
 
             var recipes = ImmutableArray.CreateBuilder<string>();
             var handles = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();
@@ -68,10 +92,16 @@ internal static partial class ExplicitBindingProof
                 variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                 handle.Local.RefKind != RefKind.None || HasWrite(block, handle.Local, model, token)) return null;
             recipes.Add(selectMethod!.ReplayRecipeId!);
+            if (page is not null)
+            {
+                if (declaration is not null || !SymbolEqualityComparer.Default.Equals(handle.Local, pageHandle!.Local)) return null;
+                handles.Add(pageHandle);
+                recipes.Add(page.ReplayRecipeId!);
+            }
             recipes.Add(renderMethod!.ReplayRecipeId!);
             recipes.Add(bindMethod!.ReplayRecipeId!);
-            return new(render, bind, query, handles.ToImmutable(), profile, bind.Arguments[1].Value,
-                bindMethod, valueType, recipes.ToImmutable()) { Declaration = declaration, Receiver = declaration is null ? null : field.Instance };
+            return new(render, bind, completeQuery, handles.ToImmutable(), profile, bind.Arguments[1].Value,
+                bindMethod, valueType, recipes.ToImmutable()) { Declaration = declaration, Receiver = declaration is null ? null : field.Instance, Page = page };
         }
 
         bool Match(IInvocationOperation call, string id, out MethodBinding? binding)
@@ -97,7 +127,7 @@ internal static partial class ExplicitBindingProof
         return true;
     }
 
-    private static bool HasWrite(BlockSyntax block, ILocalSymbol local, SemanticModel model, CancellationToken token)
+    internal static bool HasWrite(BlockSyntax block, ILocalSymbol local, SemanticModel model, CancellationToken token)
     {
         foreach (var id in block.DescendantNodes().OfType<IdentifierNameSyntax>())
         {

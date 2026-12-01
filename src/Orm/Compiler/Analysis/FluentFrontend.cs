@@ -102,7 +102,7 @@ internal static class FluentFrontend
             var binding = ExplicitBindingProof.Recognize(terminal, model, matcher, token, out var problem);
             if (problem != null) return Reject(site, problem.Origin, problem.Code, problem.Reason);
             return binding is null ? Reject(site, terminal, "ORMPC003", "The bound command and its single-use origin could not be proved.") :
-                Lower(rejected => ExplicitScalarCompiler.Compile(model, site, terminal, binding, profiles, rejected, token));
+                Lower(rejected => ExplicitScalarCompiler.Compile(model, site, terminal, binding, matcher, profiles, rejected, token));
         }
         bool ddlTerminal = StaticDdlCompiler.IsTerminal(terminal, endpoint.OperationId);
         bool declaredTerminal = DeclaredCommandCompiler.IsTerminal(terminal, endpoint.OperationId);
@@ -163,7 +163,19 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
-        if (StructuralQueryCompiler.IsStructural(select, projection!, matcher))
+        bool structuralQuery = StructuralQueryCompiler.IsStructural(select, projection!, matcher, out var arrayInputs);
+        if (arrayInputs.Length != 0)
+        {
+            if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The array query needs a proved scalar result.");
+            var inputs = ArrayInputPlanner.Prove(select, arrayInputs, matcher, model, out var problem);
+            if (inputs is null) return Reject(site, problem!.Origin, problem.Code, problem.Reason);
+            return Lower(rejected => ArrayInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                inputs, matcher, profiles, rejected, token), select);
+        }
+        if (structuralQuery)
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
