@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Runtime.Loader;
 using System.Text;
 using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
@@ -41,9 +42,9 @@ internal static class RetainedTableCases
             ("schema.GetTable(\"items\")!.GetComment()","retained"), ("schema.GetTable(Sql.Name(\"tenant\", \"items\"))!.GetName()","items"),
             ("schema.GetTable(\"absent\") is null",true), ("schema.GetPrimaryKeys().Length",1),
             ("schema.GetPrimaryKeys(\"pk\").Length",1), ("schema.GetPrimaryKeys(Sql.Name(\"other\",\"pk\")).Length",0),
-            ("schema.GetUniqueKeys().Length",1), ("schema.GetUniqueKeys(\"other\").Length",0),
+            ("schema.GetUniqueKeys().Length",2), ("schema.GetUniqueKeys(\"other\").Length",0),
             ("schema.GetUniqueKeys(Sql.Name(\"uk\")).Length",1), ("schema.PrimaryKeyStream().Count()",1),
-            ("schema.UniqueKeyStream().Count()",1), ("info.GetKeys().Length",2), ("info.GetUniqueKeys().Length",1),
+            ("schema.UniqueKeyStream().Count()",2), ("info.GetKeys().Length",2), ("info.GetUniqueKeys().Length",1),
             ("Sql.TableRow(table,Sql.SelectDynamic(id,tag).Projection).Describe(identity:id).Identity is not null",true),
             ("info.GetPrimaryKey()!.IsPrimary()",true), ("info.GetUniqueKeys()[0].Nullable()",true),
             ("info.GetPrimaryKey()!.Nullable()",false), ("info.GetUniqueKeys()[0].Enforced()",false),
@@ -59,7 +60,8 @@ internal static class RetainedTableCases
             ("row.Describe(new[] { Sql.PrimaryKey(\"id\"), Sql.Unique(Sql.Name(\"tag\")) }).GetKeys().Length",2),
             ("row.Describe(new[] { Sql.PrimaryKey(Sql.Name(\"id\")), Sql.Unique(\"tag\") }).GetKeys().Length",2)
         ];
-        var methods = examples.Select((item,i) =>
+        var methods = examples.Select((item, i) =>
+            $"public static object Ordinary{i}() {{ {setup} return {item.Source}; }}\n" +
             $"object Q{i}(OrmSession s) {{ {setup} return Sql.Select(Sql.Literal({item.Source}{(item.Expected is string ? ",SqlTypes.Text" : "")})).Single(s); }}");
         const string controls = """
             object WrongOwner(OrmSession s) {
@@ -80,9 +82,14 @@ internal static class RetainedTableCases
         var source = "using System.Linq; using Korda.Orm; using Korda.Orm.Execution; class Metadata {" + string.Join("\n", methods) + controls + "}";
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: "RetainedTable.cs");
-        var compilation = basis.AddSyntaxTrees(tree);
+        var compilation = basis.AddSyntaxTrees(tree).WithAssemblyName("RetainedTableMetadataOracle");
         if (compilation.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error) is { } error)
             throw new InvalidOperationException(error.ToString());
+        using var original = new MemoryStream();
+        var emitted = compilation.Emit(original);
+        if (!emitted.Success) throw new InvalidOperationException(string.Join("\n", emitted.Diagnostics));
+        original.Position = 0;
+        var ordinary = AssemblyLoadContext.Default.LoadFromStream(original).GetType("Metadata")!;
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
@@ -93,6 +100,9 @@ internal static class RetainedTableCases
         for (int i = 0; i < examples.Length; i++)
         {
             var plan = sites[i].Plan ?? throw new InvalidOperationException(examples[i].Source + ": " + sites[i].Diagnostic?.Code + " " + sites[i].Diagnostic?.Message);
+            var runtime = ordinary.GetMethod("Ordinary" + i)!.Invoke(null, null);
+            if (!Equals(runtime, examples[i].Expected))
+                throw new InvalidOperationException(examples[i].Source + " returned " + runtime + " in the ordinary DSL.");
             foreach (var profile in profiles)
             {
                 var expected = examples[i].Expected switch
