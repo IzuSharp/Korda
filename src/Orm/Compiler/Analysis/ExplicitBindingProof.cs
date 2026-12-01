@@ -1,0 +1,98 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Analysis;
+
+// A direct Render(...).Bind(...).First(...) has one origin and one consumer. An
+// intermediate local, alias, member access, or unknown constructor cannot enter this proof.
+internal static class ExplicitBindingProof
+{
+    internal static ExplicitScalarBinding? Recognize(IInvocationOperation terminal, SemanticModel model, KnownMethodMatcher matcher,
+        CancellationToken token, out ScalarProblem? problem)
+    {
+        ScalarProblem? missing = null;
+        var binding = Find();
+        problem = binding is null ? missing : null;
+        return binding;
+
+        ExplicitScalarBinding? Find()
+        {
+            if (terminal.Type?.SpecialType != SpecialType.System_Int32 ||
+                !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
+                !Receiver(bind, out var render) || !Match(render, "execution.render", out var renderMethod) ||
+                render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile },
+                    { ArgumentKind: ArgumentKind.DefaultValue }] ||
+                !ProviderProfileFactory.IsTrusted(profile) || !Match(query, "select.projection", out var selectMethod) ||
+                query.Arguments is not [{ Value: IInvocationOperation field }] || !Positional(render) || !Positional(query) ||
+                !Positional(terminal) || !Positional(bind)) return null;
+
+            var recipes = ImmutableArray.CreateBuilder<string>();
+            var handles = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();
+            IInvocationOperation[] operands;
+            if (Match(field, "scalar.bitXor", out var xor) &&
+                field.Arguments is [{ Value: IInvocationOperation left }, { Value: IInvocationOperation right }] && Positional(field))
+                operands = [left, right];
+            else operands = [field];
+            foreach (var operand in operands)
+            {
+                if (!Match(operand, "atom.a02.value", out var value) || value!.EvaluationRecipeId != "parameter.reference" ||
+                    operand.Arguments is not [{ Value: ILocalReferenceOperation local }] || !Positional(operand) ||
+                    handles.Count > 0 && !SymbolEqualityComparer.Default.Equals(handles[0].Local, local.Local)) return null;
+                handles.Add(local);
+                recipes.Add(value.ReplayRecipeId!);
+            }
+            if (operands.Length == 2) recipes.Add(xor!.ReplayRecipeId!);
+
+            var handle = handles[0];
+            if (handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
+                variable.Initializer?.Value is not { } initializer || model.GetOperation(initializer, token) is not IInvocationOperation factory ||
+                !Match(factory, "atom.a02.param", out _) || factory.Arguments is not [{ Value.ConstantValue.Value: string },
+                    { Value: var type }] || !ScalarExpressionPlanner.KnownDescriptor(model, type, "Int32") ||
+                variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
+                handle.Local.RefKind != RefKind.None || HasWrite(block, handle.Local, model, token)) return null;
+            recipes.Add(selectMethod!.ReplayRecipeId!);
+            recipes.Add(renderMethod!.ReplayRecipeId!);
+            recipes.Add(bindMethod!.ReplayRecipeId!);
+            return new(render, bind, query, handles.ToImmutable(), profile, bind.Arguments[1].Value,
+                bindMethod, recipes.ToImmutable());
+        }
+
+        bool Match(IInvocationOperation call, string id, out MethodBinding? binding)
+        {
+            var match = matcher.Match(call.TargetMethod);
+            binding = match.Binding;
+            if (match.Diagnostic is { } code && call.TargetMethod.ContainingAssembly.Name is ("Korda.Orm.Language" or "Korda.Orm.Rendering"))
+                missing ??= new(call, code, "The explicit binding region needs one exact catalogue binding.");
+            return binding?.OperationId == id;
+        }
+    }
+
+    private static bool Positional(IInvocationOperation call) => call.Syntax is InvocationExpressionSyntax invocation &&
+        invocation.ArgumentList.Arguments.All(a => a.NameColon is null);
+
+    private static bool Receiver(IInvocationOperation call, out IInvocationOperation receiver)
+    {
+        receiver = null!;
+        if (call.Arguments is not [{ Value: IInvocationOperation inner }, _] ||
+            call.Syntax is not InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax member } ||
+            member.Expression != inner.Syntax) return false;
+        receiver = inner;
+        return true;
+    }
+
+    private static bool HasWrite(BlockSyntax block, ILocalSymbol local, SemanticModel model, CancellationToken token)
+    {
+        foreach (var id in block.DescendantNodes().OfType<IdentifierNameSyntax>())
+        {
+            if (id.Identifier.ValueText != local.Name || !SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(id, token).Symbol, local)) continue;
+            if (id.Ancestors().Any(node => node is AssignmentExpressionSyntax assignment && assignment.Left.Span.Contains(id.Span) ||
+                node is RefExpressionSyntax || node is ArgumentSyntax argument && argument.RefKindKeyword.RawKind != 0))
+                return true;
+        }
+        return false;
+    }
+}

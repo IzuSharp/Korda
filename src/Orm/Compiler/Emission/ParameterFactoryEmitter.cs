@@ -6,7 +6,8 @@ namespace Korda.Orm.Compiler.Emission;
 
 internal static class ParameterFactoryEmitter
 {
-    internal static string Write(int index, RenderedPlan plan, BoundaryLayout layout, System.Collections.Immutable.ImmutableArray<CaptureSlot> captures)
+    internal static string Write(int index, RenderedPlan plan, BoundaryLayout layout, System.Collections.Immutable.ImmutableArray<CaptureSlot> captures,
+        System.Collections.Immutable.ImmutableArray<ExplicitParameterInput> explicitInputs = default)
     {
         string exec = "global::Korda.Orm.Execution.";
         string name = "Factory" + index;
@@ -19,8 +20,14 @@ internal static class ParameterFactoryEmitter
         foreach (var occurrence in plan.Parameters)
         {
             var token = layout.OccurrenceTokenMap[occurrence.Ordinal];
-            if (token.SourceKind != TokenSourceKind.CaptureSlot ||
-                (uint)token.SourceId >= (uint)captures.Length || occurrence.Type != captures[token.SourceId].Descriptor || token.LogicalSlot != token.SourceId ||
+            var descriptor = token.SourceKind switch
+            {
+                TokenSourceKind.CaptureSlot when (uint)token.SourceId < (uint)captures.Length => captures[token.SourceId].Descriptor,
+                TokenSourceKind.ExplicitParameterInput when !explicitInputs.IsDefault && (uint)token.SourceId < (uint)explicitInputs.Length =>
+                    explicitInputs[token.SourceId].Descriptor,
+                _ => null
+            };
+            if (descriptor != occurrence.Type || token.LogicalSlot != token.SourceId ||
                 occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != 0 || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
                 throw RewriteVerifier.Invalid("The physical parameter does not identify the typed capture.");
             string keyword = ScalarValueType.Of(occurrence.Type).Keyword;
