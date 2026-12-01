@@ -95,7 +95,7 @@ internal static class FixedRowComparison
             "row.compare" => method.Parameters.Length == (method.Name == "Compare" ? 3 : 2) &&
                 (IsVariableRow(method.Parameters[^1].Type) || FieldSequence(method.Parameters[^1].Type) is not null || ObjectSequence(method.Parameters[^1].Type)),
             "row.range" => method.Parameters.Length is 2 or 3 && (IsVariableRow(method.Parameters[^1].Type) ||
-                FieldSequence(method.Parameters[^1].Type) is not null),
+                FieldSequence(method.Parameters[^1].Type) is not null || ObjectSequence(method.Parameters[^1].Type)),
             _ => false
         };
     }
