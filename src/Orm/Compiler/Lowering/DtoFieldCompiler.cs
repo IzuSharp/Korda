@@ -29,7 +29,12 @@ internal sealed partial class ScalarFieldCompiler
                 bool row = source.Binding.OperationId is "nested.row" or "row.static-mapping";
                 descriptor = SqlTypeDescriptor.FromMetadata(new(row ? "nested.row" : "nested.collection"), ClrIdentityBuilder.FromSymbol(carrier, compilation),
                     SqlNullability.NonNull, new());
-                if (NestedQueryProof.Collection(source.Invocation.TargetMethod))
+                if (source.ConstantValue is RetainedTableBag tableBag)
+                {
+                    field = SqlSemanticBuilder.NestedCollection(tableBag.Query.Node, member.Member.Nested.ElementIdentity, null);
+                    if (tableBag.Alias is { } retainedAlias) field = SqlSemanticBuilder.Alias(field, retainedAlias);
+                }
+                else if (NestedQueryProof.Collection(source.Invocation.TargetMethod))
                 {
                     var query = Subquery(source.Operands[0]);
                     try

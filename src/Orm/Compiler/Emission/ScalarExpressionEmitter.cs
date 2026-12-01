@@ -44,7 +44,9 @@ internal sealed partial class ScalarExpressionEmitter
     {
         var emitter = new ScalarExpressionEmitter(site, owner);
         Group result;
-        if (site.DtoProjection is { IsFlat: true } dto)
+        if (site.DtoProjection is { OutputFields.Length: 1 } retained && root.Operands is [{ Operands: [{ Operands: [{ ConstantValue: RetainedTableBag bag }] }] }])
+            result = emitter.EmitRetainedTableBag(retained, root, bag);
+        else if (site.DtoProjection is { IsFlat: true } dto)
             result = emitter.EmitProjection(dto, root);
         else
         {

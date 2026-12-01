@@ -110,6 +110,15 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(call, "ORMPC008", SqlSemanticBuilder.TypeMismatch("RangeContains").Message);
             return Composite(call, binding, null, 3, false, parentGroup, rangeDeclaration: declaration);
         }
+        if (id == "nested.multiset" && NameInspectionLiteral.TableCollection(call.TargetMethod))
+        {
+            if (dto?.OutputFields is not [{ Field: var member }] || member.Syntax != call.Syntax)
+                return Reject(call, "ORMPC003", "A retained table collection requires its mapped source projection.");
+            if (NameInspectionLiteral.ReadTableBag(call, matcher, out var diagnostic) is not { } bag)
+                return Reject(call, diagnostic, "The nested collection needs a closed, unchanged table row declaration.");
+            Steps.Add(new(Steps.Count, EvaluationStepKind.SchemaBarrier, bag.Source.Syntax.Span, [], bag.Source.Type!));
+            return new(binding, call, bag, null, [], []);
+        }
         if (id == "select.projection" && call.TargetMethod.Name == nameof(Sql.SelectDynamic) &&
             call.TargetMethod.Parameters is [var dynamicFields] && FixedRowComparison.FieldSequence(dynamicFields.Type) is not null)
             return Composite(call, binding, null, 1, false, parentGroup);

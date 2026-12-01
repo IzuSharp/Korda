@@ -50,7 +50,7 @@ def verify(root, config, version, env, run):
     overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
     assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
     nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.collect", "nested.multiset", "nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
-    assert len(nested) == 16 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
+    assert len(nested) == 21 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
     raw_pages = [s for s in sites if {"query.limit", "query.offset"} <= set(s["bindingIds"]) and "set.unionall" not in s["bindingIds"]]
     assert len(raw_pages) == 2
     page_metadata = [s for s in sites if "query.fetch-ties.get-limit-with-ties" in s["bindingIds"]]

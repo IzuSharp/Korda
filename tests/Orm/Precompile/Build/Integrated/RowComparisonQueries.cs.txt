@@ -131,6 +131,41 @@ internal static class CompiledRows
     internal static string SortSpelling(OrmSession session) => Sql.Select(Sql.Literal(
         Sql.Literal(3).Order(SortDirection.Descending).Term.GetSortOrder().ToKeyword().Text, SqlTypes.Text)).Single(session);
 
+    internal static ScalarList TableBag(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+        return Sql.Select(Sql.Project<ScalarList>(Sql.Multiset(row).As("Items"))).Single(session);
+    }
+
+    internal static AggregatedSample TableMemberBag(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32), table.Column("label", SqlTypes.Text)).Projection);
+        return Sql.Select(Sql.Project<AggregatedSample>(row.AsMultiset().As("Items"))).Single(session);
+    }
+
+    internal static ScalarList TableStringBag(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+        return Sql.Select(Sql.Project<ScalarList>(row.AsMultiset("source").As("Items"))).Single(session);
+    }
+
+    internal static AggregatedSample TableIdentifierBag(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32), table.Column("label", SqlTypes.Text)).Projection);
+        return Sql.Select(Sql.Project<AggregatedSample>(row.AsMultiset(Sql.Name("source name")).As("Items"))).Single(session);
+    }
+
+    internal static ScalarList TableFieldBag(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_row_bag_data"));
+        var row = Sql.TableRow(table, Sql.Select(table.Column("id", SqlTypes.Int32)).Projection);
+        return Sql.Select(Sql.Project<ScalarList>(row.AsMultiset(Sql.Literal(1).As("source_field")).As("Items"))).Single(session);
+    }
+
     internal static ScalarList RecoveredBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.Multiset(Sql.Multiset(Sql.Select(Sql.One()).Where(Sql.Value(number()).Eq(19)))
             .GetMultisetSource().AsQuery(Sql.Project<int>(Sql.One()))).As("Items"))).Single(open());
