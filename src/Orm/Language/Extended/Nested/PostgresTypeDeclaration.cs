@@ -49,7 +49,7 @@ public sealed class PostgresTypeDeclaration<T>
         return WithCodec(ExpressionOperand.Parameter(value));
     }
 
-    private Field<T> WithCodec(Field<T> parameter) =>
+    internal Field<T> WithCodec(Field<T> parameter) =>
         new(Type, ((ParameterNode)parameter.Node) with { ConversionId = CodecId }, parameter.Captured);
 }
 

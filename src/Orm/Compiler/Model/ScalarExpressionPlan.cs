@@ -12,7 +12,14 @@ internal sealed record RawOperandCapture(int ParameterOrdinal, int CaptureOrdina
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
+    internal PostgresDeclarationRecipe? Declaration { get; init; }
     internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where";
+
+    internal void RequireDeclarations(SqlProfile profile)
+    {
+        Declaration?.RequireProfile(profile);
+        foreach (var operand in Operands) operand.RequireDeclarations(profile);
+    }
 
     internal IEnumerable<string> ReplayRecipes()
     {

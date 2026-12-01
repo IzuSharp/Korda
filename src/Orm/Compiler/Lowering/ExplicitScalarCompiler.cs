@@ -21,7 +21,7 @@ internal static class ExplicitScalarCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
         var slot = new SlotId(1);
-        var parameter = SqlSemanticBuilder.Parameter(slot, descriptor) with { DeclaredName = "explicit" };
+        var parameter = SqlSemanticBuilder.Parameter(slot, descriptor) with { DeclaredName = "explicit", ConversionId = source.Declaration?.CodecId };
         SqlNode expression = source.Handles.Length == 2
             ? SqlSemanticBuilder.ScalarFunction(FunctionId.BitXor, [parameter, parameter], [descriptor, descriptor], descriptor)
             : parameter;
@@ -30,6 +30,10 @@ internal static class ExplicitScalarCompiler
         var node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
         switch (source.ValueType.Member)
         {
+            case nameof(AdvancedTypeCatalog.Cidr): Render(AdvancedTypeCatalog.Cidr.Type); break;
+            case nameof(AdvancedTypeCatalog.Inet): Render(AdvancedTypeCatalog.Inet.Type); break;
+            case nameof(AdvancedTypeCatalog.Int4Range): Render(AdvancedTypeCatalog.Int4Range.Type); break;
+            case nameof(AdvancedTypeCatalog.Int8Range): Render(AdvancedTypeCatalog.Int8Range.Type); break;
             case nameof(SqlTypes.Int8): Render(SqlTypes.Int8); break;
             case nameof(SqlTypes.NullableInt8): Render(SqlTypes.NullableInt8); break;
             case nameof(SqlTypes.UInt8): Render(SqlTypes.UInt8); break;
@@ -58,7 +62,8 @@ internal static class ExplicitScalarCompiler
             steps.Add(new(index, kind, operation.Syntax.Span, [.. dependencies], operation.Type));
             return index;
         }
-        var handleSteps = source.Handles.Select(h => Step(EvaluationStepKind.Value, h)).ToArray();
+        int[] receiverSteps = source.Receiver is { } receiver ? [Step(EvaluationStepKind.Value, receiver)] : [];
+        var handleSteps = source.Handles.Select(h => Step(EvaluationStepKind.Value, h, receiverSteps)).ToArray();
         int profileStep = Step(EvaluationStepKind.Value, source.Profile);
         int renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. handleSteps, profileStep]);
         int valuesStep = Step(EvaluationStepKind.Value, source.Values, renderStep);
@@ -84,7 +89,7 @@ internal static class ExplicitScalarCompiler
             // and declared layout above are built independently of this typed result carrier.
             var field = new Field<T>(type, expression, ParameterValues.Empty);
             var query = new Query<T>(new Projection<T>(shape, [field]), node, ParameterValues.Empty);
-            foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => SqlRenderer.Render(query, p), rejected, token, knownSource: "render"))
+            foreach (var (profile, template) in ProfileLowering.Render(profiles, known, p => { source.Declaration?.RequireProfile(p); return SqlRenderer.Render(query, p); }, rejected, token, knownSource: "render"))
             {
                 if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != slot || p.Type != descriptor || p.ElementIndex != -1))
                     throw new InvalidOperationException("Unexpected explicit scalar occurrence.");

@@ -22,8 +22,12 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
-        var (root, shape) = (dto?.ColumnType ?? ScalarValueType.Find(rowType))?.Member switch
+        var (root, shape) = (dto?.ColumnType ?? ScalarValueType.Find(rowType) ?? PostgresDeclarationRecipe.Result(rowType, model.Compilation))?.Member switch
         {
+            nameof(AdvancedTypeCatalog.Cidr) => Render<System.Net.IPNetwork>(e => fields.Declared(e, AdvancedTypeCatalog.Cidr)),
+            nameof(AdvancedTypeCatalog.Inet) => Render<SqlInet>(e => fields.Declared(e, AdvancedTypeCatalog.Inet)),
+            nameof(AdvancedTypeCatalog.Int4Range) => Render<SqlRange<int>>(e => fields.Declared(e, AdvancedTypeCatalog.Int4Range)),
+            nameof(AdvancedTypeCatalog.Int8Range) => Render<SqlRange<long>>(e => fields.Declared(e, AdvancedTypeCatalog.Int8Range)),
             nameof(SqlTypes.Int8) => Render<sbyte>(e => fields.Leaf(e, SqlTypes.Int8)),
             nameof(SqlTypes.NullableInt8) => Render<sbyte?>(e => fields.Leaf(e, SqlTypes.NullableInt8)),
             nameof(SqlTypes.UInt8) => Render<byte>(e => fields.Leaf(e, SqlTypes.UInt8)),
@@ -81,7 +85,7 @@ internal static class TemplateCompiler
             }
             var known = SessionProfileFacts.ExactProfile(terminal, model, token);
             foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
-                p => SqlRenderer.Compile(part, p, null), rejected, token))
+                p => { expression.RequireDeclarations(p); return SqlRenderer.Compile(part, p, null); }, rejected, token))
                 Record(profile, new(template.Id, template.Sql, profile.Profile, template.Parameters, template.Lists,
                     template.Result) { AppliedRuleIds = template.AppliedRules });
             return (part.StatementNode, part.DeclaredResult!);

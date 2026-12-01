@@ -52,8 +52,9 @@ internal sealed class MethodBindingCatalog
                     roles.Length != signature.RefKinds.Length || signature.RefKinds.Any(k => k is not ("none" or "out" or "in" or "ref" or "ref-readonly")))
                     throw CatalogValidator.Invalid($"Duplicate or invalid binding '{signature.DocumentationId}'.");
                 var replay = row.GetProperty("ReplayRecipeId").ValueKind == JsonValueKind.Null ? null : Get("ReplayRecipeId");
-                if (!contextual && ReturningBinding.IsFixed(signature)) throw CatalogValidator.Invalid("Fixed RETURNING requires its receiver table.");
-                var receivers = contextual ? ReturningBinding.Read(row, signature) : [];
+                bool declaredValue = PostgresValueBinding.IsValue(signature);
+                if (!contextual && (declaredValue || ReturningBinding.IsFixed(signature))) throw CatalogValidator.Invalid("The signature requires its receiver table.");
+                var receivers = !contextual ? [] : declaredValue ? PostgresValueBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
                 entries.Add((new(contextual ? null : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
                     CatalogValidator.EnumValue<ReceiverRole>(row.GetProperty("ReceiverRole")), roles, Get("SemanticRecipeId"),
                     Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, contextual ? null : Get("AvailabilityId")) { ReceiverOperations = receivers }, signature));

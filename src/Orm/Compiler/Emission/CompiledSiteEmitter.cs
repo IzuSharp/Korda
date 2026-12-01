@@ -132,7 +132,7 @@ internal static class CompiledSiteEmitter
             return false;
         }
         string resultType = plan.ResultShape is { Columns.Length: > 1 } ? terminal!.RowType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) :
-            plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarValueType.Find(terminal!.RowType)!.Keyword);
+            plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : terminal!.ValueType!.Keyword);
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)

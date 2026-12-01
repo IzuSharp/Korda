@@ -4,6 +4,8 @@ using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Korda.Orm.Compiler.Analysis;
 
@@ -60,6 +62,26 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (field is null || call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
             !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
+        if (binding.ReceiverRole == ReceiverRole.Descriptor && !binding.ReceiverOperations.IsEmpty)
+        {
+            var declaration = PostgresDeclarationRecipe.FromReceiver(call.Instance, model.Compilation);
+            if (declaration is null || binding.EvaluationRecipeId != "postgres.declaration.capture" ||
+                call.Arguments is not [{ Parameter: { RefKind: RefKind.None } parameter } argument] ||
+                !SymbolEqualityComparer.Default.Equals(parameter.Type, carrier) ||
+                call.Instance?.Syntax is not ExpressionSyntax receiver ||
+                !binding.ReceiverOperations.Contains(new(declaration.Member, declaration.OperationId, declaration.AvailabilityId)))
+                return Reject(call, "ORMPC012", "The PostgreSQL value requires a proved closed declaration and capture policy.");
+            var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+            int receiverStep = Steps.Count;
+            Steps.Add(new(receiverStep, EvaluationStepKind.Value, receiver.Span, [], call.Instance.Type));
+            var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+            inputs.Add(new(0, receiverStep, EvaluationInputKind.Barrier, call.Instance.Type!, call.Instance,
+                receiver.Span, model.GetConversion(receiver, token), -1, null, null, null));
+            var valueInput = Input(argument, operation, 0, EvaluationInputKind.RawValue, [receiverStep], null);
+            inputs.Add(valueInput with { InputIndex = 1 });
+            int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, declaration.ValueType.Descriptor).Single().CaptureOrdinal;
+            return new ScalarExpressionPlan(binding, call, null, captured, [], []) { Declaration = declaration };
+        }
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
         if (ScalarFunctionRecipes.TryGet(binding, out var function) && ScalarFunctions.Signature(function) is { } signature)

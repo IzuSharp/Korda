@@ -27,7 +27,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.Declaration is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -145,7 +145,8 @@ internal sealed class ScalarExpressionEmitter
         int number = nextGroup++;
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
-        if (method.IsExtensionMethod && syntax.ArgumentList.Arguments.Count + 1 == method.Parameters.Length &&
+        var declaration = node.Declaration;
+        if ((declaration is not null || method.IsExtensionMethod && syntax.ArgumentList.Arguments.Count + 1 == method.Parameters.Length) &&
             syntax.Expression is MemberAccessExpressionSyntax access)
         {
             edits.Add(new(new TextSpan(access.Expression.SpanStart, 0), owner + "." + function + "("));
@@ -157,13 +158,24 @@ internal sealed class ScalarExpressionEmitter
         var children = node.Operands.Select(child => Emit(child, root: false)).ToArray();
         var sources = new SortedDictionary<int, string>();
         var parameters = new List<string>();
+        if (declaration is not null)
+        {
+            if (call.Instance is not Microsoft.CodeAnalysis.Operations.IPropertyReferenceOperation member ||
+                member.Property.Name != declaration.Member || member.Property.ContainingType.ToDisplayString() != "Korda.Orm.AdvancedTypeCatalog" ||
+                member.Property.ContainingAssembly.Name != "Korda.Orm.AdvancedTypes" ||
+                !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Inputs is
+                    [{ ParameterOrdinal: -1, Kind: EvaluationInputKind.Barrier } barrier, { Kind: EvaluationInputKind.RawValue }] &&
+                    barrier.SourceSpan == member.Syntax.Span))
+                throw RewriteVerifier.Invalid("The PostgreSQL value requires its original receiver at the capture boundary.");
+            parameters.Add(Orm + "PostgresTypeDeclaration<" + declaration.ValueType.Keyword + "> declaration");
+        }
         var replayOperands = new List<string>();
         int child = 0;
         for (int i = 0; i < method.Parameters.Length; i++)
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (ScalarValueType.Find(parameter.Type) is { } scalar)
+            if ((declaration?.ValueType ?? ScalarValueType.Find(parameter.Type)) is { } scalar)
             {
                 parameters.Add(scalar.Keyword + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
@@ -177,15 +189,17 @@ internal sealed class ScalarExpressionEmitter
                         slot.Descriptor == SqlTypes.NullableText.Descriptor;
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                     if (slot.CaptureGuard is not null ||
-                        slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar ||
+                        slot.ParameterOrdinal != i || (declaration is null ? ScalarValueType.Find(slot.ValueType) != scalar :
+                            !SymbolEqualityComparer.Default.Equals(slot.ValueType, parameter.Type)) ||
                         slot.Descriptor != expectedDescriptor || slot.Operation.SourceSpan != syntax.Span || slot.Ordinal != ordinal ||
                         !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Result.Slots.Any(s =>
                             s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
                         throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
-                    string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" :
+                    string descriptor = declaration is not null ? "declaration.Type" : method.Parameters.Any(p => p.Name == "type") ? "@type" :
                         inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
-                    replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
+                    var receiver = declaration is null ? "" : Orm + "AdvancedTypeCatalog." + declaration.Member + ", ";
+                    replayOperands.Add("global::" + Frozen + "(" + receiver + "in field.C" + ordinal + ")");
                 }
             }
             else if (child < children.Length)
@@ -203,7 +217,7 @@ internal sealed class ScalarExpressionEmitter
 
         string replay = node.Binding.OperationId switch
         {
-            "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
+            _ when (node.Binding.OperationId == "atom.a02.value" || declaration is not null) && recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredText(node.Binding, method) &&
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
                 Orm + "Sql.Literal<string>(" + (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",

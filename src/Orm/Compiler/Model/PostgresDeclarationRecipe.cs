@@ -1,0 +1,44 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Model;
+
+// Only a bound reference to a closed SDK declaration selects its capture and codec.
+internal sealed record PostgresDeclarationRecipe(string Member, string OperationId, string AvailabilityId,
+    string CodecId, ScalarValueType ValueType)
+{
+    internal static readonly PostgresDeclarationRecipe[] Closed =
+    [
+        Known(nameof(AdvancedTypeCatalog.Cidr), "cidr", AdvancedTypeCatalog.Cidr, "global::System.Net.IPNetwork"),
+        Known(nameof(AdvancedTypeCatalog.Inet), "inet", AdvancedTypeCatalog.Inet, "global::Korda.Orm.SqlInet"),
+        Known(nameof(AdvancedTypeCatalog.Int4Range), "range", AdvancedTypeCatalog.Int4Range, "global::Korda.Orm.SqlRange<int>"),
+        Known(nameof(AdvancedTypeCatalog.Int8Range), "range", AdvancedTypeCatalog.Int8Range, "global::Korda.Orm.SqlRange<long>")
+    ];
+
+    private static PostgresDeclarationRecipe Known<T>(string member, string family, PostgresTypeDeclaration<T> declaration, string keyword) =>
+        new(member, "pg-type." + family, string.Join('.', declaration.Name.Segments), declaration.CodecId,
+            new(SpecialType.None, keyword, member, declaration.Type.Descriptor));
+
+    internal void RequireProfile(SqlProfile profile)
+    {
+        var capabilities = profile.Rules?.DescribeCapabilities(profile) ??
+            throw new KordaOrmException("KORM-DIALECT-001", OperationId, "A declared PostgreSQL value requires installed dialect rules.") { Profile = profile };
+        var row = capabilities.Require(OperationId, profile.Family == DatabaseFamily.PostgreSql ? AvailabilityId : "default");
+        if (row.State is not (SqlCapabilityState.Native or SqlCapabilityState.Emulated) || !row.RequiredCodecIds.Contains(CodecId))
+            throw new KordaOrmException("KORM-DIALECT-001", row.ReasonId ?? OperationId, $"The profile cannot use declared codec {CodecId}.") { Profile = profile };
+    }
+
+    internal static PostgresDeclarationRecipe? FromReceiver(IOperation? receiver, Microsoft.CodeAnalysis.Compilation compilation) =>
+        receiver is IPropertyReferenceOperation { Instance: null, Property.IsStatic: true } member &&
+        member.Property.ContainingAssembly.Name == "Korda.Orm.AdvancedTypes" &&
+        SymbolEqualityComparer.Default.Equals(member.Property.ContainingType, compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog"))
+            ? Array.Find(Closed, recipe => recipe.Member == member.Property.Name) : null;
+
+    internal static ScalarValueType? Result(ITypeSymbol row, Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        var catalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");
+        if (catalog?.ContainingAssembly.Name != "Korda.Orm.AdvancedTypes") return null;
+        return Array.Find(Closed, recipe => catalog.GetMembers(recipe.Member) is [IPropertySymbol
+            { Type: INamedTypeSymbol { TypeArguments: [var carrier] } }] && SymbolEqualityComparer.Default.Equals(carrier, row))?.ValueType;
+    }
+}

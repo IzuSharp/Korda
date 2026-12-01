@@ -21,6 +21,13 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         return new(type, Captured(ordinal, type.Descriptor), ParameterValues.Empty);
     }
 
+    internal Field<T> Declared<T>(ScalarExpressionPlan expression, PostgresTypeDeclaration<T> declaration)
+    {
+        if (expression.Declaration?.CodecId != declaration.CodecId || expression.CaptureOrdinal is not int ordinal)
+            throw new InvalidOperationException("The scalar capture does not select the declared PostgreSQL type.");
+        return new(declaration.Type, Captured(ordinal, declaration.Type.Descriptor) with { ConversionId = declaration.CodecId }, ParameterValues.Empty);
+    }
+
     private ParameterNode Captured(int ordinal, SqlTypeDescriptor expected)
     {
         var descriptor = captures[ordinal].Descriptor;
