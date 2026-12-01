@@ -401,5 +401,24 @@
       "ReturnType": "Korda.Orm.DynamicRecord"
     },
     "Reason": "Validates the physical cell types and conversion identities of a captured record before generated C# reads the first cell. Returns the same record for capture."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "RequirePageCount",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "count",
+          "Type": "Korda.Orm.CapturedParameter`1<System.Int32>",
+          "RefKind": "in",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<System.Int32>"
+    },
+    "Reason": "Validates the frozen limit or offset at its original C# clause and returns the original parameter token for generated replay."
   }
 ]
