@@ -10,6 +10,28 @@ internal sealed partial class StructuralSqlOperand
     private bool TryCaptureComparison(IOperation source, out object? result)
     {
         result = null;
+        if (source is IInvocationOperation quantified && ReferenceEquals(quantified, CapturedCall) &&
+            matcher.Match(quantified.TargetMethod).Binding is { ResultRuleId: "comparison.captured-array" } arrayBinding)
+        {
+            var quantifiedMethod = quantified.TargetMethod;
+            var declaration = quantified.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+            var values = quantified.Arguments.Single(a => a.Parameter!.Ordinal == 1);
+            if (arrayBinding.ReplayRecipeId != arrayBinding.SemanticRecipeId ||
+                arrayBinding.ReplayRecipeId != $"Korda.Orm.Sql.{quantifiedMethod.Name}" ||
+                quantifiedMethod.Name is not (nameof(Sql.Any) or nameof(Sql.All)) ||
+                Read(declaration.Value, declaration.Parameter!.Type) is not SqlTypeDescriptor element ||
+                !IsWireElement(element) || values.Parameter!.Type is not IArrayTypeSymbol { Rank: 1 } array ||
+                declaration.Parameter.Type.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.SqlArray`1") is not { } carrier)
+                throw ComparisonFailure(quantified);
+            var type = StructuralArrayType.Create(element, quantified);
+            var arrayField = type.Parameter(true, 0);
+            CapturedSlots = [new(0, values, arrayField.TypeDescriptor, StructuralInputType.QuantifiedArray)
+                { SnapshotCarrier = carrier.Construct(array.ElementType) }];
+            IncludesStructuralQuery = true;
+            recipes.Add(arrayBinding.ReplayRecipeId);
+            result = type.Quantify(quantified, arrayField);
+            return true;
+        }
         if (source is not IInvocationOperation call || !ReferenceEquals(call, CapturedCall) ||
             matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "comparison.captured", ReplayRecipeId: { } recipe } binding)
             return false;

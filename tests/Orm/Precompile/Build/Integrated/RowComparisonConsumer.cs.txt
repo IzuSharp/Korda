@@ -333,6 +333,49 @@ internal static class RowComparisonConsumer
             int secondMember = original ? OriginalRows.ScalarOrderedListField(session) : CompiledRows.ScalarOrderedListField(session);
             int columns = original ? OriginalRows.ScalarExistenceColumns(session) : CompiledRows.ScalarExistenceColumns(session);
             if (secondMember != 1 || columns != 2) throw new Exception("Predicate replacement lost projection degree or input order.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            bool arrayStorage = db.GetType().Namespace == "Npgsql";
+            var quantifiedTrace = new List<int>();
+            foreach (int?[] values in new int?[][] { [2, null], [1, null], [] })
+            {
+                bool? expected = values.Length == 0 ? false : values[0] == 1 ? true : null;
+                int?[] Input() { quantifiedTrace.Add(1); return values; }
+                OrmSession OpenQuantified()
+                {
+                    quantifiedTrace.Add(2);
+                    if (values.Length != 0) values[0] = 7;
+                    return session;
+                }
+                quantifiedTrace.Clear();
+                try
+                {
+                    bool? result = original ? OriginalRows.CapturedArrayAny(Input, OpenQuantified) : CompiledRows.CapturedArrayAny(Input, OpenQuantified);
+                    if (!arrayStorage || result != expected) throw new Exception("ANY lost its array snapshot, empty result or SQL NULL.");
+                }
+                catch (KordaOrmException error) when (!arrayStorage && error.Code == "KORM-DIALECT-001" && error.Operation == "comparison.quantified-array.storage") { }
+                if (!quantifiedTrace.SequenceEqual([1, 2])) throw new Exception("ANY must snapshot its single array before opening the session.");
+            }
+            quantifiedTrace.Clear();
+            long Item(int index) { quantifiedTrace.Add(index); return index; }
+            OrmSession OpenAll() { quantifiedTrace.Add(2); return session; }
+            try
+            {
+                bool? allItems = original ? OriginalRows.CapturedArrayAll(Item, OpenAll) : CompiledRows.CapturedArrayAll(Item, OpenAll);
+                if (!arrayStorage || allItems != true) throw new Exception("ALL lost an expanded params element.");
+            }
+            catch (KordaOrmException error) when (!arrayStorage && error.Code == "KORM-DIALECT-001" && error.Operation == "comparison.quantified-array.storage") { }
+            if (!quantifiedTrace.SequenceEqual([0, 1, 2])) throw new Exception("ALL changed expanded element order.");
+            quantifiedTrace.Clear();
+            long Overflow(int index) { quantifiedTrace.Add(index); return index == 0 ? 0 : long.MaxValue; }
+            try
+            {
+                _ = original ? OriginalRows.CapturedArrayAll(Overflow, OpenAll) : CompiledRows.CapturedArrayAll(Overflow, OpenAll);
+                throw new Exception("ALL ignored the checked element conversion.");
+            }
+            catch (OverflowException) { }
+            if (!quantifiedTrace.SequenceEqual([0, 1])) throw new Exception("A failed ALL element opened the session.");
+#endif
+
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }
             string MemberKey() { memberTrace.Add("key"); return "a.b"; }

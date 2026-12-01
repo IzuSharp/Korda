@@ -383,6 +383,14 @@ internal static class CompiledRows
         Sql.Select(Sql.Literal(Sql.Exists(Sql.Select(Sql.One())).WithExistsQuery(Sql.Select(Sql.One(), Sql.Two()))
             .GetExistsQuery().Columns.Length)).Single(session);
 
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static bool? CapturedArrayAny(Func<int?[]> values, Func<OrmSession> open) =>
+        Sql.Select(Sql.Field(Sql.Literal((int?)1).Eq(Sql.Any<int?>(values: values(), element: SqlTypes.NullableInt32)))).Single(open());
+
+    internal static bool? CapturedArrayAll(Func<int, long> values, Func<OrmSession> open) =>
+        Sql.Select(Sql.Field(Sql.Two().Gt(Sql.All<int>(SqlTypes.Int32, checked((int)values(0)), checked((int)values(1)))))).Single(open());
+#endif
+
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
         Sql.Select(Sql.JsonObject(Sql.JsonEntry(value: value(), type: SqlTypes.Int32, key: key()))).First(open());
 

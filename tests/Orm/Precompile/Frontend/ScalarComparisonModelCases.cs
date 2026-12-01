@@ -12,6 +12,11 @@ internal static partial class ArrayQueryCases
     internal static void VerifyScalarComparisons(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         ComparisonBoundaries(basis, profiles);
+        VerifyCases(basis, profiles,
+            [Case(() => Sql.Select(Sql.Field(Sql.One().Eq(Sql.Any<int>(SqlTypes.Int32, 0, 1))))),
+             Case(() => Sql.Select(Sql.Field(Sql.One().Gt(Sql.All(values: QuantifiedValues, element: SqlTypes.Int32))))),
+             Case(() => Sql.Select(Sql.Field(Sql.One().Eq(Sql.Any<int>(SqlTypes.Int32, new int[0])))))],
+            ["comparison.captured-array"], "CapturedArrayQuantifiers", ", int[] QuantifiedValues");
         VerifyCases(basis, profiles, CapturedComparisonModels(), ["comparison.captured"], "CapturedComparisons", ", short RawLow, short RawUpper");
         VerifyCases(basis, profiles, ComparisonModels(), ["comparison.closed"], "ScalarComparisons");
     }
@@ -53,6 +58,7 @@ internal static partial class ArrayQueryCases
         }
     }
 
+    private static int[] QuantifiedValues => [0, 1];
     private static short RawLow => 1;
     private static short RawUpper => 5;
 
