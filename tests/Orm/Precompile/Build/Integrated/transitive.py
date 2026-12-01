@@ -120,6 +120,8 @@ def verify(root, config, product_feed, product_version, run):
     assert (observed / "observed-host.txt").read_text().splitlines() == [str(dotnet)]
     publish(source_project, "Auto", env, run)
     assert (observed / "observed-host.txt").read_text().splitlines() == [str(dotnet)] * 2
+    from profile_policy import verify as verify_profile_policy
+    verify_profile_policy(source_project, cache / "korda.orm" / product_version / assets["Sqlite"][0], env, run)
 
 
 def check_package(cache, name, version, feed):

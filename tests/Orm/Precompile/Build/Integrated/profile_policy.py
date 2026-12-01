@@ -1,0 +1,59 @@
+"""Publish the same native app after changing only explicit profile configuration."""
+import hashlib
+import json
+import re
+
+
+def verify(project, sqlite_asset, env, run):
+    app = project.parent
+    obj = app / "obj/Release/net11.0/linux-x64"
+    store = obj / "KordaOrm"
+    current = store / "current.json"
+    stamp = obj / "KordaOrmCompileState.cache"
+    managed = obj / "Consumer.dll"
+    native = app / "bin/Release/net11.0/linux-x64/publish/Consumer"
+    policy = app / "korda-orm.profiles.json"
+    rules = json.loads(sqlite_asset.read_bytes())["ProfileDomain"]["RequiredSettings"]
+    primary = {"name": "primary", "family": "Sqlite", "minimumVersion": "3.45", "maximumExclusive": "4.0",
+               "placeholders": "Named", "settings": dict(rules)}
+    alternate = {**primary, "name": "alternate", "settings": dict(rules)}
+    config = {"formatVersion": 1, "defaultProfiles": ["primary"], "profiles": [primary, alternate]}
+
+    def publish(expected):
+        run("dotnet", "publish", project, "-c", "Release", "-m:1", "--no-restore", env=env)
+        run(native, expected, env=env)
+        generation = store / "generations" / json.loads(current.read_bytes())["inputHash"]
+        manifest_file = generation / "manifest.json"
+        manifest = json.loads(manifest_file.read_bytes())
+        site, = (s for s in manifest["sites"] if s["classification"] == "Compiled")
+        template, = site["templates"]
+        candidate, = site["candidates"]
+        assert template["profileIdentity"] == candidate["profileIdentity"] and candidate["provenance"] == policy.name
+        generated = [obj / f["ownedRelativePath"] for f in manifest["generatedFiles"]]
+        helper, = (obj / f["ownedRelativePath"] for f in manifest["generatedFiles"] if f["kind"] == "Plan")
+        marker = re.escape('TemplateId("' + template["templateId"] + '"), ')
+        sql, = re.findall(marker + r'("(?:\\.|[^"\\])*")', helper.read_text(encoding="utf-8-sig"))
+        files = {}
+        for path in (stamp, current, managed, native, manifest_file, *generated):
+            with path.open("rb") as content:
+                files[path] = (hashlib.file_digest(content, "sha256").digest(), path.stat().st_mtime_ns)
+        return json.loads(sql), files
+
+    def change(expected, previous=None):
+        policy.write_text(json.dumps(config))
+        sql, state = publish(expected)
+        if previous is not None:
+            old_sql, old_state = previous
+            assert old_sql == sql
+            for file in (current, stamp, managed, native):
+                assert state[file][0] != old_state[file][0], file
+        return sql, state
+
+    state = change("Auto")
+    primary["settings"]["max_parameters"] = "41"
+    state = change("ProfileFallback", state)
+    config["defaultProfiles"] = ["alternate"]
+    state = change("Auto", state)
+    alternate["minimumVersion"] = "3.46"
+    state = change("ProfileFallback", state)
+    assert publish("ProfileFallback") == state, "Unchanged profile republished a generated, managed or native output."
