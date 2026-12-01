@@ -63,7 +63,7 @@ internal static class CompiledSiteEmitter
         bool wholeQuery = command is not null || plan.SchemaProjection is not null || expression?.Binding.OperationId == "select.where";
         if (command is not null)
         {
-            if (command.Clause.Syntax != query || !plan.Captures.IsEmpty || plan.ResultShape is not null) return false;
+            if (command.Clause.Syntax != query || plan.Captures.Length != (command.Comparison is null ? 0 : 1) || plan.ResultShape is not null) return false;
         }
         else if (plan.SchemaProjection is { } schema)
         {
@@ -113,7 +113,7 @@ internal static class CompiledSiteEmitter
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)
-            (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, replay, qualified);
+            (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, plan, replay, qualified);
         else if (plan.SchemaProjection is { } projection)
             (edits, helpers, replayQuery) = SchemaProjectionEmitter.Build(projection, replay, qualified, resultType);
         else
