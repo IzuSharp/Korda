@@ -161,7 +161,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
              targetField.ConstantValue is ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) })) member = nameof(SqlTypes.NullableText);
         var rawType = rawMember == nameof(SqlTypes.NullableText) ? SqlTypes.NullableText.Descriptor : source.Descriptor;
         var captured = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: rawType);
-        return new(binding, call, new ScalarConversion(source, member, raw ? rawMember : null), null,
+        return new(binding, call, new ScalarConversion(source, member, raw ? rawMember : null, witness), null,
             [.. new[] { field, targetField }.OfType<ScalarExpressionPlan>()], captured);
     }
 

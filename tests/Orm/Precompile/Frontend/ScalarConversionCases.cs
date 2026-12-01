@@ -41,6 +41,7 @@ internal static class ScalarConversionCases
         const string negatives = """
             object Narrow(OrmSession s) => Sql.Select(Sql.Coerce(Sql.Value(3).Nullable(), SqlTypes.Int32)).First(s);
             object ChangingDescriptor(OrmSession s, SqlType<long> type) => Sql.Select(Sql.Value(3).Cast(type)).First(s);
+            object BrokenWitness(OrmSession s) => Sql.Select(Sql.Cast(value: Sql.One(), target: Sql.Value("x", SqlTypes.Text).Cast(SqlTypes.Int64))).First(s);
             object Erased(OrmSession s, IField field) => Sql.Select(Sql.Cast<int>(field)).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
@@ -52,8 +53,8 @@ internal static class ScalarConversionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 3 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code)
-            .SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC004"]))
+        if (sites.Length != cases.Count + 4 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code)
+            .SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004"]))
             throw new InvalidOperationException("Scalar conversion diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         var required = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, [profiles.Single(p => p.Profile.Family == DatabaseFamily.Sqlite)], catalog.Bindings, catalog.Matches, default);

@@ -11,6 +11,12 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     {
         if (expression.ConstantValue is ScalarConversion conversion)
         {
+            if (conversion.FieldWitness)
+            {
+                // Its SQL is erased, but building a witness still performs the original SQL type checks.
+                var witness = expression.Operands[^1];
+                _ = ProjectedField(witness, FieldCarrier(witness)!, null);
+            }
             var input = conversion.RawMember is null ? ProjectedField(expression.Operands[0], conversion.Source, null) : null;
             var descriptor = input?.TypeDescriptor ?? captures[expression.RawOperands.Single().CaptureOrdinal].Descriptor;
             var inputNode = input is null ? Captured(expression.RawOperands.Single().CaptureOrdinal, descriptor) : QueryProjection.Payload(input).Node;
