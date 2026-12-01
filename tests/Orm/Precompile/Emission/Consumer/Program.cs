@@ -738,6 +738,29 @@ internal static partial class Program
             throw new Exception("Subquery predicates must preserve SQL cardinality, nullable truth and C# capture order.");
     }
 
+    private static void CheckFragmentPredicate(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        try
+        {
+            bool? row = Sql.Select(Sql.Field(ConditionOperations.Or(
+                children: new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Value(Read(5, "first"))),
+                    SqlTemplatePart.From(Sql.Value(Read(8, "second"))) },
+                profile: SqliteProfile.Create(), sql: "{1} > {0} AND {1} > 0",
+                left: Sql.Condition(Read((bool?)null, "left")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            bool? empty = Sql.Select(Sql.Field(Sql.Fragment(SqliteProfile.Create(), "1=0").AsCondition()))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            if (limit != 32766 || row != true || empty != false)
+                throw new Exception("Declared predicate returned an incorrect Boolean or accepted a different session profile.");
+        }
+        catch (KordaOrmException error) when (limit != 32766 && error.Code == "KORM-DIALECT-001" && error.Operation == "Sql.Fragment") { }
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (slots != (limit == 32766 ? 0 : 3) || string.Join(",", Events) != "first,second,left")
+            throw new Exception("Declared typed holes must retain original source order independently of their physical occurrences.");
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -768,6 +791,7 @@ internal static partial class Program
             CheckConditionFold(connection, services, limit);
             CheckConditionModel(connection, services, limit);
             CheckSubqueryPredicates(connection, services, limit);
+            CheckFragmentPredicate(connection, services, limit);
             CheckAppendedConditions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);

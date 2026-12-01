@@ -67,10 +67,10 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup);
             return new(binding, call, (ConditionOperator)value, null, [], []);
         }
-        if (id == "model.a00.field-operand.typed") return Witness(call, binding, parentGroup);
+        if (id is "model.a00.field-operand.typed" or "declared.condition") return Witness(call, binding, parentGroup);
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");
-        if (BooleanRecipe.IsFold(binding)) return Fold(call, binding, parentGroup);
+        if (BooleanRecipe.IsFold(binding) || BooleanRecipe.IsDeclaredText(id)) return Fold(call, binding, parentGroup);
         if (BooleanRecipe.Arity(id) is int arity)
             return Composite(call, binding, null, arity, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where")
@@ -117,9 +117,11 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
     private ScalarExpressionPlan? Witness(IInvocationOperation call, MethodBinding binding, int? parentGroup)
     {
-        if (call.Instance is not { Syntax: ExpressionSyntax source } instance || call.Arguments is not [var descriptor] ||
+        var descriptor = call.Arguments.SingleOrDefault();
+        if (call.Instance is not { Syntax: ExpressionSyntax source } instance ||
+            binding.OperationId == "model.a00.field-operand.typed" && (descriptor is null ||
             call.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } type ||
-            !KnownDescriptor(model, descriptor.Value, type.Member))
+            !KnownDescriptor(model, descriptor.Value, type.Member)))
             return Reject(call, "ORMPC012", "The operand requires a proved source and its exact built-in SQL type.");
         int id = nextGroup++, group = nextGroup, start = Steps.Count;
         var operand = Build(instance, id);
@@ -131,7 +133,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
         inputs.Add(new(0, step, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier, instance.Type!,
             instance, source.Span, model.GetConversion(source, token), -1, null, nested ? group : null, null));
-        inputs.Add(Input(descriptor, operation, 1, EvaluationInputKind.Barrier, [], null));
+        if (descriptor is not null) inputs.Add(Input(descriptor, operation, 1, EvaluationInputKind.Barrier, [], null));
         FinishGroup(call, binding, operation, inputs, id, parentGroup);
         return new(binding, call, null, null, [operand], []);
     }
@@ -139,16 +141,30 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
     private ScalarExpressionPlan? Fold(IInvocationOperation call, MethodBinding binding, int? parentGroup)
     {
         var list = call.Arguments.Single(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.SqlChildList);
+        bool declared = BooleanRecipe.IsDeclaredText(binding.OperationId);
+        DeclaredPredicate? fragment = null;
+        if (declared)
+        {
+            var owner = call.Arguments.Single(a => a.Parameter!.Name == "profile");
+            var profile = SessionProfileFacts.ExactFactoryProfile(owner.Value, model, token);
+            if (profile is null) return Reject(owner.Value, "ORMPC004", "The SQL fragment needs an exact provider profile.");
+            var spelling = call.Arguments.Single(a => a.Parameter!.Name is "text" or "sql");
+            if (spelling.Value.ConstantValue is not { HasValue: true, Value: string text })
+                return Reject(spelling.Value, "ORMPC004", "The declared SQL text must be constant.");
+            if (System.Text.Encoding.UTF8.GetByteCount(text) > site.MaxSqlBytes)
+                return Reject(spelling.Value, "ORMPC010", "The declared SQL text exceeds the configured byte limit.");
+            fragment = new(profile, text);
+        }
         var value = list.Value;
         if (value is IConversionOperation { Conversion.IsReference: true, OperatorMethod: null } converted &&
             SymbolEqualityComparer.Default.Equals(converted.Type, list.Parameter!.Type))
             value = converted.Operand;
         if (value is not IArrayCreationOperation { Type: IArrayTypeSymbol array, Initializer: { } initializer } ||
-            !SymbolEqualityComparer.Default.Equals(array.ElementType, model.Compilation.GetTypeByMetadataName("Korda.Orm.Condition")))
-            return Reject(list.Value, "ORMPC004", "A condition fold requires a statically known sequence of conditions.");
+            !SymbolEqualityComparer.Default.Equals(array.ElementType, model.Compilation.GetTypeByMetadataName(declared ? "Korda.Orm.SqlTemplatePart" : "Korda.Orm.Condition")))
+            return Reject(list.Value, "ORMPC004", "The SQL operation requires a statically known sequence of operands.");
 
         ConditionOperator? connective = null;
-        var structural = call.Arguments.SingleOrDefault(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.StructuralConstant);
+        var structural = declared ? null : call.Arguments.SingleOrDefault(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.StructuralConstant);
         if (structural is not null)
         {
             if (structural.Value.ConstantValue is not { HasValue: true, Value: int number })
@@ -166,7 +182,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         ScalarExpressionPlan? receiver = null;
         foreach (var argument in call.Arguments)
         {
-            if (argument == structural)
+            if (argument == structural || declared && binding.ParameterRoles[argument.Parameter!.Ordinal].Role == ArgumentRole.StructuralConstant)
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
@@ -185,7 +201,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         }
         FinishGroup(call, binding, operation, inputs, id, parentGroup);
         if (receiver is not null) children.Insert(0, receiver);
-        return new(binding, call, connective, null, children.ToImmutable(), []);
+        return new(binding, call, (object?)fragment ?? connective, null, children.ToImmutable(), []);
 
         ScalarExpressionPlan? Operand(IOperation element, IParameterSymbol parameter, ITypeSymbol type, int? elementIndex)
         {
@@ -271,7 +287,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             int start = Steps.Count;
             int group = nextGroup;
             var value = argument.Value;
-            if (binding.OperationId == "model.a00.field-operand.capture" &&
+            if (binding.OperationId is "model.a00.field-operand.capture" or "declared.template-child" &&
                 value is IConversionOperation { IsImplicit: true, Conversion.IsReference: true, OperatorMethod: null } converted && converted.Operand.Type is
                     INamedTypeSymbol { TypeArguments: [var witnessed] } valueType &&
                 SymbolEqualityComparer.Default.Equals(valueType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1")) &&

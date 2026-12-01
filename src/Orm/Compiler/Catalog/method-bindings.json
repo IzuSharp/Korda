@@ -25403,6 +25403,360 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlKeyword.get_Text",
       "AvailabilityId": "model.a04.keyword.text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Fragment(Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Fragment",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFragment",
+      "OperationId": "declared.fragment",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.sql"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Fragment",
+      "ResultRuleId": "fragment.declared",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Fragment",
+      "AvailabilityId": "declared.fragment"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlFragment.AsCondition",
+      "DeclaringType": "Korda.Orm.SqlFragment",
+      "MethodName": "AsCondition",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "declared.condition",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlFragment.AsCondition",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlFragment.AsCondition",
+      "AvailabilityId": "declared.condition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.And(Korda.Orm.Condition,Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "And",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.and.text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.sql"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.And",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.And",
+      "AvailabilityId": "model.a04.conditionoperations.and.text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.And(Korda.Orm.Condition,Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "And",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.and.template",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.And",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.And",
+      "AvailabilityId": "model.a04.conditionoperations.and.template"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.Or(Korda.Orm.Condition,Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "Or",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.or.text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.sql"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.Or",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.Or",
+      "AvailabilityId": "model.a04.conditionoperations.or.text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.Or(Korda.Orm.Condition,Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "Or",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.or.template",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.Or",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.Or",
+      "AvailabilityId": "model.a04.conditionoperations.or.template"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.Xor(Korda.Orm.Condition,Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "Xor",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.xor.text",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.sql"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.Xor",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.Xor",
+      "AvailabilityId": "model.a04.conditionoperations.xor.text"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ConditionOperations.Xor(Korda.Orm.Condition,Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.ConditionOperations",
+      "MethodName": "Xor",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a04.conditionoperations.xor.template",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ConditionOperations.Xor",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ConditionOperations.Xor",
+      "AvailabilityId": "model.a04.conditionoperations.xor.template"
     }
   ]
 }

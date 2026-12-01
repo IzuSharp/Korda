@@ -8,6 +8,18 @@ internal sealed record ConditionalProjection(IConditionalOperation Source, Scala
 
 internal sealed record RawOperandCapture(int ParameterOrdinal, int CaptureOrdinal);
 
+internal sealed record DeclaredPredicate(SqlProfile Profile, string Text)
+{
+    internal string Factory => Profile.Family switch
+    {
+        DatabaseFamily.PostgreSql => "global::Korda.Orm.PostgreSqlProfile.Create()",
+        DatabaseFamily.Sqlite => "global::Korda.Orm.SqliteProfile.Create(" + Profile.Settings["max_parameters"] + ")",
+        DatabaseFamily.MySql => "global::Korda.Orm.MySqlProfile.Create(" + Profile.Settings["lower_case_table_names"] + ")",
+        DatabaseFamily.MariaDb => "global::Korda.Orm.MariaDbProfile.Create(" + Profile.Settings["lower_case_table_names"] + ")",
+        _ => throw new InvalidOperationException("Unknown declared fragment profile.")
+    };
+}
+
 // Operands follow parameter order. The evaluation groups retain source order independently.
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)

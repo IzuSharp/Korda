@@ -196,6 +196,22 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         }
     }
 
+    private SqlFragment Fragment(ScalarExpressionPlan expression)
+    {
+        var declared = (DeclaredPredicate)expression.ConstantValue!;
+        var parts = expression.Operands.Skip(expression.Binding.OperationId == "declared.fragment" ? 0 : 1)
+            .Select(part =>
+            {
+                var field = part.Operands[0];
+                return SqlTemplatePart.From(ProjectedField(field, FieldCarrier(field)!, null));
+            }).ToArray();
+        try { return Sql.Fragment(declared.Profile, declared.Text, parts); }
+        catch (Exception error) when (error is KordaOrmException or ArgumentException)
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
+    }
+
     private Query<object> Subquery(ScalarExpressionPlan operand) =>
         Query(operand, field => ProjectedField(field, FieldCarrier(field)!, null));
 
@@ -226,6 +242,13 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         switch (expression.Binding.OperationId)
         {
             case "model.a04.operatormetadata.identity.connective": return ((ConditionOperator)expression.ConstantValue!).Identity();
+            case "declared.condition": return Fragment(operands[0]).AsCondition();
+            case "model.a04.conditionoperations.and.text": return ConditionOperand(operands[0]).And(Fragment(expression));
+            case "model.a04.conditionoperations.or.text": return ConditionOperand(operands[0]).Or(Fragment(expression));
+            case "model.a04.conditionoperations.xor.text": return ConditionOperand(operands[0]).Xor(Fragment(expression));
+            case "model.a04.conditionoperations.and.template": return ConditionOperand(operands[0]).And(Fragment(operands[1]));
+            case "model.a04.conditionoperations.or.template": return ConditionOperand(operands[0]).Or(Fragment(operands[1]));
+            case "model.a04.conditionoperations.xor.template": return ConditionOperand(operands[0]).Xor(Fragment(operands[1]));
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();

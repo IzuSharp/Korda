@@ -8,6 +8,9 @@ internal static class BooleanRecipe
         binding.OperationId is "atom.a04.and" or "atom.a04.or" or "atom.a04.xor" or "atom.a04.condition" or "model.a04.conditionoperations.addconditions" &&
         binding.ParameterRoles[^1].Role == ArgumentRole.SqlChildList;
 
+    internal static bool IsDeclaredText(string? id) => id is "declared.fragment" or "model.a04.conditionoperations.and.text" or
+        "model.a04.conditionoperations.or.text" or "model.a04.conditionoperations.xor.text";
+
     internal static bool HasSubquery(string? operation) => operation is
         "atom.a04.andExists" or "atom.a04.andNotExists" or "atom.a04.orExists" or "atom.a04.orNotExists" or
         "atom.a04.xorExists" or "atom.a04.xorNotExists" or "atom.a05.exists" or "atom.a05.notExists" or
@@ -15,6 +18,9 @@ internal static class BooleanRecipe
 
     internal static int? Arity(string? operation) => operation switch
     {
+        "declared.condition" or "declared.template-child" => 1,
+        "model.a04.conditionoperations.and.template" or "model.a04.conditionoperations.or.template" or
+        "model.a04.conditionoperations.xor.template" => 2,
         "model.a00.field-operand.capture" or "model.a00.field-operand.typed" or "model.a04.conditionoperations.getbooleanfield" or
         "model.a04.conditionoperations.getnotfield" or "model.a04.operatormetadata.identity.connective" => 1,
         "atom.a04.andExists" or "atom.a04.andNotExists" or "atom.a04.orExists" or "atom.a04.orNotExists" or

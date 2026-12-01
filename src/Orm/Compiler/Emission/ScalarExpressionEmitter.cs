@@ -30,7 +30,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -172,7 +172,8 @@ internal sealed class ScalarExpressionEmitter
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
         bool witness = node.Binding.OperationId == "model.a00.field-operand.typed";
-        var receiver = witness ? call.Instance : method.IsExtensionMethod
+        bool instanceMethod = witness || node.Binding.OperationId == "declared.condition";
+        var receiver = instanceMethod ? call.Instance : method.IsExtensionMethod
             ? call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value : null;
         if (receiver is not null && syntax.Expression is MemberAccessExpressionSyntax access &&
             access.Expression.Span.Contains(receiver.Syntax.Span))
@@ -187,9 +188,10 @@ internal sealed class ScalarExpressionEmitter
         var sources = new SortedDictionary<int, string>();
         var parameters = new List<string>();
         var replayOperands = new List<string>();
-        bool fold = BooleanRecipe.IsFold(node.Binding);
+        var fragment = node.ConstantValue as DeclaredPredicate;
+        bool fold = BooleanRecipe.IsFold(node.Binding) || fragment is not null;
         int child = 0;
-        if (witness)
+        if (instanceMethod)
         {
             var instance = children[child++];
             parameters.Add(instance.Type + " instance");
@@ -240,9 +242,15 @@ internal sealed class ScalarExpressionEmitter
                         edits.Add(new(TextSpan.FromBounds(start, span.End), ")"));
                     }
                 }
-                string sequence = "new " + Orm + "Condition[] { " + string.Join(", ", items.Select(c => c.Replay)) + " }";
+                string sequence = "new " + Orm + (fragment is null ? "Condition" : "SqlTemplatePart") + "[] { " + string.Join(", ", items.Select(c => c.Replay)) + " }";
                 if (!parameter.IsParams) sequence = "(global::System.Collections.Generic.IEnumerable<" + Orm + "Condition>)" + sequence;
                 replayOperands.Add(sequence);
+            }
+            else if (fragment is not null && node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant)
+            {
+                bool profile = parameter.Name == "profile";
+                parameters.Add((profile ? Orm + "SqlProfile" : "string") + " " + name);
+                replayOperands.Add(profile ? fragment.Factory : LiteralOperand(fragment.Text));
             }
             else if (node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.ConstantValue is ConditionOperator connective)
             {
@@ -316,6 +324,7 @@ internal sealed class ScalarExpressionEmitter
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a04.noCondition" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
+            "declared.condition" when recipe == "Korda.Orm.SqlFragment.AsCondition" => children[0].Replay + ".AsCondition()",
             "model.a00.field-operand.typed" when recipe == "Korda.Orm.SqlFieldOperand.AsField" =>
                 children[0].Replay + ".AsField(" + replayOperands.Single() + ")",
             _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
