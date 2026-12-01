@@ -13,14 +13,24 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static partial class StructuralDdlCases
 {
-    private sealed record Fixture(string Expression, Func<DdlCommand> Ordinary);
+    private sealed record Fixture(string Expression, Func<DdlCommand> Ordinary, string Prelude = "");
 
     private static Fixture Case(Func<DdlCommand> build, [CallerArgumentExpression(nameof(build))] string expression = "") =>
         new(expression[(expression.IndexOf("=>", StringComparison.Ordinal) + 2)..].Trim(), build);
 
+    private static Fixture WithTable(Func<Table, DdlCommand> build, [CallerArgumentExpression(nameof(build))] string expression = "") =>
+        new(expression[(expression.IndexOf("=>", StringComparison.Ordinal) + 2)..].Trim(),
+            () => build(Table.Define(Sql.Name("source"))), """var retained = Table.Define(Sql.Name("source"));""");
+
+    private static Fixture WithTwoTables(Func<Table, Table, DdlCommand> build, [CallerArgumentExpression(nameof(build))] string expression = "") =>
+        new(expression[(expression.IndexOf("=>", StringComparison.Ordinal) + 2)..].Trim(),
+            () => build(Table.Define(Sql.Name("first")), Table.Define(Sql.Name("second"))),
+            """var __kordaTables = Table.Define(Sql.Name("first")); var second = Table.Define(Sql.Name("second"));""");
+
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         Fixture[] fixtures = [
+            WithTwoTables((__kordaTables, second) => Sql.TruncateTable(new Table[] { second, __kordaTables }).ToCommand()),
             Case(() => Sql.AlterType("quoted object").AddValue("new name").ToCommand()),
             Case(() => Sql.CreateSchema("quoted object").Authorization(Sql.Name("new name")).ToCommand()),
             Case(() => Sql.AlterDomain("quoted object").DropConstraint("previous").Cascade().ToCommand()),
@@ -226,9 +236,9 @@ internal static partial class StructuralDdlCases
             Case(() => Sql.CommentOnTable(Sql.Name("mixed schema", "name")).Is((string?)null).ToCommand()),
             Case(() => Sql.DropTable(Sql.Name("mixed schema", "table").QuotedName()).ToCommand())
         ];
-        foreach (var batch in fixtures.Concat(OperandFixtures()).Chunk(50))
+        foreach (var batch in fixtures.Concat(OperandFixtures()).Concat(ViewAndTypeFixtures()).Concat(InspectionFixtures()).Concat(ReplacementFixtures()).Chunk(50))
         {
-            var methods = batch.Select((f, i) => $"int Site{i}(OrmSession s) => {f.Expression}.Execute(s);");
+            var methods = batch.Select((f, i) => $"int Site{i}(OrmSession s) {{ {f.Prelude} return {f.Expression}.Execute(s); }}");
             var source = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class Cases {" +
                 string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
             var tree = CSharpSyntaxTree.ParseText(source, path: Path.GetFullPath("StaticDdlFamilies.cs"));

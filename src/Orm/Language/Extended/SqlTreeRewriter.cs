@@ -48,6 +48,7 @@ internal class SqlTreeRewriter
     private DdlAction Rewrite(DdlAction node) => node switch
     {
         AddColumn n => RewriteAddColumn(n),
+        AddEnumExpression n => RewriteAddEnumExpression(n),
         AddConstraint n => RewriteAddConstraint(n),
         AlterIndexOn n => n,
         AlterTableActions n => RewriteAlterTableActions(n),
@@ -67,6 +68,7 @@ internal class SqlTreeRewriter
         DefineComposite n => RewriteDefineComposite(n),
         DefineDomain n => RewriteDefineDomain(n),
         DefineEnum n => n,
+        DefineEnumExpressions n => RewriteDefineEnumExpressions(n),
         DefineIndex n => RewriteDefineIndex(n),
         DefineNamespace n => n,
         DefineSequence n => RewriteDefineSequence(n),
@@ -82,6 +84,7 @@ internal class SqlTreeRewriter
         RenameConstraint n => n,
         RenameConstraintIfExists n => n,
         RenameEnumLabel n => n,
+        RenameEnumExpression n => RewriteRenameEnumExpression(n),
         RenameIndex n => n,
         RenameObject n => n,
         RestartSequence n => RewriteRestartSequence(n),
@@ -364,6 +367,26 @@ internal class SqlTreeRewriter
         var newExpression = Visit(n.Expression);
         if (ReferenceEquals(newExpression, n.Expression)) return n;
         return n with { Expression = newExpression };
+    }
+
+    private AddEnumExpression RewriteAddEnumExpression(AddEnumExpression action)
+    {
+        var label = Visit(action.Label);
+        return ReferenceEquals(label, action.Label) ? action : action with { Label = label };
+    }
+
+    private DefineEnumExpressions RewriteDefineEnumExpressions(DefineEnumExpressions action)
+    {
+        var labels = Map(action.Labels, Visit);
+        return labels == action.Labels ? action : action with { Labels = labels };
+    }
+
+    private RenameEnumExpression RewriteRenameEnumExpression(RenameEnumExpression action)
+    {
+        var oldLabel = Visit(action.OldLabel);
+        var newLabel = Visit(action.NewLabel);
+        return ReferenceEquals(oldLabel, action.OldLabel) && ReferenceEquals(newLabel, action.NewLabel)
+            ? action : action with { OldLabel = oldLabel, NewLabel = newLabel };
     }
 
     private AlterTableActions RewriteAlterTableActions(AlterTableActions n)

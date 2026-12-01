@@ -8,8 +8,15 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
-    private static object? RetainedLocal(ILocalReferenceOperation local, KnownMethodMatcher matcher,
+    internal static Table? ReadRetainedPhysicalTable(ILocalReferenceOperation local, KnownMethodMatcher matcher,
         ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        try { return RetainedLocal(local, matcher, bindings, physicalDefinitionOnly: true) as Table; }
+        catch (UnprovenOperand) { return null; }
+    }
+
+    private static object? RetainedLocal(ILocalReferenceOperation local, KnownMethodMatcher matcher,
+        ImmutableArray<MethodBinding>.Builder bindings, bool physicalDefinitionOnly = false)
     {
         if (local.SemanticModel is not { } model || local.Local.RefKind != RefKind.None ||
             local.Local.DeclaringSyntaxReferences is not [var reference] || reference.SyntaxTree != local.Syntax.SyntaxTree ||
@@ -36,8 +43,9 @@ internal static partial class NameInspectionLiteral
         {
             // This local initializer stays in the caller. Its declaration position identifies the same
             // relation on every host-side read without allocating or predicting an application ID.
-            return new Table(new RelationId(reference.Span.Start + 1L), identifier, null, []);
+            return new Table(new RelationId(-1L - reference.Span.Start), identifier, null, []);
         }
+        if (physicalDefinitionOnly) throw new UnprovenOperand();
         if (value.Type is INamedTypeSymbol { Name: "Field" }) return ClosedField(value, matcher, bindings);
         return Declaration(value, matcher, bindings);
     }

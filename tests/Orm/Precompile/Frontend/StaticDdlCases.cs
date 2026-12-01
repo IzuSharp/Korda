@@ -35,6 +35,23 @@ internal static class StaticDdlCases
                 int DuplicateAction(OrmSession s) =>
                     Sql.AlterTable("target").RenameTo("next").RenameTo("again").ToCommand().Execute(s);
                 int Opaque(OrmSession s, DdlCommand command) => command.Execute(s);
+                int ForeignField(OrmSession s)
+                {
+                    var target = Korda.Orm.Table.Define(Sql.Name("same"));
+                    var other = Korda.Orm.Table.Define(Sql.Name("same"));
+                    return Sql.CreateIndex("i").On(target, new IField[] { target.Column("id", SqlTypes.Int32) })
+                        .Include(new IField[] { other.Column("next", SqlTypes.Int32) }).ToCommand().Execute(s);
+                }
+                int Reassigned(OrmSession s)
+                {
+                    var target = Korda.Orm.Table.Define(Sql.Name("before"));
+                    target = Korda.Orm.Table.Define(Sql.Name("after"));
+                    return Sql.CreateIndex("i").On(target, new IField[] { target.Column("id", SqlTypes.Int32) }).ToCommand().Execute(s);
+                }
+                int DynamicModel(OrmSession s, string text) =>
+                    Sql.CreateView("checked").As(Sql.Select(Sql.One())).WithOrReplace(
+                        Sql.DropTable(text).GetTemporary()).ToCommand().Execute(s);
+
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -46,7 +63,7 @@ internal static class StaticDdlCases
         const string name = "Mi x.\"ed";
         DdlCommand[] expected = [Sql.DropTable(name).ToCommand(), Sql.DropTableIfExists(name).ToCommand(),
             Sql.DropView(name).ToCommand(), Sql.DropViewIfExists(name).ToCommand()];
-        if (!sites.Skip(expected.Length).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC003"]))
+        if (!sites.Skip(expected.Length).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC003", "ORMPC008", "ORMPC004", "ORMPC004"]))
             throw new Exception("Dynamic, invalid or unowned DDL produced the wrong diagnostic: " + string.Join(", ", sites.Select(s => s.Diagnostic?.Code)));
         var edits = new List<SiteReplacement>();
         foreach (var (site, command) in sites.Zip(expected))

@@ -250,6 +250,20 @@ internal static class Program
             .PrimaryKey("v").ToCommand().Execute(session);
         long after = Sql.NamedTable(Sql.Name("probe")).Id.Value;
         if (after != before + 3) throw new Exception("Creating a physical table did not evaluate the original table declaration once.");
+        var retained = Table.Define(Sql.Name("operand table"));
+        Sql.CreateIndex("retained_index").On(retained, new IField[] { retained.Column("v", SqlTypes.Int32) })
+            .ToCommand().Execute(session);
+        Sql.CreateView("checked_view", new string[] { "payload" }).As(Sql.Select(Sql.Literal(29)))
+            .WithOrReplace(Sql.CreateTable("source").Column("id", SqlTypes.Int32).GetTableElements().IsEmpty)
+            .ToCommand().Execute(session);
+        using (var evidence = db.CreateCommand())
+        {
+            evidence.CommandText = "SELECT payload FROM checked_view WHERE EXISTS (SELECT 1 FROM sqlite_schema WHERE type='index' AND name='retained_index')";
+            if (Convert.ToInt32(evidence.ExecuteScalar()) != 29)
+                throw new Exception("The retained index or the inspected view projection changed.");
+            evidence.CommandText = "DROP VIEW checked_view";
+            evidence.ExecuteNonQuery();
+        }
         Sql.DropTable(Sql.NamedTable(Sql.Name("operand table"))).ToCommand().Execute(session);
 
         static OrmSession FailSession() => throw new InvalidOperationException("DDL session probe");

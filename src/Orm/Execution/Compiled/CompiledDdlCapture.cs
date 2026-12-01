@@ -8,7 +8,8 @@ public sealed class CompiledDdlCapture
 {
     private readonly int count;
     private readonly long start;
-    private Func<DdlCommand>? replay;
+    private readonly Func<DdlCommand>? replay;
+    private int claimed;
 
     /// <summary>Reserves the identities at the source command argument without building its SQL nodes.</summary>
     public CompiledDdlCapture(int relationCount, Func<DdlCommand> replay)
@@ -19,13 +20,28 @@ public sealed class CompiledDdlCapture
         this.replay = replay;
     }
 
+    /// <summary>Reserves identities for a generated replay with explicitly typed state.</summary>
+    public CompiledDdlCapture(int relationCount)
+    {
+        start = RelationId.Reserve(relationCount);
+        count = relationCount;
+    }
+
     /// <summary>Reconstructs the command once with the same relation identities that its source evaluation reserved.</summary>
     public DdlCommand Replay()
     {
-        var factory = Interlocked.Exchange(ref replay, null)
-            ?? throw new InvalidOperationException("A compiled DDL capture can be replayed only once.");
+        if (replay is null) throw new InvalidOperationException("This DDL capture requires its retained source state.");
+        return Replay(replay, static factory => factory());
+    }
+
+    /// <summary>Reconstructs the command with the original retained declarations and reserved identities.</summary>
+    public DdlCommand Replay<TState>(TState state, Func<TState, DdlCommand> factory)
+    {
+        ArgumentNullException.ThrowIfNull(factory);
+        if (Interlocked.Exchange(ref claimed, 1) != 0)
+            throw new InvalidOperationException("A compiled DDL capture can be replayed only once.");
         using var scope = new RelationId.AllocationScope(start, count);
-        var command = factory();
+        var command = factory(state);
         if (scope.Used != count) throw new InvalidOperationException("The DDL replay did not use its reserved relation identities.");
         return command;
     }

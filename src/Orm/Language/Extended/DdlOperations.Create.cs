@@ -70,11 +70,17 @@ public static partial class DdlOperations
     }
 
     /// <summary>Sets the domain's underlying SQL descriptor.</summary>
-    public static DdlBuilder<D.Create, D.Domain> As<T>(this DdlBuilder<D.Create, D.Domain> b, SqlType<T> type)
+    public static DdlBuilder<D.Create, D.Domain> As<T>(this DdlBuilder<D.Create, D.Domain> b, SqlType<T> type) =>
+        With(b, UntypedDomain(b) with { BaseType = type.Descriptor });
+
+    internal static DdlBuilder<D.Create, D.Domain> SetDomainBaseType(DdlBuilder<D.Create, D.Domain> b, SqlTypeDescriptor type) =>
+        With(b, UntypedDomain(b) with { BaseType = type });
+
+    private static DefineDomain UntypedDomain(DdlBuilder<D.Create, D.Domain> b)
     {
         var domain = State<DefineDomain>(b.Node);
         Require(domain.BaseType is null, "A domain base type already exists.");
-        return With(b, domain with { BaseType = type.Descriptor });
+        return domain;
     }
 
     /// <summary>Sets the domain's default expression.</summary>
@@ -218,10 +224,13 @@ public static partial class DdlOperations
     }
 
     /// <summary>Selects the integral SQL representation of a sequence.</summary>
-    public static DdlBuilder<D.Create, D.Sequence> As<T>(this DdlBuilder<D.Create, D.Sequence> b, SqlType<T> type)
+    public static DdlBuilder<D.Create, D.Sequence> As<T>(this DdlBuilder<D.Create, D.Sequence> b, SqlType<T> type) =>
+        SetSequenceBaseType(b, type.Descriptor);
+
+    internal static DdlBuilder<D.Create, D.Sequence> SetSequenceBaseType(DdlBuilder<D.Create, D.Sequence> b, SqlTypeDescriptor type)
     {
-        Require(type.Descriptor.Id.Value is "int16" or "int32" or "int64", "A sequence requires an integral SQL type.");
-        return Sequence(b, s => s.Type is null ? s with { Type = type.Descriptor } : throw Invalid("Sequence type already selected."));
+        Require(type.Id.Value is "int16" or "int32" or "int64", "A sequence requires an integral SQL type.");
+        return Sequence(b, s => s.Type is null ? s with { Type = type } : throw Invalid("Sequence type already selected."));
     }
 
     /// <summary>Restarts a sequence at its declared start value.</summary>

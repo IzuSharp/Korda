@@ -101,7 +101,7 @@ internal sealed partial record StructuralDdlBuilder
             ("d01.entry.truncate-table", [Table[] arg0]) => Bind(Sql.TruncateTable(arg0)),
             ("d01.entry.truncate-table", [System.Collections.ObjectModel.ReadOnlyCollection<Table> arg0]) => Bind(Sql.TruncateTable((IEnumerable<Table>)arg0)),
             ("d01.entry.truncate-table", [string[] arg0]) => Bind(Sql.TruncateTable(arg0)),
-            _ => null
+            _ => StartAdditional(operation, args)
         };
 
     private StructuralDdlBuilder? ApplyWithOperands(string operation, object?[] args) =>
@@ -302,6 +302,6 @@ internal sealed partial record StructuralDdlBuilder
             ("d01.create-table-element-list.unique", DdlBuilder<D.Create, D.Table> parent, [string[] arg0]) => Bind(parent.Unique(arg0)),
             ("d04.create-index-where.where", DdlBuilder<D.Create, D.Index> parent, [Condition arg0]) => Bind(parent.Where(arg0)),
             ("d09.grant-with-grant-option.with-grant-option", DdlBuilder<D.Grant, D.PrivilegeTarget> parent, []) => Bind(parent.WithGrantOption()),
-            _ => null
+            _ => ApplyAdditional(operation, args)
         };
 }

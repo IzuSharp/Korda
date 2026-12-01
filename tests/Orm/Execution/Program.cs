@@ -60,6 +60,12 @@ internal static partial class Program
         try { incomplete.Replay(); throw new InvalidDataException("Under-consumed DDL replay succeeded."); }
         catch (InvalidOperationException e) when (e.Message.Contains("did not use", StringComparison.Ordinal)) { }
         Require(Observe() == before + 5, "A failed DDL replay leaked its allocation scope.");
+        var declaration = Table.Define(name);
+        var retained = new CompiledDdlCapture(1);
+        var reconstructed = retained.Replay(declaration, static table => Sql.DropTable(table).ToCommand());
+        Require(reconstructed is not null, "A typed DDL replay lost its retained table.");
+        try { retained.Replay(declaration, static table => Sql.DropTable(table).ToCommand()); throw new InvalidDataException("Repeated typed replay succeeded."); }
+        catch (InvalidOperationException error) when (error.Message.Contains("only once", StringComparison.Ordinal)) { }
     }
 
     private static void Main(string[] args)

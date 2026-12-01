@@ -1,0 +1,67 @@
+using D = Korda.Orm.Ddl;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal sealed partial record StructuralDdlBuilder
+{
+    private StructuralDdlBuilder? ApplyModel(string operation, object?[] args) =>
+        (operation, Receiver, args) switch
+        {
+            ("model.d03.altertype.WithAddValue", DdlBuilder<D.Alter, D.Type> source, [Field<string> value]) => Bind(source.WithAddValue(value)),
+            ("model.d05.alterview.WithComment", DdlBuilder<D.Alter, D.MaterializedView> source, [SqlComment value]) => Bind(source.WithComment(value)),
+            ("model.d05.alterview.WithComment", DdlBuilder<D.Alter, D.MaterializedView> source, [null]) => Bind(source.WithComment(null)),
+            ("model.d05.alterview.WithComment", DdlBuilder<D.Alter, D.View> source, [SqlComment value]) => Bind(source.WithComment(value)),
+            ("model.d05.alterview.WithComment", DdlBuilder<D.Alter, D.View> source, [null]) => Bind(source.WithComment(null)),
+            ("model.d08.commenton.WithComment", DdlBuilder<D.Comment, D.CommentTarget> source, [SqlComment value]) => Bind(source.WithComment(value)),
+            ("model.d08.commenton.WithComment", DdlBuilder<D.Comment, D.CommentTarget> source, [null]) => Bind(source.WithComment(null)),
+            ("model.d01.createtable.WithComment", DdlBuilder<D.Create, D.Table> source, [SqlComment value]) => Bind(source.WithComment(value)),
+            ("model.d01.createtable.WithComment", DdlBuilder<D.Create, D.Table> source, [null]) => Bind(source.WithComment(null)),
+            ("model.d01.createtable.WithDataMode", DdlBuilder<D.Create, D.Table> source, [SqlTableData value]) => Bind(source.WithDataMode(value)),
+            ("model.d01.createtable.WithDataMode", DdlBuilder<D.Create, D.Table> source, [null]) => Bind(source.WithDataMode(null)),
+            ("model.d03.alterdomain.WithDropConstraint", DdlBuilder<D.Alter, D.Domain> source, [SqlConstraintReference value]) => Bind(source.WithDropConstraint(value)),
+            ("model.d05.alterview.WithFields", DdlBuilder<D.Alter, D.MaterializedView> source, [System.Collections.ObjectModel.ReadOnlyCollection<SqlViewField> value]) => Bind(source.WithFields((IEnumerable<SqlViewField>)value)),
+            ("model.d05.alterview.WithFields", DdlBuilder<D.Alter, D.View> source, [System.Collections.ObjectModel.ReadOnlyCollection<SqlViewField> value]) => Bind(source.WithFields((IEnumerable<SqlViewField>)value)),
+            ("model.d05.createview.WithFields", DdlBuilder<D.Create, D.MaterializedView> source, [System.Collections.ObjectModel.ReadOnlyCollection<SqlViewField> value]) => Bind(source.WithFields((IEnumerable<SqlViewField>)value)),
+            ("model.d05.createview.WithFields", DdlBuilder<D.Create, D.View> source, [System.Collections.ObjectModel.ReadOnlyCollection<SqlViewField> value]) => Bind(source.WithFields((IEnumerable<SqlViewField>)value)),
+            ("model.d04.createindex.WithInclude", DdlBuilder<D.Create, D.Index> source, [System.Collections.ObjectModel.ReadOnlyCollection<SqlKeyColumn> value]) => Bind(source.WithInclude((IEnumerable<SqlKeyColumn>)value)),
+            ("model.d08.commenton.WithObjectType", DdlBuilder<D.Comment, D.CommentTarget> source, [SqlCommentObjectType value]) => Bind(source.WithObjectType(value)),
+            ("model.d08.commenton.WithObjectType", DdlBuilder<D.Comment, D.CommentTarget> source, [null]) => Bind(source.WithObjectType(null)),
+            ("model.d01.createtable.WithOnCommit", DdlBuilder<D.Create, D.Table> source, [SqlTableCommitAction value]) => Bind(source.WithOnCommit(value)),
+            ("model.d01.createtable.WithOnCommit", DdlBuilder<D.Create, D.Table> source, [null]) => Bind(source.WithOnCommit(null)),
+            ("model.d08.commenton.WithParameters", DdlBuilder<D.Comment, D.CommentTarget> source, [System.Collections.ObjectModel.ReadOnlyCollection<RoutineParameterMetadata> value]) => Bind(source.WithParameters((IEnumerable<RoutineParameterMetadata>)value)),
+            ("model.d03.alterdomain.WithRenameConstraint", DdlBuilder<D.Alter, D.Domain> source, [SqlConstraintReference value]) => Bind(source.WithRenameConstraint(value)),
+            ("model.d03.alterdomain.WithRenameConstraintTo", DdlBuilder<D.Alter, D.Domain> source, [SqlConstraintReference value]) => Bind(source.WithRenameConstraintTo(value)),
+            ("model.d03.altertype.WithRenameValue", DdlBuilder<D.Alter, D.Type> source, [Field<string> value]) => Bind(source.WithRenameValue(value)),
+            ("model.d03.altertype.WithRenameValueTo", DdlBuilder<D.Alter, D.Type> source, [Field<string> value]) => Bind(source.WithRenameValueTo(value)),
+            ("model.d01.truncate.WithRestartIdentity", DdlBuilder<D.Truncate, D.Table> source, [SqlIdentityRestart value]) => Bind(source.WithRestartIdentity(value)),
+            ("model.d01.truncate.WithRestartIdentity", DdlBuilder<D.Truncate, D.Table> source, [null]) => Bind(source.WithRestartIdentity(null)),
+            ("model.d01.createtable.WithSelect", DdlBuilder<D.Create, D.Table> source, [Query<object> value]) => Bind(source.WithSelect(value)),
+            ("model.d03.altertype.WithType", DdlBuilder<D.Alter, D.Type> source, [SqlNamedType value]) => Bind(source.WithType(value)),
+            ("model.d03.createtype.WithType", DdlBuilder<D.Create, D.Type> source, [SqlNamedType value]) => Bind(source.WithType(value)),
+            ("model.d03.droptype.WithTypes", DdlBuilder<D.Drop, D.Type> source, [System.Collections.ObjectModel.ReadOnlyCollection<SqlNamedType> value]) => Bind(source.WithTypes((IEnumerable<SqlNamedType>)value)),
+            ("model.d03.createtype.WithValues", DdlBuilder<D.Create, D.Type> source, [System.Collections.ObjectModel.ReadOnlyCollection<Field<string>> value]) => Bind(source.WithValues((IEnumerable<Field<string>>)value)),
+            ("d03.alter-type.add-value", DdlBuilder<D.Alter, D.Type> source, [Field<string> value]) => Bind(source.AddValue(value)),
+            ("d01.alter-table.alter", DdlBuilder<D.Alter, D.Table> source, [Field<int> value]) => Bind(source.Alter(value)),
+            ("d01.alter-table.alter", DdlBuilder<D.Alter, D.Table> source, [Field<long> value]) => Bind(source.Alter(value)),
+            ("d01.alter-table.alter", DdlBuilder<D.Alter, D.Table> source, [Field<short> value]) => Bind(source.Alter(value)),
+            ("d01.alter-table.alter-column", DdlBuilder<D.Alter, D.Table> source, [Field<int> value]) => Bind(source.AlterColumn(value)),
+            ("d01.alter-table.alter-column", DdlBuilder<D.Alter, D.Table> source, [Field<long> value]) => Bind(source.AlterColumn(value)),
+            ("d01.alter-table.alter-column", DdlBuilder<D.Alter, D.Table> source, [Field<short> value]) => Bind(source.AlterColumn(value)),
+            ("d01.alter-table.alter-column-if-exists", DdlBuilder<D.Alter, D.Table> source, [Field<int> value]) => Bind(source.AlterColumnIfExists(value)),
+            ("d01.alter-table.alter-column-if-exists", DdlBuilder<D.Alter, D.Table> source, [Field<long> value]) => Bind(source.AlterColumnIfExists(value)),
+            ("d01.alter-table.alter-column-if-exists", DdlBuilder<D.Alter, D.Table> source, [Field<short> value]) => Bind(source.AlterColumnIfExists(value)),
+            ("d01.alter-table.alter-if-exists", DdlBuilder<D.Alter, D.Table> source, [Field<int> value]) => Bind(source.AlterIfExists(value)),
+            ("d01.alter-table.alter-if-exists", DdlBuilder<D.Alter, D.Table> source, [Field<long> value]) => Bind(source.AlterIfExists(value)),
+            ("d01.alter-table.alter-if-exists", DdlBuilder<D.Alter, D.Table> source, [Field<short> value]) => Bind(source.AlterIfExists(value)),
+            ("d03.create-type.as-enum", DdlBuilder<D.Create, D.Type> source, [Field<string>[] value]) => Bind(source.AsEnum(value)),
+            ("d03.create-type.as-enum", DdlBuilder<D.Create, D.Type> source, [System.Collections.ObjectModel.ReadOnlyCollection<Field<string>> value]) => Bind(source.AsEnum((IEnumerable<Field<string>>)value)),
+            ("d01.create-table-element-list.column", DdlBuilder<D.Create, D.Table> source, [Field<int> value]) => Bind(source.Column(value)),
+            ("d01.create-table-element-list.column", DdlBuilder<D.Create, D.Table> source, [Field<long> value]) => Bind(source.Column(value)),
+            ("d01.create-table-element-list.column", DdlBuilder<D.Create, D.Table> source, [Field<short> value]) => Bind(source.Column(value)),
+            ("d08.comment-on-routine-parameters.parameters", DdlBuilder<D.Comment, D.CommentTarget> source, [RoutineParameterMetadata[] value]) => Bind(source.Parameters(value)),
+            ("d08.comment-on-routine-parameters.parameters", DdlBuilder<D.Comment, D.CommentTarget> source, [System.Collections.ObjectModel.ReadOnlyCollection<RoutineParameterMetadata> value]) => Bind(source.Parameters((IEnumerable<RoutineParameterMetadata>)value)),
+            ("d03.alter-type.rename-value", DdlBuilder<D.Alter, D.Type> source, [Field<string> value]) => Bind(source.RenameValue(value)),
+            ("d03.alter-type-rename-value-to.to", DdlBuilder<D.Alter, D.Type> source, [Field<string> value]) => Bind(source.To(value)),
+            _ => null
+        };
+}

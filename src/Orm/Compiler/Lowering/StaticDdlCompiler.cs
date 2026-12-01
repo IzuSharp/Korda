@@ -35,7 +35,7 @@ internal static class StaticDdlCompiler
         {
             var command = result.Complete();
             recipes.Add(finish.ReplayRecipeId);
-            return new(completion, command, recipes.ToImmutable(), relations.Used);
+            return new(completion, command, recipes.ToImmutable(), relations.Used, [.. operands.TableReads]);
         }
         catch (KordaOrmException error)
         {
@@ -44,7 +44,7 @@ internal static class StaticDdlCompiler
         }
     }
 
-    private static StructuralDdlBuilder? Builder(IInvocationOperation call, KnownMethodMatcher matcher,
+    internal static StructuralDdlBuilder? Builder(IInvocationOperation call, KnownMethodMatcher matcher,
         ImmutableArray<string>.Builder recipes, StructuralDdlArgument operands, out ScalarProblem? problem)
     {
         var (binding, diagnostic) = matcher.Match(call.TargetMethod);

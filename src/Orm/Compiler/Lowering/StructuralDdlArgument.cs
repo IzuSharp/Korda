@@ -6,8 +6,10 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Lowering;
 
-internal sealed class StructuralDdlArgument(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes)
+internal sealed partial class StructuralDdlArgument(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes)
 {
+    internal List<ILocalReferenceOperation> TableReads { get; } = [];
+
     private sealed class Unproved(IOperation input, string code, string detail) : Exception(detail)
     {
         internal ScalarProblem Problem { get; } = new(input, code, detail);
@@ -34,10 +36,21 @@ internal sealed class StructuralDdlArgument(KnownMethodMatcher matcher, Immutabl
 
     private object? Read(IOperation input, ITypeSymbol type)
     {
+        if (input is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } reference &&
+            type is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
+            input = reference.Operand;
+        if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var underlying] })
+        {
+            if (input.ConstantValue is { HasValue: true, Value: null }) return null;
+            if (input is IConversionOperation { OperatorMethod: null } lift) input = lift.Operand;
+            type = underlying;
+        }
+        type = type.WithNullableAnnotation(NullableAnnotation.NotAnnotated);
+
         if (input.ConstantValue is { HasValue: true } constant)
         {
             if (constant.Value is null) return null;
-            if (type.SpecialType is SpecialType.System_String or SpecialType.System_Int64 or SpecialType.System_Boolean)
+            if (type.SpecialType is SpecialType.System_String or SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_Boolean)
                 return constant.Value;
             if (type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Language" && constant.Value is int number)
             {
@@ -45,10 +58,16 @@ internal sealed class StructuralDdlArgument(KnownMethodMatcher matcher, Immutabl
                 {
                     "Korda.Orm.SqlPrivilege" when Enum.IsDefined((SqlPrivilege)number) => (SqlPrivilege)number,
                     "Korda.Orm.SqlDependencyMode" when Enum.IsDefined((SqlDependencyMode)number) => (SqlDependencyMode)number,
+                    "Korda.Orm.SqlTableData" when Enum.IsDefined((SqlTableData)number) => (SqlTableData)number,
+                    "Korda.Orm.SqlTableCommitAction" when Enum.IsDefined((SqlTableCommitAction)number) => (SqlTableCommitAction)number,
+                    "Korda.Orm.SqlIdentityRestart" when Enum.IsDefined((SqlIdentityRestart)number) => (SqlIdentityRestart)number,
+                    "Korda.Orm.SqlCommentObjectType" when Enum.IsDefined((SqlCommentObjectType)number) => (SqlCommentObjectType)number,
+                    "Korda.Orm.SqlTableScope" when Enum.IsDefined((SqlTableScope)number) => (SqlTableScope)number,
                     _ => throw new Unproved(input, "ORMPC008", "Invalid structural DDL enum value.")
                 };
             }
         }
+        if (TryInspect(input, out var inspected)) return inspected;
         if (type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString() == "Korda.Orm.SqlName")
         {
             var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
@@ -63,6 +82,21 @@ internal sealed class StructuralDdlArgument(KnownMethodMatcher matcher, Immutabl
         {
             if (input is IConversionOperation { OperatorMethod: null, Operand.Type: IArrayTypeSymbol, Conversion.IsReference: true } cast)
                 input = cast.Operand;
+            if (input is IConversionOperation { OperatorMethod: null, Operand: { Type: INamedTypeSymbol actual } source } &&
+                actual.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
+                actual.ContainingAssembly.Name == "System.Collections.Immutable" && SymbolEqualityComparer.Default.Equals(actual.TypeArguments[0], element))
+            {
+                var frozen = Read(source, actual);
+                return frozen switch
+                {
+                    ImmutableArray<SqlViewField> fields => Array.AsReadOnly(fields.ToArray()),
+                    ImmutableArray<SqlKeyColumn> columns => Array.AsReadOnly(columns.ToArray()),
+                    ImmutableArray<SqlNamedType> types => Array.AsReadOnly(types.ToArray()),
+                    ImmutableArray<Field<string>> values => Array.AsReadOnly(values.ToArray()),
+                    ImmutableArray<RoutineParameterMetadata> parameters => Array.AsReadOnly(parameters.ToArray()),
+                    _ => throw new Unproved(input, "ORMPC004", "The DDL collection has no immutable model recipe.")
+                };
+            }
             return ReadArray(input, element, enumerable: true);
         }
         if (type.ToDisplayString() == "Korda.Orm.SqlTypeDescriptor" && input is IPropertyReferenceOperation
@@ -78,6 +112,16 @@ internal sealed class StructuralDdlArgument(KnownMethodMatcher matcher, Immutabl
             recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
             return descriptor;
         }
+        if (input is ILocalReferenceOperation local && type.ToDisplayString() == "Korda.Orm.Table")
+        {
+            var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+            var retained = NameInspectionLiteral.ReadRetainedPhysicalTable(local, matcher, bindings)
+                ?? throw new Unproved(local, "ORMPC004", "The table must be an unchanged physical declaration.");
+            recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
+            TableReads.Add(local);
+            return retained;
+        }
+        if (input is IInvocationOperation fieldCall && ReadField(fieldCall) is { } scalarField) return scalarField;
         if (input is IInvocationOperation sql && matcher.Match(sql.TargetMethod).Binding is { } operation &&
             operation.ReplayRecipeId == "Korda.Orm.Sql." + sql.TargetMethod.Name)
         {
@@ -90,10 +134,10 @@ internal sealed class StructuralDdlArgument(KnownMethodMatcher matcher, Immutabl
             {
                 var fields = sql.Arguments.OrderBy(a => a.Parameter!.Ordinal)
                     .Select(a => Read(a.Value, a.Parameter!.Type)).ToArray();
-                IStatementPart? query = fields switch
+                Query<object>? query = fields switch
                 {
-                    [Field<int> first] => Sql.Select(first),
-                    [Field<int> first, Field<int> second] => Sql.Select(first, second),
+                    [Field<int> first] => PreserveShape(Sql.Select(first)),
+                    [Field<int> first, Field<int> second] => PreserveShape(Sql.Select(first, second)),
                     _ => null
                 };
                 if (query is not null)
@@ -151,6 +195,15 @@ internal sealed class StructuralDdlArgument(KnownMethodMatcher matcher, Immutabl
             "string" => Materialize<string>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),
             "Korda.Orm.Table" => Materialize<Table>(),
+            "Korda.Orm.IField" => Materialize<IField>(),
+            "Korda.Orm.Condition" => Materialize<Condition>(),
+            "Korda.Orm.SqlTableElement" => Materialize<SqlTableElement>(),
+            "Korda.Orm.SqlIndex" => Materialize<SqlIndex>(),
+            "Korda.Orm.Field<string>" => Materialize<Field<string>>(),
+            "Korda.Orm.SqlViewField" => Materialize<SqlViewField>(),
+            "Korda.Orm.SqlNamedType" => Materialize<SqlNamedType>(),
+            "Korda.Orm.SqlKeyColumn" => Materialize<SqlKeyColumn>(),
+            "Korda.Orm.RoutineParameterMetadata" => Materialize<RoutineParameterMetadata>(),
             "Korda.Orm.SqlTypeDescriptor" => Materialize<SqlTypeDescriptor>(),
             "Korda.Orm.SqlPrivilege" => Materialize<SqlPrivilege>(),
             "Korda.Orm.SqlConstraint" => Materialize<SqlConstraint>(),
