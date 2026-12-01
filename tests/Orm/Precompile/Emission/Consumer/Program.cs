@@ -922,6 +922,18 @@ internal static partial class Program
                 text: Sql.Value<string?>(Read(value, "text"))),
             start: Read((int?)2, "start"))).Single(Read(session, "session"));
 
+    private static long? SignedDivision(OrmSession session, short numerator, long? denominator) =>
+        Sql.Select(NumericFields.IntegerDivide(right: checked((short?)Read(denominator, "divisor")),
+            left: Sql.Value(Read(numerator, "numerator")))).Single(Read(session, "session"));
+
+    private static long? SignedRemainder(OrmSession session, long? left, long right) =>
+        Sql.Select(Sql.Value(Read(left, "dividend")).Modulo(Sql.Value(Read(right, "divisor"))))
+            .Single(Read(session, "session"));
+
+    private static double? ApproximateDivision(OrmSession session, float? value) =>
+        Sql.Select(NumericFields.Divide(right: Sql.Literal(0.25f), left: Sql.Value(Read(value, "float"))))
+            .Single(Read(session, "session"));
+
     private static void CheckLiftedNumbers(OrmSession session, bool matched)
     {
         foreach (bool ordinary in new[] { true, false })
@@ -943,6 +955,18 @@ internal static partial class Program
             foreach (var (input, expected) in new (string?, string?)[] { ("abcd", "bç"), (null, null) })
                 Check(() => ordinary ? OriginalLiftedText(session, input) : LiftedText(session, input),
                     expected, "length,replacement,search,text,start,session", 5);
+            long? Divide(long? divisor) => ordinary
+                ? OriginalSignedDivision(session, -17, divisor) : SignedDivision(session, -17, divisor);
+            Check(() => Divide(5), (long?)-3, "divisor,numerator,session");
+            Check(() => Divide(null), (long?)null, "divisor,numerator,session");
+            Check(() => ordinary ? OriginalSignedRemainder(session, -17, 5) : SignedRemainder(session, -17, 5),
+                (long?)-2, "dividend,divisor,session");
+            foreach (float? value in new float?[] { 1.25f, null })
+                Check(() => ordinary ? OriginalApproximateDivision(session, value) : ApproximateDivision(session, value),
+                    value.HasValue ? 5d : (double?)null, "float,session", 1);
+            Events.Clear();
+            try { Divide(long.MaxValue); throw new Exception("Missing checked divisor overflow."); }
+            catch (OverflowException) when (string.Join(",", Events) == "divisor") { }
             Check<int?>(() => Bits(13, 6), 4, "right,left,session");
             Check<int?>(() => Bits(13, null), null, "right,left,session");
             foreach (double? value in new double?[] { -12.25, null })

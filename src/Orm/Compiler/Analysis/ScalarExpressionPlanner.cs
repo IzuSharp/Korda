@@ -74,13 +74,20 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Composite(call, binding, field, binding.ParameterRoles.Length, false, parentGroup, SpecialType.System_String);
         if (ArithmeticRecipe.Kind(binding) is { } kind)
         {
-            var input = ArithmeticRecipe.Input(call.TargetMethod)?.SpecialType ?? SpecialType.None;
-            var result = input == SpecialType.System_Int32 ? SpecialType.System_Int64 : input;
-            if (result is not (SpecialType.System_Int64 or SpecialType.System_Double or SpecialType.System_Decimal) ||
-                carrier.SpecialType != result)
+            var input = ArithmeticRecipe.Input(call.TargetMethod);
+            if (input is null || ScalarValueType.Find(input) is not { } operand)
+                return Reject(call, "ORMPC012", "The arithmetic input has no typed field recipe.");
+            var promoted = operand.Carrier switch
+            {
+                SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 => SpecialType.System_Int64,
+                SpecialType.System_Single or SpecialType.System_Double => SpecialType.System_Double,
+                SpecialType.System_Decimal => SpecialType.System_Decimal,
+                _ => SpecialType.None
+            };
+            if (promoted == SpecialType.None || ScalarValueType.Find(carrier)?.Carrier != promoted)
                 return Reject(call, "ORMPC012", "The promoted arithmetic result does not match the field.");
             int count = kind is ArithmeticKind.Abs or ArithmeticKind.Negate ? 1 : 2;
-            return Composite(call, binding, field, count, allowRawRight: true, parentGroup, input);
+            return Composite(call, binding, field, count, true, parentGroup, operand.Carrier, liftedArithmetic: true);
         }
         if (carrier.SpecialType != SpecialType.System_Int32)
             return Reject(call, "ORMPC012", "This scalar carrier has no typed result recipe.");
@@ -130,7 +137,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
         int arity, bool allowRawRight, int? parentGroup, SpecialType childCarrier = SpecialType.System_Int32,
-        ScalarFunctionSignature? signature = null)
+        ScalarFunctionSignature? signature = null, bool liftedArithmetic = false)
     {
         if (call.Arguments.Length != arity || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
             return Reject(call, "ORMPC012", "Unexpected scalar operation inputs.");
@@ -141,9 +148,9 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
-            bool MatchesCarrier(ITypeSymbol carrier) => signature is null
-                ? carrier.SpecialType == childCarrier
-                : MatchesScalarType(carrier, ScalarFunctionRecipes.Input(signature, parameter.Ordinal));
+            bool MatchesCarrier(ITypeSymbol value) =>
+                signature is not null ? MatchesScalarType(value, ScalarFunctionRecipes.Input(signature, parameter.Ordinal)) :
+                liftedArithmetic ? ScalarValueType.Find(value)?.Carrier == childCarrier : value.SpecialType == childCarrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
                 MatchesCarrier(parameter.Type) &&
                 (signature is not null || childCarrier == SpecialType.System_String || allowRawRight && parameter.Ordinal == 1))

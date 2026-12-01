@@ -153,19 +153,33 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode Arithmetic(ScalarExpressionPlan expression, ArithmeticKind kind, SqlTypeDescriptor result)
     {
-        var carrier = ArithmeticRecipe.Input(expression.Invocation.TargetMethod)!;
-        var input = ScalarValueType.Find(carrier)!.Descriptor;
-        SqlNode Child(ScalarExpressionPlan operand) => carrier.SpecialType switch
+        var left = NumericOperand(expression.Operands[0]);
+        var leftType = SqlSemanticBuilder.RelationalFieldType(left)!;
+        SqlNode? right = expression.RawOperands is [{ CaptureOrdinal: var capture }]
+            ? Captured(capture, captures[capture].Descriptor)
+            : expression.Operands.Length == 2 ? NumericOperand(expression.Operands[1]) : null;
+        var rightType = right is null ? null : SqlSemanticBuilder.RelationalFieldType(right);
+        return SqlSemanticBuilder.PromotedArithmetic(kind, left, leftType, right, rightType, result);
+    }
+
+    private SqlNode NumericOperand(ScalarExpressionPlan operand)
+    {
+        var field = (INamedTypeSymbol)operand.Invocation.Type!;
+        return ScalarValueType.Find(field.TypeArguments[0])?.Member switch
         {
-            SpecialType.System_Int32 => Int32Node(operand),
-            SpecialType.System_Int64 => Int64(operand).Node,
-            SpecialType.System_Double => Leaf(operand, SqlTypes.Float64).Node,
-            SpecialType.System_Decimal => Leaf(operand, SqlTypes.Decimal).Node,
-            _ => throw new InvalidOperationException("Unsupported arithmetic input descriptor.")
+            nameof(SqlTypes.Int16) => Leaf(operand, SqlTypes.Int16).Node,
+            nameof(SqlTypes.NullableInt16) => Leaf(operand, SqlTypes.NullableInt16).Node,
+            nameof(SqlTypes.Int32) => Int32Node(operand),
+            nameof(SqlTypes.NullableInt32) => Leaf(operand, SqlTypes.NullableInt32).Node,
+            nameof(SqlTypes.Int64) => Int64(operand).Node,
+            nameof(SqlTypes.NullableInt64) => Leaf(operand, SqlTypes.NullableInt64).Node,
+            nameof(SqlTypes.Float32) => Leaf(operand, SqlTypes.Float32).Node,
+            nameof(SqlTypes.NullableFloat32) => Leaf(operand, SqlTypes.NullableFloat32).Node,
+            nameof(SqlTypes.Float64) => Leaf(operand, SqlTypes.Float64).Node,
+            nameof(SqlTypes.NullableFloat64) => Leaf(operand, SqlTypes.NullableFloat64).Node,
+            nameof(SqlTypes.Decimal) => Leaf(operand, SqlTypes.Decimal).Node,
+            nameof(SqlTypes.NullableDecimal) => Leaf(operand, SqlTypes.NullableDecimal).Node,
+            _ => throw new InvalidOperationException("Unregistered arithmetic operand.")
         };
-        var left = Child(expression.Operands[0]);
-        var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Captured(capture, input)
-            : expression.Operands.Length == 2 ? Child(expression.Operands[1]) : null;
-        return SqlSemanticBuilder.PromotedArithmetic(kind, left, input, right, right is null ? null : input, result);
     }
 }

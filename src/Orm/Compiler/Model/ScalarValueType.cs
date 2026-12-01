@@ -22,11 +22,15 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.System_Int32, "int", nameof(SqlTypes.Int32), SqlTypes.Int32.Descriptor),
         new(SpecialType.System_Int32, "int?", nameof(SqlTypes.NullableInt32), SqlTypes.NullableInt32.Descriptor),
         new(SpecialType.System_Int64, "long", nameof(SqlTypes.Int64), SqlTypes.Int64.Descriptor),
+        new(SpecialType.System_Int64, "long?", nameof(SqlTypes.NullableInt64), SqlTypes.NullableInt64.Descriptor),
         new(SpecialType.System_Boolean, "bool", nameof(SqlTypes.Boolean), SqlTypes.Boolean.Descriptor),
         new(SpecialType.System_String, "string", nameof(SqlTypes.Text), SqlTypes.Text.Descriptor),
+        new(SpecialType.System_Single, "float", nameof(SqlTypes.Float32), SqlTypes.Float32.Descriptor),
+        new(SpecialType.System_Single, "float?", nameof(SqlTypes.NullableFloat32), SqlTypes.NullableFloat32.Descriptor),
         new(SpecialType.System_Double, "double", nameof(SqlTypes.Float64), SqlTypes.Float64.Descriptor),
         new(SpecialType.System_Double, "double?", nameof(SqlTypes.NullableFloat64), SqlTypes.NullableFloat64.Descriptor),
-        new(SpecialType.System_Decimal, "decimal", nameof(SqlTypes.Decimal), SqlTypes.Decimal.Descriptor)
+        new(SpecialType.System_Decimal, "decimal", nameof(SqlTypes.Decimal), SqlTypes.Decimal.Descriptor),
+        new(SpecialType.System_Decimal, "decimal?", nameof(SqlTypes.NullableDecimal), SqlTypes.NullableDecimal.Descriptor)
     ];
 
     internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>

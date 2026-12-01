@@ -115,6 +115,7 @@ internal sealed class ScalarExpressionEmitter
         long wide => wide.ToString(CultureInfo.InvariantCulture) + "L",
         bool flag => flag ? "true" : "false",
         string text => Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(text, quote: true),
+        float number => FormattableString.Invariant($"global::System.BitConverter.Int32BitsToSingle(unchecked((int)0x{BitConverter.SingleToInt32Bits(number):X8}))"),
         double number => FormattableString.Invariant($"global::System.BitConverter.Int64BitsToDouble(unchecked((long)0x{BitConverter.DoubleToInt64Bits(number):X16}UL))"),
         decimal exact => DecimalOperand(exact),
         System.Numerics.BigInteger integer => "new global::System.Numerics.BigInteger(global::System.Convert.FromBase64String(\"" +
