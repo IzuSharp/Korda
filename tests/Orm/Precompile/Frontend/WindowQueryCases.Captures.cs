@@ -36,6 +36,6 @@ internal static partial class WindowQueryCases
         Case(() => Sql.Select(Sql.Lag(Sql.Value((short?)3), 1, (short?)null).Over())),
         Case(() => Sql.Select(Sql.Lead(Sql.Value((long)3), 1, 9L).Over(Sql.Window()))),
         Case(() => Sql.Select(Sql.RatioToReport(3.5m).Over(Sql.Window().OrderBy(Sql.Two().Desc())))),
-        Case(() => Sql.Select(Sql.LagReference(Sql.Literal<string>("s"), 1, (string?)null).Over())),
+        Case(() => Sql.Select(Sql.LagReference(Sql.Literal<string?>("s"), 1, (string?)null).Over())),
     ];
 }

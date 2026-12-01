@@ -6,7 +6,8 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Lowering;
 
-internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes)
+internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes,
+    IReadOnlyDictionary<ILocalSymbol, WindowHandle>? windowHandles = null)
 {
     internal List<ILocalReferenceOperation> TableReads { get; } = [];
 
@@ -36,6 +37,16 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
 
     internal object? Read(IOperation input, ITypeSymbol type)
     {
+        if (windowHandles is not null && input is ILocalReferenceOperation handle && windowHandles.TryGetValue(handle.Local, out var parameter) &&
+            type is INamedTypeSymbol { Name: "Param", TypeArguments: [var carrier] } && SymbolEqualityComparer.Default.Equals(parameter.Carrier, carrier))
+            return parameter.Field;
+        if (windowHandles is not null && input is IInvocationOperation { Arguments: [var reference] } read &&
+            matcher.Match(read.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "parameter.reference", ReplayRecipeId: { } valueRecipe } &&
+            Read(reference.Value, reference.Parameter!.Type) is IField field)
+        {
+            recipes.Add(valueRecipe);
+            return field;
+        }
         if (input is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } reference &&
             type is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
             input = reference.Operand;

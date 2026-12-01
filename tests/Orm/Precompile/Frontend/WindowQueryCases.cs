@@ -27,6 +27,7 @@ internal static partial class WindowQueryCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyBoundaries(basis, profiles);
+        VerifyExplicitWindows(basis, profiles);
         var catalog = MethodBindingCatalog.Core;
         var uncovered = catalog.Bindings.Where(b => b.ResultRuleId is "window.closed" or "window.captured").Select(b => b.DocumentationId).ToHashSet();
         foreach (var batch in Fixtures().Concat(CapturedFixtures()).Chunk(18))

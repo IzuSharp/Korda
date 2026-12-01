@@ -45,6 +45,9 @@ internal static class ExplicitBindingProof
             if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
                 query.Arguments is not [{ Value: IInvocationOperation field }]) return null;
 
+            if (page is null && query.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.parameter"))
+                return ExplicitWindowProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, valueType, model, matcher, token);
+
             var recipes = ImmutableArray.CreateBuilder<string>();
             var handles = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();
             IInvocationOperation[] operands;
@@ -116,7 +119,7 @@ internal static class ExplicitBindingProof
         return true;
     }
 
-    private static bool HasWrite(BlockSyntax block, ILocalSymbol local, SemanticModel model, CancellationToken token)
+    internal static bool HasWrite(BlockSyntax block, ILocalSymbol local, SemanticModel model, CancellationToken token)
     {
         foreach (var id in block.DescendantNodes().OfType<IdentifierNameSyntax>())
         {

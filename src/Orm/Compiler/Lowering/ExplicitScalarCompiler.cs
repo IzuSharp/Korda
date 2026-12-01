@@ -20,17 +20,27 @@ internal static class ExplicitScalarCompiler
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
-        var slot = new SlotId(1);
-        var parameter = SqlSemanticBuilder.Parameter(slot, descriptor) with { DeclaredName = "explicit", ConversionId = source.Declaration?.CodecId };
-        SqlNode expression = source.ProjectionReads == 2
-            ? SqlSemanticBuilder.ScalarFunction(FunctionId.BitXor, [parameter, parameter], [descriptor, descriptor], descriptor)
-            : parameter;
-        var column = SqlSemanticBuilder.ProjectColumn(expression, descriptor, 0, ordinalAliases: false);
-        var shape = ResultShape.Flat([column]);
-        QueryNode node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
-        if (source.Page is { } page)
-            node = SqlSemanticBuilder.Page(node, parameter, offset: page.OperationId == "query.offset");
+        ResultShape shape;
+        QueryNode node;
+        if (source.Window is { } window)
+        {
+            shape = window.Body.Projection.Shape;
+            node = window.Body.Node;
+        }
+        else
+        {
+            var parameter = SqlSemanticBuilder.Parameter(new SlotId(1), descriptor) with
+                { DeclaredName = "explicit", ConversionId = source.Declaration?.CodecId };
+            SqlNode expression = source.ProjectionReads == 2
+                ? SqlSemanticBuilder.ScalarFunction(FunctionId.BitXor, [parameter, parameter], [descriptor, descriptor], descriptor)
+                : parameter;
+            var column = SqlSemanticBuilder.ProjectColumn(expression, descriptor, 0, ordinalAliases: false);
+            shape = ResultShape.Flat([column]);
+            node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
+            if (source.Page is { } page) node = SqlSemanticBuilder.Page(node, parameter, offset: page.OperationId == "query.offset");
+        }
         var statement = new CompiledStatement(node, shape);
+        ImmutableArray<SqlTypeDescriptor> descriptors = source.Window is { } declared ? [.. declared.Parameters.Select(p => p.Descriptor)] : [descriptor];
         foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
             p =>
             {
@@ -38,12 +48,14 @@ internal static class ExplicitScalarCompiler
                 return SqlRenderer.Compile(statement, p, null);
             }, rejected, token, knownSource: "render"))
         {
-            if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot != slot || p.Type != descriptor || p.ElementIndex != -1))
+            if (template.Parameters.IsEmpty || template.Parameters.Any(p => p.Slot.Value < 1 || p.Slot.Value > descriptors.Length ||
+                    p.Type != descriptors[(int)p.Slot.Value - 1] || p.ElementIndex != -1) ||
+                template.Parameters.Select(p => p.Slot).Distinct().Count() != descriptors.Length)
                 throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
             templates.Add(profile.Name, new(template.Id, template.Sql, profile.Profile, template.Parameters,
                 template.Lists, template.Result) { AppliedRuleIds = template.AppliedRules });
             layouts.Add(new(0, profile.Name), new([], [.. template.Parameters.Select(p =>
-                new OccurrenceTokenBinding(p.Ordinal, 0, -1, TokenSourceKind.ExplicitParameterInput, 0, 0))]));
+                new OccurrenceTokenBinding(p.Ordinal, (int)p.Slot.Value - 1, -1, TokenSourceKind.ExplicitParameterInput, (int)p.Slot.Value - 1, (int)p.Slot.Value - 1))]));
         }
 
         var steps = ImmutableArray.CreateBuilder<EvaluationStep>();
@@ -62,15 +74,21 @@ internal static class ExplicitScalarCompiler
         int previous = bindStep;
         foreach (var argument in terminal.Arguments.Where(a => a.Parameter?.Ordinal != 0 && a.ArgumentKind != ArgumentKind.DefaultValue))
             previous = Step(EvaluationStepKind.TerminalArgument, argument.Value, previous);
-        var input = new ExplicitParameterInput(0, 0, ExplicitInputKind.Scalar, 0, row, descriptor, source.Handles[0],
-            source.Handles[0].Syntax.Span, handleSteps[0], source.Values, source.Values.Syntax.Span, valuesStep, -1, null, 0);
+        var inputs = ImmutableArray.CreateBuilder<ExplicitParameterInput>();
+        for (int i = 0; i < descriptors.Length; i++)
+        {
+            int read = source.Window?.Inputs.IndexOf(i) ?? 0;
+            var handle = source.Handles[read];
+            inputs.Add(new(i, 0, ExplicitInputKind.Scalar, i, source.Window?.Parameters[i].Carrier ?? row, descriptors[i], handle,
+                handle.Syntax.Span, handleSteps[read], source.Values, source.Values.Syntax.Span, valuesStep, -1, null, i));
+        }
         var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.ExplicitBind,
             RuntimeValuePlanner.Describe(source.Bind, source.BindMethod, model, token), source.Bind.Syntax.Span,
-            [renderStep, valuesStep], bindStep, profileStep, valuesStep, [0], layouts.ToImmutable(), 0, site.SourceSpan,
+            [renderStep, valuesStep], bindStep, profileStep, valuesStep, [.. inputs.Select(i => i.InputId)], layouts.ToImmutable(), 0, site.SourceSpan,
             site.SiteId, OwnershipProof.SingleUseRegion, false);
-        var replay = new CaptureReplayPlan(site.TerminalSymbolId, source.Recipes, [], [new(0, 0, null, null)], [],
+        var replay = new CaptureReplayPlan(site.TerminalSymbolId, source.Recipes, [], [.. inputs.Select(i => new ReplayBinding(i.InputId, i.InputId, null, null))], [],
             [boundary], [.. steps.Select(step => step.Ordinal)], [renderStep], identity.CanonicalName);
-        return new(site, [], steps.ToImmutable(), [], [input], [boundary], [new([], 0, node, [], templates.ToImmutable())],
+        return new(site, [], steps.ToImmutable(), [], inputs.ToImmutable(), [boundary], [new([], 0, node, [], templates.ToImmutable())],
             "Args_" + site.SiteId, shape, identity.CanonicalName, [], [.. profiles.Where(p => templates.ContainsKey(p.Name))], replay, "Entry_" + site.SiteId)
             { ExplicitScalar = source };
 

@@ -9,7 +9,7 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Emission;
 
-internal static class ExplicitScalarEmitter
+internal static partial class ExplicitScalarEmitter
 {
     private const string Orm = "global::Korda.Orm.";
     private const string Exec = Orm + "Execution.";
@@ -19,7 +19,9 @@ internal static class ExplicitScalarEmitter
         if (plan.Site.Root.Syntax is not InvocationExpressionSyntax original || !compilation.ContainsSyntaxTree(original.SyntaxTree) ||
             original.ContainsDirectives || plan.Site.Policy == SqlPrecompilePolicy.Off ||
             plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiHexDigitLower(c)) ||
-            plan.Site.SourceSpan != original.Span || plan.ExplicitInputs is not [{ SourceKind: ExplicitInputKind.Scalar, InputId: 0 }] ||
+            plan.Site.SourceSpan != original.Span || plan.ExplicitInputs.IsEmpty ||
+            plan.ExplicitInputs.Where((input, ordinal) => input.SourceKind != ExplicitInputKind.Scalar || input.InputId != ordinal).Any() ||
+            plan.ExplicitInputs.Length != (binding.Window?.Parameters.Length ?? 1) ||
             plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.ExplicitBind, OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
             boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != 0 ||
             plan.CaptureReplayPlan?.MethodIdentity != plan.Site.TerminalSymbolId || plan.ProfileCandidates.IsEmpty ||
@@ -43,18 +45,31 @@ internal static class ExplicitScalarEmitter
         {
             var local = new TextSpan(span.Start - original.SpanStart, span.Length);
             var lines = originalText.Lines.GetLinePositionSpan(local);
-            return new(local, value + new string('\n', lines.End.Line - lines.Start.Line));
+            return new(local, value + new string('\n', Math.Max(0, lines.End.Line - lines.Start.Line - (SourceText.From(value).Lines.Count - 1))));
         }
         // Only immutable local handle reads appear in this proved projection. Keep every
         // read in source order. The profile, values and session remain the caller's C#.
         string handles = string.Join(", ", binding.Handles.Select(h => h.Syntax.ToString()));
         if (binding.Receiver is { } receiver) handles = receiver.Syntax + ", " + handles;
+        if (binding.Window is { } captured) handles += ", " + WindowReplay(compilation, query, binding, captured);
         var changes = new[] { Edit(render.Expression.Span, owner + ".Render"), Edit(query.Span, owner + ".Handles(" + handles + ")") };
         var replacement = (InvocationExpressionSyntax)SyntaxFactory.ParseExpression(originalText.WithChanges(changes).ToString(),
             options: (CSharpParseOptions)original.SyntaxTree.Options);
         var fields = new StringBuilder();
         var profiles = new StringBuilder();
         var bind = new StringBuilder();
+        string queryType = Orm + "Param<" + row + ">";
+        string origin = queryType;
+        string fetchArguments = "var args = new Args(values.GetCaptured(handle));";
+        string snapshots = "internal readonly struct Args(" + Orm + "CapturedParameter<" + row + "> token) { internal readonly " +
+            Orm + "CapturedParameter<" + row + "> C0 = token; }";
+        string windowSource = "";
+        if (binding.Window is { } definition)
+        {
+            origin = "WindowSource";
+            fetchArguments = "";
+            (snapshots, windowSource) = WindowTypes(definition, row);
+        }
         int i = 0;
         foreach (var profile in plan.ProfileCandidates.OrderBy(p => p.Name, StringComparer.Ordinal))
         {
@@ -67,7 +82,12 @@ internal static class ExplicitScalarEmitter
             fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{row}> Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, [], plan.ExplicitInputs));
             profiles.AppendLine($"        if (profile == Profile{i}) return new(query, {i}, null);");
-            bind.AppendLine($"            case {i}: Validate{i}(in args); return new(Plan{i}, args, null);");
+            if (binding.Window is not null)
+            {
+                fields.AppendLine(BindWindow(i, template, layout, plan.ExplicitInputs.Length));
+                bind.AppendLine($"            case {i}: return new(Plan{i}, BindWindow{i}(handle, values), null);");
+            }
+            else bind.AppendLine($"            case {i}: Validate{i}(in args); return new(Plan{i}, args, null);");
             i++;
         }
         string replay = binding.ProjectionReads == 2 ? $"{Orm}Sql.BitXor({Orm}Sql.Value(query), {Orm}Sql.Value(query))" : $"{Orm}Sql.Value(query)";
@@ -81,29 +101,28 @@ internal static class ExplicitScalarEmitter
         string replayQuery = $"{Orm}Sql.Select({replay})";
         if (binding.Page is { } page) replayQuery = $"global::{page.ReplayRecipeId}({replayQuery}, query)";
         string extra = string.Concat(Enumerable.Range(1, binding.Handles.Length - 1).Select(index => $", {Orm}Param<{row}> arg{index}"));
+        string makeOrigin = binding.Window is null ? $"internal static {queryType} Handles({receiverParameter}{queryType} first{extra}) => first;" : windowSource;
+        if (binding.Window is not null) replayQuery = "query.Replay(query.Handles)";
         string generated = $$"""
             #nullable enable
             namespace Korda.Orm.Generated;
             internal static class {{name}}
             {
             {{fields}}
-                internal readonly struct Args({{Orm}}CapturedParameter<{{row}}> token)
-                {
-                    internal readonly {{Orm}}CapturedParameter<{{row}}> C0 = token;
-                }
-                internal static {{Orm}}Param<{{row}}> Handles({{receiverParameter}}{{Orm}}Param<{{row}}> first{{extra}}) => first;
-                internal static Rendered Render({{Orm}}Param<{{row}}> query, {{Orm}}SqlProfile profile)
+                {{snapshots}}
+                {{makeOrigin}}
+                internal static Rendered Render({{origin}} query, {{Orm}}SqlProfile profile)
                 {
             {{profiles}}
                     return new(query, -1, {{Orm}}SqlRenderer.Render({{replayQuery}}, profile));
                 }
-                internal readonly struct Rendered({{Orm}}Param<{{row}}> handle, int profile, {{Orm}}RenderedTemplate<{{row}}>? fallback)
+                internal readonly struct Rendered({{origin}} handle, int profile, {{Orm}}RenderedTemplate<{{row}}>? fallback)
                 {
                     internal Invocation Bind({{Orm}}ParameterValues values)
                     {
                         if (fallback != null) return new(null, default, {{Orm}}TemplateBindingExtensions.Bind(fallback, values));
                         global::System.ArgumentNullException.ThrowIfNull(values);
-                        var args = new Args(values.GetCaptured(handle));
+                        {{fetchArguments}}
                         switch (profile)
                         {
             {{bind}}

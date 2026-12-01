@@ -84,12 +84,13 @@ internal sealed partial class ScalarExpressionPlanner
             {
                 if (element is not IInvocationOperation key || matcher.Match(key.TargetMethod).Binding is not { } direction ||
                     direction.ReplayRecipeId is not ("Korda.Orm.FieldOperations.Asc" or "Korda.Orm.FieldOperations.Desc") ||
-                    key.Arguments is not [{ Value: IInvocationOperation field }] || !field.Arguments.IsEmpty ||
+                    key.Arguments is not [{ Value: IInvocationOperation field }, { Value.ConstantValue: { HasValue: true, Value: int nulls } }] ||
+                    !Enum.IsDefined((NullOrder)nulls) || !field.Arguments.IsEmpty ||
                     matcher.Match(field.TargetMethod).Binding is not { } number || number.OperationId is not ("atom.a02.one" or "atom.a02.two" or "atom.a02.zero"))
                     return null;
                 Field<int> literal = number.OperationId switch { "atom.a02.one" => Sql.One(), "atom.a02.two" => Sql.Two(), _ => Sql.Zero() };
-                fields.Add(key.TargetMethod.Name == "Asc" ? literal.Asc() : literal.Desc());
-                replays.Add($"global::{direction.ReplayRecipeId}(global::{number.ReplayRecipeId}())");
+                fields.Add(key.TargetMethod.Name == "Asc" ? literal.Asc((NullOrder)nulls) : literal.Desc((NullOrder)nulls));
+                replays.Add($"global::{direction.ReplayRecipeId}(global::{number.ReplayRecipeId}(), global::Korda.Orm.NullOrder.{(NullOrder)nulls})");
                 constants.Add(number);
                 constants.Add(direction);
             }
