@@ -25,8 +25,9 @@ internal static class DeclaredCommandCompiler
             throw new ProfileLoweringException("ORMPC003", "The declared command has no proved construction.");
         var (binding, error) = matcher.Match(constructor.TargetMethod);
         if (error is not null) throw new ProfileLoweringException(error, "The declared command needs an exact binding.");
+        bool templateParts = constructor.TargetMethod.Parameters is [_, _, { Name: "parts", IsParams: true }];
         if (binding!.OperationId != "declared.command" || binding.ReplayRecipeId != "Korda.Orm.Sql.Command" ||
-            constructor.TargetMethod.Parameters is not [_, _, { Name: "firstBinding" }, { IsParams: true }]) return null;
+            !templateParts && constructor.TargetMethod.Parameters is not [_, _, { Name: "firstBinding" }, { IsParams: true }]) return null;
         var profileOperand = constructor.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
         var profile = SessionProfileFacts.ExactFactoryProfile(profileOperand, model, token) ??
             throw new ProfileLoweringException("ORMPC004", "The declared SQL needs an exact provider profile.");
@@ -36,7 +37,7 @@ internal static class DeclaredCommandCompiler
             throw new ScalarValidationException(constructor, new ArgumentException("The SQL text must have a value."));
 
         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
-        var fields = ImmutableArray.CreateBuilder<ScalarExpressionPlan>();
+        var operands = ImmutableArray.CreateBuilder<DeclaredCommandOperand>();
         foreach (var argument in terminal.Arguments)
         {
             if (argument.Parameter!.Ordinal == 0)
@@ -48,12 +49,16 @@ internal static class DeclaredCommandCompiler
                         case 0 or 1:
                             planner.Steps.Add(new(planner.Steps.Count, EvaluationStepKind.Value, child.Value.Syntax.Span, [], child.Value.Type));
                             break;
-                        case 2:
-                            Add(child.Value);
+                        case 2 when !templateParts:
+                            Add(child.Value, null);
                             break;
-                        case 3 when child.ArgumentKind == ArgumentKind.ParamArray &&
+                        case 2 or 3 when child.ArgumentKind == ArgumentKind.ParamArray &&
                             child.Value is IArrayCreationOperation { IsImplicit: true, Initializer: { } array }:
-                            foreach (var item in array.ElementValues) Add(item);
+                            foreach (var item in array.ElementValues)
+                            {
+                                if (templateParts) AddTemplatePart(item);
+                                else Add(item, null);
+                            }
                             break;
                         default:
                             throw new ProfileLoweringException("ORMPC003", "The declared SQL field list must have a proved expansion.");
@@ -63,17 +68,33 @@ internal static class DeclaredCommandCompiler
             else if (argument.ArgumentKind != ArgumentKind.DefaultValue) planner.TerminalArgument(argument);
         }
         var compiler = new ScalarFieldCompiler(planner.Captures.ToImmutable(), planner.Int32Descriptor, planner.TextDescriptor);
-        IField[] children = [.. fields.Select(field => compiler.Int32(field))];
+        IField[] children = [.. operands.Select(operand => compiler.Int32(operand.Field))];
         DeclaredSqlCommand command;
-        try { command = Sql.Command(profile, text, children[0], children[1..]); }
+        try
+        {
+            command = templateParts ? Sql.Command(profile, text, [.. children.Select(SqlTemplatePart.From)]) :
+                Sql.Command(profile, text, children[0], children[1..]);
+        }
         catch (KordaOrmException invalid) when (invalid.Code is "KORM-MODEL-001" or "KORM-QUERY-002" or "KORM-QUERY-003" or "KORM-SCOPE-001")
         { throw new ScalarValidationException(constructor, invalid); }
-        var recipes = fields.SelectMany(f => f.ReplayRecipes()).Append(binding.ReplayRecipeId).ToImmutableArray();
+        var recipes = operands.SelectMany(o => o.ReplayRecipes()).Append(binding.ReplayRecipeId).ToImmutableArray();
         return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, command.Node, recipes,
             target => SqlRenderer.Render(command, target), profiles, rejected, token) with
-            { DeclaredCommand = new(constructor, binding, text, fields.ToImmutable()) };
+            { DeclaredCommand = new(constructor, binding, text, operands.ToImmutable()) };
 
-        void Add(IOperation part)
+        void AddTemplatePart(IOperation item)
+        {
+            if (item is not IInvocationOperation call)
+                throw new ProfileLoweringException("ORMPC003", "The declared SQL part must have a proved construction.");
+            var (part, problem) = matcher.Match(call.TargetMethod);
+            if (problem is not null) throw new ProfileLoweringException(problem, "The SQL template part needs an exact binding.");
+            if (part is not { OperationId: "declared.template-child", ReplayRecipeId: "Korda.Orm.SqlTemplatePart.From",
+                    DocumentationId: "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.IField)" } || call.Arguments is not [var field])
+                throw new ProfileLoweringException("ORMPC012", "The SQL part requires a proved field replay recipe.");
+            Add(field.Value, new(call, part));
+        }
+
+        void Add(IOperation part, DeclaredTemplatePart? wrapper)
         {
             if (part is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) part = upcast.Operand;
             var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
@@ -82,7 +103,7 @@ internal static class DeclaredCommandCompiler
                 throw new ProfileLoweringException("ORMPC012", "The declared binding requires a known Int32 SQL field.");
             var expression = planner.Build(part);
             if (expression is null) throw new ProfileLoweringException(planner.Problem!.Code, planner.Problem.Reason);
-            fields.Add(expression);
+            operands.Add(new(expression, wrapper));
         }
     }
 }
