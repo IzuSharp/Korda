@@ -19,7 +19,7 @@ internal static class SqliteJsonPathWriter
             throw Reject("returning", "JSON_QUERY requires nullable JsonText. JSON_VALUE accepts nullable JsonText or text.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
             || pathNode.Type != SqlTypes.Text.Descriptor || SingleTarget(path.Value) is not { } sqlitePath)
-            throw Reject("path", "A fixed root, member or nonnegative array index is required.");
+            throw Reject("path", "A fixed root, member or absolute or last-relative array index is required.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
@@ -143,16 +143,51 @@ internal static class SqliteJsonPathWriter
             }
             else
             {
-                if (path[i] != '[') return null;
-                int start = ++i;
-                while (i < path.Length && char.IsAsciiDigit(path[i])) i++;
-                if (i == start || i == path.Length || path[i] != ']' ||
-                    (i - start > 1 && path[start] == '0') ||
-                    !int.TryParse(path.AsSpan(start, i - start), NumberStyles.None, CultureInfo.InvariantCulture, out _))
-                    return null;
+                if (path[i++] != '[') return null;
+                int content = i;
+                SkipWhitespace(path, ref i);
+                int index = 0;
+                bool relative = path.AsSpan(i).StartsWith("last", StringComparison.Ordinal);
+                if (relative)
+                {
+                    i += 4;
+                    SkipWhitespace(path, ref i);
+                    if (i < path.Length && path[i] == '-')
+                    {
+                        i++;
+                        SkipWhitespace(path, ref i);
+                        if (!Index(path, ref i, out index) || index == int.MaxValue) return null;
+                    }
+                }
+                else if (!Index(path, ref i, out index)) return null;
+                SkipWhitespace(path, ref i);
+                if (i >= path.Length || path[i] != ']') return null;
+                if (relative || !char.IsAsciiDigit(path[content]) || !char.IsAsciiDigit(path[i - 1]))
+                {
+                    normalized ??= new StringBuilder(path.Length);
+                    normalized.Append(path, copied, content - copied);
+                    // SQLite counts #-N backwards from one. SQL/JSON last is the final element.
+                    if (relative) normalized.Append("#-");
+                    normalized.Append((relative ? index + 1 : index).ToString(CultureInfo.InvariantCulture));
+                    copied = i;
+                }
                 i++;
             }
         }
         return normalized is null ? path : normalized.Append(path, copied, path.Length - copied).ToString();
+    }
+
+    private static bool Index(string path, ref int position, out int index)
+    {
+        int start = position;
+        while (position < path.Length && char.IsAsciiDigit(path[position])) position++;
+        index = 0;
+        return start < position && (position == start + 1 || path[start] != '0') &&
+            int.TryParse(path.AsSpan(start, position - start), NumberStyles.None, CultureInfo.InvariantCulture, out index);
+    }
+
+    private static void SkipWhitespace(string path, ref int position)
+    {
+        while (position < path.Length && path[position] is ' ' or '\t' or '\r' or '\n') position++;
     }
 }
