@@ -310106,6 +310106,6066 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.WithClause.Update",
       "AvailabilityId": "cte.update"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns(Korda.Orm.MergeTarget,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumnsN",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns(Korda.Orm.MergeTarget,System.Collections.Generic.IEnumerable{Korda.Orm.IField})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumnsN",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``1(Korda.Orm.MergeTarget,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`1<!!0>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``10(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 10,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``11(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 11,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``12(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 12,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``13(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 13,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``14(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 14,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``15(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 15,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``16(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 16,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``17(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 17,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``18(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 18,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``19(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 19,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``2(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`2<!!0,!!1>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``20(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 20,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``21(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19},Korda.Orm.Field{``20})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 21,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>",
+        "Korda.Orm.Field`1<!!20>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 21,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``22(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19},Korda.Orm.Field{``20},Korda.Orm.Field{``21})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 22,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>",
+        "Korda.Orm.Field`1<!!20>",
+        "Korda.Orm.Field`1<!!21>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 21,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 22,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``3(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`3<!!0,!!1,!!2>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``4(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`4<!!0,!!1,!!2,!!3>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``5(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`5<!!0,!!1,!!2,!!3,!!4>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``6(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`6<!!0,!!1,!!2,!!3,!!4,!!5>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``7(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``8(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 8,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Columns``9(Korda.Orm.MergeTarget,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Columns",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>",
+      "OperationId": "keyed-merge.columns",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Columns",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto(Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeTarget",
+      "OperationId": "merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto(Korda.Orm.Table,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumnsN",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto(Korda.Orm.Table,System.Collections.Generic.IEnumerable{Korda.Orm.IField})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumnsN",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``1(Korda.Orm.Table,Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`1<!!0>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``10(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 10,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``11(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 11,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``12(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 12,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``13(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 13,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``14(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 14,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``15(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 15,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``16(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 16,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``17(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 17,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``18(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 18,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``19(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 19,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``2(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`2<!!0,!!1>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``20(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 20,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``21(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19},Korda.Orm.Field{``20})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 21,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>",
+        "Korda.Orm.Field`1<!!20>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 21,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``22(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8},Korda.Orm.Field{``9},Korda.Orm.Field{``10},Korda.Orm.Field{``11},Korda.Orm.Field{``12},Korda.Orm.Field{``13},Korda.Orm.Field{``14},Korda.Orm.Field{``15},Korda.Orm.Field{``16},Korda.Orm.Field{``17},Korda.Orm.Field{``18},Korda.Orm.Field{``19},Korda.Orm.Field{``20},Korda.Orm.Field{``21})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 22,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>",
+        "Korda.Orm.Field`1<!!9>",
+        "Korda.Orm.Field`1<!!10>",
+        "Korda.Orm.Field`1<!!11>",
+        "Korda.Orm.Field`1<!!12>",
+        "Korda.Orm.Field`1<!!13>",
+        "Korda.Orm.Field`1<!!14>",
+        "Korda.Orm.Field`1<!!15>",
+        "Korda.Orm.Field`1<!!16>",
+        "Korda.Orm.Field`1<!!17>",
+        "Korda.Orm.Field`1<!!18>",
+        "Korda.Orm.Field`1<!!19>",
+        "Korda.Orm.Field`1<!!20>",
+        "Korda.Orm.Field`1<!!21>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 21,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 22,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``3(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`3<!!0,!!1,!!2>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``4(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`4<!!0,!!1,!!2,!!3>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``5(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`5<!!0,!!1,!!2,!!3,!!4>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``6(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`6<!!0,!!1,!!2,!!3,!!4,!!5>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``7(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``8(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 8,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.MergeInto``9(Korda.Orm.Table,Korda.Orm.Field{``0},Korda.Orm.Field{``1},Korda.Orm.Field{``2},Korda.Orm.Field{``3},Korda.Orm.Field{``4},Korda.Orm.Field{``5},Korda.Orm.Field{``6},Korda.Orm.Field{``7},Korda.Orm.Field{``8})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "MergeInto",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "Korda.Orm.Field`1<!!2>",
+        "Korda.Orm.Field`1<!!3>",
+        "Korda.Orm.Field`1<!!4>",
+        "Korda.Orm.Field`1<!!5>",
+        "Korda.Orm.Field`1<!!6>",
+        "Korda.Orm.Field`1<!!7>",
+        "Korda.Orm.Field`1<!!8>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMergeColumns`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>",
+      "OperationId": "keyed-merge.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.MergeInto",
+      "ResultRuleId": "metadata.cte-mutation",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.MergeInto",
+      "AvailabilityId": "keyed-merge.pg18"
     }
   ]
 }

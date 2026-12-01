@@ -29,6 +29,12 @@ internal static partial class NameInspectionLiteral
                 default: throw new UnprovenOperand();
             }
         }
+        else if (method.ContainingType.Name == nameof(Sql) && method.Name == nameof(Sql.MergeInto) &&
+            Declaration(args[0], matcher, bindings) is Table plainTarget)
+            result = args.Length == 1 ? Sql.MergeInto(plainTarget) : Sql.MergeInto(plainTarget, Fields(1));
+        else if (method.ContainingType.Name == nameof(KeyedMergeOperations) && method.Name == nameof(KeyedMergeOperations.Columns) &&
+            Declaration(args[0], matcher, bindings) is MergeTarget command)
+            result = command.Columns(Fields(1));
         else if (method.ContainingType.Name == nameof(KeyedMergeOperations) &&
             Declaration(args[0], matcher, bindings) is KeyedMergeColumnsN state)
         {

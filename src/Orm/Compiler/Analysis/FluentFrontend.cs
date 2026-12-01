@@ -118,7 +118,23 @@ internal static class FluentFrontend
                 return ddl is null ? Reject(site, problem!.Origin, problem.Code, problem.Reason) :
                     Lower(rejected => StaticDdlCompiler.Compile(model, site, terminal, endpoint, ddl, matcher, profiles, rejected, token));
             }
-            var command = SchemaCommandCompiler.Prove(terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, schemas, out var reason);
+            var mutation = terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
+            if (mutation is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) mutation = upcast.Operand;
+            if (mutation is IInvocationOperation keyed && matcher.Match(keyed.TargetMethod).Binding is
+                { ResultRuleId: "metadata.cte-mutation", OperationId: "keyed-merge.values" or "keyed-merge.select" })
+            {
+                var proof = NameInspectionLiteral.ReadKeyedCommand(keyed, matcher, out var diagnostic);
+                if (proof is null) return Reject(site, keyed, diagnostic, "The keyed command needs a retained target and a closed typed source.");
+                return Lower(rejected =>
+                {
+                    var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+                    foreach (var arg in terminal.Arguments)
+                        if (arg.ArgumentKind != ArgumentKind.DefaultValue && arg.Parameter!.Ordinal != 0) planner.TerminalArgument(arg);
+                    return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, proof.Mutation.Node, proof.Recipes,
+                        profile => SqlRenderer.Render(proof.Mutation, profile), profiles, rejected, token) with { KeyedCommand = proof };
+                });
+            }
+            var command = SchemaCommandCompiler.Prove(mutation, matcher, schemas, out var reason);
             return command is null ? Reject(site, terminal, reason, "This command needs a verified schema target and mutation recipe.") :
                 Lower(rejected => SchemaCommandCompiler.Compile(model, site, terminal, endpoint, command, matcher, profiles, rejected, token), command.Target);
         }

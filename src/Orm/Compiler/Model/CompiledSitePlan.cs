@@ -49,7 +49,8 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
     internal SchemaReturning? SchemaReturning { get; init; }
     internal StaticDdl? Ddl { get; init; }
     internal DeclaredCommandPlan? DeclaredCommand { get; init; }
-    internal bool IsNonQuery => SchemaCommand is not null || Ddl is not null || DeclaredCommand is not null;
+    internal KeyedCommand? KeyedCommand { get; init; }
+    internal bool IsNonQuery => SchemaCommand is not null || Ddl is not null || DeclaredCommand is not null || KeyedCommand is not null;
     internal SchemaCommand? SchemaCommand { get; init; }
     internal ExplicitScalarBinding? ExplicitScalar { get; init; }
     internal ConditionalProjection? Conditional { get; init; }

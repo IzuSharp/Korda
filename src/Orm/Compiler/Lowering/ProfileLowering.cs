@@ -43,5 +43,5 @@ internal static class ProfileLowering
     }
 
     private static bool Unavailable(KordaOrmException error) => error.Code is "KORM-DIALECT-001" or "KORM-DIALECT-002" ||
-        error is { Code: "KORM-TYPE-005", Operation: "Literal.Text" } or { Code: "KORM-TYPE-004", Operation: "Sqlite.Decimal" };
+        error is { Code: "KORM-DIALECT-004", Operation: "KeyedMerge" } or { Code: "KORM-TYPE-005", Operation: "Literal.Text" } or { Code: "KORM-TYPE-004", Operation: "Sqlite.Decimal" };
 }

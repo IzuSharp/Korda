@@ -26,6 +26,8 @@ internal static class ScalarLiteralCases
         RetainedTableCases.Verify(basis, profiles);
         ForeignKeyMetadataCases.Verify(basis, profiles);
         CteMutationMetadataCases.Verify(basis, profiles);
+        KeyedCommandCases.Verify(basis, profiles);
+        KeyedTargetCases.Verify(basis, profiles);
         ColumnDeclarationCases.Verify(basis, profiles);
         FixedCteProjectionCases.Verify(basis, profiles);
         BooleanPredicateCases.Verify(basis, profiles);
