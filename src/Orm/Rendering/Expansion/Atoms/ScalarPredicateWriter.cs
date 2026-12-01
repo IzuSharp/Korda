@@ -22,7 +22,8 @@ internal static class ScalarPredicateWriter
                 writer.Visit(test.Expression, 0);
                 writer.Write(test.Negated ? " IS NOT NULL)" : " IS NULL)");
                 return true;
-            case BetweenNode { Value: not RowValueNode } between:
+            case BetweenNode between when between.Value is not RowValueNode ||
+                writer.Profile.Family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite:
                 writer.Write("(");
                 writer.Visit(between.Value, 0);
                 writer.Write(between.Negated ? " NOT BETWEEN " : " BETWEEN ");
