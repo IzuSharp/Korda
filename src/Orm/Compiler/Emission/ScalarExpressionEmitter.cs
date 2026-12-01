@@ -261,7 +261,8 @@ internal sealed partial class ScalarExpressionEmitter
                 var captures = node.RawOperands.Where(r => r.ParameterOrdinal == i).ToArray();
                 if (captures.Length != carriers.Length)
                     throw RewriteVerifier.Invalid("The boxed row does not match its capture inventory.");
-                parameters.Add((parameter.IsParams ? "params " : "") + parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);
+                string declaration = parameter.Type is IArrayTypeSymbol ? "object?[]" : "global::System.Collections.Generic.IEnumerable<object?>";
+                parameters.Add((parameter.IsParams ? "params " : "") + declaration + " " + name);
                 string array = parameter.Type is IArrayTypeSymbol ? name : "((object?[])" + name + ")";
                 var replayFields = new List<string>();
                 for (int index = 0; index < carriers.Length; index++)
