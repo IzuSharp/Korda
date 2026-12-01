@@ -2,6 +2,8 @@
 import json
 from xml.etree import ElementTree as XML
 
+import server_versions
+
 
 def verify(root, project, orm, run):
     folder = root / "provider-asset-consumer"
@@ -34,7 +36,8 @@ public static class Reader {
     for catalog in catalogs:
         family = catalog.get("KordaOrmProviderFamily")
         argument = "1" if family in ("MySql", "MariaDb") else ""
-        source.write_text(program.replace("PROFILE", f"{family}Profile.Create({argument})"))
+        factory = f"{family}Profile.Create({argument})"
+        source.write_text(program.replace("PROFILE", factory))
         dialect = orm / "Dialects" / family / f"Korda.Orm.Dialects.{family}.csproj"
         reference = XML.SubElement(items, "ProjectReference", Include=str(dialect))
         items.append(catalog)
@@ -51,5 +54,7 @@ public static class Reader {
         assert len(selected) == count and not selected.intersection(identities)
         assert len(site["templates"]) == count and {t["profileIdentity"] for t in site["templates"]} == selected
         identities.update(selected)
+        server_versions.verify(path, consumer, catalog, site["templates"], factory,
+                               orm / "Contracts/Korda.Orm.Contracts.csproj", run)
         items.remove(catalog)
         items.remove(reference)
