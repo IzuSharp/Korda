@@ -8,7 +8,35 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "eng/orm/catalog"))
 from changes import report
-from verify import BINDINGS, inspect, source_catalog
+from verify import BINDINGS, binding_key, inspect, source_catalog
+
+
+def verify_source_boundaries(root, head):
+    cases = [
+        ("X05", "boundary.match-recognize", "Disposition", "source-unavailable"),
+        ("X05", "boundary.pivot", "Disposition", "absent-in-pin"),
+        ("E05", "qom.Convert", "Disposition", "accepted"),
+        ("E05", "no-type.impl.ConvertDateTime", "File", "jOOQ/src/main/java/org/jooq/impl/Convert.java"),
+    ]
+    for family, source_id, field, replacement in cases:
+        path = Path("operations") / (family + ".json")
+        data, _ = source_catalog.read(root / path)
+        row = next(item for item in data["SourceEntries"] if item["Id"] == source_id)
+        row[field] = replacement
+        (head / path).write_bytes(source_catalog.canonical(data))
+        manifest, _ = source_catalog.read(root / "catalog.json")
+        file_entry = next(entry for entry in manifest["Files"] if entry["Path"] == path.as_posix())
+        file_entry["Sha256"] = source_catalog.read(head / path)[1]
+        (head / "catalog.json").write_bytes(source_catalog.canonical(manifest))
+        try:
+            inspect(head)
+        except ValueError as error:
+            if source_id not in str(error):
+                raise
+        else:
+            raise AssertionError(f"Accepted incorrect source evidence for {source_id}")
+        shutil.copyfile(root / path, head / path)
+        shutil.copyfile(root / "catalog.json", head / "catalog.json")
 
 
 def verify():
@@ -16,6 +44,7 @@ def verify():
         head = Path(folder) / "head"
         root = source_catalog.ROOT
         shutil.copytree(root, head)
+        verify_source_boundaries(root, head)
         name = "operations/A02.json"
         path = head / name
         family, _ = source_catalog.read(path)
@@ -43,7 +72,20 @@ def verify():
         bindings["Bindings"].remove(value)
         selected = Path(folder) / "bindings.json"
         selected.write_bytes(source_catalog.canonical(bindings))
-        if inspect(root, selected)[3]["MissingBindings"] != original["MissingBindings"] + 1:
+        report_file = Path(folder) / "missing" / "bindings.json"
+        summary = inspect(root, selected, missing_report=report_file)[3]
+        gaps, _ = source_catalog.read(report_file)
+        rows = gaps["MissingBindings"]
+        def identity(row):
+            return source_catalog.public_method_key({key: val for key, val in row.items() if key != "Operations"})
+        keys = [identity(row) for row in rows]
+        assert keys == sorted(set(keys)) and len(keys) == summary["MissingBindings"]
+        assert gaps["SourceCatalogHash"] == source_catalog.read(root / "catalog.json")[1]
+        assert gaps["MethodBindingsHash"] == source_catalog.read(selected)[1]
+        removed = rows[keys.index(binding_key(value))]
+        assert {"OperationId": "atom.a02.value", "Families": ["A02"]} in removed["Operations"]
+        assert any(len(row["Operations"]) > 1 for row in rows), "Lost shared operation ownership"
+        if summary["MissingBindings"] != original["MissingBindings"] + 1:
             raise ValueError("Removing an available method did not reduce binding coverage")
         bindings["Bindings"].append({**value, "ReturnType": "System.Void"})
         selected.write_bytes(source_catalog.canonical(bindings))

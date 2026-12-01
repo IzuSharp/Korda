@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Generation.Model;
 using Korda.Orm.Schema;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Lowering;
@@ -16,6 +17,15 @@ internal static class SchemaTableCompiler
             if (schema.Members.TryGetValue(owner.Property, out var root) && schema.Members.TryGetValue(table.Property, out var id) && root == id)
                 return (schema, schema.Tables[id]);
         return null;
+    }
+
+    internal static SchemaColumnPlan? ResolveColumn((CompiledSchemaModel Model, SchemaTablePlan Table) relation,
+        IPropertyReferenceOperation table, IPropertyReferenceOperation field)
+    {
+        if (field.Instance is not IPropertyReferenceOperation owner || table.Instance is not IPropertyReferenceOperation tableOwner ||
+            !SymbolEqualityComparer.Default.Equals(owner.Property, tableOwner.Property) ||
+            !relation.Model.Members.TryGetValue(field.Property, out var columnId)) return null;
+        return relation.Table.Columns.SingleOrDefault(c => c.Column.Id == columnId);
     }
 
     internal static Table? Declare(SchemaTablePlan definition, SchemaColumnPlan? resultColumn, out IField? selected)

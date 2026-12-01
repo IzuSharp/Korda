@@ -42,33 +42,66 @@ internal static class SchemaCommandCompiler
         { reason = "ORMPC012"; return null; }
         IInvocationOperation? condition = null;
         string? recipe = null;
+        SchemaComparison? comparison = null;
         if (!insert)
         {
             if (clause.Arguments.Single(a => a.Parameter?.Ordinal == 1).Value is not IInvocationOperation test) return null;
             var (predicate, predicateError) = matcher.Match(test.TargetMethod);
             if (predicateError is not null) { reason = predicateError; return null; }
-            if (predicate!.OperationId is not ("atom.a04.true" or "atom.a04.false" or "atom.a04.unknown") || !test.Arguments.IsEmpty)
-                return null;
-            recipe = predicate.ReplayRecipeId;
-            if (recipe != "Korda.Orm.Sql." + test.TargetMethod.Name) { reason = "ORMPC012"; return null; }
+            recipe = predicate!.ReplayRecipeId;
+            if (test.Arguments.IsEmpty)
+            {
+                if (predicate.OperationId is not ("atom.a04.true" or "atom.a04.false" or "atom.a04.unknown")) return null;
+                if (recipe != "Korda.Orm.Sql." + test.TargetMethod.Name) { reason = "ORMPC012"; return null; }
+            }
+            else
+            {
+                if (predicate.OperationId is not ("atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge") ||
+                    test.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_Int32 or SpecialType.System_Int64 }] ||
+                    test.Arguments.Length != 2 || predicate.ParameterRoles[1].Role != ArgumentRole.RuntimeValue ||
+                    test.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IPropertyReferenceOperation field ||
+                    SchemaTableCompiler.ResolveColumn(relation, table, field) is not { Column.Nullable: false } declared)
+                    return null;
+                if (recipe != "Korda.Orm.FieldOperations." + test.TargetMethod.Name || predicate.EvaluationRecipeId != "capture.after-inputs")
+                { reason = "ORMPC012"; return null; }
+                comparison = new(test, predicate, field, declared);
+            }
             condition = test;
         }
         return new(clause, target, table, relation.Table, condition, recipe, recipe is null ?
-            [inner.ReplayRecipeId, outer.ReplayRecipeId] : [inner.ReplayRecipeId, recipe, outer.ReplayRecipeId]);
+            [inner.ReplayRecipeId, outer.ReplayRecipeId] : [inner.ReplayRecipeId, recipe, outer.ReplayRecipeId]) { Comparison = comparison };
     }
 
     internal static CompiledSitePlan? Compile(SemanticModel model, QuerySite site, IInvocationOperation terminal, MethodBinding endpoint,
-        SchemaCommand command, ImmutableArray<ProfileCandidate> profiles, ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
+        SchemaCommand command, KnownMethodMatcher matcher, ImmutableArray<ProfileCandidate> profiles, ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
-        if (SchemaTableCompiler.Declare(command.Relation, null, out _) is not { } table) return null;
-        Mutation mutation = command.PredicateRecipe switch
+        if (SchemaTableCompiler.Declare(command.Relation, command.Comparison?.Column, out var selected) is not { } table) return null;
+        var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+        foreach (var argument in terminal.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue))
+        {
+            if (argument.Parameter!.Ordinal != 0) { planner.TerminalArgument(argument); continue; }
+            foreach (var part in command.Clause.Arguments)
+            {
+                if (part.Parameter!.Ordinal == 0)
+                {
+                    var evaluations = planner.Steps;
+                    evaluations.Add(new(evaluations.Count, EvaluationStepKind.SchemaBarrier, command.Table.Syntax.Span, [], command.Table.Type));
+                }
+                else if (command.Comparison is { } comparison) planner.CaptureColumnComparison(comparison);
+            }
+        }
+        Mutation? mutation = command.PredicateRecipe switch
         {
             null => Sql.InsertInto(table).DefaultValues(),
             "Korda.Orm.Sql.True" => Sql.DeleteFrom(table).Where(Sql.True()),
             "Korda.Orm.Sql.False" => Sql.DeleteFrom(table).Where(Sql.False()),
             "Korda.Orm.Sql.Unknown" => Sql.DeleteFrom(table).Where(Sql.Unknown()),
-            _ => throw new InvalidOperationException("Unknown mutation predicate.")
+            _ when selected is Field<int> column => Compare(column),
+            _ when selected is Field<long> column => Compare(column),
+            _ => null
         };
+        if (mutation is null) return null;
+        var captures = planner.Captures.ToImmutable();
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var known = SessionProfileFacts.ExactProfile(terminal, model, token);
@@ -77,16 +110,18 @@ internal static class SchemaCommandCompiler
         {
             templates.Add(profile.Name, new(t.Id, t.Sql, t.Profile, t.Parameters, t.ListParameters, null)
                 { AppliedRuleIds = t.AppliedRuleIds, SessionRequirement = t.SessionRequirement, RequiresZeroRowsets = t.RequiresZeroRowsets });
-            layouts.Add(new(0, profile.Name), new([], []));
+            var occurrences = ImmutableArray.CreateBuilder<OccurrenceTokenBinding>();
+            if (captures.IsEmpty != t.Parameters.IsEmpty)
+                throw new InvalidOperationException("The mutation layout does not represent its proved values.");
+            foreach (var occurrence in t.Parameters)
+            {
+                if (captures is not [var capture] || occurrence.Slot.Value != 1 || occurrence.Type != capture.Descriptor || occurrence.ElementIndex != -1)
+                    throw new InvalidOperationException("The rendered comparison has no corresponding frozen column operand.");
+                occurrences.Add(new(occurrence.Ordinal, 0, -1, TokenSourceKind.CaptureSlot, 0, capture.ResultOrdinal));
+            }
+            layouts.Add(new(0, profile.Name), new([], occurrences.ToImmutable()));
         }
-        var steps = ImmutableArray.CreateBuilder<EvaluationStep>();
-        foreach (var argument in terminal.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue))
-        {
-            bool target = argument.Parameter!.Ordinal == 0;
-            IOperation source = target ? command.Table : argument.Value;
-            steps.Add(new(steps.Count, target ? EvaluationStepKind.SchemaBarrier : EvaluationStepKind.TerminalArgument,
-                source.Syntax.Span, steps.Count == 0 ? [] : [steps.Count - 1], source.Type));
-        }
+        var steps = planner.Steps;
         int bind = steps.Count;
         var preceding = steps.Select(s => s.Ordinal).ToImmutableArray();
         steps.Add(new(bind, EvaluationStepKind.Binding, terminal.Syntax.Span, preceding, null));
@@ -94,8 +129,22 @@ internal static class SchemaCommandCompiler
             RuntimeValuePlanner.Describe(terminal, endpoint, model, token), terminal.Syntax.Span, preceding, bind, null, -1,
             [], layouts.ToImmutable(), 0, site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
         const string result = "nonquery";
-        var replay = new CaptureReplayPlan(site.TerminalSymbolId, command.Recipes, [], [], [], [boundary], [.. preceding, bind], [], result);
-        return new(site, [], steps.ToImmutable(), [], [], [boundary], [new([], 0, mutation.Node, [], templates.ToImmutable())],
+        var replay = new CaptureReplayPlan(site.TerminalSymbolId, command.Recipes, [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. preceding, bind], [], result);
+        return new(site, captures, steps.ToImmutable(), planner.Groups, [], [boundary], [new([], 0, mutation.Node, [.. captures.Select(c => c.Ordinal)], templates.ToImmutable())],
             "Args_" + site.SiteId, null, result, [], [.. accepted.Select(p => p.Candidate)], replay, "Entry_" + site.SiteId) { SchemaCommand = command };
+
+        DeleteBuilder Compare<T>(Field<T> column)
+        {
+            var descriptor = planner.Captures.Single().Descriptor;
+            if (descriptor != column.TypeDescriptor) throw new InvalidOperationException("The scalar capture differs from its generated column descriptor.");
+            var right = new Field<T>(column.Type, SqlSemanticBuilder.Parameter(new SlotId(1), descriptor), ParameterValues.Empty);
+            var predicate = command.Comparison!.Binding.OperationId switch
+            {
+                "atom.a05.eq" => column.Eq(right), "atom.a05.ne" => column.Ne(right), "atom.a05.lt" => column.Lt(right),
+                "atom.a05.le" => column.Le(right), "atom.a05.gt" => column.Gt(right), "atom.a05.ge" => column.Ge(right),
+                _ => throw new InvalidOperationException("Unknown column comparison.")
+            };
+            return Sql.DeleteFrom(table).Where(predicate);
+        }
     }
 }

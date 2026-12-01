@@ -1,5 +1,6 @@
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
@@ -8,7 +9,7 @@ namespace Korda.Orm.Compiler.Emission;
 internal static class SchemaCommandEmitter
 {
     internal static (IReadOnlyList<TextChange> Edits, string Helpers, string Replay) Build(SchemaCommand command,
-        CaptureReplayPlan replay, string owner)
+        CompiledSitePlan plan, CaptureReplayPlan replay, string owner)
     {
         const string orm = "global::Korda.Orm.";
         if (!replay.ReplayRecipeIds.SequenceEqual(command.Recipes))
@@ -18,12 +19,37 @@ internal static class SchemaCommandEmitter
         var edits = new List<TextChange> { new(target.Expression.Span, owner + ".Target") };
         bool insert = command.Predicate is null;
         string name = insert ? "Defaults" : "Filter";
-        if (clause.Expression is MemberAccessExpressionSyntax member && member.Expression.Span.Contains(target.Span))
+        ReplaceCallee(clause, target, name, !insert);
+        if (command.Comparison is { } comparison)
         {
-            edits.Add(new(new TextSpan(member.Expression.SpanStart, 0), owner + "." + name + "("));
-            edits.Add(new(TextSpan.FromBounds(member.Expression.Span.End, clause.ArgumentList.OpenParenToken.Span.End), insert ? "" : ","));
+            if (plan.Captures is not [var capture] || replay.FrozenCaptures is not [{ SourceId: 0, LogicalSlot: 0 }] ||
+                plan.EvaluationGroups is not [var group] || capture.Operation.SourceSpan != comparison.Call.Syntax.Span)
+                throw RewriteVerifier.Invalid("The column comparison lacks its original argument group.");
+            var predicate = (InvocationExpressionSyntax)comparison.Call.Syntax;
+            ReplaceCallee(predicate, (ExpressionSyntax)comparison.Field.Syntax, "Compare", true);
+            string type = ScalarValueType.Of(capture.Descriptor).Keyword;
+            string field = $"{orm}Field<{type}>";
+            string token = $"{orm}CapturedParameter<{type}>";
+            string result = group.Result.GeneratedTypeName;
+            string captureHelpers = $$"""
+                internal readonly struct {{result}}({{field}} column, {{token}} token)
+                {
+                    internal readonly {{field}} Column = column;
+                    internal readonly {{token}} C0 = token;
+                }
+                internal readonly struct Args({{orm}}Table table, {{result}} predicate)
+                {
+                    internal readonly {{orm}}Table Table = table;
+                    internal readonly {{field}} Column = predicate.Column;
+                    internal readonly {{token}} C0 = predicate.C0;
+                }
+                internal static {{orm}}Table Target({{orm}}Table target) => target;
+                internal static {{result}} Compare({{field}} left, {{type}} right) => new(left, {{orm}}ParameterCapture.Capture(left.Type, right));
+                internal static Args Filter({{orm}}Table command, {{result}} predicate) => new(command, predicate);
+            """;
+            string compare = $"global::{command.PredicateRecipe}(field.Column, {orm}Compilation.CompiledSqlValues.FromCaptured(in field.C0))";
+            return (edits, captureHelpers, $"{orm}DmlOperations.Where({orm}Sql.DeleteFrom(field.Table), {compare})");
         }
-        else edits.Add(new(clause.Expression.Span, owner + "." + name));
         if (command.Predicate is { } test)
             edits.Add(new(test.Syntax.Span, command.PredicateRecipe switch
             {
@@ -39,5 +65,15 @@ internal static class SchemaCommandEmitter
         string frozen = insert ? $"{orm}DmlOperations.DefaultValues({orm}Sql.InsertInto(field.Table))" :
             $"{orm}DmlOperations.Where({orm}Sql.DeleteFrom(field.Table), global::{command.PredicateRecipe}())";
         return (edits, helpers, frozen);
+
+        void ReplaceCallee(InvocationExpressionSyntax call, ExpressionSyntax receiver, string method, bool hasArgument)
+        {
+            if (call.Expression is MemberAccessExpressionSyntax member && member.Expression.Span.Contains(receiver.Span))
+            {
+                edits.Add(new(new TextSpan(member.Expression.SpanStart, 0), owner + "." + method + "("));
+                edits.Add(new(TextSpan.FromBounds(member.Expression.Span.End, call.ArgumentList.OpenParenToken.Span.End), hasArgument ? "," : ""));
+            }
+            else edits.Add(new(call.Expression.Span, owner + "." + method));
+        }
     }
 }

@@ -43,14 +43,17 @@ internal static class StaticTemplateEmitter
             $"{Number(facets.Scale)}, {element}, {Literal(facets.Domain)}))";
     }
 
+    private static string Parameters(RenderedPlan template) => string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
+            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, ScalarValueType.Of(p.Type).Keyword)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
+
     internal static string Command(RenderedPlan template, string profileField)
     {
-        if (template.Result is not null || !template.Parameters.IsEmpty || !template.ListParameters.IsEmpty)
-            throw RewriteVerifier.Invalid("The static command layout requires a parameterless nonquery.");
+        if (template.Result is not null || !template.ListParameters.IsEmpty)
+            throw RewriteVerifier.Invalid("The static command layout requires a scalar-parameter nonquery.");
         string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
         string zeroRowsets = template.RequiresZeroRowsets ? "true" : "false";
         return $"{Orm}SqlTemplates.FromCompiledCommand(new {Orm}TemplateId({Literal(template.TemplateId.Value)}), {Literal(template.Sql)}, " +
-            $"{profileField}, [], [], \"0.4.0\", {Orm}StatementSessionRequirement.{template.SessionRequirement}, [{rules}], {zeroRowsets})";
+            $"{profileField}, [{Parameters(template)}], [], \"0.4.0\", {Orm}StatementSessionRequirement.{template.SessionRequirement}, [{rules}], {zeroRowsets})";
     }
 
     internal static string Scalar(RenderedPlan template, string profileField, string resultType)
@@ -64,10 +67,8 @@ internal static class StaticTemplateEmitter
 
         string shape = $"new {Orm}ResultShape([new {Orm}ResultColumn(0, {Literal(column.Alias)}, {Descriptor(column.Type, resultType)}, {Literal(column.ConversionId)})], " +
             $"[new {Orm}ResultMember({Literal(member.Name)}, 0, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, resultType)})])";
-        string parameters = string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
-            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, ScalarValueType.Of(p.Type).Keyword)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
         string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
         return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(id)}), {Literal(template.Sql)}, " +
-            $"{profileField}, [{parameters}], [], {shape}, \"0.4.0\", [{rules}])";
+            $"{profileField}, [{Parameters(template)}], [], {shape}, \"0.4.0\", [{rules}])";
     }
 }

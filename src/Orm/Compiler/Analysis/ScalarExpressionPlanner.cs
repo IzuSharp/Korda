@@ -139,13 +139,27 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         return new(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures);
     }
 
+    internal void CaptureColumnComparison(SchemaComparison comparison)
+    {
+        var call = comparison.Call;
+        var operation = RuntimeValuePlanner.Describe(call, comparison.Binding, model, token);
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        foreach (var argument in call.Arguments)
+        {
+            bool column = argument.Parameter!.Ordinal == 0;
+            inputs.Add(Input(argument, operation, inputs.Count, column ? EvaluationInputKind.Barrier : EvaluationInputKind.RawValue,
+                [], null, column ? EvaluationStepKind.SchemaBarrier : EvaluationStepKind.Value));
+        }
+        FinishGroup(call, comparison.Binding, operation, inputs, nextGroup++, null);
+    }
+
     private EvaluationGroupInput Input(IArgumentOperation argument, BoundOperation operation, int index,
-        EvaluationInputKind kind, ImmutableArray<int> dependencies, int? nestedGroup)
+        EvaluationInputKind kind, ImmutableArray<int> dependencies, int? nestedGroup, EvaluationStepKind valueKind = EvaluationStepKind.Value)
     {
         var parameter = argument.Parameter!;
         var span = RuntimeValuePlanner.SourceExpression(argument).Span;
         int step = Steps.Count;
-        Steps.Add(new(step, EvaluationStepKind.Value, span, dependencies, parameter.Type));
+        Steps.Add(new(step, valueKind, span, dependencies, parameter.Type));
         return new(index, step, kind, parameter.Type, argument.Value, span, operation.Conversions[index],
             parameter.Ordinal, null, nestedGroup, null);
     }

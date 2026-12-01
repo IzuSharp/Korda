@@ -52,6 +52,24 @@ public static class Queries
     assert "café €".encode("cp1252") in rewritten.read_bytes()
     assert code.read_bytes() == source.encode("cp1252")
 
+    # The original program may declare this generated type name. Only the host's
+    # replacement introduces a duplicate, so this failure must come from rebinding.
+    collision = app / "DuplicateType.cs"
+    collision.write_text("namespace Korda.Orm.Generated; internal static class Site_" + site["siteId"] + " {}")
+    directory = store / "generations" / initial["inputHash"]
+    protected = [store / "current.json", directory / "manifest.json", intermediate / "KordaOrmCompileState.cache", binary,
+                 *(intermediate / f["ownedRelativePath"] for f in initial["generatedFiles"])]
+    before = [(p.read_bytes(), p.stat().st_mtime_ns) for p in protected]
+    retained_before = set((store / "generations").iterdir())
+    build(failure="ORMPC017: CS0101")
+    assert [(p.read_bytes(), p.stat().st_mtime_ns) for p in protected] == before
+    assert set((store / "generations").iterdir()) == retained_before
+    build("-p:KordaOrmPrecompileMode=Off")
+    assert output() == "café € 31"
+    collision.unlink()
+    build()
+    assert current()["inputHash"] == initial["inputHash"] and output() == "café € 31"
+
     edited = source.replace("30 + 1", "30 + 9")
     code.write_bytes(edited.encode("cp1252"))
     build()
