@@ -33,6 +33,15 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("required", SqlTypes.Text)).Compare(
             v2: text!, v1: 3, comparison: ComparisonKind.Eq)).FirstOrDefault(session());
 
+    internal static int RecordComparison(Func<RowComparisonConsumer.RecordOperand> read, Func<string> left, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare<int, string>(
+            right: read(), comparison: ComparisonKind.IsNotDistinctFrom,
+            left: Sql.Row(Sql.Value(3), Sql.Value<string>(left())))).FirstOrDefault(session());
+
+    internal static int RequiredRecord(Func<Row<int, string>> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(3), Sql.Value("required", SqlTypes.Text))
+            .Eq(read())).FirstOrDefault(session());
+
     internal static int StagedRange(Func<string, string?> read, Func<string, int> number, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(number("value number")), Sql.Value(read("value text")!, SqlTypes.Text))
             .Between(v2: read("lower text")!, v1: number("lower number"))

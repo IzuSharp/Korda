@@ -276,19 +276,25 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var inferredType = ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null;
         foreach (var value in inputs.Where(i => i.Kind == EvaluationInputKind.RawValue).OrderBy(i => i.ParameterOrdinal))
         {
-            int ordinal = Captures.Count, step = Steps.Count;
             var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
-            var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers("Capture").OfType<IMethodSymbol>()
-                .Single().Construct(value.ParameterType);
-            Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
-                [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
-            var descriptor = Metadata(value.ParameterType, model.Compilation,
-                receiverTypes.IsDefault ? inferredType : receiverTypes[result.Count]);
-            Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
-                capture, null, step, result.Count));
-            result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));
-            steps.Add(step);
-            raw.Add(new(value.ParameterOrdinal, ordinal));
+            var captureMethod = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers("Capture").OfType<IMethodSymbol>().Single();
+            // The CLR row is one C# argument. Its readonly components are frozen after every argument was evaluated.
+            ImmutableArray<ITypeSymbol> components = FixedRowComparison.IsRecord(value.ParameterType)
+                ? ((INamedTypeSymbol)value.ParameterType).TypeArguments : [value.ParameterType];
+            foreach (var component in components)
+            {
+                int ordinal = Captures.Count, step = Steps.Count;
+                var capture = captureMethod.Construct(component);
+                Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
+                    [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], component));
+                var descriptor = Metadata(component, model.Compilation,
+                    receiverTypes.IsDefault ? inferredType : receiverTypes[result.Count]);
+                Captures.Add(new(ordinal, component, descriptor, value.Expression, operation, value.ParameterOrdinal,
+                    capture, null, step, result.Count));
+                result.Add(new(result.Count, ordinal, component, descriptor));
+                steps.Add(step);
+                raw.Add(new(value.ParameterOrdinal, ordinal));
+            }
         }
         groups.Add(new(group, operation, call.Syntax.Span, parentGroup, inputs.ToImmutable(), binding.EvaluationRecipeId,
             steps.ToImmutable(), new(group, GroupName(group), result.ToImmutable())));

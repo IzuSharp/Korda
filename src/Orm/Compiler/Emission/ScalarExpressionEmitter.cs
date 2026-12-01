@@ -198,6 +198,33 @@ internal sealed class ScalarExpressionEmitter
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
             }
+            else if (parameter.Type is INamedTypeSymbol record && FixedRowComparison.IsRecord(record))
+            {
+                var captures = node.RawOperands.Where(r => r.ParameterOrdinal == i).ToArray();
+                if (captures.Length != record.Arity)
+                    throw RewriteVerifier.Invalid("The fixed row record has incomplete capture slots.");
+                parameters.Add(record.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);
+                var replayFields = new List<string>();
+                for (int component = 0; component < captures.Length; component++)
+                {
+                    int ordinal = captures[component].CaptureOrdinal;
+                    var scalarType = ScalarValueType.Find(record.TypeArguments[component]);
+                    if ((uint)ordinal >= (uint)site.Captures.Length || scalarType is null)
+                        throw RewriteVerifier.Invalid("The fixed row record has an unknown component.");
+                    var slot = site.Captures[ordinal];
+                    bool inferredText = scalarType.Carrier == SpecialType.System_String && slot.Descriptor == SqlTypes.NullableText.Descriptor;
+                    if (slot.Ordinal != ordinal || slot.ParameterOrdinal != i || slot.CaptureGuard is not null ||
+                        slot.Operation.SourceSpan != syntax.Span || ScalarValueType.Find(slot.ValueType) != scalarType ||
+                        (!inferredText && slot.Descriptor != scalarType.Descriptor) ||
+                        !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span &&
+                            g.Result.Slots.Any(s => s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
+                        throw RewriteVerifier.Invalid("The fixed row record does not own its typed capture.");
+                    string descriptor = inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalarType.Member;
+                    sources.Add(ordinal, $"{Orm}ParameterCapture.Capture({descriptor}, {name}.Value{component + 1})");
+                    replayFields.Add($"global::{Frozen}(in field.C{ordinal})");
+                }
+                replayOperands.Add(Orm + "Sql.Row(" + string.Join(", ", replayFields) + ")");
+            }
             else if (node.ConstantValue is ComparisonKind comparator && node.Binding.OperationId == "row.compare" &&
                 node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant)
             {

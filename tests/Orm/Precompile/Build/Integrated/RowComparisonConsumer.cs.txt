@@ -38,6 +38,7 @@ internal static class RowComparisonConsumer
                     throw new Exception($"Row comparison changed SQL UNKNOWN or template dispatch: {positive}/{negative}/{slots}.");
             }
 
+            CheckFixedRecord(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -223,6 +224,48 @@ internal static class RowComparisonConsumer
                     throw new Exception($"Range {kind} changed its truth value, capture order or route: {row}/{slots}.");
             }
     }
+    internal readonly record struct RecordOperand(Func<Row<int, string>> Convert)
+    {
+        public static implicit operator Row<int, string>(RecordOperand operand) => operand.Convert();
+    }
+
+    private static void CheckFixedRecord(OrmSession session, bool original, bool hit)
+    {
+        foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("b", "a", 0), (null, null, 1) })
+        {
+            var trace = new List<string>();
+            RecordOperand Read()
+            {
+                trace.Add("record");
+                return new(() => { trace.Add("conversion"); return new(3, right!); });
+            }
+            string Left() { trace.Add("left"); return left!; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int actual = original ? OriginalRows.RecordComparison(Read, Left, Session) : CompiledRows.RecordComparison(Read, Left, Session);
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (actual != expected || slots != (!original && hit ? 0 : 4) || !trace.SequenceEqual(["record", "conversion", "left", "session"]))
+                throw new Exception("A CLR row comparison lost a component, evaluated a conversion twice or used the wrong dispatch.");
+            trace.Clear();
+            RecordOperand Throws() => new(() => { trace.Add("conversion"); throw new ArithmeticException(); });
+            try
+            {
+                _ = original ? OriginalRows.RecordComparison(Throws, Left, Session) : CompiledRows.RecordComparison(Throws, Left, Session);
+                throw new Exception("The caller conversion did not fail.");
+            }
+            catch (ArithmeticException) when (trace.SequenceEqual(["conversion"])) { }
+        }
+        var events = new List<string>();
+        Row<int, string> Invalid() { events.Add("record"); return new(3, null!); }
+        OrmSession Late() { events.Add("session"); return session; }
+        try
+        {
+            _ = original ? OriginalRows.RequiredRecord(Invalid, Late) : CompiledRows.RequiredRecord(Invalid, Late);
+            throw new Exception("A NULL CLR row component passed a required left descriptor.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && events.SequenceEqual(["record"])) { }
+    }
+
     private static void CheckMembershipAndDistinct(OrmSession session, bool original, bool hit)
     {
         foreach (bool negate in new[] { false, true })

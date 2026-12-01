@@ -14,6 +14,14 @@ internal static class FixedRowComparison
     private static bool ScalarCarriers(INamedTypeSymbol row) => row.Name == "RowExpression" && row.Arity > 0 &&
         row.TypeArguments.All(t => t.SpecialType != SpecialType.None && ScalarValueType.Find(t) is not null);
 
+    internal static bool IsRecord(ITypeSymbol type) => type is INamedTypeSymbol
+        { Name: "Row", Arity: > 0, ContainingAssembly.Name: "Korda.Orm.Contracts", ContainingNamespace.Name: "Orm" };
+
+    private static bool RecordOperand(IMethodSymbol method) =>
+        method.Parameters.Length == (method.Name == nameof(ExtendedRowOperations.Compare) ? 3 : 2) &&
+        method.Parameters[^1].Type is INamedTypeSymbol record && IsRecord(record) &&
+        Enumerable.SequenceEqual<ITypeSymbol>(record.TypeArguments, method.TypeArguments, SymbolEqualityComparer.Default);
+
     internal static bool Supports(MethodBinding binding, IMethodSymbol method)
     {
         if (IsInstanceRangeEnd(method))
@@ -42,7 +50,10 @@ internal static class FixedRowComparison
             return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters.Length >= 3 &&
                 method.Parameters[1].Type is INamedTypeSymbol { Name: nameof(ComparisonKind), TypeKind: TypeKind.Enum } &&
                 (method.Parameters.Length == 3 && SymbolEqualityComparer.Default.Equals(row, method.Parameters[2].Type) ||
-                 FieldArguments(method) || RawArguments(method));
+                 FieldArguments(method) || RawArguments(method) || RecordOperand(method));
+        if (binding.OperationId == "row.compare" && RecordOperand(method))
+            return method.ContainingType.Name == nameof(RowOperations) && method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge" ||
+                method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Name is "IsDistinctFrom" or "IsNotDistinctFrom";
         if (binding.OperationId == "row.compare" && (FieldArguments(method) || RawArguments(method)))
             return method.ContainingType.Name == nameof(ExtendedRowOperations) &&
                 method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge" or "IsDistinctFrom" or "IsNotDistinctFrom";

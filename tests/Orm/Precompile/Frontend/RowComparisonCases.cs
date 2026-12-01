@@ -26,6 +26,9 @@ internal static class RowComparisonCases
                 $"f{i}: Sql.Value({Value(side, i, mixed)})"));
             string Values(string side, bool mixed = true) => string.Join(", ", Enumerable.Range(1, degree).Reverse()
                 .Select(i => $"v{i}: {Value(side, i, mixed)}"));
+            string Record(string side) => "new Row<" + string.Join(",", Enumerable.Range(1, degree).Select(i =>
+                degree == carriers.Length ? carriers[i - 1] : "int")) + ">(" + string.Join(", ", Enumerable.Range(1, degree)
+                .Reverse().Select(i => $"Value{i}: {Value(side, i, mixed: true)}")) + ")";
             string RawRow(string side, bool mixed) => $"Sql.RowValues({Values(side, mixed)})";
             string Row(string side, bool mixed = true) => $"Sql.Row({Fields(side, mixed)})";
             string[] fieldComparisons = ["Eq", "Ne", "Gt", "Ge", "Lt", "Le", "IsDistinctFrom", "IsNotDistinctFrom"];
@@ -39,6 +42,7 @@ internal static class RowComparisonCases
                     staged["Staged" + range + lowerName + "Raw"] = $"ExtendedRowOperations.And({Values("a")}, step: {step})";
                 }
             string[] operations = [.. staged.Keys, "RawValues", "MixedRawValues", .. comparisons, .. fieldComparisons.Select(op => "WithFields" + op),
+                .. fieldComparisons.Select(op => "WithRecord" + op), .. fieldComparisons.Select(op => "TokenRecord" + op),
                 .. fieldComparisons.Select(op => "WithRaw" + op), .. fieldComparisons.Select(op => "TokenRaw" + op),
                 .. fieldComparisons.Select(op => "TokenRow" + op), .. fieldComparisons.Select(op => "TokenFields" + op),
                 .. Enumerable.Range(1, degree).Select(i => $"Field{i}")];
@@ -52,6 +56,9 @@ internal static class RowComparisonCases
                     "IsNull" or "IsNotNull" or "In" or "NotIn" => $"{Row("a")}.{op}()",
                     "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" =>
                         $"{Row("a")}.{op}(upper: {Row("b")}, lower: {Row("a")})",
+                    _ when op.StartsWith("WithRecord", StringComparison.Ordinal) => $"{Row("a")}.{op[10..]}({Record("b")})",
+                    _ when op.StartsWith("TokenRecord", StringComparison.Ordinal) =>
+                        $"ExtendedRowOperations.Compare(right: {Record("b")}, comparison: ComparisonKind.{op[11..]}, left: {Row("a")})",
                     _ when op.StartsWith("WithRaw", StringComparison.Ordinal) => $"{Row("a")}.{op[7..]}({Values("b")})",
                     _ when op.StartsWith("TokenRaw", StringComparison.Ordinal) =>
                         $"ExtendedRowOperations.Compare({Values("b")}, comparison: ComparisonKind.{op[8..]}, left: {Row("a")})",
@@ -135,7 +142,7 @@ internal static class RowComparisonCases
                 int Invalid(OrmSession s) => Sql.Select(Sql.One()).Where(
                     Sql.Row(Sql.One()).Compare((ComparisonKind)99, f1: Sql.Two())).FirstOrDefault(s);
                 int Missing(OrmSession s) => Sql.Select(Sql.One()).Where(
-                    Sql.Row(Sql.One(), Sql.Two()).Eq(new Row<int,int>(1, 2))).FirstOrDefault(s);
+                    Sql.Row(Sql.One(), Sql.Two()).Between(new Row<int,int>(1, 2), new Row<int,int>(3, 4))).FirstOrDefault(s);
             }
             """;
         var source = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
