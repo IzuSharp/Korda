@@ -146,12 +146,33 @@ internal sealed class ScalarExpressionEmitter
         var sources = new SortedDictionary<int, string>();
         var parameters = new List<string>();
         var replayOperands = new List<string>();
+        bool fold = BooleanRecipe.IsFold(node.Binding);
         int child = 0;
         for (int i = 0; i < method.Parameters.Length; i++)
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (ScalarValueType.Find(parameter.Type) is { } scalar)
+            if (fold && parameter.IsParams)
+            {
+                var elements = new List<string>();
+                foreach (var nested in children)
+                {
+                    string element = name + child++;
+                    parameters.Add(nested.Type + " " + element);
+                    foreach (int slot in nested.Ordinals) sources.Add(slot, element + ".C" + slot);
+                    elements.Add(nested.Replay);
+                }
+                replayOperands.Add("new " + Orm + "Condition[] { " + string.Join(", ", elements) + " }");
+            }
+            else if (fold && node.ConstantValue is ConditionOperator connective)
+            {
+                if (call.Arguments.Single(a => !a.Parameter!.IsParams).Value.ConstantValue.Value is not int value ||
+                    value != (int)connective || !Enum.IsDefined(connective))
+                    throw RewriteVerifier.Invalid("The condition fold connective changed.");
+                parameters.Add(Orm + "ConditionOperator " + name);
+                replayOperands.Add(Orm + "ConditionOperator." + connective);
+            }
+            else if (ScalarValueType.Find(parameter.Type) is { } scalar)
             {
                 parameters.Add(scalar.Keyword + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;

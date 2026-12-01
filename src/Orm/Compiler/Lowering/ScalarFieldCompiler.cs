@@ -101,6 +101,17 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
     private Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
+        if (BooleanRecipe.IsFold(expression.Binding))
+        {
+            var conditions = operands.Select(Predicate).ToArray();
+            return expression.Binding.OperationId switch
+            {
+                "atom.a04.and" => Sql.And(conditions),
+                "atom.a04.or" => Sql.Or(conditions),
+                "atom.a04.xor" => Sql.Xor(conditions),
+                _ => Sql.Condition((ConditionOperator)expression.ConstantValue!, conditions)
+            };
+        }
         switch (expression.Binding.OperationId)
         {
             case "atom.a04.true": return Sql.True();

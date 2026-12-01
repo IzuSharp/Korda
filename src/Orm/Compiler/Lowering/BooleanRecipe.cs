@@ -1,7 +1,13 @@
+using Korda.Orm.Compiler.Model;
+
 namespace Korda.Orm.Compiler.Lowering;
 
 internal static class BooleanRecipe
 {
+    internal static bool IsFold(MethodBinding binding) =>
+        binding.OperationId is "atom.a04.and" or "atom.a04.or" or "atom.a04.xor" or "atom.a04.condition" &&
+        binding.ParameterRoles[^1].Role == ArgumentRole.SqlChildList;
+
     internal static int? Arity(string? operation) => operation switch
     {
         "atom.a01.field.condition" or "atom.a04.condition" or "atom.a04.not" or "atom.a04.isTrue" or "atom.a04.isFalse" => 1,
