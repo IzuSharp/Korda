@@ -78,8 +78,7 @@ internal static class CompiledSiteEmitter
         else if (plan.Ddl is { } ddl)
         {
             if (ddl.Completion.Syntax != query || !plan.Captures.IsEmpty || plan.ResultShape is not null ||
-                !replay.ReplayRecipeIds.SequenceEqual(ddl.Recipes) || ddl.Entry.Arguments is not [{ Value.ConstantValue.Value: string spelling }] ||
-                spelling != ddl.Name || ddl.Completion.Arguments is not [{ Value: IInvocationOperation builder }] || builder.Syntax != ddl.Entry.Syntax)
+                !replay.ReplayRecipeIds.SequenceEqual(ddl.Recipes) || ddl.Completion.Arguments is not [{ Value: IInvocationOperation }])
                 return false;
         }
         else if (plan.SchemaReturning is { } returning)
@@ -153,12 +152,13 @@ internal static class CompiledSiteEmitter
             (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, plan, replay, qualified);
         else if (plan.DeclaredCommand is { } sql)
             (edits, helpers, replayQuery) = DeclaredCommandEmitter.Build(plan, sql, replay, qualified);
-        else if (plan.Ddl is { } definition)
+        else if (plan.Ddl is not null)
         {
-            edits = [new(query.Span, "new " + qualified + ".Args()")];
-            helpers = "    internal readonly struct Args { }";
-            string literal = Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(definition.Name, quote: true);
-            replayQuery = Orm + "DdlOperations.ToCommand(" + Orm + "Sql." + definition.Entry.TargetMethod.Name + "(" + literal + "))";
+            // The caller's lexical scope retains aliases and local constants on a profile miss.
+            // The structural proof excludes application code and the matching path never constructs the command.
+            edits = [new(query.Span, "new " + qualified + ".Args(static () => " + query + ")")];
+            helpers = $"    internal readonly struct Args(global::System.Func<{Orm}DdlCommand> replay) {{ internal {Orm}DdlCommand Replay() => replay(); }}";
+            replayQuery = "field.Replay()";
         }
         else if (plan.SchemaReturning is { } rowMutation)
             (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(rowMutation.Command, plan, replay, qualified);

@@ -14,6 +14,7 @@ internal static class StaticDdlCases
 {
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
+        StructuralDdlCases.Verify(basis, profiles);
         const string code = """
             using System.Threading;
             using System.Threading.Tasks;
@@ -29,6 +30,10 @@ internal static class StaticDdlCases
                 int Dynamic(OrmSession s, string name) => Sql.DropTable(name).ToCommand().Execute(s);
                 int Empty(OrmSession s) => Sql.DropTableIfExists("").ToCommand().Execute(s);
                 int Null(OrmSession s) => Sql.DropTableIfExists((string)null!).ToCommand().Execute(s);
+                int LateName(OrmSession s, string name) =>
+                    Sql.AlterTable(Sql.Name("target")).RenameTo(Sql.Name(name)).ToCommand().Execute(s);
+                int DuplicateAction(OrmSession s) =>
+                    Sql.AlterTable("target").RenameTo("next").RenameTo("again").ToCommand().Execute(s);
                 int Opaque(OrmSession s, DdlCommand command) => command.Execute(s);
             }
             """;
@@ -41,7 +46,7 @@ internal static class StaticDdlCases
         const string name = "Mi x.\"ed";
         DdlCommand[] expected = [Sql.DropTable(name).ToCommand(), Sql.DropTableIfExists(name).ToCommand(),
             Sql.DropView(name).ToCommand(), Sql.DropViewIfExists(name).ToCommand()];
-        if (!sites.Skip(expected.Length).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC003"]))
+        if (!sites.Skip(expected.Length).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC003"]))
             throw new Exception("Dynamic, invalid or unowned DDL produced the wrong diagnostic: " + string.Join(", ", sites.Select(s => s.Diagnostic?.Code)));
         var edits = new List<SiteReplacement>();
         foreach (var (site, command) in sites.Zip(expected))

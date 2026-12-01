@@ -265,7 +265,12 @@ internal static class Program
         catch (OperationCanceledException error) when (error.CancellationToken == canceled.Token) { }
         control.CommandText = "SELECT COUNT(*) FROM sqlite_schema WHERE name IN ('Mi view','Mi x.ed')";
         if ((long)control.ExecuteScalar()! != 1L) throw new Exception("The table changed before cancellation.");
-        int asyncCount = Sql.DropTable("Mi x.ed").ToCommand().ExecuteAsync(session).GetAwaiter().GetResult();
+        const string oldName = "Mi x.ed", newName = "Mi renamed";
+        int renamed = Sql.AlterTable(Sql.Name(oldName)).RenameTo(Sql.Name(newName)).ToCommand().Execute(session);
+        control.CommandText = "SELECT COUNT(*) FROM sqlite_schema WHERE name = 'Mi renamed'";
+        if (renamed != expected || (long)control.ExecuteScalar()! != 1L)
+            throw new Exception("Compiled ALTER TABLE did not rename the quoted identifier.");
+        int asyncCount = Sql.DropTable(Sql.Name(newName)).ToCommand().ExecuteAsync(session).GetAwaiter().GetResult();
         if (asyncCount != expected || (long)control.ExecuteScalar()! != 0L)
             throw new Exception("DDL did not preserve the provider count and table state.");
     }
