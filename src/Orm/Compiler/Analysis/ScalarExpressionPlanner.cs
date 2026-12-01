@@ -52,8 +52,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Composite(call, binding, null, id is "select.projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
         if (id is "row.constructor" or "row.compare")
         {
-            if (call.TargetMethod.TypeArguments.Any(t => ScalarValueType.Find(t.SpecialType) is null))
-                return Reject(call, "ORMPC012", "The row contains a field without a typed scalar recipe.");
+            if (!FixedRowComparison.Supports(binding, call.TargetMethod))
+                return Reject(call, "ORMPC012", "The row operation requires fixed SQL fields with typed scalar recipes.");
             int arity = id == "row.constructor" ? call.TargetMethod.Arity : 2;
             return Composite(call, binding, null, arity, false, parentGroup);
         }

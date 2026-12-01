@@ -14,6 +14,7 @@ internal static class RowComparisonCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         string[] comparisons = ["Eq", "Ne", "Lt", "Le", "Gt", "Ge"];
+        Rejections(basis, profiles);
         for (int degree = 1; degree <= 22; degree++)
         {
             var code = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; public static class Cases {\n");
@@ -68,4 +69,33 @@ internal static class RowComparisonCases
             finally { context.Unload(); }
         }
     }
+    private static void Rejections(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        const string code = """
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            class Unproved {
+                RowExpression<int,int> FromApplication() => Sql.Row(Sql.One(), Sql.Two());
+                int Foreign(OrmSession s) => Sql.Select(Sql.One()).Where(
+                    FromApplication().Eq(Sql.Row(Sql.One(), Sql.Two()))).FirstOrDefault(s);
+                int Missing(OrmSession s) => Sql.Select(Sql.One()).Where(
+                    Sql.Row(Sql.One(), Sql.Two()).Eq(new Row<int,int>(1, 2))).FirstOrDefault(s);
+            }
+            """;
+        var source = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(source, path: "UnprovedRows.cs");
+        var compilation = basis.AddSyntaxTrees(tree);
+        var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error);
+        if (errors.Any()) throw new InvalidOperationException(string.Join("\n", errors));
+        var catalog = MethodBindingCatalog.Core;
+        foreach (var policy in new[] { SqlPrecompilePolicy.Auto, SqlPrecompilePolicy.Require })
+        {
+            var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
+                policy, profiles, catalog.Bindings, catalog.Matches, default);
+            if (sites.Length != 2 || sites.Any(s => s.Plan is not null) ||
+                !sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC003", "ORMPC002"]))
+                throw new InvalidOperationException("An unproved or unbound row took the fixed-row plan.");
+        }
+    }
+
 }

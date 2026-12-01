@@ -3,6 +3,21 @@ using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
 
+internal static class FixedRowComparison
+{
+    internal static bool Supports(MethodBinding binding, IMethodSymbol method)
+    {
+        if (method.TypeArguments.IsEmpty || method.TypeArguments.Any(t => ScalarValueType.Find(t.SpecialType) is null)) return false;
+        if (binding.OperationId == "row.constructor")
+            return method.Parameters.Length == method.Arity && method.Parameters.All(p =>
+                p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
+        return method.ContainingType.Name == nameof(RowOperations) &&
+            method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge" && method.Parameters is [var left, var right] &&
+            left.Type is INamedTypeSymbol { Name: "RowExpression" } row && row.Arity == method.Arity &&
+            SymbolEqualityComparer.Default.Equals(left.Type, right.Type);
+    }
+}
+
 internal sealed partial class ScalarFieldCompiler
 {
     private Condition RowComparison(ScalarExpressionPlan expression)
@@ -14,8 +29,15 @@ internal sealed partial class ScalarFieldCompiler
             "Gt" => ComparisonKind.Gt, "Ge" => ComparisonKind.Ge,
             _ => throw new InvalidOperationException("Unknown row comparison binding.")
         };
-        return RowSemantics.Compare(Row(expression.Operands[0]), ParameterValues.Empty, kind,
-            Row(expression.Operands[1]), ParameterValues.Empty);
+        try
+        {
+            return RowSemantics.Compare(Row(expression.Operands[0]), ParameterValues.Empty, kind,
+                Row(expression.Operands[1]), ParameterValues.Empty);
+        }
+        catch (KordaOrmException error) when (error.Code is "KORM-QUERY-002" or "KORM-TYPE-001")
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
     }
 
     private RowValueNode Row(ScalarExpressionPlan expression)
