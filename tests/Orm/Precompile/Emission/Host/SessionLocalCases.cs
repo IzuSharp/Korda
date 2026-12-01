@@ -9,7 +9,7 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class SessionLocalCases
 {
-    internal static void Verify(CSharpCompilation original, MethodBindingCatalog catalog)
+    internal static void Verify(CSharpCompilation original, MethodBindingCatalog catalog, bool runtimeGuard)
     {
         const string makeProfile = "var profile = SqliteProfile.Create(); ";
         const string makeSession = "var session = OrmSession.Borrow(connection, profile, services); ";
@@ -54,8 +54,10 @@ internal static class SessionLocalCases
             {
                 var result = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
                     policy, [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default).Single();
-                if (result.Plan is not { } plan || CompiledSiteEmitter.TryEmit(compilation, plan, out _, out var reason) || string.IsNullOrEmpty(reason))
-                    throw new Exception($"Unproved session usage accepted or failed before the provenance check: {body}");
+                if (result.Plan is not { } plan) throw new Exception($"Session proof did not reach emission: {body}");
+                bool emitted = CompiledSiteEmitter.TryEmit(compilation, plan, out _, out var reason);
+                if (emitted != runtimeGuard || !emitted && string.IsNullOrEmpty(reason))
+                    throw new Exception($"Unexpected dispatch for caller-owned session: {body}");
             }
         }
     }

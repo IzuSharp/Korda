@@ -8,7 +8,7 @@ namespace Korda.Orm.Compiler.Emission;
 
 internal static class SessionConstruction
 {
-    internal sealed record Operand(TextChange Rewrite, string Helper);
+    internal sealed record Operand(TextChange? Rewrite, string Helper);
 
     internal static bool TryDescribe(IArgumentOperation argument, SemanticModel model, IAssemblySymbol execution,
         string generatedOwner, [NotNullWhen(true)] out Operand? operand, [NotNullWhen(false)] out string? reason)

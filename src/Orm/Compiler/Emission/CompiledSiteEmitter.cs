@@ -67,7 +67,11 @@ internal static class CompiledSiteEmitter
         string qualified = Orm + "Generated." + className;
         var session = call.Arguments.Single(a => a.Parameter?.Ordinal == 1);
         var model = compilation.GetSemanticModel(original.SyntaxTree);
-        if (!SessionConstruction.TryDescribe(session, model, call.TargetMethod.ContainingAssembly, qualified, out var operand, out missReason))
+        var execution = call.TargetMethod.ContainingAssembly;
+        SessionConstruction.Operand? operand;
+        if (CallerSessionDispatch.IsAvailable(compilation, execution, plan.ProfileCandidates))
+            operand = new(null, "");
+        else if (!SessionConstruction.TryDescribe(session, model, execution, qualified, out operand, out missReason))
             return false;
         bool staticCall = query.Parent is ArgumentSyntax argument && argument.Parent == original.ArgumentList;
         if (!staticCall && (original.Expression is not MemberAccessExpressionSyntax member || member.Expression != query))
@@ -78,14 +82,14 @@ internal static class CompiledSiteEmitter
         var scalar = ScalarExpressionEmitter.Build(expression, plan, variant, replay, qualified);
         var replacement = QueryExpressionRewriter.Replace(original, qualified, query, scalar.Edits, operand.Rewrite, staticCall, filtered);
         string resultType = ScalarValueType.Find(terminal.RowType.SpecialType)!.Keyword;
-        var source = EmitClass(className, plan, variant, boundary, operand.Helper, scalar, resultType, call.TargetMethod.Name, terminal.IsAsync);
+        var source = EmitClass(className, plan, variant, boundary, operand, scalar, resultType, call.TargetMethod.Name, terminal.IsAsync);
         output = new(original, replacement, className + ".g.cs", source);
         missReason = null;
         return true;
     }
 
     private static string EmitClass(string name, CompiledSitePlan plan, VariantPlan variant,
-        BindingBoundaryPlan boundary, string sessionHelper, ScalarExpressionEmitter scalar, string resultType, string terminal, bool isAsync)
+        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, ScalarExpressionEmitter scalar, string resultType, string terminal, bool isAsync)
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
@@ -93,6 +97,9 @@ internal static class CompiledSiteEmitter
         string returnType = isAsync ? $"global::System.Threading.Tasks.Task<{returnRow}>" : returnRow;
         string tokenParameter = isAsync ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
         string tokenArgument = isAsync ? ", cancellationToken" : "";
+        bool guarded = operand.Rewrite is null;
+        string sessionType = guarded ? Exec + "OrmSession" : $"({Exec}OrmSession Session, {Orm}SqlProfile Profile)";
+        string actual = guarded ? "session" : "session.Session";
         int index = 0;
         foreach (var candidate in plan.ProfileCandidates.OrderBy(c => c.Name, StringComparer.Ordinal))
         {
@@ -100,11 +107,12 @@ internal static class CompiledSiteEmitter
                 !boundary.Layouts.TryGetValue(new(variant.VariantIndex, candidate.Name), out var layout))
                 throw RewriteVerifier.Invalid("The template, layout and dispatch profiles differ.");
             string profile = "Profile" + index;
-            fields.AppendLine($"    private static readonly {Orm}SqlProfile {profile} = {StaticTemplateEmitter.Profile(template.Profile)};");
+            fields.AppendLine($"    private static readonly {Orm}SqlProfile {profile} = {StaticTemplateEmitter.Profile(template.Profile, guarded)};");
             fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType)};");
             fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
-            dispatch.AppendLine($"        if (session.Profile == {profile}) return Plan{index}.{terminal}(session.Session, field{tokenArgument});");
+            string matches = guarded ? $"{Exec}OrmSession.MatchesCompiledProfile(session, {profile})" : $"session.Profile == {profile}";
+            dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");
             index++;
         }
         return $$"""
@@ -114,11 +122,11 @@ internal static class CompiledSiteEmitter
             {
             {{scalar.Helpers}}
             {{fields}}
-                {{sessionHelper}}
-                internal static {{returnType}} Run(Args field, ({{Exec}}OrmSession Session, {{Orm}}SqlProfile Profile) session{{tokenParameter}})
+                {{operand.Helper}}
+                internal static {{returnType}} Run(Args field, {{sessionType}} session{{tokenParameter}})
                 {
             {{dispatch}}
-                    return {{Exec}}QueryExecutionExtensions.{{terminal}}({{scalar.Replay}}, session.Session{{tokenArgument}});
+                    return {{Exec}}QueryExecutionExtensions.{{terminal}}({{scalar.Replay}}, {{actual}}{{tokenArgument}});
                 }
             }
             """;
