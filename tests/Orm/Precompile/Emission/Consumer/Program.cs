@@ -922,6 +922,15 @@ internal static partial class Program
         return Sql.Select(rows.Column("two", SqlTypes.Int32)).From(rows).With(definition).Single(session);
     }
 
+    private static int ReadCoercedCte(OrmSession session)
+    {
+        var definition = Sql.Name("coerced").Fields("first", "second").As(
+            Sql.Select(Sql.Literal(98), Sql.Literal(16))
+                .Coerce(Sql.Literal(9).As("logicalFirst"), Sql.Literal(18).As("logicalSecond")));
+        var rows = definition.As("result");
+        return Sql.Select(rows.Column("second", SqlTypes.Int32)).From(rows).With(definition).Single(session);
+    }
+
     private static int ReadCte(OrmSession session)
     {
         var definition = Sql.Name("read_cte").Fields("one", "two").AsMaterialized(Sql.Select(Sql.Literal(11), Sql.Literal(39)));
@@ -1076,6 +1085,8 @@ internal static partial class Program
             CheckConversionOperands(connection, services, limit);
             CheckStagedCases(connection, services, limit);
             CheckInspectedTypes(connection, services, limit);
+            if (ReadCoercedCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 16)
+                throw new Exception("Result coercion replaced the source column expression with its logical target.");
             if (ReadNestedCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != -41)
                 throw new Exception("A nested WITH changed its result on a compiled hit or ordinary replay.");
             if (ReadCte(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services)) != 39)
