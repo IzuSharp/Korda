@@ -62,6 +62,15 @@ internal static class MySqlJsonValueCases
             if (count != 1) throw new Exception("The DOUBLE correction evaluated its document more than once.");
             File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + ".sql"), "SELECT " + sql);
         }
+        var date = Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate);
+        EmitTemporal("date", date, Sql.Literal<DateOnly?>(new DateOnly(1000, 1, 1), SqlTypes.NullableDate),
+            Sql.Literal<DateOnly?>(DateOnly.MaxValue, SqlTypes.NullableDate), Sql.Literal<DateOnly?>(null, SqlTypes.NullableDate));
+        var time = Sql.JsonValue(input, path).Returning(SqlTypes.NullableTime);
+        EmitTemporal("time", time, Sql.Literal<TimeOnly?>(new TimeOnly(0, 0, 0).Add(TimeSpan.FromTicks(10)), SqlTypes.NullableTime),
+            Sql.Literal<TimeOnly?>(new TimeOnly(23, 59, 59, 999, 999), SqlTypes.NullableTime), Sql.Literal<TimeOnly?>(null, SqlTypes.NullableTime));
+        Reject(date.DefaultOnError(Sql.Literal<DateOnly?>(DateOnly.MinValue, SqlTypes.NullableDate)), "document.mysql.json-value.default");
+        Reject(date.DefaultOnEmpty(Sql.Value<DateOnly?>(new DateOnly(2000, 1, 1), SqlTypes.NullableDate)), "document.mysql.json-value.default");
+        Reject(time.DefaultOnError(Sql.Value<TimeOnly?>(new TimeOnly(1, 2, 3), SqlTypes.NullableTime)), "document.mysql.json-value.default");
         Narrow(SqlTypes.NullableInt8, (sbyte)7, (sbyte)11);
         Narrow(SqlTypes.NullableUInt8, (byte)7, (byte)11);
         Narrow(SqlTypes.NullableInt16, (short)7, (short)11);
@@ -79,6 +88,12 @@ internal static class MySqlJsonValueCases
                 if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.SequenceEqual(codecs))
                     throw new Exception("Missing JSON_VALUE integer width or checked reader " + target);
             }
+            var dateRow = caps.Require(id, "mysql.json-value.fixed-path.date");
+            if (dateRow.State != SqlCapabilityState.Emulated || dateRow.LoweringRuleId != "mysql.json-value.checked-date")
+                throw new Exception("Missing checked DATE outcome " + id);
+            var timeRow = caps.Require(id, "mysql.json-value.fixed-path.time6");
+            if (timeRow.State != SqlCapabilityState.Emulated || timeRow.LoweringRuleId != "mysql.json-value.checked-time6")
+                throw new Exception("Missing checked TIME(6) outcome " + id);
             var doubleRow = caps.Require(id, "mysql.json-value.fixed-path.double");
             if (doubleRow.State != SqlCapabilityState.Emulated || doubleRow.LoweringRuleId != "mysql.json-value.checked-double")
                 throw new Exception("Missing checked DOUBLE outcome " + id);
@@ -100,6 +115,23 @@ internal static class MySqlJsonValueCases
             "document.mysql.json-value.default");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int32), "document.mysql.json-value.returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "document.mysql.json-value.returning");
+
+        void EmitTemporal<T>(string name, Field<T> value, Field<T> missing, Field<T> invalid, Field<T> nullValue)
+        {
+            foreach (var (suffix, field) in new[] { ("", value.DefaultOnEmpty(missing).DefaultOnError(invalid)),
+                ("-null", value), ("-default-null", value.DefaultOnEmpty(nullValue).DefaultOnError(nullValue)),
+                ("-error", value.ErrorOnEmpty().ErrorOnError()) })
+            {
+                int visits = 0;
+                var sql = new TestWriter(profile, parameter =>
+                {
+                    if (parameter.Slot != document.Id) throw new Exception("Unexpected temporal JSON document bind.");
+                    visits++;
+                }).Render(field.Node);
+                if (visits != 1) throw new Exception("The temporal outcome must evaluate its document once.");
+                File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + suffix + ".sql"), "SELECT " + sql);
+            }
+        }
 
         void Narrow<T>(SqlType<T?> type, T missing, T invalid) where T : struct
         {
