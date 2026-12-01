@@ -43277,16 +43277,18 @@
     {
       "OperationId": "scalar.currentInstant",
       "AvailabilityId": "scalar.currentInstant",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "mysql.utc-instant.exact-provider-pending",
-      "RequiredCodecIds": [],
+      "LoweringRuleId": "scalar.currentInstant.utc-datetime",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "clock.utc-datetime"
+      ],
       "Transport": "Any"
     },
     {

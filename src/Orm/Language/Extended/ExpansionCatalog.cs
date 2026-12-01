@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "4984d20abeb8e8aaada397c3107c3757c7dfb77d66c884352b509138101cb0c9";
+    internal const string Hash = "0705ec091c52b3764170edfcd54ac203eb28914035989584fde2669d6e2264a6";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -18816,8 +18816,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentDate", "scalar.currentDate", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.currentInstant", "scalar.currentInstant", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, "mysql.utc-instant.exact-provider-pending", [], CommandTransportRequirement.Any),
+        new("scalar.currentInstant", "scalar.currentInstant", SqlCapabilityState.Emulated,
+            ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.currentInstant.utc-datetime", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("scalar.currentLocalDate", "scalar.currentLocalDate", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentLocalDateTime", "scalar.currentLocalDateTime", SqlCapabilityState.Native,
@@ -25619,8 +25619,8 @@ internal static class ExpansionCatalog
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentDate", "scalar.currentDate", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("scalar.currentInstant", "scalar.currentInstant", SqlCapabilityState.Unimplemented,
-            ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, "mariadb.utc-instant.exact-provider-pending", [], CommandTransportRequirement.Any),
+        new("scalar.currentInstant", "scalar.currentInstant", SqlCapabilityState.Emulated,
+            ["scalar.arity", "scalar.operands", "scalar.result"], "scalar.currentInstant.utc-datetime", ExpansionPhase.Dialect, null, ["clock.utc-datetime"], CommandTransportRequirement.Any),
         new("scalar.currentLocalDate", "scalar.currentLocalDate", SqlCapabilityState.Native,
             ["scalar.arity", "scalar.operands", "scalar.result"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("scalar.currentLocalDateTime", "scalar.currentLocalDateTime", SqlCapabilityState.Native,

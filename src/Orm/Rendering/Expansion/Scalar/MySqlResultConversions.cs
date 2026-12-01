@@ -20,7 +20,7 @@ internal static class MySqlResultConversions
         {
             var column = shape.Columns[i];
             typeId = column.Type.Id.Value;
-            if (column.ConversionId is not null || typeId is not ("int32" or "float32" or "uuid")) continue;
+            if (column.ConversionId is not null || typeId is not ("int32" or "float32" or "uuid" or "timestamptz")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
             if (!requiresConversion) continue;
@@ -29,6 +29,7 @@ internal static class MySqlResultConversions
             {
                 "float32" => "values.float32.exact",
                 "uuid" => "values.uuid.canonical",
+                "timestamptz" => "clock.utc-datetime",
                 _ => SqlSemanticBuilder.CheckedIntegerConversion(column.Type)
             } };
         }
@@ -40,6 +41,7 @@ internal static class MySqlResultConversions
             switch (node)
             {
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
+                case FunctionNode { Function: FunctionId.CurrentInstant } when typeId == "timestamptz":
                 case CastNode { ValuesParameterType: true, ResultType.Id.Value: var id } when id == typeId && id is "float32" or "uuid":
                     return true;
                 case NullabilityNode lift:

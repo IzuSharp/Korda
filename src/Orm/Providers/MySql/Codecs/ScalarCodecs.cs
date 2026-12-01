@@ -42,6 +42,9 @@ internal static class ScalarCodecs
             v => DateTime.SpecifyKind(v, DateTimeKind.Unspecified), v => TemporalCodecs.Utc((DateTime)v));
         Add("timestamptz", MySqlDbType.Timestamp, (r,i) => new DateTimeOffset(TemporalCodecs.Utc(r.GetDateTime(i))),
             v => v.UtcDateTime, v => new DateTimeOffset(TemporalCodecs.Utc((DateTime)v)));
+        Add("timestamptz", MySqlDbType.DateTime, (r,i) => new DateTimeOffset(TemporalCodecs.Utc(r.GetDateTime(i))),
+            accepts: c => c.ProviderType is MySqlDbType.DateTime or MySqlDbType.Timestamp,
+            readOnly: "clock.utc-datetime");
         Add("interval-day-second", MySqlDbType.Int64, (r,i) => TimeSpan.FromTicks(checked(r.GetInt64(i) * 10)),
             v => v.Ticks / 10, v => TimeSpan.FromTicks(checked((long)v * 10)),
             conversions: [family == DatabaseFamily.MySql
