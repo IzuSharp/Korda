@@ -62,6 +62,27 @@ internal static class CompiledRows
                 Sql.Row(Sql.Value(3), Sql.Value<string>(read("first"))), Sql.Row(Sql.Value(3), Sql.Value<string>(read("second"))) },
             left: Sql.Row(Sql.Value(3), Sql.Value<string>(read("left"))))).FirstOrDefault(session());
 
+    internal static int VariableFields(Func<string, int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(
+            Sql.Row(Sql.Row(Sql.Value(read("left")), Sql.Value("wire", SqlTypes.Text)).Fields())
+                .Eq(new IField[] { Sql.Value(read("right")), Sql.Value("wire", SqlTypes.Text) })).FirstOrDefault(session());
+
+    internal static int VariableSubquery(Func<string, int> number, Func<string, string> text, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(ExtendedRowOperations.Compare(
+            right: Sql.SelectDynamic(Sql.Value(number("right id")).As("id"), Sql.Value(text("right text"), SqlTypes.Text).As("name")),
+            comparison: ComparisonKind.Eq,
+            left: Sql.Row(new IField[] { Sql.Value(number("left id")), Sql.Value(text("left text"), SqlTypes.Text) })))
+            .FirstOrDefault(session());
+
+    internal static int VariableRange(Func<string, int> read, Func<OrmSession> session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(new IField[] { Sql.Value(read("left")) })
+            .Between(new IField[] { Sql.Value(read("lower")) })
+            .And(new IField[] { Sql.Value(read("upper")) })).FirstOrDefault(session());
+
+    internal static int SingleColumnMember(int left, int right, OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(left)).In(Sql.Select(Sql.Project<Row<int>>(Sql.Value(right))).Where(Sql.True())))
+            .FirstOrDefault(session);
+
     internal static int CheckedSqlMembers(int value, Func<OrmSession> session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.One()).In(
             checked((IEnumerable<RowExpression<int>>)new[] { Sql.Row(Sql.Value(value + 1)) }))).FirstOrDefault(session());

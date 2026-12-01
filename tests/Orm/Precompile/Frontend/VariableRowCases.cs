@@ -1,0 +1,54 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis.CSharp;
+
+internal static class VariableRowCases
+{
+    internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        string[] fields = ["Sql.Value(values[0])", "Sql.Value(values[1])"];
+        string array = "new IField[] { " + string.Join(", ", fields) + " }";
+        string left = $"Sql.Row({array})";
+        string sequence = $"(System.Collections.Generic.IEnumerable<IField>){array}";
+        string right = $"Sql.Row({sequence})";
+        var cases = new List<string> { $"{left}.IsNull()", $"{right}.IsNotNull()", $"{left}.In()", $"{right}.NotIn()" };
+        string query = "Sql.SelectDynamic(Sql.Value(values[0]).As(\"first\"), Sql.Value(values[1]).As(\"second\")).Where(Sql.True())";
+        cases.Add($"{left}.In({query})");
+        cases.Add($"{left}.NotIn({query})");
+        foreach (string name in new[] { "Eq", "Ne", "Lt", "Le", "Gt", "Ge", "IsDistinctFrom", "IsNotDistinctFrom" })
+        {
+            cases.Add($"{left}.{name}({right})");
+            cases.Add($"{left}.{name}({query})");
+            cases.Add($"{left}.Compare(ComparisonKind.{name}, {query})");
+            if (name is not ("IsDistinctFrom" or "IsNotDistinctFrom"))
+                foreach (string quantifier in new[] { "Any", "All" })
+                {
+                    cases.Add($"{left}.{name}(Sql.{quantifier}({query}))");
+                    cases.Add($"{left}.Compare(ComparisonKind.{name}, Sql.{quantifier}({query}))");
+                }
+            cases.Add($"{left}.{name}({array})");
+            cases.Add($"{left}.Compare(ComparisonKind.{name}, {right})");
+            cases.Add($"{left}.Compare(ComparisonKind.{name}, {array})");
+        }
+        foreach (string name in new[] { "Between", "NotBetween", "BetweenSymmetric", "NotBetweenSymmetric" })
+        {
+            cases.Add($"{left}.{name}({right}, {left})");
+            cases.Add($"{left}.{name}({right}).And({left})");
+            cases.Add($"{left}.{name}({array}).And({array})");
+        }
+        foreach (string name in new[] { "In", "NotIn" })
+        {
+            cases.Add($"{left}.{name}({right}, {left})");
+            cases.Add($"{left}.{name}((System.Collections.Generic.IEnumerable<RowExpressionN>)new[] {{ {right}, {left} }})");
+        }
+        for (int degree = 1; degree <= 22; degree++)
+        {
+            string items = string.Join(", ", Enumerable.Range(0, degree).Select(i => $"Sql.Value(values[{i}])"));
+            string typed = $"Sql.Row({items})";
+            string variable = $"Sql.Row(new IField[] {{ {items} }})";
+            cases.Add($"Sql.Row({typed}.Fields()).Eq({variable})");
+            cases.Add($"Sql.Row({variable}.Fields()).Eq({variable})");
+        }
+        RowSubqueryCases.VerifyCases(basis, profiles, "VariableRows", 22, cases);
+    }
+}

@@ -43,6 +43,7 @@ internal static class RowComparisonConsumer
             CheckRecordField(session, original, hit);
             CheckRowSubqueries(session, original, hit);
             CheckFiniteRowLists(session, original, hit);
+            CheckVariableRows(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -324,6 +325,39 @@ internal static class RowComparisonConsumer
         unused = null;
         try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
+    }
+
+    private static void CheckVariableRows(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool equal in new[] { true, false })
+        {
+            var trace = new List<string>();
+            bool reject = false;
+            int Number(string key) { trace.Add(key); return key.StartsWith("right", StringComparison.Ordinal) && !equal ? 4 : 3; }
+            string Text(string key) { trace.Add(key); return reject && key == "right text" ? null! : "wire"; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            int Query() => original ? OriginalRows.VariableSubquery(Number, Text, Session) : CompiledRows.VariableSubquery(Number, Text, Session);
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int actual = Query();
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (actual != (equal ? 1 : 0) || slots != (!original && hit ? 0 : 4) ||
+                !trace.SequenceEqual(["right id", "right text", "left id", "left text", "session"]))
+                throw new Exception("A dynamic row subquery changed the ordered physical fields or source evaluation.");
+            trace.Clear();
+            reject = true;
+            try { _ = Query(); throw new Exception("A required subquery field accepted NULL."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["right id", "right text"])) { }
+            trace.Clear();
+            actual = original ? OriginalRows.VariableFields(Number, Session) : CompiledRows.VariableFields(Number, Session);
+            if (actual != (equal ? 1 : 0) || !trace.SequenceEqual(["left", "right", "session"]))
+                throw new Exception("Reading the schema field list changed its payload or order.");
+            trace.Clear();
+            actual = original ? OriginalRows.VariableRange(Number, Session) : CompiledRows.VariableRange(Number, Session);
+            if (actual != 1 || !trace.SequenceEqual(["left", "lower", "upper", "session"]))
+                throw new Exception("The variable range lost its lower or upper stage.");
+            actual = original ? OriginalRows.SingleColumnMember(3, equal ? 3 : 4, session) : CompiledRows.SingleColumnMember(3, equal ? 3 : 4, session);
+            if (actual != (equal ? 1 : 0)) throw new Exception("The single-column typed projection changed row membership.");
+        }
     }
 
     private static void CheckFiniteRowLists(OrmSession session, bool original, bool hit)

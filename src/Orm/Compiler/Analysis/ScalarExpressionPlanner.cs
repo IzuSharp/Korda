@@ -50,6 +50,13 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         string? id = binding.OperationId;
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
+        if (id == "select.projection" && call.TargetMethod.Name == nameof(Sql.SelectDynamic) &&
+            call.TargetMethod.Parameters is [var dynamicFields] && FixedRowComparison.FieldSequence(dynamicFields.Type) is not null)
+            return Composite(call, binding, null, 1, false, parentGroup);
+        if (id == "select.projection-shape" && call.TargetMethod.TypeArguments is [INamedTypeSymbol shape] &&
+            FixedRowComparison.IsRecord(shape) && shape.Arity == 1 && call.TargetMethod.Parameters is [var allFields] &&
+            FixedRowComparison.FieldSequence(allFields.Type) is not null)
+            return Composite(call, binding, null, 1, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" && binding.ResultRuleId == "projection.row" &&
             FixedRowComparison.RowSubqueryKind(call.TargetMethod.ReturnType) == "Query")
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
@@ -136,6 +143,16 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         return new(binding, call, null, captured, [], []);
     }
 
+    private ScalarExpressionPlan? ProjectedField(IOperation expression, int parentGroup)
+    {
+        expression = FixedRowComparison.UnwrapField(expression);
+        if (expression is not IInvocationOperation call || call.TargetMethod.Name != "As") return Build(expression, parentGroup);
+        var (binding, error) = matcher.Match(call.TargetMethod);
+        if (error is not null || binding?.OperationId != "metadata.a01.field.as" || call.TargetMethod.Parameters is not [_, var alias] ||
+            alias.Type.SpecialType != SpecialType.System_String) return Build(expression, parentGroup);
+        return Composite(call, binding, null, 2, false, parentGroup);
+    }
+
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
         int arity, bool allowRawRight, int? parentGroup, SpecialType childCarrier = SpecialType.System_Int32,
         ScalarFunctionSignature? signature = null)
@@ -160,7 +177,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 model.GetConversion((ExpressionSyntax)receiver.Syntax, token), -1, null, group, null));
         }
         var rowList = ImmutableArray.CreateBuilder<ScalarExpressionPlan>();
-        ComparisonKind? rowComparator = null;
+        object? structural = null;
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
@@ -168,9 +185,21 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             {
                 if (argument.Value.ConstantValue is not { HasValue: true, Value: int value })
                     return Reject(argument.Value, "ORMPC004", "A row comparator requires a C# constant.");
-                rowComparator = (ComparisonKind)value;
-                if (!Enum.IsDefined(rowComparator.Value))
+                var rowComparator = (ComparisonKind)value;
+                structural = rowComparator;
+                if (!Enum.IsDefined(rowComparator))
                     return Reject(argument.Value, "ORMPC008", SqlSemanticBuilder.UnsupportedType("Row.Compare").Message);
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            if (binding.OperationId == "metadata.a01.field.as" && parameter.Ordinal == 1)
+            {
+                if (argument.Value.ConstantValue is not { HasValue: true } constant)
+                    return Reject(argument.Value, "ORMPC004", "A projected field alias requires a C# constant.");
+                string? alias = (string?)constant.Value;
+                try { _ = Sql.One().As(alias!); }
+                catch (KordaOrmException invalid) { return Reject(argument.Value, "ORMPC008", invalid.Message); }
+                structural = alias;
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
@@ -181,16 +210,28 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            if (binding.OperationId == "row.membership" && FixedRowComparison.SqlRowSequence(parameter.Type) is not null)
+            bool fieldSequence = FixedRowComparison.FieldSequence(parameter.Type) is not null;
+            if (fieldSequence || binding.OperationId == "row.membership" && FixedRowComparison.SqlRowSequence(parameter.Type) is not null)
             {
+                var converted = argument.Value is IConversionOperation { IsImplicit: true, OperatorMethod: null } c ? c.Operand : argument.Value;
+                if (fieldSequence && converted is IInvocationOperation getFields && FixedRowComparison.FieldAccessor(getFields.TargetMethod))
+                {
+                    int begin = Steps.Count, groupId = nextGroup;
+                    var fields = Build(getFields, id);
+                    if (fields is null) return null;
+                    children[parameter.Ordinal + receiverCount] = fields;
+                    inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.NestedResult,
+                        [.. Enumerable.Range(begin, Steps.Count - begin)], groupId));
+                    continue;
+                }
                 if (FixedRowComparison.SequenceElements(argument.Value) is not { } elements)
                     return Reject(argument.Value, "ORMPC004", "A SQL row list requires a statically proved finite array.");
                 int firstStep = Steps.Count;
                 foreach (var element in elements)
                 {
-                    var row = Build(element, id);
+                    var row = fieldSequence ? ProjectedField(element, id) : Build(element, id);
                     if (row is null) return null;
-                    if (row.Binding.OperationId != "row.constructor")
+                    if (!fieldSequence && row.Binding.OperationId != "row.constructor")
                         return Reject(element, "ORMPC003", "A SQL row list requires a proved row construction.");
                     rowList.Add(row);
                 }
@@ -236,7 +277,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
         var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverTypes);
-        return new(binding, call, rowComparator, null, [.. children.OfType<ScalarExpressionPlan>(), .. rowList], rawCaptures);
+        return new(binding, call, structural, null, [.. children.OfType<ScalarExpressionPlan>(), .. rowList], rawCaptures);
     }
 
     internal void CaptureColumnComparison(SchemaComparison comparison)

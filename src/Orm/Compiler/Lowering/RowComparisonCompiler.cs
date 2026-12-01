@@ -35,8 +35,47 @@ internal static class FixedRowComparison
     internal static INamedTypeSymbol? RecordSequence(ITypeSymbol type) =>
         SequenceElement(type) is { } row && IsRecord(row) ? row : null;
 
+    internal static bool IsVariableRow(ITypeSymbol type) => type is INamedTypeSymbol
+        { Name: "RowExpressionN", Arity: 0, ContainingAssembly.Name: "Korda.Orm.Contracts", ContainingNamespace.Name: "Orm" };
+
     internal static INamedTypeSymbol? SqlRowSequence(ITypeSymbol type) =>
-        SequenceElement(type) is { } row && ScalarCarriers(row) && row.ContainingAssembly.Name == "Korda.Orm.Contracts" ? row : null;
+        SequenceElement(type) is { } row && (ScalarCarriers(row) || IsVariableRow(row)) && row.ContainingAssembly.Name == "Korda.Orm.Contracts" ? row : null;
+
+    internal static INamedTypeSymbol? FieldSequence(ITypeSymbol type) => SequenceElement(type) is
+        { Name: nameof(IField), ContainingAssembly.Name: "Korda.Orm.Contracts" } field ? field : null;
+
+    internal static IOperation UnwrapField(IOperation value)
+    {
+        while (value is IConversionOperation { OperatorMethod: null } c &&
+            (c.Conversion.IsIdentity || c.IsImplicit && c.Conversion.IsReference)) value = c.Operand;
+        return value;
+    }
+
+    internal static bool FieldAccessor(IMethodSymbol method) => method.Name == "Fields" &&
+        method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters is [var p] &&
+        p.Type is INamedTypeSymbol row && (ScalarCarriers(row) || IsVariableRow(row));
+
+    private static bool SupportsVariable(MethodBinding binding, IMethodSymbol method)
+    {
+        if (method.ContainingType.Name == nameof(Sql))
+            return binding.OperationId == "row.constructor" && method.Name == "Row" &&
+                method.Parameters is [var list] && FieldSequence(list.Type) is not null;
+        if (method.ContainingType.Name != nameof(ExtendedRowOperations)) return false;
+        if (RowSubqueryKind(method.Parameters[^1].Type) is { } subquery)
+            return subquery == "Query" ? binding.OperationId is "row.membership" or "row.subquery-compare" : binding.OperationId == "row.quantified";
+        return binding.OperationId switch
+        {
+            "row.components" => FieldAccessor(method),
+            "row.null-test" => method.Parameters.Length == 1 && method.Name is "IsNull" or "IsNotNull",
+            "row.membership" => method.Name is "In" or "NotIn" && (method.Parameters.Length == 1 ||
+                method.Parameters is [_, var sequence] && SqlRowSequence(sequence.Type) is not null),
+            "row.compare" => method.Parameters.Length == (method.Name == "Compare" ? 3 : 2) &&
+                (IsVariableRow(method.Parameters[^1].Type) || FieldSequence(method.Parameters[^1].Type) is not null),
+            "row.range" => method.Parameters.Length is 2 or 3 && (IsVariableRow(method.Parameters[^1].Type) ||
+                FieldSequence(method.Parameters[^1].Type) is not null),
+            _ => false
+        };
+    }
 
     internal static ImmutableArray<IOperation>? SequenceElements(IOperation expression)
     {
@@ -68,10 +107,14 @@ internal static class FixedRowComparison
         if (binding.OperationId == "comparison.quantified")
             return method.ContainingType.Name == nameof(Sql) && method.Name is nameof(Sql.Any) or nameof(Sql.All) &&
                 method.Parameters is [var argument] && RowSubqueryKind(argument.Type) == "Query";
+        if (binding.OperationId == "row.components" && FieldAccessor(method)) return true;
         if (IsInstanceRangeEnd(method))
             return binding.OperationId == "row.range" && method.Parameters is [var upper] &&
-                upper.Type is INamedTypeSymbol endpoint && ScalarCarriers(endpoint) &&
+                upper.Type is INamedTypeSymbol endpoint && (ScalarCarriers(endpoint) || IsVariableRow(endpoint)) &&
                 SymbolEqualityComparer.Default.Equals(endpoint, method.ContainingType.TypeArguments[0]);
+        if (method.Arity == 0 && method.Parameters.Length > 0 && (IsVariableRow(method.ReturnType) ||
+            IsVariableRow(method.Parameters[0].Type) || method.Parameters[0].Type is INamedTypeSymbol { Name: "RowBetweenAnd", TypeArguments: [var t] } && IsVariableRow(t)))
+            return SupportsVariable(binding, method);
         if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty ||
             method.TypeArguments.Any(t => t.SpecialType == SpecialType.None || ScalarValueType.Find(t) is null)) return false;
         if (binding.OperationId == "model.n01.record.read-field")
@@ -149,7 +192,8 @@ internal static class FixedRowComparison
 
     internal static string? RowSubqueryKind(ITypeSymbol type) => type is INamedTypeSymbol
         { Name: "Query" or "QuantifiedQuery", TypeArguments: [INamedTypeSymbol result] } query &&
-        IsRecord(result) && result.Arity >= 2 && result.TypeArguments.All(t => ScalarValueType.Find(t) is not null)
+        (IsRecord(result) && result.Arity >= 1 && result.TypeArguments.All(t => ScalarValueType.Find(t) is not null) ||
+         result is { Name: nameof(DynamicRecord), Arity: 0, ContainingAssembly.Name: "Korda.Orm.Contracts" })
         ? query.Name : null;
 
     private static bool RawArguments(IMethodSymbol method)
@@ -240,14 +284,19 @@ internal sealed partial class ScalarFieldCompiler
                 _ => throw new InvalidOperationException("Unknown row comparison binding.")
             };
 
-    private Query<object> Subquery(ScalarExpressionPlan expression)
+    private Query<DynamicRecord> Subquery(ScalarExpressionPlan expression)
     {
         if (expression.Binding.OperationId == "select.where")
             return Subquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));
+        if (expression.Binding.OperationId == "select.projection" && expression.Invocation.TargetMethod.Name == nameof(Sql.SelectDynamic))
+            return Sql.SelectDynamic([.. expression.Operands.Select(Field)]);
+        if (expression.Binding.OperationId == "select.projection" && expression.Operands is [var shape] &&
+            shape.Binding.OperationId == "select.projection-shape")
+            return Sql.Select(QueryProjection.Create<DynamicRecord>([.. shape.Operands.Select(Field)], ordinalAliases: false));
         if (expression.Binding.OperationId is not ("select.projection" or "select.distinct-projection") ||
             expression.Binding.ResultRuleId != "projection.row")
             throw new InvalidOperationException("A fixed row subquery requires a proved typed SELECT.");
-        var query = Sql.Select(QueryProjection.Create<object>([.. expression.Operands.Select(Field)], ordinalAliases: true));
+        var query = Sql.Select(QueryProjection.Create<DynamicRecord>([.. expression.Operands.Select(Field)], ordinalAliases: true));
         return expression.Binding.OperationId == "select.distinct-projection" ? query.Distinct() : query;
     }
 
@@ -255,7 +304,7 @@ internal sealed partial class ScalarFieldCompiler
     {
         var method = expression.Invocation.TargetMethod;
         if (expression.RawOperands.IsEmpty)
-            return FixedRowComparison.FieldArguments(method)
+            return FixedRowComparison.FieldArguments(method) || FixedRowComparison.FieldSequence(method.Parameters[^1].Type) is not null
                 ? RowSemantics.Row([.. expression.Operands.Skip(1).Select(Field)]) : Row(expression.Operands[operand]);
         // A direct range has two record arguments. Each group of frozen components forms a distinct SQL row.
         var captures = method.Name is "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" &&
@@ -266,7 +315,12 @@ internal sealed partial class ScalarFieldCompiler
         return SqlSemanticBuilder.RowValue(items, left.Types, [.. items.Select(SqlSemanticBuilder.EffectiveConversion)]);
     }
 
-    internal RowValueNode Row(ScalarExpressionPlan expression) => RowSemantics.Row(RowFields(expression));
+    internal RowValueNode Row(ScalarExpressionPlan expression)
+    {
+        try { return RowSemantics.Row(RowFields(expression)); }
+        catch (KordaOrmException error) when (error.Code is "KORM-TYPE-003" or "KORM-TYPE-004" or "KORM-QUERY-002")
+        { throw new ScalarValidationException(expression.Invocation, error); }
+    }
 
     private Field<T> Component<T>(ScalarExpressionPlan expression)
     {
@@ -283,6 +337,8 @@ internal sealed partial class ScalarFieldCompiler
     {
         if (expression.Binding.OperationId != "row.constructor")
             throw new InvalidOperationException("A fixed row requires a proved constructor.");
+        if (expression.Operands is [var fields] && FixedRowComparison.FieldAccessor(fields.Invocation.TargetMethod))
+            return RowFields(fields.Operands.Single());
         if (expression.RawOperands.IsEmpty) return [.. expression.Operands.Select(Field)];
         try
         {
@@ -317,23 +373,33 @@ internal sealed partial class ScalarFieldCompiler
         return new(type, Captured(slot, type.Descriptor), ParameterValues.Empty);
     }
 
-    private IField Field(ScalarExpressionPlan child) => child.Invocation.TargetMethod.ReturnType switch
+    private IField Field(ScalarExpressionPlan child)
     {
-        INamedTypeSymbol { TypeArguments: [{ SpecialType: var carrier }] } => carrier switch
+        string? alias = null;
+        if (child.Binding.OperationId == "metadata.a01.field.as")
         {
-            SpecialType.System_SByte => Leaf(child, SqlTypes.Int8),
-            SpecialType.System_Byte => Leaf(child, SqlTypes.UInt8),
-            SpecialType.System_Int16 => Leaf(child, SqlTypes.Int16),
-            SpecialType.System_UInt16 => Leaf(child, SqlTypes.UInt16),
-            SpecialType.System_UInt32 => Leaf(child, SqlTypes.UInt32),
-            SpecialType.System_Int32 => Int32(child),
-            SpecialType.System_Int64 => Int64(child),
-            SpecialType.System_String => Text(child),
-            SpecialType.System_Boolean => Leaf(child, SqlTypes.Boolean),
-            SpecialType.System_Double => Leaf(child, SqlTypes.Float64),
-            SpecialType.System_Decimal => Leaf(child, SqlTypes.Decimal),
-            _ => throw new InvalidOperationException("Unknown scalar row component.")
-        },
-        _ => throw new InvalidOperationException("Expected a typed row field.")
-    };
+            alias = (string)child.ConstantValue!;
+            child = child.Operands.Single();
+        }
+        Field<T> Named<T>(Field<T> field) => alias is null ? field : field.As(alias);
+        return child.Invocation.TargetMethod.ReturnType switch
+        {
+            INamedTypeSymbol { TypeArguments: [{ SpecialType: var carrier }] } => carrier switch
+            {
+                SpecialType.System_SByte => Named(Leaf(child, SqlTypes.Int8)),
+                SpecialType.System_Byte => Named(Leaf(child, SqlTypes.UInt8)),
+                SpecialType.System_Int16 => Named(Leaf(child, SqlTypes.Int16)),
+                SpecialType.System_UInt16 => Named(Leaf(child, SqlTypes.UInt16)),
+                SpecialType.System_UInt32 => Named(Leaf(child, SqlTypes.UInt32)),
+                SpecialType.System_Int32 => Named(Int32(child)),
+                SpecialType.System_Int64 => Named(Int64(child)),
+                SpecialType.System_String => Named(Text(child)),
+                SpecialType.System_Boolean => Named(Leaf(child, SqlTypes.Boolean)),
+                SpecialType.System_Double => Named(Leaf(child, SqlTypes.Float64)),
+                SpecialType.System_Decimal => Named(Leaf(child, SqlTypes.Decimal)),
+                _ => throw new InvalidOperationException("Unknown scalar row component.")
+            },
+            _ => throw new InvalidOperationException("Expected a typed row field.")
+        };
+    }
 }

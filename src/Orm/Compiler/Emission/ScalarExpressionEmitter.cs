@@ -32,7 +32,7 @@ internal sealed class ScalarExpressionEmitter
     internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
-        "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
+        "metadata.a01.field.as" or "select.where" or "select.projection" or "select.projection-shape" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
         "atom.a04.and" or "atom.a04.or" or "atom.a04.not") ||
         FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
 
@@ -175,7 +175,12 @@ internal sealed class ScalarExpressionEmitter
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (ScalarValueType.Find(parameter.Type) is { } scalar)
+            if (node.Binding.OperationId == "metadata.a01.field.as" && parameter.Ordinal == 1 && node.ConstantValue is string alias)
+            {
+                parameters.Add("string " + name);
+                replayOperands.Add(Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(alias, true));
+            }
+            else if (ScalarValueType.Find(parameter.Type) is { } scalar)
             {
                 parameters.Add(scalar.Keyword + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
@@ -201,7 +206,9 @@ internal sealed class ScalarExpressionEmitter
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
             }
-            else if (FixedRowComparison.SqlRowSequence(parameter.Type) is { } rowElement)
+            else if (FixedRowComparison.FieldSequence(parameter.Type) is not null && child < children.Length &&
+                FixedRowComparison.FieldAccessor(node.Operands[child].Invocation.TargetMethod)) AddChild(name);
+            else if ((FixedRowComparison.SqlRowSequence(parameter.Type) ?? FixedRowComparison.FieldSequence(parameter.Type)) is { } rowElement)
             {
                 var argument = call.Arguments.Single(a => a.Parameter?.Ordinal == i);
                 var elements = FixedRowComparison.SequenceElements(argument.Value) ??
@@ -290,6 +297,8 @@ internal sealed class ScalarExpressionEmitter
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
             "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
+            "select.projection-shape" when recipe == "Korda.Orm.Sql.Project" && method.TypeArguments is [var projected] =>
+                Orm + "Sql.Project<" + projected.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + ">(" + replayOperands.Single() + ")",
             // A record field reads the schema row. Construct the frozen values row too, with ordinary slot allocation and validation.
             "row.record" when recipe == "Korda.Orm.ExtendedRowOperations.Record" && replayOperands.Count == 2 =>
                 "(" + replayOperands[0] + ", " + replayOperands[1] + ").Item1",

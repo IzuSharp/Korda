@@ -157,6 +157,7 @@ if (suite is "all" or "semantics")
     ScalarComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarExpressionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     TextMeasureCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    VariableRowCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowComparisonCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowSubqueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

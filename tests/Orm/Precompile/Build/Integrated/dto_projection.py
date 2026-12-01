@@ -30,18 +30,18 @@ def verify(root, config, version, env, run):
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
-    assert len(rows) == 14 and all("row.constructor" in s["bindingIds"] for s in rows)
+    assert len(rows) == 15 and all("row.constructor" in s["bindingIds"] for s in rows)
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
-    assert len(ranges) == 8 and len(nulls) == 2
+    assert len(ranges) == 9 and len(nulls) == 2
     memberships = [s for s in sites if "row.membership" in s["bindingIds"]]
-    assert len(memberships) == 9
+    assert len(memberships) == 10
     subqueries = [s for s in sites if "row.subquery-compare" in s["bindingIds"] or "row.quantified" in s["bindingIds"]]
-    assert len(subqueries) == 2
+    assert len(subqueries) == 3
     components = [s for s in sites if "row.components" in s["bindingIds"]]
     record_fields = [s for s in sites if "model.n01.record.read-field" in s["bindingIds"]]
     assert len(record_fields) == 1 and "row.record" in record_fields[0]["bindingIds"]
-    assert len(components) == 1
+    assert len(components) == 2
     sites = [s for s in sites if s not in rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 7 and len({s["replay"]["resultMappingId"] for s in sites}) == 7
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
