@@ -476,6 +476,21 @@ internal static class RowComparisonConsumer
         if (namedByIdentifier.Items is not [19] || scalar.Items is not [19] || !empty.Items.IsEmpty || namedByField.Items is not [19] || recovered.Items is not [1] || ordered.Items is not [3] || sorted.Items is not [3] || set.Items is not [-3, 8] || min != -5 || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
             slots != (!original && hit ? 0 : 21) || !events.SequenceEqual(["number", "session", "number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "item", "discarded", "replacement", "second", "session", "right", "left", "session", "last", "first", "count", "session", "text", "number", "session"]))
             throw new Exception($"A nested query changed its empty bag, mapped values, evaluation order or hot slot count ({slots}).");
+        int limit = 1;
+        int Page32(string label) { events.Add(label); return label == "limit" ? limit : label == "offset" ? 0 : 3; }
+        long Page64(string label) { events.Add(label); return label == "limit" ? limit : 0; }
+        int Narrow() => original ? OriginalRows.CountPage32(Page32, Open) : CompiledRows.CountPage32(Page32, Open);
+        int Wide() => original ? OriginalRows.CountPage64(Page64, Open) : CompiledRows.CountPage64(Page64, Open);
+        events.Clear();
+        long pageStart = Sql.Param("before_page", SqlTypes.Int32).Id.Value;
+        if (Narrow() != 3 || Wide() != 1 || !events.SequenceEqual(["limit", "item", "offset", "session", "limit", "offset", "session"]) ||
+            Sql.Param("after_page", SqlTypes.Int32).Id.Value - pageStart - 1 != (!original && hit ? 0 : 5))
+            throw new Exception("A captured page count changed its result, argument order or hot slots.");
+        limit = -1;
+        events.Clear();
+        try { _ = Narrow(); throw new Exception("The source Int32 pagination guard was lost."); }
+        catch (ArgumentOutOfRangeException error) when (error.ParamName == "count" && Equals(error.Data["KordaCode"], "KORM-QUERY-001")) { }
+        if (!events.SequenceEqual(["limit", "item"])) throw new Exception("The Int32 count guard crossed the parent call or the session.");
         if (!(original ? OriginalRows.QueryPagePolicy(session) : CompiledRows.QueryPagePolicy(session)))
             throw new Exception("The structural query lost its FETCH WITH TIES policy.");
         string spelling = original ? OriginalRows.SortSpelling(session) : CompiledRows.SortSpelling(session);

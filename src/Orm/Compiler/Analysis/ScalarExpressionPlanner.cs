@@ -962,7 +962,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 signature is not null ? MatchesScalarType(value, ScalarFunctionRecipes.Input(signature, parameter.Ordinal)) :
                 liftedArithmetic ? ScalarValueType.Find(value)?.Carrier == childCarrier : value.SpecialType == childCarrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                (binding.OperationId == "query.seek" && QueryOrderProof.ScalarCursorInput(parameter.Type) ||
+                (QueryOrderProof.RawCount(call.TargetMethod, parameter) ||
+                 binding.OperationId == "query.seek" && QueryOrderProof.ScalarCursorInput(parameter.Type) ||
                  binding.OperationId is "row.constructor" or "row.compare" or "row.overlaps" or "row.range" or "row.record" ||
                  binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||
                  MatchesCarrier(parameter.Type) &&
@@ -1146,7 +1147,10 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 int index = offset % components.Length;
                 var component = components[index];
                 int ordinal = Captures.Count, step = Steps.Count;
-                var capture = captureMethod.Construct(component);
+                var parameter = call.TargetMethod.Parameters[value.ParameterOrdinal];
+                var capture = QueryOrderProof.RawCount(call.TargetMethod, parameter) && parameter.Type.SpecialType == SpecialType.System_Int32
+                    ? captureMethod.ContainingType.GetMembers(nameof(ParameterCapture.NonNegativeInt32)).OfType<IMethodSymbol>().Single()
+                    : captureMethod.Construct(component);
                 Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                     [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], component));
                 var descriptor = Metadata(component, model.Compilation,

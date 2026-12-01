@@ -15,6 +15,12 @@ internal static class QueryOrderProof
 
     internal static bool Page(string? operation) => operation is "query.limit" or "query.offset" or "query.fetch-percent" or "query.fetch-ties";
 
+    internal static bool RawCount(IMethodSymbol method, IParameterSymbol parameter) =>
+        method.ContainingAssembly.Name == "Korda.Orm.Language" && parameter.Ordinal == 1 &&
+        method.Name is nameof(QueryOperations.Limit) or nameof(QueryOperations.Offset) &&
+        (method.ContainingType.Name == nameof(QueryOperations) && parameter.Type.SpecialType == SpecialType.System_Int32 ||
+         method.ContainingType.Name == nameof(FetchOperations) && parameter.Type.SpecialType == SpecialType.System_Int64);
+
     internal static bool FixedPageArgument(IMethodSymbol method, IParameterSymbol parameter) =>
         parameter.Ordinal > 0 && (parameter.Type.SpecialType == SpecialType.System_Boolean ||
             method.Name == nameof(QueryOperations.LimitLiteral) && parameter.Type.SpecialType == SpecialType.System_Int32);

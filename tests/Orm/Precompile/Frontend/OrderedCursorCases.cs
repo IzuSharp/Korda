@@ -30,6 +30,8 @@ internal static class OrderedCursorCases
         var pages = new List<string>();
         foreach (string name in new[] { "Limit", "Offset" })
         {
+            pages.Add($"QueryOperations.{name}(count: values[1], query: {left})");
+            pages.Add($"FetchOperations.{name}(count: (long)values[1], query: {left})");
             pages.Add($"{left}.{name}(Sql.Value(values[1]))");
             pages.Add($"{left}.{name}(Sql.Value((long)values[1]))");
             pages.Add($"{left}.With{name}(Sql.Value(values[1])).With{name}(null)");

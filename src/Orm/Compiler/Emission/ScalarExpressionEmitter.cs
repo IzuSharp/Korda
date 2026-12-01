@@ -427,7 +427,10 @@ internal sealed partial class ScalarExpressionEmitter
                         referenceType is not null ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
                     if (node.ConstantValue is ScalarCaseStage)
                         descriptor = referenceType is not null ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
-                    sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + value + ")");
+                    bool checkedCount = QueryOrderProof.RawCount(method, parameter) && parameter.Type.SpecialType == SpecialType.System_Int32;
+                    sources.Add(ordinal, checkedCount
+                        ? Orm + "ParameterCapture.NonNegativeInt32(" + descriptor + ", " + value + ", \"count\")"
+                        : Orm + "ParameterCapture.Capture(" + descriptor + ", " + value + ")");
                     string replayReceiver = declaration is null ? "" : Orm + "AdvancedTypeCatalog." + declaration.Member + ", ";
                     string replayCapture = declaration is null ? Frozen : FrozenDeclaration;
                     string frozen = "global::" + replayCapture + "(" + replayReceiver + "in field.C" + ordinal + ")";
@@ -595,6 +598,9 @@ internal sealed partial class ScalarExpressionEmitter
         string replay = node.Binding.OperationId switch
         {
             "atom.a02.literal" when keywordLiteral is not null => keywordLiteral,
+            "query.limit" or "query.offset" when method.Parameters is [_, var count] && QueryOrderProof.RawCount(method, count) &&
+                count.Type.SpecialType == SpecialType.System_Int32 && node.RawOperands is [var page] =>
+                "global::" + recipe + "(" + replayOperands[0] + ", in field.C" + page.CaptureOrdinal + ")",
             _ when declaration is not null && recipe == FrozenDeclaration && node.CaptureOrdinal.HasValue => replayOperands.Single(),
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredReference(node.Binding, method) &&
