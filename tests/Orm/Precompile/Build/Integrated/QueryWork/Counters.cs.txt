@@ -1,0 +1,36 @@
+// This assembly is referenced only by the instrumented Native AOT fixture.
+namespace QueryWork;
+
+public static class Counters
+{
+    public enum Work { Node, Wrapper, Render, Layout, Traverse }
+
+    private static readonly int[] Counts = new int[5];
+    private static Work? failOn;
+    private static bool active;
+
+    public static void Begin(Work? fail = null)
+    {
+        Array.Clear(Counts);
+        failOn = fail;
+        active = true;
+    }
+
+    public static void Observe(Work work)
+    {
+        if (!active) return;
+        Counts[(int)work]++;
+        if (failOn == work) throw new Observed(work);
+    }
+
+    public static int[] End()
+    {
+        active = false;
+        return (int[])Counts.Clone();
+    }
+
+    public sealed class Observed(Work work) : Exception(work.ToString())
+    {
+        public Work Kind { get; } = work;
+    }
+}
