@@ -24,10 +24,18 @@ internal static class ValuesSqlWriter
         var facets = type.Facets;
         if (facets.Domain is not null || facets.ElementType is not null || cell.ConversionId is not null)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
-        if (type == SqlTypes.TimestampTz.Descriptor || type == SqlTypes.NullableTimestampTz.Descriptor ||
-            type == SqlTypes.DayToSecond.Descriptor || type == SqlTypes.NullableDayToSecond.Descriptor)
+        if (type.Id.Value is "timestamptz" or "interval-day-second")
         {
             bool elapsed = type.Id.Value == "interval-day-second";
+            bool nullable = type.Nullability == SqlNullability.Nullable;
+            var expected = elapsed
+                ? (nullable ? SqlTypes.NullableDayToSecond.Descriptor : SqlTypes.DayToSecond.Descriptor)
+                : (nullable ? SqlTypes.NullableTimestampTz.Descriptor : SqlTypes.TimestampTz.Descriptor);
+            var dateTimeCarrier = nullable ? SqlTypes.NullableTimestamp.Descriptor.ClrIdentity : SqlTypes.Timestamp.Descriptor.ClrIdentity;
+            if (type.Nullability == SqlNullability.Unknown || facets.Length is not null || facets.Scale is not null ||
+                facets.Precision is < 0 or > 6 ||
+                type.ClrIdentity != expected.ClrIdentity && (elapsed || type.ClrIdentity != dateTimeCarrier))
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
             string codec = (elapsed, writer.Profile.Family) switch
             {
                 (false, _) => "clock.utc-datetime",
@@ -37,7 +45,7 @@ internal static class ValuesSqlWriter
             var row = capabilities.Require("relation.values", type.Id.Value);
             if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.Contains(codec))
                 throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
-            WriteCast(elapsed ? "SIGNED" : "DATETIME(6)");
+            WriteCast(elapsed ? "SIGNED" : FormattableString.Invariant($"DATETIME({facets.Precision ?? 6})"));
             return;
         }
         if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor)
@@ -105,13 +113,8 @@ internal static class ValuesSqlWriter
                 FormattableString.Invariant($"DECIMAL({precision},{facets.Scale ?? 0})"),
             _ => throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire")
         };
-        var availability = type.Id.Value switch
-        {
-            "boolean" or "int8" or "uint8" or "uint16" or "uint32" or "decimal-integer" or "float64" => type.Id.Value,
-            "int64" or "uint64" => "integral",
-            _ => null
-        };
-        if (availability is not null && capabilities.Require("relation.values", availability).State != SqlCapabilityState.Emulated)
+        string availability = type.Id.Value is "int64" or "uint64" ? "integral" : type.Id.Value;
+        if (capabilities.Require("relation.values", availability).State != SqlCapabilityState.Emulated)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
         WriteCast(target);
 
