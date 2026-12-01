@@ -40,6 +40,8 @@ await BooleanResultTests.Run(session, db, services);
 await DurationCases.Run(db, services);
 await DurationCases.CheckFluent(session, services.Profile);
 await ScalarTests.Run(db,services);
+await ScalarTests.Int32Literals(session, profile);
+await ScalarTests.NullParameterResults(session, db, services);
 await ScalarTests.FloatingFunctions(session);
 await ScalarTests.WidthBuckets(session);
 await ScalarTests.NullableTextFunctions(session);

@@ -24,6 +24,27 @@ internal static class ValuesSqlWriter
         var facets = type.Facets;
         if (facets.Domain is not null || facets.ElementType is not null || cell.ConversionId is not null)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+        if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor)
+        {
+            var row = capabilities.Require("relation.values", "float32");
+            if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.Contains("values.float32.exact"))
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            // A FLOAT column loses significant digits on text transport. First round to
+            // binary32 on the server, then carry that exact value through a DOUBLE column.
+            writer.Write("CAST(CAST(");
+            if (cell.Value is ParameterNode or LiteralNode)
+            {
+                // MySqlConnector and structural literals print binary32's shortest decimal.
+                // 3.4028235E38 rounds back to Single.MaxValue in C#, but both servers
+                // reject that decimal before rounding. The CLR input is already binary32.
+                writer.Write("LEAST(GREATEST(");
+                writer.Visit(cell.Value, 0);
+                writer.Write(", -3.4028234663852886E38), 3.4028234663852886E38)");
+            }
+            else writer.Visit(cell.Value, 0);
+            writer.Write(" AS FLOAT) AS DOUBLE)");
+            return;
+        }
         var target = type.Id.Value switch
         {
             "int64" when type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor => "SIGNED",

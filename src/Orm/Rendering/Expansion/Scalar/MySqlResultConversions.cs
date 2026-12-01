@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 
 namespace Korda.Orm;
 
-internal static class MySqlBitResults
+internal static class MySqlResultConversions
 {
     // Bit operators and the emulated WIDTH_BUCKET use CAST AS SIGNED.
     // The signed wire column can be wider than the promised Int32 result.
@@ -15,15 +15,18 @@ internal static class MySqlBitResults
         ImmutableArray<ResultColumn>.Builder? physical = null;
         ProjectionOrigins? origins = null;
         HashSet<SqlNode>? visited = null;
+        string typeId;
         for (int i = 0; i < shape.Columns.Length; ++i)
         {
             var column = shape.Columns[i];
-            if (column.Type.Id.Value != "int32" || column.ConversionId is not null) continue;
+            typeId = column.Type.Id.Value;
+            if (column.ConversionId is not null || typeId is not ("int32" or "float32")) continue;
             visited?.Clear();
-            bool signed = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
-            if (!signed) continue;
+            bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
+            if (!requiresConversion) continue;
             physical ??= shape.Columns.ToBuilder();
-            physical[i] = column with { ConversionId = SqlSemanticBuilder.CheckedIntegerConversion(column.Type) };
+            physical[i] = column with { ConversionId = typeId == "int32"
+                ? SqlSemanticBuilder.CheckedIntegerConversion(column.Type) : "values.float32.exact" };
         }
         return physical is null ? shape : shape with { Columns = physical.MoveToImmutable() };
 
@@ -32,7 +35,10 @@ internal static class MySqlBitResults
             node = SqlSemanticBuilder.Unalias(node);
             switch (node)
             {
-                case FunctionNode bit when Signed(bit.Function):
+                // Signed integer literals can use BIGINT on the wire even when their declared type is Int32.
+                case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: "int32" } when typeId == "int32":
+                case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
+                case CastNode { ValuesParameterType: true, ResultType.Id.Value: "float32" } when typeId == "float32":
                     return true;
                 case NullabilityNode lift:
                     return Carries(lift.Value);
