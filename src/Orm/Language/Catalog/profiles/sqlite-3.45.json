@@ -39526,16 +39526,16 @@
     {
       "OperationId": "scalar.currentOffsetDateTime",
       "AvailabilityId": "scalar.currentOffsetDateTime",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result",
         "temporal.utc-session"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "sqlite.utc-instant.exact-provider-and-session-pending",
+      "LoweringRuleId": "scalar.currentOffsetDateTime.sqlite.utc-text",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -40353,16 +40353,16 @@
     {
       "OperationId": "scalar.offsetDateTime",
       "AvailabilityId": "scalar.offsetDateTime",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
         "scalar.arity",
         "scalar.operands",
         "scalar.result",
         "temporal.utc-session"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "sqlite.utc-instant.exact-provider-and-session-pending",
+      "LoweringRuleId": "scalar.offsetDateTime.sqlite.utc-text",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
