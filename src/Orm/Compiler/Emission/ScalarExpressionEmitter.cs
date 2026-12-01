@@ -162,6 +162,15 @@ internal sealed partial class ScalarExpressionEmitter
         else edits.Add(new(syntax.Expression.Span, owner + "." + function));
 
         var children = node.Operands.Select(child => Emit(child, root: false)).ToArray();
+        if (node.ReceiverProperty is { } property)
+        {
+            if (call.Instance is not IPropertyReferenceOperation { Property.GetMethod: { } getter, Syntax: MemberAccessExpressionSyntax select } ||
+                !instanceOperand || getter.OriginalDefinition.GetDocumentationCommentId() != property.DocumentationId ||
+                property.OperationId != "model.n01.multisetsource.read-fields" || property.ReplayRecipeId is null)
+                throw RewriteVerifier.Invalid("A multiset field receiver requires its bound property getter.");
+            edits.Add(new(TextSpan.FromBounds(select.Expression.Span.End, select.Span.End), ""));
+            recipes.Add(property.ReplayRecipeId);
+        }
         var sources = new SortedDictionary<int, string>();
         var parameters = new List<string>();
         var replayOperands = new List<string>();
@@ -370,7 +379,7 @@ internal sealed partial class ScalarExpressionEmitter
             "model.n01.multisetsource.read-query" when sourceRecovery && replayOperands.Count == 2 =>
                 replayOperands[0] + ".AsQuery(" + replayOperands[1] + ")",
             "row.components" when instanceOperand && replayOperands.Count == 3 =>
-                replayOperands[0] + ".Field(" + replayOperands[1] + ", " + replayOperands[2] + ")",
+                replayOperands[0] + (node.ReceiverProperty is null ? ".Field(" : ".Fields.Field(") + replayOperands[1] + ", " + replayOperands[2] + ")",
             "row.range" when replayOperands.Count == 2 && (instanceRangeEnd && recipe == "Korda.Orm.RowBetweenAnd.And" ||
                 recipe == "Korda.Orm.ExtendedRowOperations.And" && (FixedRowComparison.IsRecord(method.Parameters[1].Type) || FixedRowComparison.IsDynamicRecord(method.Parameters[1].Type))) =>
                 replayOperands[0] + ".And(" + replayOperands[1] + ")",

@@ -80,8 +80,11 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id == "row.components" && ScalarFieldCompiler.OperandRead(call.TargetMethod))
         {
-            if (call.Instance is not IInvocationOperation receiver || receiver.TargetMethod.ContainingType.Name != nameof(ExtendedRowOperations) ||
-                receiver.TargetMethod.Name is not (nameof(ExtendedRowOperations.GetNullTestRow) or nameof(ExtendedRowOperations.GetRow)))
+            bool multisetFields = call.Instance is IPropertyReferenceOperation { Property.GetMethod: { } getter, Instance: IInvocationOperation get } &&
+                matcher.Match(getter).Binding?.OperationId == "model.n01.multisetsource.read-fields" &&
+                matcher.Match(get.TargetMethod).Binding?.OperationId == "model.n01.multiset.read-table";
+            if (!multisetFields && (call.Instance is not IInvocationOperation receiver || receiver.TargetMethod.ContainingType.Name != nameof(ExtendedRowOperations) ||
+                receiver.TargetMethod.Name is not (nameof(ExtendedRowOperations.GetNullTestRow) or nameof(ExtendedRowOperations.GetRow))))
                 return Reject(call, "ORMPC003", "The typed operand requires a proved original set of row fields.");
             return Composite(call, binding, null, 2, false, parentGroup);
         }
@@ -218,11 +221,20 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
         int receiverCount = FixedRowComparison.IsInstanceRangeEnd(call.TargetMethod) || ScalarFieldCompiler.OperandRead(call.TargetMethod) || NestedQueryProof.Recovery(call.TargetMethod) ? 1 : 0;
         var children = new ScalarExpressionPlan?[arity + receiverCount];
+        MethodBinding? receiverProperty = null;
         if (receiverCount == 1)
         {
             var receiver = call.Instance!;
+            var original = receiver;
+            if (receiver is IPropertyReferenceOperation { Property.GetMethod: { } getter, Instance: { } instance })
+            {
+                receiverProperty = matcher.Match(getter).Binding;
+                if (receiverProperty?.OperationId != "model.n01.multisetsource.read-fields" || receiverProperty.ReplayRecipeId is null)
+                    return Reject(receiver, "ORMPC003", "This row operand has no bound source field list.");
+                original = instance;
+            }
             int start = Steps.Count, group = nextGroup;
-            var stage = Build(receiver, id);
+            var stage = Build(original, id);
             if (stage is null) return null;
             children[0] = stage;
             int step = Steps.Count;
@@ -402,7 +414,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         }
         var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverTypes);
         return new(binding, call, structural, null, [.. children.OfType<ScalarExpressionPlan>(), .. rowList], rawCaptures)
-            { RecordConversions = recordConversions };
+            { RecordConversions = recordConversions, ReceiverProperty = receiverProperty };
     }
 
     internal void CaptureColumnComparison(SchemaComparison comparison)

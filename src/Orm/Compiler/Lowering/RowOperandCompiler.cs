@@ -14,6 +14,13 @@ internal sealed partial class ScalarFieldCompiler
         method.Name is nameof(Sql.MultisetAgg) or nameof(Sql.MultisetAggDistinct) &&
         method.Parameters is [var parameter] && FixedRowComparison.FieldSequence(parameter.Type) is not null;
 
+    private Field<System.Collections.Immutable.ImmutableArray<DynamicRecord>> SourceBag(ScalarExpressionPlan source)
+    {
+        var bag = Sql.Multiset(Subquery(source.Operands[0]));
+        if (source.Operands.Length == 2) return bag.As(Sql.ColumnName(Field(source.Operands[1])));
+        return source.ConstantValue is string alias ? bag.As(alias) : bag;
+    }
+
     private Field<T> ReadOperandField<T>(ScalarExpressionPlan expression)
     {
         var access = expression.Operands.Single();
@@ -22,7 +29,9 @@ internal sealed partial class ScalarFieldCompiler
         try
         {
             SqlRowOperand operand;
-            if (access.Invocation.TargetMethod.Name == nameof(ExtendedRowOperations.GetNullTestRow))
+            if (expression.ReceiverProperty?.OperationId == "model.n01.multisetsource.read-fields")
+                operand = SourceBag(source).GetMultisetSource().Fields;
+            else if (access.Invocation.TargetMethod.Name == nameof(ExtendedRowOperations.GetNullTestRow))
             {
                 operand = RowComparison(source).GetNullTestRow();
             }

@@ -411,9 +411,10 @@ internal static class RowComparisonConsumer
         long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
         int number = original ? OriginalRows.OperandNull(Number, Text, Open) : CompiledRows.OperandNull(Number, Text, Open);
         string value = original ? OriginalRows.OperandSet(Number, Text, Open) : CompiledRows.OperandSet(Number, Text, Open);
+        string source = original ? OriginalRows.OperandSource(Number, Text, Open) : CompiledRows.OperandSource(Number, Text, Open);
         long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
-        if (number != 17 || value != "model" || slots != (!original && hit ? 0 : 4) ||
-            !events.SequenceEqual(["text", "number", "session", "number", "text", "session"]))
+        if (number != 17 || value != "model" || source != "model" || slots != (!original && hit ? 0 : 6) ||
+            !events.SequenceEqual(["text", "number", "session", "number", "text", "session", "text", "number", "session"]))
             throw new Exception($"Reading a row-model operand changed the prior row construction, chosen field or hot slots ({slots}).");
         events.Clear();
         string Fail() { events.Add("fail"); throw new FormatException("discarded cell"); }

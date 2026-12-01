@@ -202850,6 +202850,24 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlMultisetSource`1.AsQuery",
       "AvailabilityId": "model.n01.multisetsource.read-query"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlMultisetSource`1.get_Fields",
+      "DeclaringType": "Korda.Orm.SqlMultisetSource`1",
+      "MethodName": "get_Fields",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlRowOperand",
+      "OperationId": "model.n01.multisetsource.read-fields",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlMultisetSource`1.get_Fields",
+      "ResultRuleId": "model.row-operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlMultisetSource`1.get_Fields",
+      "AvailabilityId": "model.n01.multisetsource.read-fields"
     }
   ]
 }

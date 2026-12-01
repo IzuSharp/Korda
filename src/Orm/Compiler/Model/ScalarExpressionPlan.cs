@@ -17,6 +17,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
     internal FiniteRowCollector? Collector { get; init; }
+    internal MethodBinding? ReceiverProperty { get; init; }
     internal ImmutableArray<string?> RecordConversions { get; init; }
 
     internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where" or "model.n01.multisetsource.read-query";
@@ -28,6 +29,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
                 yield return recipe;
         if (Collector is { } collector)
             foreach (var selector in collector.Selectors) yield return selector.Binding.ReplayRecipeId!;
+        if (ReceiverProperty is { } property) yield return property.ReplayRecipeId!;
         yield return Binding.ReplayRecipeId!;
     }
 }
