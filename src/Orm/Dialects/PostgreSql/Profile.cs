@@ -45,6 +45,11 @@ internal sealed class PostgreSqlRules : IDialectRules
 
     public SqlNode Lower(SqlNode root, SqlProfile profile) => NestedLowering.Lower(root, profile);
 
+    // PostgreSQL transmits a domain using its base representation. Restore its SQL identity at every occurrence.
+    public string FormatParameter(string placeholder, SqlTypeDescriptor type, ISqlWriter writer) =>
+        type.Id.Value.StartsWith("pg.domain|", StringComparison.Ordinal)
+            ? "CAST(" + placeholder + " AS " + PostgreSqlTypeNames.ForCast(type, writer) + ")" : placeholder;
+
     public void Write(SqlNode node, ISqlWriter writer, int parentPrecedence)
     {
         switch (node)

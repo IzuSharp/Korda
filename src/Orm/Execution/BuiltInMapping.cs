@@ -7,11 +7,14 @@ internal static class BuiltInMapping<T>
     {
         if (typeof(T) == typeof(DynamicRecord))
             Instance = (CompiledMapping<T>)(object)new DynamicRecordCompiledMapping();
-        else if (typeof(T) == typeof(sbyte) || typeof(T) == typeof(sbyte?) ||
+        else if (typeof(T).IsEnum || Nullable.GetUnderlyingType(typeof(T))?.IsEnum == true ||
+                 typeof(T) == typeof(sbyte) || typeof(T) == typeof(sbyte?) ||
                  typeof(T) == typeof(byte) || typeof(T) == typeof(byte?) ||
                  typeof(T) == typeof(ushort) || typeof(T) == typeof(ushort?) ||
                  typeof(T) == typeof(uint) || typeof(T) == typeof(uint?) ||
                  typeof(T) == typeof(System.Numerics.BigInteger) || typeof(T) == typeof(System.Numerics.BigInteger?) ||
+                 typeof(T) == typeof(System.Collections.Immutable.ImmutableDictionary<string,string?>) ||
+                 typeof(T) == typeof(JsonText) || typeof(T) == typeof(JsonText?) ||
                  typeof(T) == typeof(SqlInet) || typeof(T) == typeof(SqlInet?) ||
                  typeof(T) == typeof(System.Net.IPNetwork) || typeof(T) == typeof(System.Net.IPNetwork?) ||
                  typeof(T) == typeof(SqlTupleId) || typeof(T) == typeof(SqlTupleId?) ||

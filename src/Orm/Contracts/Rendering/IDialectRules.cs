@@ -7,6 +7,7 @@ internal interface IDialectRules
     // Existing dialects retain their pure lowering entry. Traced implementations report a rule
     // only when its checked transform actually applies to this invocation.
     SqlNode Lower(SqlNode root, SqlProfile profile, Action<string> appliedRule) => Lower(root, profile);
+    string FormatParameter(string placeholder, SqlTypeDescriptor type, ISqlWriter writer) => placeholder;
     void Write(SqlNode node, ISqlWriter writer, int parentPrecedence);
 }
 

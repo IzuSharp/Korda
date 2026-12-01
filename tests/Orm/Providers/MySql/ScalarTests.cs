@@ -22,6 +22,8 @@ internal static class ScalarTests
         Reject("KORM-BIND-005", () => services.ValidateValue(SqlTypes.TimestampTz, nonUtc, Use(SqlTypes.TimestampTz, "offset")));
         var fractional = new DateTime(2030, 1, 1).AddTicks(1);
         Reject("KORM-BIND-005", () => services.ValidateValue(SqlTypes.Timestamp, fractional, Use(SqlTypes.Timestamp, "ticks")));
+        foreach (var invalid in new[] { float.NaN, float.PositiveInfinity, float.NegativeInfinity })
+            Reject("KORM-BIND-005", () => services.ValidateValue(SqlTypes.Float32, invalid, Use(SqlTypes.Float32, "single")));
         var binary = new byte[]{0,255};
         var frozen = ParameterCapture.Capture(SqlTypes.Binary,binary);
         binary[0] = 17;
@@ -35,6 +37,54 @@ internal static class ScalarTests
         if (!reader.GetFieldValue<byte[]>(0).SequenceEqual(new byte[]{0,255}) || readMicros(reader,1) != interval ||
             readMicros(reader,3) != -interval) throw new Exception("Binary capture or interval sign changed.");
         Reject("KORM-MAP-002", () => readMicros(reader,2));
+        await reader.CloseAsync();
+        cmd.CommandText = "SELECT CAST(1.0000000000000002 AS DOUBLE), CAST(1 AS SIGNED)";
+        await using var inexact = await cmd.ExecuteReaderAsync();
+        if (!await inexact.ReadAsync()) throw new Exception("Expected a floating point wire test row.");
+        var readSingle = services.BindReader<float>(SqlTypes.Float32.Descriptor, "values.float32.exact");
+        Reject("KORM-TYPE-005", () => readSingle(inexact, 0));
+        Reject("KORM-MAP-002", () => services.ValidateReaderColumn(inexact, 1,
+            new(1, inexact.GetName(1), SqlTypes.Float32.Descriptor, "values.float32.exact"),
+            new(1, inexact.GetName(1), typeof(float), false)));
+    }
+
+    internal static async Task NullParameterResults(OrmSession session, MySqlConnection db, MySqlServices services)
+    {
+        foreach (string? value in new string?[] { "chosen", null })
+        {
+            string? result = await Sql.Select(Sql.Value<string>(value!)).SingleAsync(session);
+            if (value != result) throw new InvalidOperationException("A nullable text projection changed on the wire.");
+        }
+        if (await Sql.Select(Sql.Value<int?>(null, SqlTypes.NullableInt32)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A nullable Int32 projection changed SQL NULL.");
+
+        await using var command = db.CreateCommand();
+        command.CommandText = "SELECT NULL AS required, CAST(NULL AS BINARY) AS wrong_type";
+        await using var reader = await command.ExecuteReaderAsync();
+        if (!await reader.ReadAsync()) throw new InvalidOperationException("The NULL wire fixture has no row.");
+        services.ValidateReaderColumn(reader, 0, new(0, "required", SqlTypes.Text.Descriptor), new(0, "required", typeof(string), false));
+        Reject("KORM-MAP-003", () => services.BindReader<string>(SqlTypes.Text.Descriptor)(reader, 0));
+        Reject("KORM-MAP-002", () => services.ValidateReaderColumn(reader, 1,
+            new(1, "wrong_type", SqlTypes.NullableText.Descriptor), new(1, "wrong_type", typeof(string), true)));
+    }
+
+    internal static async Task Int32Literals(OrmSession session, SqlProfile profile)
+    {
+        foreach (int value in new[] { 1, -1, int.MaxValue, int.MinValue })
+        {
+            var query = Sql.Select(Sql.Literal(value, SqlTypes.Int32).As("number"));
+            if (await query.SingleAsync(session) != value)
+                throw new InvalidOperationException("An Int32 SQL literal changed on the wire.");
+        }
+        var source = Sql.Select(Sql.One().As("number")).AsTable("literal_value");
+        var derived = Sql.Select(source.Column("number", SqlTypes.Int32)).From(source);
+        if (await derived.SingleAsync(session) != 1)
+            throw new InvalidOperationException("An aliased derived literal lost its result reader.");
+
+        var table = Table.Define(new(["physical_column"]));
+        var ordinary = Sql.Select(table.Column("number", SqlTypes.Int32)).From(table);
+        if (SqlRenderer.Render(ordinary, profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("An ordinary Int32 column acquired a literal conversion.");
     }
 
     internal static async Task FloatingFunctions(OrmSession session)

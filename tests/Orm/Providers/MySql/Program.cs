@@ -36,11 +36,21 @@ await using (var wrong = new MySqlConnection(wrongClient.ConnectionString))
     await Error("KORM-EXEC-001",async () => { await using var rejected = await MySqlSession.BorrowAsync(wrong,family); });
 }
 await IntegerValueCases.Run(session, db, services);
+await IntegerValuesTableTests.Run(session, db, services.Profile);
 await BooleanResultTests.Run(session, db, services);
+await BooleanValuesTests.Run(session, db, services.Profile);
+await JsonValuesTests.Run(session, db, services.Profile);
+await UuidValuesTests.Run(session, db, services);
 await DurationCases.Run(db, services);
 await DurationCases.CheckFluent(session, services.Profile);
 await ScalarTests.Run(db,services);
+await ScalarTests.Int32Literals(session, profile);
+await ScalarTests.NullParameterResults(session, db, services);
 await ScalarTests.FloatingFunctions(session);
+await CurrentInstantTests.Run(session, db, services);
+await OffsetDateTimeTests.Run(session, services);
+await TemporalValuesTests.Run(session, db, services);
+await ScalarValuesTests.Run(session);
 await AdvancedTests.RoundTrip(db,services);
 await SignedBitTests.Run(session);
 await FloatingValuesTests.Run(session);
