@@ -140,7 +140,7 @@ internal static class CompiledSiteEmitter
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
         string resultType = plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
             ? terminal!.RowType.ToDisplayString(rowFormat)
-            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarResultType(terminal!.RowType));
+            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarValueType.Find(terminal!.RowType)!.SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (plan.FixedCte is { } fixedCte)
@@ -214,7 +214,7 @@ internal static class CompiledSiteEmitter
                 else
                 {
                     string? columnType = plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null
-                        ? null : resultType == "string?" ? "string" : resultType;
+                        ? null : resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType;
                     string initializer = StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
@@ -243,10 +243,4 @@ internal static class CompiledSiteEmitter
             }
             """;
     }
-    private static string ScalarResultType(ITypeSymbol row)
-    {
-        var name = ScalarValueType.Find(row)!.Keyword;
-        return row.IsReferenceType && row.NullableAnnotation == NullableAnnotation.Annotated ? name + "?" : name;
-    }
-
 }

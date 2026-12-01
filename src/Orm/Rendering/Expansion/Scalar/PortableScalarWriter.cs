@@ -68,7 +68,7 @@ internal static class PortableScalarWriter
             FunctionId.Epoch => "CASE WHEN TIMESTAMPDIFF(SECOND,DATE '1970-01-01',a) BETWEEN -2147483648 AND 2147483647 " +
                 "THEN TIMESTAMPDIFF(SECOND,DATE '1970-01-01',a) ELSE ABS(CAST('-9223372036854775808' AS SIGNED)) END",
             FunctionId.Cbrt => "POWER(a,1e0/3e0)", FunctionId.ToHex => "HEX(CAST(a AS SIGNED))",
-            FunctionId.WidthBucket => "CASE WHEN a<b THEN 0 WHEN a>=c THEN d+1 ELSE FLOOR((a-b)*d/(c-b))+1 END",
+            FunctionId.WidthBucket => "CAST(CASE WHEN a<b THEN 0 WHEN a>=c THEN d+1 ELSE FLOOR((a-b)*d/(c-b))+1 END AS SIGNED)",
             FunctionId.BitSet => field.Arguments.Length == 2 ? Signed("(a | (1 << b))") :
                 "CASE c WHEN 1 THEN " + Signed("(a | (1 << b))") + " WHEN 0 THEN " + Signed("(a & ~(1 << b))") + " END",
             FunctionId.BinToUuid when writer.Profile.Family == DatabaseFamily.MariaDb =>

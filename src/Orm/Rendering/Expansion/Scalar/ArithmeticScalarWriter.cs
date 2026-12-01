@@ -22,13 +22,24 @@ internal static class ArithmeticScalarWriter
             writer.Write(")");
             return;
         }
+        if (node.Operation == ArithmeticKind.IntegerDivide && writer.Profile.Family == DatabaseFamily.MySql)
+        {
+            // MySQL's signed BIGINT division rejects even Int64.MinValue DIV 1. The DECIMAL overload
+            // handles the full input range and still reports overflow when the quotient exceeds Int64.
+            writer.Write("(CAST(");
+            writer.Visit(node.Left, 0);
+            writer.Write(" AS DECIMAL(20,0)) DIV ");
+            writer.Visit(node.Right!, 0);
+            writer.Write(")");
+            return;
+        }
         var token = node.Operation switch
         {
             ArithmeticKind.Add => " + ",
             ArithmeticKind.Subtract => " - ",
             ArithmeticKind.Multiply => " * ",
             ArithmeticKind.Divide => " / ",
-            ArithmeticKind.IntegerDivide when writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb => " DIV ",
+            ArithmeticKind.IntegerDivide when writer.Profile.Family == DatabaseFamily.MariaDb => " DIV ",
             ArithmeticKind.IntegerDivide => " / ",
             ArithmeticKind.Modulo => " % ",
             _ => throw new KordaOrmException("KORM-QUERY-002", "Arithmetic", "Unknown arithmetic operation.")

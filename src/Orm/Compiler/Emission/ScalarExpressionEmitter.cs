@@ -140,6 +140,7 @@ internal sealed class ScalarExpressionEmitter
         long wide => wide.ToString(CultureInfo.InvariantCulture) + "L",
         bool flag => flag ? "true" : "false",
         string text => Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(text, quote: true),
+        float number => FormattableString.Invariant($"global::System.BitConverter.Int32BitsToSingle(unchecked((int)0x{BitConverter.SingleToInt32Bits(number):X8}))"),
         double number => FormattableString.Invariant($"global::System.BitConverter.Int64BitsToDouble(unchecked((long)0x{BitConverter.DoubleToInt64Bits(number):X16}UL))"),
         decimal exact => DecimalOperand(exact),
         System.Numerics.BigInteger integer => "new global::System.Numerics.BigInteger(global::System.Convert.FromBase64String(\"" +
@@ -276,7 +277,8 @@ internal sealed class ScalarExpressionEmitter
             }
             else if (ScalarValueType.Find(parameter.Type) is { } scalar)
             {
-                parameters.Add(scalar.SourceKeyword(parameter.Type) + " " + name);
+                string keyword = scalar.SourceKeyword(parameter.Type);
+                parameters.Add(keyword + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
                 if (capture is int ordinal)
                 {
@@ -288,7 +290,9 @@ internal sealed class ScalarExpressionEmitter
                         slot.Descriptor == SqlTypes.NullableText.Descriptor ||
                         node.ConstantValue is ScalarConversion { RawMember: nameof(SqlTypes.NullableText) } or ScalarPattern { RawTypeMember: nameof(SqlTypes.NullableText) } or ScalarConditional { RawMember: nameof(SqlTypes.NullableText) } ||
                         node.ConstantValue is ScalarCaseStage && slot.Descriptor == SqlTypes.NullableText.Descriptor;
-                    var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
+                    var referenceType = ScalarFunctionRecipes.ReferenceCapture(node.Binding, method, parameter) ??
+                        (inferredText ? SqlTypes.NullableText.Descriptor : null);
+                    var expectedDescriptor = referenceType ?? scalar.Descriptor;
                     if (slot.CaptureGuard is not null ||
                         slot.ParameterOrdinal != i || ScalarValueType.Find(slot.ValueType) != scalar ||
                         slot.Descriptor != expectedDescriptor || slot.Operation.SourceSpan != syntax.Span || slot.Ordinal != ordinal ||
@@ -297,9 +301,9 @@ internal sealed class ScalarExpressionEmitter
                         throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
                     string descriptor = node.ConstantValue is ScalarConversion { RawMember: { } sourceMember } ? Orm + "SqlTypes." + sourceMember :
                         method.Parameters.Any(p => p.Name == "type") ? "@type" :
-                        inferredText ? Orm + "Sql.GetDataType<" + scalar.SourceKeyword(parameter.Type) + ">()" : Orm + "SqlTypes." + scalar.Member;
+                        referenceType is not null ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
                     if (node.ConstantValue is ScalarCaseStage)
-                        descriptor = inferredText ? Orm + "Sql.GetDataType<" + scalar.SourceKeyword(parameter.Type) + ">()" : Orm + "SqlTypes." + scalar.Member;
+                        descriptor = referenceType is not null ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
@@ -314,7 +318,7 @@ internal sealed class ScalarExpressionEmitter
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
                 TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
             {
-                parameters.Add(Orm + "SqlType<" + declared.Keyword + "> " + name);
+                parameters.Add(Orm + "SqlType<" + declared.SourceKeyword(carrier) + "> " + name);
                 if (node.ConstantValue is ScalarConversion conversion)
                 {
                     if (parameter.Name != "source") replayOperands.Add(Orm + "SqlTypes." + conversion.TargetMember);
@@ -353,9 +357,10 @@ internal sealed class ScalarExpressionEmitter
         {
             "atom.a02.literal" when keywordLiteral is not null => keywordLiteral,
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
-            "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredText(node.Binding, method) &&
+            "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredReference(node.Binding, method) &&
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
-                Orm + "Sql.Literal<string>(" + (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",
+                Orm + "Sql.Literal<" + ScalarValueType.Find(method.TypeArguments[0])!.Keyword + ">(" +
+                (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" &&
                 ScalarLiteralConstant.Read(call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value, site.Site.MaxSqlBytes, out _) is { HasValue: true } constant &&
                 Equals(constant.Value, node.ConstantValue) =>
@@ -376,7 +381,8 @@ internal sealed class ScalarExpressionEmitter
             _ when node.ConstantValue is ScalarConversion or ScalarCastModel && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "<" + string.Join(", ", method.TypeArguments.Select(t => ScalarValueType.Find(t)!.Keyword)) +
                 ">(" + string.Join(", ", replayOperands) + ")",
-            _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
+            _ when (replayOperands.Count > 0 || method.Parameters.IsEmpty && ScalarFunctionRecipes.TryGet(node.Binding, out _)) &&
+                recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
         };

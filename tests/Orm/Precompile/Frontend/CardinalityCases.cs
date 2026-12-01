@@ -32,7 +32,8 @@ internal static class CardinalityCases
                 int Owned(BoundCommand<int> cmd, OrmSession session) => cmd.SingleOrDefault(session);
                 string UnknownSource(Query<string> opaque, OrmSession s) => opaque.First(s);
                 Task<string> TextRow(OrmSession s) => Sql.Select(Sql.Value("text")).FirstAsync(s);
-                Task<System.Guid> UnsupportedRow(OrmSession s) => Sql.Select(Sql.Value(System.Guid.Empty)).FirstAsync(s);
+                Task<System.Guid> UuidRow(OrmSession s) => Sql.Select(Sql.Value(System.Guid.Empty)).FirstAsync(s);
+                Task<System.TimeSpan> UnsupportedRow(OrmSession s) => Sql.Select(Sql.Value(System.TimeSpan.Zero)).FirstAsync(s);
             }
             """;
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -42,9 +43,9 @@ internal static class CardinalityCases
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
         var names = new[] { "FirstOrDefault", "Single", "SingleOrDefault" };
-        if (sites.Length != 12 || sites.Skip(7).Take(2).Any(s => s is not { Plan: null, Diagnostic.Code: "ORMPC003" }))
+        if (sites.Length != 13 || sites.Skip(7).Take(2).Any(s => s is not { Plan: null, Diagnostic.Code: "ORMPC003" }))
             throw new InvalidOperationException("A caller-owned bound command must report an unproved origin without producing a plan.");
-        if (sites[9].Diagnostic?.Code != "ORMPC003" || sites[10].Plan is null || sites[11].Diagnostic?.Code != "ORMPC012")
+        if (sites[9].Diagnostic?.Code != "ORMPC003" || sites[10].Plan is null || sites[11].Plan is null || sites[12].Diagnostic?.Code != "ORMPC012")
             throw new InvalidOperationException("The original source ownership or missing row recipe was misclassified.");
         foreach (var (site, name) in sites.Take(3).Zip(names))
         {
