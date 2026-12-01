@@ -177,6 +177,7 @@ if (suite is "all" or "semantics")
     ArrayQueryCases.VerifyDocumentConstructors(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentAccess(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyXml(compilation.RemoveAllSyntaxTrees(), profiles);
+    ArrayQueryCases.VerifyComposite(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentInputs(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

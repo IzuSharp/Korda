@@ -116,6 +116,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadComposite(input, out var composite)) return composite;
+        if (TryReadDecfloat(input, out var decfloatValue)) return decfloatValue;
         if (TryReadXml(input, out var xml)) return xml;
         if (TryReadDocument(input, out var document)) return document;
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
@@ -260,6 +262,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         {
             "string" => Materialize<string>(),
             "Korda.Orm.NamedWindow" => Materialize<NamedWindow>(),
+            "Korda.Orm.SqlCompositeAttribute" => Materialize<SqlCompositeAttribute>(),
             "Korda.Orm.SqlJsonEntry" => Materialize<SqlJsonEntry>(),
             "Korda.Orm.JoinColumnPair" => Materialize<JoinColumnPair>(),
             "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),

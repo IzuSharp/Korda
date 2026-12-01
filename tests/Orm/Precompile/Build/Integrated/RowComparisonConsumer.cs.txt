@@ -379,6 +379,40 @@ internal static class RowComparisonConsumer
             VerifyOrder(() => original ? OriginalRows.OrderedXmlElements(session) : CompiledRows.OrderedXmlElements(session), "<n>rye</n><n>tea</n>",
                 postgresXml ? null : "XML");
 #endif
+            long numericLimit = original ? OriginalRows.DecfloatLimit(session) : CompiledRows.DecfloatLimit(session);
+            bool infinity = original ? OriginalRows.DecfloatSpecial(session) : CompiledRows.DecfloatSpecial(session);
+            double hexadecimal = original ? OriginalRows.DecfloatBinary(session) : CompiledRows.DecfloatBinary(session);
+            if (numericLimit != long.MaxValue || !infinity || BitConverter.DoubleToInt64Bits(hexadecimal) != 0x3ff0000000000001L)
+                throw new Exception("Decimal-float narrowing, special values or binary rounding changed.");
+            var numericTrace = new List<string>();
+            int ReadNumber() => original ? OriginalRows.DecfloatRuntime(Value, Open) : CompiledRows.DecfloatRuntime(Value, Open);
+            string numericInput = "-7.9";
+            string Value() { numericTrace.Add("value"); return numericInput; }
+            OrmSession Open() { numericTrace.Add("session"); return session; }
+            if (ReadNumber() != -7 || !numericTrace.SequenceEqual(["value", "session"]))
+                throw new Exception("A decimal-float runtime conversion reordered or repeated its source.");
+            numericTrace.Clear();
+            numericInput = "invalid decimal-float";
+            try { ReadNumber(); throw new Exception("Invalid decimal-float data unexpectedly succeeded."); }
+            catch (FormatException) when (numericTrace.SequenceEqual(["value"])) { }
+            int arity = original ? OriginalRows.CompositeArity(session) : CompiledRows.CompositeArity(session);
+            bool assignable = original ? OriginalRows.CompositeAssignable(session) : CompiledRows.CompositeAssignable(session);
+            if (arity != 1 || !assignable) throw new Exception("The composite arity or hierarchy changed.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            bool postgresComposite = db.GetType().Namespace == "Npgsql";
+            if (postgresComposite && original)
+            {
+                using var defineComposite = db.CreateCommand();
+                defineComposite.CommandText = "CREATE TYPE pg_temp.orm_pair AS (key integer)";
+                defineComposite.ExecuteNonQuery();
+            }
+            try
+            {
+                int member = original ? OriginalRows.CompositeMember(session) : CompiledRows.CompositeMember(session);
+                if (!postgresComposite || member != 41) throw new Exception("Unexpected composite member result.");
+            }
+            catch (KordaOrmException error) when (!postgresComposite && error.Code == "KORM-DIALECT-001" && error.Operation == "composite.member") { }
+#endif
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
             if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");
