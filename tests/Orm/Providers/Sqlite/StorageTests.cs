@@ -21,6 +21,22 @@ internal static partial class Program
             Check(reader.Read() && reader.GetString(0) == "text" && reader.GetString(1) == reader.GetString(2));
         }
 
+        var offsetClock = Sql.Select(Sql.CurrentOffsetDateTime().As("observed"));
+        var offsetTemplate = SqlRenderer.Render(offsetClock, services.Profile);
+        command.CommandText = "SELECT typeof(observed), observed, instant FROM (" + offsetTemplate.Sql + "), (" + template.Sql + ")";
+        using (var reader = command.ExecuteReader())
+            Check(reader.Read() && reader.GetString(0) == "text" && reader.GetString(1) == reader.GetString(2));
+        var offsetResult = await offsetClock.SingleAsync(session);
+        Check(offsetResult.Offset == TimeSpan.Zero && offsetResult.Ticks % TimeSpan.TicksPerSecond == 0);
+
+        var captured = new DateTimeOffset(2024, 2, 29, 12, 34, 56, TimeSpan.Zero).AddMicroseconds(123456);
+        var cte = Sql.Cte("utc_input", Sql.Select(Sql.OffsetDateTime(captured).As("value")));
+        var source = cte.As("t");
+        var forwarded = Sql.Select(Sql.OffsetDateTime(source.Column("value", SqlTypes.TimestampTz))).From(source).With(cte);
+        Check((await forwarded.SingleAsync(session)).EqualsExact(captured));
+        Check((await Sql.Select(Sql.OffsetDateTime("2024-02-29T12:34:56.123456Z")).SingleAsync(session))?.EqualsExact(captured) == true);
+        Check(await Sql.Select(Sql.OffsetDateTimeNullable((DateTimeOffset?)null)).SingleAsync(session) is null);
+
         var past = DateTimeOffset.UnixEpoch.AddTicks(10);
         var future = DateTimeOffset.MaxValue.AddTicks(-9);
         command.CommandText = "CREATE TEMP TABLE instant_bounds(value TEXT); INSERT INTO instant_bounds VALUES (@past), (@future)";
