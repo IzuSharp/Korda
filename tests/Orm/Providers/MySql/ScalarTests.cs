@@ -207,6 +207,11 @@ internal static class ScalarTests
 
     internal static async Task FloatingFunctions(OrmSession session)
     {
+        foreach (double? number in new double?[] { -31.0, -1.25, null })
+        {
+            Check(await Sql.Select(Sql.AvgDistinct(Sql.Value(number))).SingleAsync(session) == number);
+            Check(await Sql.Select(Sql.Sum(Sql.Value((float?)number))).SingleAsync(session) == number);
+        }
         double adjacent = Math.BitIncrement(1d);
         (Field<double> Field, double Expected)[] cases = [
             (Sql.Abs(Sql.Value(-adjacent)), adjacent),
