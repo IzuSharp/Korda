@@ -133,7 +133,8 @@ public sealed class PrepareCompilerRequest : Microsoft.Build.Utilities.Task
                 Flag("AllowUnsafeBlocks"), Flag("CheckForOverflowUnderflow"), Flag("Optimize") ? "Release" : "Debug",
                 Optional("RootNamespace"), [], mapping, Optional("SourceLink") is { } link ? files.File(link) : null,
                 [.. SourceRoots.Where(i => i.GetMetadata("MappedPath").Length > 0)
-                    .Select(i => new PathMapping(i.GetMetadata("FullPath"), i.GetMetadata("MappedPath")))], diagnostics.ToImmutable()),
+                    .Select(i => new PathMapping(i.GetMetadata("FullPath"), i.GetMetadata("MappedPath")))], diagnostics.ToImmutable())
+                { DebugChecksumAlgorithm = Optional("ChecksumAlgorithm")?.ToLowerInvariant() },
             sourceInputs, references, implementations, new([.. AnalyzerConfigs.Select(files.Item)], additional, schemas),
             [], new(profilePath, files.LogicalPath(profilePath), Optional("ProfilesFile") is not null, exists,
                 exists ? files.File(profilePath).Sha256 : null),

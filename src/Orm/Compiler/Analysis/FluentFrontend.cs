@@ -17,7 +17,7 @@ internal static class FluentFrontend
     internal static ImmutableArray<FrontendSite> Analyze(CSharpCompilation compilation, SyntaxTree tree,
         string logicalPath, string sourceChecksum, SqlPrecompilePolicy policy, ImmutableArray<ProfileCandidate> profiles,
         IEnumerable<MethodBinding> bindings, Func<IMethodSymbol, MethodBinding, bool> signatureMatches, CancellationToken token,
-        ImmutableArray<string>? defaultProfiles = null)
+        ImmutableArray<string>? defaultProfiles = null, ImmutableArray<Diagnostic> missingInputs = default)
     {
         var model = compilation.GetSemanticModel(tree);
         var matcher = new KnownMethodMatcher(bindings, signatureMatches);
@@ -30,10 +30,20 @@ internal static class FluentFrontend
                 logicalPath, sourceChecksum, terminal.Syntax.Span, id, terminal.Type!, policy, terminal);
             var scope = SitePolicy.Resolve(model, terminal.Syntax, policy, profiles, token, defaultProfiles);
             site = site with { Policy = scope.Policy };
+            // The normal compiler runs third-party generators. Only defer name-binding errors
+            // already present on an exactly identified terminal, never analyze its missing input.
+            if (missingInputs.IsDefault)
+                missingInputs = MissingSymbols(model, token);
+            ImmutableArray<Diagnostic> unavailable = [.. missingInputs.Where(d => terminal.Syntax.Span.Contains(d.Location.SourceSpan))];
             if (scope.Error is { } error)
                 result.Add(Reject(site, terminal, "ORMPC006", error));
             else if (scope.Policy == SqlPrecompilePolicy.Off)
                 result.Add(new(site, null, null));
+            else if (!unavailable.IsEmpty)
+            {
+                var missing = unavailable[0];
+                result.Add(Reject(site, terminal, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan));
+            }
             else
                 result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token));
         }
@@ -62,6 +72,10 @@ internal static class FluentFrontend
                     "Nested terminal spans need one verified source replacement.");
         }
     }
+
+    internal static ImmutableArray<Diagnostic> MissingSymbols(SemanticModel model, CancellationToken token) =>
+        [.. model.GetDiagnostics(cancellationToken: token).Where(d => d.Severity == DiagnosticSeverity.Error &&
+            d.Id is "CS0103" or "CS0246" or "CS0234" or "CS0117" or "CS1061")];
 
     private static FrontendSite AnalyzeSite(SemanticModel model, IInvocationOperation terminal, QuerySite site,
         ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token)
@@ -106,8 +120,15 @@ internal static class FluentFrontend
         if (profiles.IsEmpty)
             return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
 
-        return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType, expression!, projection,
-            planner, profiles, token), null);
+        try
+        {
+            return new(site, TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType, expression!, projection,
+                planner, profiles, token), null);
+        }
+        catch (ScalarValidationException invalid)
+        {
+            return Reject(site, invalid.Origin, "ORMPC008", invalid.Message);
+        }
     }
 
     internal static bool IsApplicationOperation(SemanticModel model, IInvocationOperation operation) =>
@@ -115,13 +136,14 @@ internal static class FluentFrontend
         operation.TargetMethod.ContainingAssembly.Name is not ("Korda.Orm.Language" or "Korda.Orm.AdvancedTypes" or
             "Korda.Orm.Types" or "Korda.Orm.Nested" or "Korda.Orm.Rendering" or "Korda.Orm.Contracts");
 
-    private static FrontendSite Reject(QuerySite site, IOperation origin, string code, string reason)
+    private static FrontendSite Reject(QuerySite site, IOperation origin, string code, string reason,
+        Microsoft.CodeAnalysis.Text.TextSpan? diagnosticSpan = null)
     {
-        var span = origin.Syntax.Span;
+        var span = diagnosticSpan ?? origin.Syntax.Span;
         var position = origin.Syntax.SyntaxTree.GetLineSpan(span).Span;
         var range = new SourceRange(site.SourceLogicalPath, span.Start, span.Length,
             position.Start.Line + 1, position.Start.Character + 1, position.End.Line + 1, position.End.Character + 1);
-        var severity = site.Policy == SqlPrecompilePolicy.Require || code is "ORMPC026" or "ORMPC006"
+        var severity = site.Policy == SqlPrecompilePolicy.Require || code is "ORMPC006" or "ORMPC008" or "ORMPC026"
             ? ProtocolSeverity.Error : ProtocolSeverity.Info;
         string? id = origin is IInvocationOperation call ?
             KnownMethodMatcher.Definition(call.TargetMethod).GetDocumentationCommentId() : null;

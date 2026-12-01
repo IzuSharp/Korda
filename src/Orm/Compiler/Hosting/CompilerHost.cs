@@ -12,6 +12,7 @@ using Korda.Orm.Compiler.Rewrite;
 using Korda.Orm.Precompile.Protocol;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
+using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Hosting;
 
@@ -52,13 +53,16 @@ internal static class CompilerHost
         var sites = ImmutableArray.CreateBuilder<SiteEvidence>();
         var coverage = ImmutableArray.CreateBuilder<SourceCoverage>();
         List<SiteReplacement> replacements = [];
+        var deferredInputs = new List<Diagnostic>();
         var policy = Enum.Parse<SqlPrecompilePolicy>(request.Mode);
         var matcher = new KnownMethodMatcher(catalog.Bindings, catalog.Matches);
         foreach (var (source, tree) in request.Sources.Zip(original.SyntaxTrees))
         {
             token.ThrowIfCancellationRequested();
+            var missing = FluentFrontend.MissingSymbols(schema.Compilation.GetSemanticModel(tree), token);
+            deferredInputs.AddRange(missing);
             var found = FluentFrontend.Analyze(schema.Compilation, tree, source.File.LogicalPath, source.File.Sha256,
-                policy, profiles, catalog.Bindings, catalog.Matches, token, declared?.DefaultProfiles);
+                policy, profiles, catalog.Bindings, catalog.Matches, token, declared?.DefaultProfiles, missing);
             var evidence = new List<SiteEvidence>();
             foreach (var candidate in found)
             {
@@ -109,7 +113,16 @@ internal static class CompilerHost
             return result with { Outcome = CompilerOutcome.Rejected };
         token.ThrowIfCancellationRequested();
         Microsoft.CodeAnalysis.CSharp.CSharpCompilation bound;
-        try { bound = RewriteVerifier.Apply(schema.Compilation, replacements); }
+        SourceText DebugText(SyntaxTree tree)
+        {
+            // SHA-256 remains the tool's integrity hash; portable PDBs also support /checksumalgorithm:sha1.
+            if (request.CSharp.DebugChecksumAlgorithm is null or "sha256") return tree.GetText(token);
+            if (request.CSharp.DebugChecksumAlgorithm != "sha1") throw new ProtocolException("ORMPC006", "Invalid Csc checksum algorithm.");
+            var input = request.Sources.Single(source => source.File.FullPath == tree.FilePath);
+            using var stream = new MemoryStream(CompilationInputLoader.Read(input.File), writable: false);
+            return SourceText.From(stream, Encoding.GetEncoding(input.Encoding), SourceHashAlgorithm.Sha1);
+        }
+        try { bound = RewriteVerifier.Apply(schema.Compilation, replacements, deferredInputs, DebugText); }
         catch (RebindException e)
         {
             var issue = e.Diagnostic;
@@ -129,8 +142,20 @@ internal static class CompilerHost
             var encoding = text.Encoding ?? Encoding.GetEncoding(source.Encoding);
             var preamble = encoding.GetPreamble();
             var originalBytes = CompilationInputLoader.Read(source.File);
-            byte[] body = encoding.GetBytes(text.ToString());
-            byte[] bytes = preamble.Length > 0 && originalBytes.AsSpan().StartsWith(preamble) ? [.. preamble, .. body] : body;
+            byte[] bytes;
+            string rewritten = text.ToString();
+            try
+            {
+                var strict = Encoding.GetEncoding(encoding.CodePage, EncoderFallback.ExceptionFallback, DecoderFallback.ExceptionFallback);
+                byte[] body = strict.GetBytes(rewritten);
+                bytes = preamble.Length > 0 && originalBytes.AsSpan().StartsWith(preamble) ? [.. preamble, .. body] : body;
+            }
+            catch (EncoderFallbackException)
+            {
+                // An added caller constant or #line filename may be outside the original code page.
+                // The explicit BOM lets Csc decode this intermediate copy without losing that text.
+                bytes = GeneratedSourceBytes(rewritten);
+            }
             var name = GenerationDirectory.Digest(Encoding.UTF8.GetBytes(source.File.LogicalPath)) + ".rewrite.cs";
             outputs.Add(new(name, "Replacement", source, bytes));
         }

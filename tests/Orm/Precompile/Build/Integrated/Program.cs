@@ -1,3 +1,4 @@
+#pragma checksum "Views/Orders.korda" "{8829d00f-11b8-4213-878b-770e8597ac16}" "087f53f770b875136e38e3933f4e5de121a882df3b37c896656de5579aafa05d"
 using System.Runtime.CompilerServices;
 using Korda.Orm;
 using Korda.Orm.Execution;
@@ -16,10 +17,29 @@ internal static class Program
         return value;
     }
 
+    private static string caller = "";
+
+    private static int Record(int value, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0,
+        [CallerArgumentExpression(nameof(value))] string expression = "")
+    {
+        caller = file + "\n" + line + "\n" + expression + "\ncafé";
+        return value;
+    }
+
+    private static string CurrentDocument([CallerFilePath] string file = "") => file;
+
     private static int Query(SqliteConnection connection, SqliteServices services, int limit, long value) =>
-        Sql.Select(Sql.Value(value: checked((int)Read(value, "value")), type: SqlTypes.Int32))
+#line 81 "Views/Orders.korda"
+        Record(Sql.Select(Sql.Value(value: checked((int)Read(value, "value")), type: SqlTypes.Int32))
             .First(OrmSession.Borrow(services: Read(services, "services"), connection: Read(connection, "connection"),
-                profile: SqliteProfile.Create(Read(limit, "profile"))));
+                profile: SqliteProfile.Create(Read(limit, "profile")))));
+#line default
+
+#if PCB26_WARNING
+#line 91 "Views/Orders.korda"
+#warning PCB26 original diagnostic
+#line default
+#endif
 
     private static Task<int> Filtered(SqliteConnection db, SqliteServices services, int limit, int threshold, CancellationToken token) =>
         Sql.Select(Sql.Literal(42)).Where(Sql.Value(Read(4, "left")).Ge(Read(threshold, "right"))).SingleOrDefaultAsync(
@@ -34,7 +54,7 @@ internal static class Program
     public static void Main(string[] args)
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected a native executable.");
-        bool enabled = args.Single() is "Auto" or "Require";
+        bool enabled = args[0] is "Auto" or "Require";
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
         foreach (int limit in new[] { 32766, 41 })
@@ -74,6 +94,7 @@ internal static class Program
             var reading = ReadDto(session);
             if (reading.Value != 1) throw new Exception("Ordinary generated DTO mapping failed.");
         }
+        File.WriteAllText(args[1], CurrentDocument() + "\n" + caller);
         Console.WriteLine($"{args[0]} native routes, capture effects, checked overflow and ordinary DTO mapping passed.");
     }
 }

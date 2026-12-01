@@ -35,6 +35,8 @@ internal sealed record CSharpInput(string LanguageVersion, ImmutableArray<string
     ImmutableArray<string> GlobalUsings, ImmutableArray<PathMapping> PathMap, ContentFile? SourceLink,
     ImmutableArray<PathMapping> DocumentMap, ImmutableDictionary<string, string> DiagnosticOptions)
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? DebugChecksumAlgorithm { get; init; }
     public ImmutableArray<string> Defines { get; } = ImmutableArray.Create(Defines.AsSpan());
     public ImmutableArray<string> GlobalUsings { get; } = ImmutableArray.Create(GlobalUsings.AsSpan());
     public ImmutableArray<PathMapping> PathMap { get; } = ImmutableArray.Create(PathMap.AsSpan());
