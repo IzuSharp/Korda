@@ -60,7 +60,7 @@ internal static class CompiledSiteEmitter
             return false;
         var expression = plan.ScalarExpression;
         var choice = plan.Conditional;
-        bool wholeQuery = plan.DtoProjection is not null || command is not null || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.Binding.OperationId == "select.where";
+        bool wholeQuery = plan.DtoProjection is not null || command is not null || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
         if (command is not null)
         {
             if (command.Clause.Syntax != query || plan.Captures.Length != (command.Comparison is null && command.Assignment is null ? 0 : 1) || plan.ResultShape is not null) return false;
@@ -119,7 +119,7 @@ internal static class CompiledSiteEmitter
             return false;
         }
         string resultType = plan.ResultShape is { Columns.Length: > 1 } ? terminal!.RowType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) :
-            plan.DtoProjection?.ResultTypeName ?? (command is null ? ScalarValueType.Find(terminal!.RowType.SpecialType)!.Keyword : "int");
+            plan.DtoProjection?.ResultTypeName ?? (command is null ? ScalarValueType.Find(terminal!.RowType)!.Keyword : "int");
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)

@@ -21,6 +21,9 @@ internal static class Consumer
     private static string RuntimeTemplate() => SqlRenderer.Render(Sql.Select(Tables.Archive.Id).From(Tables.Archive.Table),
         SqliteProfile.Create()).Id.Value;
 
+    private static Row<string, long> DistinctPair(OrmSession session) =>
+        Sql.SelectDistinct(field2: Tables.Archive.Id, field1: Tables.Archive.Tag).From(Tables.Archive.Table).Single(session);
+
     public static void Main(string[] args)
     {
         if (args[2] == "native" && RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Expected Native AOT.");
@@ -51,6 +54,21 @@ internal static class Consumer
             throw new Exception("The generated schema should initialize exactly once: " + string.Join(",", Barrier.Events));
         var defaults = new SqliteServices(SqliteProfile.Create(), SqliteServices.DefaultCodecs);
         if (ModelReader.Custom(db, defaults) != 117) throw new Exception("The custom descriptor's ordinary fallback returned the wrong row.");
+        create.CommandText = "INSERT INTO Archive(Id) VALUES(4294967307)";
+        create.ExecuteNonQuery();
+        foreach (int limit in new[] { 32766, 41 })
+        {
+            var profile = SqliteProfile.Create(limit);
+            var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+            if (DistinctPair(session) != new Row<string, long>("coded", 4294967307L))
+                throw new Exception("DISTINCT failed to collapse identical typed rows.");
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            if (Sql.SelectDistinct(Sql.Value(17)).Single(session) != 17 ||
+                Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1 != (limit == 32766 ? 0 : 1))
+                throw new Exception("The scalar DISTINCT value lost its capture route.");
+        }
+        create.CommandText = "DELETE FROM Archive WHERE rowid=(SELECT MAX(rowid) FROM Archive)";
+        create.ExecuteNonQuery();
         SchemaCommands.Verify(db);
         if (RuntimeTemplate() != args[1]) throw new Exception("The staged TemplateId differs from the runtime table projection.");
     }

@@ -53,7 +53,7 @@ internal static class SchemaTableCompiler
         for (int i = 0; i < fields.Length; i++)
         {
             var node = declared[fields[i].Column.Column.Name];
-            if (ScalarValueType.Find(carriers[i].SpecialType)?.Descriptor.ClrIdentity != node.Type.ClrIdentity) return null;
+            if (ScalarValueType.Find(carriers[i])?.Descriptor.ClrIdentity != node.Type.ClrIdentity) return null;
             var column = SqlSemanticBuilder.ProjectColumn(node, node.Type, i, ordinalAliases: fields.Length > 1);
             result.Add(column);
             items.Add(new(node, column.Alias, node.Type));
