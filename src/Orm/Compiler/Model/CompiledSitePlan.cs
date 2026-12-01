@@ -9,6 +9,8 @@ internal sealed record RenderedPlan(TemplateId TemplateId, string Sql, SqlProfil
     ImmutableArray<ParameterOccurrence> Parameters, ImmutableArray<ListParameterShape> ListParameters,
     ResultShape? Result)
 {
+    internal StatementSessionRequirement SessionRequirement { get; init; }
+    internal bool RequiresZeroRowsets { get; init; }
     internal ImmutableArray<string> AppliedRuleIds { get; init; } = [];
     public ImmutableArray<ParameterOccurrence> Parameters { get; } = [.. Parameters];
     public ImmutableArray<ListParameterShape> ListParameters { get; } = [.. ListParameters];
@@ -43,6 +45,7 @@ internal sealed record CompiledSitePlan(QuerySite Site, ImmutableArray<CaptureSl
     string ResultMappingId, ImmutableArray<string> RuntimeValidations, ImmutableArray<ProfileCandidate> ProfileCandidates,
     CaptureReplayPlan? CaptureReplayPlan, string GeneratedEntrypoint)
 {
+    internal SchemaCommand? SchemaCommand { get; init; }
     internal ExplicitScalarBinding? ExplicitScalar { get; init; }
     internal ConditionalProjection? Conditional { get; init; }
     internal SchemaProjection? SchemaProjection { get; init; }
