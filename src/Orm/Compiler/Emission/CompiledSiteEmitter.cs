@@ -121,7 +121,7 @@ internal static class CompiledSiteEmitter
         var rowFormat = SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
         string resultType = plan.SchemaProjection is not null || plan.SchemaReturning is not null ? terminal!.RowType.ToDisplayString(rowFormat) :
-            plan.DtoProjection?.ResultTypeName ?? (command is null ? ScalarValueType.Find(terminal!.RowType.SpecialType)!.Keyword : "int");
+            plan.DtoProjection?.ResultTypeName ?? (command is null ? ScalarValueType.Find(terminal!.RowType)!.Keyword : "int");
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)
