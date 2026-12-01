@@ -1,0 +1,73 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Microsoft.Data.Sqlite;
+
+internal static class RoutineConsumer
+{
+    internal static SqlProfile Register(SqlProfile profile) => profile
+        .WithScalarRoutine(new SqlFunctionSignature<int>(Sql.Name("korda_fixture_pair"), SqlTypes.Int32, "fixture.pair",
+            RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor, SqlTypes.Int32.Descriptor))
+        .WithAggregateRoutine(new SqlFunctionSignature<long>(Sql.UnquotedName("count"), SqlTypes.Int64, "fixture.count",
+            RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor), allowDistinct: true);
+
+    internal static void Prepare(DbConnection connection, DatabaseFamily family)
+    {
+        using var command = connection.CreateCommand();
+        void Execute(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        if (connection is SqliteConnection sqlite)
+            sqlite.CreateFunction<int, int, int>("korda_fixture_pair", (left, right) => 10 * left + right);
+        else if (family == DatabaseFamily.PostgreSql)
+            Execute("CREATE OR REPLACE FUNCTION korda_fixture_pair(a integer, b integer) RETURNS integer LANGUAGE SQL IMMUTABLE AS 'SELECT a * 10 + b'");
+        else
+        {
+            Execute("DROP FUNCTION IF EXISTS korda_fixture_pair");
+            Execute("CREATE FUNCTION korda_fixture_pair(a INT, b INT) RETURNS INT DETERMINISTIC RETURN a * 10 + b");
+        }
+        Execute("CREATE TEMPORARY TABLE routine_input (n INTEGER NOT NULL)");
+        Execute("INSERT INTO routine_input VALUES (2), (2), (3)");
+    }
+
+    internal static void Verify(OrmSession session, bool declared, bool exactProfile)
+    {
+        if (!declared)
+        {
+            Denied(() => CompiledRoutineQueries.Scalar(session), "function.scalar");
+            Denied(() => OrdinaryRoutineQueries.Scalar(session), "function.scalar");
+            Denied(() => CompiledRoutineQueries.Aggregate(session), "function.aggregate");
+            Denied(() => OrdinaryRoutineQueries.Distinct(session), "function.aggregate-distinct");
+            return;
+        }
+        if (CompiledRoutineQueries.Scalar(session) != 21 || OrdinaryRoutineQueries.Scalar(session) != 21 ||
+            CompiledRoutineQueries.Aggregate(session) != 3 || OrdinaryRoutineQueries.Aggregate(session) != 3 ||
+            CompiledRoutineQueries.Distinct(session) != 1 || OrdinaryRoutineQueries.Distinct(session) != 1)
+            throw new Exception("A declared native function or the DISTINCT aggregate changed its result.");
+
+        foreach (var (core, computed, value) in new (Func<Func<int>, Func<int>, Func<OrmSession>, int>, bool, int)[]
+        {
+            (CompiledRoutineQueries.Captured, true, 37), (OrdinaryRoutineQueries.Captured, false, 37),
+            (CompiledRoutineQueries.Recovered, true, 7), (OrdinaryRoutineQueries.Recovered, false, 7)
+        })
+        {
+            var trace = new List<string>();
+            int Read(string position, int result) { trace.Add(position); return result; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int result = core(() => Read("first", 3), () => Read("second", 7), Session);
+            long after = Sql.Param("after", SqlTypes.Int32).Id.Value;
+            if (result != value || string.Join(",", trace) != "first,second,session" || (after - before == 1) != (computed && exactProfile))
+                throw new Exception($"A routine capture changed its value, order or dispatch: {result}, {string.Join(",", trace)}, {after-before}.");
+            trace.Clear();
+            try { core(() => Read("first", 3), () => { trace.Add("second"); throw new InvalidOperationException("source"); }, Session); }
+            catch (InvalidOperationException error) when (error.Message == "source" && string.Join(",", trace) == "first,second") { continue; }
+            throw new Exception("The routine argument exception changed or the session ran after it.");
+        }
+    }
+
+    private static void Denied<T>(Func<T> call, string operation)
+    {
+        try { call(); }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == operation) { return; }
+        throw new Exception($"A session without the declaration executed {operation}.");
+    }
+}

@@ -1,0 +1,86 @@
+"""Publish a sole-package consumer with explicitly registered SQL routines."""
+import json
+from pathlib import Path
+import shutil
+
+
+# Produced by Register in RoutineConsumer. The exact native profile hit below checks
+# that the application, packaged renderer and compiler agree on all three identities.
+DECLARATIONS = {
+    "korda.routine.v1.764e1b3ff0981bae980b74e5d53f961bfe85b920fe43b6854aaab88c4ee2673f": "scalar",
+    "korda.routine.v1.1ba510ade0f48d7eeff08cee8afccac67b58668ac7d10577d22704c47a491813": "aggregate",
+    "korda.routine.v1.db7f7c6c0f8b388771672caa11ec06c8d90006c81bcbc961aa0c0a0dc0488faa": "aggregate-distinct",
+}
+
+
+def configuration(profiles):
+    rows = []
+    for family, domain in profiles:
+        def version(value):
+            # These two public factories expose a two-component Version.
+            return ".".join(value.split(".")[:2]) if family in ("Sqlite", "PostgreSql") else value
+        settings = dict(domain["RequiredSettings"])
+        if family in ("MySql", "MariaDb"):
+            assert "0" in settings["lower_case_table_names"]
+            settings["lower_case_table_names"] = "0"
+        rows.append({"name": family, "family": family, "minimumVersion": version(domain["MinimumVersion"]),
+                     "maximumExclusive": version(domain["MaximumExclusive"]), "placeholders": domain["Placeholders"],
+                     "settings": {**settings, **DECLARATIONS}})
+    return {"formatVersion": 1, "defaultProfiles": [p["name"] for p in rows], "profiles": rows}
+
+
+def write_sources(app):
+    suite = Path(__file__).parent
+    shutil.copyfile(suite / "RoutineConsumer.cs.txt", app / "RoutineConsumer.cs")
+    queries = (suite / "RoutineQueries.cs.txt").read_text()
+    (app / "CompiledRoutineQueries.cs").write_text(queries)
+    (app / "OrdinaryRoutineQueries.cs").write_text(queries.replace("internal static class CompiledRoutineQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary declared routine control.")]\ninternal static class OrdinaryRoutineQueries'))
+
+
+def inspect_manifest(app, profile_count):
+    pointer, = (app / "obj").rglob("KordaOrm/current.json")
+    generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
+    sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
+    routes = [s for s in sites if s["source"]["logicalPath"] == "CompiledRoutineQueries.cs"]
+    assert len(routes) == 5 and all(s["classification"] == "Compiled" and len(s["templates"]) == profile_count for s in routes), routes
+    assert sum("function.scalar" in s["bindingIds"] for s in routes) == 3
+    assert sum("function.scalar.read-arguments" in s["bindingIds"] for s in routes) == 1
+    assert sum("function.aggregate" in s["bindingIds"] for s in routes) == 1
+    assert sum("function.aggregate-distinct" in s["bindingIds"] for s in routes) == 1
+    return routes
+
+
+def verify(root, config, version, env, run):
+    app = root / "declared-routines"
+    app.mkdir()
+    shutil.copyfile(config, app / "NuGet.Config")
+    write_sources(app)
+    asset = root / "payload/tools/net11.0/any/catalog/profiles/sqlite-3.45.json"
+    domain = json.loads(asset.read_bytes())["ProfileDomain"]
+    (app / "korda-orm.profiles.json").write_text(json.dumps(configuration([("Sqlite", domain)])))
+    (app / "Program.cs").write_text("""using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+if (System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native AOT required.");
+using var db = new SqliteConnection("Data Source=:memory:");
+db.Open();
+var standard = SqliteProfile.Create();
+RoutineConsumer.Prepare(db, DatabaseFamily.Sqlite);
+foreach (var profile in new[] { RoutineConsumer.Register(standard), RoutineConsumer.Register(SqliteProfile.Create(41)), standard })
+{
+    var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+    RoutineConsumer.Verify(session, profile != standard, profile == RoutineConsumer.Register(standard));
+    session.DisposeAsync().GetAwaiter().GetResult();
+}
+""")
+    project = app / "Consumer.csproj"
+    project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings>
+<Nullable>enable</Nullable><PublishAot>true</PublishAot><RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+<KordaOrmPrecompileMode>Require</KordaOrmPrecompileMode></PropertyGroup>
+<ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>''')
+    run("dotnet", "publish", project, "-c", "Release", "-m:1", env=env)
+    inspect_manifest(app, 1)
+    run(app / "bin/Release/net11.0/linux-x64/publish/Consumer", env=env)

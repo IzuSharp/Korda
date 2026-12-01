@@ -57,6 +57,13 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (input is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } reference &&
             type is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
             input = reference.Operand;
+        if (routineValues is not null && input is IInvocationOperation valueCall && routineValues.TryGetValue(input.Syntax.Span, out var capturedRoutineValue) &&
+            input.Syntax.SyntaxTree == capturedRoutineValue.Call.Syntax.SyntaxTree && SymbolEqualityComparer.Default.Equals(valueCall.TargetMethod, capturedRoutineValue.Call.TargetMethod))
+        {
+            (readRoutineValues ??= []).Add(input.Syntax.Span);
+            recipes.Add("Korda.Orm.Compilation.CompiledSqlValues.FromCaptured");
+            return capturedRoutineValue.Field;
+        }
         if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var underlying] })
         {
             if (input.ConstantValue is { HasValue: true, Value: null }) return null;
@@ -88,6 +95,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             {
                 return type.ToDisplayString() switch
                 {
+                    "Korda.Orm.RoutineVolatility" => (RoutineVolatility)number,
                     "Korda.Orm.SqlDatePart" when SameDatePart(type, input) => (SqlDatePart)number,
                     "Korda.Orm.XmlPassingMode" => (XmlPassingMode)number,
                     "Korda.Orm.SqlComparator" => (SqlComparator)number,
@@ -121,6 +129,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadRoutine(input, out var routineValue)) return routineValue;
         if (TryReadTemporal(input, out var dateValue)) return dateValue;
         if (TryReadEnumIndex(input, out var enumValue)) return enumValue;
         if (TryReadSequence(input, out var sequenceValue)) return sequenceValue;

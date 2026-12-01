@@ -73,7 +73,8 @@ internal static class ProfilesConfigurationReader
             _ => throw Invalid()
         };
         if (entry.Placeholders != baseline.Placeholders.ToString() ||
-            !baseline.Settings.Keys.ToHashSet(StringComparer.Ordinal).SetEquals(entry.Settings.Keys) ||
+            baseline.Settings.Keys.Any(key => !entry.Settings.ContainsKey(key)) ||
+            entry.Settings.Any(pair => !baseline.Settings.ContainsKey(pair.Key) && !DeclaredRoutineProfiles.IsSetting(pair.Key, pair.Value)) ||
             entry.Settings.Values.Any(string.IsNullOrEmpty))
             throw Invalid();
         var profile = baseline with { MinimumVersion = minimum, MaximumExclusive = maximum, Settings = entry.Settings };

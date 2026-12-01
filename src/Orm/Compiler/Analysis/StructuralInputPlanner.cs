@@ -54,6 +54,12 @@ internal sealed partial class ScalarExpressionPlanner
 {
     internal void FreezeStructuralInputs(StructuralInputQuery source)
     {
+        if (!source.RoutineValues.IsEmpty)
+        {
+            foreach (var value in source.RoutineValues)
+                if (Build(value) is null) throw new InvalidOperationException("A previously proved routine input lost its capture.");
+            return;
+        }
         var operation = RuntimeValuePlanner.Describe(source.Call, source.Method, model, token);
         var raw = source.Method.ParameterRoles.Where(r => StructuralInputQuery.IsRaw(r.Role)).Select(r => r.ParameterOrdinal).ToHashSet();
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
