@@ -32,12 +32,20 @@ internal static partial class StaticTemplateEmitter
             $"MaximumExclusive = {maximum}, Placeholders = {style}, Settings = {settings} }}";
     }
 
-    internal static string DeclarationReference(PostgresDeclarationRecipe declaration) =>
-        declaration.EnumName is { } labels
-            ? $"{Orm}Sql.PostgresType<{declaration.ValueType.Keyword}>({Orm}PostgresTypeFamily.Enum, {Orm}Sql.Name({Literal(labels.Segments[0])}, {Literal(labels.Segments[1])}), {Literal(declaration.CodecId)}, static value => value)"
-            : declaration.DomainName is { } name
-            ? $"{Orm}LogicalDataTypes.AsDomainDataType({Orm}Sql.Domain({Orm}Sql.Name({Literal(name.Segments[0])}, {Literal(name.Segments[1])}), {Orm}SqlTypes.{declaration.ValueType.Member}), {Literal(declaration.CodecId)})"
-            : Orm + "AdvancedTypeCatalog." + declaration.Member;
+    internal static string DeclarationReference(PostgresDeclarationRecipe declaration)
+    {
+        var name = declaration.DomainName ?? declaration.EnumName;
+        if (name is null) return Orm + "AdvancedTypeCatalog." + declaration.Member;
+        var type = declaration.ValueType;
+        var descriptor = type.Descriptor;
+        string carrier = type.Keyword;
+        if (descriptor.Nullability == SqlNullability.Nullable && (descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity ||
+            descriptor.ClrIdentity == SqlTypes.Binary.Descriptor.ClrIdentity)) carrier += "?";
+        string family = declaration.DomainName is not null ? "Domain" : "Enum";
+        string identifier = $"{Orm}Sql.Name({Literal(name.Segments[0])}, {Literal(name.Segments[1])})";
+        return $"{Orm}Sql.PostgresType<{carrier}>({Orm}PostgresTypeFamily.{family}, {identifier}, {Literal(declaration.CodecId)}, " +
+            $"static value => value, {Orm}SqlNullability.{descriptor.Nullability}, {WriteFacets(descriptor.Facets)})";
+    }
 
     private static readonly Dictionary<ClrTypeIdentity, string> NullableColumnTypes = new()
     {
@@ -64,13 +72,15 @@ internal static partial class StaticTemplateEmitter
         return WriteDescriptor(descriptor, expected);
     }
 
-    private static string WriteDescriptor(SqlTypeDescriptor descriptor, string type)
+    private static string WriteDescriptor(SqlTypeDescriptor descriptor, string type) =>
+        $"new {Orm}SqlTypeDescriptor(new {Orm}SqlTypeId({Literal(descriptor.Id.Value)}), typeof({type}), " +
+        $"{Orm}SqlNullability.{descriptor.Nullability}, {WriteFacets(descriptor.Facets)})";
+
+    private static string WriteFacets(TypeFacets facets)
     {
-        var facets = descriptor.Facets;
         string element = facets.ElementType is { } elementType ? $"new {Orm}SqlTypeId({Literal(elementType.Value)})" : "null";
-        return $"new {Orm}SqlTypeDescriptor(new {Orm}SqlTypeId({Literal(descriptor.Id.Value)}), typeof({type}), " +
-            $"{Orm}SqlNullability.{descriptor.Nullability}, new {Orm}TypeFacets({Number(facets.Length)}, {Number(facets.Precision)}, " +
-            $"{Number(facets.Scale)}, {element}, {Literal(facets.Domain)}))";
+        return $"new {Orm}TypeFacets({Number(facets.Length)}, {Number(facets.Precision)}, " +
+            $"{Number(facets.Scale)}, {element}, {Literal(facets.Domain)})";
     }
 
     private static string Parameters(RenderedPlan template, PostgresDeclarationRecipe? declaredEnum = null) => string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
