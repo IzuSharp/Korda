@@ -15,15 +15,18 @@ internal static class StructuralQueryCompiler
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
         {
-            var rule = matcher.Match(call.TargetMethod).Binding?.ResultRuleId;
+            var nested = matcher.Match(call.TargetMethod).Binding;
+            var rule = nested?.ResultRuleId;
             if (rule == "window.captured") capturedWindow = true;
-            if (rule is "array.captured" or "document.captured-access" or "xml.captured-text" or "xml.captured-value") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
-            if (rule == "document.lexical" && !IsCapturedScalar(call, matcher)) structuralField = true;
-            if (rule is "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "xml.closed" or "aggregate.closed-order" or "composite.closed" or "composite.closed-path") structuralField = true;
+            if (rule is "array.captured" or "document.captured-access" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
+            if (nested?.ReplayRecipeId == "Korda.Orm.Sql.Sequence" && call.Parent is IPropertyReferenceOperation { Property.GetMethod: { } getter } &&
+                matcher.Match(getter).Binding?.ResultRuleId == "sequence.closed") structuralField = true;
+            if (rule is "document.lexical" or "enum.closed-index" && !IsCapturedScalar(call, matcher)) structuralField = true;
+            if (rule is "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "xml.closed" or "aggregate.closed-order" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size") structuralField = true;
         }
         capturedCalls = values?.ToImmutable() ?? [];
         if (capturedWindow) return false;
-        if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "xml.closed" or "aggregate.closed-order" or "composite.closed" or "composite.closed-path" ||
+        if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "xml.closed" or "aggregate.closed-order" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size" ||
             structuralField && binding.OperationId is "select.projection" or "select.where")
             return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&

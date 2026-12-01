@@ -125,7 +125,10 @@ public static partial class Sql
     }
 
     /// <summary>Looks up a database enum by its one-based declaration position in the generated label table.</summary>
-    public static TEnum? EnumType<TEnum>(IReadOnlyList<TEnum> labels, int index) where TEnum : struct, Enum
+    public static TEnum? EnumType<TEnum>(IReadOnlyList<TEnum> labels, int index) where TEnum : struct, Enum =>
+        DeclaredEnumAt(labels, index);
+
+    internal static TValue? DeclaredEnumAt<TValue>(IReadOnlyList<TValue> labels, int index) where TValue : struct
     {
         ArgumentNullException.ThrowIfNull(labels);
         return index > 0 && index <= labels.Count ? labels[index - 1] : null;
