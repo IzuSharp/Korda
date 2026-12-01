@@ -14,7 +14,9 @@ internal static class BuiltInMapping<T>
                  typeof(T) == typeof(uint) || typeof(T) == typeof(uint?) ||
                  typeof(T) == typeof(System.Numerics.BigInteger) || typeof(T) == typeof(System.Numerics.BigInteger?) ||
                  typeof(T) == typeof(System.Collections.Immutable.ImmutableDictionary<string,string?>) ||
+                 typeof(T) == typeof(SqlXml) ||
                  typeof(T) == typeof(JsonText) || typeof(T) == typeof(JsonText?) ||
+                 typeof(T) == typeof(JsonbText) || typeof(T) == typeof(JsonbText?) ||
                  typeof(T) == typeof(SqlInet) || typeof(T) == typeof(SqlInet?) ||
                  typeof(T) == typeof(System.Net.IPNetwork) || typeof(T) == typeof(System.Net.IPNetwork?) ||
                  typeof(T) == typeof(SqlTupleId) || typeof(T) == typeof(SqlTupleId?) ||

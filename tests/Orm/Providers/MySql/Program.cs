@@ -26,7 +26,10 @@ await using (var settings = db.CreateCommand())
         reader.GetUInt64(1).ToString(System.Globalization.CultureInfo.InvariantCulture)) };
 }
 var services = new MySqlServices(profile,MySqlServices.DefaultCodecs(family));
-if (family == DatabaseFamily.MySql) await JsonSingleTests.Run(session);
+await JsonSingleTests.Run(session, family);
+if (family == DatabaseFamily.MariaDb) await JsonDecimalTests.Run(session);
+else await JsonTemporalTests.Run(session);
+await JsonIntegerTests.Run(session, family);
 var other = family == DatabaseFamily.MySql ? DatabaseFamily.MariaDb : DatabaseFamily.MySql;
 await Error("KORM-EXEC-001", async () => { await using var wrong = await MySqlSession.BorrowAsync(db,other); });
 await Error("KORM-EXEC-001", () => { _ = new MySqlServices(profile,MySqlServices.DefaultCodecs(other)); return Task.CompletedTask; });
@@ -53,12 +56,14 @@ await ScalarTests.TemporalScalars(session);
 await ScalarTests.ScalarMeasures(session, services.Profile);
 await ScalarTests.NullableTextFunctions(session);
 await ScalarTests.PromotedIntegerResults(session, profile, db, services);
+await ScalarTests.WindowIntegerResults(session, profile, db, services);
 await CurrentInstantTests.Run(session, db, services);
 await OffsetDateTimeTests.Run(session, services);
 await TemporalValuesTests.Run(session, db, services);
 await ScalarValuesTests.Run(session);
 await AdvancedTests.RoundTrip(db,services);
 await SignedBitTests.Run(session);
+await ConditionalIntegerTests.Run(session, profile);
 await FloatingValuesTests.Run(session);
 await ScalarTests.VendorBinary(session,family);
 await SessionTests.CallerTransaction(db, services, session);

@@ -39,7 +39,14 @@ internal static partial class Program
             Check(await Sql.Select(Sql.CurrentSchema()).SingleAsync(session) == schema);
             Check(await Sql.Select(Sql.CurrentUser()).SingleAsync(session) == settings.Username);
             await Scalar(connection, services);
+            foreach (float? number in new float?[] { -1.25f, null })
+            {
+                Check(await Sql.Select(Sql.Sum(Sql.Value(number))).SingleAsync(session) == number);
+                Check(await Sql.Select(Sql.Avg(Sql.Value(number))).SingleAsync(session) == number);
+                Check(await Sql.Select(Sql.SumDistinct(Sql.Value((double?)number))).SingleAsync(session) == number);
+            }
             await IntegerValues(session, connection, services);
+            JsonOutcomeDefaults(session);
             await Outputs(connection, services);
             await Advanced(connection, services);
             await Cidr(session, connection, services);

@@ -38,6 +38,12 @@ internal static class DistinctMultisetCases
             var unprojectedOrder = Sql.Select(Sql.MultisetAggDistinct(id).OrderBy(sort.Asc())).From(books);
             RejectUnproved(unprojectedOrder.Node);
         }
+        var scalar = Sql.Select(Sql.MultisetAggDistinct(Sql.Literal(3), Sql.Literal(7)));
+        var ordinary = Sql.Select(Sql.MultisetAgg(Sql.Literal(3), Sql.Literal(7)));
+        if (Render(scalar.Node) != Render(ordinary.Node))
+            throw new InvalidOperationException("A relation-free collection changed its sole input row.");
+        RejectUnproved(scalar.Where(Sql.False()).Node);
+        RejectUnproved(scalar.From(books).Node);
         // A second different aggregate must still observe every original input row.
         var mixed = Sql.Select(pair, Sql.Count()).From(books);
         RejectUnproved(mixed.Node);

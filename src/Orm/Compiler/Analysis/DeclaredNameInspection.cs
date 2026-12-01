@@ -13,7 +13,7 @@ internal static partial class NameInspectionLiteral
             operand = conversion.Operand;
         if (operand is ILocalReferenceOperation local && local.Type is INamedTypeSymbol { ContainingNamespace.Name: "Orm" } carrier &&
             carrier.ContainingAssembly.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" &&
-            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(Asterisk))
+            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(Asterisk))
             return RetainedLocal(local, matcher, bindings);
         if (RecordResult(operand, matcher, bindings) is { } recordResult) return recordResult;
         if (operand is IInvocationOperation { TargetMethod.Name: nameof(Enumerable.Count), Arguments: [var source], SemanticModel: { } model } count &&
@@ -40,6 +40,7 @@ internal static partial class NameInspectionLiteral
             return collection switch
             {
                 ImmutableArray<SqlName> names => ItemOrLength(names),
+                ImmutableArray<string> text => ItemOrLength(text),
                 ImmutableArray<Cte> definitions => ItemOrLength(definitions),
                 ImmutableArray<IField> fields => ItemOrLength(fields),
                 ImmutableArray<SqlSchema> schemas => ItemOrLength(schemas),
@@ -47,13 +48,21 @@ internal static partial class NameInspectionLiteral
                 ImmutableArray<SqlTableMetadata> tables => ItemOrLength(tables),
                 ImmutableArray<SqlConstraintMetadata> keys => ItemOrLength(keys),
                 ImmutableArray<SqlFieldOperand> operands => ItemOrLength(operands),
+                ImmutableArray<SqlSortOperand> keys => ItemOrLength(keys),
                 ImmutableArray<ISqlSequenceDeclaration> sequences => ItemOrLength(sequences),
                 ImmutableArray<SqlConstraint> constraints => ItemOrLength(constraints),
+                ImmutableArray<SqlKeyColumn> keyColumns => ItemOrLength(keyColumns),
+                ImmutableArray<MergeModelAction> actions => ItemOrLength(actions),
+                ImmutableArray<MutationField> mutationFields => ItemOrLength(mutationFields),
+                ImmutableArray<MutationAssignment> assignments => ItemOrLength(assignments),
+                ImmutableArray<MutationRow> rows => ItemOrLength(rows),
                 ImmutableArray<SqlTypeDescriptor> types => ItemOrLength(types),
                 _ => null
             };
         }
         if (method is null || matcher.Match(method).Binding is not { } binding) return null;
+        if (binding.ResultRuleId == "metadata.query-order") return QueryOrderMetadata(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.sort-inspection") return OrderMetadata(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.star")
             return Star(operand, matcher, bindings, binding);
         if (binding.ResultRuleId == "metadata.identifier-array" && call is not null)
@@ -76,6 +85,31 @@ internal static partial class NameInspectionLiteral
             bindings.Add(binding);
             return name.Parts();
         }
+        if (call is not null && (binding.ResultRuleId == "insert.closed-rows" ||
+            binding.OperationId == "insert.target" && method.ContainingType.Name == nameof(Sql) ||
+            binding.OperationId == "insert.defaults" && method.ContainingType.Name == nameof(DmlOperations)))
+            return DeclaredInsert(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "insert.closed-model")
+            return InsertModel(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "mutation.field-operand" && call is not null)
+            return MutationOperandField(call, binding, matcher, bindings);
+        if (call is not null && binding.ResultRuleId == "mutation.write-model")
+            return GuardedModel(call, binding, matcher, bindings);
+        if (call is not null && (binding.ResultRuleId == "mutation.guarded-write" ||
+            binding.OperationId is "update.target" or "delete.target" or "update.confirm-all-rows"))
+            return GuardedWrite(call, binding, matcher, bindings);
+        if (call is not null && binding.OperationId == "delete.where" && binding.ResultRuleId != "mutation.condition")
+            return PredicateStage(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "mutation.condition" && call is not null)
+            return PredicateStage(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "mutation.assignment-stage" && call is not null)
+            return AssignmentStage(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "ddl.constraint-model")
+            return ConstraintModel(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "merge.action-model" && call is not null)
+            return DeclaredMergeModel(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "merge.declaration" && call is not null)
+            return StandardMerge(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.cte-mutation" && call is not null)
             return CteMutation(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "ddl.foreign-key" && call is not null)

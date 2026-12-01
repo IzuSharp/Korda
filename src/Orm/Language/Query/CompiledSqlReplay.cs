@@ -11,12 +11,19 @@ public static partial class CompiledSqlReplay
     public static Query<TRow> Offset<TRow>(Query<TRow> query, in CapturedParameter<int> count) =>
         Page(query, count, offset: true);
 
-    private static Query<T> Page<T>(Query<T> query, in CapturedParameter<int> count, bool offset)
+    /// <summary>Checks an already captured pagination token at the query clause without taking another snapshot.</summary>
+    public static CapturedParameter<int> RequirePageCount(in CapturedParameter<int> count)
     {
-        ArgumentNullException.ThrowIfNull(query);
         if (!count.IsInitialized) throw Diagnostics.Missing();
         if (count.Type.Descriptor != SqlTypes.Int32.Descriptor) throw Diagnostics.Conflict();
         if (count.Value < 0) throw Diagnostics.Range("KORM-QUERY-001", nameof(count), "Pagination requires a nonnegative count.");
+        return count;
+    }
+
+    private static Query<T> Page<T>(Query<T> query, in CapturedParameter<int> count, bool offset)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        RequirePageCount(in count);
         var slot = new Param<int>(offset ? "offset" : "limit", count.Type);
         return QueryOrderModel.Rebuild(query, SqlSemanticBuilder.Page(query.Node,
             SqlSemanticBuilder.Parameter(slot.Id, slot.Type.Descriptor), offset), ParameterValues.FromCaptured(slot, count));

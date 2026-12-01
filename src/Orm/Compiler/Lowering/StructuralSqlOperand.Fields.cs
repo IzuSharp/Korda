@@ -1,0 +1,100 @@
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal sealed partial class StructuralSqlOperand
+{
+    // View and table bodies retain the original projection fields, result shape and captures.
+    internal static Query<object> PreserveShape<T>(Query<T> source) =>
+        new(new(source.Projection.Shape, source.Projection.Fields), source.Node, source.Captured);
+
+    private static Query<object>? Projection(IField first, IField? second) => first switch
+    {
+        Field<int> f => Select(f, second),
+        Field<short> f => Select(f, second),
+        Field<short?> f => Select(f, second),
+        Field<int?> f => Select(f, second),
+        Field<long?> f => Select(f, second),
+        Field<float> f => Select(f, second),
+        Field<float?> f => Select(f, second),
+        Field<double> f => Select(f, second),
+        Field<double?> f => Select(f, second),
+        Field<decimal> f => Select(f, second),
+        Field<decimal?> f => Select(f, second),
+        Field<SqlXml> f => Select(f, second),
+        Field<JsonText> f => Select(f, second),
+        Field<JsonText?> f => Select(f, second),
+        Field<JsonbText> f => Select(f, second),
+        Field<JsonbText?> f => Select(f, second),
+        Field<long> f => Select(f, second),
+        Field<bool> f => Select(f, second),
+        Field<string> f => Select(f, second),
+        _ => null
+    };
+
+    private static Query<object>? Select<T>(Field<T> first, IField? second) => second switch
+    {
+        null => PreserveShape(Sql.Select(first)),
+        Field<int> f => PreserveShape(Sql.Select(first, f)),
+        Field<short> f => PreserveShape(Sql.Select(first, f)),
+        Field<long> f => PreserveShape(Sql.Select(first, f)),
+        Field<bool> f => PreserveShape(Sql.Select(first, f)),
+        Field<string> f => PreserveShape(Sql.Select(first, f)),
+        _ => null
+    };
+
+    private IField? ReadField(IInvocationOperation call)
+    {
+        var method = call.TargetMethod;
+        if (method.ContainingType.Name == nameof(Table) && method.ContainingAssembly.Name == "Korda.Orm.Contracts" &&
+            method.OriginalDefinition.GetDocumentationCommentId() ==
+                "M:Korda.Orm.Table.Column``1(System.String,Korda.Orm.SqlType{``0})" &&
+            call.Instance is { } receiver && Read(receiver, receiver.Type!) is Table table)
+        {
+            var arguments = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+            if (arguments[0].Value.ConstantValue is not { HasValue: true, Value: string column } ||
+                Read(arguments[1].Value, arguments[1].Parameter!.Type) is not SqlTypeDescriptor descriptor)
+                throw new Unproved(call, "ORMPC004", "A DDL column requires a closed name and type.");
+            return descriptor.Id.Value switch
+            {
+                "int16" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int16)),
+                "int32" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int32)),
+                "int64" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int64)),
+                "text" => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Text)),
+                _ => throw new Unproved(call, "ORMPC004", "The physical column has no closed DDL field recipe.")
+            };
+        }
+        if (method.ContainingType.Name != nameof(Sql) || method.Name != nameof(Sql.Literal) ||
+            matcher.Match(method).Binding is not { OperationId: "atom.a02.literal", ReplayRecipeId: "Korda.Orm.Sql.Literal" } binding ||
+            call.Arguments is not [{ Value: { } input, Parameter: { } parameter }])
+            return null;
+        var argumentValue = Read(input, parameter.Type);
+        IField? field = parameter.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T,
+            TypeArguments: [var underlying] } ? underlying.SpecialType switch
+        {
+            SpecialType.System_Boolean => Sql.Literal((bool?)argumentValue),
+            SpecialType.System_Int16 => Sql.Literal((short?)argumentValue),
+            SpecialType.System_Int32 => Sql.Literal((int?)argumentValue),
+            SpecialType.System_Int64 => Sql.Literal((long?)argumentValue),
+            SpecialType.System_Single => Sql.Literal((float?)argumentValue),
+            SpecialType.System_Double => Sql.Literal((double?)argumentValue),
+            SpecialType.System_Decimal => Sql.Literal((decimal?)argumentValue),
+            _ => null
+        } : (parameter.Type.SpecialType, argumentValue) switch
+        {
+            (SpecialType.System_Int16, short n) => Sql.Literal(n),
+            (SpecialType.System_Int32, int n) => Sql.Literal(n),
+            (SpecialType.System_Int64, long n) => Sql.Literal(n),
+            (SpecialType.System_Single, float n) => Sql.Literal(n),
+            (SpecialType.System_Double, double n) => Sql.Literal(n),
+            (SpecialType.System_Decimal, decimal n) => Sql.Literal(n),
+            (SpecialType.System_Boolean, bool flag) => Sql.Literal(flag),
+            (SpecialType.System_String, null) when method.IsGenericMethod => Sql.Literal<string?>(null),
+            (SpecialType.System_String, string value) => method.IsGenericMethod ? Sql.Literal<string>(value) : Sql.Literal(value),
+            _ => null
+        };
+        if (field is not null) recipes.Add(binding.ReplayRecipeId);
+        return field;
+    }
+}

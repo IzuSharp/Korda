@@ -102,7 +102,7 @@ internal static class FluentFrontend
             var binding = ExplicitBindingProof.Recognize(terminal, model, matcher, token, out var problem);
             if (problem != null) return Reject(site, problem.Origin, problem.Code, problem.Reason);
             return binding is null ? Reject(site, terminal, "ORMPC003", "The bound command and its single-use origin could not be proved.") :
-                Lower(rejected => ExplicitScalarCompiler.Compile(model, site, terminal, binding, profiles, rejected, token));
+                Lower(rejected => ExplicitScalarCompiler.Compile(model, site, terminal, binding, matcher, profiles, rejected, token));
         }
         bool ddlTerminal = StaticDdlCompiler.IsTerminal(terminal, endpoint.OperationId);
         bool declaredTerminal = DeclaredCommandCompiler.IsTerminal(terminal, endpoint.OperationId);
@@ -118,7 +118,34 @@ internal static class FluentFrontend
                 return ddl is null ? Reject(site, problem!.Origin, problem.Code, problem.Reason) :
                     Lower(rejected => StaticDdlCompiler.Compile(model, site, terminal, endpoint, ddl, matcher, profiles, rejected, token));
             }
-            var command = SchemaCommandCompiler.Prove(terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, schemas, out var reason);
+            var mutation = terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
+            if (mutation is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) mutation = upcast.Operand;
+            if (mutation is IInvocationOperation builder && matcher.Match(builder.TargetMethod).Binding is { } recipe &&
+                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.typed-values" or "insert.closed-model" or "mutation.assignment-stage" or "mutation.condition" or "mutation.guarded-write" or "mutation.write-model" ||
+                    recipe.OperationId is "delete.where" or "update.confirm-all-rows" ||
+                    recipe is { ResultRuleId: "metadata.cte-mutation", OperationId: "keyed-merge.values" or "keyed-merge.select" }))
+            {
+                var proof = NameInspectionLiteral.ReadClosedMutationCommand(builder, matcher, out var diagnostic);
+                if (proof is not null)
+                    return Lower(rejected =>
+                    {
+                        var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+                        foreach (var arg in terminal.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue))
+                        {
+                            if (arg.Parameter!.Ordinal != 0) planner.TerminalArgument(arg);
+                            else if (proof.Values is { } values) planner.FreezeWriteArguments(builder, values);
+                        }
+                        try
+                        {
+                            return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, proof.Mutation.Node, proof.Recipes,
+                                profile => SqlRenderer.Render(proof.Mutation, profile), profiles, rejected, token) with { ClosedMutationCommand = proof };
+                        }
+                        catch (KordaOrmException invalid) { throw new ScalarValidationException(builder, invalid); }
+                    });
+                if (recipe.OperationId is not ("insert.defaults" or "update.confirm-all-rows" or "delete.where") || recipe.ResultRuleId == "mutation.condition" || diagnostic == "ORMPC008")
+                    return Reject(site, builder, diagnostic, "This mutation requires retained relations and closed typed inputs.");
+            }
+            var command = SchemaCommandCompiler.Prove(mutation, matcher, schemas, out var reason);
             return command is null ? Reject(site, terminal, reason, "This command needs a verified schema target and mutation recipe.") :
                 Lower(rejected => SchemaCommandCompiler.Compile(model, site, terminal, endpoint, command, matcher, profiles, rejected, token), command.Target);
         }
@@ -141,6 +168,29 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
+        bool structuralQuery = StructuralQueryCompiler.IsStructural(select, projection!, matcher, out var capturedCalls);
+        if (capturedCalls.Length != 0)
+        {
+            if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The query with captured operands needs a proved scalar result.");
+            var inputs = StructuralInputPlanner.Prove(select, capturedCalls, matcher, model, out var problem);
+            if (inputs is null) return Reject(site, problem!.Origin, problem.Code, problem.Reason);
+            return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                inputs, matcher, profiles, rejected, token), select);
+        }
+        if (structuralQuery)
+        {
+            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The structural query needs a proved scalar result.");
+            var structural = StructuralQueryCompiler.Prove(select, matcher, out var failure);
+            if (structural is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
+            return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Query,
+                structural.Recipes, select.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural }, select);
+        }
         if (projection!.OperationId == "cte.append")
         {
             if (!ContextEligibility.Allows(model, terminal.Syntax, token) || terminal.Syntax.ContainsDirectives)
@@ -160,7 +210,8 @@ internal static class FluentFrontend
                 Lower(rejected => SchemaReturningCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
                     returning, matcher, profiles, rejected, token), select);
         }
-        if (projection!.OperationId == "select.from")
+        bool scopedRow = NameInspectionLiteral.IsScopedRowQuery(select);
+        if (projection!.OperationId == "select.from" && !scopedRow)
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
@@ -175,10 +226,10 @@ internal static class FluentFrontend
         if (projection.ResultRuleId == "projection.dto" && projection.OperationId == "select.projection")
         {
             dto = DtoProjectionProof.Prove(select, scalarTerminal.RowType, model, matcher, out var reason);
-            if (dto is null) return Reject(site, select, reason, "The DTO requires mapped scalar columns with exact carriers and constant aliases.");
-            expressionRoot = dto.Project;
+            if (dto is null) return Reject(site, select, reason, "The DTO requires exact mapped field types and constant aliases.");
+            expressionRoot = dto.ExpressionRoot;
         }
-        else if (projection.OperationId == "select.where" || projection.OperationId == "select.distinct-projection" && select.Arguments.Length == 1) expressionRoot = select;
+        else if (scopedRow || ScalarExpressionPlan.IsQueryLayer(projection.OperationId) || projection.OperationId == "select.where" || projection.OperationId == "select.distinct-projection" && select.Arguments.Length == 1) expressionRoot = select;
         else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: var field }] && field is IInvocationOperation or IConditionalOperation)
             expressionRoot = field;
         else return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
@@ -211,7 +262,7 @@ internal static class FluentFrontend
         static bool NamedConstant(ScalarExpressionPlan arm) =>
             arm.Binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && arm.Invocation.Arguments.IsEmpty;
 
-        var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+        var planner = new ScalarExpressionPlanner(model, site, matcher, token, dto);
         ScalarExpressionPlan? expression = null;
         if (site.QueryLocal is not null && (expression = PlanProjection()) is null)
             return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
@@ -233,7 +284,7 @@ internal static class FluentFrontend
 
         ScalarExpressionPlan? PlanProjection()
         {
-            if (dto is null) return planner.Build(expressionRoot);
+            if (dto is not { IsFlat: true }) return planner.Build(expressionRoot);
             var operands = ImmutableArray.CreateBuilder<ScalarExpressionPlan>(dto.Columns.Length);
             foreach (var column in dto.Columns)
             {

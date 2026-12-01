@@ -32,6 +32,6 @@ internal sealed class DeclaredExecutionResult<T>(ResultShape shape, CompiledMapp
 {
     internal override ResultShape Shape => shape;
     internal override Type ResultClrType => typeof(T);
-    public RowFactory<T> Bind(ProviderServices services) => (mapping ?? Mapping<T>.Get()).Bind(shape, services);
+    public RowFactory<T> Bind(ProviderServices services) => (mapping ?? Mapping<T>.Get(services)).Bind(shape, services);
     internal override void Preflight(ProviderServices services) => Bind(services);
 }

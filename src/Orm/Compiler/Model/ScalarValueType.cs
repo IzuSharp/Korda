@@ -5,6 +5,8 @@ namespace Korda.Orm.Compiler.Model;
 // The compiler knows these provider-independent scalar capture contracts without loading application types.
 internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, string Member, SqlTypeDescriptor Descriptor)
 {
+    internal static readonly ScalarValueType Xml = new(SpecialType.None, "global::Korda.Orm.SqlXml", nameof(SqlXml.Type), SqlXml.Type.Descriptor);
+
     private static readonly ScalarValueType Binary = new(SpecialType.System_Array, "byte[]", nameof(SqlTypes.Binary), SqlTypes.Binary.Descriptor);
     private static readonly ScalarValueType[] Types =
     [
@@ -42,9 +44,23 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.None, "global::System.DateTimeOffset?", nameof(SqlTypes.NullableTimestampTz), SqlTypes.NullableTimestampTz.Descriptor),
         new(SpecialType.None, "global::System.Guid", nameof(SqlTypes.Uuid), SqlTypes.Uuid.Descriptor),
         new(SpecialType.None, "global::System.Guid?", nameof(SqlTypes.NullableUuid), SqlTypes.NullableUuid.Descriptor),
+        new(SpecialType.None, "global::Korda.Orm.SqlOffsetTime", nameof(SqlTypes.OffsetTime), SqlTypes.OffsetTime.Descriptor),
+        new(SpecialType.None, "global::Korda.Orm.SqlOffsetTime?", nameof(SqlTypes.NullableOffsetTime), SqlTypes.NullableOffsetTime.Descriptor),
+        new(SpecialType.None, "global::System.TimeSpan", nameof(SqlTypes.DayToSecond), SqlTypes.DayToSecond.Descriptor),
+        new(SpecialType.None, "global::System.TimeSpan?", nameof(SqlTypes.NullableDayToSecond), SqlTypes.NullableDayToSecond.Descriptor),
         new(SpecialType.System_Decimal, "decimal", nameof(SqlTypes.Decimal), SqlTypes.Decimal.Descriptor),
         new(SpecialType.System_Decimal, "decimal?", nameof(SqlTypes.NullableDecimal), SqlTypes.NullableDecimal.Descriptor)
     ];
+
+    internal SqlTypeDescriptor InferredDescriptor => Carrier switch
+    {
+        SpecialType.System_String => SqlTypes.NullableText.Descriptor,
+        SpecialType.System_Array => SqlTypes.NullableBinary.Descriptor,
+        _ => Descriptor
+    };
+
+    internal string DescriptorMember(SqlTypeDescriptor descriptor) => descriptor == SqlTypes.NullableText.Descriptor ? nameof(SqlTypes.NullableText) :
+        descriptor == SqlTypes.NullableBinary.Descriptor ? nameof(SqlTypes.NullableBinary) : Member;
 
     internal static bool IsBinary(ITypeSymbol type) =>
         type is IArrayTypeSymbol { IsSZArray: true, ElementType.SpecialType: SpecialType.System_Byte };
@@ -57,7 +73,10 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
         method.TypeArguments is [{ SpecialType: SpecialType.System_String }] && UsesInferredReference(binding, method);
 
-    internal static string CaptureKeyword(CaptureSlot slot) => Of(slot.Descriptor).SourceKeyword(slot.ValueType);
+    internal static string CaptureKeyword(CaptureSlot slot) => ArrayCaptureCarrier.Keyword(slot.Descriptor) is not null
+        ? slot.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
+            .WithMiscellaneousOptions(SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier))
+        : Of(slot.Descriptor).SourceKeyword(slot.ValueType);
 
     internal static ScalarValueType? Find(ITypeSymbol type)
     {
@@ -68,11 +87,16 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         var carrier = lifted ? nullable!.TypeArguments[0] : type;
         if (carrier.SpecialType == SpecialType.None)
         {
+            if (carrier.Name == nameof(SqlOffsetTime) &&
+                carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) == "global::Korda.Orm.SqlOffsetTime" &&
+                carrier.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlOffsetTime).Assembly.FullName)
+                return Of(lifted ? SqlTypes.NullableOffsetTime.Descriptor : SqlTypes.OffsetTime.Descriptor);
             string? platform = carrier.Name switch
             {
                 "BigInteger" => "System.Numerics.BigInteger",
                 "DateOnly" => "System.DateOnly",
                 "TimeOnly" => "System.TimeOnly",
+                "TimeSpan" => "System.TimeSpan",
                 "DateTimeOffset" => "System.DateTimeOffset",
                 "Guid" => "System.Guid",
                 _ => null
@@ -87,8 +111,18 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
 
     internal string SourceKeyword(ITypeSymbol type) =>
         type.IsReferenceType && type.NullableAnnotation == NullableAnnotation.Annotated ? Keyword + "?" : Keyword;
+    internal ITypeSymbol Symbol(Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        ITypeSymbol carrier = Carrier == SpecialType.None
+            ? compilation.GetTypeByMetadataName("System.Numerics.BigInteger")! : compilation.GetSpecialType(Carrier);
+        return carrier.IsValueType && Descriptor.Nullability == SqlNullability.Nullable
+            ? compilation.GetSpecialType(SpecialType.System_Nullable_T).Construct(carrier) : carrier;
+    }
 
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
+        Array.Find(PostgresDeclarationRecipe.Closed, recipe => recipe.ValueType.Descriptor == descriptor)?.ValueType ??
+        (descriptor.Id.Value == "xml" && descriptor.ClrIdentity == SqlXml.Type.Descriptor.ClrIdentity ? Xml : null) ??
+        Array.Find(DocumentScalar.Carriers, entry => entry.Descriptor == descriptor) ??
         Array.Find(Types, entry => entry.Descriptor.ClrIdentity == descriptor.ClrIdentity) ??
         throw new InvalidOperationException("Unsupported portable scalar capture type.");
 }

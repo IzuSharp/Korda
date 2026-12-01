@@ -78,6 +78,8 @@ var literal = SqlRenderer.Render(Sql.Select(Sql.Literal(new byte[]{0, 255}, SqlT
     Sql.Literal(true).As("yes"), Sql.Literal(0.12500m).As("decimal")), profile);
 Check(literal.Sql == """SELECT X'00FF' AS "b", 1 AS "yes", '0.125' AS "decimal" """.TrimEnd(), literal.Sql);
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Literal("a\0b")), profile));
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Jsonb("{}"))), profile));
+Reject("KORM-DIALECT-001", () => SqlRenderer.Render(Sql.Select(Sql.Value((JsonbText?)null)), profile));
 var json = SqlRenderer.Render(Sql.Select(Sql.JsonArrayAgg(Sql.JsonArray(id,name)).OrderBy(id.Asc(), seq.Asc()).As("rows")).From(users), profile);
 Check(json.Sql.Contains("json_group_array(", StringComparison.OrdinalIgnoreCase) && json.Sql.Contains("ORDER BY", StringComparison.Ordinal), json.Sql);
 

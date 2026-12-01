@@ -132,7 +132,7 @@ public static partial class Sql
         return new(result, SqlSemanticBuilder.DocumentCall(operation, members.ToImmutable(), [], result.Descriptor), captured);
     }
 
-    private static Field<TResult> JsonOperation<T,TResult>(FunctionId operation, Field<T> document, SqlType<TResult> result, params IField[] arguments)
+    internal static Field<TResult> JsonOperation<T,TResult>(FunctionId operation, Field<T> document, SqlType<TResult> result, params IField[] arguments)
     {
         if (document.TypeDescriptor.Id.Value is not ("json" or "pg.jsonb"))
             throw SqlSemanticBuilder.TypeMismatch("JSON.Input");

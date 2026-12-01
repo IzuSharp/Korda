@@ -89,8 +89,10 @@ public sealed class SqlPrincipal
 public static partial class Sql
 {
     /// <summary>Declares a column with its exact SQL type and nullability.</summary>
-    public static SqlColumnDefinition Column<T>(SqlName name, SqlType<T> type) =>
-        new(new(DdlOperations.One(name), type.Descriptor, null, DdlIdentity.Default, DdlGeneration.Default, null), ParameterValues.Empty);
+    public static SqlColumnDefinition Column<T>(SqlName name, SqlType<T> type) => DeclareColumn(name, type.Descriptor);
+
+    internal static SqlColumnDefinition DeclareColumn(SqlName name, SqlTypeDescriptor type) =>
+        new(new(DdlOperations.One(name), type, null, DdlIdentity.Default, DdlGeneration.Default, null), ParameterValues.Empty);
 
     /// <summary>Declares a column with a typed default expression.</summary>
     public static SqlColumnDefinition Column<T>(SqlName name, SqlType<T> type, Field<T> defaultValue) =>

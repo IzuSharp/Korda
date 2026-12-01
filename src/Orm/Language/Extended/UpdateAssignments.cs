@@ -52,11 +52,12 @@ internal static class MutationAssignments
         return assignments.ToArray();
     }
 
-    internal static Assignment Null<T>(Field<T> column)
+    internal static Assignment Null(IField column)
     {
         if (column.TypeDescriptor.Nullability != SqlNullability.Nullable)
             throw DmlValidator.Invalid("SetNull", "An explicit SQL NULL requires a nullable target.");
-        return Sql.Set(column, new Field<T>(column.Type, SqlSemanticBuilder.Literal(new TypedLiteral.NullValue(),
-            column.TypeDescriptor), ParameterValues.Empty));
+        var target = DmlValidator.Column(column, nameof(Sql.Set));
+        var nil = SqlSemanticBuilder.Literal(new TypedLiteral.NullValue(), column.TypeDescriptor);
+        return new(SqlSemanticBuilder.AssignColumn(target, nil, column.TypeDescriptor), ParameterValues.Empty);
     }
 }

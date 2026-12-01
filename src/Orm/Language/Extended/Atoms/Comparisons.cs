@@ -186,14 +186,17 @@ public static partial class ExtendedRowOperations
 
     /// <summary>Tests two temporal periods or two pairs of orderable endpoints for overlap.</summary>
     public static Condition Overlaps<TStart,TEnd>(this RowExpression<TStart,TEnd> left, RowExpression<TStart,TEnd> right)
+        => RowOverlap(left.Node, left.Captured, right.Node, right.Captured);
+
+    internal static Condition RowOverlap(RowValueNode left, ParameterValues leftParameters, RowValueNode right, ParameterValues rightParameters)
     {
-        SqlSemanticBuilder.CheckedRowComparison(ComparisonKind.Eq, left.Node, right.Node);
-        var start = left.Node.Types[0];
-        var end = left.Node.Types[1];
+        SqlSemanticBuilder.CheckedRowComparison(ComparisonKind.Eq, left, right);
+        var start = left.Types[0];
+        var end = left.Types[1];
         SqlSemanticBuilder.RequireOrderable(start);
         if (start.Id != end.Id && !(start.Id.Value is "date" or "time" or "timestamp" or "timestamptz" && end.Id.Value == "interval"))
             throw SqlSemanticBuilder.UnsupportedType("Overlaps.End");
-        return new(new PredicateNode(PredicateOperation.Overlaps, [left.Node, right.Node], PatternQuantifier.One, null),
-            ParameterValues.MergeCaptured(left.Captured, right.Captured));
+        return new(new PredicateNode(PredicateOperation.Overlaps, [left, right], PatternQuantifier.One, null),
+            ParameterValues.MergeCaptured(leftParameters, rightParameters));
     }
 }

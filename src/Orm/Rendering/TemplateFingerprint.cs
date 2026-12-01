@@ -108,16 +108,18 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
         }
     }
 
+    private void Column(ResultColumn column)
+    {
+        output.Write(column.Ordinal);
+        Text(column.Alias);
+        Type(column.Type);
+        Optional(column.ConversionId);
+    }
+
     private void Result(ImmutableArray<ResultColumn> columns, ImmutableArray<ResultMember> members)
     {
         output.Write(columns.Length);
-        foreach (var column in columns)
-        {
-            output.Write(column.Ordinal);
-            Text(column.Alias);
-            Type(column.Type);
-            Optional(column.ConversionId);
-        }
+        foreach (var column in columns) Column(column);
         output.Write(members.Length);
         foreach (var member in members)
         {
@@ -243,6 +245,7 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
             case SqlProfile profile: Profile(profile); return;
             case TypedLiteral literal: output.Write(LiteralValue.CanonicalBytes(literal)); return;
             case NestedShapeDescriptor shape: Nested(shape); return;
+            case ResultColumn column: Column(column); return;
             case ResultShape shape: Result(shape.Columns, shape.Members); return;
             case WindowBound bound:
                 Part(bound.Kind);

@@ -1,0 +1,71 @@
+using System.Collections.Immutable;
+using System.Text;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Catalog;
+using Microsoft.CodeAnalysis.Text;
+using Korda.Orm;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis.CSharp;
+
+internal static partial class ArrayQueryCases
+{
+    internal static void VerifyDocumentOutcomeModels(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        var cases = new Dictionary<ArrayCase, string[]>();
+        void Returning<T>(string kind, string source, Field<T> field, string descriptor, SqlType<T> type)
+        {
+            string returned = source + ".Returning(SqlTypes.NullableText)";
+            cases.Add(Case(() => Sql.Select(Sql.Literal(field.Returning(SqlTypes.NullableText).GetJsonReturning()!.Id.Value)),
+                "() => Sql.Select(Sql.Literal(" + returned + ".GetJsonReturning()!.Id.Value))"), [$"model.e13.{kind}.read-returning"]);
+            cases.Add(Case(() => Sql.Select(field.Returning(SqlTypes.NullableText).WithoutJsonReturning(type)),
+                "() => Sql.Select(" + returned + ".WithoutJsonReturning(" + descriptor + "))"), [$"model.e13.{kind}.replace-returning"]);
+        }
+        const string json = "Sql.JsonArray(Sql.One())";
+        const string path = "Sql.Literal(\"$\")";
+        var array = Sql.JsonArray(Sql.One());
+        var query = Sql.JsonQuery(array, Sql.Literal("$"));
+        var value = Sql.JsonValue(array, Sql.Literal("$"));
+        Returning("jsonarray", json, array, "Sql.GetDataType<JsonText>()", Sql.GetDataType<JsonText>());
+        Returning("jsonarrayquery", "Sql.JsonArray(Sql.Select(Sql.One()))", Sql.JsonArray(Sql.Select(Sql.One())), "Sql.GetDataType<JsonText>()", Sql.GetDataType<JsonText>());
+        Returning("jsonobject", "Sql.JsonObject(Sql.Literal(\"k\"), Sql.One())", Sql.JsonObject(Sql.Literal("k"), Sql.One()), "Sql.GetDataType<JsonText>()", Sql.GetDataType<JsonText>());
+        Returning("jsonarrayagg", "Sql.JsonArrayAgg(Sql.One())", Sql.JsonArrayAgg(Sql.One()), "Sql.GetDataType<JsonText?>()", Sql.GetDataType<JsonText?>());
+        Returning("jsonobjectagg", "Sql.JsonObjectAgg(Sql.Literal(\"k\"), Sql.One())", Sql.JsonObjectAgg(Sql.Literal("k"), Sql.One()), "Sql.GetDataType<JsonText?>()", Sql.GetDataType<JsonText?>());
+        Returning("jsonquery", $"Sql.JsonQuery({json}, {path})", query, "Sql.GetDataType<JsonText?>()", Sql.GetDataType<JsonText?>());
+        Returning("jsonvalue", $"Sql.JsonValue({json}, {path})", value, "Sql.GetDataType<JsonText?>()", Sql.GetDataType<JsonText?>());
+        void Policy<T>(string kind, string source, Field<T> field)
+        {
+            cases.Add(Case(() => Sql.Select(Sql.Literal((int)field.WithJsonOnEmpty(JsonPathOutcome.Null).GetJsonOnEmpty())),
+                $"() => Sql.Select(Sql.Literal((int){source}.WithJsonOnEmpty(JsonPathOutcome.Null).GetJsonOnEmpty()))"), [$"model.e13.{kind}.replace-onempty", $"model.e13.{kind}.read-onempty"]);
+            cases.Add(Case(() => Sql.Select(Sql.Literal((int)field.WithJsonOnError(JsonPathOutcome.Error).GetJsonOnError())),
+                $"() => Sql.Select(Sql.Literal((int){source}.WithJsonOnError(JsonPathOutcome.Error).GetJsonOnError()))"), [$"model.e13.{kind}.replace-onerror", $"model.e13.{kind}.read-onerror"]);
+        }
+        Policy("jsonquery", $"Sql.JsonQuery({json}, {path})", query);
+        Policy("jsonvalue", $"Sql.JsonValue({json}, {path})", value);
+        cases.Add(Case(() => Sql.Select(Sql.Literal((int)Sql.JsonbQuery(Sql.JsonbArray(Sql.One()), Sql.Literal("$"))
+            .WithJsonOnEmpty(JsonPathOutcome.EmptyArray).GetJsonOnEmpty()))), ["model.e13.jsonquery.replace-onempty", "model.e13.jsonquery.read-onempty"]);
+        cases.Add(Case(() => Sql.Select(Sql.Literal((int)Sql.JsonValue(Sql.JsonArray(Sql.One()), Sql.Literal("$"))
+            .Returning(SqlTypes.NullableInt32).Default(Sql.Literal((int?)3)).OnError().GetJsonOnError()))), ["model.e13.jsonvalue.read-onerror"]);
+        VerifyCases(basis, profiles, cases.Keys, ["document.closed-outcome"], "JsonOutcomeModels", receiverRoutes: cases);
+        const string rejected = """
+            using Korda.Orm; using Korda.Orm.Execution;
+            class BadOutcome {
+                object Dynamic(OrmSession s, JsonPathOutcome policy) =>
+                    Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.One()), Sql.Literal("$")).WithJsonOnEmpty(policy)).Single(s);
+                object Constructor(OrmSession s) => Sql.Select(Sql.JsonArray(Sql.One()).WithJsonOnError(JsonPathOutcome.Null)).Single(s);
+                object Missing(OrmSession s) => Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.One()), Sql.Literal("$")).WithJsonOnEmpty(JsonPathOutcome.Value)).Single(s);
+                object WrongBase(OrmSession s) => Sql.Select(Sql.JsonArray(Sql.One()).Returning(SqlTypes.NullableText)
+                    .WithoutJsonReturning(SqlTypes.Int32)).Single(s);
+            }
+            """;
+        var source = SourceText.From(rejected, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(source, path: Path.GetFullPath("JsonOutcomeBoundary.cs"));
+        var bindings = MethodBindingCatalog.Core;
+        foreach (var policy in new[] { SqlPrecompilePolicy.Auto, SqlPrecompilePolicy.Require })
+        {
+            var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
+                Convert.ToHexStringLower(source.GetChecksum().AsSpan()), policy, profiles, bindings.Bindings, bindings.Matches, default);
+            if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008"]))
+                throw new InvalidDataException($"Unexpected JSON outcome boundary for {policy}: {string.Join(", ", sites.Select(s => s.Diagnostic?.Code))}");
+        }
+    }
+}

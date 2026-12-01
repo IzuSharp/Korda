@@ -30,7 +30,7 @@ internal static class SchemaProjectionCases
                     QueryOperations.From(table: Tables.Archive.Table, query: Sql.Select(field: Tables.Archive.Id)));
                 long Unknown(Example.Archive.TableRefs.Archive input, OrmSession s) => Sql.Select(input.Id).From(Tables.Archive.Table).First(s);
                 long WrongRelation(Table source, OrmSession s) => Sql.Select(Tables.Archive.Id).From(source).First(s);
-                long WrongOverload(OrmSession s) => Sql.Select(Tables.Archive.Id).From(new SqlName(["Archive"])).First(s);
+                long NameWithoutSchemaOwner(OrmSession s) => Sql.Select(Tables.Archive.Id).From(new SqlName(["Archive"])).First(s);
             }
             """;
         string program = inputs.IsEmpty ? "extern alias alternate;\n" + source + """
@@ -63,9 +63,9 @@ internal static class SchemaProjectionCases
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default, schemas: schemas);
         int originalCount = inputs.IsEmpty ? 6 : 5;
         if (sites.Length != originalCount + queries.Length + 2 || sites.Skip(2).Take(2).Any(s => s.Diagnostic?.Code != "ORMPC003") ||
-            sites[4].Diagnostic?.Code != "ORMPC002" || inputs.IsEmpty && sites[5].Diagnostic?.Code != "ORMPC003" ||
+            sites[4].Diagnostic?.Code != "ORMPC004" || inputs.IsEmpty && sites[5].Diagnostic?.Code != "ORMPC003" ||
             sites.Skip(2).Take(originalCount - 2).Any(s => s.Plan is not null))
-            throw new Exception("An unverified receiver, FROM overload or differently owned source was accepted.");
+            throw new Exception("Unexpected schema projection classifications: " + string.Join(", ", sites.Take(originalCount).Select(s => s.Diagnostic?.Code ?? "Compiled")));
         var declaration = Table.Define(new SqlName(["Archive"]));
         var id = declaration.Column("Id", SqlTypes.Int64);
         var expected = Sql.Select(id).From(declaration.WithColumns(id));

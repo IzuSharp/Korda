@@ -12,6 +12,7 @@ internal static class MySqlResultConversions
         FunctionId.Position or FunctionId.BinaryLength or FunctionId.BinaryBitLength or FunctionId.BinaryOctetLength or
         FunctionId.BinaryPosition or FunctionId.VendorUncompressedLength or FunctionId.WidthBucket or FunctionId.BitSet or
         FunctionId.Hour or FunctionId.Minute or FunctionId.Second or FunctionId.Year or FunctionId.Month or FunctionId.Day or
+        FunctionId.Extract or FunctionId.DateDiff or FunctionId.LocalDateDiff or FunctionId.TimestampDiff or FunctionId.LocalDateTimeDiff or
         FunctionId.BitXNor or FunctionId.BitXor or FunctionId.Shl or FunctionId.Shr;
 
     internal static ResultShape Apply(SqlNode root, ImmutableArray<ProjectionItem> items, ResultShape shape, DatabaseFamily family)
@@ -24,7 +25,15 @@ internal static class MySqlResultConversions
         {
             var column = shape.Columns[i];
             typeId = column.Type.Id.Value;
-            if (column.ConversionId is not null ||
+            if (column.ConversionId is not null) continue;
+            if (family == DatabaseFamily.MySql && typeId == "int64" && root is not SetNode &&
+                WindowFunction(items[i].Expression)?.Function is FunctionId.RowNumber or FunctionId.Rank or FunctionId.DenseRank or FunctionId.Ntile)
+            {
+                physical ??= shape.Columns.ToBuilder();
+                physical[i] = column with { ConversionId = "mysql.window-rank.int64" };
+                continue;
+            }
+            if (
                 typeId is not ("int16" or "int32" or "float32" or "uuid" or "timestamptz") &&
                 !(family == DatabaseFamily.MariaDb && typeId == "int64")) continue;
             visited?.Clear();
@@ -43,25 +52,33 @@ internal static class MySqlResultConversions
                 }
             };
         }
-        return physical is null ? shape : shape with { Columns = physical.MoveToImmutable() };
+        if (physical is null) return shape;
+        var columns = physical.MoveToImmutable();
+        return new(columns, UpdateRowMembers(shape.Members, columns, 0));
 
         bool Carries(SqlNode node)
         {
             node = SqlSemanticBuilder.Unalias(node);
+            if (typeId is "int16" or "int32" && WindowFunction(node) is { Arguments: [var first], Function:
+                    FunctionId.FirstValue or FunctionId.LastValue or FunctionId.NthValue or FunctionId.Lead or FunctionId.Lag })
+                return family == DatabaseFamily.MySql || Carries(first);
             switch (node)
             {
                 // Direct result parameters and literals may use a wider signed protocol type.
                 case ParameterNode { Type.Id.Value: var parameterType }
-                    when typeId == parameterType && typeId is "int16" or "int32":
+                    when typeId == parameterType && typeId is "int16" or "int32" or "int64":
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
+                case JsonConstructionNode { Operation: FunctionId.JsonArrayLength } when typeId == "int32" && family == DatabaseFamily.MySql:
                 // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
+                case FunctionNode { Function: FunctionId.ExtractLarge } when typeId == "int64":
                 case ArithmeticNode { ResultType.Id.Value: "int64" } when typeId == "int64":
                 case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
                     Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":
                 case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
-                    when typeId == "float32" && target == SqlTypes.NullableFloat32.Descriptor:
+                    when typeId == target?.Id.Value && (target == SqlTypes.NullableFloat32.Descriptor ||
+                        target == SqlTypes.NullableInt16.Descriptor || target == SqlTypes.NullableInt32.Descriptor):
                 case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
                     when typeId == "timestamptz":
                 case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }
@@ -74,6 +91,8 @@ internal static class MySqlResultConversions
                     return ProjectionOrigins.Output(scalar.Query, 0, Carries);
                 case CaseNode choice:
                     return choice.Branches.Any(b => Carries(b.Result)) || choice.Else is { } fallback && Carries(fallback);
+                case FunctionNode { Function: FunctionId.Greatest or FunctionId.Least } extremum when typeId is "int16" or "int32" or "int64":
+                    return extremum.Arguments.Any(arg => Carries(arg) || arg is LiteralNode { Value: TypedLiteral.NullValue });
                 case FunctionNode { Function: FunctionId.Coalesce } coalesce:
                     return coalesce.Arguments.Any(Carries);
                 case FunctionNode { Function: FunctionId.NullIf } nullIf:
@@ -88,6 +107,45 @@ internal static class MySqlResultConversions
                     return false;
             }
         }
+    }
+
+    private static FunctionNode? WindowFunction(SqlNode node) => SqlSemanticBuilder.Unalias(node) switch
+    {
+        WindowCallNode { Function: FunctionNode function } => function,
+        OverNode { Function: FunctionNode function } => function,
+        OverNode { Function: WindowCallNode { Function: FunctionNode function } } => function,
+        _ => null
+    };
+
+    // Each flattened row repeats its physical column descriptors relative to its own start.
+    // JSON collection contents use the JSON decoder and have a separate logical layout.
+    private static ImmutableArray<ResultMember> UpdateRowMembers(ImmutableArray<ResultMember> members,
+        ImmutableArray<ResultColumn> columns, int firstOrdinal)
+    {
+        ImmutableArray<ResultMember>.Builder? updated = null;
+        for (int i = 0; i < members.Length; i++)
+        {
+            var member = members[i];
+            if (member.Kind is not (ResultMemberKind.RequiredRow or ResultMemberKind.OptionalRow) ||
+                member.Nested is not { } nested) continue;
+            int start = firstOrdinal + member.FirstOrdinal;
+            ImmutableArray<ResultColumn>.Builder? relative = null;
+            for (int j = 0; j < member.Width; j++)
+            {
+                var conversion = columns[start + j].ConversionId;
+                if (nested.RowColumns[j].ConversionId == conversion) continue;
+                relative ??= nested.RowColumns.ToBuilder();
+                relative[j] = relative[j] with { ConversionId = conversion };
+            }
+            if (relative is null) continue;
+            updated ??= members.ToBuilder();
+            updated[i] = member with { Nested = nested with
+            {
+                RowColumns = relative.MoveToImmutable(),
+                RowMembers = UpdateRowMembers(nested.RowMembers, columns, start)
+            } };
+        }
+        return updated?.MoveToImmutable() ?? members;
     }
 
     private static ProjectionOrigins Collect(SqlNode root)

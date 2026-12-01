@@ -57,6 +57,12 @@ internal static class LocalQueryCases
                 async Task<int> AwaitArgument(Task<OrmSession> open) {
                     var q = Sql.Select(Sql.One()); return await q.SingleAsync(await open);
                 }
+                int GuardRead(OrmSession s) {
+                    var q = Sql.Select(Sql.One()); if (q.First(s) == 1) return 4; return 5;
+                }
+                int ConditionalRead(OrmSession s, bool test) {
+                    var q = Sql.Select(Sql.One()); if (test && q.First(s) == 1) return 4; return 5;
+                }
             }
             """;
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -67,7 +73,7 @@ internal static class LocalQueryCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 19) throw new Exception("Query-local terminal discovery changed.");
+        if (sites.Length != 21) throw new Exception("Query-local terminal discovery changed.");
         foreach (var profile in profiles)
         {
             ScalarExpressionCases.Compare(sites[0].Plan ?? throw new Exception(sites[0].Diagnostic?.Message), profile, Sql.Select(Sql.Value(7)));
@@ -88,7 +94,11 @@ internal static class LocalQueryCases
             throw new Exception("An escaping, branching or overlapping query-local region received an executable plan.");
         var awaited = sites[16].Plan ?? throw new Exception("An immediate awaited query local was rejected: " + sites[16].Diagnostic?.Code);
         foreach (var profile in profiles) ScalarExpressionCases.Compare(awaited, profile, Sql.Select(Sql.Value(7)));
-        if (awaited.Site.QueryLocal is null || sites.Skip(17).Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC003"))
+        if (awaited.Site.QueryLocal is null || sites.Skip(17).Take(2).Any(s => s.Plan is not null || s.Diagnostic?.Code != "ORMPC003"))
             throw new Exception("A local query was moved across another await.");
+        var guarded = sites[19].Plan ?? throw new Exception("An unconditional query in an if predicate lost its plan.");
+        foreach (var profile in profiles) ScalarExpressionCases.Compare(guarded, profile, Sql.Select(Sql.One()));
+        if (guarded.Site.QueryLocal is null || sites[20].Plan is not null || sites[20].Diagnostic?.Code != "ORMPC003")
+            throw new Exception("A conditional query crossed the left operand of a short-circuit test.");
     }
 }

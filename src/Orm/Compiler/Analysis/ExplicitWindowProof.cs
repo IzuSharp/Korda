@@ -1,0 +1,102 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Lowering;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Analysis;
+
+internal static class ExplicitWindowProof
+{
+    internal static ExplicitScalarBinding? Read(IInvocationOperation terminal, IInvocationOperation render, IInvocationOperation bind,
+        IInvocationOperation query, IInvocationOperation profile, MethodBinding renderMethod, MethodBinding bindMethod, ScalarValueType result,
+        SemanticModel model, KnownMethodMatcher matcher, CancellationToken token)
+    {
+        var mixedCalls = query.Descendants().OfType<IInvocationOperation>()
+            .Select(call => (Call: call, Binding: matcher.Match(call.TargetMethod).Binding))
+            .Where(pair => pair.Binding?.ResultRuleId == "window.mixed").ToArray();
+        bool combined = ReferenceEquals(render, bind);
+        if (combined && mixedCalls.Length != 1 || !combined && mixedCalls.Length != 0) return null;
+        var rawArgument = combined ? mixedCalls[0].Call.Arguments.Single(a =>
+            mixedCalls[0].Binding!.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.RuntimeValue) : null;
+        bool Outer(IOperation value) => rawArgument is null || !rawArgument.Value.Syntax.Span.Contains(value.Syntax.Span);
+        var handles = query.Descendants().Where(Outer).OfType<ILocalReferenceOperation>().OrderBy(r => r.Syntax.SpanStart).ToImmutableArray();
+        if (handles.IsEmpty || query.DescendantsAndSelf().Where(Outer).Any(op => op is IInstanceReferenceOperation or IParameterReferenceOperation or IAnonymousFunctionOperation))
+            return null;
+        if (combined && handles.Any(handle => !mixedCalls[0].Call.Syntax.Span.Contains(handle.Syntax.Span))) return null;
+        var inputs = ImmutableArray.CreateBuilder<int>();
+        var parameters = ImmutableArray.CreateBuilder<WindowHandle>();
+        var known = new Dictionary<ILocalSymbol, WindowHandle>(SymbolEqualityComparer.Default);
+        foreach (var read in handles)
+        {
+            if (!known.TryGetValue(read.Local, out var handle))
+            {
+                if (read.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
+                    variable.Initializer?.Value is not { } initializer || model.GetOperation(initializer, token) is not IInvocationOperation factory ||
+                    matcher.Match(factory.TargetMethod).Binding?.OperationId != "atom.a02.param" ||
+                    factory.Arguments is not [{ Value.ConstantValue.Value: string name }, { Value: var descriptor }] ||
+                    read.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
+                    !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Param`1")) ||
+                    ScalarValueType.Find(carrier) is not { } scalar || read.Local.RefKind != RefKind.None ||
+                    variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
+                    ExplicitBindingProof.HasWrite(block, read.Local, model, token)) return null;
+                bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.KnownDescriptor(model, descriptor, nameof(SqlTypes.NullableText));
+                if (!optionalText && !ScalarExpressionPlanner.KnownDescriptor(model, descriptor, scalar.Member)) return null;
+                var id = new SlotId(parameters.Count + (combined ? 2L : 1L));
+                IField? field = scalar.Member switch
+                {
+                    nameof(SqlTypes.Int32) => Field(SqlTypes.Int32), nameof(SqlTypes.NullableInt32) => Field(SqlTypes.NullableInt32),
+                    nameof(SqlTypes.Int64) => Field(SqlTypes.Int64), nameof(SqlTypes.NullableInt64) => Field(SqlTypes.NullableInt64),
+                    nameof(SqlTypes.Text) when optionalText => Field(SqlTypes.NullableText),
+                    nameof(SqlTypes.Text) => Field(SqlTypes.Text), _ => null
+                };
+                if (field is null) return null;
+                handle = new(read.Local, carrier, scalar, field.TypeDescriptor, field);
+                parameters.Add(handle);
+                known.Add(read.Local, handle);
+                IField Field<T>(SqlType<T> sql) => new Field<T>(sql, SqlSemanticBuilder.Parameter(id, sql.Descriptor) with { DeclaredName = name }, ParameterValues.Empty);
+            }
+            inputs.Add(parameters.IndexOf(handle));
+        }
+
+        // The replacement keeps every immutable handle read. Only closed, allocation-free
+        // Fluent operations may move into the ordinary profile-replay expression.
+        var recipes = ImmutableArray.CreateBuilder<string>();
+        using var ids = new RelationId.AllocationScope();
+        WindowRawInput? raw = null;
+        (IOperation, IField)? symbolic = null;
+        if (rawArgument is not null)
+        {
+            var call = mixedCalls[0].Call;
+            var fieldReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>(), known);
+            if (ScalarValueType.Find(rawArgument.Parameter!.Type) is not { } carrier ||
+                !fieldReader.TryRead(call.Arguments.Single(a => a.Parameter!.Ordinal == 0), out var value, out _) || value is not IField source)
+                return null;
+            var type = rawArgument.Parameter.Ordinal == 2 ? source.TypeDescriptor : SqlTypes.Int32.Descriptor;
+            if (type != carrier.Descriptor && !(type == SqlTypes.NullableText.Descriptor && carrier.Descriptor == SqlTypes.Text.Descriptor)) return null;
+            IField? frozen = carrier.Member switch
+            {
+                nameof(SqlTypes.Int32) => Field(SqlTypes.Int32), nameof(SqlTypes.NullableInt32) => Field(SqlTypes.NullableInt32),
+                nameof(SqlTypes.Int64) => Field(SqlTypes.Int64), nameof(SqlTypes.NullableInt64) => Field(SqlTypes.NullableInt64),
+                nameof(SqlTypes.Text) when type == SqlTypes.NullableText.Descriptor => Field(SqlTypes.NullableText),
+                nameof(SqlTypes.Text) => Field(SqlTypes.Text), _ => null
+            };
+            if (frozen is null) return null;
+            symbolic = (rawArgument.Value, frozen);
+            raw = new(call, mixedCalls[0].Binding!, rawArgument, carrier, type);
+            static IField Field<T>(SqlType<T> sql) => new Field<T>(sql, SqlSemanticBuilder.Parameter(new SlotId(1), sql.Descriptor), ParameterValues.Empty);
+        }
+        var reader = new StructuralSqlOperand(matcher, recipes, known, symbolic);
+        try
+        {
+            if (reader.Read(query, query.Type!) is not Query<object> body || !reader.IncludesStructuralQuery ||
+                ids.Used != 0 || reader.TableReads.Count != 0 || body.Projection.Shape.Columns.Length != 1) return null;
+            recipes.Add(renderMethod.ReplayRecipeId!);
+            if (!combined) recipes.Add(bindMethod.ReplayRecipeId!);
+            return new(render, bind, query, handles, profile, bind.Arguments[combined ? 2 : 1].Value, bindMethod, result, recipes.ToImmutable())
+                { Window = new(body, parameters.ToImmutable(), inputs.ToImmutable(), raw) };
+        }
+        catch (Exception e) when (e is StructuralSqlOperand.Unproved or ArgumentException or KordaOrmException) { return null; }
+    }
+}

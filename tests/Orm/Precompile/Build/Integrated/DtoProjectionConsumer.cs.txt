@@ -58,7 +58,7 @@ internal static class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
-            RowComparisonConsumer.Verify(OrmSession.Borrow(db, SqliteProfile.Create(limit), services), limit == 32766);
+            RowComparisonConsumer.Verify(OrmSession.Borrow(db, SqliteProfile.Create(limit), services), limit == 32766, db);
             Events.Clear();
             current = limit;
             long before = Sql.Param("before", SqlTypes.Int32).Id.Value;

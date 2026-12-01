@@ -123,7 +123,7 @@ public static partial class Sql
 
     /// <summary>Sets a session option from an already typed structural literal or parameter expression.</summary>
     public static SqlStatement Set<T>(SqlName name, Field<T> value) =>
-        new(new ControlStatementNode(ControlStatementKind.Set, name, value.Node), value.Captured);
+        Setting(name, value, local: false);
 
     /// <summary>Sets a session option identified by one name segment.</summary>
     public static SqlStatement Set<T>(string name, Param<T> value) => Set(new SqlName([name]), value);
@@ -135,11 +135,14 @@ public static partial class Sql
 
     /// <summary>Sets a session option from an already typed structural literal or parameter expression.</summary>
     public static SqlStatement SetLocal<T>(SqlName name, Field<T> value) =>
-        new(new ControlStatementNode(ControlStatementKind.SetLocal, name, value.Node), value.Captured);
+        Setting(name, value, local: true);
 
     /// <summary>Sets a session option identified by one name segment.</summary>
     public static SqlStatement SetLocal<T>(string name, Param<T> value) => SetLocal(new SqlName([name]), value);
 
+
+    internal static SqlStatement Setting(SqlName name, IFieldPayload value, bool local) =>
+        new(new ControlStatementNode(local ? ControlStatementKind.SetLocal : ControlStatementKind.Set, name, value.Node), value.Captured);
 
     /// <summary>Constructs START TRANSACTION.</summary>
     public static SqlStatement StartTransaction() => new(new ControlStatementNode(ControlStatementKind.StartTransaction), ParameterValues.Empty);

@@ -42,22 +42,33 @@ public static partial class ExtendedRowOperations
     /// <summary>Returns the runtime degree.</summary>
     public static int Size(this RowExpressionN row) => row.Degree;
 
+    internal static void RequireVariableDegree(int declared, int supplied)
+    {
+        if (declared != supplied) throw new KordaOrmException("KORM-QUERY-002", "Row", "Both SQL rows must have the same degree.");
+    }
+
     private static RowExpressionN BindVariable(RowExpressionN left, params object?[] values)
     {
         var types = Fields(left);
-        if (values.Length != types.Length) throw new KordaOrmException("KORM-QUERY-002", "Row", "Both SQL rows must have the same degree.");
+        RequireVariableDegree(types.Length, values.Length);
         var fields = new IField[types.Length];
         for (int i = 0; i < fields.Length; i++)
             fields[i] = DeclaredFieldInputs.Capture(types[i], values[i]);
         return Sql.Row(fields);
     }
 
+    internal static void RequireRecordLayout(DynamicRecord row, ReadOnlySpan<SqlTypeDescriptor> types,
+        ReadOnlySpan<string?> conversions)
+    {
+        SqlSemanticBuilder.RequireFlat(row.Shape, types.Length);
+        for (int i = 0; i < types.Length; i++)
+            if (row.Shape.Columns[i].Type != types[i] || row.Shape.Columns[i].ConversionId != conversions[i])
+                throw SqlSemanticBuilder.TypeMismatch("Row.Record");
+    }
+
     private static RowExpressionN BindVariable(RowExpressionN left, DynamicRecord row)
     {
-        SqlSemanticBuilder.RequireFlat(row.Shape, left.Degree);
-        for (int i = 0; i < left.Degree; i++)
-            if (row.Shape.Columns[i].Type != left.Types[i] || row.Shape.Columns[i].ConversionId != left.Node.ConversionIds[i])
-                throw SqlSemanticBuilder.TypeMismatch("Row.Record");
+        RequireRecordLayout(row, left.Types.AsSpan(), left.Node.ConversionIds.AsSpan());
         var columns = Fields(left);
         var values = new IField[columns.Length];
         for (int i = 0; i < columns.Length; i++)

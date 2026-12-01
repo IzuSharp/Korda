@@ -76,11 +76,8 @@ internal static class MultisetAggregateWriter
             for (int i = 0; i < call.WithinGroup.Length; i++)
             {
                 var key = call.WithinGroup[i];
-                if ((maria || mysql) && key.Nulls != NullOrder.Unspecified)
-                    throw Error("KORM-DIALECT-001", "This aggregate order needs explicit NULL-order lowering.");
-                writer.Write(i == 0 ? " ORDER BY " : ", "); writer.Visit(key.Expression, 0);
-                writer.Write(key.Direction.SqlSuffix());
-                if (key.Nulls != NullOrder.Unspecified) writer.Write(key.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");
+                writer.Write(i == 0 ? " ORDER BY " : ", ");
+                WindowSpecificationWriter.Sort(key, boundedRange: false, writer);
             }
         }
         void Row()

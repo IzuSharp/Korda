@@ -106,9 +106,17 @@ internal static class CompilerHost
                 if (plan?.FixedCte is { } prefix)
                     sourceOperations = new[] { prefix.Definition, prefix.Reference }.SelectMany(s => schema.Compilation.GetSemanticModel(s.SyntaxTree).GetOperation(s)!.DescendantsAndSelf()).Concat(sourceOperations);
                 if (site.QueryLocal is { } local) sourceOperations = local.Initializer.DescendantsAndSelf().Concat(sourceOperations);
+                var receiverOperations = candidate.Plan?.StructuralQuery?.ReceiverOperations ?? candidate.Plan?.StructuralInputQuery?.ReceiverOperations;
                 evidence.Add(new(site.SiteId, span, classification,
-                    [.. sourceOperations.OfType<IInvocationOperation>().Select(call => candidate.Plan?.SchemaReturning is { } returning && call.Syntax == returning.Call.Syntax
-                            ? returning.Selected?.OperationId : matcher.Match(call.TargetMethod).Binding?.OperationId)
+                    [.. sourceOperations.Select(operation => operation switch
+                        {
+                            IInvocationOperation or IPropertyReferenceOperation when receiverOperations?.TryGetValue(operation.Syntax.Span, out string? selected) == true => selected,
+                            IInvocationOperation call when candidate.Plan?.SchemaReturning is { } returning && call.Syntax == returning.Call.Syntax => returning.Selected?.OperationId,
+                            IInvocationOperation call => matcher.Match(call.TargetMethod).Binding?.OperationId,
+                            IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.OperationId,
+                            IConversionOperation { OperatorMethod: { } conversion } => matcher.Match(conversion).Binding?.OperationId,
+                            _ => null
+                        })
                         .OfType<string>().Distinct(StringComparer.Ordinal)], [.. profileEvidence], [.. templateEvidence ?? []],
                     replay is null ? null : new(replay.MethodIdentity, replay.ReplayRecipeIds,
                         JsonSerializer.Serialize(replay.RetainedEvaluationSteps), replay.ResultMappingId),

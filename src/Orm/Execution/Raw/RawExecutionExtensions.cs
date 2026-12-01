@@ -47,7 +47,7 @@ public static partial class RawExecutionExtensions
         session.ValidateProfile(session.Profile);
         services.ValidateConnection(session.Connection, session.Transaction);
         new RawInvocation(bag).Preflight(services, CommandType.Text);
-        RowFactory<T> rows = scalar ? new FirstCell<T>(services) : Mapping<T>.Get().BindRaw(services);
+        RowFactory<T> rows = scalar ? new FirstCell<T>(services) : Mapping<T>.Get(services).BindRaw(services);
         var command = DapperAotExtensions.Command(session.Connection, session.Transaction, sql, CommandType.Text,
             options?.TimeoutSeconds ?? session.Options.TimeoutSeconds ?? -1, new RawCommandFactory(services));
         return new(command, bag, rows);
@@ -58,7 +58,7 @@ public static partial class RawExecutionExtensions
         private readonly ProviderServices services;
         internal FirstCell(ProviderServices services)
         {
-            if (BuiltInMapping<T>.Instance is not ScalarCompiledMapping<T>) throw ProviderCodecCatalog.Mismatch("", 0);
+            if (BuiltInMapping<T>.Instance is not ScalarCompiledMapping<T> && !services.HasProviderScalar<T>()) throw ProviderCodecCatalog.Mismatch("", 0);
             this.services = services;
         }
         public override object Tokenize(DbDataReader reader, Span<int> tokens, int columnOffset)
