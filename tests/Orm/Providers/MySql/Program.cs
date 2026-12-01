@@ -41,6 +41,7 @@ await DurationCases.Run(db, services);
 await DurationCases.CheckFluent(session, services.Profile);
 await ScalarTests.Run(db,services);
 await ScalarTests.FloatingFunctions(session);
+await ScalarTests.WidthBuckets(session);
 await AdvancedTests.RoundTrip(db,services);
 await SignedBitTests.Run(session);
 await FloatingValuesTests.Run(session);

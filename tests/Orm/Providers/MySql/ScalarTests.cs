@@ -37,6 +37,22 @@ internal static class ScalarTests
         Reject("KORM-MAP-002", () => readMicros(reader,2));
     }
 
+    internal static async Task WidthBuckets(OrmSession session)
+    {
+        foreach (var (value, expected) in new (double?, int?)[] { (-1, 0), (9, 3), (16, 5), (null, null) })
+        {
+            var field = Sql.WidthBucketNullable(value, 0, 16, 4).As("bucket");
+            if (await Sql.Select(field).SingleAsync(session) != expected)
+                throw new Exception("WIDTH_BUCKET returned the wrong nullable Int32 bucket.");
+        }
+        try
+        {
+            await Sql.Select(Sql.WidthBucket(16, 0, 16, int.MaxValue)).SingleAsync(session);
+            throw new Exception("A bucket above Int32.MaxValue was accepted.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-TYPE-005") { }
+    }
+
     internal static async Task FloatingFunctions(OrmSession session)
     {
         double adjacent = Math.BitIncrement(1d);
