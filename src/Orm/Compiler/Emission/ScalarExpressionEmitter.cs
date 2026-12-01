@@ -257,7 +257,7 @@ internal sealed partial class ScalarExpressionEmitter
                 parameters.Add(Orm + "SqlDatePart " + name);
                 replayOperands.Add("(" + Orm + "SqlDatePart)" + ((int)part).ToString(CultureInfo.InvariantCulture));
             }
-            else if (node.Binding.ResultRuleId == "scalar.choose-fields" && node.Binding.ParameterRoles[i].Role == ArgumentRole.SqlTypeReference &&
+            else if (node.Binding.ResultRuleId is "scalar.choose-fields" or "temporal.typed-extract" && node.Binding.ParameterRoles[i].Role == ArgumentRole.SqlTypeReference &&
                 node.ConstantValue is SqlTypeDescriptor resultType)
             {
                 string member = resultType == SqlTypes.NullableText.Descriptor ? nameof(SqlTypes.NullableText) : ScalarValueType.Of(resultType).Member;

@@ -885,13 +885,13 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
-            if (binding.ResultRuleId == "scalar.choose-fields" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.SqlTypeReference)
+            if (binding.ResultRuleId is "scalar.choose-fields" or "temporal.typed-extract" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.SqlTypeReference)
             {
                 var type = ScalarValueType.Find(call.TargetMethod.TypeArguments[^1])!;
                 if (KnownDescriptor(model, argument.Value, type.Member)) structural = type.Descriptor;
                 else if (type.Carrier == SpecialType.System_String && KnownDescriptor(model, argument.Value, nameof(SqlTypes.NullableText)))
                     structural = SqlTypes.NullableText.Descriptor;
-                else return Reject(argument.Value, "ORMPC004", "CHOOSE requires a statically known result type.");
+                else return Reject(argument.Value, "ORMPC004", "The scalar operation requires a statically known result type.");
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
