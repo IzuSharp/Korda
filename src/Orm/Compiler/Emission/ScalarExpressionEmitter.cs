@@ -336,13 +336,17 @@ internal sealed class ScalarExpressionEmitter
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
             var matcher = new KnownMethodMatcher(node.ConstantBindings, MethodBindingCatalog.Core.Matches);
             var spelling = ConnectiveText.Read(argument.Value, matcher, out _);
-            if (spelling is null || !spelling.Bindings.SequenceEqual(node.ConstantBindings) ||
-                !Equals(spelling.Text, node.ConstantValue) || recipe != "Korda.Orm.Sql.Literal")
-                throw RewriteVerifier.Invalid("The structural connective literal changed.");
-            string literal = LiteralOperand(spelling.Text);
+            var inspection = spelling is null ? TypeInspectionLiteral.Read(argument.Value, matcher, out _) : null;
+            var value = spelling?.Text ?? inspection?.Value;
+            var bindings = spelling?.Bindings ?? inspection?.Bindings ?? [];
+            if (value is null || !bindings.SequenceEqual(node.ConstantBindings) || !Equals(value, node.ConstantValue) || recipe != "Korda.Orm.Sql.Literal")
+                throw RewriteVerifier.Invalid("The structural SQL metadata literal changed.");
+            string literal = LiteralOperand(value);
             edits.Add(new(RuntimeValuePlanner.SourceExpression(argument).Span, literal));
-            recipes.AddRange(spelling.Bindings.Select(b => b.ReplayRecipeId!));
-            keywordLiteral = Orm + (ScalarValueType.UsesInferredText(node.Binding, method) ? "Sql.Literal<string>(" : "Sql.Literal(") +
+            recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
+            if (inspection is not null)
+                keywordLiteral = ReplayLiteral(value, ScalarValueType.Find(method.Parameters[0].Type)!);
+            else keywordLiteral = Orm + (ScalarValueType.UsesInferredText(node.Binding, method) ? "Sql.Literal<string>(" : "Sql.Literal(") +
                 literal + (method.Parameters.Length == 2 ? ", " + Orm + "SqlTypes.Text)" : ")");
         }
         string replay = node.Binding.OperationId switch
