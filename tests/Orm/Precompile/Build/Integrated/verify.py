@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as XML
 
+import failed_host
 import generated_input
 import reference_inputs
 import source_edits
@@ -149,6 +150,7 @@ def verify(root):
     check_pdb()
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     generated_input.verify(root, env)
+    failed_host.verify(root, env)
     build_folder, build_files = generation()
     assert len(build_files) == 5 and all(path.is_file() for path in build_files)
     from overlapping_builds import verify as verify_overlapping_builds
