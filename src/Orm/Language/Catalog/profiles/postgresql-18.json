@@ -35434,6 +35434,21 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "pg-type.enum",
+      "AvailabilityId": "registered.enum.labels",
+      "State": "Native",
+      "ValidatorIds": [
+        "nested.closed-declaration"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "enum.labels"
+      ],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "pg-type.hstore",
       "AvailabilityId": "default",
       "State": "Unimplemented",

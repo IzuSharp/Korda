@@ -80,7 +80,9 @@ public sealed class PostgreSqlServices : ProviderServices
         if (reader is not NpgsqlDataReader pg || member.ClrType != typeof(T)) throw ProviderCodecCatalog.MissingRead();
         var wire = pg.GetPostgresType(ordinal);
         SqlTypeDescriptor type;
-        if (ExtensionType(wire) is { } extension)
+        if (wire is Npgsql.PostgresTypes.PostgresEnumType)
+            type = new(EnumId(wire), typeof(T), member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull, new());
+        else if (ExtensionType(wire) is { } extension)
             type = extension with { Nullability = member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull };
         else if (wire.Namespace == "pg_catalog" && wire.InternalName == "tid")
             type = member.IsNullable ? SqlTypes.NullableTupleId.Descriptor : SqlTypes.TupleId.Descriptor;
@@ -107,6 +109,20 @@ public sealed class PostgreSqlServices : ProviderServices
     {
         if (reader is not NpgsqlDataReader) throw ProviderCodecCatalog.MissingRead();
         var pg = ((NpgsqlDataReader)reader).GetPostgresType(ordinal);
+        if (pg is Npgsql.PostgresTypes.PostgresEnumType)
+        {
+            var id = EnumId(pg);
+            // A raw row has no CLR declaration. Two explicit maps for the same SQL enum are ambiguous.
+            Type? carrier = null;
+            foreach (var entry in codecs.Reads.GetValueOrDefault(new(id, "enum.labels"), []))
+            {
+                if (Nullable.GetUnderlyingType(entry.ClrType)?.IsEnum != true) continue;
+                if (carrier is not null) throw ProviderCodecCatalog.MissingRead();
+                carrier = entry.ClrType;
+            }
+            if (carrier is null) throw ProviderCodecCatalog.MissingRead();
+            return BindDynamicReader(new(id, carrier, SqlNullability.Nullable, new()), "enum.labels");
+        }
         if (ExtensionType(pg) is { } extension)
             return BindDynamicReader(extension with { Nullability = SqlNullability.Nullable });
         if (pg.Namespace != "pg_catalog") throw ProviderCodecCatalog.MissingRead();
@@ -133,6 +149,9 @@ public sealed class PostgreSqlServices : ProviderServices
             _ => throw ProviderCodecCatalog.MissingRead()
         });
     }
+    private static SqlTypeId EnumId(Npgsql.PostgresTypes.PostgresType wire) =>
+        SqlSemanticBuilder.QualifiedTypeId("pg.enum", Sql.Name(wire.Namespace, wire.InternalName));
+
     private static SqlTypeDescriptor? ExtensionType(Npgsql.PostgresTypes.PostgresType type) =>
         type is Npgsql.PostgresTypes.PostgresBaseType { Namespace: "public" } ? type.InternalName switch
         {
