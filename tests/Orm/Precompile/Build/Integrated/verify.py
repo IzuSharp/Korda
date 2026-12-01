@@ -131,7 +131,8 @@ def verify(root):
         manifest = json.loads((folder / "manifest.json").read_bytes())
         assert manifest["outcome"] == "Completed" and manifest["inputHash"] == pointer["inputHash"]
         compiled = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
-        assert len(compiled) == 7 and all(site["templates"] and site["replay"] for site in compiled)
+        assert len(compiled) == 8, [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
+        assert all(site["templates"] and site["replay"] for site in compiled)
         assert any({"select.where", "atom.a05.ge", "execution.single-or-default-async"} <= set(site["bindingIds"])
                    for site in compiled)
         assert any({"execution.render", "execution.bind", "execution.first", "atom.a02.value"} <= set(site["bindingIds"])
