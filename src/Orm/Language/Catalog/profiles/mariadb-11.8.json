@@ -42666,7 +42666,9 @@
       "LoweringRuleId": "scalar.bitAnd.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42681,7 +42683,9 @@
       "LoweringRuleId": "scalar.bitCount.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42696,7 +42700,9 @@
       "LoweringRuleId": "scalar.bitGet.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42726,7 +42732,9 @@
       "LoweringRuleId": "scalar.bitNand.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42741,7 +42749,9 @@
       "LoweringRuleId": "scalar.bitNor.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42756,7 +42766,9 @@
       "LoweringRuleId": "scalar.bitNot.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42771,7 +42783,9 @@
       "LoweringRuleId": "scalar.bitOr.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42787,7 +42801,9 @@
       "LoweringRuleId": "scalar.bitSet.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42802,7 +42818,9 @@
       "LoweringRuleId": "scalar.bitXNor.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -42817,7 +42835,9 @@
       "LoweringRuleId": "scalar.bitXor.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -44219,7 +44239,9 @@
       "LoweringRuleId": "scalar.shl.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
@@ -44234,7 +44256,9 @@
       "LoweringRuleId": "scalar.shr.mariadb",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "cast.int32.checked"
+      ],
       "Transport": "Any"
     },
     {
