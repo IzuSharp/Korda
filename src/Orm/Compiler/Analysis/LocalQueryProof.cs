@@ -23,13 +23,20 @@ internal static class LocalQueryProof
             model.GetOperation(initializer, token) is not IInvocationOperation constructor)
             return null;
 
+        // Only the await that consumes the already-invoked terminal can follow
+        // the query use. A suspension in a capture, a statement or a terminal
+        // argument would cross the region before the terminal operation runs.
+        SyntaxNode result = terminal.Syntax;
+        while (result.Parent is ParenthesizedExpressionSyntax parentheses) result = parentheses;
+        var terminalAwait = result.Parent as AwaitExpressionSyntax;
         var statements = block.Statements;
         int first = statements.IndexOf(definition), last = statements.IndexOf(consume);
         for (int i = first; i <= last; i++)
         {
             var statement = statements[i];
             if (statement is not (LocalDeclarationStatementSyntax or ExpressionStatementSyntax or ReturnStatementSyntax) ||
-                statement.ContainsDirectives || statement.DescendantNodes().Any(n => n is AwaitExpressionSyntax or AnonymousFunctionExpressionSyntax))
+                statement.ContainsDirectives || statement.DescendantNodes().Any(n => n is AnonymousFunctionExpressionSyntax ||
+                    n is AwaitExpressionSyntax awaited && awaited != terminalAwait))
                 return null;
         }
         // Inspect the complete declaring block. An address, nameof, closure, alias,

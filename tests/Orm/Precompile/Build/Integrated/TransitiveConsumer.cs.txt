@@ -11,6 +11,16 @@ internal static class Program
     private static int Scalar(SqliteConnection connection, SqliteServices services, int seed) =>
         Sql.Select(Sql.Value(seed, SqlTypes.Int32)).First(OrmSession.Borrow(connection, SqliteProfile.Create(), services));
 
+    private static async Task<int> AwaitLocal(SqliteConnection db, SqliteServices services, int seed,
+        int limit, CancellationToken token, List<string> effects)
+    {
+        T Read<T>(T value, string label) { effects.Add(label); return value; }
+        var query = Sql.Select(Sql.Value(Read(seed, "capture")));
+        seed = Read(seed + 1, "changed");
+        return await query.SingleAsync(cancellationToken: Read(token, "token"), session:
+            OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+    }
+
     public static void Main(string[] args)
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native AOT required");
@@ -25,6 +35,24 @@ internal static class Program
         long after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
         if (value != seed || (after - before == 1) != (args.Single() == "Auto"))
             throw new Exception("Wrong scalar value or compilation mode");
+        foreach (int limit in new[] { 32766, 41 })
+        {
+            var effects = new List<string>();
+            var configured = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            int awaited = AwaitLocal(connection, configured, seed, limit, default, effects).GetAwaiter().GetResult();
+            after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            if (awaited != seed || (after - before == 1) != (args[0] == "Auto" && limit == 32766) ||
+                string.Join(",", effects) != "capture,changed,token,profile")
+                throw new Exception("Awaited local changed its row, route or source order.");
+            effects.Clear();
+            var canceled = new CancellationToken(canceled: true);
+            var task = AwaitLocal(connection, configured, seed, limit, canceled, effects);
+            try { task.GetAwaiter().GetResult(); throw new Exception("Expected cancellation."); }
+            catch (OperationCanceledException e) when (e.CancellationToken == canceled) { }
+            if (!task.IsCanceled || string.Join(",", effects) != "capture,changed,token,profile")
+                throw new Exception("The original async method did not return its canceled task.");
+        }
         // Repeated parameters must bind by name, including when the precompiler is Off.
         var row = session.QuerySingle<Reading>("SELECT @age + @age - @bias AS Value", new { bias = 5, age = seed });
         if (row != new Reading(41)) throw new Exception($"Wrong Raw/DTO result: {row.Value}");
