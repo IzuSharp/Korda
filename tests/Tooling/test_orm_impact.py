@@ -119,6 +119,19 @@ class OrmImpactTests(unittest.TestCase):
         self.assertTrue(all(m.startswith("orm-") for m in plan["modules"] + plan["module_packages"]))
         self.assertTrue(all(a.startswith("orm.") for a in actions(plan)))
 
+    def test_dto_mapping_sources_select_the_frontend_that_compiles_them(self):
+        for path in (
+            "src/Orm/Generation/Analysis/RowPlanBuilder.cs",
+            "src/Orm/Generation/Analysis/TerminalMappingAnalyzer.cs",
+            "src/Orm/Generation/Discovery/ResultUsageDiscovery.cs",
+            "src/Orm/Generation/Emission/RegistrationWriter.cs",
+        ):
+            with self.subTest(path=path):
+                p = self.plan(path)
+                self.assertIn("orm-generator", p["modules"])
+                self.assertEqual("orm.precompile.frontend.binding" in actions(p), "/Emission/" not in path)
+                self.no_legacy(p)
+
     def test_nested_mapping_fixture_selects_its_native_consumer(self):
         module = "orm-nested-mapping-tests"
         for path, expected in (
@@ -152,6 +165,12 @@ class OrmImpactTests(unittest.TestCase):
         argv = self.spec["orm-performance"]["run"]
         self.assertEqual(argv[argv.index("--mode") + 1], "smoke")
         self.assertFalse(actions(p))
+
+    def test_postgres_tool_build_rechecks_only_its_orm_driver(self):
+        plan = self.plan("tests/Orm/Providers/PostgreSql/prepare_contrib.py")
+        self.assertEqual(actions(plan), {"orm.postgres.driver"})
+        self.assertFalse(plan["packages"] or plan["module_packages"])
+        self.assertIn("orm-postgres-server", plan["resources"]["orm.postgres.driver"])
 
     def test_provider_ownership_and_family_services(self):
         p = self.plan("tests/Orm/Providers/PostgreSql/Fixture.cs")
