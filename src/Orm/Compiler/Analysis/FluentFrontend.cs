@@ -167,7 +167,12 @@ internal static class FluentFrontend
         FrontendSite Lower(Func<ImmutableArray<RejectedProfile>.Builder, CompiledSitePlan?> compile, IOperation? source = null)
         {
             var rejected = ImmutableArray.CreateBuilder<RejectedProfile>();
-            try { return new(site, compile(rejected), null) { RejectedProfiles = rejected.ToImmutable() }; }
+            try
+            {
+                var plan = compile(rejected);
+                return plan is null ? Reject(site, source ?? terminal, "ORMPC012", "This declaration requires a static descriptor outside the supported carriers.") :
+                    new FrontendSite(site, plan, null) { RejectedProfiles = rejected.ToImmutable() };
+            }
             catch (ProfileLoweringException invalid)
             {
                 return Reject(site, terminal, invalid.Code, invalid.Message) with { RejectedProfiles = rejected.ToImmutable() };

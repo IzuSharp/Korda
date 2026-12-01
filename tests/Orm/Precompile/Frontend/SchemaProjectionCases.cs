@@ -6,6 +6,8 @@ using Korda.Orm.Compiler.Catalog;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Precompile.Protocol;
+using Korda.Orm.Generation.Emission;
+using Korda.Orm.Schema;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Text;
@@ -62,4 +64,42 @@ internal static class SchemaProjectionCases
                 throw new Exception("A generated schema getter crossed another original evaluation boundary.");
         }
     }
+
+    internal static void Carriers(CSharpCompilation basis, SchemaSnapshot snapshot, SchemaInput original, ImmutableArray<ProfileCandidate> profiles)
+    {
+        Check(nameof(SqlTypes.Boolean), SqlTypes.Boolean, new());
+        Check(nameof(SqlTypes.Int32), SqlTypes.Int32, new());
+        Check(nameof(SqlTypes.Float64), SqlTypes.Float64, new());
+        Check(nameof(SqlTypes.Text), SqlTypes.Define<string>(new SqlTypeDescriptor(SqlTypes.Text.Descriptor.Id, typeof(string),
+            SqlNullability.NonNull, new TypeFacets(Length: 31)), SqlTypes.Text), new(Length: 31));
+        Check(nameof(SqlTypes.Decimal), SqlTypes.Define<decimal>(new SqlTypeDescriptor(SqlTypes.Decimal.Descriptor.Id, typeof(decimal),
+            SqlNullability.NonNull, new TypeFacets(Precision: 14, Scale: 4)), SqlTypes.Decimal), new(Precision: 14, Scale: 4));
+
+        void Check<T>(string member, SqlType<T> expectedType, SchemaTypeFacets facets)
+        {
+            var relation = snapshot.Relations.Single();
+            var updated = snapshot with
+            {
+                Types = [snapshot.Types.Single() with { Binding = new(typeof(T).FullName!, "Korda.Orm.SqlTypes." + member, null) }],
+                Relations = [relation with { Columns = [relation.Columns.Single() with { Facets = facets }] }]
+            };
+            var projected = SchemaSourceEmitter.GenerateDeclarations(updated);
+            const string code = """
+                using Korda.Orm; using Korda.Orm.Execution; using Example.Archive;
+                class Consumer { object Read(OrmSession s) => Sql.Select(Tables.Archive.Id).From(Tables.Archive.Table).First(s); }
+                """;
+            var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+            var tree = CSharpSyntaxTree.ParseText(text, path: "Carriers.cs");
+            var compilation = basis.AddSyntaxTrees(projected.Select(s => CSharpSyntaxTree.ParseText(s.Text, path: s.HintName))).AddSyntaxTrees(tree);
+            var schemas = CompiledSchemaReader.Read(compilation, [], [original with { Fingerprint = SchemaSnapshotCodec.Fingerprint(updated) }], default);
+            var catalog = MethodBindingCatalog.Core;
+            var site = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default, schemas: schemas).Single();
+            var plan = site.Plan ?? throw new Exception(site.Diagnostic?.Message);
+            var table = Table.Define(new SqlName(["Archive"]));
+            var column = table.Column("Id", expectedType);
+            foreach (var profile in profiles) ScalarExpressionCases.Compare(plan, profile, Sql.Select(column).From(table.WithColumns(column)));
+        }
+    }
+
 }

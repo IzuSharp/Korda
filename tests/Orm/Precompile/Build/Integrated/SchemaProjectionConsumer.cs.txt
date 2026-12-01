@@ -25,7 +25,8 @@ internal static class Consumer
         using var db = new SqliteConnection("Data Source=:memory:");
         db.Open();
         using var create = db.CreateCommand();
-        create.CommandText = "CREATE TABLE Archive(Id INTEGER NOT NULL); INSERT INTO Archive VALUES(4294967307);";
+        create.CommandText = "CREATE TABLE Archive(Id INTEGER NOT NULL, Note TEXT); INSERT INTO Archive(Id) VALUES(4294967307); " +
+            "CREATE TABLE \"Trigger\"(Id INTEGER NOT NULL); INSERT INTO \"Trigger\" VALUES(117);";
         create.ExecuteNonQuery();
         foreach (int limit in new[] { 32766, 41 })
         {
@@ -42,6 +43,8 @@ internal static class Consumer
         }
         if (string.Join(",", Barrier.Events) != "session,schema,session,session,session")
             throw new Exception("The generated schema should initialize exactly once: " + string.Join(",", Barrier.Events));
+        var defaults = new SqliteServices(SqliteProfile.Create(), SqliteServices.DefaultCodecs);
+        if (ModelReader.Custom(db, defaults) != 117) throw new Exception("The custom descriptor's ordinary fallback returned the wrong row.");
         if (RuntimeTemplate() != args[1]) throw new Exception("The staged TemplateId differs from the runtime table projection.");
     }
 }

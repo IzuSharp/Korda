@@ -41,6 +41,7 @@ internal static class SchemaCases
 
         ProfileCases.Verify(source, fromReference);
         SchemaProjectionCases.Verify(producer, [], [original], profiles);
+        SchemaProjectionCases.Carriers(basis, snapshot, original, profiles);
         SchemaProjectionCases.Verify(consumer, [first.Input, second.Input], [], profiles);
 
         Reject(Replaced("public global::Korda.Orm.Field<global::System.Int64> Id { get; }",

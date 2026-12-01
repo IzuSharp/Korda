@@ -76,6 +76,8 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
     run("dotnet", "pack", model_project, "-c", "Release", "-m:1", "-o", feed)
     initial = evidence(model / "obj/Release/net11.0/KordaOrm")
     row_id = compiled(initial)
+    custom, = (s for s in initial["sites"] if s["classification"] != "Compiled")
+    assert custom["classification"] == "RuntimeOptimizationMiss" and custom["missReasons"] == ["ORMPC012"]
     generated, = initial["analyzedSchemas"]
     assert generated["referenceHash"] == "source" and generated["additionalFileIdentity"] == "Archive.korda-schema.json"
     model_package, = feed.glob("*.nupkg")
