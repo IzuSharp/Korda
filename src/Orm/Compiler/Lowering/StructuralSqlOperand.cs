@@ -133,6 +133,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
         if (TryReadControl(input, out var control)) return control;
+        if (TryReadDdlDeclaration(input, out var declarationValue)) return declarationValue;
         if (TryInspect(input, out var inspected)) return inspected;
         if (input is IInvocationOperation operationCall && TryReadRelational(operationCall, out var relational))
             return relational;
@@ -290,6 +291,9 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             "Korda.Orm.Condition" => Materialize<Condition>(),
             "Korda.Orm.SqlTableElement" => Materialize<SqlTableElement>(),
             "Korda.Orm.SqlIndex" => Materialize<SqlIndex>(),
+            "Korda.Orm.SqlIndexKey" => Materialize<SqlIndexKey>(),
+            "Korda.Orm.DdlBuilder<Korda.Orm.Ddl.Create, Korda.Orm.Ddl.Index>" =>
+                Materialize<DdlBuilder<Ddl.Create, Ddl.Index>>(),
             "Korda.Orm.Field<string>" => Materialize<Field<string>>(),
             _ when element is INamedTypeSymbol { Name: "Field", Arity: 1 } field && field.ContainingAssembly.Name == "Korda.Orm.Contracts" => Materialize<IField>(),
             "Korda.Orm.SqlViewField" => Materialize<SqlViewField>(),
