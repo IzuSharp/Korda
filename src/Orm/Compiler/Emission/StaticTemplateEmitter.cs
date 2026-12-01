@@ -56,17 +56,27 @@ internal static class StaticTemplateEmitter
             $"{profileField}, [{Parameters(template)}], [], \"0.4.0\", {Orm}StatementSessionRequirement.{template.SessionRequirement}, [{rules}], {zeroRowsets})";
     }
 
-    internal static string Scalar(RenderedPlan template, string profileField, string resultType)
+    internal static string Flat(RenderedPlan template, string profileField, string resultType, string? singleColumnType)
     {
-        if (template.Result is not { Columns: [var column], Members: [var member] } ||
-            member.Kind != ResultMemberKind.Scalar || member.Nested is not null ||
-            column.Ordinal != 0 || member.FirstOrdinal != 0 || member.Width != 1 ||
-            !template.ListParameters.IsEmpty ||
+        if (template.Result is not { } result || result.Columns.IsEmpty || result.Columns.Length != result.Members.Length ||
+            singleColumnType is not null && result.Columns.Length != 1 || !template.ListParameters.IsEmpty ||
             template.TemplateId.Value is not { Length: 64 } id || id.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')))
-            throw RewriteVerifier.Invalid("Inconsistent scalar template metadata.");
+            throw RewriteVerifier.Invalid("Inconsistent flat template metadata.");
 
-        string shape = $"new {Orm}ResultShape([new {Orm}ResultColumn(0, {Literal(column.Alias)}, {Descriptor(column.Type, resultType)}, {Literal(column.ConversionId)})], " +
-            $"[new {Orm}ResultMember({Literal(member.Name)}, 0, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, resultType)})])";
+        var columns = new List<string>();
+        var members = new List<string>();
+        for (int i = 0; i < result.Columns.Length; i++)
+        {
+            var column = result.Columns[i];
+            var member = result.Members[i];
+            if (member.Kind != ResultMemberKind.Scalar || member.Nested is not null || member.FirstOrdinal != i ||
+                member.Width != 1 || column.Ordinal != i)
+                throw RewriteVerifier.Invalid("The SQL result does not have contiguous scalar columns.");
+            var type = singleColumnType ?? ScalarValueType.Of(column.Type).Keyword;
+            columns.Add($"new {Orm}ResultColumn({i}, {Literal(column.Alias)}, {Descriptor(column.Type, type)}, {Literal(column.ConversionId)})");
+            members.Add($"new {Orm}ResultMember({Literal(member.Name)}, {i}, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, type)})");
+        }
+        string shape = $"new {Orm}ResultShape([{string.Join(", ", columns)}], [{string.Join(", ", members)}])";
         string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
         return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(id)}), {Literal(template.Sql)}, " +
             $"{profileField}, [{Parameters(template)}], [], {shape}, \"0.4.0\", [{rules}])";

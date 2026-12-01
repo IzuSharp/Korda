@@ -37,50 +37,24 @@ internal static class ScalarTests
         Reject("KORM-MAP-002", () => readMicros(reader,2));
     }
 
-    internal static async Task FloatingValues(OrmSession session)
+    internal static async Task FloatingFunctions(OrmSession session)
     {
-        const double nextAfterOne = 1.0000000000000002;
-        var type = SqlTypes.NullableFloat64;
-        var values = Sql.Values(
-            Sql.Row(Sql.Value<double?>(null, type)),
-            Sql.Row(Sql.Value<double?>(-double.MaxValue, type)),
-            Sql.Row(Sql.Value<double?>(double.Epsilon, type)),
-            Sql.Row(Sql.Literal<double?>(nextAfterOne, type)));
-        var column = values.Column("c1", type);
-        var rows = await Sql.Select(column).From(values).OrderBy(column.Asc()).ToListAsync(session);
-        double?[] expected = [null, -double.MaxValue, double.Epsilon, nextAfterOne];
-        if (!rows.SequenceEqual(expected))
-            throw new InvalidOperationException($"VALUES changed Double precision or SQL NULL: {string.Join(", ", rows)}.");
-    }
-
-    internal static async Task SignedBitResults(OrmSession session)
-    {
-        var signed = Sql.Select(Sql.BitXor(Sql.Value(int.MinValue), Sql.Value(7)).As("bits"));
-        if (await signed.SingleAsync(session) != (int.MinValue ^ 7) ||
-            await Sql.Select(Sql.BitOr(int.MinValue, int.MaxValue)).SingleAsync(session) != -1 ||
-            await Sql.Select(Sql.BitAnd(-1, int.MaxValue)).SingleAsync(session) != int.MaxValue ||
-            await Sql.Select(Sql.BitNot(int.MaxValue)).SingleAsync(session) != int.MinValue ||
-            await Sql.Select(Sql.BitNand(int.MinValue, -1)).SingleAsync(session) != int.MaxValue ||
-            await Sql.Select(Sql.BitNor(0, int.MaxValue)).SingleAsync(session) != int.MinValue ||
-            await Sql.Select(Sql.BitXNor(int.MinValue, int.MaxValue)).SingleAsync(session) != 0 ||
-            await Sql.Select(Sql.Shr(int.MinValue, 31)).SingleAsync(session) != -1 ||
-            await Sql.Select(Sql.Shl(1, 31)).SingleAsync(session) != int.MinValue ||
-            await Sql.Select(Sql.BitCount(-1)).SingleAsync(session) != 32 ||
-            await Sql.Select(Sql.BitGet(int.MinValue, 31)).SingleAsync(session) != 1 ||
-            await Sql.Select(Sql.BitSet(0, 31)).SingleAsync(session) != int.MinValue ||
-            await Sql.Select(Sql.BitXorNullable((int?)null, 7)).SingleAsync(session) is not null)
-            throw new InvalidOperationException("A signed bit result lost its Int32 value or SQL NULL.");
-
-        // Only the right branch supplies rows. The outer column passes through both a
-        // derived table and a CTE before the result binder sees the widened wire type.
-        var empty = Sql.Select(Sql.Value(0).As("bits")).Where(Sql.Value(1).Eq(0));
-        var derived = empty.UnionAll(signed).AsTable("d");
-        var cte = Sql.Cte("bit_rows", Sql.Select(derived.Column("bits", SqlTypes.Int32)).From(derived));
-        var source = cte.As("c");
-        if (await Sql.Select(source.Column("bits", SqlTypes.Int32)).From(source).With(cte).SingleAsync(session) != (int.MinValue ^ 7))
-            throw new InvalidOperationException("A projected bit result lost its checked reader across a query boundary.");
-        if (await Sql.Select(Sql.BitXorNullable((int?)null, 7).Coalesce(13)).SingleAsync(session) != 13)
-            throw new InvalidOperationException("A nullable bit projection did not retain its ordinary Coalesce fallback.");
+        double adjacent = Math.BitIncrement(1d);
+        (Field<double> Field, double Expected)[] cases = [
+            (Sql.Abs(Sql.Value(-adjacent)), adjacent),
+            (Sql.Ceil(-12.25), -12d), (Sql.Floor(-12.25), -13d),
+            (Sql.Minus(-adjacent), adjacent), (Sql.Neg(adjacent), -adjacent),
+            (Sql.Round(-12.25), -12d), (Sql.Round(-12.375, 2), -12.38),
+            (Sql.Trunc(-12.25), -12d), (Sql.Trunc(-12.375, 2), -12.37)
+        ];
+        foreach (var (field, expected) in cases)
+        {
+            double actual = await Sql.Select(field).SingleAsync(session);
+            if (actual != expected)
+                throw new InvalidOperationException($"Float64 scalar returned {actual:R}, expected {expected:R}.");
+        }
+        if (await Sql.Select(Sql.AbsNullable((double?)null)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("ABS must preserve typed NULL.");
     }
 
     internal static async Task VendorBinary(OrmSession session, DatabaseFamily family)

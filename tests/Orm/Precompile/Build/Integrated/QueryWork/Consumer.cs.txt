@@ -1,0 +1,73 @@
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+using QueryWork;
+using static QueryWork.Counters;
+
+public sealed record Reading(int Value);
+
+internal static class Program
+{
+    private static int input;
+    private static int reads;
+    private static int Snapshot() { reads++; return input; }
+    private static OrmSession Session(OrmSession session) { input = -1; return session; }
+
+    private static Reading Query(OrmSession session) =>
+        Sql.Select(Sql.Project<Reading>(Sql.Value(Snapshot()).As("Value"))).First(Session(session));
+
+    public static void Main()
+    {
+        if (RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native AOT required.");
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var hit = Borrow(SqliteProfile.Create());
+        var miss = Borrow(SqliteProfile.Create(41));
+        try
+        {
+            // Prime process-wide descriptors, the compiled template and the generator registration.
+            if (Run(hit, 37) != new Reading(37)) throw new Exception("Invalid cold DTO result.");
+            foreach (var work in Enum.GetValues<Work>())
+            {
+                Begin(work);
+                var row = Run(hit, 41);
+                if (End().Any(count => count != 0) || row != new Reading(41))
+                    throw new Exception("Compiled execution entered query construction.");
+            }
+            Begin();
+            var ordinary = Run(miss, 53);
+            var counts = End();
+            if (ordinary != new Reading(53) || counts.Any(count => count < 1) ||
+                counts[(int)Work.Render] != 1 || counts[(int)Work.Layout] != 1)
+                throw new Exception("Runtime replay did not exercise the probes: " + string.Join(",", counts));
+            foreach (var work in Enum.GetValues<Work>())
+            {
+                Begin(work);
+                try { Run(miss, 59); throw new Exception("The runtime control missed " + work); }
+                catch (Observed ex) when (ex.Kind == work) { }
+                finally { End(); }
+            }
+            if (Run(hit, 61) != new Reading(61)) throw new Exception("The session was unusable after the fault controls.");
+            Console.WriteLine("Fixed DTO query counts (node, wrapper, render, layout, traversal): 0,0,0,0,0");
+            Console.WriteLine("Runtime replay counts: " + string.Join(",", counts));
+        }
+        finally
+        {
+            hit.DisposeAsync().GetAwaiter().GetResult();
+            miss.DisposeAsync().GetAwaiter().GetResult();
+        }
+
+        OrmSession Borrow(SqlProfile profile) => OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+    }
+
+    private static Reading Run(OrmSession session, int value)
+    {
+        input = value;
+        reads = 0;
+        var row = Query(session);
+        if (reads != 1 || input != -1) throw new Exception("DTO captured a value outside its original evaluation point.");
+        return row;
+    }
+}
