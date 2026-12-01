@@ -45,6 +45,13 @@ internal static class Program
         Sql.Select(Sql.Literal(42)).Where(Sql.Value(Read(4, "left")).Ge(Read(threshold, "right"))).SingleOrDefaultAsync(
             cancellationToken: Read(token, "token"), session: OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
 
+    private static int CaptureAtDefinition(SqliteConnection db, SqliteServices services, int limit, int value)
+    {
+        var query = Sql.Select(Sql.Value(Read(value, "capture")).Add(Sql.One()));
+        value = Read(value + 10, "changed");
+        return checked((int)query.Single(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)));
+    }
+
 #if EXPLICIT_RUNTIME_DTO
     [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Exercise the generated DTO mapper at runtime.")]
 #endif
@@ -85,6 +92,12 @@ internal static class Program
                     string.Join(',', Events) != "left,right,token,profile")
                     throw new Exception($"Filtered async route changed in {args[0]}, limit={limit}.");
             }
+            Events.Clear();
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            if (CaptureAtDefinition(connection, services, limit, 12) != 13 ||
+                Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1 != (compiled ? 0 : 1) ||
+                string.Join(',', Events) != "capture,changed,profile")
+                throw new Exception("An SDK consumer moved a local capture past the intervening statement.");
             var canceled = new CancellationToken(canceled: true);
             Events.Clear();
             try { _ = Filtered(connection, services, limit, 4, canceled); throw new Exception("Canceled call returned a task."); }

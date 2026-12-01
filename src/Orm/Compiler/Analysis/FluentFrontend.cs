@@ -45,22 +45,21 @@ internal static class FluentFrontend
                 result.Add(Reject(site, terminal, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan));
             }
             else
-                result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token));
+                result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token, missingInputs));
         }
-        // Candidates are visited in syntax pre-order. A nested terminal inside a value
-        // can itself be a legal query. Independent rewrites must not both own its text.
-        var enclosing = new Stack<int>();
-        for (int index = 0; index < result.Count; index++)
+        // A local initializer can precede another candidate's terminal. Check the
+        // entire ownership region in start order, including partially overlapping locals.
+        var regions = result.Select((candidate, index) => (Index: index, Span: candidate.Site.QueryLocal?.Span ?? candidate.Site.SourceSpan))
+            .OrderBy(item => item.Span.Start).ThenByDescending(item => item.Span.End);
+        int latest = -1, end = -1;
+        foreach (var item in regions.ToArray())
         {
-            var span = result[index].Site.SourceSpan;
-            while (enclosing.TryPeek(out var previous) && !result[previous].Site.SourceSpan.Contains(span))
-                enclosing.Pop();
-            if (enclosing.TryPeek(out var parent))
+            if (item.Span.Start < end)
             {
-                RetainOriginal(parent);
-                RetainOriginal(index);
+                RetainOriginal(latest);
+                RetainOriginal(item.Index);
             }
-            enclosing.Push(index);
+            if (item.Span.End > end) (latest, end) = (item.Index, item.Span.End);
         }
         return result.ToImmutable();
 
@@ -78,7 +77,7 @@ internal static class FluentFrontend
             d.Id is "CS0103" or "CS0246" or "CS0234" or "CS0117" or "CS1061")];
 
     private static FrontendSite AnalyzeSite(SemanticModel model, IInvocationOperation terminal, QuerySite site,
-        ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token)
+        ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token, ImmutableArray<Diagnostic> missingInputs)
     {
         var (endpoint, error) = matcher.Match(terminal.TargetMethod);
         if (error is not null) return Reject(site, terminal, error, "The terminal needs one exact catalogue binding.");
@@ -87,6 +86,13 @@ internal static class FluentFrontend
             return Reject(site, terminal, "ORMPC012", "The terminal has no frozen scalar execution recipe.");
 
         var query = terminal.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value ?? terminal.Instance;
+        if (query is ILocalReferenceOperation read && LocalQueryProof.Resolve(model, read, terminal, token) is { } region)
+        {
+            site = site with { QueryLocal = region };
+            query = region.Initializer;
+            var missing = missingInputs.FirstOrDefault(d => region.Initializer.Syntax.Span.Contains(d.Location.SourceSpan));
+            if (missing is not null) return Reject(site, query, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan);
+        }
         if (query is not IInvocationOperation select)
             return Reject(site, query ?? terminal, "ORMPC003", "A query origin and single-use region could not be proved.");
         var (projection, projectionError) = matcher.Match(select.TargetMethod);
@@ -107,12 +113,14 @@ internal static class FluentFrontend
 
         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
         ScalarExpressionPlan? expression = null;
+        if (site.QueryLocal is not null && (expression = planner.Build(expressionRoot)) is null)
+            return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
         foreach (var argument in terminal.Arguments)
         {
             if (argument.ArgumentKind == ArgumentKind.DefaultValue) continue;
             if (argument.Parameter!.Ordinal != 0)
                 planner.TerminalArgument(argument);
-            else if ((expression = planner.Build(expressionRoot)) is null)
+            else if (site.QueryLocal is null && (expression = planner.Build(expressionRoot)) is null)
                 return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
         }
         if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))

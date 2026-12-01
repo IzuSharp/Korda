@@ -32,7 +32,10 @@ internal sealed record MethodBinding(
 
 internal sealed record QuerySite(string SiteId, string SourceLogicalPath, string SourceChecksum,
     TextSpan SourceSpan, string TerminalSymbolId, ITypeSymbol ResultSymbol, SqlPrecompilePolicy Policy,
-    IOperation Root);
+    IOperation Root)
+{
+    internal LocalQueryRegion? QueryLocal { get; init; }
+}
 
 internal sealed record BoundOperation(string BindingId, IOperation? Receiver,
     ImmutableArray<IOperation> Arguments, ImmutableArray<int> ParameterOrdinals,

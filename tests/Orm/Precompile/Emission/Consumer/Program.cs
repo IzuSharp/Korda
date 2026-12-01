@@ -249,6 +249,57 @@ internal static partial class Program
         catch (InvalidOperationException) { }
     }
 
+    private static void Between(ref long input, bool fail)
+    {
+        Events.Add("between");
+        input++;
+        if (fail) throw new FormatException("between");
+    }
+
+    private static int LocalCapture(SqliteConnection db, SqliteServices services, int limit, long input, bool fail)
+    {
+        var @event = Sql.Select(
+            field: Sql.Value(checked((int)Read(input, "capture")))
+        );
+        Between(ref input, fail);
+        return QueryExecutionExtensions.First(session: OrmSession.Borrow(db,
+            SqliteProfile.Create(Read(limit, "profile")), services), query: @event);
+    }
+
+    private static Task<long> FilteredLocal(SqliteConnection db, SqliteServices services, int limit, long input)
+    {
+        Query<
+            long> query = Sql.Select(Sql.Two().Add(checked((int)Read(input, "capture")))).Where(Sql.True());
+        Between(ref input, false);
+        return query.SingleAsync(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+    }
+
+    private static void CheckLocalQueries(SqliteConnection db, SqliteServices services, int limit, bool original)
+    {
+        int Call(long input, bool fail) => original ? OriginalLocalCapture(db, services, limit, input, fail) :
+            LocalCapture(db, services, limit, input, fail);
+        long slots = !original && limit == 32766 ? 0 : 1;
+        Events.Clear();
+        long start = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if (Call(13, false) != 13 || string.Join(",", Events) != "capture,between,profile" ||
+            Sql.Param("probe", SqlTypes.Int32).Id.Value - start - 1 != slots)
+            throw new Exception("A named terminal moved the local capture past a mutation or selected the wrong route.");
+        Events.Clear();
+        start = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if ((original ? OriginalFilteredLocal(db, services, limit, 13) : FilteredLocal(db, services, limit, 13))
+            .GetAwaiter().GetResult() != 15 || string.Join(",", Events) != "capture,between,profile" ||
+            Sql.Param("probe", SqlTypes.Int32).Id.Value - start - 1 != slots)
+            throw new Exception("A filtered explicit query local lost its capture or result.");
+        Events.Clear();
+        try { Call(13, true); throw new Exception("Expected an intervening exception."); }
+        catch (FormatException e) when (e.Message == "between") { }
+        if (string.Join(",", Events) != "capture,between") throw new Exception("The terminal evaluated after an intervening exception.");
+        Events.Clear();
+        try { Call(long.MaxValue, false); throw new Exception("Expected capture overflow."); }
+        catch (OverflowException) { }
+        if (string.Join(",", Events) != "capture") throw new Exception("The definition did not throw before later statements.");
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -257,6 +308,8 @@ internal static partial class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            CheckLocalQueries(connection, services, limit, original: true);
+            CheckLocalQueries(connection, services, limit, original: false);
             CheckExpressions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
