@@ -3,33 +3,50 @@ using Korda.Orm.Compiler.Model;
 
 namespace Korda.Orm.Compiler.Lowering;
 
-// Each typed constructor consumes fields from the same site, including text operands
-// nested inside integer projections, arithmetic and predicates.
-internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, SqlTypeDescriptor int32)
+// Scalar functions consume immutable nodes. Typed handles connect their results to projection and predicate builders.
+internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, SqlTypeDescriptor int32, SqlTypeDescriptor text)
 {
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
         if (expression.ConstantValue is T constant) return Sql.Literal(constant, type);
-        if (expression.CaptureOrdinal is not int ordinal || captures[ordinal].Descriptor != type.Descriptor)
-            throw new InvalidOperationException("Projection capture differs from its planned type.");
-        return new(type, SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), captures[ordinal].Descriptor), ParameterValues.Empty);
+        if (expression.CaptureOrdinal is not int ordinal) throw new InvalidOperationException("Missing scalar projection capture.");
+        return new(type, Captured(ordinal, type.Descriptor), ParameterValues.Empty);
     }
 
-    internal Field<string> Text(ScalarExpressionPlan field) => field.CaptureOrdinal.HasValue || field.ConstantValue is not null
-        ? Leaf(field, SqlTypes.Text) : TextFieldRecipes.Construct(field.Binding, TextOperands(field));
-
-    private Field<string>[] TextOperands(ScalarExpressionPlan expression)
+    private ParameterNode Captured(int ordinal, SqlTypeDescriptor expected)
     {
-        var fields = new Field<string>[expression.Binding.ParameterRoles.Length];
+        var descriptor = captures[ordinal].Descriptor;
+        if (descriptor != expected)
+            throw new InvalidOperationException("Scalar operand differs from its planned capture type.");
+        return SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), descriptor);
+    }
+
+    internal Field<string> Text(ScalarExpressionPlan expression) => new(SqlTypes.Text, TextNode(expression), ParameterValues.Empty);
+
+    private SqlNode TextNode(ScalarExpressionPlan expression)
+    {
+        if (expression.ConstantValue is string value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Text), text);
+        if (expression.CaptureOrdinal is { } capture) return Captured(capture, text);
+        return Function(TextFieldRecipes.Function(expression.Binding), TextOperands(expression), text);
+    }
+
+    private ImmutableArray<SqlNode> TextOperands(ScalarExpressionPlan expression)
+    {
+        var nodes = ImmutableArray.CreateBuilder<SqlNode>(expression.Binding.ParameterRoles.Length);
         int child = 0;
-        for (int i = 0; i < fields.Length; i++)
+        for (int i = 0; i < expression.Binding.ParameterRoles.Length; i++)
         {
             var raw = expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i);
-            fields[i] = raw is null ? Text(expression.Operands[child++]) : new(SqlTypes.Text,
-                SqlSemanticBuilder.Parameter(new SlotId(raw.CaptureOrdinal + 1L), captures[raw.CaptureOrdinal].Descriptor),
-                ParameterValues.Empty);
+            nodes.Add(raw is null ? TextNode(expression.Operands[child++]) : Captured(raw.CaptureOrdinal, text));
         }
-        return fields;
+        return nodes.MoveToImmutable();
+    }
+
+    private static FunctionNode Function(FunctionId function, ImmutableArray<SqlNode> nodes, SqlTypeDescriptor result)
+    {
+        var types = nodes.Select(node => SqlSemanticBuilder.RelationalFieldType(node)
+            ?? throw new InvalidOperationException("A scalar function operand has no descriptor."));
+        return SqlSemanticBuilder.ScalarFunction(function, nodes, [.. types], result);
     }
 
     internal Query<T> Query<T>(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, Field<T>> field) => expression.Binding.OperationId switch
@@ -65,22 +82,21 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         };
     }
 
-    // Lower with the runtime's own field constructors. Host-local slots carry only a
-    // descriptor and provenance; no application value or callback is used to render.
-    private Field<int> Parameter(int capture) => new(SqlTypes.Int32,
-        SqlSemanticBuilder.Parameter(new SlotId(capture + 1L), int32), ParameterValues.Empty);
+    private Field<int> Parameter(int capture) => new(SqlTypes.Int32, Captured(capture, int32), ParameterValues.Empty);
 
-    internal Field<int> Int32(ScalarExpressionPlan expression)
+    internal Field<int> Int32(ScalarExpressionPlan expression) => new(SqlTypes.Int32, Int32Node(expression), ParameterValues.Empty);
+
+    private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
-        if (expression.ConstantValue is int value) return Sql.Literal(value, SqlTypes.Int32);
-        if (expression.CaptureOrdinal is { } capture) return Parameter(capture);
-        if (TextFieldRecipes.IsMeasure(expression.Binding)) return TextFieldRecipes.Measure(expression.Binding, TextOperands(expression));
+        if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);
+        if (expression.CaptureOrdinal is { } capture) return Captured(capture, int32);
+        if (TextFieldRecipes.TryMeasure(expression.Binding, out var measure)) return Function(measure, TextOperands(expression), int32);
         if (!IntegerFieldRecipe.TryGet(expression.Binding, out var recipe) || recipe.Arity != expression.Operands.Length)
             throw new InvalidOperationException("Unregistered Int32 field constructor.");
-        Field<int>[] operands = [.. expression.Operands.Select(Int32)];
+        ImmutableArray<SqlNode> operands = [.. expression.Operands.Select(Int32Node)];
         try
         {
-            return recipe.Construct(operands);
+            return Function(recipe.Function, operands, int32);
         }
         catch (Exception error) when (error is KordaOrmException { Code: "KORM-QUERY-002" or "KORM-TYPE-001" } ||
             error is ArgumentException && error.Data["KordaCode"] is "KORM-QUERY-002")
