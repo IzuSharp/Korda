@@ -62,5 +62,15 @@ internal static class ExplicitBindingCases
         if (!blocked.Any(s => s.Site.TerminalSymbolId.Contains(".First``1(", StringComparison.Ordinal) &&
             s.Diagnostic is { Code: "ORMPC002", Severity: ProtocolSeverity.Error }))
             throw new Exception("Missing explicit parameter binding was classified as dynamic.");
+
+        var shadow = straight.WithChangedText(SourceText.From(straight.GetText() +
+            "\nnamespace Korda.Orm { public static class SqlTypes { public static SqlType<int> Int32 => throw new System.Exception(); } }",
+            Encoding.UTF8, SourceHashAlgorithm.Sha256));
+        var lookalike = without.ReplaceSyntaxTree(straight, shadow);
+        var rejected = FluentFrontend.Analyze(lookalike, shadow, shadow.FilePath,
+            Convert.ToHexStringLower(shadow.GetText().GetChecksum().AsSpan()), SqlPrecompilePolicy.Require,
+            [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
+        if (rejected.Any(s => s.Plan?.ExplicitScalar != null))
+            throw new Exception("The application-owned SqlTypes.Int32 property was trusted.");
     }
 }

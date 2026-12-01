@@ -42,8 +42,8 @@ internal static class ExplicitScalarCompiler
         }
         var handleSteps = source.Handles.Select(h => Step(EvaluationStepKind.Value, h)).ToArray();
         int profileStep = Step(EvaluationStepKind.Value, source.Profile);
-        int renderStep = Step(EvaluationStepKind.SchemaBarrier, source.Render, [.. handleSteps, profileStep]);
-        int valuesStep = Step(EvaluationStepKind.Value, source.Values);
+        int renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. handleSteps, profileStep]);
+        int valuesStep = Step(EvaluationStepKind.Value, source.Values, renderStep);
         int bindStep = Step(EvaluationStepKind.Binding, source.Bind, renderStep, valuesStep);
         Step(EvaluationStepKind.TerminalArgument, terminal.Arguments[1].Value, bindStep);
         var input = new ExplicitParameterInput(0, 0, ExplicitInputKind.Scalar, 0, row, descriptor, source.Handles[0],
@@ -53,7 +53,7 @@ internal static class ExplicitScalarCompiler
             [renderStep, valuesStep], bindStep, profileStep, valuesStep, [0], layouts.ToImmutable(), 0, site.SourceSpan,
             site.SiteId, OwnershipProof.SingleUseRegion, false);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, source.Recipes, [], [new(0, 0, null, null)], [],
-            [boundary], [.. steps.Select(step => step.Ordinal)], [], identity.CanonicalName);
+            [boundary], [.. steps.Select(step => step.Ordinal)], [renderStep], identity.CanonicalName);
         return new(site, [], steps.ToImmutable(), [], [input], [boundary], [new([], 0, query.Node, [], templates.ToImmutable())],
             "Args_" + site.SiteId, query.Projection.Shape, identity.CanonicalName, [], profiles, replay, "Entry_" + site.SiteId)
             { ExplicitScalar = source };

@@ -51,8 +51,7 @@ internal static class ExplicitBindingProof
             if (handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
                 variable.Initializer?.Value is not { } initializer || model.GetOperation(initializer, token) is not IInvocationOperation factory ||
                 !Match(factory, "atom.a02.param", out _) || factory.Arguments is not [{ Value.ConstantValue.Value: string },
-                    { Value: IPropertyReferenceOperation type }] || type.Property.Name != "Int32" ||
-                !SymbolEqualityComparer.Default.Equals(type.Property.ContainingType, model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlTypes")) ||
+                    { Value: var type }] || !ScalarExpressionPlanner.KnownDescriptor(model, type, "Int32") ||
                 variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                 handle.Local.RefKind != RefKind.None || HasWrite(block, handle.Local, model, token)) return null;
             recipes.Add(selectMethod!.ReplayRecipeId!);
