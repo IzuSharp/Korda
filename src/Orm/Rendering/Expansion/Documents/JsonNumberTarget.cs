@@ -4,6 +4,8 @@ namespace Korda.Orm;
 
 internal readonly record struct JsonNumberTarget(string Store, string Minimum, string Maximum, int Precision = 20, int Scale = 0)
 {
+    internal const string MaximumSingle = "3.4028234663852886e38";
+
     internal string? WideDecimal => Store.StartsWith("DECIMAL(", StringComparison.Ordinal)
         ? FormattableString.Invariant($"DECIMAL(65,{Scale})") : null;
 
@@ -23,7 +25,7 @@ internal readonly record struct JsonNumberTarget(string Store, string Minimum, s
     internal static JsonNumberTarget? ForMariaDb(SqlTypeDescriptor type)
     {
         if (type == SqlTypes.NullableFloat64.Descriptor) return new("DOUBLE", "-1.7976931348623157e308", "1.7976931348623157e308");
-        if (type == SqlTypes.NullableFloat32.Descriptor) return new("DOUBLE", "-3.4028234663852886e38", "3.4028234663852886e38");
+        if (type == SqlTypes.NullableFloat32.Descriptor) return new("DOUBLE", "-" + MaximumSingle, MaximumSingle);
         if (type == SqlTypes.NullableInt64.Descriptor) return new("SIGNED", "-9223372036854775808", "9223372036854775807");
         if (type == SqlTypes.NullableUInt64.Descriptor) return new("UNSIGNED", "0", "18446744073709551615");
         return type.Id.Value == "decimal" ? FacetedDecimal(type) : NarrowInteger(type);

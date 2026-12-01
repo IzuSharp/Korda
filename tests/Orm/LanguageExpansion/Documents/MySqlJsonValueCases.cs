@@ -94,6 +94,8 @@ internal static class MySqlJsonValueCases
         Narrow(SqlTypes.NullableUInt16, (ushort)7, (ushort)11);
         Narrow(SqlTypes.NullableInt32, 7, 11);
         Narrow(SqlTypes.NullableUInt32, 7u, 11u);
+        EmitBound("single", "float", single);
+        EmitBound("double", "double", wide);
         EmitBound("int64", "int64", value);
         EmitBound("uint64", "uint64", Sql.JsonValue(input, path).Returning(SqlTypes.NullableUInt64));
         var caps = ExpansionCatalog.Describe(profile);

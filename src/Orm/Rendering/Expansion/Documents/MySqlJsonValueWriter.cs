@@ -33,7 +33,7 @@ internal static class MySqlJsonValueWriter
             throw Unsupported("document.mysql.json-value.path-spelling", "This path requires the declared NO_BACKSLASH_ESCAPES mode.");
 
         bool temporal = result is "DATE" or "TIME(6)" or "DATETIME(6)";
-        if ((temporal || bounded.HasValue || result is "SIGNED" or "UNSIGNED") && (node.OnEmpty.DefaultValue is ParameterNode or ColumnNode || node.OnError.DefaultValue is ParameterNode or ColumnNode))
+        if (node.OnEmpty.DefaultValue is ParameterNode or ColumnNode || node.OnError.DefaultValue is ParameterNode or ColumnNode)
         {
             if (SingleTargetJsonPath.Normalize(path.Value, DatabaseFamily.MySql) is not { } singular)
                 throw Unsupported("document.mysql.json-value.path-cardinality", "A typed scalar fallback requires a fixed singular path.");
@@ -77,7 +77,7 @@ internal static class MySqlJsonValueWriter
             else
             {
                 string overflow = node.OnError.Policy == DocumentOnOutcome.Value ? SingleDefault(node.OnError) : "NULL";
-                writer.Write("CASE WHEN ABS(j.v) > 3.4028234663852886e38 THEN " + overflow + " ELSE j.v END");
+                writer.Write("CASE WHEN ABS(j.v) > " + JsonNumberTarget.MaximumSingle + " THEN " + overflow + " ELSE j.v END");
             }
             // FLOAT text metadata loses low binary32 bits. The result reader checks the widened exact value.
             writer.Write(" AS FLOAT) AS DOUBLE) FROM (SELECT ");
@@ -89,7 +89,7 @@ internal static class MySqlJsonValueWriter
         string clauses = pathSql + " RETURNING " + result +
             (onEmpty.Length == 0 ? "" : " " + onEmpty + " ON EMPTY") +
             (onError.Length == 0 ? "" : " " + onError + " ON ERROR");
-        if (result == "DOUBLE") WriteDouble(node.OnError, document, pathSql, clauses, writer);
+        if (result == "DOUBLE") WriteDouble(node.OnError, () => writer.Visit(document, 0), pathSql, clauses, writer);
         else
         {
             // PREPARE otherwise infers a generic document marker that JSON_VALUE rejects.
@@ -101,7 +101,7 @@ internal static class MySqlJsonValueWriter
         if (single || bounded.HasValue || temporal) writer.Write(" AS v LIMIT 1) AS j)");
     }
 
-    private static void WriteDouble(DocumentOutcome outcome, SqlNode document, string path, string clauses, ISqlWriter writer)
+    internal static void WriteDouble(DocumentOutcome outcome, Action writeDocument, string path, string clauses, ISqlWriter writer)
     {
         // MySQL JSON_VALUE returns zero at the upper rounding midpoint, even with ERROR ON ERROR.
         // JSON_TABLE flags the conversion. Preserve the original policy for other inputs, including
@@ -116,7 +116,7 @@ internal static class MySqlJsonValueWriter
         writer.Write("(SELECT CASE WHEN s.sig='' OR s.dot_pos+s.exp10 < -324 THEN IF(s.neg,-0e0,0e0) WHEN " +
             JsonNumberDigits.OverflowsDouble("") + " THEN " + error + " ELSE JSON_VALUE(d.doc, " + clauses +
             ") END FROM (SELECT CAST(");
-        writer.Visit(document, 0);
+        writeDocument();
         writer.Write(" AS JSON) AS doc LIMIT 1) AS d CROSS JOIN JSON_TABLE(d.doc, '$' COLUMNS(v JSON PATH " + path +
             " NULL ON EMPTY NULL ON ERROR, t LONGTEXT PATH " + path + " NULL ON EMPTY NULL ON ERROR, w DOUBLE PATH " + path +
             " NULL ON EMPTY NULL ON ERROR)) AS j");

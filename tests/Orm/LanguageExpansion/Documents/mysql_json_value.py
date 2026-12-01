@@ -142,7 +142,23 @@ def verify(client, directory, env=None):
     cases.extend([("dec5", {"n": 999.995}, "7.50"), ("dec5-bound", {"n": -999.995}, "7.50"),
                   ("dec5", {"n": 12.345}, "12.35"), ("dec28", {"n": "123456789012345678901234.5678"}, "123456789012345678901234.5678")])
 
-    values_by_type = temporal | integers | decimals
+    floating = {"single": ("-1.5", "-7.25"), "double": ("-1.5", "-7.25")}
+    for name, (missing, invalid) in floating.items():
+        cases.extend([
+            (name + "-bound", {}, missing), (name + "-bound", {"n": "invalid"}, invalid),
+            (name + "-bound", {"n": str(upper)}, invalid), (name + "-bound", {"n": None}, "NULL"),
+            (name + "-bound", None, "NULL"), (name + "-bound", {"n": "1e-999999999999999999"}, "0"),
+            (name + "-missing-error", {}, "3966 (22035)"), (name + "-missing-error", {"n": str(upper)}, invalid),
+            (name + "-conversion-error", {}, missing), (name + "-conversion-error", {"n": str(upper)}, "1690 (22003)"),
+            (name + "-conversion-error", {"n": "bad"}, "1690 (22003)")])
+    cases.extend([("double-bound", {"n": str(upper - 1)}, "1.7976931348623157e308"),
+                  ("double-bound", {"n": "5e-324"}, "5e-324"), ("double-bound", {"n": "-1e-999999999999999"}, "-0"),
+                  ("single-bound", {"n": "1e39"}, "-7.25"), ("single-conversion-error", {"n": "1e39"}, "1690 (22003)"),
+                  ("single-bound", {"n": "1.00000011920928955078125"}, "1.0000001192092896"),
+                  ("single-bound", {"n": "1.401298464324817e-45"}, "1.401298464324817e-45"),
+                  ("single-bound", {"n": "-1e-999999999999999"}, "-0")])
+
+    values_by_type = temporal | integers | decimals | floating
 
     def parameters(label):
         name, _, suffix = label.partition("-")
@@ -174,6 +190,7 @@ def verify(client, directory, env=None):
     wire_types += [("date-bound", "date"), ("time-bound", "time(6)"), ("stamp-bound", "datetime(6)")]
     wire_types += [(name + "-bound", "bigint unsigned" if name.startswith("u") else "bigint") for name in integers]
     wire_types += [(name + suffix, spec[-1]) for name, spec in decimals.items() for suffix in ("", "-bound")]
+    wire_types += [(name + "-bound", "double") for name in floating]
     for label, sql_type in wire_types:
         setup, arguments = parameters(label)
         selected = (directory / ("mysql-json-value-" + label + ".sql")).read_text()

@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "0a3cd9dded8d0ab3cc52471a81a9abb5861d05819fe28d53331ef59b0c0da516";
+    internal const string Hash = "7bf71444de955f954814da8a3984b2f7dcac37a1adea5e6ca1f826bb23d13b37";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -14626,6 +14626,14 @@ internal static class ExpansionCatalog
             ["document.json-options"], "mysql.json-value.checked-decimal-facets", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-empty", "mysql.json-value.singular-path.decimal-facets.outer-column-default", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-decimal-facets", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.default-on-empty", "mysql.json-value.singular-path.double.bound-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-double", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.default-on-empty", "mysql.json-value.singular-path.double.outer-column-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-double", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.default-on-empty", "mysql.json-value.singular-path.float.bound-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, ["values.float32.exact"], CommandTransportRequirement.Any),
+        new("document.default-on-empty", "mysql.json-value.singular-path.float.outer-column-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, ["values.float32.exact"], CommandTransportRequirement.Any),
         new("document.default-on-empty", "mysql.json-value.singular-path.int16.bound-default", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-int16", ExpansionPhase.Dialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("document.default-on-empty", "mysql.json-value.singular-path.int16.outer-column-default", SqlCapabilityState.Emulated,
@@ -14716,6 +14724,14 @@ internal static class ExpansionCatalog
             ["document.json-options"], "mysql.json-value.checked-decimal-facets", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.default-on-error", "mysql.json-value.singular-path.decimal-facets.outer-column-default", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-decimal-facets", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.default-on-error", "mysql.json-value.singular-path.double.bound-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-double", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.default-on-error", "mysql.json-value.singular-path.double.outer-column-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-double", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.default-on-error", "mysql.json-value.singular-path.float.bound-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, ["values.float32.exact"], CommandTransportRequirement.Any),
+        new("document.default-on-error", "mysql.json-value.singular-path.float.outer-column-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, ["values.float32.exact"], CommandTransportRequirement.Any),
         new("document.default-on-error", "mysql.json-value.singular-path.int16.bound-default", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-int16", ExpansionPhase.Dialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("document.default-on-error", "mysql.json-value.singular-path.int16.outer-column-default", SqlCapabilityState.Emulated,
@@ -15004,6 +15020,14 @@ internal static class ExpansionCatalog
             ["document.json-options"], "mysql.json-value.checked-decimal-facets", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.json-value", "mysql.json-value.singular-path.decimal-facets.outer-column-default", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-decimal-facets", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-value", "mysql.json-value.singular-path.double.bound-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-double", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-value", "mysql.json-value.singular-path.double.outer-column-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-double", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
+        new("document.json-value", "mysql.json-value.singular-path.float.bound-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, ["values.float32.exact"], CommandTransportRequirement.Any),
+        new("document.json-value", "mysql.json-value.singular-path.float.outer-column-default", SqlCapabilityState.Emulated,
+            ["document.json-options"], "mysql.json-value.checked-float", ExpansionPhase.Dialect, null, ["values.float32.exact"], CommandTransportRequirement.Any),
         new("document.json-value", "mysql.json-value.singular-path.int16.bound-default", SqlCapabilityState.Emulated,
             ["document.json-options"], "mysql.json-value.checked-int16", ExpansionPhase.Dialect, null, ["cast.int16.checked"], CommandTransportRequirement.Any),
         new("document.json-value", "mysql.json-value.singular-path.int16.outer-column-default", SqlCapabilityState.Emulated,
