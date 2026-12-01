@@ -89,6 +89,11 @@ internal static class RowComparisonConsumer
             CheckTableBags(session, original);
             CheckConvertedPages(session, original, hit);
             CheckFrozenPages(session, original, hit);
+            int? firstId = original ? OriginalRows.WindowFirst(session) : CompiledRows.WindowFirst(session);
+            int previousId = original ? OriginalRows.WindowLag(session) : CompiledRows.WindowLag(session);
+            long rowNumber = original ? OriginalRows.WindowRank(session) : CompiledRows.WindowRank(session);
+            if (firstId != 21 || previousId != 21 || rowNumber != 2)
+                throw new Exception($"Window frame, preceding value or named ordering changed: {firstId}, {previousId}, {rowNumber}.");
             if (db is Microsoft.Data.Sqlite.SqliteConnection && hit) CheckExplicitPages(session, original);
             foreach (int key in new[] { 3, 5, 7 })
             {

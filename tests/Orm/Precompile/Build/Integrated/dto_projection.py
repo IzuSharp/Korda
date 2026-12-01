@@ -35,6 +35,13 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    windows = [site for site in sites if "window.definition" in site["bindingIds"]]
+    assert len(windows) == 3 and all("select.from" in site["bindingIds"] for site in windows)
+    assert {operation for site in windows for operation in site["bindingIds"]
+            if operation in ("window.rowNumber", "window.firstValue", "window.lag")} == {"window.rowNumber", "window.firstValue", "window.lag"}
+    framed, = [site for site in windows if "window.firstValue" in site["bindingIds"]]
+    assert "Korda.Orm.WindowFrameStart.And" in framed["replay"]["recipeIds"]
+    sites = [site for site in sites if site not in windows]
     table_rows = [s for s in sites if {"select.from", "row.compare"} <= set(s["bindingIds"])]
     assert len(table_rows) == 2 and sum("model.n01.tableasfield.read-table" in s["bindingIds"] for s in table_rows) == 1
     sites = [s for s in sites if s not in table_rows]

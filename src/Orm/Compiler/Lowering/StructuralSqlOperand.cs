@@ -50,10 +50,14 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (input.ConstantValue is { HasValue: true } constant)
         {
             if (constant.Value is null) return null;
-            if (type.SpecialType is SpecialType.System_String or SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_Boolean)
+            if (type.SpecialType is SpecialType.System_String or SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_Boolean or SpecialType.System_Double or SpecialType.System_Single or SpecialType.System_Decimal)
                 return constant.Value;
             if (constant.Value is int flag && type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Contracts")
             {
+                if (type.Name == nameof(WindowExclusion)) return (WindowExclusion)flag;
+                if (type.Name == nameof(WindowFrameUnit)) return (WindowFrameUnit)flag;
+                if (type.Name == nameof(WindowValueOrigin)) return (WindowValueOrigin)flag;
+                if (type.Name == nameof(NullTreatment)) return (NullTreatment)flag;
                 if (type.Name == nameof(JoinKind) && Enum.IsDefined((JoinKind)flag)) return (JoinKind)flag;
                 if (type.Name == nameof(SampleMethod) && Enum.IsDefined((SampleMethod)flag)) return (SampleMethod)flag;
                 if (type.Name == nameof(SampleSizeType) && Enum.IsDefined((SampleSizeType)flag)) return (SampleSizeType)flag;
@@ -92,6 +96,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadWindow(input, out var window)) return window;
         if (TryReadControl(input, out var control)) return control;
         if (TryInspect(input, out var inspected)) return inspected;
         if (input is IInvocationOperation operationCall && TryReadRelational(operationCall, out var relational))
@@ -117,6 +122,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 var frozen = Read(source, actual);
                 return frozen switch
                 {
+                    ImmutableArray<NamedWindow> windows => Array.AsReadOnly(windows.ToArray()),
                     ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
                     ImmutableArray<SqlViewField> fields => Array.AsReadOnly(fields.ToArray()),
                     ImmutableArray<SqlKeyColumn> columns => Array.AsReadOnly(columns.ToArray()),
@@ -227,6 +233,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         return element.ToDisplayString() switch
         {
             "string" => Materialize<string>(),
+            "Korda.Orm.NamedWindow" => Materialize<NamedWindow>(),
             "Korda.Orm.JoinColumnPair" => Materialize<JoinColumnPair>(),
             "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),

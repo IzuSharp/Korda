@@ -13,6 +13,15 @@ internal sealed partial class StructuralSqlOperand
     {
         Field<int> f => Select(f, second),
         Field<short> f => Select(f, second),
+        Field<short?> f => Select(f, second),
+        Field<int?> f => Select(f, second),
+        Field<long?> f => Select(f, second),
+        Field<float> f => Select(f, second),
+        Field<float?> f => Select(f, second),
+        Field<double> f => Select(f, second),
+        Field<double?> f => Select(f, second),
+        Field<decimal> f => Select(f, second),
+        Field<decimal?> f => Select(f, second),
         Field<long> f => Select(f, second),
         Field<bool> f => Select(f, second),
         Field<string> f => Select(f, second),
@@ -51,29 +60,32 @@ internal sealed partial class StructuralSqlOperand
                 _ => throw new Unproved(call, "ORMPC004", "The physical column has no closed DDL field recipe.")
             };
         }
-        if (method.ContainingType.Name == nameof(Sql) && method.Name == nameof(Sql.Literal) &&
-            matcher.Match(method).Binding is { OperationId: "atom.a02.literal", ReplayRecipeId: "Korda.Orm.Sql.Literal" } nullable &&
-            call.Arguments is [{ Parameter.Type: INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T,
-                TypeArguments: [{ SpecialType: SpecialType.System_Boolean }] } booleanType } argument])
-        {
-            var value = Read(argument.Value, booleanType);
-            if (value is null or bool)
-            {
-                recipes.Add(nullable.ReplayRecipeId);
-                return Sql.Literal((bool?)value);
-            }
-        }
         if (method.ContainingType.Name != nameof(Sql) || method.Name != nameof(Sql.Literal) ||
             matcher.Match(method).Binding is not { OperationId: "atom.a02.literal", ReplayRecipeId: "Korda.Orm.Sql.Literal" } binding ||
             call.Arguments is not [{ Value: { } input, Parameter: { } parameter }])
             return null;
-        IField? field = (parameter.Type.SpecialType, Read(input, parameter.Type)) switch
+        var argumentValue = Read(input, parameter.Type);
+        IField? field = parameter.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T,
+            TypeArguments: [var underlying] } ? underlying.SpecialType switch
+        {
+            SpecialType.System_Boolean => Sql.Literal((bool?)argumentValue),
+            SpecialType.System_Int16 => Sql.Literal((short?)argumentValue),
+            SpecialType.System_Int32 => Sql.Literal((int?)argumentValue),
+            SpecialType.System_Int64 => Sql.Literal((long?)argumentValue),
+            SpecialType.System_Single => Sql.Literal((float?)argumentValue),
+            SpecialType.System_Double => Sql.Literal((double?)argumentValue),
+            SpecialType.System_Decimal => Sql.Literal((decimal?)argumentValue),
+            _ => null
+        } : (parameter.Type.SpecialType, argumentValue) switch
         {
             (SpecialType.System_Int16, short n) => Sql.Literal(n),
             (SpecialType.System_Int32, int n) => Sql.Literal(n),
             (SpecialType.System_Int64, long n) => Sql.Literal(n),
+            (SpecialType.System_Single, float n) => Sql.Literal(n),
+            (SpecialType.System_Double, double n) => Sql.Literal(n),
+            (SpecialType.System_Decimal, decimal n) => Sql.Literal(n),
             (SpecialType.System_Boolean, bool flag) => Sql.Literal(flag),
-            (SpecialType.System_String, string value) => Sql.Literal(value),
+            (SpecialType.System_String, string value) => method.IsGenericMethod ? Sql.Literal<string>(value) : Sql.Literal(value),
             _ => null
         };
         if (field is not null) recipes.Add(binding.ReplayRecipeId);

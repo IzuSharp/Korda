@@ -118,6 +118,31 @@ internal static class CompiledRows
     internal static ScalarList IdentifierBag(Func<int> number, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
         Sql.AsMultiset(alias: Sql.Name("bag name").QuotedName(), query: Sql.Select(Sql.Value(number()))).As("Items"))).Single(open());
 
+    internal static int? WindowFirst(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.FirstValue(data.Column("id", SqlTypes.Int32)).Over(Sql.Window()
+            .OrderBy(data.Column("id", SqlTypes.Int32).Asc())
+            .RowsBetween(WindowBound.UnboundedPreceding).And(WindowBound.CurrentRow))).From(data)
+            .OrderBy(data.Column("id", SqlTypes.Int32).Desc()).First(session);
+    }
+
+    internal static int WindowLag(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.Lag(data.Column("id", SqlTypes.Int32), Sql.One(), Sql.Literal(-7))
+            .Over(Sql.Window().OrderBy(data.Column("id", SqlTypes.Int32).Asc()))).From(data)
+            .OrderBy(data.Column("id", SqlTypes.Int32).Desc()).First(session);
+    }
+
+    internal static long WindowRank(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.RowNumber().Over(Sql.Name("seq"))).From(data)
+            .Window(Sql.Window().OrderBy(data.Column("id", SqlTypes.Int32).Asc()).As("seq"))
+            .OrderBy(data.Column("id", SqlTypes.Int32).Desc()).First(session);
+    }
+
     internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>
         Korda.Orm.Compilation.CompiledSqlReplay.Limit(Sql.Select(Sql.One()), in count).FirstOrDefault(open());
 

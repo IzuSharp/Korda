@@ -10,10 +10,17 @@ internal static class StructuralQueryCompiler
 {
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher)
     {
+        if (binding.ResultRuleId == "window.closed") return true;
+        if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&
+            Unwrap(projection.Value) is IInvocationOperation window &&
+            (matcher.Match(window.TargetMethod).Binding?.ResultRuleId == "window.closed" ||
+             matcher.Match(window.TargetMethod).Binding?.OperationId == "atom.a02.literal" &&
+             window.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.closed")))
+            return true;
         if (binding.ResultRuleId is "relation.closed-join" or "query.closed-filter" or "relation.closed-source") return true;
-        if (binding.OperationId == "query.order" && source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
-            is IInvocationOperation before && matcher.Match(before.TargetMethod).Binding is { } prior)
-            return IsStructural(before, prior, matcher);
+        if (binding.OperationId is "query.order" or "select.from" && source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
+            is IInvocationOperation before && matcher.Match(before.TargetMethod).Binding is { } prior && IsStructural(before, prior, matcher))
+            return true;
         return binding.OperationId == "select.from" && source.Arguments.Any(arg =>
             arg.Parameter?.Ordinal == 1 && Unwrap(arg.Value) switch
             {
