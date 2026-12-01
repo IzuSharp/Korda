@@ -10,13 +10,13 @@ namespace Korda.Orm.Compiler.Lowering;
 internal static class TemplateCompiler
 {
     internal static CompiledSitePlan CompileScalar(SemanticModel model, QuerySite site, IInvocationOperation terminal,
-        MethodBinding endpoint, ScalarExpressionPlan expression, MethodBinding projection, ScalarExpressionPlanner planner,
+        MethodBinding endpoint, ITypeSymbol rowType, ScalarExpressionPlan expression, MethodBinding projection, ScalarExpressionPlanner planner,
         ImmutableArray<ProfileCandidate> profiles, CancellationToken token)
     {
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
-        var (root, shape) = site.ResultSymbol.SpecialType == SpecialType.System_Int64
+        var (root, shape) = rowType.SpecialType == SpecialType.System_Int64
             ? Render(Sql.Select(WideField(expression, planner.Int32Descriptor)))
             : Render(Sql.Select(IntField(expression, planner.Int32Descriptor)));
         var steps = planner.Steps;
@@ -26,7 +26,7 @@ internal static class TemplateCompiler
         var operation = RuntimeValuePlanner.Describe(terminal, endpoint, model, token);
         var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.TerminalInternalBind, operation, terminal.Syntax.Span,
             inputs, bind, null, -1, [], layouts.ToImmutable(), 0, site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
-        var identity = ClrIdentityBuilder.FromSymbol(site.ResultSymbol, model.Compilation);
+        var identity = ClrIdentityBuilder.FromSymbol(rowType, model.Compilation);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. expression.ReplayRecipes(), projection.ReplayRecipeId!],
             [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. inputs, bind], [],
             identity.CanonicalName);
