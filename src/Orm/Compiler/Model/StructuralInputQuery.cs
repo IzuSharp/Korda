@@ -19,7 +19,7 @@ internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argum
         _ when Argument.Parameter!.Type is IArrayTypeSymbol array => array.ElementType,
         _ when Argument.Parameter!.Type is INamedTypeSymbol { TypeArguments: [var item] } => item,
         _ => throw new InvalidOperationException("A finite array input requires one element type.")
-    });
+    };
 }
 
 internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocationOperation Call, MethodBinding Method,
