@@ -45,6 +45,7 @@ internal static class ExplicitScalarCompiler
             case nameof(SqlTypes.Int32): Render(SqlTypes.Int32); break;
             case nameof(SqlTypes.Int64): Render(SqlTypes.Int64); break;
             case nameof(SqlTypes.Text): Render(SqlTypes.Text); break;
+            case nameof(SqlTypes.NullableBoolean): Render(SqlTypes.NullableBoolean); break;
             case nameof(SqlTypes.Boolean): Render(SqlTypes.Boolean); break;
             case nameof(SqlTypes.Decimal): Render(SqlTypes.Decimal); break;
             case nameof(SqlTypes.Float64): Render(SqlTypes.Float64); break;

@@ -577,6 +577,73 @@ internal static partial class Program
             throw new Exception("BigInteger compiled values or replay differ at parameter limit " + limit);
     }
 
+    private static bool? BooleanRow(int operation, bool? left, bool? right, SqliteConnection db, SqliteServices services, int limit) =>
+        operation switch
+        {
+            0 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).And(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            1 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).AndNot(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            2 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).Or(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            3 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).OrNot(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            4 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).Xor(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            5 => Sql.Select(Sql.Field(Sql.Condition(Read(left, "left")).XorNot(Sql.Value(Read(right, "right")))))
+                .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services)),
+            _ => throw new ArgumentOutOfRangeException(nameof(operation))
+        };
+
+    private static void CheckBooleanRows(SqliteConnection db, SqliteServices services, int limit)
+    {
+        bool?[] truth = [false, true, null];
+        foreach (bool? left in truth)
+        foreach (bool? right in truth)
+        {
+            bool?[] expected = [left & right, left & !right, left | right, left | !right, left ^ right, left ^ !right];
+            for (int operation = 0; operation < expected.Length; operation++)
+            {
+                Events.Clear();
+                long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                bool? result = BooleanRow(operation, left, right, db, services, limit);
+                long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+                if (result != expected[operation] || string.Join(",", Events) != "left,right" || slots != (limit == 32766 ? 0 : 2))
+                    throw new Exception($"Wrong Boolean result, input order or frozen slot count for {operation}({left},{right}) on {limit}.");
+            }
+        }
+    }
+
+    private static void CheckConditionFold(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        bool? empty = Sql.Select(Sql.Field(Sql.And())).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? unknown = Sql.Select(Sql.Field(Sql.Xor(Sql.Condition(Read((bool?)true, "first")), Sql.Unknown(),
+            Sql.Condition(Read((bool?)false, "last"))))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        bool? folded = Sql.Select(Sql.Field(Sql.Condition(ConditionOperator.Or, Sql.NoCondition(),
+            Sql.Condition(Read((bool?)null, "null")), Sql.Condition(Read((bool?)true, "true")))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (empty != true || unknown.HasValue || folded != true || slots != (limit == 32766 ? 0 : 4) ||
+            string.Join(",", Events) != "first,last,null,true")
+            throw new Exception("Condition fold changed SQL truth, element order or capture ownership.");
+        Events.Clear();
+        try
+        {
+            _ = Sql.Select(Sql.Field(Sql.Or(Sql.Condition(Read((bool?)true, "start")), Sql.Condition(FailFoldElement()),
+                Sql.Condition(Read((bool?)false, "unreached"))))).First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+            throw new Exception("The second fold element should throw.");
+        }
+        catch (ArithmeticException) when (string.Join(",", Events) == "start,failure") { }
+
+        static bool? FailFoldElement()
+        {
+            Events.Add("failure");
+            throw new ArithmeticException();
+        }
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -602,6 +669,8 @@ internal static partial class Program
             CheckExpressions(connection, services, limit);
             CheckSmallIntegers(connection, services, limit);
             CheckBigIntegers(connection, services, limit);
+            CheckBooleanRows(connection, services, limit);
+            CheckConditionFold(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
             CheckAsync(connection, services, limit, original: true);

@@ -3,6 +3,8 @@ using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Analysis;
@@ -46,10 +48,17 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         string? id = binding.OperationId;
-        if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
+        if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or "atom.a04.noCondition" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
-        if (id is "select.projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
-            return Composite(call, binding, null, id is "select.projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id is "atom.a04.isTrue" or "atom.a04.isFalse" &&
+            (call.TargetMethod.TypeArguments is not [var operand] || ScalarValueType.Find(operand)?.Descriptor.Id.Value
+                is not ("boolean" or "int16" or "int32" or "int64" or "float64" or "decimal" or "text")))
+            return Reject(call, "ORMPC012", "This truth test requires a proved Boolean, numeric or text operand.");
+        if (BooleanRecipe.IsFold(binding)) return Fold(call, binding, parentGroup);
+        if (BooleanRecipe.Arity(id) is int arity)
+            return Composite(call, binding, null, arity, false, parentGroup);
+        if (id is "select.projection" or "select.where")
+            return Composite(call, binding, null, id == "select.projection" ? 1 : 2, false, parentGroup);
         if (id is "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge")
         {
             if (field is null || call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_Int32 }])
@@ -80,6 +89,50 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         if (IntegerFieldRecipe.TryGet(binding, out var recipe))
             return Composite(call, binding, field, recipe.Arity, allowRawRight: false, parentGroup);
         return Reject(call, "ORMPC012", "This scalar operation has no typed lowering recipe.");
+    }
+
+    private ScalarExpressionPlan? Fold(IInvocationOperation call, MethodBinding binding, int? parentGroup)
+    {
+        var list = call.Arguments.Single(a => a.Parameter!.IsParams);
+        if (list.ArgumentKind != ArgumentKind.ParamArray ||
+            list.Value is not IArrayCreationOperation { IsImplicit: true, Initializer: { } initializer } ||
+            list.Parameter!.Type is not IArrayTypeSymbol array)
+            return Reject(list.Value, "ORMPC004", "A condition fold requires a statically known sequence of conditions.");
+
+        ConditionOperator? connective = null;
+        var structural = call.Arguments.SingleOrDefault(a => !a.Parameter!.IsParams);
+        if (structural is not null)
+        {
+            if (structural.Value.ConstantValue is not { HasValue: true, Value: int value })
+                return Reject(structural.Value, "ORMPC004", "A condition fold requires a constant connective.");
+            if (!Enum.IsDefined((ConditionOperator)value))
+                return Reject(structural.Value, "ORMPC008", "The declared condition connective is invalid.");
+            connective = (ConditionOperator)value;
+        }
+
+        int id = nextGroup++;
+        var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+        var children = ImmutableArray.CreateBuilder<ScalarExpressionPlan>();
+        var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+        if (structural is not null)
+            inputs.Add(Input(structural, operation, 0, EvaluationInputKind.Barrier, [], null));
+        foreach (var element in initializer.ElementValues)
+        {
+            if (element.Syntax is not ExpressionSyntax syntax)
+                return Reject(element, "ORMPC004", "A condition fold element requires a bound source expression.");
+            int start = Steps.Count, group = nextGroup;
+            var child = Build(element, id);
+            if (child is null) return null;
+            bool nested = nextGroup != group;
+            int step = Steps.Count;
+            Steps.Add(new(step, EvaluationStepKind.Value, syntax.Span, [.. Enumerable.Range(start, step - start)], array.ElementType));
+            inputs.Add(new(inputs.Count, step, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier,
+                array.ElementType, element, syntax.Span, model.GetConversion(syntax, token), list.Parameter.Ordinal,
+                children.Count, nested ? group : null, null));
+            children.Add(child);
+        }
+        FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        return new(binding, call, connective, null, children.ToImmutable(), []);
     }
 
     private ScalarExpressionPlan? Leaf(IInvocationOperation call, MethodBinding binding, int? parentGroup, ScalarValueType type)
@@ -129,7 +182,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             var parameter = argument.Parameter!;
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
-                ((signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
+                (binding.OperationId == "atom.a04.condition" && ScalarValueType.Find(parameter.Type)?.Member == nameof(SqlTypes.NullableBoolean) ||
+                 (signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
                  allowRawRight && parameter.Ordinal == 1 && parameter.Type.SpecialType == SpecialType.System_Int32))
             {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));

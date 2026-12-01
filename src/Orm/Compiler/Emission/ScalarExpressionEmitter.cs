@@ -27,12 +27,11 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply" or
-        "select.where" or "select.projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
-        "atom.a04.and" or "atom.a04.or" or "atom.a04.not" or
+        "select.where" or "select.projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
         "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge") ||
         IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
 
@@ -160,12 +159,33 @@ internal sealed class ScalarExpressionEmitter
         var sources = new SortedDictionary<int, string>();
         var parameters = new List<string>();
         var replayOperands = new List<string>();
+        bool fold = BooleanRecipe.IsFold(node.Binding);
         int child = 0;
         for (int i = 0; i < method.Parameters.Length; i++)
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (ScalarValueType.Find(parameter.Type) is { } scalar)
+            if (fold && parameter.IsParams)
+            {
+                var elements = new List<string>();
+                foreach (var nested in children)
+                {
+                    string element = name + child++;
+                    parameters.Add(nested.Type + " " + element);
+                    foreach (int slot in nested.Ordinals) sources.Add(slot, element + ".C" + slot);
+                    elements.Add(nested.Replay);
+                }
+                replayOperands.Add("new " + Orm + "Condition[] { " + string.Join(", ", elements) + " }");
+            }
+            else if (fold && node.ConstantValue is ConditionOperator connective)
+            {
+                if (call.Arguments.Single(a => !a.Parameter!.IsParams).Value.ConstantValue.Value is not int value ||
+                    value != (int)connective || !Enum.IsDefined(connective))
+                    throw RewriteVerifier.Invalid("The condition fold connective changed.");
+                parameters.Add(Orm + "ConditionOperator " + name);
+                replayOperands.Add(Orm + "ConditionOperator." + connective);
+            }
+            else if (ScalarValueType.Find(parameter.Type) is { } scalar)
             {
                 parameters.Add(scalar.Keyword + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
@@ -202,7 +222,7 @@ internal sealed class ScalarExpressionEmitter
                 ScalarLiteralConstant.Read(call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value, site.Site.MaxSqlBytes, out _) is { HasValue: true } constant &&
                 Equals(constant.Value, node.ConstantValue) =>
                 ReplayLiteral(constant.Value, ScalarValueType.Find(method.Parameters[0].Type)!),
-            "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
+            "atom.a04.noCondition" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown"
                 when recipe == "Korda.Orm.Sql." + method.Name => Orm + "Sql." + method.Name + "()",
             _ when replayOperands.Count > 0 && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
                 "global::" + recipe + "(" + string.Join(", ", replayOperands) + ")",
