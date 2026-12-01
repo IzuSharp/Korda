@@ -5,9 +5,25 @@ using Microsoft.CodeAnalysis.CSharp;
 
 internal static partial class ArrayQueryCases
 {
-    internal static void VerifySetAggregates(CSharpCompilation compilation, ImmutableArray<ProfileCandidate> profiles) =>
+    internal static void VerifySetAggregates(CSharpCompilation compilation, ImmutableArray<ProfileCandidate> profiles)
+    {
         VerifyCases(compilation, profiles, SetAggregateExamples(), ["aggregate.row-count", "aggregate.stored-value",
             "aggregate.boolean-value", "aggregate.text-value"], "SetAggregates");
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        VerifyCases(compilation, profiles,
+        [
+            Case(() => Sql.Select(Sql.Count(Sql.Count(table).GetCountTable())).From(table)),
+            Case(() => Sql.Select(Sql.Count(table.Asterisk())).From(table)),
+            Case(() => Sql.Select(Sql.Count(table)).From(table)),
+            Case(() => Sql.Select(Sql.CountDistinct(table.Asterisk())).From(table)),
+            Case(() => Sql.Select(Sql.CountDistinct(table)).From(table)),
+            Case(() => Sql.Select(Sql.CountLarge(table.Asterisk())).From(table)),
+            Case(() => Sql.Select(Sql.CountLarge(table)).From(table)),
+            Case(() => Sql.Select(Sql.CountLargeDistinct(table.Asterisk())).From(table)),
+            Case(() => Sql.Select(Sql.CountLargeDistinct(table)).From(table)),
+            Case(() => Sql.Select(Sql.Count(Sql.Asterisk())).From(table))
+        ], ["aggregate.table-count"], "TableCounts", declarations: "var table = Table.Define(Sql.Name(\"orm_aggregate_set\"));");
+    }
 
     private static IEnumerable<ArrayCase> SetAggregateExamples() =>
     [

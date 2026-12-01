@@ -7,6 +7,20 @@ internal static class StructuralSetAggregate
     internal static StructuralSqlOperand.Unproved Unknown(IOperation at) =>
         new(at, "ORMPC004", "The aggregate requires closed SQL operands with their original result and input types.");
 
+    internal static object Count(string name, object? input, IOperation at) => (name, input) switch
+    {
+        (nameof(Sql.Count), Asterisk operand) => Sql.Count(operand),
+        (nameof(Sql.Count), Table operand) => Sql.Count(operand),
+        (nameof(Sql.CountDistinct), Asterisk operand) => Sql.CountDistinct(operand),
+        (nameof(Sql.CountDistinct), Table operand) => Sql.CountDistinct(operand),
+        (nameof(Sql.CountLarge), Asterisk operand) => Sql.CountLarge(operand),
+        (nameof(Sql.CountLarge), Table operand) => Sql.CountLarge(operand),
+        (nameof(Sql.CountLargeDistinct), Asterisk operand) => Sql.CountLargeDistinct(operand),
+        (nameof(Sql.CountLargeDistinct), Table operand) => Sql.CountLargeDistinct(operand),
+        (nameof(AggregateModel.GetCountTable), Field<long> count) => count.GetCountTable(),
+        _ => throw Unknown(at)
+    };
+
     internal static object Boolean(string name, object? input, IOperation at) => (name, input) switch
     {
         (nameof(Sql.BoolAnd), Field<bool> operand) => Sql.BoolAnd(operand),
