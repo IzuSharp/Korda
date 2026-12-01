@@ -12,6 +12,7 @@ internal sealed partial class ScalarCodecs
 
     private ProviderCodecCatalog RegisterAll()
     {
+        RegisterIntegerValues();
         Identity<short>("int16", NpgsqlDbType.Smallint, "int2", "cast.int16.checked");
         Identity<int>("int32", NpgsqlDbType.Integer, "int4", "cast.int32.checked");
         Identity<long>("int64", NpgsqlDbType.Bigint, "int8");

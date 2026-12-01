@@ -47,6 +47,22 @@ internal static class SchemaCommands
             command: Sql.Update(Tables.Archive.Table))).ReturningResult(Tables.Archive.Id)
             .Single(OrmSession.Borrow(db, SqliteProfile.Create(Mark(events, "profile", limit)), services));
 
+    private static Row<string, long> ReturningPair(SqliteConnection db, SqliteServices services, int limit, long value, List<string> events) =>
+        DmlOperations.ReturningResult(f2: Tables.Archive.Id, command: Sql.Update(Tables.Archive.Table)
+            .Set(Tables.Archive.Id, Mark(events, "value", value)).AllRows(), f1: Tables.Archive.Tag)
+            .Single(OrmSession.Borrow(db, SqliteProfile.Create(Mark(events, "profile", limit)), services));
+
+    private static (string, long) ReturningWide(SqliteConnection db, SqliteServices services, int limit)
+    {
+        var row = Sql.InsertInto(Tables.Archive.Table).DefaultValues().ReturningResult(
+            Tables.Archive.Tag, Tables.Archive.Id, Tables.Archive.Tag, Tables.Archive.Id, Tables.Archive.Tag, Tables.Archive.Id,
+            Tables.Archive.Tag, Tables.Archive.Id, Tables.Archive.Tag, Tables.Archive.Id, Tables.Archive.Tag, Tables.Archive.Id,
+            Tables.Archive.Tag, Tables.Archive.Id, Tables.Archive.Tag, Tables.Archive.Id, Tables.Archive.Tag, Tables.Archive.Id,
+            Tables.Archive.Tag, Tables.Archive.Id, Tables.Archive.Tag, Tables.Archive.Id)
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        return (row.Value1, row.Value22);
+    }
+
     internal static void Verify(SqliteConnection db)
     {
         long Count(string predicate)
@@ -109,11 +125,19 @@ internal static class SchemaCommands
             long replaySlots = Sql.Param("probe", SqlTypes.Int64).Id.Value - prior - 1;
             if (updated != 21 || Count("WHERE Id = 21") != 1 || !events.SequenceEqual(["value", "profile"]) || replaySlots != (limit == 32766 ? 0 : 1))
                 throw new Exception($"UPDATE RETURNING changed the row, capture sequence or route: {updated}, {replaySlots}.");
+            events.Clear();
+            prior = Sql.Param("probe", SqlTypes.Int64).Id.Value;
+            if (ReturningPair(db, services, limit, 23, events) != new Row<string, long>("coded", 23L) ||
+                !events.SequenceEqual(["value", "profile"]) || Count("WHERE Id = 23") != 1 ||
+                Sql.Param("probe", SqlTypes.Int64).Id.Value - prior - 1 != (limit == 32766 ? 0 : 1))
+                throw new Exception("Two-column RETURNING lost its field order, route, typed capture or stored row.");
             try { _ = ReturningDelete(db, services, limit, canceled); throw new Exception("Expected pre-return cancellation."); }
             catch (OperationCanceledException error) when (error.CancellationToken == canceled) { }
-            if (Count("") != 1 || ReturningDelete(db, services, limit, default).GetAwaiter().GetResult() != 21 ||
+            if (Count("") != 1 || ReturningDelete(db, services, limit, default).GetAwaiter().GetResult() != 23 ||
                 ReturningDelete(db, services, limit, default).GetAwaiter().GetResult() != 0 || Count("") != 0)
                 throw new Exception("DELETE RETURNING changed cancellation, empty-result cardinality or database state.");
+            if (ReturningWide(db, services, limit) != ("coded", 19L) || Delete(db, services, limit).GetAwaiter().GetResult() != 1)
+                throw new Exception("The 22-column RETURNING row lost its first or final field.");
         }
     }
 }
