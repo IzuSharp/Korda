@@ -289,6 +289,8 @@ internal static class Program
         catch (OperationCanceledException) { }
         if (Table.Define(Sql.Name("cancel_after")).Id.Value != beforeCancel + 1)
             throw new Exception("A canceled terminal reserved renderer identities.");
+        setup.CommandText = "DROP TABLE join_right; DROP TABLE join_left";
+        setup.ExecuteNonQuery();
     }
 
     private static void CheckDdl(SqliteConnection db, OrmSession session)
