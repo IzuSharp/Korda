@@ -175,6 +175,15 @@ internal sealed class ScalarExpressionEmitter
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
             }
+            else if (node.ConstantValue is ComparisonKind comparator && node.Binding.OperationId == "row.compare" &&
+                node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant)
+            {
+                if (call.Arguments.Single(a => a.Parameter?.Ordinal == i).Value.ConstantValue.Value is not int value ||
+                    value != (int)comparator || !Enum.IsDefined(comparator))
+                    throw RewriteVerifier.Invalid("The row comparison token differs from its bound constant.");
+                parameters.Add(Orm + "ComparisonKind " + name);
+                replayOperands.Add(Orm + "ComparisonKind." + comparator);
+            }
             else if (child < children.Length)
             {
                 var nested = children[child++];

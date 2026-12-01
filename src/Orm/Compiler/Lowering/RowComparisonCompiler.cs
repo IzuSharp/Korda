@@ -15,6 +15,11 @@ internal static class FixedRowComparison
                 p.Type is INamedTypeSymbol { MetadataName: "Field`1", ContainingNamespace.Name: "Orm" });
         if (method.Parameters[0].Type is not INamedTypeSymbol { Name: "RowExpression" } row ||
             row.Arity != method.Arity) return false;
+        if (binding.OperationId == "row.compare" && method.Name == nameof(ExtendedRowOperations.Compare))
+            return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters.Length >= 3 &&
+                method.Parameters[1].Type is INamedTypeSymbol { Name: nameof(ComparisonKind), TypeKind: TypeKind.Enum } &&
+                (method.Parameters.Length == 3 && SymbolEqualityComparer.Default.Equals(row, method.Parameters[2].Type) ||
+                 FieldArguments(method));
         if (binding.OperationId == "row.compare" && FieldArguments(method))
             return method.ContainingType.Name == nameof(ExtendedRowOperations) &&
                 method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge" or "IsDistinctFrom" or "IsNotDistinctFrom";
@@ -41,10 +46,11 @@ internal static class FixedRowComparison
 
     internal static bool FieldArguments(IMethodSymbol method)
     {
-        if (method.Parameters.Length != method.Arity + 1) return false;
+        int start = method.Name == nameof(ExtendedRowOperations.Compare) ? 2 : 1;
+        if (method.Parameters.Length != method.Arity + start) return false;
         for (int i = 0; i < method.Arity; i++)
         {
-            if (method.Parameters[i + 1].Type is not INamedTypeSymbol
+            if (method.Parameters[i + start].Type is not INamedTypeSymbol
                 { MetadataName: "Field`1", TypeArguments: [var carrier], ContainingNamespace.Name: "Orm" } ||
                 !SymbolEqualityComparer.Default.Equals(carrier, method.TypeArguments[i])) return false;
         }
@@ -75,7 +81,7 @@ internal sealed partial class ScalarFieldCompiler
             if (expression.Binding.OperationId == "row.range")
                 return ExtendedRowOperations.RowRange(left, empty, right, empty, Row(operands[2]), empty,
                     name is "BetweenSymmetric" or "NotBetweenSymmetric", name is "NotBetween" or "NotBetweenSymmetric");
-            var kind = name switch
+            var kind = expression.ConstantValue is ComparisonKind token ? token : name switch
             {
                 "Eq" => ComparisonKind.Eq, "Ne" => ComparisonKind.Ne,
                 "Lt" => ComparisonKind.Lt, "Le" => ComparisonKind.Le,

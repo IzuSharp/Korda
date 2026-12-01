@@ -137,9 +137,20 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
         var children = new ScalarExpressionPlan?[arity];
+        ComparisonKind? rowComparator = null;
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
+            if (binding.OperationId == "row.compare" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
+            {
+                if (argument.Value.ConstantValue is not { HasValue: true, Value: int value })
+                    return Reject(argument.Value, "ORMPC004", "A row comparator requires a C# constant.");
+                rowComparator = (ComparisonKind)value;
+                if (!Enum.IsDefined(rowComparator.Value))
+                    return Reject(argument.Value, "ORMPC008", SqlSemanticBuilder.UnsupportedType("Row.Compare").Message);
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
                 ((signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
@@ -162,7 +173,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 [.. Enumerable.Range(start, Steps.Count - start)], nested ? group : null));
         }
         var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup);
-        return new(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures);
+        return new(binding, call, rowComparator, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures);
     }
 
     internal void CaptureColumnComparison(SchemaComparison comparison)

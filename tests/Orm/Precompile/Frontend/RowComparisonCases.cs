@@ -26,7 +26,9 @@ internal static class RowComparisonCases
                 $"f{i}: Sql.Value({Value(side, i, mixed)})"));
             string Row(string side, bool mixed = true) => $"Sql.Row({Fields(side, mixed)})";
             string[] fieldComparisons = ["Eq", "Ne", "Gt", "Ge", "Lt", "Le", "IsDistinctFrom", "IsNotDistinctFrom"];
-            string[] operations = [.. comparisons, .. fieldComparisons.Select(op => "WithFields" + op), .. Enumerable.Range(1, degree).Select(i => $"Field{i}")];
+            string[] operations = [.. comparisons, .. fieldComparisons.Select(op => "WithFields" + op),
+                .. fieldComparisons.Select(op => "TokenRow" + op), .. fieldComparisons.Select(op => "TokenFields" + op),
+                .. Enumerable.Range(1, degree).Select(i => $"Field{i}")];
             foreach (var op in operations)
             {
                 string condition = op switch
@@ -34,6 +36,10 @@ internal static class RowComparisonCases
                     "IsNull" or "IsNotNull" or "In" or "NotIn" => $"{Row("a")}.{op}()",
                     "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" =>
                         $"{Row("a")}.{op}(upper: {Row("b")}, lower: {Row("a")})",
+                    _ when op.StartsWith("TokenRow", StringComparison.Ordinal) =>
+                        $"ExtendedRowOperations.Compare(right: {Row("b")}, comparison: ComparisonKind.{op[8..]}, left: {Row("a")})",
+                    _ when op.StartsWith("TokenFields", StringComparison.Ordinal) =>
+                        $"{Row("a")}.Compare({Fields("b")}, comparison: ComparisonKind.{op[11..]})",
                     _ when op.StartsWith("WithFields", StringComparison.Ordinal) => $"{Row("a")}.{op[10..]}({Fields("b")})",
                     _ => $"{Row("a")}.{op}({Row("b")})"
                 };
@@ -102,6 +108,10 @@ internal static class RowComparisonCases
                 RowExpression<int,int> FromApplication() => Sql.Row(Sql.One(), Sql.Two());
                 int Foreign(OrmSession s) => Sql.Select(Sql.One()).Where(
                     FromApplication().Eq(Sql.Row(Sql.One(), Sql.Two()))).FirstOrDefault(s);
+                int Dynamic(OrmSession s, ComparisonKind kind) => Sql.Select(Sql.One()).Where(
+                    Sql.Row(Sql.One()).Compare(kind, Sql.Row(Sql.Two()))).FirstOrDefault(s);
+                int Invalid(OrmSession s) => Sql.Select(Sql.One()).Where(
+                    Sql.Row(Sql.One()).Compare((ComparisonKind)99, f1: Sql.Two())).FirstOrDefault(s);
                 int Missing(OrmSession s) => Sql.Select(Sql.One()).Where(
                     Sql.Row(Sql.One(), Sql.Two()).Eq(new Row<int,int>(1, 2))).FirstOrDefault(s);
             }
@@ -116,8 +126,8 @@ internal static class RowComparisonCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
                 policy, profiles, catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 2 || sites.Any(s => s.Plan is not null) ||
-                !sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC003", "ORMPC002"]))
+            if (sites.Length != 4 || sites.Any(s => s.Plan is not null) ||
+                !sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC003", "ORMPC004", "ORMPC008", "ORMPC002"]))
                 throw new InvalidOperationException("An unproved or unbound row took the fixed-row plan.");
         }
     }
