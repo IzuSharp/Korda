@@ -52,6 +52,16 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return new(binding, call, null, null, [], []);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id == "pg-type.range-contains")
+        {
+            var descriptor = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+            var declaration = PostgresDeclarationRecipe.FromReceiver(descriptor.Value, model.Compilation);
+            if (declaration is null || ScalarValueType.Find(call.TargetMethod.TypeArguments[1]) is null)
+                return Reject(call, "ORMPC012", "The PostgreSQL range declaration and element must have closed recipes.");
+            if (declaration.Member is not (nameof(AdvancedTypeCatalog.Int4Range) or nameof(AdvancedTypeCatalog.Int8Range)))
+                return Reject(call, "ORMPC008", SqlSemanticBuilder.TypeMismatch("RangeContains").Message);
+            return Composite(call, binding, null, 3, false, parentGroup, rangeDeclaration: declaration);
+        }
         if (ScalarComparisonRecipe.Matches(id))
         {
             if (field is null || call.TargetMethod.TypeArguments is not [var operand] ||
@@ -148,7 +158,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
 
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
         int arity, bool allowRawRight, int? parentGroup, SpecialType childCarrier = SpecialType.System_Int32,
-        ScalarFunctionSignature? signature = null)
+        ScalarFunctionSignature? signature = null, PostgresDeclarationRecipe? rangeDeclaration = null)
     {
         if (call.Arguments.Length != arity || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
             return Reject(call, "ORMPC012", "Unexpected scalar operation inputs.");
@@ -159,6 +169,11 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         foreach (var argument in call.Arguments)
         {
             var parameter = argument.Parameter!;
+            if (rangeDeclaration is not null && parameter.Ordinal == 0)
+            {
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             var expected = signature is null ? childCarrier : ScalarValueType.Of(ScalarFunctions.Descriptor(signature.Inputs[parameter.Ordinal], false)).Carrier;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.RuntimeValue &&
                 ((signature is not null || childCarrier == SpecialType.System_String) && parameter.Type.SpecialType == expected ||
@@ -190,7 +205,10 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
         var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, receiverType);
-        return new(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures);
+        if (rangeDeclaration is not null && children[1]?.Declaration != rangeDeclaration)
+            return Reject(call, "ORMPC012", "The range operand must retain the proved PostgreSQL declaration.");
+        return new ScalarExpressionPlan(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures)
+            { RangePredicate = rangeDeclaration };
     }
 
     internal void CaptureColumnComparison(SchemaComparison comparison)

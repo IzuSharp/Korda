@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
@@ -27,7 +28,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (node.Declaration is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.Declaration is not null || node.RangePredicate is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -175,7 +176,16 @@ internal sealed class ScalarExpressionEmitter
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if ((declaration?.ValueType ?? ScalarValueType.Find(parameter.Type)) is { } scalar)
+            if (node.RangePredicate is { } range && i == 0)
+            {
+                var descriptor = call.Arguments.Single(a => a.Parameter!.Ordinal == i);
+                if (!site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Inputs.Any(input =>
+                    input.ParameterOrdinal == i && input.Kind == EvaluationInputKind.Barrier && input.SourceSpan == RuntimeValuePlanner.SourceExpression(descriptor).Span)))
+                    throw RewriteVerifier.Invalid("The range predicate lost its original declaration evaluation.");
+                parameters.Add(Orm + "PostgresTypeDeclaration<" + range.ValueType.Keyword + "> " + name);
+                replayOperands.Add(Orm + "AdvancedTypeCatalog." + range.Member);
+            }
+            else if ((declaration?.ValueType ?? ScalarValueType.Find(parameter.Type)) is { } scalar)
             {
                 parameters.Add(scalar.Keyword + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;

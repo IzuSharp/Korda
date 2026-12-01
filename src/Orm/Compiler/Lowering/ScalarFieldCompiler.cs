@@ -145,6 +145,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         var operands = expression.Operands;
         switch (expression.Binding.OperationId)
         {
+            case "pg-type.range-contains": return PostgresRangeContains(expression);
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();
