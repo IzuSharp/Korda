@@ -7,6 +7,10 @@ namespace Korda.Orm.Compiler.Model;
 internal sealed record ConditionalProjection(IConditionalOperation Source, ScalarExpressionPlan WhenTrue,
     ScalarExpressionPlan WhenFalse, int SelectorStep);
 
+internal sealed record CollectorSelector(IInvocationOperation Value, MethodBinding Binding, ScalarValueType Carrier,
+    SqlTypeDescriptor Descriptor);
+internal sealed record FiniteRowCollector(int Count, ImmutableArray<CollectorSelector> Selectors);
+
 internal sealed record RawOperandCapture(int ParameterOrdinal, int CaptureOrdinal);
 
 internal sealed record DeclaredPredicate(SqlProfile Profile, string Text)
@@ -75,7 +79,14 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     internal PostgresDeclarationRecipe? Declaration { get; init; }
     internal PostgresDeclarationRecipe? RangePredicate { get; init; }
     internal PostgresDeclarationRecipe? ProjectionDeclaration => IsQuery ? Operands[0].ProjectionDeclaration : Declaration;
-    internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where";
+    internal FiniteRowCollector? Collector { get; init; }
+    internal MethodBinding? ReceiverProperty { get; init; }
+    internal ImmutableArray<string?> RecordConversions { get; init; }
+
+    internal static bool IsQueryLayer(string? operation) => operation is "query.order" or "query.seek" or
+        "set.union" or "set.unionall" or "set.except" or "set.exceptall" or "set.intersect" or "set.intersectall";
+
+    internal bool IsQuery => IsQueryLayer(Binding.OperationId) || Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where" or "model.n01.multisetsource.read-query";
 
     internal void RequireDeclarations(SqlProfile profile)
     {
@@ -95,6 +106,9 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
             foreach (var recipe in operand.ReplayRecipes())
                 yield return recipe;
         foreach (var constant in ConstantBindings) yield return constant.ReplayRecipeId!;
+        if (Collector is { } collector)
+            foreach (var selector in collector.Selectors) yield return selector.Binding.ReplayRecipeId!;
+        if (ReceiverProperty is { } property) yield return property.ReplayRecipeId!;
         yield return Binding.ReplayRecipeId!;
     }
 }

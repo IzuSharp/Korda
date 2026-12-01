@@ -96,6 +96,13 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
 
     internal string SourceKeyword(ITypeSymbol type) =>
         type.IsReferenceType && type.NullableAnnotation == NullableAnnotation.Annotated ? Keyword + "?" : Keyword;
+    internal ITypeSymbol Symbol(Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        ITypeSymbol carrier = Carrier == SpecialType.None
+            ? compilation.GetTypeByMetadataName("System.Numerics.BigInteger")! : compilation.GetSpecialType(Carrier);
+        return carrier.IsValueType && Descriptor.Nullability == SqlNullability.Nullable
+            ? compilation.GetSpecialType(SpecialType.System_Nullable_T).Construct(carrier) : carrier;
+    }
 
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
         Array.Find(PostgresDeclarationRecipe.Closed, recipe => recipe.ValueType.Descriptor == descriptor)?.ValueType ??

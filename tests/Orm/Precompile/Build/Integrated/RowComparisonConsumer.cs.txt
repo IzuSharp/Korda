@@ -1,5 +1,30 @@
+using System.Collections.Immutable;
 using Korda.Orm;
 using Korda.Orm.Execution;
+
+[DbRow]
+internal sealed record MappedSample(int Id, string Label);
+
+[DbRow]
+internal sealed record AggregatedSample([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, string>> Items);
+
+[DbRow]
+internal sealed record AggregatedPair([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, int>> Items);
+
+[DbRow]
+internal sealed record NestedItem(long Id, string Name);
+
+[DbRow]
+internal sealed record NestedResult([property: DbNested(ResultMemberKind.RequiredRow)] NestedItem Item);
+
+[DbRow]
+internal sealed record NestedResultSet([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<NestedItem> Items);
+
+[DbRow]
+internal sealed record DistinctResultSet([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<Row<int, int>> Items);
+
+[DbRow]
+internal sealed record ScalarList([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<int> Items);
 
 internal static class RowComparisonConsumer
 {
@@ -43,6 +68,18 @@ internal static class RowComparisonConsumer
             CheckRecordField(session, original, hit);
             CheckRowSubqueries(session, original, hit);
             CheckFiniteRowLists(session, original, hit);
+            CheckVariableRows(session, original, hit);
+            CheckRowDegree(session, original, hit);
+            CheckBoxedRows(session, original, hit);
+            CheckPhysicalRecord(session, original, hit);
+            CheckCollectors(session, original, hit);
+            CheckOrderedPredicates(session, original, hit);
+            CheckMappedFields(session, original, hit);
+            CheckAggregatedFields(session, original, hit);
+            CheckDeclaredNested(session, original, hit);
+            CheckModelOperands(session, original, hit);
+            CheckOrderedCursor(session, original, hit);
+            CheckQueryCollections(session, original, hit);
             CheckNullAndRange(session, original, hit);
             CheckMembershipAndDistinct(session, original, hit);
             foreach (var (left, right, expected) in new (string?, string?, int)[] { ("a", "a", 1), ("a", "b", 0), (null, null, 0) })
@@ -324,6 +361,307 @@ internal static class RowComparisonConsumer
         unused = null;
         try { _ = Run(); throw new Exception("The unused record value bypassed its required descriptor."); }
         catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["values", "schema"])) { }
+    }
+
+    private static void CheckAggregatedFields(OrmSession session, bool original, bool hit)
+    {
+        var events = new List<string>();
+        int Number() { events.Add("number"); return 41; }
+        string Text() { events.Add("text"); return "nested"; }
+        OrmSession Session() { events.Add("session"); return session; }
+        long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var row = original ? OriginalRows.AggregateFields(Number, Text, Session) : CompiledRows.AggregateFields(Number, Text, Session);
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1;
+        if (row.Items is not [{ Value1: 41, Value2: "nested" }] || slots != (!original && hit ? 0 : 2) ||
+            !events.SequenceEqual(["text", "number", "session"]))
+            throw new Exception($"Nested DTO mapping changed positional values, named-argument order or static dispatch ({slots}).");
+        events.Clear();
+        start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var pair = original ? OriginalRows.DistinctFields(Number, Session) : CompiledRows.DistinctFields(Number, Session);
+        slots = Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1;
+        if (pair.Items is not [{ Value1: 1, Value2: 41 }] || slots != (!original && hit ? 0 : 1) ||
+            !events.SequenceEqual(["number", "session"])) throw new Exception($"A distinct positional collection changed its generated mapping ({slots}).");
+    }
+
+    private static void CheckDeclaredNested(OrmSession session, bool original, bool hit)
+    {
+        var trace = new List<string>();
+        long ReadId() { trace.Add("id"); return 53; }
+        string ReadName() { trace.Add("name"); return "child"; }
+        OrmSession Open() { trace.Add("session"); return session; }
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var single = original ? OriginalRows.NestedSingle(ReadId, ReadName, Open) : CompiledRows.NestedSingle(ReadId, ReadName, Open);
+        var list = original ? OriginalRows.NestedList(ReadId, ReadName, Open) : CompiledRows.NestedList(ReadId, ReadName, Open);
+        var unique = original ? OriginalRows.NestedDistinct(Open) : CompiledRows.NestedDistinct(Open);
+        var fixedMapping = original ? OriginalRows.FixedMapping(ReadId, ReadName, Open) : CompiledRows.FixedMapping(ReadId, ReadName, Open);
+        var variableMapping = original ? OriginalRows.VariableMapping(ReadId, ReadName, Open) : CompiledRows.VariableMapping(ReadId, ReadName, Open);
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+        if (single.Item != new NestedItem(53, "child") || list.Items is not [{ Id: 53, Name: "child" }] ||
+            unique.Items is not [{ Value1: 7, Value2: 3 }] || fixedMapping.Item != single.Item || variableMapping.Item != single.Item ||
+            slots != (!original && hit ? 0 : 8) || !trace.SequenceEqual(["name", "id", "session", "id", "name", "session",
+                "session", "name", "id", "session", "id", "name", "session"]))
+            throw new Exception($"Declared nested row, collection or distinct mapping changed bound values or evaluation order ({slots}).");
+    }
+
+    private static void CheckOrderedCursor(OrmSession session, bool original, bool hit)
+    {
+        foreach (int lower in new[]{0, 3})
+        {
+            var events = new List<string>();
+            int Read(string key) { events.Add(key); return key == "k1" ? 1 : key == "k2" ? 2 : lower; }
+            OrmSession Open() { events.Add("session"); return session; }
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int result = original ? OriginalRows.OrderedCursor(Read, Open) : CompiledRows.OrderedCursor(Read, Open);
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (result != (lower == 0 ? 1 : 0) || slots != (!original && hit ? 0 : 4) ||
+                !events.SequenceEqual(["v2", "k2", "k1", "v1", "session"]))
+                throw new Exception($"The keyset cursor changed row membership, capture order or its steady-state slot count ({slots}).");
+        }
+    }
+
+    private static void CheckModelOperands(OrmSession session, bool original, bool hit)
+    {
+        var events = new List<string>();
+        int Number() { events.Add("number"); return 17; }
+        string Text() { events.Add("text"); return "model"; }
+        OrmSession Open() { events.Add("session"); return session; }
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        int number = original ? OriginalRows.OperandNull(Number, Text, Open) : CompiledRows.OperandNull(Number, Text, Open);
+        string value = original ? OriginalRows.OperandSet(Number, Text, Open) : CompiledRows.OperandSet(Number, Text, Open);
+        string source = original ? OriginalRows.OperandSource(Number, Text, Open) : CompiledRows.OperandSource(Number, Text, Open);
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+        if (number != 17 || value != "model" || source != "model" || slots != (!original && hit ? 0 : 6) ||
+            !events.SequenceEqual(["text", "number", "session", "number", "text", "session", "text", "number", "session"]))
+            throw new Exception($"Reading a row-model operand changed the prior row construction, chosen field or hot slots ({slots}).");
+        events.Clear();
+        string Fail() { events.Add("fail"); throw new FormatException("discarded cell"); }
+        try
+        {
+            _ = original ? OriginalRows.OperandNull(Number, Fail, Open) : CompiledRows.OperandNull(Number, Fail, Open);
+            throw new Exception("An unselected row-model field swallowed its source exception.");
+        }
+        catch (FormatException error) when (error.Message == "discarded cell") { }
+        if (!events.SequenceEqual(["fail"])) throw new Exception("A discarded field failure moved across the row-model accessor.");
+    }
+
+    private static void CheckQueryCollections(OrmSession session, bool original, bool hit)
+    {
+        var events = new List<string>();
+        int Number() { events.Add("number"); return 19; }
+        string Text() { events.Add("text"); return "bag"; }
+        OrmSession Open() { events.Add("session"); return session; }
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        var scalar = original ? OriginalRows.ScalarBag(Number, Open) : CompiledRows.ScalarBag(Number, Open);
+        var empty = original ? OriginalRows.EmptyBag(Number, Open) : CompiledRows.EmptyBag(Number, Open);
+        var namedByField = original ? OriginalRows.FieldBag(Number, Open) : CompiledRows.FieldBag(Number, Open);
+        var recovered = original ? OriginalRows.RecoveredBag(Number, Open) : CompiledRows.RecoveredBag(Number, Open);
+        int OrderValue(string label) { events.Add(label); return 3; }
+        var ordered = original ? OriginalRows.OrderedBag(OrderValue, Open) : CompiledRows.OrderedBag(OrderValue, Open);
+        var sorted = original ? OriginalRows.SortedBag(OrderValue, Open) : CompiledRows.SortedBag(OrderValue, Open);
+        int Side(string side) { events.Add(side); return side == "left" ? 8 : -3; }
+        var set = original ? OriginalRows.CompoundBag(Side, Open) : CompiledRows.CompoundBag(Side, Open);
+        int Cell(string side) { events.Add(side); return side == "first" ? 13 : -5; }
+        var min = original ? OriginalRows.CompoundFirst(Cell, Open) : CompiledRows.CompoundFirst(Cell, Open);
+        var pair = original ? OriginalRows.NamedBag(Number, Text, Open) : CompiledRows.NamedBag(Number, Text, Open);
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+        if (scalar.Items is not [19] || !empty.Items.IsEmpty || namedByField.Items is not [19] || recovered.Items is not [1] || ordered.Items is not [3] || sorted.Items is not [3] || set.Items is not [-3, 8] || min != -5 || pair.Items is not [{ Value1: 19, Value2: "bag" }] ||
+            slots != (!original && hit ? 0 : 19) || !events.SequenceEqual(["number", "session", "number", "session", "number", "number", "session", "number", "session", "item", "second", "first", "session", "item", "discarded", "replacement", "second", "session", "right", "left", "session", "last", "first", "session", "text", "number", "session"]))
+            throw new Exception($"A nested query changed its empty bag, mapped values, evaluation order or hot slot count ({slots}).");
+    }
+
+    private static void CheckMappedFields(OrmSession session, bool original, bool hit)
+    {
+        var trace = new List<string>();
+        string? label = "mapped";
+        string Text() { trace.Add("text"); return label!; }
+        int Number() { trace.Add("number"); return 19; }
+        OrmSession Session() { trace.Add("session"); return session; }
+        MappedSample Read() => original ? OriginalRows.MappedFields(Text, Number, Session) : CompiledRows.MappedFields(Text, Number, Session);
+        long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        if (Read() != new MappedSample(19, "mapped") || !trace.SequenceEqual(["text", "number", "session"]) ||
+            Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2))
+            throw new Exception("The DTO projection reordered physical fields, read the wrong members or missed its compiled plan.");
+        trace.Clear();
+        label = null;
+        try { _ = Read(); throw new Exception("The required text member should fail before the second field."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["text"])) { }
+    }
+
+    private static void CheckOrderedPredicates(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool overlap in new[] { true, false })
+            foreach (var right in new[] { (-2, 0), (4, 9) })
+            {
+                var trace = new List<string>();
+                int Read(string name)
+                {
+                    trace.Add(name);
+                    return name switch { "l1" => -1, "l2" => 3, "r1" => right.Item1, _ => right.Item2 };
+                }
+                OrmSession Session() { trace.Add("session"); return session; }
+                long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int value = (original, overlap) switch {
+                    (true, true) => OriginalRows.NumericOverlap(Read, Session), (false, true) => CompiledRows.NumericOverlap(Read, Session),
+                    (true, false) => OriginalRows.ConverseOrder(Read, Session), _ => CompiledRows.ConverseOrder(Read, Session) };
+                long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1;
+                if (value != (right.Item1 < 0 ? 1 : 0) || slots != (!original && hit ? 0 : 4) ||
+                    string.Join(",", trace) != (overlap ? "r2,r1,l1,l2,session" : "l1,l2,r1,r2,session"))
+                    throw new Exception("A row overlap or converse changed its result, evaluations or dispatch.");
+            }
+    }
+
+    private static void CheckCollectors(OrmSession session, bool original, bool hit)
+    {
+        var events = new List<string>();
+        bool fail = false;
+        int Item(int value) { events.Add("item" + value); return value; }
+        int Number(int value) { events.Add("number" + value); return value; }
+        string Text(int value) { events.Add("text" + value); return fail && value == 3 ? null! : "row"; }
+        OrmSession Session() { events.Add("session"); return session; }
+        for (int variant = 0; variant < 4; variant++)
+        {
+            int Query() => (variant, original) switch {
+                (0, true) => OriginalRows.NamedCollector(Item, Number, Text, Session),
+                (0, false) => CompiledRows.NamedCollector(Item, Number, Text, Session),
+                (1, true) => OriginalRows.OrderedCollector(Item, Number, Text, Session),
+                (1, false) => CompiledRows.OrderedCollector(Item, Number, Text, Session),
+                (2, true) => OriginalRows.VariableCollector(Item, Number, Text, Session),
+                (2, false) => CompiledRows.VariableCollector(Item, Number, Text, Session),
+                (_, true) => OriginalRows.VariableSelectorList(Item, Number, Text, Session),
+                _ => CompiledRows.VariableSelectorList(Item, Number, Text, Session) };
+            events.Clear();
+            fail = false;
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int result = Query();
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (result != 1 || slots != (!original && hit ? 0 : 6) ||
+                string.Join(",", events) != "item3,item7,number3,text3,number7,text7,session")
+                throw new Exception($"A row collector changed its result, evaluations or slots: {result}/{slots}.");
+            events.Clear();
+            fail = true;
+            try { _ = Query(); throw new Exception("A required selector returned NULL."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && error.Operation == "Capture") { }
+            if (string.Join(",", events) != "item3,item7,number3,text3") throw new Exception("The next selector ran after a failed capture.");
+        }
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Produce physical records for both predicate modes")]
+    private static DynamicRecord ReadPhysicalRecord(OrmSession session, bool pair) => pair
+        ? Sql.SelectDynamic(Sql.Value("row", SqlTypes.Text).As("a"), Sql.Value("row", SqlTypes.Text).As("b")).Single(session)
+        : Sql.SelectDynamic(Sql.Value("row", SqlTypes.Text).As("a")).Single(session);
+
+    private static void CheckPhysicalRecord(OrmSession session, bool original, bool hit)
+    {
+        DynamicRecord record = ReadPhysicalRecord(session, false);
+        DynamicRecord invalid = ReadPhysicalRecord(session, true);
+        var events = new List<string>();
+        DynamicRecord Read(string name) { events.Add(name); return record; }
+        string Text() { events.Add("text"); return "row"; }
+        OrmSession Session() { events.Add("session"); return session; }
+        int Query(int index) => (index, original) switch {
+            (0, true) => OriginalRows.PhysicalRecord(Read, Text, Session), (0, false) => CompiledRows.PhysicalRecord(Read, Text, Session),
+            (1, true) => OriginalRows.PhysicalBounds(Read, Text, Session), (1, false) => CompiledRows.PhysicalBounds(Read, Text, Session),
+            (_, true) => OriginalRows.PhysicalMembers(Read, Text, Session), _ => CompiledRows.PhysicalMembers(Read, Text, Session) };
+        string[] expected = ["record,text", "text,lower,upper", "text,first,second"];
+        for (int i = 0; i < expected.Length; i++)
+        {
+            events.Clear();
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int result = Query(i);
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (result != 1 || slots != (!original && hit ? 0 : i == 0 ? 2 : 3) ||
+                string.Join(",", events) != expected[i] + ",session")
+                throw new Exception($"A record predicate changed its value, slots or C# order: {i}/{result}/{slots}.");
+        }
+        record = invalid;
+        for (int i = 0; i < expected.Length; i++)
+        {
+            events.Clear();
+            try { _ = Query(i); throw new Exception("The record layout guard was lost."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002" && error.Operation == "Membership") { }
+            if (string.Join(",", events) != expected[i]) throw new Exception("The session ran before record layout validation.");
+        }
+    }
+
+    private static void CheckBoxedRows(OrmSession session, bool original, bool hit)
+    {
+        var trace = new List<string>();
+        string? right = "match";
+        string Text(string key) { trace.Add(key); return key == "right text" ? right! : "match"; }
+        int Number(string key) { trace.Add(key); return 2; }
+        OrmSession Session() { trace.Add("session"); return session; }
+        int Run() => original ? OriginalRows.ReversedBoxedValues(Number, Text, Session) : CompiledRows.ReversedBoxedValues(Number, Text, Session);
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        int result = Run();
+        long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+        if (result != 1 || slots != (!original && hit ? 0 : 4) || !trace.SequenceEqual(["right id", "right text", "left id", "left text", "session"]))
+            throw new Exception("A statically typed boxed row changed its value, capture order or dispatch.");
+        trace.Clear();
+        right = null;
+        try { _ = Run(); throw new Exception("A boxed field bypassed the receiver's required text descriptor."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["right id", "right text", "left id", "left text"])) { }
+        result = original ? OriginalRows.UnboundBoxedRow(3, long.MinValue, session) : CompiledRows.UnboundBoxedRow(3, long.MinValue, session);
+        if (result != 1) throw new Exception("The unbound boxed constructor lost a signed slot.");
+    }
+
+    private static void CheckRowDegree(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool variable in new[] { false, true })
+        {
+            var trace = new List<string>();
+            string? value = "unused";
+            string Read() { trace.Add("field"); return value!; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            int Degree() => (original, variable) switch {
+                (true, true) => OriginalRows.VariableDegree(Read, Session),
+                (true, false) => OriginalRows.FixedDegree(Read, Session),
+                (false, true) => CompiledRows.VariableDegree(Read, Session),
+                _ => CompiledRows.FixedDegree(Read, Session) };
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int actual = Degree();
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (actual != 2 || !trace.SequenceEqual(["field", "session"]) || slots != (!original && hit ? 0 : 3))
+                throw new Exception("A row degree changed its C# receiver evaluation or its captured size.");
+            trace.Clear();
+            value = null;
+            try { _ = Degree(); throw new Exception("An unselected field escaped its required check."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["field"])) { }
+        }
+    }
+
+    private static void CheckVariableRows(OrmSession session, bool original, bool hit)
+    {
+        foreach (bool equal in new[] { true, false })
+        {
+            var trace = new List<string>();
+            bool reject = false;
+            int Number(string key) { trace.Add(key); return key.StartsWith("right", StringComparison.Ordinal) && !equal ? 4 : 3; }
+            string Text(string key) { trace.Add(key); return reject && key == "right text" ? null! : "wire"; }
+            OrmSession Session() { trace.Add("session"); return session; }
+            int Query() => original ? OriginalRows.VariableSubquery(Number, Text, Session) : CompiledRows.VariableSubquery(Number, Text, Session);
+            long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+            int actual = Query();
+            long slots = Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1;
+            if (actual != (equal ? 1 : 0) || slots != (!original && hit ? 0 : 4) ||
+                !trace.SequenceEqual(["right id", "right text", "left id", "left text", "session"]))
+                throw new Exception("A dynamic row subquery changed the ordered physical fields or source evaluation.");
+            trace.Clear();
+            reject = true;
+            try { _ = Query(); throw new Exception("A required subquery field accepted NULL."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && trace.SequenceEqual(["right id", "right text"])) { }
+            trace.Clear();
+            actual = original ? OriginalRows.VariableFields(Number, Session) : CompiledRows.VariableFields(Number, Session);
+            if (actual != (equal ? 1 : 0) || !trace.SequenceEqual(["left", "right", "session"]))
+                throw new Exception("Reading the schema field list changed its payload or order.");
+            trace.Clear();
+            actual = original ? OriginalRows.VariableRange(Number, Session) : CompiledRows.VariableRange(Number, Session);
+            if (actual != 1 || !trace.SequenceEqual(["left", "lower", "upper", "session"]))
+                throw new Exception("The variable range lost its lower or upper stage.");
+            actual = original ? OriginalRows.SingleColumnMember(3, equal ? 3 : 4, session) : CompiledRows.SingleColumnMember(3, equal ? 3 : 4, session);
+            if (actual != (equal ? 1 : 0)) throw new Exception("The single-column scalar projection changed row membership.");
+            actual = original ? OriginalRows.SingleRecordEqual(3, equal ? 3 : 4, session) : CompiledRows.SingleRecordEqual(3, equal ? 3 : 4, session);
+            if (actual != (equal ? 1 : 0)) throw new Exception("The single-column typed record projection changed comparison.");
+        }
     }
 
     private static void CheckFiniteRowLists(OrmSession session, bool original, bool hit)

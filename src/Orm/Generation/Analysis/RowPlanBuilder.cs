@@ -152,7 +152,19 @@ internal static class RowPlanBuilder
             }
             else if (type is INamedTypeSymbol builtin && Discovery.ResultUsageDiscovery.IsBuiltInRow(builtin))
             {
-                child = Discovery.ResultUsageDiscovery.Demand(builtin, compilation, location, false).Plan;
+                var builtinPlan = Discovery.ResultUsageDiscovery.Demand(builtin, compilation, location, false).Plan;
+                if (builtinPlan is null)
+                    return Fail(OrmGeneratorDiagnostics.Conversion, Source(member, location), $"'{builtin}' requires a closed positional mapping.");
+                // The enclosing DTO declares the nullability of its closed row arguments.
+                child = builtinPlan with
+                {
+                    TypeName = builtin.ToDisplayString(NullableName),
+                    Members = [.. builtinPlan.Members.Select((cell, ordinal) => cell with
+                    {
+                        TypeName = builtin.TypeArguments[ordinal].ToDisplayString(NullableName),
+                        Nullable = AllowsNull(builtin.TypeArguments[ordinal])
+                    })]
+                };
                 positional = true;
             }
             else if (!NestedScalar(type))

@@ -87,9 +87,15 @@ internal static class CompiledSiteEmitter
         }
         else if (plan.DtoProjection is { } dto)
         {
-            if (dto.Select.Syntax != query || expression is null || expression.Operands.Length != dto.Columns.Length || !expression.Operands.All(ScalarExpressionEmitter.Supports) ||
-                dto.Project.Syntax != expression.Invocation.Syntax || !dto.Columns.Zip(expression.Operands,
-                    (column, operand) => column.Field.Syntax == operand.Invocation.Syntax).All(match => match)) return false;
+            if (dto.Select.Syntax != query || expression is null) return false;
+            if (dto.IsFlat)
+            {
+                if (expression.Operands.Length != dto.Columns.Length || !expression.Operands.All(ScalarExpressionEmitter.Supports) ||
+                    dto.Project.Syntax != expression.Invocation.Syntax || !dto.Columns.Zip(expression.Operands,
+                        (column, operand) => column.Field.Syntax == operand.Invocation.Syntax).All(match => match)) return false;
+            }
+            else if (!ScalarExpressionEmitter.Supports(expression) ||
+                dto.ExpressionRoot.Syntax != expression.Invocation.Syntax) return false;
         }
         else if (plan.SchemaProjection is { } schema)
         {
@@ -212,7 +218,8 @@ internal static class CompiledSiteEmitter
                 {
                     string? columnType = plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null
                         ? null : resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType;
-                    string initializer = StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
+                    string initializer = plan.DtoProjection is { } dto && dto.OutputFields.Any(field => field.Member.Nested is not null)
+                        ? StaticTemplateEmitter.Nested(template, profile, resultType, dto) : StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
                 }

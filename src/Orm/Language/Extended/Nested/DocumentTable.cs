@@ -134,7 +134,7 @@ public static partial class Sql
     private static string ColumnSegment(SqlName name) => name.Segments.Length == 1 ? name.Segments[0] :
         throw SqlSemanticBuilder.DocumentTableError("A document column requires one unqualified identifier.");
 
-    private static string ColumnName(IField field) => QueryProjection.Payload(field).Node switch
+    internal static string ColumnName(IField field) => QueryProjection.Payload(field).Node switch
     {
         ColumnNode c => c.Name.Segments[^1], AliasNode alias => alias.Alias,
         _ => throw SqlSemanticBuilder.DocumentTableError("A document field declaration requires a named column or explicit alias.")

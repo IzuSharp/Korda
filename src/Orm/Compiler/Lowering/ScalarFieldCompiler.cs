@@ -294,6 +294,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Query<object> Query(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, IField> field) => expression.Binding.OperationId switch
     {
+        var id when ScalarExpressionPlan.IsQueryLayer(id) => ApplyQueryLayer(expression, input => Query(input, field)),
         "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
         "select.projection" => Sql.Select(Sql.Project<object>(field(expression.Operands[0]))),
         "select.distinct-projection" => Sql.Select(Sql.Project<object>(field(expression.Operands[0]))).Distinct(),
@@ -385,7 +386,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         }
     }
 
-    private Query<object> Subquery(ScalarExpressionPlan operand) =>
+    private Query<object> ScalarSubquery(ScalarExpressionPlan operand) =>
         Query(operand, field => ProjectedField(field, FieldCarrier(field)!, null));
 
     internal Condition Predicate(ScalarExpressionPlan expression)
@@ -440,6 +441,10 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "model.a04.conditionoperations.or.template": return ConditionOperand(operands[0]).Or(Fragment(operands[1]));
             case "model.a04.conditionoperations.xor.template": return ConditionOperand(operands[0]).Xor(Fragment(operands[1]));
             case "pg-type.range-contains": return PostgresRangeContains(expression);
+            case "model.operator-converse":
+                try { return Predicate(operands.Single()).Converse(); }
+                catch (KordaOrmException invalid) { throw new ScalarValidationException(expression.Invocation, invalid); }
+            case "row.overlaps":
             case "row.compare":
             case "row.subquery-compare":
             case "row.quantified":
@@ -449,16 +454,16 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();
-            case "atom.a04.andExists": return ConditionOperand(operands[0]).AndExists(Subquery(operands[1]));
-            case "atom.a04.andNotExists": return ConditionOperand(operands[0]).AndNotExists(Subquery(operands[1]));
-            case "atom.a04.orExists": return ConditionOperand(operands[0]).OrExists(Subquery(operands[1]));
-            case "atom.a04.orNotExists": return ConditionOperand(operands[0]).OrNotExists(Subquery(operands[1]));
-            case "atom.a04.xorExists": return ConditionOperand(operands[0]).XorExists(Subquery(operands[1]));
-            case "atom.a04.xorNotExists": return ConditionOperand(operands[0]).XorNotExists(Subquery(operands[1]));
-            case "atom.a05.exists": return Sql.Exists(Subquery(operands[0]));
-            case "atom.a05.notExists": return Sql.NotExists(Subquery(operands[0]));
-            case "atom.a05.unique": return Sql.Unique(Subquery(operands[0]));
-            case "atom.a05.notUnique": return Sql.NotUnique(Subquery(operands[0]));
+            case "atom.a04.andExists": return ConditionOperand(operands[0]).AndExists(ScalarSubquery(operands[1]));
+            case "atom.a04.andNotExists": return ConditionOperand(operands[0]).AndNotExists(ScalarSubquery(operands[1]));
+            case "atom.a04.orExists": return ConditionOperand(operands[0]).OrExists(ScalarSubquery(operands[1]));
+            case "atom.a04.orNotExists": return ConditionOperand(operands[0]).OrNotExists(ScalarSubquery(operands[1]));
+            case "atom.a04.xorExists": return ConditionOperand(operands[0]).XorExists(ScalarSubquery(operands[1]));
+            case "atom.a04.xorNotExists": return ConditionOperand(operands[0]).XorNotExists(ScalarSubquery(operands[1]));
+            case "atom.a05.exists": return Sql.Exists(ScalarSubquery(operands[0]));
+            case "atom.a05.notExists": return Sql.NotExists(ScalarSubquery(operands[0]));
+            case "atom.a05.unique": return Sql.Unique(ScalarSubquery(operands[0]));
+            case "atom.a05.notUnique": return Sql.NotUnique(ScalarSubquery(operands[0]));
             case "atom.a04.noCondition": return Sql.NoCondition();
             case "atom.a04.and": return ConditionOperand(operands[0]).And(ConditionOperand(operands[1]));
             case "atom.a04.or": return ConditionOperand(operands[0]).Or(ConditionOperand(operands[1]));
@@ -536,7 +541,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             if (expression.Binding.OperationId?.EndsWith(".quantified", StringComparison.Ordinal) == true)
             {
                 var quantified = operands[1];
-                var query = Subquery(quantified.Operands[0]);
+                var query = ScalarSubquery(quantified.Operands[0]);
                 var quantifiedOperation = expression.Binding.OperationId switch
                 {
                     "atom.a06.like.quantified" => PredicateOperation.Like,

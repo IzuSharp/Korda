@@ -119,7 +119,12 @@ internal static class WindowSpecificationWriter
                 throw new KordaOrmException("KORM-DIALECT-006", "order.nulls",
                     "Explicit NULL ordering would evaluate an unsafe sort expression twice.") { Profile = writer.Profile };
         }
-        writer.Visit(sort.Expression, 0);
+        // MySqlConnector may inline a numeric parameter as a bare column position.
+        // Explicit positional ORDER BY literals keep their ordinary query meaning.
+        if (mysql && SqlSemanticBuilder.Unalias(sort.Expression) is ParameterNode)
+            CheckedGroupConcat.WriteOrderKey(sort.Expression, writer);
+        else
+            writer.Visit(sort.Expression, 0);
         writer.Write(sort.Direction.SqlSuffix());
         if (!mysql && sort.Nulls != NullOrder.Unspecified)
             writer.Write(sort.Nulls == NullOrder.First ? " NULLS FIRST" : " NULLS LAST");
