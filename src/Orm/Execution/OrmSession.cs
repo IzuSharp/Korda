@@ -40,6 +40,11 @@ public sealed class OrmSession : IAsyncDisposable
     public static OrmSession Own(DbConnection connection, SqlProfile profile, ProviderServices services,
         CommandOptions? options = null) => new(connection, profile, services, null, options, true);
 
+    /// <summary>Checks whether a compiled candidate matches the session metadata and provider dialect rules.</summary>
+    public static bool MatchesCompiledProfile(OrmSession? session, SqlProfile candidate) =>
+        session?.Profile is { Rules: { } rules } actual &&
+        actual.Equals(candidate) && ReferenceEquals(rules, candidate.Rules);
+
     internal void Before(CancellationToken token)
     {
         lease.CheckDisposed();

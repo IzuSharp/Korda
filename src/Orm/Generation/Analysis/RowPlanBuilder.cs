@@ -9,6 +9,8 @@ using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Generation.Analysis;
 
+using Compilation = global::Microsoft.CodeAnalysis.Compilation;
+
 internal sealed record RowAnalysis(RowPlan? Plan, Diagnostic? Error);
 
 internal static class RowPlanBuilder
