@@ -15,8 +15,14 @@ internal static class FixedRowComparison
             row.Arity != method.Arity || !method.Parameters.All(p => SymbolEqualityComparer.Default.Equals(row, p.Type))) return false;
         return binding.OperationId switch
         {
-            "row.compare" => method.ContainingType.Name == nameof(RowOperations) && method.Parameters.Length == 2 &&
-                method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge",
+            "row.compare" when method.Parameters.Length == 2 => method.ContainingType.Name switch
+            {
+                nameof(RowOperations) => method.Name is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge",
+                nameof(ExtendedRowOperations) => method.Name is "IsDistinctFrom" or "IsNotDistinctFrom",
+                _ => false
+            },
+            "row.membership" => method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters.Length == 1 &&
+                method.Name is "In" or "NotIn",
             "row.null-test" => method.ContainingType.Name == nameof(RowOperations) && method.Parameters.Length == 1 &&
                 method.Name is "IsNull" or "IsNotNull",
             "row.range" => method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters.Length == 3 &&
@@ -36,6 +42,8 @@ internal sealed partial class ScalarFieldCompiler
         var empty = ParameterValues.Empty;
         try
         {
+            if (expression.Binding.OperationId == "row.membership")
+                return name == "NotIn" ? Sql.True() : Sql.False();
             if (expression.Binding.OperationId == "row.null-test")
                 return RowSemantics.NullTest(left, empty, name == "IsNotNull");
             var right = Row(operands[1]);
@@ -47,6 +55,7 @@ internal sealed partial class ScalarFieldCompiler
                 "Eq" => ComparisonKind.Eq, "Ne" => ComparisonKind.Ne,
                 "Lt" => ComparisonKind.Lt, "Le" => ComparisonKind.Le,
                 "Gt" => ComparisonKind.Gt, "Ge" => ComparisonKind.Ge,
+                "IsDistinctFrom" => ComparisonKind.IsDistinctFrom, "IsNotDistinctFrom" => ComparisonKind.IsNotDistinctFrom,
                 _ => throw new InvalidOperationException("Unknown row comparison binding.")
             };
             return RowSemantics.Compare(left, empty, kind, right, empty);

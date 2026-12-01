@@ -16,6 +16,16 @@ internal static class CompiledRows
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(a), Sql.Value<string>(first!))
             .Ne(Sql.Row(Sql.Value(b), Sql.Value<string>(second!)))).SingleOrDefault(session);
 
+    internal static int EmptyMembership(bool negate, Func<int> value, Func<OrmSession> session) => negate
+        ? Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(value())).NotIn()).FirstOrDefault(session())
+        : Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value(value())).In()).FirstOrDefault(session());
+
+    internal static int Distinct(bool negate, string? left, string? right, OrmSession session) => negate
+        ? Sql.Select(Sql.One()).Where(Sql.Row(Sql.One(), Sql.Value<string>(left!))
+            .IsNotDistinctFrom(Sql.Row(Sql.One(), Sql.Value<string>(right!)))).FirstOrDefault(session)
+        : Sql.Select(Sql.One()).Where(Sql.Row(Sql.One(), Sql.Value<string>(left!))
+            .IsDistinctFrom(Sql.Row(Sql.One(), Sql.Value<string>(right!)))).FirstOrDefault(session);
+
     internal static int AllNull(string? a, string? b, OrmSession session) =>
         Sql.Select(Sql.One()).Where(Sql.Row(Sql.Value<string>(a!), Sql.Value<string>(b!)).IsNull()).FirstOrDefault(session);
 

@@ -14,7 +14,7 @@ internal static class RowComparisonCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         string[] comparisons = ["Eq", "Ne", "Lt", "Le", "Gt", "Ge", "IsNull", "IsNotNull",
-            "Between", "NotBetween", "BetweenSymmetric", "NotBetweenSymmetric"];
+            "Between", "NotBetween", "BetweenSymmetric", "NotBetweenSymmetric", "In", "NotIn", "IsDistinctFrom", "IsNotDistinctFrom"];
         Rejections(basis, profiles);
         for (int degree = 1; degree <= 22; degree++)
         {
@@ -25,7 +25,7 @@ internal static class RowComparisonCases
             {
                 string condition = op switch
                 {
-                    "IsNull" or "IsNotNull" => $"{Row("a")}.{op}()",
+                    "IsNull" or "IsNotNull" or "In" or "NotIn" => $"{Row("a")}.{op}()",
                     "Between" or "NotBetween" or "BetweenSymmetric" or "NotBetweenSymmetric" =>
                         $"{Row("a")}.{op}(upper: {Row("b")}, lower: {Row("a")})",
                     _ => $"{Row("a")}.{op}({Row("b")})"
@@ -54,7 +54,7 @@ internal static class RowComparisonCases
                 foreach (var (site, op) in sites.Zip(comparisons))
                 {
                     var plan = site.Plan ?? throw new InvalidOperationException(site.Diagnostic?.Message);
-                    int rowCount = op is "IsNull" or "IsNotNull" ? 1 : op.Contains("Between", StringComparison.Ordinal) ? 3 : 2;
+                    int rowCount = op is "IsNull" or "IsNotNull" or "In" or "NotIn" ? 1 : op.Contains("Between", StringComparison.Ordinal) ? 3 : 2;
                     if (plan.Captures.Length != degree * rowCount) throw new InvalidOperationException("Distinct row captures were lost.");
                     var make = ordinary.GetMethod("Make" + op)!.CreateDelegate<Func<int[], int[], Query<int>>>();
                     var values = Enumerable.Range(1, degree).ToArray();
