@@ -62,9 +62,10 @@ internal static class SemanticValidation
         }
     }
 
-    internal static ResultShape? Result(SqlNode lowered, ResultShape? declared)
+    internal static ResultShape? Result(SqlNode lowered, ResultShape? declared, SqlProfile profile)
     {
         if (declared is null) return null;
+        var root = lowered;
         while (lowered is SetNode set) lowered = set.Left;
         if (lowered is SqlFragmentQueryNode fragment) return fragment.Shape;
         var (items, nested) = lowered switch
@@ -84,6 +85,7 @@ internal static class SemanticValidation
                 SqlSemanticBuilder.EffectiveConversion(item.Expression) != column.ConversionId)
                 throw new KordaOrmException("KORM-MODEL-001", "Projection", "The lowered output differs from its physical descriptor.") { ColumnOrdinal = i };
         }
-        return shape;
+        return profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb
+            ? MySqlBitResults.Apply(root, items, shape) : shape;
     }
 }

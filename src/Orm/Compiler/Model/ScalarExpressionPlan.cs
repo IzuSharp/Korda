@@ -13,6 +13,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
     internal ImmutableArray<MethodBinding> ConstantBindings { get; init; } = [];
+    internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where";
 
     internal IEnumerable<string> ReplayRecipes()
     {
