@@ -45,19 +45,19 @@ internal static class JsonAccessBinding
         return ReadRoutes(row, ["json", "jsonb"], kind => "model.e13." + kind + function + (replace ? ".replace-" : ".read-") + operand);
     }
 
-    internal static ImmutableArray<ReceiverOperation> ReadRoutes(JsonElement row, string[] kinds, Func<string, string> operation)
+    internal static ImmutableArray<ReceiverOperation> ReadRoutes(JsonElement row, string[] kinds, Func<string, string> operation, Func<string, string>? availability = null)
     {
         var routes = row.GetProperty("ReceiverOperations").EnumerateArray().ToArray();
-        if (routes.Length != kinds.Length) throw CatalogValidator.Invalid("A shared JSON model requires every declared receiver route.");
+        if (routes.Length != kinds.Length) throw CatalogValidator.Invalid("The shared declaration requires every declared receiver route.");
         var result = ImmutableArray.CreateBuilder<ReceiverOperation>(routes.Length);
         foreach (var (route, kind) in routes.Zip(kinds))
         {
             CatalogValidator.Keys(route, "ReceiverKind", "OperationId", "AvailabilityId");
-            string op = operation(kind);
+            string op = operation(kind), cell = availability?.Invoke(kind) ?? op;
             if (route.GetProperty("ReceiverKind").GetString() != kind || route.GetProperty("OperationId").GetString() != op ||
-                route.GetProperty("AvailabilityId").GetString() != op)
-                throw CatalogValidator.Invalid("A JSON operand route has the wrong receiver, operation or availability.");
-            result.Add(new(kind, op, op));
+                route.GetProperty("AvailabilityId").GetString() != cell)
+                throw CatalogValidator.Invalid("The receiver, operation or availability entry does not match the declaration.");
+            result.Add(new(kind, op, cell));
         }
         return result.MoveToImmutable();
     }

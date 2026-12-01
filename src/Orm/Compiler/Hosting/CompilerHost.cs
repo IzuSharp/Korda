@@ -110,7 +110,7 @@ internal static class CompilerHost
                 evidence.Add(new(site.SiteId, span, classification,
                     [.. sourceOperations.Select(operation => operation switch
                         {
-                            IInvocationOperation call when receiverOperations?.TryGetValue(call.Syntax.Span, out string? selected) == true => selected,
+                            IInvocationOperation or IPropertyReferenceOperation when receiverOperations?.TryGetValue(operation.Syntax.Span, out string? selected) == true => selected,
                             IInvocationOperation call when candidate.Plan?.SchemaReturning is { } returning && call.Syntax == returning.Call.Syntax => returning.Selected?.OperationId,
                             IInvocationOperation call => matcher.Match(call.TargetMethod).Binding?.OperationId,
                             IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.OperationId,

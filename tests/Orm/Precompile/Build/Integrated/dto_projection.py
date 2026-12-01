@@ -35,6 +35,10 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    serialized = [site for site in sites if "document.xml-lexical" in site["bindingIds"] or "value.serialized-data" in site["bindingIds"]]
+    assert len(serialized) == 3 and all(len(site["templates"]) == 1 for site in serialized)
+    assert sum("value.serialized-data" in site["bindingIds"] for site in serialized) == 1
+    sites = [site for site in sites if site not in serialized]
     xml = [s for s in sites if any(op.startswith("model.e14.") for op in s["bindingIds"])]
     assert len(xml) == 3 and all(len(site["templates"]) == 1 for site in xml)
     assert sum("model.e14.xmlexists.read-passingmechanism" in site["bindingIds"] for site in xml) == 2

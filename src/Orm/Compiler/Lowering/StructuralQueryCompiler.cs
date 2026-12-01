@@ -18,11 +18,12 @@ internal static class StructuralQueryCompiler
             var rule = matcher.Match(call.TargetMethod).Binding?.ResultRuleId;
             if (rule == "window.captured") capturedWindow = true;
             if (rule is "array.captured" or "document.captured-access" or "xml.captured-text" or "xml.captured-value") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
-            if (rule is "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "xml.closed") structuralField = true;
+            if (rule == "document.lexical" && !IsCapturedScalar(call, matcher)) structuralField = true;
+            if (rule is "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "xml.closed" or "aggregate.closed-order") structuralField = true;
         }
         capturedCalls = values?.ToImmutable() ?? [];
         if (capturedWindow) return false;
-        if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "xml.closed" ||
+        if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "xml.closed" or "aggregate.closed-order" ||
             structuralField && binding.OperationId is "select.projection" or "select.where")
             return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&
@@ -42,6 +43,16 @@ internal static class StructuralQueryCompiler
                 IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId is "relation.closed-join" or "relation.closed-source",
                 _ => false
             });
+    }
+
+    private static bool IsCapturedScalar(IOperation operation, KnownMethodMatcher matcher)
+    {
+        for (var parent = operation.Parent; parent is not null; parent = parent.Parent)
+            if (parent is IArgumentOperation { Parameter.Ordinal: 0, Parent: IInvocationOperation call } &&
+                matcher.Match(call.TargetMethod).Binding is { OperationId: "atom.a02.value" } value &&
+                value.ParameterRoles.Any(role => role.ParameterOrdinal == 0 && role.Role == ArgumentRole.RuntimeValue))
+                return true;
+        return false;
     }
 
     private static IOperation Unwrap(IOperation value) =>

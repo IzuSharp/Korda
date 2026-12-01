@@ -322,6 +322,40 @@ internal static class CompiledRows
         Sql.Select(Sql.Two()).Where(Sql.XmlParseContent(Sql.Literal("<a/><b/>"), SqlXml.Type).IsNotDocument()).First(session);
 #endif
 
+    internal static string XmlLexicalText(OrmSession session) => Sql.Select(Sql.Literal(SqlXml.ValueOf("<unparsed").Data)).First(session);
+
+    internal static string GeometryLexicalText(OrmSession session) => Sql.Select(Sql.Literal(SqlGeometry.ValueOf("POINT(4 5)").Data)).First(session);
+
+    internal static int XmlProcessHash(OrmSession session) => Sql.Select(Sql.Value(SqlXml.ValueOf("<process/>").GetHashCode())).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static long OrderedRank(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.Rank(new IField[]{ Sql.Literal(30) }).OrderBy(data.Column("id", SqlTypes.Int32).Asc())).From(data).First(session);
+    }
+
+    internal static string? OrderedGroupConcat(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.GroupConcat(data.Column("label", SqlTypes.Text)).OrderBy(
+            (IEnumerable<SortField>)[data.Column("id", SqlTypes.Int32).Desc()])).From(data).First(session);
+    }
+
+    internal static JsonText? OrderedJsonArray(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.JsonArrayAgg(data.Column("id", SqlTypes.Int32)).OrderBy(data.Column("id", SqlTypes.Int32).Desc())).From(data).First(session);
+    }
+
+    internal static string? OrderedXmlElements(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.XmlSerializeContent(Sql.XmlAgg(Sql.XmlElement("n", SqlXml.Type, data.Column("label", SqlTypes.Text)),
+            SqlTypes.NullableReference(SqlXml.Type)).OrderBy((IEnumerable<SortField>)[data.Column("id", SqlTypes.Int32).Desc()]), SqlTypes.NullableText)).From(data).First(session);
+    }
+#endif
+
     internal static int ArrayAppendOperand(OrmSession session) =>
         Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())
             .WithArrayAppendAppend(Sql.Literal(17)).GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(session);

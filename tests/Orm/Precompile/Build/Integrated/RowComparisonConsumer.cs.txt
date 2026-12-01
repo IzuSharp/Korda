@@ -351,6 +351,34 @@ internal static class RowComparisonConsumer
             if (!xmlTrace.SequenceEqual(["markup", "session"])) throw new Exception("XML text capture moved after session evaluation.");
             VerifyXml(() => original ? OriginalRows.SqlXmlNotDocument(session) : CompiledRows.SqlXmlNotDocument(session), 2, "xml.is-document");
 #endif
+            string xmlLexeme = original ? OriginalRows.XmlLexicalText(session) : CompiledRows.XmlLexicalText(session);
+            string geometryLexeme = original ? OriginalRows.GeometryLexicalText(session) : CompiledRows.GeometryLexicalText(session);
+            int xmlHash = original ? OriginalRows.XmlProcessHash(session) : CompiledRows.XmlProcessHash(session);
+            if (xmlLexeme != "<unparsed" || geometryLexeme != "POINT(4 5)" || xmlHash != StringComparer.Ordinal.GetHashCode("<process/>"))
+                throw new Exception("Serialized data or its process-local ordinal hash changed.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            void VerifyOrder<T>(Func<T> run, T expected, string? rejection)
+            {
+                try
+                {
+                    var value = run();
+                    if (rejection is not null || !EqualityComparer<T>.Default.Equals(value, expected))
+                        throw new Exception($"Unexpected aggregate ordering value {value}.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == rejection) { }
+            }
+            VerifyOrder(() => original ? OriginalRows.OrderedRank(session) : CompiledRows.OrderedRank(session), 2L, null);
+            VerifyOrder(() => original ? OriginalRows.OrderedGroupConcat(session) : CompiledRows.OrderedGroupConcat(session), "rye,tea", null);
+            string? ReadJsonOrder()
+            {
+                var result = original ? OriginalRows.OrderedJsonArray(session) : CompiledRows.OrderedJsonArray(session);
+                using var parsed = System.Text.Json.JsonDocument.Parse(result!.Value.JsonData());
+                return string.Join(",", parsed.RootElement.EnumerateArray().Select(e => e.GetInt32()));
+            }
+            VerifyOrder(ReadJsonOrder, "43,21", null);
+            VerifyOrder(() => original ? OriginalRows.OrderedXmlElements(session) : CompiledRows.OrderedXmlElements(session), "<n>rye</n><n>tea</n>",
+                postgresXml ? null : "XML");
+#endif
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
             if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");

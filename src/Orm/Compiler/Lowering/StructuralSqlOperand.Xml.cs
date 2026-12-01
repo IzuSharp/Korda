@@ -7,7 +7,7 @@ internal sealed partial class StructuralSqlOperand
 {
     private bool TryReadXml(IOperation input, out object? value)
     {
-        value = null;
+        if (TryReadSerialized(input, out value)) return true;
         if (input is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32,
                 Operand.Type: { } enumType, Operand: var ordinal } && IsXmlType(enumType, typeof(XmlPassingMode)))
         {
@@ -27,7 +27,7 @@ internal sealed partial class StructuralSqlOperand
         var row = matcher.Match(method).Binding;
         if (row is null) return false;
         if (TryReadXmlInput(call, row, out value)) return true;
-        if (row.ResultRuleId != "xml.closed" ||
+        if (row.ResultRuleId is not ("xml.closed" or "aggregate.closed-order") ||
             row.SemanticRecipeId != row.ReplayRecipeId || row.ReplayRecipeId != method.ContainingType.ToDisplayString() + "." + method.Name)
             return false;
         object? receiver = call.Instance is { } instance ? Read(instance, instance.Type!) : null;
@@ -36,10 +36,13 @@ internal sealed partial class StructuralSqlOperand
             arguments[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
         value = method.ContainingType.Name switch
         {
+            _ when row.ResultRuleId == "aggregate.closed-order" => StructuralAggregateOrder.Apply(method.Name, arguments, call),
             nameof(XmlModelOperations) => StructuralXmlModel.Apply(method.Name, arguments, call),
             _ => StructuralXml.Apply(method.Name, receiver, arguments, call)
         };
-        if (!row.ReceiverOperations.IsEmpty && arguments[0] is Condition condition)
+        if (!row.ReceiverOperations.IsEmpty && row.ResultRuleId == "aggregate.closed-order")
+            RecordReceiverOperation(row, input, StructuralAggregateOrder.Receiver(value, input));
+        else if (!row.ReceiverOperations.IsEmpty && arguments[0] is Condition condition)
             RecordReceiverOperation(row, input, condition.Node is NotNode ? "isnotdocument" : "isdocument");
         IncludesStructuralQuery = true;
         recipes.Add(row.ReplayRecipeId);

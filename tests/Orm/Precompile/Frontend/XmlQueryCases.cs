@@ -34,10 +34,34 @@ internal static partial class ArrayQueryCases
     internal static void VerifyXml(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         XmlBoundaries(basis, profiles);
+        VerifyCases(basis, profiles, SerializedQueries(), ["document.serialized-data", "document.lexical", "document.runtime-value",
+            "aggregate.closed-order"], "SerializedAndOrdered");
         VerifyCases(basis, profiles, XmlQueries().Concat(XmlModelQueries()), ["xml.closed"], "SqlXml");
         VerifyCases(basis, profiles, XmlValueQueries(), ["xml.captured-value"], "XmlCapturedValue", ", SqlXml RuntimeXml");
         VerifyCases(basis, profiles, XmlTextQueries(), ["xml.captured-text"], "XmlCapturedText", ", string RuntimeXmlText");
     }
+
+    private static IEnumerable<ArrayCase> SerializedQueries() =>
+    [
+        XmlCase(() => Sql.Select(Sql.Literal(SqlXml.ValueOf("<r/>").Data))),
+        XmlCase(() => Sql.Select(Sql.Literal(SqlXml.ValueOf(null).ToString()))),
+        XmlCase(() => Sql.Select(Sql.Literal(SqlXml.OrNull(null) is null))),
+        XmlCase(() => Sql.Select(Sql.Literal(SqlXml.ValueOf("<r/>").Equals((object)SqlXml.OrNull("<r/>")!)))),
+        XmlCase(() => Sql.Select(Sql.Value(SqlXml.ValueOf("lexical").GetHashCode()))),
+        XmlCase(() => Sql.Select(Sql.Literal(SqlGeometry.OrNull(null) is null))),
+        XmlCase(() => Sql.Select(Sql.Literal(SqlGeometry.ValueOf("POINT(4 5)").Data))),
+        XmlCase(() => Sql.Select(Sql.Literal(SqlGeography.OrNull("POINT(8 9)")!.Data))),
+        XmlCase(() => Sql.Select(Sql.Literal(SqlGeography.ValueOf(null).Data))),
+        XmlCase(() => Sql.Select(Sql.Literal(SqlDecfloat.OrNull(null) is null))),
+        XmlCase(() => Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("1.000E+50").Data))),
+        XmlCase(() => Sql.Select(Sql.Rank(new IField[]{ Sql.One() }).OrderBy(Sql.Two().Desc()))),
+        XmlCase(() => Sql.Select(Sql.GroupConcat(Sql.One()).OrderBy((IEnumerable<SortField>)[Sql.Two().Asc()]))),
+        XmlCase(() => Sql.Select(Sql.GroupConcat(Sql.One(), Sql.Literal("!")))),
+        XmlCase(() => Sql.Select(Sql.GroupConcatDistinct(Sql.One()))),
+        XmlCase(() => Sql.Select(Sql.GroupConcatDistinct(Sql.One(), Sql.Literal(";")))),
+        XmlCase(() => Sql.Select(Sql.JsonArrayAgg(Sql.One()).OrderBy(Sql.Two().Desc()))),
+        Serialize(() => Sql.XmlAgg(XmlRoot, XmlNullable).OrderBy((IEnumerable<SortField>)[Sql.One().Asc()]))
+    ];
 
     private static void XmlBoundaries(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
@@ -49,6 +73,7 @@ internal static partial class ArrayQueryCases
                     .IsDocument().GetXmlDocumentField().AsField(SqlXml.Type), SqlTypes.Text)).First(s);
                 string Negative(OrmSession s) => Sql.Select(Sql.XmlSerializeContent(Sql.XmlElement("r", SqlXml.Type, Sql.One())
                     .IsNotDocument().GetXmlDocumentField().AsField(SqlXml.Type), SqlTypes.Text)).First(s);
+                int LiteralHash(OrmSession s) => Sql.Select(Sql.Literal(SqlXml.ValueOf("hash").GetHashCode())).First(s);
                 string WrongShape(OrmSession s) => Sql.Select(Sql.XmlElement("r", SqlXml.Type, Sql.One()).GetXmlCommentText().AsField(SqlTypes.Text)).First(s);
             }
             """;
@@ -58,9 +83,9 @@ internal static partial class ArrayQueryCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 3 || sites[0].Plan?.StructuralQuery?.ReceiverOperations.Values.Single() != "model.e14.isdocument.read-field" ||
+        if (sites.Length != 4 || sites[0].Plan?.StructuralQuery?.ReceiverOperations.Values.Single() != "model.e14.isdocument.read-field" ||
             sites[1].Plan?.StructuralQuery?.ReceiverOperations.Values.Single() != "model.e14.isnotdocument.read-field" ||
-            sites[2].Diagnostic?.Code != "ORMPC008")
+            sites[2].Diagnostic?.Code != "ORMPC004" || sites[3].Diagnostic?.Code != "ORMPC008")
             throw new InvalidDataException("The XML predicates lost their positive/negative model operation or accepted an unrelated XML node.");
     }
 

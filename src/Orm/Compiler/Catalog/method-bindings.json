@@ -483725,7 +483725,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.IsDocument",
-      "AvailabilityId": "document.is-document"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -483755,7 +483755,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.IsNotDocument",
-      "AvailabilityId": "document.is-not-document"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -483794,7 +483794,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlAgg",
-      "AvailabilityId": "document.xml-agg"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -483824,7 +483824,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlAttributes",
-      "AvailabilityId": "document.xml-attributes"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -483854,7 +483854,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlAttributes",
-      "AvailabilityId": "document.xml-attributes"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -483893,7 +483893,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlComment",
-      "AvailabilityId": "document.xml-comment"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -483932,7 +483932,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlConcat",
-      "AvailabilityId": "document.xml-concat"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -483971,7 +483971,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlConcat",
-      "AvailabilityId": "document.xml-concat"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484019,7 +484019,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlElement",
-      "AvailabilityId": "document.xml-element"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484067,7 +484067,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlElement",
-      "AvailabilityId": "document.xml-element"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484124,7 +484124,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlElement",
-      "AvailabilityId": "document.xml-element"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484181,7 +484181,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlElement",
-      "AvailabilityId": "document.xml-element"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484229,7 +484229,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlElement",
-      "AvailabilityId": "document.xml-element"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484277,7 +484277,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlElement",
-      "AvailabilityId": "document.xml-element"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484334,7 +484334,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlElement",
-      "AvailabilityId": "document.xml-element"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484391,7 +484391,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlElement",
-      "AvailabilityId": "document.xml-element"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484421,7 +484421,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlExists",
-      "AvailabilityId": "document.xml-exists"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484469,7 +484469,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlExists",
-      "AvailabilityId": "document.xml-exists"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484508,7 +484508,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlForest",
-      "AvailabilityId": "document.xml-forest"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484547,7 +484547,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlForest",
-      "AvailabilityId": "document.xml-forest"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484586,7 +484586,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlParseContent",
-      "AvailabilityId": "document.xml-parse-content"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484625,7 +484625,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlParseDocument",
-      "AvailabilityId": "document.xml-parse-document"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484673,7 +484673,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlPi",
-      "AvailabilityId": "document.xml-pi"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484721,7 +484721,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlPi",
-      "AvailabilityId": "document.xml-pi"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484760,7 +484760,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlPi",
-      "AvailabilityId": "document.xml-pi"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484808,7 +484808,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlPi",
-      "AvailabilityId": "document.xml-pi"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484838,7 +484838,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlQuery",
-      "AvailabilityId": "document.xml-query"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484895,7 +484895,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlQuery",
-      "AvailabilityId": "document.xml-query"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484934,7 +484934,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlSerializeContent",
-      "AvailabilityId": "document.xml-serialize-content"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484973,7 +484973,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlSerializeDocument",
-      "AvailabilityId": "document.xml-serialize-document"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -485003,7 +485003,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.XmlExistsPassingStep.Passing",
-      "AvailabilityId": "document.xml-exists"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -485033,7 +485033,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.XmlExistsPassingStep.PassingByRef",
-      "AvailabilityId": "document.xml-exists"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -485063,7 +485063,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.XmlExistsPassingStep.PassingByValue",
-      "AvailabilityId": "document.xml-exists"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486107,7 +486107,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.XmlQueryPassingStep.Passing",
-      "AvailabilityId": "document.xml-query"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486146,7 +486146,7 @@
       "ResultRuleId": "xml.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.XmlQueryPassingStep.PassingByRef",
-      "AvailabilityId": "document.xml-query"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486185,7 +486185,7 @@
       "ResultRuleId": "xml.captured-text",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlComment",
-      "AvailabilityId": "document.xml-comment"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486215,7 +486215,7 @@
       "ResultRuleId": "xml.captured-text",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlExists",
-      "AvailabilityId": "document.xml-exists"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486254,7 +486254,7 @@
       "ResultRuleId": "xml.captured-text",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlParseContent",
-      "AvailabilityId": "document.xml-parse-content"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486293,7 +486293,7 @@
       "ResultRuleId": "xml.captured-text",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlParseDocument",
-      "AvailabilityId": "document.xml-parse-document"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486323,7 +486323,7 @@
       "ResultRuleId": "xml.captured-text",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlQuery",
-      "AvailabilityId": "document.xml-query"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486362,7 +486362,7 @@
       "ResultRuleId": "xml.captured-value",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlSerializeContent",
-      "AvailabilityId": "document.xml-serialize-content"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486401,7 +486401,7 @@
       "ResultRuleId": "xml.captured-value",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.Sql.XmlSerializeDocument",
-      "AvailabilityId": "document.xml-serialize-document"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486431,7 +486431,7 @@
       "ResultRuleId": "xml.captured-value",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.XmlExistsPassingStep.Passing",
-      "AvailabilityId": "document.xml-exists"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486461,7 +486461,7 @@
       "ResultRuleId": "xml.captured-value",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.XmlExistsPassingStep.PassingByRef",
-      "AvailabilityId": "document.xml-exists"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486491,7 +486491,7 @@
       "ResultRuleId": "xml.captured-value",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.XmlExistsPassingStep.PassingByValue",
-      "AvailabilityId": "document.xml-exists"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486521,7 +486521,7 @@
       "ResultRuleId": "xml.captured-value",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.XmlQueryPassingStep.Passing",
-      "AvailabilityId": "document.xml-query"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -486551,7 +486551,603 @@
       "ResultRuleId": "xml.captured-value",
       "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
       "ReplayRecipeId": "Korda.Orm.XmlQueryPassingStep.PassingByRef",
-      "AvailabilityId": "document.xml-query"
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModifierOperations.OrderBy``1(Korda.Orm.Field{``0},Korda.Orm.SortField[])",
+      "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+      "MethodName": "OrderBy",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SortField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 1,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModifierOperations.OrderBy",
+      "ResultRuleId": "aggregate.closed-order",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.OrderBy",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "array-or-group-concat",
+          "OperationId": "aggregate.orderBy",
+          "AvailabilityId": "aggregate.orderBy"
+        },
+        {
+          "ReceiverKind": "json-array",
+          "OperationId": "document.aggregate-order",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "ordered",
+          "OperationId": "aggregate.modifier.orderBy",
+          "AvailabilityId": "combined-aggregate"
+        },
+        {
+          "ReceiverKind": "xml",
+          "OperationId": "document.xml-aggregate-order",
+          "AvailabilityId": "default"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.AggregateModifierOperations.OrderBy``1(Korda.Orm.Field{``0},System.Collections.Generic.IEnumerable{Korda.Orm.SortField})",
+      "DeclaringType": "Korda.Orm.AggregateModifierOperations",
+      "MethodName": "OrderBy",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SortField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 1,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.AggregateModifierOperations.OrderBy",
+      "ResultRuleId": "aggregate.closed-order",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.OrderBy",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "array-or-group-concat",
+          "OperationId": "aggregate.orderBy",
+          "AvailabilityId": "aggregate.orderBy"
+        },
+        {
+          "ReceiverKind": "json-array",
+          "OperationId": "document.aggregate-order",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "ordered",
+          "OperationId": "aggregate.modifier.orderBy",
+          "AvailabilityId": "combined-aggregate"
+        },
+        {
+          "ReceiverKind": "xml",
+          "OperationId": "document.xml-aggregate-order",
+          "AvailabilityId": "default"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.GroupConcat``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "GroupConcat",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.groupConcat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.GroupConcat",
+      "ResultRuleId": "aggregate.closed-order",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.GroupConcat",
+      "AvailabilityId": "aggregate.groupConcat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.GroupConcat``1(Korda.Orm.Field{``0},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "GroupConcat",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.groupConcat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.GroupConcat",
+      "ResultRuleId": "aggregate.closed-order",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.GroupConcat",
+      "AvailabilityId": "aggregate.groupConcat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.GroupConcatDistinct``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "GroupConcatDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.groupConcatDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.GroupConcatDistinct",
+      "ResultRuleId": "aggregate.closed-order",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.GroupConcatDistinct",
+      "AvailabilityId": "aggregate.groupConcatDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.GroupConcatDistinct``1(Korda.Orm.Field{``0},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "GroupConcatDistinct",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "aggregate.groupConcatDistinct",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.GroupConcatDistinct",
+      "ResultRuleId": "aggregate.closed-order",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.GroupConcatDistinct",
+      "AvailabilityId": "aggregate.groupConcatDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlData.get_Data",
+      "DeclaringType": "Korda.Orm.SqlData",
+      "MethodName": "get_Data",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlData.get_Data",
+      "ResultRuleId": "document.serialized-data",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlData.get_Data",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "serialized",
+          "OperationId": "value.serialized-data",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "xml",
+          "OperationId": "document.xml-lexical",
+          "AvailabilityId": "default"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDecfloat.OrNull(System.String)",
+      "DeclaringType": "Korda.Orm.SqlDecfloat",
+      "MethodName": "OrNull",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDecfloat",
+      "OperationId": "value.decfloat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlDecfloat.OrNull",
+      "ResultRuleId": "document.lexical",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDecfloat.OrNull",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDecfloat.ValueOf(System.String)",
+      "DeclaringType": "Korda.Orm.SqlDecfloat",
+      "MethodName": "ValueOf",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDecfloat",
+      "OperationId": "value.decfloat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlDecfloat.ValueOf",
+      "ResultRuleId": "document.lexical",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDecfloat.ValueOf",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlGeography.OrNull(System.String)",
+      "DeclaringType": "Korda.Orm.SqlGeography",
+      "MethodName": "OrNull",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlGeography",
+      "OperationId": "value.geography",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlGeography.OrNull",
+      "ResultRuleId": "document.lexical",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlGeography.OrNull",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlGeography.ValueOf(System.String)",
+      "DeclaringType": "Korda.Orm.SqlGeography",
+      "MethodName": "ValueOf",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlGeography",
+      "OperationId": "value.geography",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlGeography.ValueOf",
+      "ResultRuleId": "document.lexical",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlGeography.ValueOf",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlGeometry.OrNull(System.String)",
+      "DeclaringType": "Korda.Orm.SqlGeometry",
+      "MethodName": "OrNull",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlGeometry",
+      "OperationId": "value.geometry",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlGeometry.OrNull",
+      "ResultRuleId": "document.lexical",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlGeometry.OrNull",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlGeometry.ValueOf(System.String)",
+      "DeclaringType": "Korda.Orm.SqlGeometry",
+      "MethodName": "ValueOf",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlGeometry",
+      "OperationId": "value.geometry",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlGeometry.ValueOf",
+      "ResultRuleId": "document.lexical",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlGeometry.ValueOf",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlXml.Equals(System.Object)",
+      "DeclaringType": "Korda.Orm.SqlXml",
+      "MethodName": "Equals",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Object"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": "document.xml-lexical",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlXml.Equals",
+      "ResultRuleId": "document.lexical",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlXml.Equals",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlXml.GetHashCode",
+      "DeclaringType": "Korda.Orm.SqlXml",
+      "MethodName": "GetHashCode",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Int32",
+      "OperationId": "document.xml-lexical",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlXml.GetHashCode",
+      "ResultRuleId": "document.runtime-value",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlXml.GetHashCode",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlXml.OrNull(System.String)",
+      "DeclaringType": "Korda.Orm.SqlXml",
+      "MethodName": "OrNull",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlXml",
+      "OperationId": "document.xml-lexical",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlXml.OrNull",
+      "ResultRuleId": "document.lexical",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlXml.OrNull",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlXml.ToString",
+      "DeclaringType": "Korda.Orm.SqlXml",
+      "MethodName": "ToString",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": "document.xml-lexical",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlXml.ToString",
+      "ResultRuleId": "document.lexical",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlXml.ToString",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlXml.ValueOf(System.String)",
+      "DeclaringType": "Korda.Orm.SqlXml",
+      "MethodName": "ValueOf",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlXml",
+      "OperationId": "document.xml-lexical",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "text.literal"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlXml.ValueOf",
+      "ResultRuleId": "document.lexical",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlXml.ValueOf",
+      "AvailabilityId": "default"
     }
   ]
 }
