@@ -223,6 +223,35 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static JsonText ClosedJsonArray(OrmSession session) =>
+        Sql.Select(Sql.JsonArray(Sql.One(), Sql.Literal("green"), Sql.Literal((int?)null)).NullOnNull()).First(session);
+
+    internal static JsonText ClosedJsonObject(OrmSession session) =>
+        Sql.Select(Sql.JsonObject(Sql.Key(Sql.Literal("n")).Value(Sql.Two()), Sql.NoJsonEntry(SqlTypes.Int32))).First(session);
+
+    internal static JsonText ClosedJsonQueryArray(OrmSession session) =>
+        Sql.Select(Sql.JsonArray(Sql.Select(Sql.One())).WithJsonArraySelect(Sql.Select(Sql.Two()))).First(session);
+
+    internal static int ClosedJsonReplacedEntry(OrmSession session) =>
+        Sql.Select(Sql.JsonObjectAgg(Sql.JsonEntry(Sql.Literal("first"), Sql.One()))
+            .WithJsonObjectAggEntry(Sql.JsonEntry(Sql.Literal("replacement"), Sql.Two()))
+            .GetJsonObjectAggEntry().GetJsonEntryValue().AsField(SqlTypes.Int32)).First(session);
+
+    internal static JsonText? ClosedJsonAggregate(OrmSession session) =>
+        Sql.Select(Sql.JsonArrayAgg(Sql.One()).WithJsonArrayAggField(Sql.Two())).First(session);
+
+    internal static int ClosedJsonFieldCount(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.JsonArray(Sql.One()).WithJsonArrayFields(new IField[] { Sql.One(), Sql.Two() })
+            .GetJsonArrayFields().Length)).First(session);
+
+    internal static string ClosedJsonAlias(OrmSession session) =>
+        Sql.Select(Sql.JsonEntry(Sql.One().As("alias_name")).Key).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static JsonbText ClosedBinaryJson(OrmSession session) =>
+        Sql.Select(Sql.JsonbObject(Sql.Literal("n"), Sql.Select(Sql.Two()), SqlTypes.NullableInt32)).First(session);
+#endif
+
     internal static int ArrayAppendOperand(OrmSession session) =>
         Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())
             .WithArrayAppendAppend(Sql.Literal(17)).GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(session);

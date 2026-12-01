@@ -35,6 +35,11 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    documents = [s for s in sites if any(op.startswith(("document.json-", "model.e13.json")) for op in s["bindingIds"])]
+    assert len(documents) == 7 and all(len(s["templates"]) == 1 for s in documents)
+    assert any("model.e13.jsonarray.replace-select" in s["bindingIds"] for s in documents)
+    assert any("model.e13.jsonobjectagg.replace-entry" in s["bindingIds"] for s in documents)
+    sites = [s for s in sites if s not in documents]
     arrays = [s for s in sites if "array.construct" in s["bindingIds"]]
     assert len(arrays) == 2 and any("array.append" in s["bindingIds"] for s in arrays)
     assert all(len(s["templates"]) == 1 for s in arrays)

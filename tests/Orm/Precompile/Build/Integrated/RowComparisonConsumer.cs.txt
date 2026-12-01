@@ -208,6 +208,41 @@ internal static class RowComparisonConsumer
                 catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
                 if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
             }
+            var jsonList = original ? OriginalRows.ClosedJsonArray(session) : CompiledRows.ClosedJsonArray(session);
+            using (var result = System.Text.Json.JsonDocument.Parse(jsonList.JsonData()))
+            {
+                var row = result.RootElement;
+                if (row.GetArrayLength() != 3 || row[0].GetInt32() != 1 || row[1].GetString() != "green" ||
+                    row[2].ValueKind != System.Text.Json.JsonValueKind.Null) throw new Exception("JSON array value or SQL NULL changed.");
+            }
+            var jsonObject = original ? OriginalRows.ClosedJsonObject(session) : CompiledRows.ClosedJsonObject(session);
+            using (var result = System.Text.Json.JsonDocument.Parse(jsonObject.JsonData()))
+                if (result.RootElement.EnumerateObject().Count() != 1 || result.RootElement.GetProperty("n").GetInt32() != 2)
+                    throw new Exception("JSON member omission or captured key changed.");
+            var queryArray = original ? OriginalRows.ClosedJsonQueryArray(session) : CompiledRows.ClosedJsonQueryArray(session);
+            var aggregate = original ? OriginalRows.ClosedJsonAggregate(session) : CompiledRows.ClosedJsonAggregate(session);
+            foreach (var values in new[] { queryArray, aggregate ?? throw new Exception("Expected a nonempty SQL/JSON aggregate.") })
+            {
+                using var result = System.Text.Json.JsonDocument.Parse(values.JsonData());
+                if (result.RootElement.GetArrayLength() != 1 || result.RootElement[0].GetInt32() != 2)
+                    throw new Exception("SQL/JSON array query or aggregate lost its replacement value.");
+            }
+            int jsonMember = original ? OriginalRows.ClosedJsonReplacedEntry(session) : CompiledRows.ClosedJsonReplacedEntry(session);
+            int jsonFields = original ? OriginalRows.ClosedJsonFieldCount(session) : CompiledRows.ClosedJsonFieldCount(session);
+            string jsonAlias = original ? OriginalRows.ClosedJsonAlias(session) : CompiledRows.ClosedJsonAlias(session);
+            if (jsonMember != 2 || jsonFields != 2 || jsonAlias != "alias_name")
+                throw new Exception("The JSON model lost its replacement entry, field count or declared alias.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            bool postgresJson = db.GetType().Namespace == "Npgsql";
+            try
+            {
+                var binary = original ? OriginalRows.ClosedBinaryJson(session) : CompiledRows.ClosedBinaryJson(session);
+                using var result = System.Text.Json.JsonDocument.Parse(binary.JsonData());
+                if (!postgresJson || result.RootElement.GetProperty("n").GetInt32() != 2)
+                    throw new Exception("The JSONB scalar subquery member lost its value or accepted another profile.");
+            }
+            catch (KordaOrmException error) when (!postgresJson && error.Code == "KORM-DIALECT-001" && error.Operation == "jsonb.type") { }
+#endif
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
             if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");
