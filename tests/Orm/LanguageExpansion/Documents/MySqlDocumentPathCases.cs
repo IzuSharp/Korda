@@ -118,7 +118,9 @@ internal static class MySqlDocumentPathCases
                 Integer(SqlTypes.NullableInt64, 7L, 11L);
                 Integer(SqlTypes.NullableUInt64, 7UL, 11UL);
                 var number = Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32);
-                Reject(number.DefaultOnError(Sql.Value((int?)7, SqlTypes.NullableInt32)), "document.maria.json-value.integer-default");
+                var outsideColumn = Table.Define(Sql.Name("j")).Column("other", SqlTypes.NullableInt32);
+                Reject(number.DefaultOnEmpty(Sql.Value((int?)7, SqlTypes.NullableInt32)).DefaultOnError(outsideColumn),
+                    "document.maria.json-value.integer-default");
                 Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
                     "document.json-table-path.path-parameter");
                 Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
@@ -137,7 +139,19 @@ internal static class MySqlDocumentPathCases
                             throw new Exception("Missing MariaDB integer JSON_VALUE capability " + operation + "/" + target);
                     }
                     Emit("integer-default-" + target, field.DefaultOnEmpty(Sql.Literal<T?>(missing, type)).DefaultOnError(Sql.Literal<T?>(invalid, type)));
-                    Emit("integer-null-" + target, field.NullOnEmpty().NullOnError());
+                    var emptyValue = Sql.Param("on_empty_integer", type);
+                    var errorValue = Sql.Param("on_error_integer", type);
+                    var dynamicDefaults = field.DefaultOnEmpty(Sql.Value(emptyValue)).DefaultOnError(Sql.Value(errorValue));
+                    var visits = new List<(SlotId, SqlTypeDescriptor)>();
+                    var boundSql = new TestWriter(profile, item => visits.Add((item.Slot, item.Type))).Render(dynamicDefaults.Node);
+                    if (!visits.SequenceEqual(new[] { (emptyValue.Id, type.Descriptor), (errorValue.Id, type.Descriptor),
+                            (document.Id, Sql.NullableJsonType.Descriptor) }))
+                        throw new Exception("MariaDB JSON fallback changed the parameter order or width " + target);
+                    File.WriteAllText(Path.Combine(directory, family + "-path-integer-bound-" + target + ".sql"), "SELECT " + boundSql);
+                    foreach (string operation in new[] { "document.json-value", "document.default-on-empty", "document.default-on-error" })
+                        if (caps.Require(operation, "maria.json-value.singular-path." + target + ".bound-default").State != SqlCapabilityState.Emulated)
+                            throw new Exception("Missing bound MariaDB integer fallback " + target);
+                    Emit("integer-null-" + target, field.DefaultOnEmpty(Sql.Literal<T?>(null, type)).NullOnError());
                     Emit("integer-error-" + target, field.ErrorOnEmpty().ErrorOnError());
                 }
             }

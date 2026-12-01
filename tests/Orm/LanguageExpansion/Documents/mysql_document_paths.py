@@ -13,7 +13,7 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = 0
 
-    def execute(case, document, *, metadata=False, correlated=False, raw=False):
+    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None):
         nonlocal executed
         selected = (directory / (prefix + "-path-" + case + ".sql")).read_text()
         representation = document if raw else json.dumps(document, ensure_ascii=False)
@@ -24,10 +24,14 @@ def verify(client, family, directory, env=None):
             selected = "SELECT (" + selected.replace(marker, "FROM JSON_TABLE(j.doc,", 1) + ") FROM (SELECT ? AS doc) AS j"
         if metadata:
             selected = "CREATE TEMPORARY TABLE korda_document_path_type AS " + selected + " AS extracted"
+        values = """SET @e='{"empty":true}', @r='["error"]'; """
+        if fallbacks is not None:
+            missing, invalid = ("NULL" if v is None else str(v) for v in fallbacks)
+            values = f"SET @e={missing}, @r={invalid}; "
+        arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
-                  "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload +
-                  "; SET @e='{\"empty\":true}', @r='[\"error\"]'; PREPARE j FROM @stmt; EXECUTE j USING " +
-                  ("@e,@r,@doc" if case == "scalar-default" else "@doc") + "; DEALLOCATE PREPARE j;")
+                  "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
+                  values + "PREPARE j FROM @stmt; EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
         if metadata:
             script += " SHOW COLUMNS FROM korda_document_path_type;"
         executed += 1
@@ -128,6 +132,12 @@ def verify(client, family, directory, env=None):
                 else:
                     assert result.returncode == 0 and result.stdout.strip() == expected, (target, doc, result.stdout, result.stderr)
 
+            for doc, values, expected in [
+                    ({}, (minimum, maximum), str(minimum)), ({"n": maximum + 1}, (minimum, maximum), str(maximum)),
+                    ({"n": 32}, (None, None), "32"), ({"n": None}, (minimum, maximum), "NULL"),
+                    ({}, (None, maximum), "NULL"), ({"n": "bad"}, (minimum, None), "NULL")]:
+                result = execute("integer-bound-" + target, doc, fallbacks=values)
+                assert result.returncode == 0 and result.stdout.strip() == expected, (target, doc, result.stdout, result.stderr)
             result = execute("integer-default-" + target, {"n": 1}, metadata=True)
             assert result.returncode == 0, result.stderr
             wire, nullable = result.stdout.rstrip("\n").split("\t")[1:3]

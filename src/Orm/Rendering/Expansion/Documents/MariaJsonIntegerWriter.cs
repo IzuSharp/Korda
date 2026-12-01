@@ -5,12 +5,14 @@ internal static class MariaJsonIntegerWriter
     internal static void Write(JsonConstructionNode node, SqlNode document, string sqlPath,
         JsonIntegerTarget target, ISqlWriter writer)
     {
-        string empty = Outcome(node.OnEmpty, target);
-        string error = Outcome(node.OnError, target);
-        writer.Write("(SELECT CAST(CASE WHEN j.present=0 THEN " + empty +
-            " WHEN j.v IS NULL OR JSON_TYPE(j.v)='NULL' THEN NULL WHEN k.n IS NULL OR k.n NOT BETWEEN " +
-            target.Minimum + " AND " + target.Maximum + " THEN " + error + " ELSE k.n END AS " + target.Store +
-            ") FROM JSON_TABLE(");
+        string? empty = Outcome(node.OnEmpty, target);
+        string? error = Outcome(node.OnError, target);
+        writer.Write("(SELECT CAST(CASE WHEN j.present=0 THEN ");
+        WriteOutcome(empty, node.OnEmpty, target, writer);
+        writer.Write(" WHEN j.v IS NULL OR JSON_TYPE(j.v)='NULL' THEN NULL WHEN k.n IS NULL OR k.n NOT BETWEEN " +
+            target.Minimum + " AND " + target.Maximum + " THEN ");
+        WriteOutcome(error, node.OnError, target, writer);
+        writer.Write(" ELSE k.n END AS " + target.Store + ") FROM JSON_TABLE(");
         writer.Visit(document, 0);
         writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + sqlPath + "', v JSON PATH '" + sqlPath +
             "' NULL ON EMPTY NULL ON ERROR, t LONGTEXT PATH '" + sqlPath + "' NULL ON EMPTY NULL ON ERROR)) AS j");
@@ -41,12 +43,22 @@ internal static class MariaJsonIntegerWriter
             "'e',s.dot_pos+s.exp10) END, '$' COLUMNS(n DECIMAL(65,0) PATH '$' NULL ON ERROR)) AS k)");
     }
 
-    private static string Outcome(DocumentOutcome outcome, JsonIntegerTarget target) => outcome.Policy switch
+    private static void WriteOutcome(string? sql, DocumentOutcome outcome, JsonIntegerTarget target, ISqlWriter writer)
+    {
+        if (sql is not null) { writer.Write(sql); return; }
+        writer.Write("CAST(");
+        writer.Visit(outcome.DefaultValue!, 0);
+        writer.Write(" AS " + target.Store + ")");
+    }
+
+    private static string? Outcome(DocumentOutcome outcome, JsonIntegerTarget target) => outcome.Policy switch
     {
         DocumentOnOutcome.Default or DocumentOnOutcome.Null => "NULL",
         DocumentOnOutcome.Error => "(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE j.present>=0)",
+        DocumentOnOutcome.Value when outcome.DefaultValue is ParameterNode => null,
+        DocumentOnOutcome.Value when outcome.DefaultValue is LiteralNode { Value: TypedLiteral.NullValue } => "NULL",
         DocumentOnOutcome.Value when JsonIntegerTarget.FixedValue(outcome, target.Store) is { } value => value,
         _ => throw new KordaOrmException("KORM-DIALECT-001", "document.maria.json-value.integer-default",
-            "The integer outcome requires a fixed literal of its declared type.")
+            "The integer outcome requires a literal or parameter of its declared type.")
     };
 }
