@@ -35,6 +35,10 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    arrays = [s for s in sites if "array.construct" in s["bindingIds"]]
+    assert len(arrays) == 2 and any("array.append" in s["bindingIds"] for s in arrays)
+    assert all(len(s["templates"]) == 1 for s in arrays)
+    sites = [s for s in sites if s not in arrays]
     combined_windows = [site for site in sites if "execution.render-and-bind" in site["bindingIds"]]
     assert len(combined_windows) == 1 and "window.lag.windowArgs" in combined_windows[0]["bindingIds"]
     sites = [site for site in sites if site not in combined_windows]

@@ -6,7 +6,7 @@ namespace Korda.Orm.Compiler.Lowering;
 internal sealed partial class StructuralSqlOperand
 {
     // View and table bodies retain the original projection fields, result shape and captures.
-    private static Query<object> PreserveShape<T>(Query<T> source) =>
+    internal static Query<object> PreserveShape<T>(Query<T> source) =>
         new(new(source.Projection.Shape, source.Projection.Fields), source.Node, source.Captured);
 
     private static Query<object>? Projection(IField first, IField? second) => first switch
@@ -85,6 +85,7 @@ internal sealed partial class StructuralSqlOperand
             (SpecialType.System_Double, double n) => Sql.Literal(n),
             (SpecialType.System_Decimal, decimal n) => Sql.Literal(n),
             (SpecialType.System_Boolean, bool flag) => Sql.Literal(flag),
+            (SpecialType.System_String, null) when method.IsGenericMethod => Sql.Literal<string?>(null),
             (SpecialType.System_String, string value) => method.IsGenericMethod ? Sql.Literal<string>(value) : Sql.Literal(value),
             _ => null
         };

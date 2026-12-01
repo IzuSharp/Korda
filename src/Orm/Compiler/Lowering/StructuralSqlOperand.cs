@@ -108,6 +108,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
         if (TryReadControl(input, out var control)) return control;
         if (TryInspect(input, out var inspected)) return inspected;
@@ -230,10 +231,12 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
 
     private object ReadArray(IOperation input, ITypeSymbol element, bool enumerable)
     {
+        if (input is IConversionOperation { OperatorMethod: null, Operand: ICollectionExpressionOperation literal })
+            input = literal;
         var source = input switch
         {
             IArrayCreationOperation { Initializer: { } initializer } => initializer.ElementValues,
-            ICollectionExpressionOperation collection => collection.Elements,
+            ICollectionExpressionOperation collection when collection.Elements.All(item => item is not ISpreadOperation) => collection.Elements,
             _ => throw new Unproved(input, "ORMPC004", "The DDL collection must have explicit, ordered elements.")
         };
         var values = source.Select(item => Read(item, element));
@@ -259,6 +262,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             "Korda.Orm.SqlTableElement" => Materialize<SqlTableElement>(),
             "Korda.Orm.SqlIndex" => Materialize<SqlIndex>(),
             "Korda.Orm.Field<string>" => Materialize<Field<string>>(),
+            _ when element is INamedTypeSymbol { Name: "Field", Arity: 1 } field && field.ContainingAssembly.Name == "Korda.Orm.Contracts" => Materialize<IField>(),
             "Korda.Orm.SqlViewField" => Materialize<SqlViewField>(),
             "Korda.Orm.SqlNamedType" => Materialize<SqlNamedType>(),
             "Korda.Orm.SqlKeyColumn" => Materialize<SqlKeyColumn>(),

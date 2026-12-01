@@ -10,10 +10,16 @@ internal static class StructuralQueryCompiler
 {
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher)
     {
-        if (source.DescendantsAndSelf().OfType<IInvocationOperation>().Any(call =>
-                call.TargetMethod.ContainingType.Name == nameof(Sql) && matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.captured"))
-            return false;
-        if (binding.ResultRuleId == "window.closed") return true;
+        bool arrayQuery = false;
+        foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
+        {
+            var rule = matcher.Match(call.TargetMethod).Binding?.ResultRuleId;
+            if (rule == "window.captured") return false;
+            if (rule is "array.closed" or "array.closed-lambda") arrayQuery = true;
+        }
+        if (binding.ResultRuleId is "window.closed" or "array.closed" or "array.closed-lambda" ||
+            arrayQuery && binding.OperationId is "select.projection" or "select.where")
+            return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&
             Unwrap(projection.Value) is IInvocationOperation window &&
             (matcher.Match(window.TargetMethod).Binding?.ResultRuleId == "window.closed" ||
@@ -45,6 +51,7 @@ internal static class StructuralQueryCompiler
         {
             if (reader.Read(source, source.Type!) is Query<object> query && reader.IncludesStructuralQuery)
             {
+                if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
                 problem = null;
                 return new(source, query, recipes.ToImmutable(), ids.Used, [.. reader.TableReads]);
             }

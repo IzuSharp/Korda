@@ -208,6 +208,28 @@ internal static class RowComparisonConsumer
                 catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
                 if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
             }
+            int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
+            int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
+            if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            bool postgresArrays = db.GetType().Namespace == "Npgsql";
+            VerifyArrayResult<int?>(() => original ? OriginalRows.SqlArrayReplacement(session) : CompiledRows.SqlArrayReplacement(session), 9, "ArrayGet");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.SqlArrayEmptyLength(session) : CompiledRows.SqlArrayEmptyLength(session), null, "ArrayLength");
+            VerifyArrayResult(() => original ? OriginalRows.SqlArrayContainsReplacement(session) : CompiledRows.SqlArrayContainsReplacement(session), 1, "ArrayContains");
+            VerifyArrayResult<string?>(() => original ? OriginalRows.SqlArraySplit(session) : CompiledRows.SqlArraySplit(session), "green", "ArrayGet");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.SqlArrayFilteredCount(session) : CompiledRows.SqlArrayFilteredCount(session), 1, "array.sql-type");
+            VerifyArrayResult<int?>(() => original ? OriginalRows.SqlArrayMappedElement(session) : CompiledRows.SqlArrayMappedElement(session), 2, "array.sql-type");
+            void VerifyArrayResult<T>(Func<T> read, T expected, string operation)
+            {
+                try
+                {
+                    var actual = read();
+                    if (!postgresArrays || !EqualityComparer<T>.Default.Equals(actual, expected))
+                        throw new Exception("Unexpected SQL array result for " + operation);
+                }
+                catch (KordaOrmException e) when (!postgresArrays && e.Code == "KORM-DIALECT-001" && e.Operation == operation) { }
+            }
+#endif
             if (db is Microsoft.Data.Sqlite.SqliteConnection && hit) CheckExplicitPages(session, original);
             foreach (int key in new[] { 3, 5, 7 })
             {

@@ -223,6 +223,43 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static int ArrayAppendOperand(OrmSession session) =>
+        Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())
+            .WithArrayAppendAppend(Sql.Literal(17)).GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(session);
+
+    internal static int ArrayElementCount(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()).GetArrayElements().Length)).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static int? SqlArrayReplacement(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayReplace(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()), Sql.One(), Sql.Literal(9)),
+            Sql.One(), SqlTypes.NullableInt32)).First(session);
+
+    internal static int? SqlArrayEmptyLength(OrmSession session) =>
+        Sql.Select(Sql.ArrayLength(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32)))).First(session);
+
+    internal static int SqlArrayContainsReplacement(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.ArrayContains(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()), Sql.Zero()).WithArrayContainsValue(Sql.Two())).First(session);
+
+    internal static string? SqlArraySplit(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.NullableText),
+            Sql.StringToArray(Sql.ArrayType(SqlTypes.NullableText), Sql.Literal("red,green"), Sql.Literal(",")),
+            Sql.Two(), SqlTypes.NullableText)).First(session);
+
+    internal static int? SqlArrayFilteredCount(OrmSession session) =>
+        Sql.Select(Sql.Cardinality(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayFilter(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.Zero(), Sql.One(), Sql.Two()),
+            Sql.Lambda("same", SqlTypes.Int32, value => value.Gt(Sql.Zero())))
+            .WithArrayFilterPredicate(Sql.Lambda("same", SqlTypes.Int32, value => value.Eq(Sql.Two()))))).First(session);
+
+    internal static int? SqlArrayMappedElement(OrmSession session) =>
+        Sql.Select(Sql.ArrayGet(Sql.ArrayType(SqlTypes.Int32), Sql.ArrayMap(Sql.ArrayType(SqlTypes.Int32),
+            Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()), Sql.ArrayType(SqlTypes.Int32), value => value),
+            Sql.Two(), SqlTypes.NullableInt32)).First(session);
+#endif
+
     internal static int FrozenLimit(in CapturedParameter<int> count, Func<OrmSession> open) =>
         Korda.Orm.Compilation.CompiledSqlReplay.Limit(Sql.Select(Sql.One()), in count).FirstOrDefault(open());
 
