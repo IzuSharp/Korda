@@ -16,12 +16,15 @@ internal static partial class NameInspectionLiteral
     {
         if (operand is IIsPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } or
                 INegatedPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } } } pattern &&
-            Declaration(pattern.Value, matcher, bindings) is { } member && member is Type or IField or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or Collation or Enum or SqlTypeDescriptor or SqlType<int> or ISqlSequenceDeclaration)
+            Declaration(pattern.Value, matcher, bindings) is { } member && member is Type or IField or SqlQueryOperand or Query<int> or string or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or Collation or Enum or SqlTypeDescriptor or SqlType<int> or ISqlSequenceDeclaration)
             return (member is MissingMetadataMember) == (pattern.Pattern is IConstantPatternOperation);
         if (operand is IPropertyReferenceOperation { Property.Name: "HasValue", Instance: { } nullable } &&
             nullable.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } &&
             Declaration(nullable, matcher, bindings) is { } optional && optional is MissingMetadataMember or Enum)
             return optional is Enum;
+        if (operand is IPropertyReferenceOperation { Property.Name: "Value", Instance: { } optionalValue } &&
+            optionalValue.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } &&
+            Declaration(optionalValue, matcher, bindings) is Enum enumValue) return enumValue;
         if (operand is IConversionOperation { OperatorMethod: null, Type.SpecialType: SpecialType.System_Int32 } numeric &&
             Declaration(numeric.Operand, matcher, bindings) is Enum flag) return Convert.ToInt32(flag);
         if (operand is IArrayElementReferenceOperation { Indices: [{ ConstantValue: { HasValue: true, Value: int ordinal } }] } read &&

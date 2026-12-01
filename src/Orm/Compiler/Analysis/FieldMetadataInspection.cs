@@ -86,6 +86,9 @@ internal static partial class NameInspectionLiteral
             {
                 case nameof(FieldOperations.As) when method.Parameters[1].Type.Name == nameof(SqlName): return field.As(Identifier(args[1]));
                 case nameof(FieldOperations.As) when method.Parameters[1].Type.SpecialType == SpecialType.System_String: return field.As(Text(args[1]));
+                case nameof(FieldOperations.As) when method.Parameters[1].Type.Name == "Func":
+                    string aliasText = ConstantSelector(args[1]);
+                    return field.As(_ => aliasText);
                 case nameof(FieldOperations.As) when ClosedField(args[1], matcher, bindings) is Field<int> alias: return field.As(alias);
                 case nameof(NamedFieldOperations.GetName): return field.GetName();
                 case nameof(NamedFieldOperations.GetAlias): return field.GetAlias();

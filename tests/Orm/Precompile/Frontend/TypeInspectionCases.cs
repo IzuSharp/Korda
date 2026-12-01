@@ -103,6 +103,25 @@ internal static class TypeInspectionCases
         Add(Sql.Literal(Sql.Literal("text", SqlTypes.Text).Collate(Sql.Collation("local")).GetCollation().GetName(), SqlTypes.Text));
         Add(Sql.Literal(Sql.Literal(17).As("value").Field(Sql.Select(Sql.Literal(17).As("value")).Projection).GetName(), SqlTypes.Text));
         Add(Sql.Literal(Sql.Keyword("ORDER BY").Text, SqlTypes.Text));
+        Add(Sql.Literal((int)SqlTableOptions.Of(SqlTableType.Temporary).Type));
+        Add(Sql.Literal((int)SqlTableOptions.Table().Type));
+        Add(Sql.Literal(SqlTableOptions.Expression().GetSelect<int>() is null));
+        Add(Sql.Literal(SqlTableOptions.TemporaryTable().OnCommit.HasValue));
+        Add(Sql.Literal(SqlTableOptions.TemporaryTable(SqlTableCommitAction.DeleteRows).OnCommit.HasValue));
+        Add(Sql.Literal((int)SqlTableOptions.GlobalTemporaryTable().Type));
+        Add(Sql.Literal((int)SqlTableOptions.GlobalTemporaryTable(SqlTableCommitAction.PreserveRows).OnCommit!.Value));
+        Add(Sql.Literal((int)SqlTableOptions.LocalTemporaryTable().Type));
+        Add(Sql.Literal(SqlTableOptions.Function().Source is null));
+        Add(Sql.Literal(SqlTableOptions.Function("fn").Source!, SqlTypes.Text));
+        Add(Sql.Literal(SqlTableOptions.View().Select is null));
+        Add(Sql.Literal(SqlTableOptions.View("view text").Source!, SqlTypes.Text));
+        Add(Sql.Literal(SqlTableOptions.View(Sql.Select(Sql.Literal(9)), "view select").Select is not null));
+        Add(Sql.Literal(SqlTableOptions.View(Sql.Select(Sql.Literal(9)), static _ => "computed view").Source!, SqlTypes.Text));
+        Add(Sql.Literal(SqlTableOptions.MaterializedView().GetSelect<int>() is null));
+        Add(Sql.Literal(SqlTableOptions.MaterializedView("persisted").Source!, SqlTypes.Text));
+        Add(Sql.Literal(SqlTableOptions.MaterializedView(Sql.Select(Sql.Literal(8)), "select 8").GetSelect<int>() is not null));
+        Add(Sql.Literal(SqlTableOptions.MaterializedView(Sql.Select(Sql.Literal(8)), static _ => "materialized").Source!, SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(5).As(static _ => "constantAlias").GetAlias().Last(), SqlTypes.Text));
         Add(Sql.Literal(SqlTypes.Text.HasLength()));
         Add(Sql.Literal(SqlTypes.Int32.HasLength()));
         Add(Sql.Literal(SqlTypes.Time.HasPrecision()));
@@ -173,6 +192,8 @@ internal static class TypeInspectionCases
             object DynamicKind(OrmSession s, bool flag) => Sql.Select(Sql.Literal(SqlTypes.Int32.WithNullable(flag, SqlTypes.NullableInt32).Nullable())).First(s);
             object InvalidAlias(OrmSession s) => Sql.Select(Sql.Literal(Sql.Literal(3).GetAlias().Last(), SqlTypes.Text)).First(s);
             object DynamicWitness(OrmSession s, SqlType<int> type) => Sql.Select(Sql.Literal(Sql.NoField(type).GetDataType().Nullable())).First(s);
+            object ApplicationRender(OrmSession s, System.Func<Query<int>,string> render) => Sql.Select(Sql.Literal(SqlTableOptions.View(Sql.Select(Sql.Literal(4)), render).Source!, SqlTypes.Text)).First(s);
+            object InvalidCommit(OrmSession s) => Sql.Select(Sql.Literal(SqlTableOptions.GlobalTemporaryTable((SqlTableCommitAction)9999).OnCommit.HasValue)).First(s);
             object DynamicFacet(OrmSession s, int size) => Sql.Select(Sql.Literal(SqlTypes.Text.Length(size).Length())).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
@@ -184,7 +205,7 @@ internal static class TypeInspectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 11 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004"]))
+        if (sites.Length != cases.Count + 13 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004"]))
             throw new InvalidOperationException("Unexpected type inspection diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         foreach (var (site, test) in sites.Zip(cases))
         {

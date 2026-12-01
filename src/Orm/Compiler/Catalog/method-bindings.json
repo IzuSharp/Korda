@@ -82670,6 +82670,615 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.NamedFieldOperations.Field",
       "AvailabilityId": "metadata.a01.field.record"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.Expression",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "Expression",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.Expression.default",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.Expression",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.Expression",
+      "AvailabilityId": "model.d01.tableoptions.Expression.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.Function",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "Function",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.Function.default",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.Function",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.Function",
+      "AvailabilityId": "model.d01.tableoptions.Function.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.Function(System.String)",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "Function",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.Function.source",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "table.options"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.Function",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.Function",
+      "AvailabilityId": "model.d01.tableoptions.Function.source"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.GlobalTemporaryTable",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "GlobalTemporaryTable",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.GlobalTemporaryTable.default",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.GlobalTemporaryTable",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.GlobalTemporaryTable",
+      "AvailabilityId": "model.d01.tableoptions.GlobalTemporaryTable.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.GlobalTemporaryTable(System.Nullable{Korda.Orm.SqlTableCommitAction})",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "GlobalTemporaryTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Nullable`1<Korda.Orm.SqlTableCommitAction>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.GlobalTemporaryTable.option",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "table.options"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.GlobalTemporaryTable",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.GlobalTemporaryTable",
+      "AvailabilityId": "model.d01.tableoptions.GlobalTemporaryTable.option"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.LocalTemporaryTable",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "LocalTemporaryTable",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.LocalTemporaryTable.default",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.LocalTemporaryTable",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.LocalTemporaryTable",
+      "AvailabilityId": "model.d01.tableoptions.LocalTemporaryTable.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.MaterializedView",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "MaterializedView",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.MaterializedView.default",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "AvailabilityId": "model.d01.tableoptions.MaterializedView.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.MaterializedView``1(Korda.Orm.Query{``0},System.Func{Korda.Orm.Query{``0},System.String})",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "MaterializedView",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Func`2<Korda.Orm.Query`1<!!0>,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.MaterializedView.query",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "field.alias-selector"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "AvailabilityId": "model.d01.tableoptions.MaterializedView.query"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.MaterializedView``1(Korda.Orm.Query{``0},System.String)",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "MaterializedView",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.MaterializedView.query",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "table.options"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "AvailabilityId": "model.d01.tableoptions.MaterializedView.query"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.MaterializedView(System.String)",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "MaterializedView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.MaterializedView.source",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "table.options"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.MaterializedView",
+      "AvailabilityId": "model.d01.tableoptions.MaterializedView.source"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.Of(Korda.Orm.SqlTableType)",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "Of",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTableType"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.Of.option",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "table.options"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.Of",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.Of",
+      "AvailabilityId": "model.d01.tableoptions.Of.option"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.Table",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "Table",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.Table.default",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.Table",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.Table",
+      "AvailabilityId": "model.d01.tableoptions.Table.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.TemporaryTable",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "TemporaryTable",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.TemporaryTable.default",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.TemporaryTable",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.TemporaryTable",
+      "AvailabilityId": "model.d01.tableoptions.TemporaryTable.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.TemporaryTable(System.Nullable{Korda.Orm.SqlTableCommitAction})",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "TemporaryTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Nullable`1<Korda.Orm.SqlTableCommitAction>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.TemporaryTable.option",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "table.options"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.TemporaryTable",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.TemporaryTable",
+      "AvailabilityId": "model.d01.tableoptions.TemporaryTable.option"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.View",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "View",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.View.default",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.View",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.View",
+      "AvailabilityId": "model.d01.tableoptions.View.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.View``1(Korda.Orm.Query{``0},System.Func{Korda.Orm.Query{``0},System.String})",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "View",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Func`2<Korda.Orm.Query`1<!!0>,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.View.query",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "field.alias-selector"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.View",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.View",
+      "AvailabilityId": "model.d01.tableoptions.View.query"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.View``1(Korda.Orm.Query{``0},System.String)",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "View",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.View.query",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "table.options"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.View",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.View",
+      "AvailabilityId": "model.d01.tableoptions.View.query"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.View(System.String)",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "View",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableOptions",
+      "OperationId": "model.d01.tableoptions.View.source",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "table.options"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.View",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.View",
+      "AvailabilityId": "model.d01.tableoptions.View.source"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.get_OnCommit",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "get_OnCommit",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Nullable`1<Korda.Orm.SqlTableCommitAction>",
+      "OperationId": "model.d01.tableoptions.get_OnCommit.default",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.get_OnCommit",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.get_OnCommit",
+      "AvailabilityId": "model.d01.tableoptions.get_OnCommit.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.get_Select",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "get_Select",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlQueryOperand",
+      "OperationId": "model.d01.tableoptions.get_Select.default",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.get_Select",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.get_Select",
+      "AvailabilityId": "model.d01.tableoptions.get_Select.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.get_Source",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "get_Source",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": "model.d01.tableoptions.get_Source.default",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.get_Source",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.get_Source",
+      "AvailabilityId": "model.d01.tableoptions.get_Source.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.get_Type",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "get_Type",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTableType",
+      "OperationId": "model.d01.tableoptions.get_Type.default",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.get_Type",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.get_Type",
+      "AvailabilityId": "model.d01.tableoptions.get_Type.default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableOptions.GetSelect``1",
+      "DeclaringType": "Korda.Orm.SqlTableOptions",
+      "MethodName": "GetSelect",
+      "GenericArity": 1,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "public.d01.table-options.get-typed-select",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlTableOptions.GetSelect",
+      "ResultRuleId": "metadata.table-options",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlTableOptions.GetSelect",
+      "AvailabilityId": "public.d01.table-options.get-typed-select"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.NamedFieldOperations.As``1(Korda.Orm.Field{``0},System.Func{Korda.Orm.Field{``0},System.String})",
+      "DeclaringType": "Korda.Orm.NamedFieldOperations",
+      "MethodName": "As",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Func`2<Korda.Orm.Field`1<!!0>,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "metadata.a01.field.aliasFunction",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "field.alias-selector"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.NamedFieldOperations.As",
+      "ResultRuleId": "metadata.closed-field",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.NamedFieldOperations.As",
+      "AvailabilityId": "metadata.a01.field.aliasFunction"
     }
   ]
 }

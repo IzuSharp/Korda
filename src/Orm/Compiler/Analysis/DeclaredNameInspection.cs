@@ -51,6 +51,8 @@ internal static partial class NameInspectionLiteral
             bindings.Add(binding);
             return name.Parts();
         }
+        if (binding.ResultRuleId == "metadata.table-options")
+            return TableOptions(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.closed-field" && call is not null)
             return InspectField(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.logical-type" && call is not null)
