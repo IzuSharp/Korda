@@ -9,6 +9,17 @@ internal sealed partial class StructuralSqlOperand
     private bool TryInspect(IOperation input, out object? result)
     {
         result = null;
+        if (input is IPropertyReferenceOperation { Property.Name: nameof(SqlTypeId.Value), Instance: IPropertyReferenceOperation
+              { Property.Name: nameof(SqlTypeDescriptor.Id), Instance: { } typeSource } id } descriptorValue &&
+            descriptorValue.Property.ContainingType.ToDisplayString() == typeof(SqlTypeId).FullName &&
+            id.Property.ContainingType.ToDisplayString() == typeof(SqlTypeDescriptor).FullName &&
+            descriptorValue.Property.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlTypeId).Assembly.FullName &&
+            id.Property.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlTypeDescriptor).Assembly.FullName &&
+            Read(typeSource, typeSource.Type!) is SqlTypeDescriptor descriptor)
+        {
+            result = descriptor.Id.Value;
+            return true;
+        }
         if (input is IInvocationOperation { Arguments: [{ Value: IInvocationOperation source }] } call &&
             matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "ddl.inspection", OperationId: { } operation } binding &&
             binding.SemanticRecipeId == binding.ReplayRecipeId && binding.ReplayRecipeId == "Korda.Orm.DdlModel." + call.TargetMethod.Name)
