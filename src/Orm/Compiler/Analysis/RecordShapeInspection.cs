@@ -34,6 +34,8 @@ internal static partial class NameInspectionLiteral
             return property.Property.Name switch { "Type" => array.Descriptor, "Element" => array.Element, _ => null };
         if (property.Property.Name == nameof(SqlType<int>.Descriptor) && property.Property.ContainingAssembly.Name == "Korda.Orm.Types" &&
             Declaration(owner, matcher, bindings) is SqlTypeDescriptor derived) return derived;
+        if (property.Property is { Name: "Text", ContainingType.Name: nameof(SqlKeyword) } &&
+            Declaration(owner, matcher, bindings) is SqlKeyword keyword) return keyword.Text;
         if (property.Property.Name == nameof(Array.Length) && owner.Type is IArrayTypeSymbol &&
             Declaration(owner, matcher, bindings) is Type[] elements) return elements.Length;
         if (property.Property.Name is nameof(RowExpressionN.Degree) or nameof(RowExpressionN.Types) &&
@@ -109,35 +111,6 @@ internal static partial class NameInspectionLiteral
             };
         }
 
-        IField Field(IOperation source)
-        {
-            if (source is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } reference)
-                source = reference.Operand;
-            if (source is not IInvocationOperation atom || matcher.Match(atom.TargetMethod).Binding is not { } method)
-                throw new UnprovenOperand();
-            var args = atom.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
-            IField field;
-            if (method.OperationId == "atom.a02.literal" && args is [var raw] && raw.Value.ConstantValue is { HasValue: true } value)
-                field = value.Value switch
-                {
-                    int i => Sql.Literal(i),
-                    long n => Sql.Literal(n),
-                    bool b => Sql.Literal(b),
-                    string s => Sql.Literal(s),
-                    _ => throw new UnprovenOperand()
-                };
-            else if (method.ResultRuleId == "field.alias" && args is [var original, var name] && name.Value.ConstantValue is { HasValue: true, Value: string alias })
-                field = Field(original.Value) switch
-                {
-                    Field<int> i => i.As(alias),
-                    Field<long> n => n.As(alias),
-                    Field<bool> b => b.As(alias),
-                    Field<string> s => s.As(alias),
-                    _ => throw new UnprovenOperand()
-                };
-            else throw new UnprovenOperand();
-            bindings.Add(method);
-            return field;
-        }
+        IField Field(IOperation source) => ClosedField(source, matcher, bindings);
     }
 }

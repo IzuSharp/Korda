@@ -44,9 +44,8 @@ internal static partial class NameInspectionLiteral
         }
         else if (method.Parameters[0].Type.Name == "Field")
         {
-            var field = ClosedIntegerField(args[0], matcher, bindings, allowAlias: true);
-            result = method.Name == nameof(DataTypeOperations.GetCarrierType) ? field.GetCarrierType() :
-                method.ContainingType.Name == nameof(Sql) ? Sql.GetDataType(field).Descriptor : field.GetDataType().Descriptor;
+            var field = ClosedField(args[0], matcher, bindings);
+            result = method.Name == nameof(DataTypeOperations.GetCarrierType) ? field.TypeDescriptor.ClrType : field.TypeDescriptor;
         }
         else if (method.Parameters[0].Type.Name == "SqlArrayType")
         {

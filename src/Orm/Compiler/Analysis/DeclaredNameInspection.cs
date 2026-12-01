@@ -51,6 +51,8 @@ internal static partial class NameInspectionLiteral
             bindings.Add(binding);
             return name.Parts();
         }
+        if (binding.ResultRuleId == "metadata.closed-field" && call is not null)
+            return InspectField(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.logical-type" && call is not null)
             return InspectLogicalType(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.dialect-type" && call is not null)
@@ -88,6 +90,7 @@ internal static partial class NameInspectionLiteral
                 nameof(Sql.Sequence) when IsInt32() => Sql.Sequence<int>(Identifier(args[0])),
                 nameof(Sql.Type) when args.Length == 1 => Sql.Type(Identifier(args[0])),
                 nameof(Sql.Type) => NamedType(Identifier(args[0]), ClosedDescriptor(args[1], matcher, bindings)),
+                nameof(Sql.Keyword) => Sql.Keyword(Text(args[0])),
                 nameof(Sql.Collation) => Sql.Collation(Identifier(args[0])),
                 _ => throw new UnprovenOperand()
             };
@@ -114,6 +117,7 @@ internal static partial class NameInspectionLiteral
                 (SqlNamedDeclaration obj, nameof(SqlNamedDeclaration.GetComment)) => obj.GetComment(),
                 (SqlNamedDeclaration obj, nameof(SqlNamedDeclaration.GetCommentPart) or "get_Comment") => obj.Comment,
                 (SqlComment comment, "get_Text") => comment.Text,
+                (Collation collation, "get_Name") => collation.Name,
                 (SqlCatalog catalog, nameof(SqlCatalog.WithSchemas)) => catalog.WithSchemas(
                     Elements(args[0], "Korda.Orm.SqlSchema").Select(Require<SqlSchema>).ToArray()),
                 (SqlCatalog catalog, nameof(SqlCatalog.GetSchema)) => method.Parameters[0].Type.SpecialType == SpecialType.System_String

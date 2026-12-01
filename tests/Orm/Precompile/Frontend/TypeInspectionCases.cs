@@ -84,6 +84,25 @@ internal static class TypeInspectionCases
         Add(Sql.Literal(Sql.Type(Sql.Name("tenant", "address")).Name.First(), SqlTypes.Text));
         Add(Sql.Literal(Sql.Type("address", SqlTypes.Int32).DataType!.Id.Value, SqlTypes.Text));
         Add(Sql.Literal(Sql.Type(Sql.Name("tenant", "balance"), SqlTypes.Decimal.Precision(7, 2)).Name.Last(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.NoField().GetDataType().Nullable()));
+        Add(Sql.Literal(Sql.NoField<int>().GetCarrierType().Name, SqlTypes.Text));
+        Add(Sql.Literal(Sql.NoField(SqlTypes.Int32).GetDataType().Nullable()));
+        Add(Sql.Literal(Sql.NoField(SqlTypes.NullableInt32).GetDataType().Nullable()));
+        Add(Sql.Literal(Sql.NoField(Sql.Literal(87)).GetDataType().Nullable()));
+        Add(Sql.Literal(Sql.NoField(Sql.NoField<int>()).GetDataType().Nullable()));
+        Add(Sql.Literal(Sql.NoFieldReference<string>().GetDataType().Nullable()));
+        Add(Sql.Literal(Sql.NoFieldReference(SqlTypes.Text).GetDataType().Nullable()));
+        Add(Sql.Literal(Sql.NoFieldReference(Sql.Literal("x", SqlTypes.Text)).GetDataType().Nullable()));
+        Add(Sql.Literal(Sql.Literal(1).As(Sql.Name("visible")).GetAlias().Last(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(1).As(Sql.Literal(2).As("witness")).GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(1).As("first").GetAliased().GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(3).Comment("physical").GetComment(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(true).Comment(Sql.Comment("declared")).GetComment(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal("text", SqlTypes.Text).Collate("binary").GetCollation().Name.Last(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal("text", SqlTypes.Text).As("subject").Collate(Sql.Name("unicode")).GetCollatedField().GetAlias().Last(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal("text", SqlTypes.Text).Collate(Sql.Collation("local")).GetCollation().GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Literal(17).As("value").Field(Sql.Select(Sql.Literal(17).As("value")).Projection).GetName(), SqlTypes.Text));
+        Add(Sql.Literal(Sql.Keyword("ORDER BY").Text, SqlTypes.Text));
         Add(Sql.Literal(SqlTypes.Text.HasLength()));
         Add(Sql.Literal(SqlTypes.Int32.HasLength()));
         Add(Sql.Literal(SqlTypes.Time.HasPrecision()));
@@ -152,6 +171,8 @@ internal static class TypeInspectionCases
             object DynamicField(OrmSession s, int x) => Sql.Select(Sql.Literal(Sql.Value(x).GetDataType(PostgreSqlProfile.Create()).GetTypeName(), SqlTypes.Text)).First(s);
             object Contradictory(OrmSession s) => Sql.Select(Sql.Literal(SqlTypes.Int32.WithNullable(false, SqlTypes.NullableInt32).Nullable())).First(s);
             object DynamicKind(OrmSession s, bool flag) => Sql.Select(Sql.Literal(SqlTypes.Int32.WithNullable(flag, SqlTypes.NullableInt32).Nullable())).First(s);
+            object InvalidAlias(OrmSession s) => Sql.Select(Sql.Literal(Sql.Literal(3).GetAlias().Last(), SqlTypes.Text)).First(s);
+            object DynamicWitness(OrmSession s, SqlType<int> type) => Sql.Select(Sql.Literal(Sql.NoField(type).GetDataType().Nullable())).First(s);
             object DynamicFacet(OrmSession s, int size) => Sql.Select(Sql.Literal(SqlTypes.Text.Length(size).Length())).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
@@ -163,7 +184,7 @@ internal static class TypeInspectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 9 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004"]))
+        if (sites.Length != cases.Count + 11 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004"]))
             throw new InvalidOperationException("Unexpected type inspection diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         foreach (var (site, test) in sites.Zip(cases))
         {
