@@ -5,7 +5,7 @@ using Microsoft.CodeAnalysis;
 namespace Korda.Orm.Compiler.Lowering;
 
 // Scalar functions consume immutable nodes. Typed handles connect their results to projection and predicate builders.
-internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, SqlTypeDescriptor int32, SqlTypeDescriptor text)
+internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, SqlTypeDescriptor int32, SqlTypeDescriptor text)
 {
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
@@ -107,21 +107,8 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
             case "atom.a04.or": return Predicate(operands[0]).Or(Predicate(operands[1]));
             case "atom.a04.not": return Predicate(operands[0]).Not();
         }
-        var left = Int32(operands[0]);
-        var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Parameter(capture) : Int32(operands[1]);
-        return expression.Binding.OperationId switch
-        {
-            "atom.a05.eq" => left.Eq(right),
-            "atom.a05.ne" => left.Ne(right),
-            "atom.a05.lt" => left.Lt(right),
-            "atom.a05.le" => left.Le(right),
-            "atom.a05.gt" => left.Gt(right),
-            "atom.a05.ge" => left.Ge(right),
-            _ => throw new InvalidOperationException("Unknown scalar predicate recipe.")
-        };
+        return Comparison(expression);
     }
-
-    private Field<int> Parameter(int capture) => new(SqlTypes.Int32, Captured(capture, int32), ParameterValues.Empty);
 
     internal Field<int> Int32(ScalarExpressionPlan expression) => new(SqlTypes.Int32, Int32Node(expression), ParameterValues.Empty);
 
