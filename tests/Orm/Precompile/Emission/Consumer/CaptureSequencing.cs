@@ -153,6 +153,32 @@ internal static partial class Program
         finally { sql.CommandText = "DROP TABLE frozen_writes"; sql.ExecuteNonQuery(); }
     }
 
+    private static void CheckConditionalFieldList(OrmSession session)
+    {
+        foreach (bool original in new[] { true, false })
+        {
+            foreach (var (index, expected) in new[] { (1, "second"), (2, "two"), (0, (string?)null) })
+            {
+                Events.Clear();
+                string? value = original ? OriginalConditionalFieldList(session, index) : ConditionalFieldList(session, index);
+                if (value != expected || string.Join(",", Events) != "index,tail,second,first,other,session")
+                    throw new InvalidOperationException("The named conditional fields changed their SQL result or C# argument order.");
+            }
+            Events.Clear();
+            if ((original ? OriginalEmptyChoices(session, 1) : EmptyChoices(session, 1)) is not null ||
+                string.Join(",", Events) != "index,session")
+                throw new InvalidOperationException("An empty CHOOSE must evaluate its index before evaluating the session.");
+            Events.Clear();
+            try
+            {
+                _ = original ? OriginalEmptyChoices(session, long.MaxValue) : EmptyChoices(session, long.MaxValue);
+                throw new InvalidOperationException("The discarded CHOOSE index lost its checked conversion.");
+            }
+            catch (OverflowException) { }
+            if (string.Join(",", Events) != "index") throw new InvalidOperationException("The failing index reached the session.");
+        }
+    }
+
     private static void CheckCaptureSequencing(OrmSession session, int limit)
     {
         foreach (bool original in new[] { true, false })

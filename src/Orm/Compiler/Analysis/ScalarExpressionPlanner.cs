@@ -96,6 +96,20 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return operands is null ? null : operands with { ConstantValue = new ScalarFieldModel(modelType) };
         }
         if (ScalarCaseStage.Matches(id)) return CaseStage(call, binding, parentGroup);
+        if (ConditionalFieldRecipe.Matches(binding))
+        {
+            if (call.TargetMethod.TypeArguments.Any(t => ScalarValueType.Find(t) is null))
+                return Reject(call, "ORMPC012", "The conditional operation requires known scalar input and result carriers.");
+            var plan = ConditionalFieldRecipe.Raw(binding) ? RawConditional(call, binding, parentGroup) :
+                Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup, scalarOperands: true);
+            if (plan is null || call.Type is not INamedTypeSymbol { TypeArguments: [{ SpecialType: SpecialType.System_String }] }) return plan;
+            try
+            {
+                var compiler = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
+                return plan with { ConditionalResult = compiler.Text(plan).TypeDescriptor };
+            }
+            catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
+        }
         if (ScalarConditional.Matches(id)) return Conditional(call, binding, parentGroup);
         if (id == "comparison.quantified" && call.TargetMethod.Name is "Any" or "All" && call.TargetMethod.TypeArguments is [{ SpecialType: SpecialType.System_String }])
         {
@@ -871,6 +885,16 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
+            if (binding.ResultRuleId == "scalar.choose-fields" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.SqlTypeReference)
+            {
+                var type = ScalarValueType.Find(call.TargetMethod.TypeArguments[^1])!;
+                if (KnownDescriptor(model, argument.Value, type.Member)) structural = type.Descriptor;
+                else if (type.Carrier == SpecialType.System_String && KnownDescriptor(model, argument.Value, nameof(SqlTypes.NullableText)))
+                    structural = SqlTypes.NullableText.Descriptor;
+                else return Reject(argument.Value, "ORMPC004", "CHOOSE requires a statically known result type.");
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if (scalarOperands && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
             {
                 if (!SymbolEqualityComparer.Default.Equals(parameter.Type, model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlDatePart")) ||
@@ -1004,7 +1028,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            bool fieldSequence = FixedRowComparison.FieldSequence(parameter.Type) is not null || QueryOrderProof.Sequence(parameter.Type) is not null;
+            bool fieldSequence = FixedRowComparison.FieldSequence(parameter.Type) is not null || QueryOrderProof.Sequence(parameter.Type) is not null ||
+                ConditionalFieldRecipe.ArrayElement(binding, parameter.Type) is not null;
             if (fieldSequence || binding.OperationId == "row.membership" && FixedRowComparison.SqlRowSequence(parameter.Type) is not null)
             {
                 var converted = argument.Value is IConversionOperation { IsImplicit: true, OperatorMethod: null } c ? c.Operand : argument.Value;
@@ -1259,13 +1284,15 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             // The CLR row is one C# argument. Its readonly components are frozen after every argument was evaluated.
             var sequence = FixedRowComparison.RecordSequence(value.ParameterType);
             var record = sequence ?? (FixedRowComparison.IsRecord(value.ParameterType) ? (INamedTypeSymbol)value.ParameterType : null);
+            var valueArray = ConditionalFieldRecipe.Raw(binding) && call.TargetMethod.Parameters[value.ParameterOrdinal].IsParams
+                ? value.ParameterType as IArrayTypeSymbol : null;
             bool dynamicRows = FixedRowComparison.DynamicRecordSequence(value.ParameterType);
             bool dynamicRecord = dynamicRows || FixedRowComparison.IsDynamicRecord(value.ParameterType);
             ImmutableArray<ITypeSymbol> components = dynamicRecord
                 ? [.. receiverTypes.Select(type => ScalarValueType.Of(type).Symbol(model.Compilation))]
                 : FixedRowComparison.ObjectSequence(value.ParameterType) ? FixedRowComparison.ObjectCarriers(value.Expression)!.Value
-                : record?.TypeArguments ?? [value.ParameterType];
-            int count = sequence is null && !dynamicRows ? 1 : FixedRowComparison.RecordSequenceLength(value.Expression)!.Value;
+                : valueArray is not null ? [valueArray.ElementType] : record?.TypeArguments ?? [value.ParameterType];
+            int count = sequence is null && !dynamicRows && valueArray is null ? 1 : FixedRowComparison.RecordSequenceLength(value.Expression)!.Value;
             for (int offset = 0; offset < count * components.Length; offset++)
             {
                 int index = offset % components.Length;

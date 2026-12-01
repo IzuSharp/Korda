@@ -123,23 +123,8 @@ internal static partial class NameInspectionLiteral
         bindings.Add(binding);
         return result ?? MissingMetadataMember.Value;
 
-        MutationSort Sort(IOperation term)
-        {
-            if (term is not IInvocationOperation key || matcher.Match(key.TargetMethod).Binding is not { OperationId: "order.key" } sortBinding)
-                throw new UnprovenOperand();
-            var parts = key.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
-            var direction = key.TargetMethod.Name switch
-            {
-                nameof(FieldOperations.Asc) => SortDirection.Ascending,
-                nameof(FieldOperations.Desc) => SortDirection.Descending,
-                nameof(SortFieldModel.SortDefault) => SortDirection.Default,
-                _ => throw new UnprovenOperand()
-            };
-            var nulls = parts.Length == 1 ? NullOrder.Unspecified : parts[1].ConstantValue is { HasValue: true, Value: int n } ? (NullOrder)n : throw new UnprovenOperand();
-            var result = MutationSort.From(FieldOperations.Order(ClosedField(parts[0], matcher, bindings), direction, nulls));
-            bindings.Add(sortBinding);
-            return result;
-        }
+        MutationSort Sort(IOperation term) => MutationSort.From(ClosedSort(term, matcher, bindings));
+
         T Known<T>(IOperation v) where T : class => Declaration(v, matcher, bindings) as T ?? throw new UnprovenOperand();
         IEnumerable<T> Items<T>() where T : class => ModelItems<T>(args[0], matcher, bindings);
         IField[] Fields(IOperation v) => [.. Elements(v, "Korda.Orm.IField").Select(f => ClosedField(f, matcher, bindings))];

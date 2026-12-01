@@ -63,6 +63,7 @@ await TemporalValuesTests.Run(session, db, services);
 await ScalarValuesTests.Run(session);
 await AdvancedTests.RoundTrip(db,services);
 await SignedBitTests.Run(session);
+await ConditionalIntegerTests.Run(session, profile);
 await FloatingValuesTests.Run(session);
 await ScalarTests.VendorBinary(session,family);
 await SessionTests.CallerTransaction(db, services, session);

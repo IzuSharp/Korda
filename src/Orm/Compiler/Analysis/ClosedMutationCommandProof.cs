@@ -20,7 +20,7 @@ internal static partial class NameInspectionLiteral
                 (command, values, retained) = FrozenWrite(call, binding, matcher, bindings);
             else
                 command = Declaration(call, matcher, bindings) as Mutation;
-            if (command is not (KeyedMerge or MergeBuilder or InsertBuilder) ||
+            if (command is not (KeyedMerge or MergeBuilder or InsertBuilder or UpdateBuilder or DeleteBuilder) ||
                 !ReferenceEquals(command.Captured, ParameterValues.Empty)) return null;
 
             var reads = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();
@@ -31,7 +31,7 @@ internal static partial class NameInspectionLiteral
                     // Only pre-existing immutable declarations may move into the frozen replay arguments.
                     if (local.Local.RefKind != RefKind.None || local.Type is not INamedTypeSymbol type ||
                         type.ContainingNamespace.ToDisplayString() != "Korda.Orm" ||
-                        type.Name is not ("Field" or nameof(WithClause) or nameof(Table) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(ConflictBuilder))) return null;
+                        type.Name is not ("Field" or nameof(WithClause) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(Table) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(ConflictBuilder))) return null;
                     reads.Add(local);
                 }
                 else if (part is IPropertyReferenceOperation prop &&

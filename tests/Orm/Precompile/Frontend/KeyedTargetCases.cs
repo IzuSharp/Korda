@@ -36,7 +36,15 @@ internal static class KeyedTargetCases
     }
 
     internal static void VerifyTemplates(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string name,
-        List<(string Setup, string Command)> samples, bool postgresOnly, params (string Source, string Diagnostic)[] negatives)
+        List<(string Setup, string Command)> samples, bool postgresOnly, params (string Source, string Diagnostic)[] negatives) =>
+        VerifyTemplates(basis, profiles, name, samples, postgresOnly, false, negatives);
+
+    internal static void VerifyAvailableTemplates(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string name,
+        List<(string Setup, string Command)> samples, params (string Source, string Diagnostic)[] negatives) =>
+        VerifyTemplates(basis, profiles, name, samples, false, true, negatives);
+
+    private static void VerifyTemplates(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string name,
+        List<(string Setup, string Command)> samples, bool postgresOnly, bool allowOrdinaryRejection, (string Source, string Diagnostic)[] negatives)
     {
         var code = string.Join("\n", samples.Select((s,i) =>
             $"static int Q{i}(OrmSession session) {{ {s.Setup} return {s.Command}.Execute(session); }}\n" +
@@ -69,8 +77,21 @@ internal static class KeyedTargetCases
                     if (templates.ContainsKey(profile.Name) || !analysis[i].RejectedProfiles.Any(r => r.Candidate.Name == profile.Name))
                         throw new InvalidOperationException(samples[i].Command);
                 }
-                else if (!templates.TryGetValue(profile.Name, out var template) || template.TemplateId != SqlRenderer.Render(command, profile.Profile).Id)
-                    throw new InvalidOperationException(profile.Name + " " + samples[i].Command);
+                else
+                {
+                    try
+                    {
+                        var ordinary = SqlRenderer.Render(command, profile.Profile);
+                        if (!templates.TryGetValue(profile.Name, out var template) || template.TemplateId != ordinary.Id || template.Sql != ordinary.Sql)
+                            throw new InvalidOperationException(profile.Name + " " + samples[i].Command);
+                    }
+                    catch (KordaOrmException failure) when (allowOrdinaryRejection && failure.Code is "KORM-DIALECT-001" or "KORM-DIALECT-004")
+                    {
+                        if (templates.ContainsKey(profile.Name) || !analysis[i].RejectedProfiles.Any(r =>
+                            r.Candidate.Name == profile.Name && r.Reason == failure.Operation))
+                            throw new InvalidOperationException(profile.Name + " did not preserve " + failure.Operation + " for " + samples[i].Command);
+                    }
+                }
             }
             if (!CompiledSiteEmitter.TryEmit(compilation,plan,out var replacement,out var reason) || replacement is null)
                 throw new InvalidOperationException(reason);
