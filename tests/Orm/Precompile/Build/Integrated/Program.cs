@@ -59,7 +59,7 @@ internal static class Program
         Sql.Select(Sql.Project<Reading>(Sql.One().As("Value"))).First(session);
 
     private static string FaultProbe(SqliteConnection db, SqliteServices services) =>
-        Sql.Select(Sql.Lower(Sql.Value("ABC"))).First(OrmSession.Borrow(db, SqliteProfile.Create(), services));
+        Sql.Select(Sql.Upper(Sql.Value("abc"))).First(OrmSession.Borrow(db, SqliteProfile.Create(), services));
 
     public static void Main(string[] args)
     {
@@ -71,7 +71,7 @@ internal static class Program
         try
         {
             string value = FaultProbe(connection, probeServices);
-            if (!enabled || value != "abc") throw new Exception($"{args[0]} unexpectedly returned '{value}' from the fault probe.");
+            if (!enabled || value != "ABC") throw new Exception($"{args[0]} unexpectedly returned '{value}' from the fault probe.");
         }
         catch (NotSupportedException) when (!enabled)
         {
