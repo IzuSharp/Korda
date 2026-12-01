@@ -47,7 +47,14 @@ internal static partial class AtomSqlWriter
         for (int i = 0; i < fn.Arguments.Length; i++)
         {
             if (i > 0) w.Write(", ");
-            w.Visit(fn.Arguments[i], 0);
+            var argument = fn.Arguments[i];
+            // MariaDB otherwise promotes a NULL parameter in an integer extremum to DOUBLE.
+            bool signed = w.Profile.Family == DatabaseFamily.MariaDb && fn.Function is FunctionId.Greatest or FunctionId.Least &&
+                argument is ParameterNode { Type.Id.Value: "int16" or "int32" or "int64" } or
+                    LiteralNode { Value: TypedLiteral.NullValue, Type.Id.Value: "int16" or "int32" or "int64" };
+            if (signed) w.Write("CAST(");
+            w.Visit(argument, 0);
+            if (signed) w.Write(" AS SIGNED)");
         }
         w.Write(")");
         return true;

@@ -79,6 +79,8 @@ internal static class MySqlResultConversions
                     return ProjectionOrigins.Output(scalar.Query, 0, Carries);
                 case CaseNode choice:
                     return choice.Branches.Any(b => Carries(b.Result)) || choice.Else is { } fallback && Carries(fallback);
+                case FunctionNode { Function: FunctionId.Greatest or FunctionId.Least } extremum when typeId is "int16" or "int32" or "int64":
+                    return extremum.Arguments.Any(arg => Carries(arg) || arg is LiteralNode { Value: TypedLiteral.NullValue });
                 case FunctionNode { Function: FunctionId.Coalesce } coalesce:
                     return coalesce.Arguments.Any(Carries);
                 case FunctionNode { Function: FunctionId.NullIf } nullIf:

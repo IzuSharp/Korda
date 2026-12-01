@@ -463,7 +463,8 @@ internal sealed partial class ScalarExpressionEmitter
                 AppendGroup(listType, listFunction, [.. listSources.Keys], listParameters, listSources.Values);
                 RewriteRowList(argument, elements, owner + "." + listFunction);
                 parameters.Add(listType + " " + name);
-                replayOperands.Add("new " + rowElement.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) +
+                replayOperands.Add("new " + rowElement.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
+                    .WithMiscellaneousOptions(SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier)) +
                     "[] { " + string.Join(", ", items.Select(item => item.Replay)) + " }");
             }
             else if (FixedRowComparison.IsDynamicRecord(parameter.Type) || FixedRowComparison.DynamicRecordSequence(parameter.Type))
