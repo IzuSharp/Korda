@@ -42,7 +42,7 @@ internal static class CompiledSiteEmitter
         ScalarTerminal? terminal = null;
         if (command is null)
         {
-            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && plan.DtoProjection is null) ||
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && plan.DtoProjection is null && plan.SchemaReturning is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
         else if (!SchemaCommandCompiler.IsTerminal(call, boundary.Operation.BindingId))
@@ -118,7 +118,8 @@ internal static class CompiledSiteEmitter
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
-        string resultType = plan.DtoProjection?.ResultTypeName ?? (command is null ? ScalarValueType.Find(terminal!.RowType)!.Keyword : "int");
+        string resultType = plan.SchemaReturning is { Fields.Length: > 1 } ? terminal!.RowType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) :
+            plan.DtoProjection?.ResultTypeName ?? (command is null ? ScalarValueType.Find(terminal!.RowType)!.Keyword : "int");
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)
@@ -176,7 +177,9 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType, plan.DtoProjection?.ColumnType.Keyword)};");
+                    string? columnType = plan.SchemaReturning is { Fields.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? resultType;
+                    string initializer = StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
+                    fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
                 }
                 fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
