@@ -47,6 +47,6 @@ internal sealed record SitePolicy(SqlPrecompilePolicy Policy, ImmutableArray<Pro
         if (names.Distinct(StringComparer.Ordinal).Count() != names.Length ||
             names.Any(name => string.IsNullOrWhiteSpace(name) || !profiles.Any(p => p.Name == name)))
             return new(effective, [], "ProfileNames contains an unknown, empty or duplicate name.");
-        return new(effective, [.. names.Select(name => profiles.Single(p => p.Name == name))], null);
+        return new(effective, [.. names.Select(name => profiles.Single(p => p.Name == name) with { Opportunistic = false })], null);
     }
 }
