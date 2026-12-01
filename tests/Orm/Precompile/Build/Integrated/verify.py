@@ -146,6 +146,7 @@ def verify(root):
         assert any({"scalar.upper", "atom.a02.value", "execution.first"} <= set(site["bindingIds"]) for site in compiled)
         conditional, = (site for site in compiled if {"atom.a02.zero", "atom.a02.two"} <= set(site["bindingIds"]))
         assert {t["variantIndex"] for t in conditional["templates"]} == {0, 1}
+        assert any({"scalar.position", "scalar.charLength", "select.where"} <= set(site["bindingIds"]) for site in compiled)
         assert any(site["classification"].startswith("Runtime") for site in manifest["sites"])
         return folder, {intermediate / item["ownedRelativePath"] for item in manifest["generatedFiles"]}
     sdk("build")

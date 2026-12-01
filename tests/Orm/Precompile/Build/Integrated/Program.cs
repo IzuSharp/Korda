@@ -128,6 +128,12 @@ internal static class Program
                 .First(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
             if (conditional != (limit == 32766 ? 2 : 0) || string.Join(',', Events) != "selector,profile")
                 throw new Exception("The conditional projection selected the wrong template or evaluated the selector twice.");
+            Events.Clear();
+            int position = Sql.Select(Sql.Position(search: Read("B", "search"), source: Sql.Upper(Read("ab", "source"))))
+                .Where(Sql.CharLength(Sql.Literal("ace")).Eq(Sql.Literal(3)))
+                .First(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
+            if (position != 2 || string.Join(',', Events) != "search,source,profile")
+                throw new Exception("The installed package changed a Position operand or its nested text predicate.");
             var canceled = new CancellationToken(canceled: true);
             Events.Clear();
             try { _ = Filtered(connection, services, limit, 4, canceled); throw new Exception("Canceled call returned a task."); }

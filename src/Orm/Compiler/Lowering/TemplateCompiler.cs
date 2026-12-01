@@ -21,41 +21,17 @@ internal static class TemplateCompiler
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
+        var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor);
         var (root, shape) = rowType.SpecialType switch
         {
-            SpecialType.System_Int32 => Render(ScalarQuery(expression, IntField, planner.Int32Descriptor)),
-            SpecialType.System_Int64 => Render(ScalarQuery<long>(expression, (e, d) => e.CaptureOrdinal.HasValue || e.ConstantValue is not null
-                ? LeafField(e, SqlTypes.Int64) : WideField(e, d), planner.Int32Descriptor)),
-            SpecialType.System_Boolean => RenderLeaf(SqlTypes.Boolean),
-            SpecialType.System_String => Render(ScalarQuery<string>(expression, (e, _) => TextField(e), planner.Int32Descriptor)),
-            SpecialType.System_Double => RenderLeaf(SqlTypes.Float64),
-            SpecialType.System_Decimal => RenderLeaf(SqlTypes.Decimal),
+            SpecialType.System_Int32 => Render(fields.Query(expression, fields.Int32)),
+            SpecialType.System_Int64 => Render(fields.Query(expression, fields.Int64)),
+            SpecialType.System_Boolean => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.Boolean))),
+            SpecialType.System_String => Render(fields.Query(expression, fields.Text)),
+            SpecialType.System_Double => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.Float64))),
+            SpecialType.System_Decimal => Render(fields.Query(expression, e => fields.Leaf(e, SqlTypes.Decimal))),
             _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
         };
-        Field<string> TextField(ScalarExpressionPlan expression)
-        {
-            if (expression.CaptureOrdinal.HasValue || expression.ConstantValue is not null)
-                return LeafField(expression, SqlTypes.Text);
-            var fields = new Field<string>[expression.Binding.ParameterRoles.Length];
-            int child = 0;
-            for (int i = 0; i < fields.Length; i++)
-            {
-                var raw = expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i);
-                fields[i] = raw is null ? TextField(expression.Operands[child++]) : new(SqlTypes.Text,
-                    SqlSemanticBuilder.Parameter(new SlotId(raw.CaptureOrdinal + 1L), captures[raw.CaptureOrdinal].Descriptor),
-                    ParameterValues.Empty);
-            }
-            return TextFieldRecipes.Construct(expression.Binding, fields);
-        }
-        (SqlNode, ResultShape) RenderLeaf<T>(SqlType<T> type) =>
-            Render(ScalarQuery(expression, (e, _) => LeafField(e, type), planner.Int32Descriptor));
-        Field<T> LeafField<T>(ScalarExpressionPlan e, SqlType<T> type)
-        {
-            if (e.ConstantValue is T constant) return Sql.Literal(constant, type);
-            if (e.CaptureOrdinal is not int ordinal || captures[ordinal].Descriptor != type.Descriptor)
-                throw new InvalidOperationException("Projection capture differs from its planned type.");
-            return new(type, SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), captures[ordinal].Descriptor), ParameterValues.Empty);
-        }
         var steps = planner.Steps;
         var inputs = Enumerable.Range(0, steps.Count).ToImmutableArray();
         int bind = steps.Count;
@@ -137,75 +113,5 @@ internal static class TemplateCompiler
         return new(site, [], first.EvaluationSteps, [], [], [boundary], variants, first.GeneratedArgumentType,
             first.ResultShape, first.ResultMappingId, [], admitted, replay, first.GeneratedEntrypoint)
             { Conditional = new(choice, whenTrue, whenFalse, selector) };
-    }
-
-    private static Query<T> ScalarQuery<T>(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, SqlTypeDescriptor, Field<T>> field,
-        SqlTypeDescriptor descriptor) => expression.Binding.OperationId switch
-    {
-        "select.where" => ScalarQuery(expression.Operands[0], field, descriptor).Where(Predicate(expression.Operands[1], descriptor)),
-        "select.projection" => Sql.Select(field(expression.Operands[0], descriptor)),
-        _ => Sql.Select(field(expression, descriptor))
-    };
-
-    private static Condition Predicate(ScalarExpressionPlan expression, SqlTypeDescriptor descriptor)
-    {
-        var operands = expression.Operands;
-        switch (expression.Binding.OperationId)
-        {
-            case "atom.a04.true": return Sql.True();
-            case "atom.a04.false": return Sql.False();
-            case "atom.a04.unknown": return Sql.Unknown();
-            case "atom.a04.and": return Predicate(operands[0], descriptor).And(Predicate(operands[1], descriptor));
-            case "atom.a04.or": return Predicate(operands[0], descriptor).Or(Predicate(operands[1], descriptor));
-            case "atom.a04.not": return Predicate(operands[0], descriptor).Not();
-        }
-        var left = IntField(operands[0], descriptor);
-        var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Parameter(capture, descriptor) : IntField(operands[1], descriptor);
-        return expression.Binding.OperationId switch
-        {
-            "atom.a05.eq" => left.Eq(right),
-            "atom.a05.ne" => left.Ne(right),
-            "atom.a05.lt" => left.Lt(right),
-            "atom.a05.le" => left.Le(right),
-            "atom.a05.gt" => left.Gt(right),
-            "atom.a05.ge" => left.Ge(right),
-            _ => throw new InvalidOperationException("Unknown scalar predicate recipe.")
-        };
-    }
-
-    // Lower with the runtime's own field constructors. Host-local slots carry only a
-    // descriptor and provenance; no application value or callback is used to render.
-    private static Field<int> Parameter(int capture, SqlTypeDescriptor descriptor) => new(SqlTypes.Int32,
-        SqlSemanticBuilder.Parameter(new SlotId(capture + 1L), descriptor), ParameterValues.Empty);
-
-    private static Field<int> IntField(ScalarExpressionPlan expression, SqlTypeDescriptor descriptor)
-    {
-        if (expression.ConstantValue is int value) return Sql.Literal(value, SqlTypes.Int32);
-        if (expression.CaptureOrdinal is { } capture) return Parameter(capture, descriptor);
-        if (!IntegerFieldRecipe.TryGet(expression.Binding, out var recipe) || recipe.Arity != expression.Operands.Length)
-            throw new InvalidOperationException("Unregistered Int32 field constructor.");
-        Field<int>[] operands = [.. expression.Operands.Select(operand => IntField(operand, descriptor))];
-        try
-        {
-            return recipe.Construct(operands);
-        }
-        catch (Exception error) when (error is KordaOrmException { Code: "KORM-QUERY-002" or "KORM-TYPE-001" } ||
-            error is ArgumentException && error.Data["KordaCode"] is "KORM-QUERY-002")
-        {
-            throw new ScalarValidationException(expression.Invocation, error);
-        }
-    }
-
-    private static Field<long> WideField(ScalarExpressionPlan expression, SqlTypeDescriptor descriptor)
-    {
-        var left = IntField(expression.Operands[0], descriptor);
-        var right = expression.RawOperands is [{ CaptureOrdinal: var capture }] ? Parameter(capture, descriptor) : IntField(expression.Operands[1], descriptor);
-        return expression.Binding.OperationId switch
-        {
-            "arithmetic.add" => left.Add(right),
-            "arithmetic.subtract" => left.Subtract(right),
-            "arithmetic.multiply" => left.Multiply(right),
-            _ => throw new InvalidOperationException("Unknown widened arithmetic semantic recipe.")
-        };
     }
 }
