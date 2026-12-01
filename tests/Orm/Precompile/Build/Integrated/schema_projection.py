@@ -68,7 +68,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         return json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
 
     def compiled(manifest):
-        site, = (s for s in manifest["sites"] if s["classification"] == "Compiled")
+        site, = (s for s in manifest["sites"] if "select.projection" in s["bindingIds"] and s["classification"] == "Compiled")
         assert {"execution.single", "select.projection", "select.from"} <= set(site["bindingIds"])
         result, = site["templates"]
         return result["templateId"]
@@ -94,12 +94,18 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
 <OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><RuntimeIdentifier>linux-x64</RuntimeIdentifier>
 </PropertyGroup><ItemGroup>{dependency}</ItemGroup></Project>''')
         shutil.copyfile(here / "SchemaProjectionConsumer.cs.txt", app / "Program.cs")
+        shutil.copyfile(here / "SchemaCommandConsumer.cs.txt", app / "Commands.cs")
         run("dotnet", "build", project, "-c", "Release", "-m:1")
         manifest = evidence(app / "obj/Release/net11.0/linux-x64/KordaOrm")
         assembled, = manifest["analyzedSchemas"]
         assert assembled["referenceHash"] == hashlib.sha256(ref).hexdigest() and assembled["additionalFileIdentity"] is None
         assert assembled["canonicalHash"] == generated["canonicalHash"] and assembled["memberMapHash"] == generated["memberMapHash"]
         assert compiled(manifest) == row_id
+        commands = [site for site in manifest["sites"] if any(b in ("execution.execute", "execution.execute-async") for b in site["bindingIds"])]
+        assert len(commands) == 4 and all(site["classification"] == "Compiled" and len(site["templates"]) == 1 for site in commands)
+        assert sorted(sorted(b for b in site["bindingIds"] if b.startswith(("delete.", "insert.", "atom."))) for site in commands) == [
+            ["atom.a04.false", "delete.target", "delete.where"], ["atom.a04.true", "delete.target", "delete.where"],
+            ["insert.defaults", "insert.target"], ["insert.defaults", "insert.target"]]
         dll = app / "bin/Release/net11.0/linux-x64/Reader.dll"
         run("dotnet", dll, "read", row_id, "managed")
         run("dotnet", dll, "fail", row_id, "managed")

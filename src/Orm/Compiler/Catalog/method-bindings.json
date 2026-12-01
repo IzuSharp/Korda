@@ -4062,6 +4062,231 @@
       "EvaluationRecipeId": "bind.after-inputs",
       "ReplayRecipeId": "Korda.Orm.TemplateBindingExtensions.Bind",
       "AvailabilityId": "execution.bind"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.MutationExecutionExtensions.Execute(Korda.Orm.Mutation,Korda.Orm.Execution.OrmSession)",
+      "DeclaringType": "Korda.Orm.Execution.MutationExecutionExtensions",
+      "MethodName": "Execute",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Mutation",
+        "Korda.Orm.Execution.OrmSession"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Int32",
+      "OperationId": "execution.execute",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.MutationExecutionExtensions.Execute",
+      "ResultRuleId": "terminal.execute",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.execute"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.MutationExecutionExtensions.ExecuteAsync(Korda.Orm.Mutation,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)",
+      "DeclaringType": "Korda.Orm.Execution.MutationExecutionExtensions",
+      "MethodName": "ExecuteAsync",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Mutation",
+        "Korda.Orm.Execution.OrmSession",
+        "System.Threading.CancellationToken"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Threading.Tasks.Task`1<System.Int32>",
+      "OperationId": "execution.execute-async",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.MutationExecutionExtensions.ExecuteAsync",
+      "ResultRuleId": "terminal.execute-async",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.execute-async"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.DefaultValues(Korda.Orm.InsertBuilder)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "DefaultValues",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.InsertBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertBuilder",
+      "OperationId": "insert.defaults",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.DefaultValues",
+      "ResultRuleId": "mutation.no-result",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.DefaultValues",
+      "AvailabilityId": "insert.defaults"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Where(Korda.Orm.DeleteBuilder,Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Where",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder",
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DeleteBuilder",
+      "OperationId": "delete.where",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Where",
+      "ResultRuleId": "mutation.no-result",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Where",
+      "AvailabilityId": "delete.where"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DeleteFrom(Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DeleteFrom",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DeleteBuilder",
+      "OperationId": "delete.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DeleteFrom",
+      "ResultRuleId": "mutation.no-result",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DeleteFrom",
+      "AvailabilityId": "delete.target"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.InsertInto(Korda.Orm.Table,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "InsertInto",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertBuilder",
+      "OperationId": "insert.target",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.InsertInto",
+      "ResultRuleId": "mutation.no-result",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.InsertInto",
+      "AvailabilityId": "insert.target"
     }
   ]
 }

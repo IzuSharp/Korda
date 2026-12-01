@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
@@ -35,22 +36,36 @@ internal static class CompiledSiteEmitter
             variant.VariantIndex != 0 || !variant.SelectorPath.IsEmpty || !plan.ExplicitInputs.IsEmpty ||
             !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true, ListShapes.IsEmpty: true } replay ||
             plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.TerminalInternalBind, RequiresValidationMarker: false } boundary] ||
-            !ScalarTerminal.TryResolve(call, compilation, out var terminal) || !terminal.HasSupportedRow ||
-            boundary.Operation.BindingId != terminal.OperationId)
+            boundary.TerminalSiteId != plan.Site.SiteId)
             return false;
 
+        var command = plan.SchemaCommand;
+        ScalarTerminal? terminal = null;
+        if (command is null)
+        {
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || !terminal.HasSupportedRow ||
+                boundary.Operation.BindingId != terminal.OperationId) return false;
+        }
+        else if (!SchemaCommandCompiler.IsTerminal(call, boundary.Operation.BindingId))
+            return false;
         var queryOperand = call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value;
+        if (command is not null && queryOperand is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast)
+            queryOperand = upcast.Operand;
         var local = plan.Site.QueryLocal;
         if (local is not null && (queryOperand is not ILocalReferenceOperation read || read.Syntax != local.Use ||
             !SymbolEqualityComparer.Default.Equals(read.Local, local.Local)))
             throw RewriteVerifier.Invalid("The query local does not match its proved terminal use.");
         if ((local?.Initializer ?? queryOperand) is not IInvocationOperation queryCall ||
             queryCall.Syntax is not InvocationExpressionSyntax query || queryCall.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" ||
-            plan.SchemaProjection is null && plan.ScalarExpression is null)
+            plan.SchemaProjection is null && plan.ScalarExpression is null && command is null)
             return false;
         var expression = plan.ScalarExpression;
-        bool wholeQuery = plan.SchemaProjection is not null || expression?.Binding.OperationId == "select.where";
-        if (plan.SchemaProjection is { } schema)
+        bool wholeQuery = command is not null || plan.SchemaProjection is not null || expression?.Binding.OperationId == "select.where";
+        if (command is not null)
+        {
+            if (command.Clause.Syntax != query || !plan.Captures.IsEmpty || plan.ResultShape is not null) return false;
+        }
+        else if (plan.SchemaProjection is { } schema)
         {
             if (schema.From.Syntax != query || !plan.Captures.IsEmpty) return false;
         }
@@ -67,7 +82,7 @@ internal static class CompiledSiteEmitter
             if (expression.Invocation.Syntax != root.Syntax) return false;
         }
         if (plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')) ||
-            original.Span != plan.Site.SourceSpan || plan.ProfileCandidates.IsEmpty || boundary.TerminalSiteId != plan.Site.SiteId ||
+            original.Span != plan.Site.SourceSpan || plan.ProfileCandidates.IsEmpty ||
             variant.Templates.Count != plan.ProfileCandidates.Length ||
             plan.Site.TerminalSymbolId != call.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ||
             replay.MethodIdentity != plan.Site.TerminalSymbolId || replay.ResultMappingId != plan.ResultMappingId)
@@ -94,10 +109,12 @@ internal static class CompiledSiteEmitter
             missReason = "The query is not a direct terminal operand.";
             return false;
         }
-        string resultType = ScalarValueType.Find(terminal.RowType.SpecialType)!.Keyword;
+        string resultType = command is null ? ScalarValueType.Find(terminal!.RowType.SpecialType)!.Keyword : "int";
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
-        if (plan.SchemaProjection is { } projection)
+        if (command is not null)
+            (edits, helpers, replayQuery) = SchemaCommandEmitter.Build(command, replay, qualified);
+        else if (plan.SchemaProjection is { } projection)
             (edits, helpers, replayQuery) = SchemaProjectionEmitter.Build(projection, replay, qualified, resultType);
         else
         {
@@ -111,7 +128,7 @@ internal static class CompiledSiteEmitter
         else
             (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, edits,
                 operand.Rewrite, staticCall, wholeQuery);
-        var source = EmitClass(className, plan, variant, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.Name, terminal.IsAsync);
+        var source = EmitClass(className, plan, variant, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync");
         output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement };
         missReason = null;
         return true;
@@ -137,13 +154,22 @@ internal static class CompiledSiteEmitter
                 throw RewriteVerifier.Invalid("The template, layout and dispatch profiles differ.");
             string profile = "Profile" + index;
             fields.AppendLine($"    private static readonly {Orm}SqlProfile {profile} = {StaticTemplateEmitter.Profile(template.Profile, guarded)};");
-            fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType)};");
-            fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
+            if (plan.SchemaCommand is not null)
+            {
+                fields.AppendLine($"    private static readonly {Orm}RenderedMutationTemplate Template{index} = {StaticTemplateEmitter.Command(template, profile)};");
+                fields.AppendLine($"    private static readonly {Exec}CompiledCommand<Args> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
+            }
+            else
+            {
+                fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {StaticTemplateEmitter.Scalar(template, profile, resultType)};");
+                fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
+            }
             fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
             string matches = guarded ? $"{Exec}OrmSession.MatchesCompiledProfile(session, {profile})" : $"session.Profile == {profile}";
             dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");
             index++;
         }
+        string fallback = plan.SchemaCommand is null ? "QueryExecutionExtensions" : "MutationExecutionExtensions";
         return $$"""
             #nullable enable
             namespace Korda.Orm.Generated;
@@ -155,7 +181,7 @@ internal static class CompiledSiteEmitter
                 internal static {{returnType}} Run(Args field, {{sessionType}} session{{tokenParameter}})
                 {
             {{dispatch}}
-                    return {{Exec}}QueryExecutionExtensions.{{terminal}}({{replayQuery}}, {{actual}}{{tokenArgument}});
+                    return {{Exec}}{{fallback}}.{{terminal}}({{replayQuery}}, {{actual}}{{tokenArgument}});
                 }
             }
             """;
