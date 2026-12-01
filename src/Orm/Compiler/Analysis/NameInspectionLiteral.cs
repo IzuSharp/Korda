@@ -42,7 +42,7 @@ internal static partial class NameInspectionLiteral
             return new(result, bindings.ToImmutable());
         }
         catch (UnprovenOperand) { diagnostic = "ORMPC004"; return null; }
-        catch (KordaOrmException) { diagnostic = "ORMPC008"; return null; }
+        catch (Exception e) when (e is KordaOrmException or ArgumentException) { diagnostic = "ORMPC008"; return null; }
     }
 
     private static SqlName? Name(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
