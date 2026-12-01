@@ -47,7 +47,8 @@ internal static class MySqlResultConversions
                     when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
-                    when typeId == "float32" && target == SqlTypes.NullableFloat32.Descriptor:
+                    when typeId == target?.Id.Value && (target == SqlTypes.NullableFloat32.Descriptor ||
+                        target == SqlTypes.NullableInt16.Descriptor || target == SqlTypes.NullableInt32.Descriptor):
                 case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
                     when typeId == "timestamptz":
                 case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }

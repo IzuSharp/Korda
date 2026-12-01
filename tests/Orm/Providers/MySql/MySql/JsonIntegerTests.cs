@@ -1,0 +1,35 @@
+using System.Globalization;
+using System.Numerics;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class JsonIntegerTests
+{
+    internal static async Task Run(OrmSession session)
+    {
+        await Check(SqlTypes.NullableInt8, sbyte.MinValue, sbyte.MaxValue);
+        await Check(SqlTypes.NullableUInt8, byte.MinValue, byte.MaxValue);
+        await Check(SqlTypes.NullableInt16, short.MinValue, short.MaxValue);
+        await Check(SqlTypes.NullableUInt16, ushort.MinValue, ushort.MaxValue);
+        await Check(SqlTypes.NullableInt32, int.MinValue, int.MaxValue);
+        await Check(SqlTypes.NullableUInt32, uint.MinValue, uint.MaxValue);
+
+        async Task Check<T>(SqlType<T?> type, T minimum, T maximum) where T : struct, IBinaryInteger<T>
+        {
+            var path = Sql.Literal("$.n", SqlTypes.Text);
+            Field<T?> Value(string number) => Sql.JsonValue(Sql.Value(JsonText.Parse("{\"n\":" + number + "}")), path).Returning(type);
+            var high = Value(maximum.ToString(null, CultureInfo.InvariantCulture));
+            if (await Sql.Select(high).SingleAsync(session) != maximum)
+                throw new Exception("Incorrect upper endpoint for JSON_VALUE " + type.Descriptor.Id);
+            var low = Value(minimum.ToString(null, CultureInfo.InvariantCulture));
+            var cte = Sql.Cte("json_numbers", Sql.Select(low.As("n")));
+            var table = cte.As("j");
+            if (await Sql.Select(table.Column("n", type)).From(table).With(cte).SingleAsync(session) != minimum)
+                throw new Exception("The forwarded JSON_VALUE lost the declared integer width " + type.Descriptor.Id);
+            string overflow = (BigInteger.CreateChecked(maximum) + 1).ToString(CultureInfo.InvariantCulture);
+            var choice = Value(overflow).DefaultOnError(Sql.Literal<T?>(T.One, type));
+            if (await Sql.Select(choice).SingleAsync(session) != T.One || await Sql.Select(Value(overflow)).SingleAsync(session) is not null)
+                throw new Exception("Unchecked JSON_VALUE overflow for " + type.Descriptor.Id);
+        }
+    }
+}
