@@ -373,7 +373,8 @@ internal sealed class ScalarExpressionEmitter
             foreach (int slot in key.Ordinals) sources.Add(slot, name + ".C" + slot);
             int ordinal = node.RawOperands[i].CaptureOrdinal;
             sources.Add(ordinal, Orm + "Compilation.CompiledSqlReplay.CaptureRequiredRecordCell(record, " + entries.Length +
-                ", " + i + ", " + Orm + "SqlTypes." + record.Fields[i].Member + ")");
+                ", " + i + ", " + Orm + "SqlTypes." + record.Fields[i].Type.Member + ", " +
+                (record.Fields[i].ConversionId is { } conversion ? LiteralOperand(conversion) : "null") + ")");
             replay = Orm + "ConditionOperations.And(" + replay + ", " + Orm + "FieldOperations.Eq(" + key.Replay +
                 ", global::" + Frozen + "(in field.C" + ordinal + ")))";
         }

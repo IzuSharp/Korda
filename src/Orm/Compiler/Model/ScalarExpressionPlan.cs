@@ -27,7 +27,8 @@ internal sealed record ScalarConversion(ScalarValueType Source, string TargetMem
         "model.a03.field.nullable" or "model.a03.field.nullablereference";
 }
 
-internal sealed record RecordPredicate(ImmutableArray<ScalarValueType> Fields);
+internal sealed record RecordPredicateField(ScalarValueType Type, string? ConversionId);
+internal sealed record RecordPredicate(ImmutableArray<RecordPredicateField> Fields);
 
 internal sealed record ConditionMap(ScalarValueType ValueType, ImmutableArray<IOperation> Entries);
 

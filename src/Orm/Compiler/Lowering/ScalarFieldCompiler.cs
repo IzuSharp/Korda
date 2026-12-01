@@ -247,7 +247,7 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
             for (int i = 0; i < operands.Length; i++)
             {
                 var raw = expression.RawOperands[i];
-                var type = expression.ConstantValue is RecordPredicate record ? record.Fields[i] : ((ConditionMap)expression.ConstantValue).ValueType;
+                var type = expression.ConstantValue is RecordPredicate record ? record.Fields[i].Type : ((ConditionMap)expression.ConstantValue).ValueType;
                 var field = ProjectedField(operands[i], type, null);
                 var captured = Captured(raw.CaptureOrdinal, field.TypeDescriptor);
                 var comparison = SqlSemanticBuilder.CheckedCompare(ComparisonKind.Eq, QueryProjection.Payload(field).Node,
