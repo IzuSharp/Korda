@@ -136,7 +136,7 @@ def verify(root):
         assert manifest["outcome"] == "Completed" and manifest["inputHash"] == pointer["inputHash"]
         compiled = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
         assert len(compiled) == 10, [(site["classification"], site["bindingIds"]) for site in manifest["sites"]]
-        assert any({"scalar.substring", "scalar.upper", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
+        assert any({"scalar.substring", "scalar.lower", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert any({"scalar.abs", "atom.a02.value", "execution.single"} <= set(site["bindingIds"]) for site in compiled)
         assert all(site["templates"] and site["replay"] for site in compiled)
         assert any({"select.where", "atom.a05.ge", "execution.single-or-default-async"} <= set(site["bindingIds"])

@@ -136,9 +136,9 @@ internal static class Program
                 throw new Exception("The installed package changed a Position operand or its nested text predicate.");
             Events.Clear();
             before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
-            string slice = Sql.Select(Sql.Substring(length: Read(3, "length"), text: Sql.Upper(Sql.Value(Read("aBcDe", "text"))),
+            string slice = Sql.Select(Sql.Substring(length: Read(3, "length"), text: Sql.Lower(Sql.Value(Read("aBcDe", "text"))),
                 start: Read(2, "start"))).Single(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
-            if (slice != "BCD" || string.Join(',', Events) != "length,text,start,profile" ||
+            if (slice != "bcd" || string.Join(',', Events) != "length,text,start,profile" ||
                 Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1 != (compiled ? 0 : 3))
                 throw new Exception("Substring lost a named operand, capture boundary or profile route.");
             Events.Clear();
