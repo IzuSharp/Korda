@@ -405,7 +405,7 @@ internal static class CompiledRows
     {
         var data = Table.Define(Sql.Name("orm_json_order"));
         return Sql.Select(Sql.JsonArrayAgg(data.Column("v", SqlTypes.NullableInt32))
-            .OrderBy((IEnumerable<SortField>)[data.Column("g", SqlTypes.Int32).Asc(), data.Column("r", SqlTypes.Int32).Desc()]))
+            .OrderBy((IEnumerable<SortField>)[data.Column("g", SqlTypes.NullableInt16).Asc(NullOrder.Last), data.Column("r", SqlTypes.NullableInt64).Desc()]))
             .From(data).Single(session);
     }
 
@@ -420,7 +420,7 @@ internal static class CompiledRows
     {
         var data = Table.Define(Sql.Name("orm_json_order"));
         return Sql.Select(Sql.JsonArrayAgg(data.Column("v", SqlTypes.NullableInt32))
-            .OrderBy(data.Column("r", SqlTypes.Int32).Asc())).From(data).Where(Sql.False()).Single(session);
+            .OrderBy(data.Column("r", SqlTypes.NullableInt64).Asc())).From(data).Where(Sql.False()).Single(session);
     }
 
 #if !KORDA_ORM_SQLITE_FIXTURE
@@ -428,7 +428,7 @@ internal static class CompiledRows
     {
         var data = Table.Define(Sql.Name("orm_json_order"));
         return Sql.Select(Sql.JsonbArrayAgg(data.Column("v", SqlTypes.NullableInt32))
-            .OrderBy((IEnumerable<SortField>)[data.Column("g", SqlTypes.Int32).Desc(), data.Column("r", SqlTypes.Int32).Asc()]))
+            .OrderBy((IEnumerable<SortField>)[data.Column("g", SqlTypes.NullableInt16).Desc(NullOrder.First), data.Column("r", SqlTypes.NullableInt64).Asc()]))
             .From(data).Single(session);
     }
 

@@ -59,8 +59,11 @@ internal sealed partial class StructuralSqlOperand
             return descriptor.Id.Value switch
             {
                 "int16" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int16)),
+                "int16" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt16)),
                 "int32" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int32)),
+                "int32" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt32)),
                 "int64" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int64)),
+                "int64" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt64)),
                 "text" => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Text)),
                 _ => throw new Unproved(call, "ORMPC004", "The physical column has no closed DDL field recipe.")
             };
