@@ -29,7 +29,7 @@ internal static partial class NameInspectionLiteral
         object result;
         if (binding.ResultRuleId == "metadata.cte-prefix")
         {
-            if (call.Instance is null)
+            if (call.TargetMethod.Name is nameof(Sql.With) or nameof(Sql.WithRecursive))
             {
                 bool recursive = call.TargetMethod.Name == nameof(Sql.WithRecursive);
                 var relation = args[0].Value.Type?.SpecialType == SpecialType.System_String
@@ -40,7 +40,9 @@ internal static partial class NameInspectionLiteral
                         ? Elements(a.Value, sequence.TypeArguments[0].ToDisplayString()) : [a.Value]);
                 SqlName[] names = [.. aliases.Select(x => x.Type?.SpecialType == SpecialType.System_String
                     ? Sql.Name(Text(x)) : Name(x, matcher, bindings) ?? throw new UnprovenOperand())];
-                result = recursive ? Sql.WithRecursive(relation, names) : Sql.With(relation, names);
+                result = call.Instance is { } parent
+                    ? (Declaration(parent, matcher, bindings) as WithClause ?? throw new UnprovenOperand()).With(relation, names)
+                    : recursive ? Sql.WithRecursive(relation, names) : Sql.With(relation, names);
             }
             else
             {
@@ -53,6 +55,42 @@ internal static partial class NameInspectionLiteral
                     nameof(WithAsStep.AsNotMaterialized) => pending.AsNotMaterialized(body),
                     _ => throw new UnprovenOperand()
                 };
+            }
+        }
+        else if (binding.ResultRuleId == "metadata.cte-list")
+        {
+            var parent = call.Instance is { } receiver ? Declaration(receiver, matcher, bindings) as WithClause : null;
+            switch (binding.OperationId)
+            {
+                case "cte.model-definitions" when parent is not null:
+                    result = parent.GetCommonTableExpressions();
+                    break;
+                case "cte.model-recursive" when parent is not null:
+                    result = parent.GetRecursive();
+                    break;
+                case "cte.change-recursive" when parent is not null && args[0].Value.ConstantValue is { HasValue: true, Value: bool value }:
+                    result = parent.WithRecursive(value);
+                    break;
+                case "cte.append" when parent is not null && call.TargetMethod.IsGenericMethod:
+                    var definition = Declaration(args[0].Value, matcher, bindings) as Cte<DynamicRecord> ?? throw new UnprovenOperand();
+                    result = parent.With(definition);
+                    break;
+                case "cte.start":
+                case "cte.recursive":
+                case "cte.replace-definitions" when parent is not null:
+                case "cte.append" when parent is not null:
+                    var items = Elements(args[0].Value, "Korda.Orm.Cte")
+                        .Select(item => Declaration(item, matcher, bindings) as Cte ?? throw new UnprovenOperand()).ToArray();
+                    result = binding.OperationId switch
+                    {
+                        "cte.start" => Sql.With(items),
+                        "cte.recursive" => Sql.WithRecursive(items),
+                        "cte.replace-definitions" => parent!.WithCommonTableExpressions(items),
+                        _ => parent!.With(items)
+                    };
+                    break;
+                default:
+                    throw new UnprovenOperand();
             }
         }
         else if (call.TargetMethod.Name == nameof(NameOperations.Fields))

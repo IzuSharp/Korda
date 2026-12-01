@@ -59153,6 +59153,6402 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.WithClause`1.get_Definition",
       "AvailabilityId": "cte.model.definition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.Cte[])",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Cte[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause",
+      "OperationId": "cte.append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.Collections.Generic.IEnumerable{Korda.Orm.Cte})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Cte>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause",
+      "OperationId": "cte.append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With``1(Korda.Orm.Cte{``0})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Cte`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause`1<!!0>",
+      "OperationId": "cte.append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.WithRecursive(System.Boolean)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "WithRecursive",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Boolean"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause",
+      "OperationId": "cte.change-recursive",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.recursive"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.WithRecursive",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.WithRecursive",
+      "AvailabilityId": "cte.change-recursive"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep22",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 21,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 22,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep21",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 21,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep20",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep19",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep18",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep17",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep16",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep15",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep14",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep13",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep12",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep11",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep10",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep9",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep8",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep7",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep6",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep5",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep4",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep3",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep2",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep1",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,Korda.Orm.SqlName[])",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlName[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName,System.Collections.Generic.IEnumerable{Korda.Orm.SqlName})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlName>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.Collections.Generic.IEnumerable{System.String})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Collections.Generic.IEnumerable`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep22",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 21,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 22,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep21",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 21,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep20",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 20,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep19",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 19,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep18",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 18,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep17",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 17,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep16",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 16,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep15",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 15,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep14",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 14,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep13",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 13,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep12",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 12,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep11",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 11,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep10",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 10,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep9",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 9,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep8",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 8,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep7",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 7,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep6",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep5",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep4",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep3",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep2",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep1",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.String[])",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String)",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.segments"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "metadata.cte-prefix",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.GetCommonTableExpressions",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "GetCommonTableExpressions",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Cte>",
+      "OperationId": "cte.model-definitions",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.WithClause.GetCommonTableExpressions",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.GetCommonTableExpressions",
+      "AvailabilityId": "cte.model-definitions"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.GetRecursive",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "GetRecursive",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Boolean",
+      "OperationId": "cte.model-recursive",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.WithClause.GetRecursive",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.GetRecursive",
+      "AvailabilityId": "cte.model-recursive"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.WithRecursive(Korda.Orm.Cte[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "WithRecursive",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Cte[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause",
+      "OperationId": "cte.recursive",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.WithRecursive",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.WithRecursive",
+      "AvailabilityId": "cte.recursive"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.WithRecursive(System.Collections.Generic.IEnumerable{Korda.Orm.Cte})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "WithRecursive",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Cte>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause",
+      "OperationId": "cte.recursive",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.WithRecursive",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.WithRecursive",
+      "AvailabilityId": "cte.recursive"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.WithCommonTableExpressions(System.Collections.Generic.IEnumerable{Korda.Orm.Cte})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "WithCommonTableExpressions",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Cte>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause",
+      "OperationId": "cte.replace-definitions",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.WithCommonTableExpressions",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.WithCommonTableExpressions",
+      "AvailabilityId": "cte.replace-definitions"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.With(Korda.Orm.Cte[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Cte[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause",
+      "OperationId": "cte.start",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.With",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.With",
+      "AvailabilityId": "cte.start"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.With(System.Collections.Generic.IEnumerable{Korda.Orm.Cte})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.Cte>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause",
+      "OperationId": "cte.start",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.With",
+      "ResultRuleId": "metadata.cte-list",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.With",
+      "AvailabilityId": "cte.start"
     }
   ]
 }

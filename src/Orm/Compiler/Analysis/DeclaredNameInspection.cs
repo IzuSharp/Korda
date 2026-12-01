@@ -15,12 +15,15 @@ internal static partial class NameInspectionLiteral
         var property = operand as IPropertyReferenceOperation;
         var method = call?.TargetMethod ?? property?.Property.GetMethod;
         if (property?.Instance is not null && property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
-            property.Property.Name is "Length" or "this[]" && Declaration(property.Instance, matcher, bindings) is ImmutableArray<SqlName> names)
+            property.Property.Name is "Length" or "this[]")
         {
-            if (property.Property.Name == "Length") return names.Length;
-            if (property.Arguments.Single().Value.ConstantValue is not { HasValue: true, Value: int index } || (uint)index >= (uint)names.Length)
-                throw new UnprovenOperand();
-            return names[index];
+            var collection = Declaration(property.Instance, matcher, bindings);
+            return collection switch
+            {
+                ImmutableArray<SqlName> names => ItemOrLength(names),
+                ImmutableArray<Cte> definitions => ItemOrLength(definitions),
+                _ => null
+            };
         }
         if (method is null || matcher.Match(method).Binding is not { } binding) return null;
         if (binding.ResultRuleId == "metadata.cte-definition" && property?.Instance is { } clause)
@@ -29,7 +32,7 @@ internal static partial class NameInspectionLiteral
             bindings.Add(binding);
             return prefix.Definition;
         }
-        if (binding.ResultRuleId is "metadata.cte-declaration" or "metadata.cte-prefix" && call is not null)
+        if (binding.ResultRuleId is "metadata.cte-declaration" or "metadata.cte-prefix" or "metadata.cte-list" && call is not null)
             return CteDeclaration(call, binding, matcher, bindings);
         if (binding.ResultRuleId != "metadata.named-declaration") return null;
         var args = call?.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray() ?? [];
@@ -87,6 +90,14 @@ internal static partial class NameInspectionLiteral
         if (result is null) throw new UnprovenOperand();
         bindings.Add(binding);
         return result;
+
+        object ItemOrLength<T>(ImmutableArray<T> items) where T : class
+        {
+            if (property!.Property.Name == "Length") return items.Length;
+            if (property.Arguments.Single().Value.ConstantValue is not { HasValue: true, Value: int index } || (uint)index >= (uint)items.Length)
+                throw new UnprovenOperand();
+            return items[index];
+        }
 
         SqlName Identifier(IOperation value) => value.Type?.SpecialType == SpecialType.System_String
             ? Sql.Name(Text(value)) : Name(value, matcher, bindings) ?? throw new UnprovenOperand();
