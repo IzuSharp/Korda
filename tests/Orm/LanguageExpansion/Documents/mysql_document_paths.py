@@ -113,6 +113,30 @@ def verify(client, family, directory, env=None):
             error = execute("single-error", doc)
             assert neutral.returncode == 0 and neutral.stdout.strip() == "NULL", (doc, neutral.stdout, neutral.stderr)
             assert error.returncode and "1242 (21000)" in error.stderr, (doc, error.stderr)
+        # A warning can accompany the same native Double.MaxValue as a valid rounded result.
+        largest_double = (2**53 - 1) * 2**971
+        overflow_midpoint = (2**54 - 1) * 2**970
+        max_text = "1.7976931348623157e308"
+        for doc, expected in [(None, "NULL"), ({}, "-1.5"), ({"n": None}, "NULL"), ({"n": True}, "1"),
+                              ({"n": "1.0000000000000002"}, "1.0000000000000002"),
+                              ({"n": str(largest_double + 1)}, max_text), ({"n": str(overflow_midpoint - 1)}, max_text),
+                              ({"n": str(overflow_midpoint - 1) + ".9999"}, max_text), ({"n": str(overflow_midpoint)}, "-7.25"),
+                              ({"n": str(overflow_midpoint + 1)}, "-7.25"), ({"n": str(-overflow_midpoint)}, "-7.25"),
+                              ({"n": str(-overflow_midpoint + 1)}, "-" + max_text), ({"n": "1.7976931348623158e308"}, max_text),
+                              ({"n": "1.7976931348623159e308"}, "-7.25"), ({"n": "1e309"}, "-7.25"),
+                              ({"n": "4.9406564584124654e-324"}, "5e-324"), ({"n": "2.4703282292062327e-324"}, "0"),
+                              ({"n": "0e9999999999999"}, "0"), ({"n": "1_2"}, "-7.25"), ({"n": [7]}, "-7.25"),
+                              ({"n": str(largest_double) + "0" * 2500 + "e-2500"}, max_text),
+                              ({"n": str(overflow_midpoint) + "0" * 2500 + "e-2500"}, "-7.25")]:
+            result = execute("double", doc)
+            assert result.returncode == 0 and result.stdout.strip() == expected, (doc, result.stdout, result.stderr)
+        for value, expected in ((overflow_midpoint - 1, max_text), (overflow_midpoint, "-7.25")):
+            result = execute("double", '{"n":' + str(value) + '}', raw=True)
+            assert result.returncode == 0 and result.stdout.strip() == expected, (value, result.stdout, result.stderr)
+        rejected = execute("double-error", {"n": str(overflow_midpoint)})
+        assert rejected.returncode and "1242 (21000)" in rejected.stderr, rejected.stderr
+        neutral = execute("double-null", {"n": "1e309"})
+        assert neutral.returncode == 0 and neutral.stdout.strip() == "NULL", (neutral.stdout, neutral.stderr)
         largest = "9" * 24 + ".9999"
         for name, document, expected in [
                 ("28-4", None, "NULL"), ("28-4", {}, "7.1250"), ("28-4", {"n": None}, "NULL"),
@@ -185,7 +209,7 @@ def verify(client, family, directory, env=None):
         actual = execute(case, doc)
         assert actual.returncode != 0 and code in actual.stderr, (case, actual.stdout, actual.stderr)
 
-    types = {"query": "json", "scalar": "json", "text":"longtext", "unsigned": "bigint unsigned", "double": "double", "decimal": "decimal(28,4)"} if mysql else {"query": "longtext", "scalar":"longtext", "text": "longtext", "single": "double"}
+    types = {"query": "json", "scalar": "json", "text":"longtext", "unsigned": "bigint unsigned", "double": "double", "decimal": "decimal(28,4)"} if mysql else {"query": "longtext", "scalar":"longtext", "text": "longtext", "single": "double", "double": "double"}
     for case, expected in types.items():
         result = execute(case, {"n": 1}, metadata=True)
         assert result.returncode == 0, result.stderr
@@ -269,7 +293,7 @@ def verify_packet(client, family, directory, env=None):
                 assert actual.returncode == 0 and json.loads(actual.stdout) == [1000] * n, (family, n, document, actual.stderr)
     if family == "mariadb":
         # The coefficient fits one packet. Its shortened scientific form must stay bounded too.
-        for case in ("integer-default-int64", "single"):
+        for case in ("integer-default-int64", "single", "double"):
             selected = (directory / ("MariaDb-path-" + case + ".sql")).read_text()
             script = ("SET @d=CONCAT('{\"n\":\"7',REPEAT('0',3000),'e-3000\"}'); "
                       "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); "
