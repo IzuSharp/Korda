@@ -249,7 +249,7 @@ internal static class Program
         Sql.CreateTable(Sql.NamedTable(Sql.Name("operand table"))).Column(Sql.Name("v"), SqlTypes.Int32)
             .PrimaryKey("v").ToCommand().Execute(session);
         long after = Sql.NamedTable(Sql.Name("probe")).Id.Value;
-        if (after != before + 2) throw new Exception("Creating a physical table did not evaluate the original table declaration once.");
+        if (after != before + 3) throw new Exception("Creating a physical table did not evaluate the original table declaration once.");
         Sql.DropTable(Sql.NamedTable(Sql.Name("operand table"))).ToCommand().Execute(session);
 
         static OrmSession FailSession() => throw new InvalidOperationException("DDL session probe");
@@ -269,7 +269,7 @@ internal static class Program
             throw new Exception("The failing session returned.");
         }
         catch (InvalidOperationException error) when (error.Message == "DDL session probe") { }
-        if (Sql.NamedTable(Sql.Name("probe")).Id.Value != mark + 2) throw new Exception("A preceding table declaration did not run exactly once.");
+        if (Sql.NamedTable(Sql.Name("probe")).Id.Value != mark + 3) throw new Exception("A preceding table declaration did not run exactly once.");
 
         using var control = db.CreateCommand();
         control.CommandText = "CREATE TABLE \"Mi x.ed\"(v INTEGER)";

@@ -35,12 +35,40 @@ internal static partial class Program
         throw new InvalidDataException($"Expected {code} for null '{parameter}'.");
     }
 
+    private static void DdlCaptureChecks()
+    {
+        var name = Sql.Name("scope");
+        long Observe() => Sql.NamedTable(name).Id.Value;
+        long before = Observe(), inside = 0;
+        var capture = new CompiledDdlCapture(1, () =>
+        {
+            inside = Observe();
+            return Sql.DropSchema(name).ToCommand();
+        });
+        Require(Observe() == before + 2, "A DDL argument did not reserve its identity at source evaluation.");
+        int success = 0;
+        Parallel.For(0, 4, _ =>
+        {
+            try { capture.Replay(); Interlocked.Increment(ref success); }
+            catch (InvalidOperationException e) when (e.Message.Contains("only once", StringComparison.Ordinal)) { }
+        });
+        Require(success == 1 && inside == before + 1 && Observe() == before + 3, "Concurrent DDL replay duplicated an identity.");
+        var overdraw = new CompiledDdlCapture(0, () => Sql.DropTable(name).ToCommand());
+        try { overdraw.Replay(); throw new InvalidDataException("Out-of-range DDL replay obtained a fresh identity."); }
+        catch (InvalidOperationException e) when (e.Message.Contains("exceeded", StringComparison.Ordinal)) { }
+        var incomplete = new CompiledDdlCapture(1, () => Sql.DropSchema(name).ToCommand());
+        try { incomplete.Replay(); throw new InvalidDataException("Under-consumed DDL replay succeeded."); }
+        catch (InvalidOperationException e) when (e.Message.Contains("did not use", StringComparison.Ordinal)) { }
+        Require(Observe() == before + 5, "A failed DDL replay leaked its allocation scope.");
+    }
+
     private static void Main(string[] args)
     {
         if (args[0] == "native")
             Require(!RuntimeFeature.IsDynamicCodeSupported, "Execution consumer must be native.");
         VerifyAssemblyInputs(args[1]);
         CatalogChecks();
+        DdlCaptureChecks();
         var mapping = new ExampleMapping();
         Code("KORM-MAP-001", () => Mapping<Example>.Get());
         Parallel.For(0, 32, _ => Mapping<Example>.RegisterGenerated(mapping, new string('a', 64)));
