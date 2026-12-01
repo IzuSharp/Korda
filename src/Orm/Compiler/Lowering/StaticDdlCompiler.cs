@@ -60,7 +60,7 @@ internal static class StaticDdlCompiler
     {
         var (binding, diagnostic) = matcher.Match(call.TargetMethod);
         problem = new(call, diagnostic ?? "ORMPC003", "The DDL builder needs a proved structural recipe.");
-        if (diagnostic is not null || binding is not { ResultRuleId: "ddl.builder" or "ddl.typed-builder" } ||
+        if (diagnostic is not null || binding is not { ResultRuleId: "ddl.builder" or "ddl.typed-builder" or "ddl.mapped-view" } ||
             binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != call.TargetMethod.ContainingType.ToDisplayString() + "." + call.TargetMethod.Name) return null;
         bool entry = binding.ReceiverRole == ReceiverRole.None;

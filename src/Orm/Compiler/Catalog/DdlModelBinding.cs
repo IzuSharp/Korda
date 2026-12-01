@@ -41,15 +41,19 @@ internal static class DdlModelBinding
             Add(suffix, "!!0", Marker + name, read, write, [.. new[] { "alter", "create", "drop" }
                 .Select(verb => $"model.{family}.{verb}{ordinary.ToLowerInvariant()}")]);
         }
+        string[] privilegeOperations = ["model.d09.grant", "model.d09.revoke"];
+        Add("On", "!!0", Marker + "PrivilegeTarget", "Korda.Orm.SqlName", "Korda.Orm.Table", privilegeOperations);
+        Add("Privileges", "!!0", Marker + "PrivilegeTarget", "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlPrivilege>",
+            "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>", privilegeOperations, "System.Collections.Generic.IEnumerable{Korda.Orm.SqlPrivilege}");
         return methods;
 
-        void Add(string suffix, string verb, string target, string read, string write, string[] operations)
+        void Add(string suffix, string verb, string target, string read, string write, string[] operations, string? writeXml = null)
         {
             string receiver = $"{Prefix}`2<{verb},{target}>";
             string xml = Prefix + "{" + (verb + "," + target).Replace("!!0", "``0") + "}";
             var shape = new Shape(receiver, read, write, operations.Order(StringComparer.Ordinal).ToArray());
             methods.Add($"M:{Owner}.Get{suffix}``1({xml})", shape);
-            methods.Add($"M:{Owner}.With{suffix}``1({xml},{write})", shape);
+            methods.Add($"M:{Owner}.With{suffix}``1({xml},{writeXml ?? write})", shape);
         }
     }
 

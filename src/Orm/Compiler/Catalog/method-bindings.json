@@ -531328,6 +531328,894 @@
       "EvaluationRecipeId": "structural.ddl-arguments",
       "ReplayRecipeId": "Korda.Orm.Sql.AlterDomainIfExists",
       "AvailabilityId": "d03.entry.alter-domain-if-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateOrReplaceView(Korda.Orm.SqlName,System.Func{Korda.Orm.IField,Korda.Orm.SqlName})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateOrReplaceView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "System.Func`2<Korda.Orm.IField,Korda.Orm.SqlName>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-or-replace-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "AvailabilityId": "d05.entry.create-or-replace-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateOrReplaceView(Korda.Orm.SqlName,System.Func{Korda.Orm.IField,System.Int32,Korda.Orm.SqlName})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateOrReplaceView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "System.Func`3<Korda.Orm.IField,System.Int32,Korda.Orm.SqlName>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-or-replace-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "AvailabilityId": "d05.entry.create-or-replace-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateOrReplaceView(Korda.Orm.Table,System.Func{Korda.Orm.IField,Korda.Orm.IField})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateOrReplaceView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "System.Func`2<Korda.Orm.IField,Korda.Orm.IField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-or-replace-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "AvailabilityId": "d05.entry.create-or-replace-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateOrReplaceView(Korda.Orm.Table,System.Func{Korda.Orm.IField,System.Int32,Korda.Orm.IField})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateOrReplaceView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "System.Func`3<Korda.Orm.IField,System.Int32,Korda.Orm.IField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-or-replace-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "AvailabilityId": "d05.entry.create-or-replace-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateOrReplaceView(System.String,System.Func{Korda.Orm.IField,System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateOrReplaceView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`2<Korda.Orm.IField,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-or-replace-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "AvailabilityId": "d05.entry.create-or-replace-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateOrReplaceView(System.String,System.Func{Korda.Orm.IField,System.Int32,System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateOrReplaceView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`3<Korda.Orm.IField,System.Int32,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-or-replace-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateOrReplaceView",
+      "AvailabilityId": "d05.entry.create-or-replace-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateView(Korda.Orm.SqlName,System.Func{Korda.Orm.IField,Korda.Orm.SqlName})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "System.Func`2<Korda.Orm.IField,Korda.Orm.SqlName>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateView",
+      "AvailabilityId": "d05.entry.create-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateView(Korda.Orm.SqlName,System.Func{Korda.Orm.IField,System.Int32,Korda.Orm.SqlName})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "System.Func`3<Korda.Orm.IField,System.Int32,Korda.Orm.SqlName>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateView",
+      "AvailabilityId": "d05.entry.create-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateView(Korda.Orm.Table,System.Func{Korda.Orm.IField,Korda.Orm.IField})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "System.Func`2<Korda.Orm.IField,Korda.Orm.IField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateView",
+      "AvailabilityId": "d05.entry.create-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateView(Korda.Orm.Table,System.Func{Korda.Orm.IField,System.Int32,Korda.Orm.IField})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "System.Func`3<Korda.Orm.IField,System.Int32,Korda.Orm.IField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateView",
+      "AvailabilityId": "d05.entry.create-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateView(System.String,System.Func{Korda.Orm.IField,System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`2<Korda.Orm.IField,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateView",
+      "AvailabilityId": "d05.entry.create-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateView(System.String,System.Func{Korda.Orm.IField,System.Int32,System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateView",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`3<Korda.Orm.IField,System.Int32,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateView",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateView",
+      "AvailabilityId": "d05.entry.create-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateViewIfNotExists(Korda.Orm.SqlName,System.Func{Korda.Orm.IField,Korda.Orm.SqlName})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateViewIfNotExists",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "System.Func`2<Korda.Orm.IField,Korda.Orm.SqlName>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view-if-not-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "AvailabilityId": "d05.entry.create-view-if-not-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateViewIfNotExists(Korda.Orm.SqlName,System.Func{Korda.Orm.IField,System.Int32,Korda.Orm.SqlName})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateViewIfNotExists",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "System.Func`3<Korda.Orm.IField,System.Int32,Korda.Orm.SqlName>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view-if-not-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "AvailabilityId": "d05.entry.create-view-if-not-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateViewIfNotExists(Korda.Orm.Table,System.Func{Korda.Orm.IField,Korda.Orm.IField})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateViewIfNotExists",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "System.Func`2<Korda.Orm.IField,Korda.Orm.IField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view-if-not-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "AvailabilityId": "d05.entry.create-view-if-not-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateViewIfNotExists(Korda.Orm.Table,System.Func{Korda.Orm.IField,System.Int32,Korda.Orm.IField})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateViewIfNotExists",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Table",
+        "System.Func`3<Korda.Orm.IField,System.Int32,Korda.Orm.IField>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view-if-not-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "AvailabilityId": "d05.entry.create-view-if-not-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateViewIfNotExists(System.String,System.Func{Korda.Orm.IField,System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateViewIfNotExists",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`2<Korda.Orm.IField,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view-if-not-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "AvailabilityId": "d05.entry.create-view-if-not-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CreateViewIfNotExists(System.String,System.Func{Korda.Orm.IField,System.Int32,System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CreateViewIfNotExists",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`3<Korda.Orm.IField,System.Int32,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.View>",
+      "OperationId": "d05.entry.create-view-if-not-exists",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "ddl.structural-operand"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "ResultRuleId": "ddl.mapped-view",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.CreateViewIfNotExists",
+      "AvailabilityId": "d05.entry.create-view-if-not-exists"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetOn``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.PrivilegeTarget})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetOn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlName",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetOn",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetOn",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "grant",
+          "OperationId": "model.d09.grant.GetOn",
+          "AvailabilityId": "model.d09.grant.GetOn"
+        },
+        {
+          "ReceiverKind": "revoke",
+          "OperationId": "model.d09.revoke.GetOn",
+          "AvailabilityId": "model.d09.revoke.GetOn"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetPrivileges``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.PrivilegeTarget})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetPrivileges",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlPrivilege>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetPrivileges",
+      "ResultRuleId": "ddl.inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetPrivileges",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "grant",
+          "OperationId": "model.d09.grant.GetPrivileges",
+          "AvailabilityId": "model.d09.grant.GetPrivileges"
+        },
+        {
+          "ReceiverKind": "revoke",
+          "OperationId": "model.d09.revoke.GetPrivileges",
+          "AvailabilityId": "model.d09.revoke.GetPrivileges"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithOn``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.PrivilegeTarget},Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithOn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithOn",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithOn",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "grant",
+          "OperationId": "model.d09.grant.WithOn",
+          "AvailabilityId": "model.d09.grant.WithOn"
+        },
+        {
+          "ReceiverKind": "revoke",
+          "OperationId": "model.d09.revoke.WithOn",
+          "AvailabilityId": "model.d09.revoke.WithOn"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.WithPrivileges``1(Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.PrivilegeTarget},System.Collections.Generic.IEnumerable{Korda.Orm.SqlPrivilege})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "WithPrivileges",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<!!0,Korda.Orm.Ddl.PrivilegeTarget>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 1,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.WithPrivileges",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.WithPrivileges",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "grant",
+          "OperationId": "model.d09.grant.WithPrivileges",
+          "AvailabilityId": "model.d09.grant.WithPrivileges"
+        },
+        {
+          "ReceiverKind": "revoke",
+          "OperationId": "model.d09.revoke.WithPrivileges",
+          "AvailabilityId": "model.d09.revoke.WithPrivileges"
+        }
+      ]
     }
   ]
 }

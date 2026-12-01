@@ -147,6 +147,10 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
         if (TryReadControl(input, out var control)) return control;
+        if (input is IDelegateCreationOperation naming && type is INamedTypeSymbol { DelegateInvokeMethod: not null } &&
+            naming.Parent is IArgumentOperation { Parameter.Ordinal: 1, Parent: IInvocationOperation view } &&
+            matcher.Match(view.TargetMethod).Binding is { ResultRuleId: "ddl.mapped-view" })
+            return ReadProjectionName(naming);
         if (TryReadDdlDeclaration(input, out var declarationValue)) return declarationValue;
         if (TryInspect(input, out var inspected)) return inspected;
         if (input is IInvocationOperation operationCall && TryReadRelational(operationCall, out var relational))
@@ -175,6 +179,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                     ImmutableArray<SqlJsonEntry> entries => Array.AsReadOnly(entries.ToArray()),
                     ImmutableArray<NamedWindow> windows => Array.AsReadOnly(windows.ToArray()),
                     ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
+                    ImmutableArray<SqlPrivilege> privileges => Array.AsReadOnly(privileges.ToArray()),
                     ImmutableArray<SqlViewField> fields => Array.AsReadOnly(fields.ToArray()),
                     ImmutableArray<SqlKeyColumn> columns => Array.AsReadOnly(columns.ToArray()),
                     ImmutableArray<SqlNamedType> types => Array.AsReadOnly(types.ToArray()),
