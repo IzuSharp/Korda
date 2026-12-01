@@ -28,7 +28,7 @@ internal static class SchemaReturningCompiler
         if (command == null || command.Comparison is not null || SchemaTableCompiler.Resolve(command.Table, schemas) is not { } relation)
             return null;
         var fields = SchemaTableCompiler.ResolveFields(call, 1, command.Table, relation);
-        if (fields.IsEmpty || fields.Any(f => f.Column.Column.Nullable)) return null;
+        if (fields.IsEmpty) return null;
         if (binding.ReplayRecipeId != "Korda.Orm.DmlOperations.ReturningResult") { reason = "ORMPC012"; return null; }
         return new(call, binding, command, fields, cast);
     }
@@ -38,7 +38,7 @@ internal static class SchemaReturningCompiler
         CancellationToken token)
     {
         var command = proof.Command;
-        if (SchemaTableCompiler.Project(command.Relation, proof.Fields, proof.Call.TargetMethod.TypeArguments) is not { } projection) return null;
+        if (SchemaTableCompiler.Project(command.Relation, proof.Fields, proof.Call.TargetMethod.TypeArguments, model.Compilation) is not { } projection) return null;
         var (table, items, shape) = projection;
         DmlNode mutation = command.PredicateRecipe switch
         {

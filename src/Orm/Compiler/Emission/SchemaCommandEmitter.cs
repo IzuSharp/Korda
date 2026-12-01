@@ -119,7 +119,7 @@ internal static class SchemaCommandEmitter
         (IReadOnlyList<TextChange>, string, string) Projected(string prefix, string commandType, string mutation, string capture)
         {
             var fields = plan.ResultShape!.Columns.Select((column, i) =>
-                (Type: $"{orm}Field<{ScalarValueType.Of(column.Type).Keyword}>", Name: "f" + (i + 1))).ToArray();
+                (Type: $"{orm}Field<{StaticTemplateEmitter.FieldType(column.Type)}>", Name: "f" + (i + 1))).ToArray();
             string parameters = string.Join(", ", fields.Select(f => $"{f.Type} {f.Name}"));
             string arguments = string.Join(", ", fields.Select(f => f.Name));
             string members = string.Join("\n", fields.Select(f => $"internal readonly {f.Type} {f.Name}Value = {f.Name};"));
