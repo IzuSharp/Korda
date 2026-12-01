@@ -7,6 +7,14 @@ namespace Korda.Orm.Compiler.Lowering;
 // Scalar functions consume immutable nodes. Typed handles connect their results to projection and predicate builders.
 internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, SqlTypeDescriptor int32, SqlTypeDescriptor text)
 {
+    internal sealed record Builders(Func<ScalarExpressionPlan, IField> Field, Func<ScalarExpressionPlan, IStatementPart> Query);
+
+    internal Builders For(ScalarValueType type)
+    {
+        IField Field(ScalarExpressionPlan expression) => ProjectedField(expression, type, null);
+        return new(Field, expression => Query(expression, Field));
+    }
+
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
         if (expression.ConstantValue is ScalarCaseStage)
@@ -283,7 +291,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     private Query<object> Subquery(ScalarExpressionPlan operand) =>
         Query(operand, field => ProjectedField(field, FieldCarrier(field)!, null));
 
-    private Condition Predicate(ScalarExpressionPlan expression)
+    internal Condition Predicate(ScalarExpressionPlan expression)
     {
         var operands = expression.Operands;
         if (expression.ConstantValue is ScalarPattern pattern) return Pattern(expression, pattern);
