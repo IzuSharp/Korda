@@ -17,6 +17,7 @@ internal static partial class NameInspectionLiteral
         {
             return Declaration(source.Value, matcher, bindings) switch
             {
+                IEnumerable<IField> fields => fields.Count(),
                 IEnumerable<SqlSchema> schemas => schemas.Count(),
                 IEnumerable<SqlDomain> domains => domains.Count(),
                 IEnumerable<ISqlSequenceDeclaration> sequences => sequences.Count(),
@@ -39,6 +40,7 @@ internal static partial class NameInspectionLiteral
                 ImmutableArray<SqlDomain> domains => ItemOrLength(domains),
                 ImmutableArray<ISqlSequenceDeclaration> sequences => ItemOrLength(sequences),
                 ImmutableArray<SqlConstraint> constraints => ItemOrLength(constraints),
+                ImmutableArray<SqlTypeDescriptor> types => ItemOrLength(types),
                 _ => null
             };
         }
@@ -51,6 +53,8 @@ internal static partial class NameInspectionLiteral
         }
         if (binding.ResultRuleId == "metadata.column-declaration" && call is not null)
             return ColumnDeclaration(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.query-projection" && call is not null)
+            return InspectProjection(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.record-shape")
             return RecordShape(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.cte-definition" && property?.Instance is { } clause)

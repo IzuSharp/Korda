@@ -79244,6 +79244,816 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ResultCoercions.Coerce",
       "AvailabilityId": "model.a03.resultcoercions.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.DataType``1(Korda.Orm.Projection{``0},Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "DataType",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTypeDescriptor",
+      "OperationId": "atom.a01.dataType.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.DataType",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.DataType",
+      "AvailabilityId": "atom.a01.dataType.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.DataType``1(Korda.Orm.Projection{``0},System.Int32)",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "DataType",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTypeDescriptor",
+      "OperationId": "atom.a01.dataType.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.lookup"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.DataType",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.DataType",
+      "AvailabilityId": "atom.a01.dataType.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.DataType``1(Korda.Orm.Projection{``0},System.String)",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "DataType",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTypeDescriptor",
+      "OperationId": "atom.a01.dataType.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.lookup"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.DataType",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.DataType",
+      "AvailabilityId": "atom.a01.dataType.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.DataTypes``1(Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "DataTypes",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlTypeDescriptor>",
+      "OperationId": "atom.a01.dataTypes.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.DataTypes",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.DataTypes",
+      "AvailabilityId": "atom.a01.dataTypes.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Field``1(Korda.Orm.Projection{``0},Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Field",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.IField",
+      "OperationId": "atom.a01.field.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "AvailabilityId": "atom.a01.field.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Field``1(Korda.Orm.Projection{``0},System.Int32)",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Field",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.IField",
+      "OperationId": "atom.a01.field.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.lookup"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "AvailabilityId": "atom.a01.field.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Field``1(Korda.Orm.Projection{``0},System.String)",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Field",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.IField",
+      "OperationId": "atom.a01.field.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.lookup"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "AvailabilityId": "atom.a01.field.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Field``2(Korda.Orm.Projection{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Field",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a01.field.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "AvailabilityId": "atom.a01.field.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Field``2(Korda.Orm.Projection{``0},Korda.Orm.SqlName,Korda.Orm.SqlType{``1})",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Field",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.SqlName",
+        "Korda.Orm.SqlType`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a01.field.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "AvailabilityId": "atom.a01.field.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Field``2(Korda.Orm.Projection{``0},System.Int32,Korda.Orm.SqlType{``1})",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Field",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "System.Int32",
+        "Korda.Orm.SqlType`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a01.field.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.lookup"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "AvailabilityId": "atom.a01.field.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Field``2(Korda.Orm.Projection{``0},System.String,Korda.Orm.SqlType{``1})",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Field",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "System.String",
+        "Korda.Orm.SqlType`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a01.field.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.lookup"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Field",
+      "AvailabilityId": "atom.a01.field.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.FieldStream``1(Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "FieldStream",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
+      "OperationId": "atom.a01.fieldStream.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.FieldStream",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.FieldStream",
+      "AvailabilityId": "atom.a01.fieldStream.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Fields``1(Korda.Orm.Projection{``0},Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Fields",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>",
+      "OperationId": "atom.a01.fields.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Fields",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Fields",
+      "AvailabilityId": "atom.a01.fields.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Fields``1(Korda.Orm.Projection{``0},Korda.Orm.SqlName[])",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Fields",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.SqlName[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>",
+      "OperationId": "atom.a01.fields.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Fields",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Fields",
+      "AvailabilityId": "atom.a01.fields.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Fields``1(Korda.Orm.Projection{``0},System.Int32[])",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Fields",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "System.Int32[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>",
+      "OperationId": "atom.a01.fields.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Fields",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Fields",
+      "AvailabilityId": "atom.a01.fields.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Fields``1(Korda.Orm.Projection{``0},System.String[])",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Fields",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "System.String[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>",
+      "OperationId": "atom.a01.fields.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Fields",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Fields",
+      "AvailabilityId": "atom.a01.fields.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.IndexOf``1(Korda.Orm.Projection{``0},Korda.Orm.IField)",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "IndexOf",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.IField"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Int32",
+      "OperationId": "atom.a01.indexOf.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.IndexOf",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.IndexOf",
+      "AvailabilityId": "atom.a01.indexOf.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.IndexOf``1(Korda.Orm.Projection{``0},Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "IndexOf",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Int32",
+      "OperationId": "atom.a01.indexOf.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.IndexOf",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.IndexOf",
+      "AvailabilityId": "atom.a01.indexOf.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.IndexOf``1(Korda.Orm.Projection{``0},System.String)",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "IndexOf",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Int32",
+      "OperationId": "atom.a01.indexOf.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.lookup"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.IndexOf",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.IndexOf",
+      "AvailabilityId": "atom.a01.indexOf.projection"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.Fields``1(Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "Fields",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>",
+      "OperationId": "metadata.record.ordered-fields",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.Fields",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.Fields",
+      "AvailabilityId": "metadata.record.ordered-fields"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ProjectionMetadata.FieldsRow``1(Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.ProjectionMetadata",
+      "MethodName": "FieldsRow",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.RowExpressionN",
+      "OperationId": "atom.a01.fieldsRow.projection",
+      "ReceiverRole": "Projection",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ProjectionMetadata.FieldsRow",
+      "ResultRuleId": "metadata.query-projection",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ProjectionMetadata.FieldsRow",
+      "AvailabilityId": "atom.a01.fieldsRow.projection"
     }
   ]
 }

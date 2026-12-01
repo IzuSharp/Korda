@@ -7,7 +7,7 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
-    private static Query<DynamicRecord> ClosedProjection(IOperation input, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
+    private static Query<DynamicRecord> ClosedProjection(IOperation input, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings, bool allowSourceAlias = false)
     {
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } method)
             throw new UnprovenOperand();
@@ -38,7 +38,7 @@ internal static partial class NameInspectionLiteral
         {
             "cte.select-one" => [Sql.Literal(1)],
             "cte.select-zero" => [Sql.Literal(0)],
-            _ when args.Length is >= 1 and <= 22 => [.. args.Select(a => ClosedIntegerField(a.Value, matcher, bindings, allowAlias: false))],
+            _ when args.Length is >= 1 and <= 22 => [.. args.Select(a => ClosedIntegerField(a.Value, matcher, bindings, allowAlias: allowSourceAlias))],
             _ => throw new UnprovenOperand()
         };
         bindings.Add(method);
@@ -53,7 +53,7 @@ internal static partial class NameInspectionLiteral
             property.Property.Name != nameof(Query<int>.Projection) ||
             !SymbolEqualityComparer.Default.Equals(property.Property.ContainingType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Query`1")))
             throw new UnprovenOperand();
-        return ClosedProjection(receiver, matcher, bindings).Projection;
+        return ClosedProjection(receiver, matcher, bindings, allowSourceAlias: true).Projection;
     }
 
     private static IField TargetField(IOperation input, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)

@@ -30,6 +30,15 @@ internal static partial class NameInspectionLiteral
         if (operand is not IPropertyReferenceOperation { Instance: { } owner } property) return null;
         if (property.Property.Name == nameof(Array.Length) && owner.Type is IArrayTypeSymbol &&
             Declaration(owner, matcher, bindings) is Type[] elements) return elements.Length;
+        if (property.Property.Name is nameof(RowExpressionN.Degree) or nameof(RowExpressionN.Types) &&
+            Declaration(owner, matcher, bindings) is RowExpressionN row)
+            return property.Property.Name == nameof(RowExpressionN.Degree) ? row.Degree : row.Types;
+        if (property.Property.Name == nameof(IField.TypeDescriptor) && Declaration(owner, matcher, bindings) is IField field)
+            return field.TypeDescriptor;
+        if (property.Property.Name == nameof(SqlTypeDescriptor.Id) && Declaration(owner, matcher, bindings) is SqlTypeDescriptor descriptor)
+            return descriptor.Id;
+        if (property.Property.Name == nameof(SqlTypeId.Value) && Declaration(owner, matcher, bindings) is SqlTypeId typeId)
+            return typeId.Value;
         if (property.Property.Name == nameof(Type.Name) && owner.Type?.ToDisplayString() == "System.Type" &&
             Declaration(owner, matcher, bindings) is Type type) return type.Name;
         return null;

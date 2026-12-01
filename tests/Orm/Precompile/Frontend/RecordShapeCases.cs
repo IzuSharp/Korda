@@ -47,6 +47,23 @@ internal static class RecordShapeCases
         methods.Add(("(int)Sql.Name(\"simple\").As(Sql.Select(Sql.Literal(3))).GetMaterialized()", (int)CteMaterialization.Default));
         methods.Add(("(int)Sql.Name(\"simple\").AsMaterialized(Sql.Select(Sql.Literal(3))).GetMaterialized()", (int)CteMaterialization.Materialized));
         methods.Add(("(int)Sql.Name(\"simple\").AsNotMaterialized(Sql.Select(Sql.Literal(3))).GetMaterialized()", (int)CteMaterialization.NotMaterialized));
+        const string output = "Sql.Select(Sql.Literal(10).As(\"a\"), Sql.Literal(23).As(\"b\")).Projection";
+        foreach (string key in new[] { "1", "\"b\"", "Sql.Name(\"b\")" })
+        {
+            methods.Add(($"{output}.Field({key}).TypeDescriptor.Id.Value", "int32"));
+            methods.Add(($"{output}.Field({key}, SqlTypes.Int32).TypeDescriptor.Id.Value", "int32"));
+            methods.Add(($"{output}.DataType({key}).Id.Value", "int32"));
+        }
+        methods.Add(($"{output}.Field(Sql.Literal(23).As(\"b\")).TypeDescriptor.Id.Value", "int32"));
+        methods.Add(($"{output}.IndexOf(Sql.Literal(23).As(\"b\"))", 1));
+        methods.Add(($"{output}.IndexOf(Sql.Name(\"absent\"))", -1));
+        methods.Add(($"{output}.IndexOf(\"b\")", 1));
+        foreach (string args in new[] { "", "1, 0, 1", "\"a\", \"b\", \"a\"", "Sql.Name(\"a\"), Sql.Name(\"a\"), Sql.Name(\"b\")",
+            "new IField[] { Sql.Literal(23).As(\"b\"), Sql.Literal(10).As(\"a\"), Sql.Literal(23).As(\"b\") }" })
+            methods.Add(($"{output}.Fields({args}).Length", args.Length == 0 ? 2 : 3));
+        methods.Add(($"{output}.FieldStream().Count()", 2));
+        methods.Add(($"{output}.FieldsRow().Degree", 2));
+        methods.Add(($"{output}.DataTypes()[0].Id.Value", "int32"));
         var source = methods.Select((m, i) =>
             $"object Q{i}(OrmSession s) => Sql.Select(Sql.Literal({m.Query}{(m.Expected is string ? ", SqlTypes.Text" : "")})).Single(s);");
         const string controls = """
