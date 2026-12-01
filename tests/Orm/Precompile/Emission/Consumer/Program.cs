@@ -688,6 +688,25 @@ internal static partial class Program
             throw new Exception("Replacing a condition must evaluate discarded operands and preserve the replacement's SQL NULL.");
     }
 
+    private static void CheckAppendedConditions(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        var empty = Sql.Select(Sql.Field(Sql.Condition(Read((bool?)null, "left")).AddConditions()))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var ordered = Sql.Select(Sql.Field(ConditionOperations.AddConditions(
+            added: (IEnumerable<Condition>)new[] { Sql.Condition(Read((bool?)false, "first")), Sql.Condition(Read((bool?)true, "second")) },
+            op: ConditionOperator.Or, left: Sql.Condition(Read((bool?)false, "last")))))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        var reduced = Sql.Select(Sql.Field(Sql.True().AddConditions(ConditionOperator.Xor,
+            Sql.Condition(Read((bool?)true, "third")), Sql.False(), Sql.True())))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+        long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+        if (empty.HasValue || ordered != true || reduced != true || slots != (limit == 32766 ? 0 : 5) ||
+            string.Join(",", Events) != "left,first,second,last,third")
+            throw new Exception("An immutable condition append changed its receiver, source ordering or SQL fold.");
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -717,6 +736,7 @@ internal static partial class Program
             CheckBooleanRows(connection, services, limit);
             CheckConditionFold(connection, services, limit);
             CheckConditionModel(connection, services, limit);
+            CheckAppendedConditions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
             CheckAsync(connection, services, limit, original: true);

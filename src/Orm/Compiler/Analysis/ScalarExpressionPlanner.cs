@@ -103,13 +103,14 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Reject(list.Value, "ORMPC004", "A condition fold requires a statically known sequence of conditions.");
 
         ConditionOperator? connective = null;
-        var structural = call.Arguments.SingleOrDefault(a => a != list);
+        var structural = call.Arguments.SingleOrDefault(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.StructuralConstant);
         if (structural is not null)
         {
             if (structural.Value.ConstantValue is not { HasValue: true, Value: int number })
                 return Reject(structural.Value, "ORMPC004", "A condition fold requires a constant connective.");
             if (!Enum.IsDefined((ConditionOperator)number))
-                return Reject(structural.Value, "ORMPC008", "The declared condition connective is invalid.");
+                return Reject(structural.Value, binding.OperationId == "model.a04.conditionoperations.addconditions" ? "ORMPC004" : "ORMPC008",
+                    "The declared condition connective is outside the supported fold domain.");
             connective = (ConditionOperator)number;
         }
 
@@ -117,30 +118,44 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
         var children = ImmutableArray.CreateBuilder<ScalarExpressionPlan>();
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        if (structural is not null && call.Arguments[0] == structural)
-            inputs.Add(Input(structural, operation, 0, EvaluationInputKind.Barrier, [], null));
-        foreach (var element in initializer.ElementValues)
+        ScalarExpressionPlan? receiver = null;
+        foreach (var argument in call.Arguments)
+        {
+            if (argument == structural)
+            {
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            if (argument == list)
+            {
+                foreach (var element in initializer.ElementValues)
+                {
+                    var child = Operand(element, argument.Parameter!, array.ElementType, children.Count);
+                    if (child is null) return null;
+                    children.Add(child);
+                }
+            }
+            else if ((receiver = Operand(argument.Value, argument.Parameter!, argument.Parameter!.Type, null)) is null)
+                return null;
+        }
+        FinishGroup(call, binding, operation, inputs, id, parentGroup);
+        if (receiver is not null) children.Insert(0, receiver);
+        return new(binding, call, connective, null, children.ToImmutable(), []);
+
+        ScalarExpressionPlan? Operand(IOperation element, IParameterSymbol parameter, ITypeSymbol type, int? elementIndex)
         {
             if (element.Syntax is not ExpressionSyntax syntax)
-                return Reject(element, "ORMPC004", "A condition fold element requires a bound source expression.");
+                return Reject(element, "ORMPC004", "A condition fold operand requires a bound source expression.");
             int start = Steps.Count, group = nextGroup;
             var child = Build(element, id);
             if (child is null) return null;
             bool nested = nextGroup != group;
             int step = Steps.Count;
-            Steps.Add(new(step, EvaluationStepKind.Value, syntax.Span, [.. Enumerable.Range(start, step - start)], array.ElementType));
+            Steps.Add(new(step, EvaluationStepKind.Value, syntax.Span, [.. Enumerable.Range(start, step - start)], type));
             inputs.Add(new(inputs.Count, step, nested ? EvaluationInputKind.NestedResult : EvaluationInputKind.Barrier,
-                array.ElementType, element, syntax.Span, model.GetConversion(syntax, token), list.Parameter!.Ordinal,
-                children.Count, nested ? group : null, null));
-            children.Add(child);
+                type, element, syntax.Span, model.GetConversion(syntax, token), parameter.Ordinal, elementIndex, nested ? group : null, null));
+            return child;
         }
-        if (structural is not null && call.Arguments[^1] == structural)
-        {
-            var input = Input(structural, operation, call.Arguments.Length - 1, EvaluationInputKind.Barrier, [], null);
-            inputs.Add(input with { InputIndex = inputs.Count });
-        }
-        FinishGroup(call, binding, operation, inputs, id, parentGroup);
-        return new(binding, call, connective, null, children.ToImmutable(), []);
     }
 
     private ScalarExpressionPlan? Leaf(IInvocationOperation call, MethodBinding binding, int? parentGroup, ScalarValueType type)
@@ -263,7 +278,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         var span = RuntimeValuePlanner.SourceExpression(argument).Span;
         int step = Steps.Count;
         Steps.Add(new(step, valueKind, span, dependencies, parameter.Type));
-        return new(index, step, kind, parameter.Type, argument.Value, span, operation.Conversions[index],
+        return new(index, step, kind, parameter.Type, argument.Value, span, operation.Conversions[operation.ParameterOrdinals.IndexOf(parameter.Ordinal)],
             parameter.Ordinal, null, nestedGroup, null);
     }
 

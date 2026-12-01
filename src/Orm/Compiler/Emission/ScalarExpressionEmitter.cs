@@ -29,7 +29,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply" or
@@ -148,8 +148,9 @@ internal sealed class ScalarExpressionEmitter
         int number = nextGroup++;
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
-        if (method.IsExtensionMethod && syntax.ArgumentList.Arguments.Count + 1 == method.Parameters.Length &&
-            syntax.Expression is MemberAccessExpressionSyntax access)
+        if (method.IsExtensionMethod && syntax.Expression is MemberAccessExpressionSyntax access &&
+            call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0) is { } receiver &&
+            access.Expression.Span.Contains(receiver.Value.Syntax.Span))
         {
             edits.Add(new(new TextSpan(access.Expression.SpanStart, 0), owner + "." + function + "("));
             edits.Add(new(TextSpan.FromBounds(access.Expression.Span.End, syntax.ArgumentList.OpenParenToken.Span.End),
@@ -170,9 +171,10 @@ internal sealed class ScalarExpressionEmitter
             if (fold && node.Binding.ParameterRoles[i].Role == ArgumentRole.SqlChildList)
             {
                 var list = call.Arguments.Single(a => a.Parameter!.Ordinal == i);
+                var items = children[child..];
                 if (list.ArgumentKind == ArgumentKind.ParamArray)
                 {
-                    foreach (var nested in children)
+                    foreach (var nested in items)
                     {
                         string element = name + child++;
                         parameters.Add(nested.Type + " " + element);
@@ -181,24 +183,24 @@ internal sealed class ScalarExpressionEmitter
                 }
                 else
                 {
-                    string tuple = children.Length switch
+                    string tuple = items.Length switch
                     {
                         0 => "global::System.ValueTuple",
-                        1 => children[0].Type,
-                        _ => "(" + string.Join(", ", children.Select(c => c.Type)) + ")"
+                        1 => items[0].Type,
+                        _ => "(" + string.Join(", ", items.Select(c => c.Type)) + ")"
                     };
                     parameters.Add(tuple + " " + name);
-                    for (int index = 0; index < children.Length; index++)
+                    for (int index = 0; index < items.Length; index++)
                     {
-                        string element = children.Length == 1 ? name : name + ".Item" + (index + 1);
-                        foreach (int slot in children[index].Ordinals) sources.Add(slot, element + ".C" + slot);
+                        string element = items.Length == 1 ? name : name + ".Item" + (index + 1);
+                        foreach (int slot in items[index].Ordinals) sources.Add(slot, element + ".C" + slot);
                     }
                     var span = RuntimeValuePlanner.SourceExpression(list).Span;
-                    if (children.Length == 0) edits.Add(new(span, "default(global::System.ValueTuple)"));
+                    if (items.Length == 0) edits.Add(new(span, "default(global::System.ValueTuple)"));
                     else
                     {
                         int start = span.Start;
-                        foreach (var operand in node.Operands)
+                        foreach (var operand in node.Operands.Skip(child))
                         {
                             var item = operand.Invocation.Syntax.Span;
                             edits.Add(new(TextSpan.FromBounds(start, item.Start), start == span.Start ? "(" : ", "));
@@ -207,11 +209,11 @@ internal sealed class ScalarExpressionEmitter
                         edits.Add(new(TextSpan.FromBounds(start, span.End), ")"));
                     }
                 }
-                string sequence = "new " + Orm + "Condition[] { " + string.Join(", ", children.Select(c => c.Replay)) + " }";
+                string sequence = "new " + Orm + "Condition[] { " + string.Join(", ", items.Select(c => c.Replay)) + " }";
                 if (!parameter.IsParams) sequence = "(global::System.Collections.Generic.IEnumerable<" + Orm + "Condition>)" + sequence;
                 replayOperands.Add(sequence);
             }
-            else if (fold && node.ConstantValue is ConditionOperator connective)
+            else if (fold && node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.ConstantValue is ConditionOperator connective)
             {
                 if (call.Arguments.Single(a => a.Parameter!.Ordinal == i).Value.ConstantValue.Value is not int value ||
                     value != (int)connective || !Enum.IsDefined(connective))

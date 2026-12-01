@@ -136,6 +136,12 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         var operands = expression.Operands;
         if (BooleanRecipe.IsFold(expression.Binding))
         {
+            if (expression.Binding.OperationId == "model.a04.conditionoperations.addconditions")
+            {
+                var receiver = Predicate(operands[0]);
+                var added = operands.Skip(1).Select(Predicate).ToArray();
+                return expression.ConstantValue is ConditionOperator op ? receiver.AddConditions(op, added) : receiver.AddConditions(added);
+            }
             var conditions = operands.Select(Predicate).ToArray();
             return expression.Binding.OperationId switch
             {

@@ -53,6 +53,14 @@ internal static class BooleanPredicateCases
         cases.Add(($"({left}).Not().WithNotCondition(Sql.Unknown())", constant.Not().WithNotCondition(unknown)));
         cases.Add(($"({left}).Not().WithNotField(Sql.Value(false))", constant.Not().WithNotField(required)));
         cases.Add(($"({left}).Not().WithNotField(Sql.Value((bool?)null))", constant.Not().WithNotField(nullable)));
+        cases.Add(($"({left}).AddConditions()", constant.AddConditions()));
+        cases.Add(($"({left}).AddConditions(Sql.False(), Sql.Unknown())", constant.AddConditions(Sql.False(), unknown)));
+        cases.Add(("Sql.NoCondition().AddConditions(ConditionOperator.Or, Sql.False(), Sql.True())",
+            Sql.NoCondition().AddConditions(ConditionOperator.Or, Sql.False(), Sql.True())));
+        cases.Add(($"({left}).AddConditions((System.Collections.Generic.IEnumerable<Condition>)new[] {{ Sql.Unknown() }})",
+            constant.AddConditions((IEnumerable<Condition>)new[] { unknown })));
+        cases.Add(($"ConditionOperations.AddConditions(added: (System.Collections.Generic.IEnumerable<Condition>)new[] {{ Sql.False(), Sql.Unknown() }}, op: ConditionOperator.Xor, left: {left})",
+            ConditionOperations.AddConditions(added: (IEnumerable<Condition>)new[] { Sql.False(), unknown }, op: ConditionOperator.Xor, left: constant)));
         cases.Add(("Sql.NoCondition()", Sql.NoCondition()));
         cases.Add(("Sql.Condition(Sql.Not(Sql.Value(false)))", Sql.Condition(Sql.Not(required))));
         cases.Add(("Sql.Condition(Sql.Not(Sql.Value((bool?)null)))", Sql.Condition(Sql.Not(nullable))));
