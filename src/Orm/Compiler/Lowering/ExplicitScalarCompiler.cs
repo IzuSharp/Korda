@@ -22,12 +22,14 @@ internal static class ExplicitScalarCompiler
         var known = SessionProfileFacts.ExactFactoryProfile(source.Profile, model, token);
         var slot = new SlotId(1);
         var parameter = SqlSemanticBuilder.Parameter(slot, descriptor) with { DeclaredName = "explicit", ConversionId = source.Declaration?.CodecId };
-        SqlNode expression = source.Handles.Length == 2
+        SqlNode expression = source.ProjectionReads == 2
             ? SqlSemanticBuilder.ScalarFunction(FunctionId.BitXor, [parameter, parameter], [descriptor, descriptor], descriptor)
             : parameter;
         var column = SqlSemanticBuilder.ProjectColumn(expression, descriptor, 0, ordinalAliases: false);
         var shape = ResultShape.Flat([column]);
-        var node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
+        QueryNode node = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
+        if (source.Page is { } page)
+            node = SqlSemanticBuilder.Page(node, parameter, offset: page.OperationId == "query.offset");
         var statement = new CompiledStatement(node, shape);
         foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
             p =>

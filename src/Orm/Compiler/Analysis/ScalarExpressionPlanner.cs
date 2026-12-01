@@ -157,16 +157,22 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id is "query.limit" or "query.offset" && call.TargetMethod.ContainingType.Name == "CompiledSqlReplay")
+            return BuildFrozenPage(call, binding, parentGroup);
+        if (id == "query.limit" && call.TargetMethod.ContainingType.Name == nameof(QueryOrderModel) &&
+            call.TargetMethod.Parameters is [_, { Type.Name: nameof(PageCount) }, { Type.Name: nameof(PageCount) }])
+            return BuildPagePair(call, binding, parentGroup);
         if (QueryOrderProof.Page(id))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (QueryOrderProof.Set(id)) return Composite(call, binding, null, 2, false, parentGroup);
         if (id == "query.seek" && QueryOrderProof.Cursor(call.TargetMethod))
         {
-            if (call.TargetMethod.Parameters.Skip(1).Any(p => !QueryOrderProof.ScalarCursorInput(p.Type) &&
+            if (!QueryOrderProof.ErasedCursor(call.TargetMethod) && call.TargetMethod.Parameters.Skip(1).Any(p => !QueryOrderProof.ScalarCursorInput(p.Type) &&
                 FixedRowComparison.FieldSequence(p.Type) is null && p.Type is not INamedTypeSymbol { Name: "Field", Arity: 1, ContainingAssembly.Name: "Korda.Orm.Contracts" }))
                 return Reject(call, "ORMPC012", "The cursor needs a statically typed SQL field or scalar.");
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         }
+        if (id == "order.preference") return BuildPreference(call, binding, parentGroup);
         if (id == "order.key" || id == "query.order" && QueryOrderProof.Supported(call.TargetMethod))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "nested.multiset" or "nested.collect" && NestedQueryProof.Collection(call.TargetMethod))
@@ -821,6 +827,14 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
+            if (QueryOrderProof.ErasedCursor(call.TargetMethod) && parameter.Ordinal == 1)
+            {
+                if (argument.Value.ConstantValue is not { HasValue: true, Value: bool before })
+                    return Reject(argument.Value, "ORMPC004", "The direction of an erased cursor must be known.");
+                structural = before;
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if (QueryOrderProof.Page(binding.OperationId) &&
                 (QueryOrderProof.FixedPageArgument(call.TargetMethod, parameter) || QueryOrderProof.ClearPage(argument)))
             {
@@ -921,7 +935,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            if (FixedRowComparison.ObjectSequence(parameter.Type) && binding.OperationId is "row.range" or "row.compare" or "row.constructor")
+            if (FixedRowComparison.ObjectSequence(parameter.Type) && binding.OperationId is "row.range" or "row.compare" or "row.constructor" or "query.seek")
             {
                 if (FixedRowComparison.ObjectCarriers(argument.Value) is not { } carriers)
                     return Reject(argument.Value, "ORMPC004", "A finite row value array must prove each boxed CLR carrier.");
@@ -1044,12 +1058,19 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
             try
             {
-                var witnesses = SeekOperations.CursorWitnesses(fields.Subquery(children[0]!), arity - 1);
+                var raw = inputs.Where(input => input.Kind == EvaluationInputKind.RawValue).OrderBy(input => input.ParameterOrdinal).ToArray();
+                bool erased = QueryOrderProof.ErasedCursor(call.TargetMethod);
+                var carriers = erased ? FixedRowComparison.ObjectCarriers(raw.Single().Expression)!.Value : [.. raw.Select(input => input.ParameterType)];
+                var witnesses = SeekOperations.CursorWitnesses(fields.Subquery(children[0]!), erased ? carriers.Length : arity - 1);
                 var descriptors = ImmutableArray.CreateBuilder<SqlTypeDescriptor>();
-                foreach (var input in inputs.Where(i => i.Kind == EvaluationInputKind.RawValue).OrderBy(i => i.ParameterOrdinal))
+                for (int index = 0; index < carriers.Length; index++)
                 {
-                    var scalar = ScalarValueType.Find(input.ParameterType)!;
-                    var descriptor = witnesses[input.ParameterOrdinal - 1]?.TypeDescriptor ??
+                    var input = erased ? raw[0] : raw[index];
+                    var scalar = ScalarValueType.Find(carriers[index])!;
+                    var witness = witnesses[erased ? index : input.ParameterOrdinal - 1];
+                    if (erased && (witness is null || !QueryOrderProof.ScalarCursorInput(carriers[index])))
+                        return Reject(input.Expression, "ORMPC004", "An erased cursor needs a projected SQL witness for each boxed scalar.");
+                    var descriptor = witness?.TypeDescriptor ??
                         (scalar.Carrier == SpecialType.System_String ? SqlTypes.NullableText.Descriptor : scalar.Descriptor);
                     if (descriptor != scalar.Descriptor && !(scalar.Carrier == SpecialType.System_String && descriptor == SqlTypes.NullableText.Descriptor))
                         return Reject(input.Expression, "ORMPC012", "The ordered SQL witness needs its exact cursor carrier and codec.");

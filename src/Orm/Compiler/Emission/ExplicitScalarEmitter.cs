@@ -70,7 +70,7 @@ internal static class ExplicitScalarEmitter
             bind.AppendLine($"            case {i}: Validate{i}(in args); return new(Plan{i}, args, null);");
             i++;
         }
-        string replay = binding.Handles.Length == 2 ? $"{Orm}Sql.BitXor({Orm}Sql.Value(query), {Orm}Sql.Value(query))" : $"{Orm}Sql.Value(query)";
+        string replay = binding.ProjectionReads == 2 ? $"{Orm}Sql.BitXor({Orm}Sql.Value(query), {Orm}Sql.Value(query))" : $"{Orm}Sql.Value(query)";
         string receiverParameter = "";
         if (binding.Declaration is { } declaration)
         {
@@ -78,7 +78,9 @@ internal static class ExplicitScalarEmitter
             replay = Orm + "AdvancedTypeCatalog." + declaration.Member + ".Value(query)";
             receiverParameter = Orm + "PostgresTypeDeclaration<" + row + "> declaration, ";
         }
-        string extra = binding.Handles.Length == 2 ? $", {Orm}Param<{row}> second" : "";
+        string replayQuery = $"{Orm}Sql.Select({replay})";
+        if (binding.Page is { } page) replayQuery = $"global::{page.ReplayRecipeId}({replayQuery}, query)";
+        string extra = string.Concat(Enumerable.Range(1, binding.Handles.Length - 1).Select(index => $", {Orm}Param<{row}> arg{index}"));
         string generated = $$"""
             #nullable enable
             namespace Korda.Orm.Generated;
@@ -93,7 +95,7 @@ internal static class ExplicitScalarEmitter
                 internal static Rendered Render({{Orm}}Param<{{row}}> query, {{Orm}}SqlProfile profile)
                 {
             {{profiles}}
-                    return new(query, -1, {{Orm}}SqlRenderer.Render({{Orm}}Sql.Select({{replay}}), profile));
+                    return new(query, -1, {{Orm}}SqlRenderer.Render({{replayQuery}}, profile));
                 }
                 internal readonly struct Rendered({{Orm}}Param<{{row}}> handle, int profile, {{Orm}}RenderedTemplate<{{row}}>? fallback)
                 {

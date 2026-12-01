@@ -87,6 +87,34 @@ internal static class RowComparisonConsumer
             CheckOrderedPredicates(session, original, hit);
             CheckMappedFields(session, original, hit);
             CheckTableBags(session, original);
+            CheckConvertedPages(session, original, hit);
+            CheckFrozenPages(session, original, hit);
+            if (db is Microsoft.Data.Sqlite.SqliteConnection && hit) CheckExplicitPages(session, original);
+            foreach (int key in new[] { 3, 5, 7 })
+            {
+                var trace = new List<string>();
+                int Read() { trace.Add("key"); return key; }
+                OrmSession Open() { trace.Add("session"); return session; }
+                long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int ranked = original ? OriginalRows.RankedSeek(Read, Open) : CompiledRows.RankedSeek(Read, Open);
+                int text = original ? OriginalRows.NamedRankSeek(Read, Open) : CompiledRows.NamedRankSeek(Read, Open);
+                if (ranked != (key == 3 ? 1 : 0) || text != ranked || !trace.SequenceEqual(["key", "session", "key", "session"]) ||
+                    Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 10))
+                    throw new Exception("Duplicate or absent preference keys changed their SQL rank, captures, or evaluation order.");
+            }
+            foreach (int point in new[] { 0, 1, 2 })
+            {
+                var trace = new List<string>();
+                int Read() { trace.Add("point"); return point; }
+                OrmSession Open() { trace.Add("session"); return session; }
+                long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+                int before = original ? OriginalRows.ErasedBefore(Read, Open) : CompiledRows.ErasedBefore(Read, Open);
+                int after = original ? OriginalRows.ErasedAfter(Read, Open) : CompiledRows.ErasedAfter(Read, Open);
+                if (before != (point > 1 ? 1 : 0) || after != (point < 1 ? 1 : 0) ||
+                    !trace.SequenceEqual(["point", "session", "point", "session"]) ||
+                    Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2))
+                    throw new Exception("The projected witness, direction or captured cursor point changed.");
+            }
             long tableStart = Table.Define(Sql.Name("scope_id_probe")).Id.Value;
             int equalId = original ? OriginalRows.TableEqual(session) : CompiledRows.TableEqual(session);
             int unequalId = original ? OriginalRows.TableUnequal(session) : CompiledRows.TableUnequal(session);
@@ -512,6 +540,67 @@ internal static class RowComparisonConsumer
             throw new Exception("The structural query lost its FETCH WITH TIES policy.");
         string spelling = original ? OriginalRows.SortSpelling(session) : CompiledRows.SortSpelling(session);
         if (spelling != "desc") throw new Exception("The directed sort term changed its structural SQL spelling.");
+    }
+
+    private static void CheckFrozenPages(OrmSession session, bool original, bool hit)
+    {
+        int sessions = 0;
+        OrmSession Open() { sessions++; return session; }
+        int Limit(in CapturedParameter<int> token) => original ? OriginalRows.FrozenLimit(in token, Open) : CompiledRows.FrozenLimit(in token, Open);
+        int Offset(in CapturedParameter<int> token) => original ? OriginalRows.FrozenOffset(in token, Open) : CompiledRows.FrozenOffset(in token, Open);
+        var one = ParameterCapture.Capture(SqlTypes.Int32, 1);
+        var negative = ParameterCapture.Capture(SqlTypes.Int32, -1);
+        long start = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        if (Limit(in one) != 1 || Offset(in one) != 0 || sessions != 2 ||
+            Sql.Param("after", SqlTypes.Int32).Id.Value - start - 1 != (!original && hit ? 0 : 2))
+            throw new Exception("A frozen page operand was lost or captured again.");
+        try { _ = Limit(default); throw new Exception("An absent page token was accepted."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
+        try { _ = Offset(in negative); throw new Exception("A negative frozen offset was accepted."); }
+        catch (ArgumentOutOfRangeException error) when (error.ParamName == "count" && (string?)error.Data["KordaCode"] == "KORM-QUERY-001") { }
+        if (sessions != 2) throw new Exception("A frozen page validation ran after session evaluation.");
+    }
+
+    private static void CheckExplicitPages(OrmSession session, bool original)
+    {
+        int sessions = 0;
+        OrmSession Open() { sessions++; return session; }
+        var limited = original ? OriginalRows.BoundLimitInt32(2, Open) : CompiledRows.BoundLimitInt32(2, Open);
+        var wide = original ? OriginalRows.BoundLimitInt64(3L, Open) : CompiledRows.BoundLimitInt64(3L, Open);
+        var offset = original ? OriginalRows.BoundOffsetInt32(1, Open) : CompiledRows.BoundOffsetInt32(1, Open);
+        var wideOffset = original ? OriginalRows.BoundOffsetInt64(1L, Open) : CompiledRows.BoundOffsetInt64(1L, Open);
+        if (limited != 2 || wide != 3L || offset != 0 || wideOffset != 0L || sessions != 4)
+            throw new Exception("The explicit handle did not bind every projection and page occurrence.");
+        try
+        {
+            _ = original ? OriginalRows.BoundOffsetInt64(-1L, Open) : CompiledRows.BoundOffsetInt64(-1L, Open);
+            throw new Exception("A negative explicitly bound offset was accepted.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-005" && error.Operation == "Bind" && sessions == 4) { }
+    }
+
+    private static void CheckConvertedPages(OrmSession session, bool original, bool hit)
+    {
+        var events = new List<string>();
+        long limit = 1, offset = 0;
+        long Read(string name) { events.Add(name); return name == "limit" ? limit : offset; }
+        OrmSession Open() { events.Add("session"); return session; }
+        int Converted() => original ? OriginalRows.ConvertedPage(Read, Open) : CompiledRows.ConvertedPage(Read, Open);
+        int WithFields() => original ? OriginalRows.FieldPage(Read, Open) : CompiledRows.FieldPage(Read, Open);
+        long before = Sql.Param("before", SqlTypes.Int32).Id.Value;
+        if (Converted() != 1 || WithFields() != 1 || !events.SequenceEqual(["limit", "offset", "session", "offset", "limit", "session"]) ||
+            Sql.Param("after", SqlTypes.Int32).Id.Value - before - 1 != (!original && hit ? 0 : 4))
+            throw new Exception("PageCount did not preserve captures and named argument evaluation.");
+        foreach (bool invalidLimit in new[] { true, false })
+        {
+            events.Clear();
+            limit = invalidLimit ? -1 : 1;
+            offset = invalidLimit ? 0 : -1;
+            try { _ = Converted(); throw new Exception("A negative implicit page count completed."); }
+            catch (ArgumentOutOfRangeException invalid) when (invalid.ParamName == "value" && (string?)invalid.Data["KordaCode"] == "KORM-QUERY-001") { }
+            if (!events.SequenceEqual(invalidLimit ? new[] { "limit" } : new[] { "limit", "offset" }))
+                throw new Exception("A throwing page conversion evaluated a later operand.");
+        }
     }
 
     private static void CheckTableBags(OrmSession session, bool original)

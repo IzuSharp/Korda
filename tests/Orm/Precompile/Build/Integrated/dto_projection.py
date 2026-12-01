@@ -40,6 +40,20 @@ def verify_published(app, env):
     sites = [s for s in sites if s not in table_rows]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
     assert len(rows) == 21 and all("row.constructor" in s["bindingIds"] for s in rows)
+    explicit_pages = [site for site in sites if {"execution.bind", "execution.render"} <= set(site["bindingIds"])
+                      and {"query.limit", "query.offset"} & set(site["bindingIds"])]
+    assert len(explicit_pages) == 4
+    frozen_pages = [site for site in sites if any(recipe in ("Korda.Orm.Compilation.CompiledSqlReplay.Limit",
+                      "Korda.Orm.Compilation.CompiledSqlReplay.Offset") for recipe in site["replay"]["recipeIds"])
+                    and not {"query.limit", "query.offset"} <= set(site["bindingIds"])]
+    assert len(frozen_pages) == 2
+    sites = [site for site in sites if site not in explicit_pages + frozen_pages]
+    ranked = [site for site in sites if "order.preference" in site["bindingIds"]]
+    assert len(ranked) == 2 and all({"query.seek", "query.order"} <= set(site["bindingIds"]) for site in ranked)
+    sites = [site for site in sites if site not in ranked]
+    erased = [site for site in sites if "Korda.Orm.SeekOperations.SeekValues" in site["replay"]["recipeIds"]]
+    assert len(erased) == 2 and all({"query.seek", "query.order", "atom.a02.literal"} <= set(site["bindingIds"]) for site in erased)
+    sites = [site for site in sites if site not in erased]
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
     assert len(ranges) == 10 and len(nulls) == 3
@@ -67,6 +81,9 @@ def verify_published(app, env):
     assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
     nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.collect", "nested.multiset", "nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
     assert len(nested) == 21 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
+    converted_pages = [s for s in sites if "query.page-count" in s["bindingIds"]]
+    assert len(converted_pages) == 2 and all("query.limit" in s["bindingIds"] for s in converted_pages)
+    sites = [s for s in sites if s not in converted_pages]
     raw_pages = [s for s in sites if {"query.limit", "query.offset"} <= set(s["bindingIds"]) and "set.unionall" not in s["bindingIds"]]
     assert len(raw_pages) == 2
     page_metadata = [s for s in sites if "query.fetch-ties.get-limit-with-ties" in s["bindingIds"]]

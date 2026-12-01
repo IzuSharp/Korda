@@ -42,9 +42,12 @@ internal static class QueryOrderProof
     internal static int EnumValue(IArgumentOperation argument) => argument.Value.ConstantValue.Value is int number
         ? number : Convert.ToInt32(argument.Value.ConstantValue.Value, System.Globalization.CultureInfo.InvariantCulture);
 
+    internal static bool ErasedCursor(IMethodSymbol method) => method.Name == nameof(SeekOperations.SeekValues) &&
+        method.ContainingType is { Name: nameof(SeekOperations), ContainingAssembly.Name: "Korda.Orm.Language" };
+
     internal static bool Cursor(IMethodSymbol method) => method.ContainingType is { Name: nameof(SeekOperations), ContainingAssembly.Name: "Korda.Orm.Language" } &&
         method.Name is nameof(SeekOperations.Seek) or nameof(SeekOperations.SeekBefore) or nameof(SeekOperations.SeekAfter)
-            or nameof(SeekOperations.AddSeekBefore) or nameof(SeekOperations.AddSeekAfter);
+            or nameof(SeekOperations.AddSeekBefore) or nameof(SeekOperations.AddSeekAfter) or nameof(SeekOperations.SeekValues);
 
     internal static bool ScalarCursorInput(ITypeSymbol type) => type.SpecialType is SpecialType.System_Boolean or SpecialType.System_Int16
         or SpecialType.System_Int32 or SpecialType.System_Int64 or SpecialType.System_String or SpecialType.System_Double or SpecialType.System_Decimal;

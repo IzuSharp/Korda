@@ -13,6 +13,14 @@ internal sealed partial class ScalarFieldCompiler
             if (QueryOrderProof.Page(expression.Binding.OperationId))
             {
                 var source = input(expression.Operands[0]);
+                if (expression.ConstantValue is PageCountPair)
+                {
+                    int fieldIndex = 1;
+                    IField Operand(int parameter) => expression.RawOperands.SingleOrDefault(input => input.ParameterOrdinal == parameter) is { } pageCapture
+                        ? RawRowField(captures[pageCapture.CaptureOrdinal].ValueType.SpecialType, pageCapture.CaptureOrdinal, captures[pageCapture.CaptureOrdinal].Descriptor)
+                        : Field(expression.Operands[fieldIndex++]);
+                    return source.WithOffset(Operand(1)).WithLimit(Operand(2));
+                }
                 if (expression.Invocation.TargetMethod.Name == nameof(QueryOperations.LimitLiteral))
                     return source.LimitLiteral((int)expression.ConstantValue!);
                 if (expression.Binding.OperationId == "query.fetch-percent")
@@ -63,6 +71,12 @@ internal sealed partial class ScalarFieldCompiler
     {
         var method = expression.Invocation.TargetMethod;
         bool before = method.Name is nameof(SeekOperations.SeekBefore) or nameof(SeekOperations.AddSeekBefore);
+        if (QueryOrderProof.ErasedCursor(method))
+        {
+            IField[] cursor = [.. expression.RawOperands.Select(value => RawRowField(captures[value.CaptureOrdinal].ValueType.SpecialType,
+                value.CaptureOrdinal, captures[value.CaptureOrdinal].Descriptor))];
+            return SeekOperations.BindKnownCursorFields(source, expression.ConstantValue is true ? SeekDirection.Before : SeekDirection.After, cursor);
+        }
         if (FixedRowComparison.FieldSequence(method.Parameters[^1].Type) is not null)
         {
             IField[] fields = [.. expression.Operands.Skip(1).Select(Field)];
@@ -86,6 +100,7 @@ internal sealed partial class ScalarFieldCompiler
 
     private SortField SortKey(ScalarExpressionPlan expression)
     {
+        if (expression.ConstantValue is ConstantPreference preference) return PreferenceKey(expression, preference);
         if (expression.Binding.OperationId != "order.key")
             return new(Field(expression), SortDirection.Default, NullOrder.Unspecified);
         var source = SortKey(expression.Operands[0]);

@@ -27,9 +27,23 @@ internal static class ExplicitBindingProof
                 !Receiver(bind, out var render) || !Match(render, "execution.render", out var renderMethod) ||
                 render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile },
                     { ArgumentKind: ArgumentKind.DefaultValue }] ||
-                !ProviderProfileFactory.IsTrusted(profile) || !Match(query, "select.projection", out var selectMethod) ||
-                query.Arguments is not [{ Value: IInvocationOperation field }] || !Positional(render) || !Positional(query) ||
+                !ProviderProfileFactory.IsTrusted(profile) || !Positional(render) || !Positional(query) ||
                 !Positional(terminal) || !Positional(bind)) return null;
+            var completeQuery = query;
+            MethodBinding? page = null;
+            ILocalReferenceOperation? pageHandle = null;
+            if (query.TargetMethod.ContainingType.Name == nameof(FetchOperations) &&
+                query.TargetMethod.Name is nameof(FetchOperations.Limit) or nameof(FetchOperations.Offset))
+            {
+                if (query.Arguments is not [{ Value: IInvocationOperation select }, { Value: ILocalReferenceOperation count }] ||
+                    !Match(query, query.TargetMethod.Name == nameof(FetchOperations.Limit) ? "query.limit" : "query.offset", out page) ||
+                    count.Type is not INamedTypeSymbol { Name: "Param", TypeArguments: [var number] } ||
+                    number.SpecialType is not (SpecialType.System_Int32 or SpecialType.System_Int64)) return null;
+                pageHandle = count;
+                query = select;
+            }
+            if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
+                query.Arguments is not [{ Value: IInvocationOperation field }]) return null;
 
             var recipes = ImmutableArray.CreateBuilder<string>();
             var handles = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();
@@ -67,10 +81,16 @@ internal static class ExplicitBindingProof
                 variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                 handle.Local.RefKind != RefKind.None || HasWrite(block, handle.Local, model, token)) return null;
             recipes.Add(selectMethod!.ReplayRecipeId!);
+            if (page is not null)
+            {
+                if (declaration is not null || !SymbolEqualityComparer.Default.Equals(handle.Local, pageHandle!.Local)) return null;
+                handles.Add(pageHandle);
+                recipes.Add(page.ReplayRecipeId!);
+            }
             recipes.Add(renderMethod!.ReplayRecipeId!);
             recipes.Add(bindMethod!.ReplayRecipeId!);
-            return new(render, bind, query, handles.ToImmutable(), profile, bind.Arguments[1].Value,
-                bindMethod, valueType, recipes.ToImmutable()) { Declaration = declaration, Receiver = declaration is null ? null : field.Instance };
+            return new(render, bind, completeQuery, handles.ToImmutable(), profile, bind.Arguments[1].Value,
+                bindMethod, valueType, recipes.ToImmutable()) { Declaration = declaration, Receiver = declaration is null ? null : field.Instance, Page = page };
         }
 
         bool Match(IInvocationOperation call, string id, out MethodBinding? binding)
