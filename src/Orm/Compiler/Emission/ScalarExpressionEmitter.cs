@@ -185,7 +185,7 @@ internal sealed class ScalarExpressionEmitter
         }
         else edits.Add(new(syntax.Expression.Span, owner + "." + function));
 
-        if (node.ConstantValue is RecordPredicate record) return EmitRecord(node, record, type, function);
+        if (node.ConstantValue is RecordPredicate predicate) return EmitRecord(node, predicate, type, function);
         if (node.ConstantValue is ConditionMap map) return EmitMap(node, map, type, function);
         var children = node.Operands.Select(child => Emit(child, root: false)).ToArray();
         var sources = new SortedDictionary<int, string>();
