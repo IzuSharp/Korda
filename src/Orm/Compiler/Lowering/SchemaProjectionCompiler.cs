@@ -37,7 +37,7 @@ internal static class SchemaProjectionCompiler
         ScalarTerminal result, SchemaProjection schema, ImmutableArray<ProfileCandidate> profiles,
         ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
-        if (SchemaTableCompiler.Project(schema.Relation, schema.Fields, schema.Select.TargetMethod.TypeArguments) is not { } projection) return null;
+        if (SchemaTableCompiler.Project(schema.Relation, schema.Fields, schema.Select.TargetMethod.TypeArguments, model.Compilation) is not { } projection) return null;
         var query = SqlSemanticBuilder.From(SqlSemanticBuilder.SelectProjection(projection.Items), projection.Table.Node);
         var part = new CompiledStatement(query, projection.Shape);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);

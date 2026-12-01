@@ -52,6 +52,7 @@ internal static class Consumer
         var defaults = new SqliteServices(SqliteProfile.Create(), SqliteServices.DefaultCodecs);
         if (ModelReader.Custom(db, defaults) != 117) throw new Exception("The custom descriptor's ordinary fallback returned the wrong row.");
         SchemaCommands.Verify(db);
+        NullableSchemaColumns.Verify();
         if (RuntimeTemplate() != args[1]) throw new Exception("The staged TemplateId differs from the runtime table projection.");
     }
 }
