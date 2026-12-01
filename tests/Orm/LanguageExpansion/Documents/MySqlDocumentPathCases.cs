@@ -51,6 +51,15 @@ internal static class MySqlDocumentPathCases
             Emit("unicode-member", Sql.JsonValue(input, encoded).Returning(SqlTypes.NullableText).NullOnEmpty());
             var control = Sql.Literal("$.\"cut\\u0000\\tkey\"", SqlTypes.Text);
             Emit("control-member", Sql.JsonQuery(input, control).NullOnEmpty());
+            var last = Sql.Literal("$.n[last]", SqlTypes.Text);
+            Emit("last", Sql.JsonQuery(input, last).NullOnEmpty());
+            var nested = Sql.Literal("$.\"a\\\".b\"[ last - 1 ][\tlast-0 ].\"x.y\"", SqlTypes.Text);
+            Emit("before-last", Sql.JsonValue(input, nested).Returning(SqlTypes.NullableText)
+                .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).ErrorOnError());
+            Emit("padded-index", Sql.JsonQuery(input, Sql.Literal("$.n[ 0 ][\t1 ]", SqlTypes.Text)).NullOnEmpty());
+            Emit("large-index", Sql.JsonQuery(input, Sql.Literal("$.n[last-2147483647]", SqlTypes.Text)).NullOnEmpty());
+            foreach (var invalidIndex in new[] { "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to 3]", "$[#-1]", "$[-1]", "$[0,1]" })
+                Reject(Sql.JsonQuery(input, Sql.Literal(invalidIndex, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
             foreach (var invalidPath in new[] { "$.\"bad\\q\"", "$.\"\\ud800\"", "$.\"a\\\"b\"[*]" })
                 Reject(Sql.JsonQuery(input, Sql.Literal(invalidPath, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
             Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
