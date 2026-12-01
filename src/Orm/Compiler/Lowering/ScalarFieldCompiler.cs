@@ -30,14 +30,15 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     }
 
     private static SqlType<string> TextType(ScalarExpressionPlan expression) =>
-        ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
+        (expression.Binding.ResultRuleId == "scalar.nullable-text" ||
+        ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod)) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
     internal Field<string> Text(ScalarExpressionPlan expression) => new(TextType(expression), TextNode(expression), ParameterValues.Empty);
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
-        if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
         var type = TextType(expression);
+        if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, type.Descriptor);
         if (expression.Binding.OperationId == "atom.a02.literal")
             return SqlSemanticBuilder.Literal(LiteralValue.Create((string)expression.ConstantValue!, type), type.Descriptor);
         if (expression.CaptureOrdinal is { } capture) return Captured(capture, type.Descriptor);
@@ -63,7 +64,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         int child = 0;
         for (int i = 0; i < expression.Binding.ParameterRoles.Length; i++)
         {
-            var type = signature.Inputs[i];
+            var type = ScalarFunctionRecipes.Input(signature, i);
             if (expression.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i) is { } raw)
             {
                 var capture = captures[raw.CaptureOrdinal];
@@ -86,7 +87,14 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
                 });
             }
         }
-        return Function(function, operands.MoveToImmutable(), result);
+        try
+        {
+            return Function(function, operands.MoveToImmutable(), result);
+        }
+        catch (KordaOrmException error) when (error.Code is "KORM-QUERY-002" or "KORM-TYPE-001")
+        {
+            throw new ScalarValidationException(expression.Invocation, error);
+        }
     }
 
     private static FunctionNode Function(FunctionId function, ImmutableArray<SqlNode> nodes, SqlTypeDescriptor result)

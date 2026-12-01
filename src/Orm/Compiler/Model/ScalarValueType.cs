@@ -44,6 +44,9 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
             (entry.Descriptor.Nullability == SqlNullability.Nullable) == lifted);
     }
 
+    internal string SourceKeyword(ITypeSymbol type) =>
+        type.IsReferenceType && type.NullableAnnotation == NullableAnnotation.Annotated ? Keyword + "?" : Keyword;
+
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
         Array.Find(Types, entry => entry.Descriptor.ClrIdentity == descriptor.ClrIdentity) ??
         throw new InvalidOperationException("Unsupported portable scalar capture type.");

@@ -132,7 +132,7 @@ internal static class CompiledSiteEmitter
             return false;
         }
         string resultType = plan.ResultShape is { Columns.Length: > 1 } ? terminal!.RowType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) :
-            plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarValueType.Find(terminal!.RowType)!.Keyword);
+            plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : ScalarValueType.Find(terminal!.RowType)!.SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (command is not null)
@@ -199,12 +199,12 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    string? columnType = plan.ResultShape is { Columns.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? resultType;
+                    string? columnType = plan.ResultShape is { Columns.Length: > 1 } ? null : plan.DtoProjection?.ColumnType.Keyword ?? (resultType == "string?" ? "string" : resultType);
                     string initializer = StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = new(Template{index}, Validate{index}, static s => new Factory{index}(s));");
                 }
-                fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
+                fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures, scalarExpression: plan.ScalarExpression is not null));
                 string matches = guarded ? $"{Exec}OrmSession.MatchesCompiledProfile(session, {profile})" : $"session.Profile == {profile}";
                 if (plan.Conditional != null) matches = (variant.VariantIndex == 0 ? "field.First" : "!field.First") + " && " + matches;
                 dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");

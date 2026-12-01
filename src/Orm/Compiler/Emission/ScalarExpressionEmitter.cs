@@ -165,7 +165,8 @@ internal sealed class ScalarExpressionEmitter
             string name = "@" + parameter.Name;
             if (ScalarValueType.Find(parameter.Type) is { } scalar)
             {
-                parameters.Add(scalar.Keyword + " " + name);
+                string keyword = scalar.SourceKeyword(parameter.Type);
+                parameters.Add(keyword + " " + name);
                 int? capture = node.CaptureOrdinal ?? node.RawOperands.SingleOrDefault(r => r.ParameterOrdinal == i)?.CaptureOrdinal;
                 if (capture is int ordinal)
                 {
@@ -173,6 +174,7 @@ internal sealed class ScalarExpressionEmitter
                         throw RewriteVerifier.Invalid("The expression references an unavailable capture.");
                     var slot = site.Captures[ordinal];
                     bool inferredText = ScalarValueType.UsesInferredText(node.Binding, method) ||
+                        ScalarFunctionRecipes.HasNullableTextInput(node.Binding, parameter) ||
                         ScalarComparisonRecipe.Matches(node.Binding.OperationId) && scalar.Carrier == SpecialType.System_String &&
                         slot.Descriptor == SqlTypes.NullableText.Descriptor;
                     var expectedDescriptor = inferredText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
@@ -183,7 +185,7 @@ internal sealed class ScalarExpressionEmitter
                             s.CaptureOrdinal == ordinal && s.ResultOrdinal == slot.ResultOrdinal)))
                         throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
                     string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" :
-                        inferredText ? Orm + "Sql.GetDataType<string>()" : Orm + "SqlTypes." + scalar.Member;
+                        inferredText ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
                     sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + name + ")");
                     replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
                 }
@@ -197,7 +199,7 @@ internal sealed class ScalarExpressionEmitter
             }
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
                 TypeArguments: [var carrier] } && ScalarValueType.Find(carrier) is { } declared)
-                parameters.Add(Orm + "SqlType<" + declared.Keyword + "> " + name);
+                parameters.Add(Orm + "SqlType<" + declared.SourceKeyword(carrier) + "> " + name);
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
         }
 
@@ -218,7 +220,7 @@ internal sealed class ScalarExpressionEmitter
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
         };
         recipes.Add(recipe);
-        string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.Of(site.Captures[i].Descriptor).Keyword + ">";
+        string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.Of(site.Captures[i].Descriptor).SourceKeyword(site.Captures[i].ValueType) + ">";
         var ordinals = sources.Keys.ToImmutableArray();
         string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {Token(i)} C{i} = c{i};"));
         string constructor = ordinals.IsEmpty ? "" : "(" + string.Join(", ", ordinals.Select(i => $"{Token(i)} c{i}")) + ")";

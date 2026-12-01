@@ -916,6 +916,12 @@ internal static partial class Program
         Sql.Select(Sql.RoundNullable(places: Read((int?)1, "places"),
             value: Sql.AbsNullable(Sql.Value(Read(value, "value"))))).Single(Read(session, "session"));
 
+    private static string? LiftedText(OrmSession session, string? value) =>
+        Sql.Select(Sql.SubstringNullable(length: Read((int?)2, "length"),
+            text: Sql.ReplaceNullable(replacement: Read("ç", "replacement"), search: Read("c", "search"),
+                text: Sql.Value<string?>(Read(value, "text"))),
+            start: Read((int?)2, "start"))).Single(Read(session, "session"));
+
     private static void CheckLiftedNumbers(OrmSession session, bool matched)
     {
         foreach (bool ordinary in new[] { true, false })
@@ -923,17 +929,20 @@ internal static partial class Program
             int? Bits(int? left, long? right) => ordinary
                 ? OriginalLiftedBits(session, left, right) : LiftedBits(session, left, right);
 
-            void Check<T>(Func<T> query, T expected, string order)
+            void Check<T>(Func<T> query, T expected, string order, int expectedSlots = 2)
             {
                 Events.Clear();
                 long first = Sql.Param("probe", SqlTypes.Int32).Id.Value;
                 T actual = query();
                 long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - first - 1;
                 if (!EqualityComparer<T>.Default.Equals(expected, actual) || string.Join(",", Events) != order ||
-                    slots != (ordinary || !matched ? 2 : 0))
+                    slots != (ordinary || !matched ? expectedSlots : 0))
                     throw new Exception($"Lifted scalar result {actual}, trace {string.Join(",", Events)}, slots {slots}.");
             }
 
+            foreach (var (input, expected) in new (string?, string?)[] { ("abcd", "bç"), (null, null) })
+                Check(() => ordinary ? OriginalLiftedText(session, input) : LiftedText(session, input),
+                    expected, "length,replacement,search,text,start,session", 5);
             Check<int?>(() => Bits(13, 6), 4, "right,left,session");
             Check<int?>(() => Bits(13, null), null, "right,left,session");
             foreach (double? value in new double?[] { -12.25, null })
