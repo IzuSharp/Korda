@@ -1496,6 +1496,10 @@ internal static partial class Program
             model: Sql.Replace(Sql.Value(Read("abc", "input")), Sql.Value(DiscardedSearch(fail)), Sql.Value(Read("!", "suffix")))))
             .Single(Read(session, "session"));
 
+    private static string ReadModelOperand(OrmSession session, bool fail) =>
+        Sql.Select(Sql.Replace(Sql.Value(Read("abc", "input")), Sql.Value(DiscardedSearch(fail)), Sql.Value(Read("!", "replacement")))
+            .GetReplaceString().AsField(SqlTypes.Text)).Single(Read(session, "session"));
+
     private static string DiscardedSearch(bool fail)
     {
         Read(0, "discarded");
@@ -1513,6 +1517,13 @@ internal static partial class Program
             if (text != "a!c" || slots != (ordinary || !matched ? 4 : 0) ||
                 string.Join(",", Events) != "new,input,discarded,suffix,session")
                 throw new Exception("Replacing an operand changed the surviving value, capture count or evaluation order.");
+            Events.Clear();
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            text = ordinary ? OriginalReadModelOperand(session, false) : ReadModelOperand(session, false);
+            slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (text != "abc" || slots != (ordinary || !matched ? 3 : 0) ||
+                string.Join(",", Events) != "input,discarded,replacement,session")
+                throw new Exception("Reading an operand changed the returned SQL value or skipped a sibling expression.");
             Events.Clear();
             try
             {

@@ -4,10 +4,10 @@ namespace Korda.Orm;
 
 internal static class ScalarModel
 {
-    internal static SqlFieldOperand? Read<TResult>(Field<TResult> model, FunctionId operation, int index, bool optional)
+    internal static SqlFieldOperand? Read(IField model, FunctionId operation, int index, bool optional)
     {
         var node = Require(model, operation);
-        if (index < node.Arguments.Length) return new SqlFieldOperand(node.Arguments[index], model.Captured);
+        if (index < node.Arguments.Length) return new SqlFieldOperand(node.Arguments[index], QueryProjection.Payload(model).Captured);
         if (optional && index == node.Arguments.Length) return null;
         throw Invalid();
     }
@@ -119,10 +119,10 @@ internal static class ScalarModel
 
     private static SqlTypeDescriptor TypeOf(SqlNode value) => SqlSemanticBuilder.RelationalFieldType(value) ?? throw Invalid();
 
-    private static FunctionNode Require<TResult>(Field<TResult> model, FunctionId operation)
+    private static FunctionNode Require(IField model, FunctionId operation)
     {
         ArgumentNullException.ThrowIfNull(model);
-        if (model.Node is not FunctionNode node) throw Invalid();
+        if (QueryProjection.Payload(model).Node is not FunctionNode node) throw Invalid();
         bool matches = operation switch
         {
             FunctionId.Trunc => node.Function == operation && node.ResultType.Id.Value is not ("date" or "timestamp"),

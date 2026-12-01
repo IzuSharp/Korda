@@ -67,6 +67,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup);
             return new(binding, call, (ConditionOperator)value, null, [], []);
         }
+        if (ScalarModelSlot.Operand(binding) is not null)
+            return Composite(call, binding, field, 1, false, parentGroup, scalarOperands: true);
         if (id is "model.a00.field-operand.typed" or "declared.condition") return Witness(call, binding, parentGroup);
         if (BooleanRecipe.HasSubquery(id) && (call.TargetMethod.TypeArguments is not [var row] || ScalarValueType.Find(row) is null))
             return Reject(call, "ORMPC012", "The subquery requires a proved scalar row identity.");

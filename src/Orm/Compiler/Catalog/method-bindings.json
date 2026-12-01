@@ -120668,6 +120668,3876 @@
       "EvaluationRecipeId": "evaluate-children",
       "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.WithWidthBucketLow",
       "AvailabilityId": "model.scalar.withWidthBucketLow"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAbsValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAbsValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAbsValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAbsValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAbsValue",
+      "AvailabilityId": "model.scalar.getAbsValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAcosValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAcosValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAcosValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAcosValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAcosValue",
+      "AvailabilityId": "model.scalar.getAcosValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAcoshValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAcoshValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAcoshValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAcoshValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAcoshValue",
+      "AvailabilityId": "model.scalar.getAcoshValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAcotValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAcotValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAcotValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAcotValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAcotValue",
+      "AvailabilityId": "model.scalar.getAcotValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAcothValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAcothValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAcothValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAcothValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAcothValue",
+      "AvailabilityId": "model.scalar.getAcothValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAsciiString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAsciiString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAsciiString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAsciiString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAsciiString",
+      "AvailabilityId": "model.scalar.getAsciiString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAsinValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAsinValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAsinValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAsinValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAsinValue",
+      "AvailabilityId": "model.scalar.getAsinValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAsinhValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAsinhValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAsinhValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAsinhValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAsinhValue",
+      "AvailabilityId": "model.scalar.getAsinhValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAtan2X``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAtan2X",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAtan2X",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAtan2X",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAtan2X",
+      "AvailabilityId": "model.scalar.getAtan2X"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAtan2Y``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAtan2Y",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAtan2Y",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAtan2Y",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAtan2Y",
+      "AvailabilityId": "model.scalar.getAtan2Y"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAtanValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAtanValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAtanValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAtanValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAtanValue",
+      "AvailabilityId": "model.scalar.getAtanValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetAtanhValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetAtanhValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getAtanhValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetAtanhValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetAtanhValue",
+      "AvailabilityId": "model.scalar.getAtanhValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinToUuidBytes``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinToUuidBytes",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinToUuidBytes",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinToUuidBytes",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinToUuidBytes",
+      "AvailabilityId": "model.scalar.getBinToUuidBytes"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryBitLengthBytes``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryBitLengthBytes",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryBitLengthBytes",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryBitLengthBytes",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryBitLengthBytes",
+      "AvailabilityId": "model.scalar.getBinaryBitLengthBytes"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryConcatBytes1``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryConcatBytes1",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryConcatBytes1",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryConcatBytes1",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryConcatBytes1",
+      "AvailabilityId": "model.scalar.getBinaryConcatBytes1"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryConcatBytes2``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryConcatBytes2",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryConcatBytes2",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryConcatBytes2",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryConcatBytes2",
+      "AvailabilityId": "model.scalar.getBinaryConcatBytes2"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryLengthBytes``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryLengthBytes",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryLengthBytes",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryLengthBytes",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryLengthBytes",
+      "AvailabilityId": "model.scalar.getBinaryLengthBytes"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryLtrimBytes``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryLtrimBytes",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryLtrimBytes",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryLtrimBytes",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryLtrimBytes",
+      "AvailabilityId": "model.scalar.getBinaryLtrimBytes"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryLtrimCharacters``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryLtrimCharacters",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryLtrimCharacters",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryLtrimCharacters",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryLtrimCharacters",
+      "AvailabilityId": "model.scalar.getBinaryLtrimCharacters"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryMd5Bytes``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryMd5Bytes",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryMd5Bytes",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryMd5Bytes",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryMd5Bytes",
+      "AvailabilityId": "model.scalar.getBinaryMd5Bytes"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryOctetLengthBytes``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryOctetLengthBytes",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryOctetLengthBytes",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryOctetLengthBytes",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryOctetLengthBytes",
+      "AvailabilityId": "model.scalar.getBinaryOctetLengthBytes"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryOverlayIn``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryOverlayIn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryOverlayIn",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryOverlayIn",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryOverlayIn",
+      "AvailabilityId": "model.scalar.getBinaryOverlayIn"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryOverlayLength``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryOverlayLength",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryOverlayLength",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryOverlayLength",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryOverlayLength",
+      "AvailabilityId": "model.scalar.getBinaryOverlayLength"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryOverlayPlacing``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryOverlayPlacing",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryOverlayPlacing",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryOverlayPlacing",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryOverlayPlacing",
+      "AvailabilityId": "model.scalar.getBinaryOverlayPlacing"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryOverlayStartIndex``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryOverlayStartIndex",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryOverlayStartIndex",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryOverlayStartIndex",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryOverlayStartIndex",
+      "AvailabilityId": "model.scalar.getBinaryOverlayStartIndex"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryPositionIn``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryPositionIn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryPositionIn",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryPositionIn",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryPositionIn",
+      "AvailabilityId": "model.scalar.getBinaryPositionIn"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryPositionSearch``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryPositionSearch",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryPositionSearch",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryPositionSearch",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryPositionSearch",
+      "AvailabilityId": "model.scalar.getBinaryPositionSearch"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryPositionStartIndex``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryPositionStartIndex",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryPositionStartIndex",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryPositionStartIndex",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryPositionStartIndex",
+      "AvailabilityId": "model.scalar.getBinaryPositionStartIndex"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryRtrimBytes``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryRtrimBytes",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryRtrimBytes",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryRtrimBytes",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryRtrimBytes",
+      "AvailabilityId": "model.scalar.getBinaryRtrimBytes"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryRtrimCharacters``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryRtrimCharacters",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryRtrimCharacters",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryRtrimCharacters",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryRtrimCharacters",
+      "AvailabilityId": "model.scalar.getBinaryRtrimCharacters"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinarySubstringLength``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinarySubstringLength",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinarySubstringLength",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinarySubstringLength",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinarySubstringLength",
+      "AvailabilityId": "model.scalar.getBinarySubstringLength"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinarySubstringStartingPosition``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinarySubstringStartingPosition",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinarySubstringStartingPosition",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinarySubstringStartingPosition",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinarySubstringStartingPosition",
+      "AvailabilityId": "model.scalar.getBinarySubstringStartingPosition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinarySubstringString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinarySubstringString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinarySubstringString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinarySubstringString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinarySubstringString",
+      "AvailabilityId": "model.scalar.getBinarySubstringString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryTrimBytes``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryTrimBytes",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryTrimBytes",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryTrimBytes",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryTrimBytes",
+      "AvailabilityId": "model.scalar.getBinaryTrimBytes"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBinaryTrimCharacters``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBinaryTrimCharacters",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBinaryTrimCharacters",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryTrimCharacters",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBinaryTrimCharacters",
+      "AvailabilityId": "model.scalar.getBinaryTrimCharacters"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBitCountValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBitCountValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBitCountValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBitCountValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBitCountValue",
+      "AvailabilityId": "model.scalar.getBitCountValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetBitLengthString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetBitLengthString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getBitLengthString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetBitLengthString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetBitLengthString",
+      "AvailabilityId": "model.scalar.getBitLengthString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetCbrtValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetCbrtValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getCbrtValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetCbrtValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetCbrtValue",
+      "AvailabilityId": "model.scalar.getCbrtValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetCeilValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetCeilValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getCeilValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetCeilValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetCeilValue",
+      "AvailabilityId": "model.scalar.getCeilValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetCharLengthString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetCharLengthString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getCharLengthString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetCharLengthString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetCharLengthString",
+      "AvailabilityId": "model.scalar.getCharLengthString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetChrValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetChrValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getChrValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetChrValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetChrValue",
+      "AvailabilityId": "model.scalar.getChrValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetCosValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetCosValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getCosValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetCosValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetCosValue",
+      "AvailabilityId": "model.scalar.getCosValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetCoshValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetCoshValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getCoshValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetCoshValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetCoshValue",
+      "AvailabilityId": "model.scalar.getCoshValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetCotValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetCotValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getCotValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetCotValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetCotValue",
+      "AvailabilityId": "model.scalar.getCotValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetCothValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetCothValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getCothValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetCothValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetCothValue",
+      "AvailabilityId": "model.scalar.getCothValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetDateAddDate``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetDateAddDate",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getDateAddDate",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetDateAddDate",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetDateAddDate",
+      "AvailabilityId": "model.scalar.getDateAddDate"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetDateAddInterval``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetDateAddInterval",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getDateAddInterval",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetDateAddInterval",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetDateAddInterval",
+      "AvailabilityId": "model.scalar.getDateAddInterval"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetDegreesRadians``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetDegreesRadians",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getDegreesRadians",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetDegreesRadians",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetDegreesRadians",
+      "AvailabilityId": "model.scalar.getDegreesRadians"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetDigitsValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetDigitsValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getDigitsValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetDigitsValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetDigitsValue",
+      "AvailabilityId": "model.scalar.getDigitsValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetExpValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetExpValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getExpValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetExpValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetExpValue",
+      "AvailabilityId": "model.scalar.getExpValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetFloorValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetFloorValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getFloorValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetFloorValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetFloorValue",
+      "AvailabilityId": "model.scalar.getFloorValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLeftLength``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLeftLength",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLeftLength",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLeftLength",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLeftLength",
+      "AvailabilityId": "model.scalar.getLeftLength"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLeftString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLeftString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLeftString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLeftString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLeftString",
+      "AvailabilityId": "model.scalar.getLeftString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLnValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLnValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLnValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLnValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLnValue",
+      "AvailabilityId": "model.scalar.getLnValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLog10Value``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLog10Value",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLog10Value",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLog10Value",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLog10Value",
+      "AvailabilityId": "model.scalar.getLog10Value"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLogBase``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLogBase",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLogBase",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLogBase",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLogBase",
+      "AvailabilityId": "model.scalar.getLogBase"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLogValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLogValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLogValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLogValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLogValue",
+      "AvailabilityId": "model.scalar.getLogValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLowerString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLowerString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLowerString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLowerString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLowerString",
+      "AvailabilityId": "model.scalar.getLowerString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLpadCharacter``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLpadCharacter",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLpadCharacter",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLpadCharacter",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLpadCharacter",
+      "AvailabilityId": "model.scalar.getLpadCharacter"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLpadLength``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLpadLength",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLpadLength",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLpadLength",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLpadLength",
+      "AvailabilityId": "model.scalar.getLpadLength"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLpadString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLpadString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLpadString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLpadString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLpadString",
+      "AvailabilityId": "model.scalar.getLpadString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLtrimCharacters``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLtrimCharacters",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLtrimCharacters",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLtrimCharacters",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLtrimCharacters",
+      "AvailabilityId": "model.scalar.getLtrimCharacters"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetLtrimString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetLtrimString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getLtrimString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetLtrimString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetLtrimString",
+      "AvailabilityId": "model.scalar.getLtrimString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetMd5String``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetMd5String",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getMd5String",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetMd5String",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetMd5String",
+      "AvailabilityId": "model.scalar.getMd5String"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetOctetLengthString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetOctetLengthString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getOctetLengthString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetOctetLengthString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetOctetLengthString",
+      "AvailabilityId": "model.scalar.getOctetLengthString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetOverlayIn``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetOverlayIn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getOverlayIn",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetOverlayIn",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetOverlayIn",
+      "AvailabilityId": "model.scalar.getOverlayIn"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetOverlayLength``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetOverlayLength",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getOverlayLength",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetOverlayLength",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetOverlayLength",
+      "AvailabilityId": "model.scalar.getOverlayLength"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetOverlayPlacing``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetOverlayPlacing",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getOverlayPlacing",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetOverlayPlacing",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetOverlayPlacing",
+      "AvailabilityId": "model.scalar.getOverlayPlacing"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetOverlayStartIndex``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetOverlayStartIndex",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getOverlayStartIndex",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetOverlayStartIndex",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetOverlayStartIndex",
+      "AvailabilityId": "model.scalar.getOverlayStartIndex"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetPositionIn``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetPositionIn",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getPositionIn",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetPositionIn",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetPositionIn",
+      "AvailabilityId": "model.scalar.getPositionIn"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetPositionSearch``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetPositionSearch",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getPositionSearch",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetPositionSearch",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetPositionSearch",
+      "AvailabilityId": "model.scalar.getPositionSearch"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetPositionStartIndex``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetPositionStartIndex",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getPositionStartIndex",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetPositionStartIndex",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetPositionStartIndex",
+      "AvailabilityId": "model.scalar.getPositionStartIndex"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetPowerBase``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetPowerBase",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getPowerBase",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetPowerBase",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetPowerBase",
+      "AvailabilityId": "model.scalar.getPowerBase"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetPowerExponent``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetPowerExponent",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getPowerExponent",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetPowerExponent",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetPowerExponent",
+      "AvailabilityId": "model.scalar.getPowerExponent"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRadiansDegrees``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRadiansDegrees",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRadiansDegrees",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRadiansDegrees",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRadiansDegrees",
+      "AvailabilityId": "model.scalar.getRadiansDegrees"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRepeatCount``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRepeatCount",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRepeatCount",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRepeatCount",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRepeatCount",
+      "AvailabilityId": "model.scalar.getRepeatCount"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRepeatString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRepeatString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRepeatString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRepeatString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRepeatString",
+      "AvailabilityId": "model.scalar.getRepeatString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetReplaceReplace``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetReplaceReplace",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getReplaceReplace",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetReplaceReplace",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetReplaceReplace",
+      "AvailabilityId": "model.scalar.getReplaceReplace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetReplaceSearch``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetReplaceSearch",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getReplaceSearch",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetReplaceSearch",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetReplaceSearch",
+      "AvailabilityId": "model.scalar.getReplaceSearch"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetReplaceString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetReplaceString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getReplaceString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetReplaceString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetReplaceString",
+      "AvailabilityId": "model.scalar.getReplaceString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetReverseString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetReverseString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getReverseString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetReverseString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetReverseString",
+      "AvailabilityId": "model.scalar.getReverseString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRightLength``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRightLength",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRightLength",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRightLength",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRightLength",
+      "AvailabilityId": "model.scalar.getRightLength"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRightString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRightString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRightString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRightString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRightString",
+      "AvailabilityId": "model.scalar.getRightString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRootDegree``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRootDegree",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRootDegree",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRootDegree",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRootDegree",
+      "AvailabilityId": "model.scalar.getRootDegree"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRootValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRootValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRootValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRootValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRootValue",
+      "AvailabilityId": "model.scalar.getRootValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRoundDecimals``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRoundDecimals",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRoundDecimals",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRoundDecimals",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRoundDecimals",
+      "AvailabilityId": "model.scalar.getRoundDecimals"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRoundValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRoundValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRoundValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRoundValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRoundValue",
+      "AvailabilityId": "model.scalar.getRoundValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRpadCharacter``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRpadCharacter",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRpadCharacter",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRpadCharacter",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRpadCharacter",
+      "AvailabilityId": "model.scalar.getRpadCharacter"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRpadLength``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRpadLength",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRpadLength",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRpadLength",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRpadLength",
+      "AvailabilityId": "model.scalar.getRpadLength"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRpadString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRpadString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRpadString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRpadString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRpadString",
+      "AvailabilityId": "model.scalar.getRpadString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRtrimCharacters``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRtrimCharacters",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRtrimCharacters",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRtrimCharacters",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRtrimCharacters",
+      "AvailabilityId": "model.scalar.getRtrimCharacters"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetRtrimString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetRtrimString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getRtrimString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetRtrimString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetRtrimString",
+      "AvailabilityId": "model.scalar.getRtrimString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSignValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSignValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSignValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSignValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSignValue",
+      "AvailabilityId": "model.scalar.getSignValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSinValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSinValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSinValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSinValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSinValue",
+      "AvailabilityId": "model.scalar.getSinValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSinhValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSinhValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSinhValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSinhValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSinhValue",
+      "AvailabilityId": "model.scalar.getSinhValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSpaceCount``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSpaceCount",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSpaceCount",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSpaceCount",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSpaceCount",
+      "AvailabilityId": "model.scalar.getSpaceCount"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSplitPartDelimiter``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSplitPartDelimiter",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSplitPartDelimiter",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSplitPartDelimiter",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSplitPartDelimiter",
+      "AvailabilityId": "model.scalar.getSplitPartDelimiter"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSplitPartN``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSplitPartN",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSplitPartN",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSplitPartN",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSplitPartN",
+      "AvailabilityId": "model.scalar.getSplitPartN"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSplitPartString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSplitPartString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSplitPartString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSplitPartString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSplitPartString",
+      "AvailabilityId": "model.scalar.getSplitPartString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSqrtValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSqrtValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSqrtValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSqrtValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSqrtValue",
+      "AvailabilityId": "model.scalar.getSqrtValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSquareValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSquareValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSquareValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSquareValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSquareValue",
+      "AvailabilityId": "model.scalar.getSquareValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSubstringIndexDelimiter``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSubstringIndexDelimiter",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSubstringIndexDelimiter",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringIndexDelimiter",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringIndexDelimiter",
+      "AvailabilityId": "model.scalar.getSubstringIndexDelimiter"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSubstringIndexN``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSubstringIndexN",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSubstringIndexN",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringIndexN",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringIndexN",
+      "AvailabilityId": "model.scalar.getSubstringIndexN"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSubstringIndexString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSubstringIndexString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSubstringIndexString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringIndexString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringIndexString",
+      "AvailabilityId": "model.scalar.getSubstringIndexString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSubstringLength``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSubstringLength",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSubstringLength",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringLength",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringLength",
+      "AvailabilityId": "model.scalar.getSubstringLength"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSubstringStartingPosition``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSubstringStartingPosition",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSubstringStartingPosition",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringStartingPosition",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringStartingPosition",
+      "AvailabilityId": "model.scalar.getSubstringStartingPosition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetSubstringString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetSubstringString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getSubstringString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetSubstringString",
+      "AvailabilityId": "model.scalar.getSubstringString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetTanValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetTanValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getTanValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetTanValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetTanValue",
+      "AvailabilityId": "model.scalar.getTanValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetTanhValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetTanhValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getTanhValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetTanhValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetTanhValue",
+      "AvailabilityId": "model.scalar.getTanhValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetToCharFormatMask``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetToCharFormatMask",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getToCharFormatMask",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetToCharFormatMask",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetToCharFormatMask",
+      "AvailabilityId": "model.scalar.getToCharFormatMask"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetToCharValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetToCharValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getToCharValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetToCharValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetToCharValue",
+      "AvailabilityId": "model.scalar.getToCharValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetToDateFormatMask``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetToDateFormatMask",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getToDateFormatMask",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetToDateFormatMask",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetToDateFormatMask",
+      "AvailabilityId": "model.scalar.getToDateFormatMask"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetToDateValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetToDateValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getToDateValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetToDateValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetToDateValue",
+      "AvailabilityId": "model.scalar.getToDateValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetToHexValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetToHexValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getToHexValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetToHexValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetToHexValue",
+      "AvailabilityId": "model.scalar.getToHexValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetToTimestampFormatMask``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetToTimestampFormatMask",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getToTimestampFormatMask",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetToTimestampFormatMask",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetToTimestampFormatMask",
+      "AvailabilityId": "model.scalar.getToTimestampFormatMask"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetToTimestampValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetToTimestampValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getToTimestampValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetToTimestampValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetToTimestampValue",
+      "AvailabilityId": "model.scalar.getToTimestampValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetTranslateFrom``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetTranslateFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getTranslateFrom",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetTranslateFrom",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetTranslateFrom",
+      "AvailabilityId": "model.scalar.getTranslateFrom"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetTranslateString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetTranslateString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getTranslateString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetTranslateString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetTranslateString",
+      "AvailabilityId": "model.scalar.getTranslateString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetTranslateTo``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetTranslateTo",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getTranslateTo",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetTranslateTo",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetTranslateTo",
+      "AvailabilityId": "model.scalar.getTranslateTo"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetTrimCharacters``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetTrimCharacters",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getTrimCharacters",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetTrimCharacters",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetTrimCharacters",
+      "AvailabilityId": "model.scalar.getTrimCharacters"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetTrimString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetTrimString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getTrimString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetTrimString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetTrimString",
+      "AvailabilityId": "model.scalar.getTrimString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetTruncDecimals``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetTruncDecimals",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getTruncDecimals",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetTruncDecimals",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetTruncDecimals",
+      "AvailabilityId": "model.scalar.getTruncDecimals"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetTruncValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetTruncValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getTruncValue",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetTruncValue",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetTruncValue",
+      "AvailabilityId": "model.scalar.getTruncValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetUpperString``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetUpperString",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getUpperString",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetUpperString",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetUpperString",
+      "AvailabilityId": "model.scalar.getUpperString"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetUuidToBinUuid``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetUuidToBinUuid",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getUuidToBinUuid",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetUuidToBinUuid",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetUuidToBinUuid",
+      "AvailabilityId": "model.scalar.getUuidToBinUuid"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetWidthBucketBuckets``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetWidthBucketBuckets",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getWidthBucketBuckets",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetWidthBucketBuckets",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetWidthBucketBuckets",
+      "AvailabilityId": "model.scalar.getWidthBucketBuckets"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetWidthBucketField``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetWidthBucketField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getWidthBucketField",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetWidthBucketField",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetWidthBucketField",
+      "AvailabilityId": "model.scalar.getWidthBucketField"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetWidthBucketHigh``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetWidthBucketHigh",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getWidthBucketHigh",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetWidthBucketHigh",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetWidthBucketHigh",
+      "AvailabilityId": "model.scalar.getWidthBucketHigh"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetWidthBucketLow``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetWidthBucketLow",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getWidthBucketLow",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetWidthBucketLow",
+      "ResultRuleId": "model.scalar.operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetWidthBucketLow",
+      "AvailabilityId": "model.scalar.getWidthBucketLow"
     }
   ]
 }

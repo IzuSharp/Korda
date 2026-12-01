@@ -4,10 +4,14 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed record ScalarModelSlot(FunctionId Function, int Ordinal, bool Optional)
 {
-    internal static ScalarModelSlot? Replacement(MethodBinding binding)
+    internal static ScalarModelSlot? Replacement(MethodBinding binding) =>
+        Find(binding, "Korda.Orm.ScalarModelOperations.With", "model.scalar.with");
+
+    internal static ScalarModelSlot? Operand(MethodBinding binding) =>
+        Find(binding, "Korda.Orm.ScalarModelOperations.Get", "model.scalar.get");
+
+    private static ScalarModelSlot? Find(MethodBinding binding, string owner, string operation)
     {
-        const string owner = "Korda.Orm.ScalarModelOperations.With";
-        const string operation = "model.scalar.with";
         if (binding.ReplayRecipeId != binding.SemanticRecipeId || !binding.SemanticRecipeId.StartsWith(owner, StringComparison.Ordinal) ||
             binding.OperationId is null || !binding.OperationId.StartsWith(operation, StringComparison.Ordinal)) return null;
         string operand = binding.SemanticRecipeId[owner.Length..];

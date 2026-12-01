@@ -17,16 +17,11 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private Field<T> ReplacedOperand<T>(ScalarExpressionPlan expression, ScalarModelSlot slot)
     {
-        IField Child(ScalarExpressionPlan operand)
-        {
-            var symbol = (INamedTypeSymbol)operand.Invocation.Type!;
-            return For(ScalarValueType.Find(symbol.TypeArguments[0])!).Field(operand);
-        }
-
         try
         {
-            var original = (Field<T>)Child(expression.Operands[0]);
-            IField? replacement = expression.Operands.Length == 1 && slot.Optional ? null : Child(expression.Operands[1]);
+            var original = (Field<T>)ProjectedField(expression.Operands[0], FieldCarrier(expression.Operands[0])!, null);
+            IField? replacement = expression.Operands.Length == 1 && slot.Optional ? null :
+                ProjectedField(expression.Operands[1], FieldCarrier(expression.Operands[1])!, null);
             return ScalarModel.Replace(original, slot.Function, slot.Ordinal, replacement, slot.Optional);
         }
         catch (Exception error) when (error is KordaOrmException or ArgumentException)
@@ -332,6 +327,12 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         var operand = expression.Operands[0];
         try
         {
+            if (ScalarModelSlot.Operand(expression.Binding) is { } slot)
+            {
+                var field = ProjectedField(operand, FieldCarrier(operand)!, null);
+                return ScalarModel.Read(field, slot.Function, slot.Ordinal, slot.Optional)
+                    ?? throw new ScalarValidationException(expression.Invocation, new NullReferenceException("The optional scalar operand is absent."));
+            }
             return expression.Binding.OperationId switch
             {
                 "model.a06.patternmodel.getpattern" => Predicate(operand).GetPattern(),
