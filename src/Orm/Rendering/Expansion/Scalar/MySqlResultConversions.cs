@@ -10,7 +10,7 @@ internal static class MySqlResultConversions
         FunctionId.BitGet or FunctionId.BitNand or FunctionId.BitNor or FunctionId.BitNot or FunctionId.BitOr or
         FunctionId.WidthBucket or FunctionId.BitSet or FunctionId.BitXNor or FunctionId.BitXor or FunctionId.Shl or FunctionId.Shr;
 
-    internal static ResultShape Apply(SqlNode root, ImmutableArray<ProjectionItem> items, ResultShape shape)
+    internal static ResultShape Apply(SqlNode root, ImmutableArray<ProjectionItem> items, ResultShape shape, DatabaseFamily family)
     {
         ImmutableArray<ResultColumn>.Builder? physical = null;
         ProjectionOrigins? origins = null;
@@ -20,13 +20,20 @@ internal static class MySqlResultConversions
         {
             var column = shape.Columns[i];
             typeId = column.Type.Id.Value;
-            if (column.ConversionId is not null || typeId is not ("int32" or "float32")) continue;
+            if (column.ConversionId is not null || (typeId is not ("int32" or "float32") && !(typeId == "int64" && family == DatabaseFamily.MariaDb))) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
             if (!requiresConversion) continue;
             physical ??= shape.Columns.ToBuilder();
-            physical[i] = column with { ConversionId = typeId == "int32"
-                ? SqlSemanticBuilder.CheckedIntegerConversion(column.Type) : "values.float32.exact" };
+            physical[i] = column with
+            {
+                ConversionId = typeId switch
+                {
+                    "int64" => "mariadb.arithmetic.int64",
+                    "float32" => "values.float32.exact",
+                    _ => SqlSemanticBuilder.CheckedIntegerConversion(column.Type)
+                }
+            };
         }
         return physical is null ? shape : shape with { Columns = physical.MoveToImmutable() };
 
@@ -38,6 +45,8 @@ internal static class MySqlResultConversions
                 // Signed integer literals can use BIGINT on the wire even when their declared type is Int32.
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: "int32" } when typeId == "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
+                // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
+                case ArithmeticNode { ResultType.Id.Value: "int64" } when typeId == "int64":
                 case CastNode { ValuesParameterType: true, ResultType.Id.Value: "float32" } when typeId == "float32":
                     return true;
                 case NullabilityNode lift:

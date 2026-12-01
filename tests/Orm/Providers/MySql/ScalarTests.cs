@@ -87,6 +87,30 @@ internal static class ScalarTests
             throw new InvalidOperationException("An ordinary Int32 column acquired a literal conversion.");
     }
 
+    internal static async Task PromotedIntegerResults(OrmSession session, MySqlConnection connection, MySqlServices services)
+    {
+        foreach (var (value, divisor, quotient, remainder) in new (long?, long, long?, long?)[]
+            { (-17, 5, -3, -2), (long.MaxValue, 1, long.MaxValue, 0), (long.MinValue, 1, long.MinValue, 0), (null, 3, null, null) })
+        {
+            var quotientQuery = Sql.Select(Sql.Value(value).IntegerDivide(divisor));
+            var remainderQuery = Sql.Select(Sql.Value(value).Modulo(divisor));
+            string? expectedCodec = session.Profile.Family == DatabaseFamily.MariaDb ? "mariadb.arithmetic.int64" : null;
+            if (SqlRenderer.Render(quotientQuery, session.Profile).Result.Columns[0].ConversionId != expectedCodec ||
+                await quotientQuery.SingleAsync(session) != quotient || await remainderQuery.SingleAsync(session) != remainder)
+                throw new Exception("Promoted Int64 arithmetic did not retain its signed result.");
+        }
+
+        if (session.Profile.Family == DatabaseFamily.MariaDb)
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = "SELECT CAST(17 AS DECIMAL(8,0)) AS total";
+            await using var reader = await command.ExecuteReaderAsync();
+            if (!await reader.ReadAsync()) throw new Exception("Expected the decimal control row.");
+            var declared = new ResultColumn(0, "total", SqlTypes.Int64.Descriptor, "mariadb.arithmetic.int64");
+            Reject("KORM-MAP-002", () => services.ValidateReaderColumn(reader, 0, declared, new(0, "total", typeof(long), false)));
+        }
+    }
+
     internal static async Task NullableTextFunctions(OrmSession session)
     {
         foreach (var (input, expected) in new (string?, string?)[] { ("abçx", "b界"), (null, null), ("", "") })
