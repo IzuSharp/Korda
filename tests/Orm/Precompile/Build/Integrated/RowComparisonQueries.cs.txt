@@ -124,7 +124,7 @@ internal static class CompiledRows
             .AddOrderBy()).As("Items"))).Single(open());
 
     internal static ScalarList CompoundBag(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
-        Sql.Collect(SetOperations.UnionAll(other: Sql.Select(Sql.Value(read("right"))),
+        Sql.Collect(QueryOperations.UnionAll(other: Sql.Select(Sql.Value(read("right"))),
             query: Sql.Select(Sql.Value(read("left")))).OrderBy(1).AddOrderBy(new int[] { 1 })).As("Items"))).Single(open());
 
     internal static ScalarList SortedBag(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(

@@ -11,7 +11,7 @@ internal static class OrderedCursorCases
         foreach (string name in new[] { "Union", "UnionAll", "UnionDistinct", "Except", "ExceptAll", "ExceptDistinct",
             "Intersect", "IntersectAll", "IntersectDistinct" })
         {
-            string owner = name.EndsWith("Distinct", StringComparison.Ordinal) ? "CompoundOperations" : "SetOperations";
+            string owner = name.EndsWith("Distinct", StringComparison.Ordinal) ? "CompoundOperations" : "QueryOperations";
             compounds.Add($"Sql.Row(Sql.One()).In({left}.{name}({right}))");
             compounds.Add($"Sql.Row(Sql.One()).In({owner}.{name}(other: {right}, query: {left}).OrderBy(1).AddOrderBy(new int[] {{ 1 }}))");
         }
