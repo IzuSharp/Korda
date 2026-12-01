@@ -1043,6 +1043,10 @@ internal static partial class Program
         Sql.Select(Sql.DateAddNullable(days: Read(days, "days"), date: Sql.Value(Read(date, "date"))))
             .Single(Read(s, "session"));
 
+    private static DateOnly? ShiftCalendarMonth(OrmSession s, DateOnly? date, int? months) =>
+        Sql.Select(Sql.DateAddNullable(amount: Read(months, "months"), part: SqlDatePart.Month,
+            value: Sql.Value(Read(date, "date")))).Single(Read(s, "session"));
+
     private static string? CurrentSqlCatalog(OrmSession s) =>
         Sql.Select(Sql.CurrentCatalog()).Single(Read(s, "session"));
 
@@ -1058,6 +1062,14 @@ internal static partial class Program
             if (actual != date?.AddDays(1) || slots != (ordinary || !matched ? 2 : 0) ||
                 string.Join(",", Events) != "days,date,session")
                 throw new Exception("Temporal dispatch lost the leap day, SQL NULL or source order.");
+            Events.Clear();
+            before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            DateOnly? monthEnd = date.HasValue ? new DateOnly(2024, 1, 31) : null;
+            actual = ordinary ? OriginalShiftCalendarMonth(session, monthEnd, 1) : ShiftCalendarMonth(session, monthEnd, 1);
+            slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (actual != monthEnd?.AddMonths(1) || slots != (ordinary || !matched ? 2 : 0) ||
+                string.Join(",", Events) != "months,date,session")
+                throw new Exception("Calendar month shifting lost its structural unit, source order or NULL.");
             Events.Clear();
             if ((ordinary ? OriginalCurrentSqlCatalog(session) : CurrentSqlCatalog(session)) != "" ||
                 string.Join(",", Events) != "session") throw new Exception("The SQLite current-catalog expression changed.");

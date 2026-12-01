@@ -49,6 +49,58 @@ internal static class ScalarFunctionCases
         var uuids = Fields(SqlTypes.Uuid);
         var nullableUuids = Fields(SqlTypes.NullableUuid);
         Shape[] shapes = [
+            new("DateAdd", "aim", Sql.DateAdd(dates[0], integers[1], SqlDatePart.Month)),
+            new("DateAddNullable", "AIm", Sql.DateAddNullable(nullableDates[0], liftedIntegers[1], SqlDatePart.Month)),
+            new("DateDiff", "maa", Sql.DateDiff(SqlDatePart.Month, dates[1], dates[2])),
+            new("DateDiffNullable", "mAA", Sql.DateDiffNullable(SqlDatePart.Month, nullableDates[1], nullableDates[2])),
+            new("DateSub", "aim", Sql.DateSub(dates[0], integers[1], SqlDatePart.Month)),
+            new("DateSubNullable", "AIm", Sql.DateSubNullable(nullableDates[0], liftedIntegers[1], SqlDatePart.Month)),
+            new("Extract", "am", Sql.Extract(dates[0], SqlDatePart.Month)),
+            new("Extract", "cm", Sql.Extract(timestamps[0], SqlDatePart.Month)),
+            new("Extract", "th", Sql.Extract(times[0], SqlDatePart.Hour)),
+            new("Extract", "zm", Sql.Extract(instants[0], SqlDatePart.Month)),
+            new("ExtractLarge", "am", Sql.ExtractLarge(dates[0], SqlDatePart.Month)),
+            new("ExtractLarge", "cm", Sql.ExtractLarge(timestamps[0], SqlDatePart.Month)),
+            new("ExtractLarge", "th", Sql.ExtractLarge(times[0], SqlDatePart.Hour)),
+            new("ExtractLarge", "zm", Sql.ExtractLarge(instants[0], SqlDatePart.Month)),
+            new("ExtractLargeNullable", "Am", Sql.ExtractLargeNullable(nullableDates[0], SqlDatePart.Month)),
+            new("ExtractLargeNullable", "Cm", Sql.ExtractLargeNullable(nullableTimestamps[0], SqlDatePart.Month)),
+            new("ExtractLargeNullable", "Th", Sql.ExtractLargeNullable(nullableTimes[0], SqlDatePart.Hour)),
+            new("ExtractLargeNullable", "Zm", Sql.ExtractLargeNullable(nullableInstants[0], SqlDatePart.Month)),
+            new("ExtractNullable", "Am", Sql.ExtractNullable(nullableDates[0], SqlDatePart.Month)),
+            new("ExtractNullable", "Cm", Sql.ExtractNullable(nullableTimestamps[0], SqlDatePart.Month)),
+            new("ExtractNullable", "Th", Sql.ExtractNullable(nullableTimes[0], SqlDatePart.Hour)),
+            new("ExtractNullable", "Zm", Sql.ExtractNullable(nullableInstants[0], SqlDatePart.Month)),
+            new("LocalDateAdd", "aim", Sql.LocalDateAdd(dates[0], integers[1], SqlDatePart.Month)),
+            new("LocalDateAddNullable", "AIm", Sql.LocalDateAddNullable(nullableDates[0], liftedIntegers[1], SqlDatePart.Month)),
+            new("LocalDateDiff", "maa", Sql.LocalDateDiff(SqlDatePart.Month, dates[1], dates[2])),
+            new("LocalDateDiffNullable", "mAA", Sql.LocalDateDiffNullable(SqlDatePart.Month, nullableDates[1], nullableDates[2])),
+            new("LocalDateSub", "aim", Sql.LocalDateSub(dates[0], integers[1], SqlDatePart.Month)),
+            new("LocalDateSubNullable", "AIm", Sql.LocalDateSubNullable(nullableDates[0], liftedIntegers[1], SqlDatePart.Month)),
+            new("LocalDateTimeAdd", "ci", Sql.LocalDateTimeAdd(timestamps[0], integers[1])),
+            new("LocalDateTimeAdd", "cim", Sql.LocalDateTimeAdd(timestamps[0], integers[1], SqlDatePart.Month)),
+            new("LocalDateTimeAddNullable", "CI", Sql.LocalDateTimeAddNullable(nullableTimestamps[0], liftedIntegers[1])),
+            new("LocalDateTimeAddNullable", "CIm", Sql.LocalDateTimeAddNullable(nullableTimestamps[0], liftedIntegers[1], SqlDatePart.Month)),
+            new("LocalDateTimeDiff", "mcc", Sql.LocalDateTimeDiff(SqlDatePart.Month, timestamps[1], timestamps[2])),
+            new("LocalDateTimeDiffNullable", "mCC", Sql.LocalDateTimeDiffNullable(SqlDatePart.Month, nullableTimestamps[1], nullableTimestamps[2])),
+            new("LocalDateTimeSub", "ci", Sql.LocalDateTimeSub(timestamps[0], integers[1])),
+            new("LocalDateTimeSub", "cim", Sql.LocalDateTimeSub(timestamps[0], integers[1], SqlDatePart.Month)),
+            new("LocalDateTimeSubNullable", "CI", Sql.LocalDateTimeSubNullable(nullableTimestamps[0], liftedIntegers[1])),
+            new("LocalDateTimeSubNullable", "CIm", Sql.LocalDateTimeSubNullable(nullableTimestamps[0], liftedIntegers[1], SqlDatePart.Month)),
+            new("TimestampAdd", "ci", Sql.TimestampAdd(timestamps[0], integers[1])),
+            new("TimestampAdd", "cim", Sql.TimestampAdd(timestamps[0], integers[1], SqlDatePart.Month)),
+            new("TimestampAddNullable", "CI", Sql.TimestampAddNullable(nullableTimestamps[0], liftedIntegers[1])),
+            new("TimestampAddNullable", "CIm", Sql.TimestampAddNullable(nullableTimestamps[0], liftedIntegers[1], SqlDatePart.Month)),
+            new("TimestampDiff", "mcc", Sql.TimestampDiff(SqlDatePart.Month, timestamps[1], timestamps[2])),
+            new("TimestampDiffNullable", "mCC", Sql.TimestampDiffNullable(SqlDatePart.Month, nullableTimestamps[1], nullableTimestamps[2])),
+            new("TimestampSub", "ci", Sql.TimestampSub(timestamps[0], integers[1])),
+            new("TimestampSub", "cim", Sql.TimestampSub(timestamps[0], integers[1], SqlDatePart.Month)),
+            new("TimestampSubNullable", "CI", Sql.TimestampSubNullable(nullableTimestamps[0], liftedIntegers[1])),
+            new("TimestampSubNullable", "CIm", Sql.TimestampSubNullable(nullableTimestamps[0], liftedIntegers[1], SqlDatePart.Month)),
+            new("Trunc", "am", Sql.Trunc(dates[0], SqlDatePart.Month)),
+            new("Trunc", "cm", Sql.Trunc(timestamps[0], SqlDatePart.Month)),
+            new("TruncNullable", "Am", Sql.TruncNullable(nullableDates[0], SqlDatePart.Month)),
+            new("TruncNullable", "Cm", Sql.TruncNullable(nullableTimestamps[0], SqlDatePart.Month)),
             new("BinToUuid", "b", Sql.BinToUuid(binaries[0])),
             new("BinToUuidNullable", "B", Sql.BinToUuidNullable(nullableBinaries[0])),
             new("Century", "a", Sql.Century(dates[0])),
@@ -384,9 +436,11 @@ internal static class ScalarFunctionCases
             new("Translate", "sss", Sql.Translate(texts[0], texts[1], texts[2])),
         ];
         var calls = shapes.SelectMany(shape => Enumerable.Range(0, 1 << shape.Arguments.Length)
+            .Where(mask => !shape.Arguments.Where((kind, index) => (kind is 'h' or 'm') && (mask & (1 << index)) != 0).Any())
             .Select(mask => (Shape: shape, Mask: mask)));
         foreach (var batch in calls.Chunk(80))
             CheckOverloads(basis, profiles, batch, indices);
+        VerifyTemporalUnits(basis, profiles);
         VerifyTextDescriptorMismatch(basis, profiles);
     }
 
@@ -405,9 +459,9 @@ internal static class ScalarFunctionCases
         }
         var methods = calls.Select((call, index) =>
         {
-            var parameters = call.Shape.Arguments.Select((kind, i) => Keyword(kind) + " p" + i)
+            var parameters = call.Shape.Arguments.Select((kind, i) => kind is 'h' or 'm' ? null : Keyword(kind) + " p" + i).OfType<string>()
                 .Concat(["System.Data.Common.DbConnection db", "ProviderServices services", "int limit"]);
-            var arguments = call.Shape.Arguments.Select((_, i) => (call.Mask & (1 << i)) != 0 ? $"p{i}" :
+            var arguments = call.Shape.Arguments.Select((kind, i) => kind == 'h' ? "SqlDatePart.Hour" : kind == 'm' ? "SqlDatePart.Month" : (call.Mask & (1 << i)) != 0 ? $"p{i}" :
                 call.Shape.Arguments[i] == 'B' ? $"Sql.Value<byte[]?>(p{i})" : call.Shape.Arguments[i] == 'S' ? $"Sql.Value<string?>(p{i})" : $"Sql.Value(p{i})");
             string result = call.Shape.Field switch
             {
@@ -480,7 +534,8 @@ internal static class ScalarFunctionCases
             }
             if (site.Plan is { } accepted)
             {
-                if (!CompiledSiteEmitter.TryEmit(compilation, accepted, out var replacement, out var reason)) throw new Exception(reason);
+                if (!CompiledSiteEmitter.TryEmit(compilation, accepted, out var replacement, out var reason))
+                    throw new Exception($"Cannot emit {call.Shape.Name}/{call.Mask}: {reason}");
                 replacements.Add(replacement);
             }
             else if (site.Diagnostic?.Code != "ORMPC009" &&
@@ -488,6 +543,31 @@ internal static class ScalarFunctionCases
                 throw new Exception($"Unexpected scalar miss for {call.Shape.Name}: {site.Diagnostic?.Message}");
         }
         RewriteVerifier.Apply(compilation, replacements);
+    }
+
+    private static void VerifyTemporalUnits(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        var source = SourceText.From("""
+            using System;
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            class Cases {
+                DateOnly? Dynamic(OrmSession s, DateOnly d, SqlDatePart u) =>
+                    Sql.Select(Sql.DateAdd(d, 1, u)).Single(s);
+                int Impossible(OrmSession s, DateOnly d) =>
+                    Sql.Select(Sql.Extract(d, SqlDatePart.Hour)).Single(s);
+                int Unknown(OrmSession s, DateOnly d) =>
+                    Sql.Select(Sql.Extract(d, (SqlDatePart)500)).Single(s);
+            }
+            """, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(source, path: "StructuralDatePart.cs");
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
+            Convert.ToHexStringLower(source.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles,
+            catalog.Bindings, catalog.Matches, default);
+        if (sites.Any(s => s.Plan is not null) ||
+            !sites.Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008"]))
+            throw new Exception("A dynamic date part or invalid constant unit lost its diagnostic.");
     }
 
     private static void VerifyTextDescriptorMismatch(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)

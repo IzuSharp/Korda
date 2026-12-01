@@ -28,6 +28,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Replay { get; private set; } = "";
 
     internal static bool Supports(ScalarExpressionPlan node) => (ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+        TemporalFieldRecipes.Function(node.Binding).HasValue ||
         ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -164,7 +165,13 @@ internal sealed class ScalarExpressionEmitter
         {
             var parameter = method.Parameters[i];
             string name = "@" + parameter.Name;
-            if (ScalarValueType.Find(parameter.Type) is { } scalar)
+            if (node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.DatePart is { } part &&
+                TemporalFieldRecipes.Function(node.Binding).HasValue)
+            {
+                parameters.Add(Orm + "SqlDatePart " + name);
+                replayOperands.Add("(" + Orm + "SqlDatePart)" + ((int)part).ToString(CultureInfo.InvariantCulture));
+            }
+            else if (ScalarValueType.Find(parameter.Type) is { } scalar)
             {
                 string keyword = scalar.SourceKeyword(parameter.Type);
                 parameters.Add(keyword + " " + name);

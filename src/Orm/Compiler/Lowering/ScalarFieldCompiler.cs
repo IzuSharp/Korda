@@ -57,6 +57,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (TemporalFieldRecipes.Function(expression.Binding) is { } temporal)
+            return new(type, TemporalNode(expression, temporal, type.Descriptor), ParameterValues.Empty);
         if (ArithmeticRecipe.Kind(expression.Binding) is { } kind)
             return new(type, Arithmetic(expression, kind, type.Descriptor), ParameterValues.Empty);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function))
@@ -195,6 +197,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {
+        if (TemporalFieldRecipes.Function(expression.Binding) is { } temporal) return TemporalNode(expression, temporal, int32);
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, int32);
         if (expression.ConstantValue is int value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Int32), int32);
         if (expression.CaptureOrdinal is { } capture) return Captured(capture, int32);
