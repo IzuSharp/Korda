@@ -527,6 +527,31 @@ internal static class CompiledRows
     }
 #endif
 
+    internal static bool SequenceCycle(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.Sequence<int>(Sql.Name("orm_sequence")).Cycle)).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static long? SequenceNext(OrmSession session) =>
+        Sql.Select(Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).NextVal()).First(session);
+
+    internal static long? SequenceCurrent(OrmSession session) =>
+        Sql.Select(Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).CurrVal()).First(session);
+
+    internal static long? SequenceFieldCount(OrmSession session) =>
+        Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).NextVals(Sql.One()).FirstOrDefault(session);
+
+    internal static long? SequenceRawCount(Func<int> count, Func<OrmSession> session) =>
+        Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).NextVals(count()).FirstOrDefault(session());
+#endif
+
+    private enum SequenceLabel : short { Late = 23, Early = -4 }
+
+    internal static short EnumLabel(OrmSession session) => Sql.Select(Sql.Literal(
+        (short)Sql.EnumType(new[] { SequenceLabel.Late, SequenceLabel.Early, SequenceLabel.Late }, 2)!.Value)).First(session);
+
+    internal static bool EnumMissing(OrmSession session) => Sql.Select(Sql.Literal(
+        Sql.EnumType<SequenceLabel>([SequenceLabel.Late], -1).HasValue)).First(session);
+
     internal static int ArrayAppendOperand(OrmSession session) =>
         Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())
             .WithArrayAppendAppend(Sql.Literal(17)).GetArrayAppendAppend().AsField(SqlTypes.Int32)).First(session);

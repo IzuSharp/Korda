@@ -577,6 +577,56 @@ internal static class RowComparisonConsumer
             }
             catch (KordaOrmException error) when (!postgresComposite && error.Code == "KORM-DIALECT-001" && error.Operation == "composite.member") { }
 #endif
+            bool cycle = original ? OriginalRows.SequenceCycle(session) : CompiledRows.SequenceCycle(session);
+            if (cycle) throw new Exception("The unconfigured sequence unexpectedly cycles.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            bool canSequence = postgresComposite || db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase);
+            if (canSequence)
+            {
+                using var createSequence = db.CreateCommand();
+                createSequence.CommandText = "CREATE TEMPORARY SEQUENCE orm_sequence START WITH 101";
+                createSequence.ExecuteNonQuery();
+            }
+            long? Next() => original ? OriginalRows.SequenceNext(session) : CompiledRows.SequenceNext(session);
+            long? Current() => original ? OriginalRows.SequenceCurrent(session) : CompiledRows.SequenceCurrent(session);
+            long? FixedCount() => original ? OriginalRows.SequenceFieldCount(session) : CompiledRows.SequenceFieldCount(session);
+            long? RawCount(Func<int> count, Func<OrmSession> open) => original ?
+                OriginalRows.SequenceRawCount(count, open) : CompiledRows.SequenceRawCount(count, open);
+            if (canSequence)
+            {
+                if (Next() != 101 || Current() != 101 || FixedCount() != 102)
+                    throw new Exception("A declared sequence lost its volatile read or increment.");
+                long firstMark = Table.Define(Sql.Name("before")).Id.Value;
+                _ = Sql.Sequence<int>(Sql.Name("orm_sequence")).NextVals(0);
+                long ordinaryRelations = Table.Define(Sql.Name("after")).Id.Value - firstMark - 1;
+                var sequenceTrace = new List<string>();
+                long beforeSize = 0, beforeSession = 0;
+                int Count() { sequenceTrace.Add("count"); beforeSize = Table.Define(Sql.Name("size")).Id.Value; return 2; }
+                OrmSession AtSession() { sequenceTrace.Add("session"); beforeSession = Table.Define(Sql.Name("session")).Id.Value; return session; }
+                if (RawCount(Count, AtSession) != 103 || Current() != 104 || !sequenceTrace.SequenceEqual(["count", "session"]) ||
+                    beforeSession - beforeSize - 1 != ordinaryRelations)
+                    throw new Exception("The raw sequence size, generated relation identities or volatile result changed.");
+                if (RawCount(() => 0, () => session) is not null || Current() != 104)
+                    throw new Exception("An empty sequence request advanced the underlying sequence.");
+                sequenceTrace.Clear();
+                try { RawCount(() => throw new FormatException("sequence count"), AtSession); throw new Exception("A failing size succeeded."); }
+                catch (FormatException error) when (error.Message == "sequence count" && sequenceTrace.Count == 0) { }
+                using var dropSequence = db.CreateCommand();
+                dropSequence.CommandText = "DROP SEQUENCE orm_sequence";
+                dropSequence.ExecuteNonQuery();
+            }
+            else
+            {
+                foreach (Func<long?> read in new Func<long?>[]{ Next, Current, FixedCount, () => RawCount(() => 1, () => session) })
+                {
+                    try { read(); throw new Exception("An unsupported sequence unexpectedly returned a row."); }
+                    catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "sequence.value") { }
+                }
+            }
+#endif
+            short label = original ? OriginalRows.EnumLabel(session) : CompiledRows.EnumLabel(session);
+            bool missing = original ? OriginalRows.EnumMissing(session) : CompiledRows.EnumMissing(session);
+            if (label != -4 || missing) throw new Exception("The declared enum label lost one-based order or NULL.");
             int arrayAppendOperand = original ? OriginalRows.ArrayAppendOperand(session) : CompiledRows.ArrayAppendOperand(session);
             int arrayElements = original ? OriginalRows.ArrayElementCount(session) : CompiledRows.ArrayElementCount(session);
             if (arrayAppendOperand != 17 || arrayElements != 2) throw new Exception("Array inspection changed the typed value or field count.");

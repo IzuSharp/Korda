@@ -28,6 +28,8 @@ internal sealed partial class StructuralSqlOperand
         Field<JsonbText> f => Select(f, second),
         Field<JsonbText?> f => Select(f, second),
         Field<long> f => Select(f, second),
+        Field<System.Numerics.BigInteger> f => Select(f, second),
+        Field<System.Numerics.BigInteger?> f => Select(f, second),
         Field<bool> f => Select(f, second),
         Field<bool?> f => Select(f, second),
         Field<string> f => Select(f, second),

@@ -120,6 +120,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadEnumIndex(input, out var enumValue)) return enumValue;
+        if (TryReadSequence(input, out var sequenceValue)) return sequenceValue;
         if (TryReadComposite(input, out var composite)) return composite;
         if (TryReadDecfloat(input, out var decfloatValue)) return decfloatValue;
         if (TryReadXml(input, out var xml)) return xml;

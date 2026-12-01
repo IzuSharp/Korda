@@ -35,6 +35,12 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    enum_indices = [site for site in sites if "enum.index" in site["bindingIds"]]
+    assert len(enum_indices) == 2 and all(len(site["templates"]) == 1 for site in enum_indices)
+    sites = [site for site in sites if site not in enum_indices]
+    sequences = [site for site in sites if "sequence.declaration" in site["bindingIds"]]
+    assert len(sequences) == 1 and len(sequences[0]["templates"]) == 1
+    sites = [site for site in sites if site not in sequences]
     decimal_float = [site for site in sites if "value.decfloat" in site["bindingIds"]]
     assert len(decimal_float) == 4 and all(len(site["templates"]) == 1 for site in decimal_float)
     qualifier_ids = {"model.n04.udtpathfield.read-getqualifier", "model.n04.udtpathtablefield.read-getqualifier"}
