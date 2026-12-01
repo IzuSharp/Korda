@@ -12,7 +12,9 @@ import xml.etree.ElementTree as XML
 
 import failed_host
 import generated_input
+import schema_projection
 import reference_inputs
+import runtime_closure
 import source_edits
 import transitive
 
@@ -141,6 +143,8 @@ def verify(root):
         assert any({"select.projection", "atom.a02.value", "atom.a02.one", "arithmetic.add", "execution.single"}
                    <= set(site["bindingIds"]) for site in compiled)
         assert any({"scalar.replace", "scalar.lower", "execution.first"} <= set(site["bindingIds"]) for site in compiled)
+        conditional, = (site for site in compiled if {"atom.a02.zero", "atom.a02.two"} <= set(site["bindingIds"]))
+        assert {t["variantIndex"] for t in conditional["templates"]} == {0, 1}
         assert any(site["classification"].startswith("Runtime") for site in manifest["sites"])
         return folder, {intermediate / item["ownedRelativePath"] for item in manifest["generatedFiles"]}
     sdk("build")
@@ -153,9 +157,11 @@ def verify(root):
     def check_pdb(algorithm="sha256"):
         run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
     check_pdb()
+    schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     generated_input.verify(root, env)
     failed_host.verify(root, env)
+    runtime_closure.provider_only(root, ORM, env)
     build_folder, build_files = generation()
     assert len(build_files) == 7 and all(path.is_file() for path in build_files)
     from overlapping_builds import verify as verify_overlapping_builds
@@ -176,11 +182,7 @@ def verify(root):
                 check_pdb()
             stamp = json.loads((intermediate / "KordaOrmCompileState.cache").read_bytes())
             assert stamp["mode"] == mode
-            deps = json.loads((app / "bin/Release/net11.0/linux-x64/Consumer.deps.json").read_bytes())
-            forbidden = ("Korda.Orm.Compiler", "Microsoft.CodeAnalysis", "Korda.Orm.Precompile.Build", "Korda.Orm.Generators")
-            for target in deps["targets"].values():
-                for library in target.values():
-                    assert all(not Path(path).name.startswith(forbidden) for path in library.get("runtime", {}))
+            runtime_closure.check(native.parent.parent, "Consumer")
             if folder is None:
                 # The SDK's publish resolves additional runtime implementations. Compare like
                 # publish inputs across mode switches, and also retain the plain build's outputs.
@@ -212,6 +214,18 @@ def verify(root):
     # compile in Require and use its retained generation on the last publish.
     require_folder, _ = modes("Require", "-p:DefineConstants=EXPLICIT_RUNTIME_DTO")
     assert require_folder != auto_folder
+    # Each SQLite arm fits by itself. The budget applies to the sum across both templates.
+    arm_bytes = len('SELECT 2 AS "Value1"'.encode("utf-8"))
+    for budget in ("-p:KordaOrmMaxVariants=1", f"-p:KordaOrmMaxSqlBytes={arm_bytes}"):
+        sdk("build", "--no-restore", budget, "-p:KordaOrmPrecompileMode=Auto")
+        pointer = json.loads((store / "current.json").read_bytes())
+        budget_result = json.loads((store / "generations" / pointer["inputHash"] / "manifest.json").read_bytes())
+        conditional, = (site for site in budget_result["sites"] if {"atom.a02.zero", "atom.a02.two"} <= set(site["bindingIds"]))
+        assert conditional["classification"] == "RuntimeOptimizationMiss" and conditional["missReasons"] == ["ORMPC010"]
+        if "MaxSqlBytes" in budget:
+            assert f"{2 * arm_bytes} UTF-8 bytes" in conditional["diagnostics"][0]["message"]
+        sdk("build", "--no-restore", budget, "-p:KordaOrmPrecompileMode=Require", "-p:DefineConstants=EXPLICIT_RUNTIME_DTO",
+            failure="ORMPC010")
     # Compare actual Csc diagnostic coordinates as well as the configured alternative PDB hash.
     locations = []
     for mode in ("Off", "Auto"):

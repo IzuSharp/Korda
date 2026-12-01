@@ -123,6 +123,11 @@ internal static class Program
             long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
             if (replaced != "yx" || slots != (compiled ? 0 : 3) || string.Join(',', Events) != "replacement,search,text,profile")
                 throw new Exception("Raw text captures in the installed package changed parameter order or route.");
+            Events.Clear();
+            int conditional = Sql.Select(Read(limit == 32766, "selector") ? Sql.Two() : Sql.Zero())
+                .First(OrmSession.Borrow(connection, SqliteProfile.Create(Read(limit, "profile")), services));
+            if (conditional != (limit == 32766 ? 2 : 0) || string.Join(',', Events) != "selector,profile")
+                throw new Exception("The conditional projection selected the wrong template or evaluated the selector twice.");
             var canceled = new CancellationToken(canceled: true);
             Events.Clear();
             try { _ = Filtered(connection, services, limit, 4, canceled); throw new Exception("Canceled call returned a task."); }

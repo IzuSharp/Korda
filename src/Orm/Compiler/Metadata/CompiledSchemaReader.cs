@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Precompile.Protocol;
+using Korda.Orm.Generation.Model;
 using Korda.Orm.Schema;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -7,7 +8,7 @@ using Microsoft.CodeAnalysis.CSharp;
 namespace Korda.Orm.Compiler.Metadata;
 
 internal sealed record CompiledSchemaModel(AnalyzedSchema Evidence, SchemaSnapshot Snapshot,
-    ImmutableDictionary<ISymbol, SchemaId> Members);
+    ImmutableDictionary<ISymbol, SchemaId> Members, ImmutableDictionary<SchemaId, SchemaTablePlan> Tables);
 
 internal static class CompiledSchemaReader
 {
@@ -78,9 +79,9 @@ internal static class CompiledSchemaReader
                     if (!originals.Remove(group.Key, out var source)) throw Invalid("Unowned physical schema declaration.");
                     origin = source.Original.File.LogicalPath;
                 }
-                var (symbols, fingerprint) = SchemaSymbolResolver.Resolve(compilation, owner, contracts!, schema);
+                var (symbols, fingerprint, tables) = SchemaSymbolResolver.Resolve(compilation, owner, contracts!, schema);
                 models.Add(new(new(owner.Identity.GetDisplayName(), referenceHash, group.Key,
-                    group.First().CanonicalHash, fingerprint, origin), schema, symbols));
+                    group.First().CanonicalHash, fingerprint, origin), schema, symbols, tables));
             }
         }
     }

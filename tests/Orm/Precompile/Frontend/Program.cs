@@ -155,8 +155,9 @@ if (suite is "all" or "semantics")
     FilteredScalarCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarExpressionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarValueCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    ConditionalProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
-    SchemaCases.Run(compilation.RemoveAllSyntaxTrees());
+    SchemaCases.Run(compilation.RemoveAllSyntaxTrees(), profiles);
     Check(ClrIdentityBuilder.FromSymbol(first.Type!, compilation) == ClrTypeIdentity.FromRuntime(typeof(int)), "Portable Int32 identity differs.");
 }
 

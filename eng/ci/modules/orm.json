@@ -361,6 +361,7 @@
   "orm-precompile-build-schema-tests": {
     "tests": ["tests/Orm/Precompile/Build/SchemaIntegration/"],
     "shared_tests": ["tests/Orm/Schema/Archive.korda-schema.json"],
+    "depends": ["orm-schema-tool-cli"],
     "checks": ["orm.precompile.build.schema-staging"]
   },
   "orm-precompile-build-incremental-tests": {

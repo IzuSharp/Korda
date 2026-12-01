@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Precompile.Protocol;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -20,7 +21,8 @@ internal static class FluentFrontend
     internal static ImmutableArray<FrontendSite> Analyze(CSharpCompilation compilation, SyntaxTree tree,
         string logicalPath, string sourceChecksum, SqlPrecompilePolicy policy, ImmutableArray<ProfileCandidate> profiles,
         IEnumerable<MethodBinding> bindings, Func<IMethodSymbol, MethodBinding, bool> signatureMatches, CancellationToken token,
-        ImmutableArray<string>? defaultProfiles = null, ImmutableArray<Diagnostic> missingInputs = default)
+        ImmutableArray<string>? defaultProfiles = null, ImmutableArray<Diagnostic> missingInputs = default,
+        ImmutableArray<CompiledSchemaModel> schemas = default, int maxVariants = 32)
     {
         var model = compilation.GetSemanticModel(tree);
         var matcher = new KnownMethodMatcher(bindings, signatureMatches);
@@ -50,7 +52,7 @@ internal static class FluentFrontend
                 result.Add(Reject(site, terminal, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan));
             }
             else
-                result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token, missingInputs));
+                result.Add(AnalyzeSite(model, terminal, site, scope.Profiles, matcher, token, missingInputs, schemas, maxVariants));
             if (result[^1].Plan?.ExplicitScalar is { } binding)
             {
                 owned.Add(binding.Bind.Syntax);
@@ -87,7 +89,8 @@ internal static class FluentFrontend
             d.Id is "CS0103" or "CS0246" or "CS0234" or "CS0117" or "CS1061")];
 
     private static FrontendSite AnalyzeSite(SemanticModel model, IInvocationOperation terminal, QuerySite site,
-        ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token, ImmutableArray<Diagnostic> missingInputs)
+        ImmutableArray<ProfileCandidate> profiles, KnownMethodMatcher matcher, CancellationToken token, ImmutableArray<Diagnostic> missingInputs,
+        ImmutableArray<CompiledSchemaModel> schemas, int maxVariants)
     {
         var (endpoint, error) = matcher.Match(terminal.TargetMethod);
         if (error is not null) return Reject(site, terminal, error, "The terminal needs one exact catalogue binding.");
@@ -120,9 +123,19 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
+        if (projection!.OperationId == "select.from")
+        {
+            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            var schema = SchemaProjectionCompiler.Prove(select, projection, matcher, schemas, out var reason);
+            if (schema is null) return Reject(site, select, reason, "The FROM and projected column require one verified generated schema relation.");
+            return Lower(rejected => SchemaProjectionCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, schema,
+                profiles, rejected, token), select);
+        }
         IOperation expressionRoot;
         if (projection!.OperationId == "select.where") expressionRoot = select;
-        else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: IInvocationOperation field }])
+        else if (projection.OperationId == "select.projection" && select.Arguments is [{ Value: var field }] && field is IInvocationOperation or IConditionalOperation)
             expressionRoot = field;
         else return Reject(site, select, "ORMPC012", "This projection has no proved scalar lowering.");
 
@@ -130,6 +143,29 @@ internal static class FluentFrontend
             return Reject(site, terminal, "ORMPC012", "This terminal has no proved scalar result recipe.");
         if (projection.ReplayRecipeId is null)
             return Reject(site, select, "ORMPC012", "The catalogue is missing a projection replay recipe.");
+
+        if (expressionRoot is IConditionalOperation choice)
+        {
+            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            if (site.QueryLocal != null || choice.IsRef || choice.WhenFalse is null || scalarTerminal.RowType.SpecialType != SpecialType.System_Int32)
+                return Reject(site, choice, "ORMPC012", "The conditional projection needs a direct Int32 scalar terminal.");
+            var proof = new ScalarExpressionPlanner(model, site, matcher, token);
+            var yes = proof.Build(choice.WhenTrue);
+            if (yes is null) return Reject(site, proof.Problem!.Origin, proof.Problem.Code, proof.Problem.Reason);
+            var no = proof.Build(choice.WhenFalse);
+            if (no is null) return Reject(site, proof.Problem!.Origin, proof.Problem.Code, proof.Problem.Reason);
+            if (!NamedConstant(yes) || !NamedConstant(no))
+                return Reject(site, choice, "ORMPC012", "Both structural arms need a frozen constant replay recipe.");
+            if (maxVariants < 2)
+                return Reject(site, choice, "ORMPC010", $"The conditional requires two variants, exceeding KordaOrmMaxVariants={maxVariants}.");
+            return Lower(rejected => TemplateCompiler.CompileConditional(model, site, terminal, endpoint, scalarTerminal.RowType,
+                choice, yes, no, projection, matcher, profiles, rejected, token));
+        }
+
+        static bool NamedConstant(ScalarExpressionPlan arm) =>
+            arm.Binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && arm.Invocation.Arguments.IsEmpty;
 
         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
         ScalarExpressionPlan? expression = null;
@@ -151,10 +187,15 @@ internal static class FluentFrontend
         return Lower(rejected => TemplateCompiler.CompileScalar(model, site, terminal, endpoint, scalarTerminal.RowType,
             expression!, projection, planner, profiles, rejected, token));
 
-        FrontendSite Lower(Func<ImmutableArray<RejectedProfile>.Builder, CompiledSitePlan> compile)
+        FrontendSite Lower(Func<ImmutableArray<RejectedProfile>.Builder, CompiledSitePlan?> compile, IOperation? source = null)
         {
             var rejected = ImmutableArray.CreateBuilder<RejectedProfile>();
-            try { return new(site, compile(rejected), null) { RejectedProfiles = rejected.ToImmutable() }; }
+            try
+            {
+                var plan = compile(rejected);
+                return plan is null ? Reject(site, source ?? terminal, "ORMPC012", "This declaration requires a static descriptor outside the supported carriers.") :
+                    new FrontendSite(site, plan, null) { RejectedProfiles = rejected.ToImmutable() };
+            }
             catch (ProfileLoweringException invalid)
             {
                 return Reject(site, terminal, invalid.Code, invalid.Message) with { RejectedProfiles = rejected.ToImmutable() };

@@ -344,6 +344,50 @@ internal static partial class Program
         Sql.Select(Sql.Replace(replacement: Read<string>(null!, "null"), search: Read("a", "search"), text: ThrowingText()))
             .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
 
+    private static T ConditionalInput<T>(T value, string tag, bool fail)
+    {
+        Events.Add(tag);
+        if (fail) throw new FormatException(tag);
+        return value;
+    }
+
+    private static int ConditionalField(SqliteConnection db, SqliteServices services, int limit, bool flag, bool fail) =>
+        QueryExecutionExtensions.First(session: OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services),
+            query: Sql.Select(ConditionalInput(flag, "selector", fail) ? Sql.One() : Sql.Two()));
+
+    private static int ConditionalValue(SqliteConnection db, SqliteServices services, int limit, bool flag, bool failFirst, bool failSecond) =>
+        Sql.Select(Sql.Value(Read(flag, "selector") ? ConditionalInput(17, "first", failFirst) : ConditionalInput(29, "second", failSecond)))
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+
+    private static void CheckConditional(SqliteConnection db, SqliteServices services, int limit, bool original)
+    {
+        int Field(bool choose, bool fail) => original ? OriginalConditionalField(db, services, limit, choose, fail) :
+            ConditionalField(db, services, limit, choose, fail);
+        int Value(bool choose, bool first, bool second) => original ? OriginalConditionalValue(db, services, limit, choose, first, second) :
+            ConditionalValue(db, services, limit, choose, first, second);
+        foreach (bool choose in new[] { true, false })
+        {
+            Events.Clear();
+            if (Field(choose, false) != (choose ? 1 : 2) || string.Join(",", Events) != "profile,selector")
+                throw new Exception("A structural selector, terminal input or variant changed.");
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            int value = Value(choose, !choose, choose);
+            long slots = Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1;
+            if (value != (choose ? 17 : 29) || slots != (!original && limit == 32766 ? 0 : 1) ||
+                string.Join(",", Events) != (choose ? "selector,first,profile" : "selector,second,profile"))
+                throw new Exception("A conditional capture evaluated an unselected arm or used the wrong route.");
+        }
+        Events.Clear();
+        try { Value(false, false, true); throw new Exception("Expected selected value failure."); }
+        catch (FormatException e) when (e.Message == "second") { }
+        if (string.Join(",", Events) != "selector,second") throw new Exception("The terminal moved before a throwing selected value.");
+        Events.Clear();
+        try { Field(true, true); throw new Exception("Expected selector failure."); }
+        catch (FormatException e) when (e.Message == "selector") { }
+        if (string.Join(",", Events) != "profile,selector") throw new Exception("A throwing structural selector moved past the session.");
+    }
+
     private static void CheckRawText(SqliteConnection db, SqliteServices services, int limit, bool original)
     {
         string Replace(string text, string search) => original ? OriginalRawReplace(db, services, limit, text, search) :
@@ -473,6 +517,8 @@ internal static partial class Program
             CheckTextFunctions(connection, services, limit);
             CheckRawText(connection, services, limit, original: true);
             CheckRawText(connection, services, limit, original: false);
+            CheckConditional(connection, services, limit, original: true);
+            CheckConditional(connection, services, limit, original: false);
             CheckStructuralLiterals(connection, services, limit);
             CheckExpressions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);

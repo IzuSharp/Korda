@@ -3,6 +3,9 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Model;
 
+internal sealed record ConditionalProjection(IConditionalOperation Source, ScalarExpressionPlan WhenTrue,
+    ScalarExpressionPlan WhenFalse, int SelectorStep);
+
 internal sealed record RawOperandCapture(int ParameterOrdinal, int CaptureOrdinal);
 
 // Operands follow parameter order. The evaluation groups retain source order independently.
