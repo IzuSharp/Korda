@@ -12,6 +12,7 @@ internal static class BuiltInMapping<T>
                  typeof(T) == typeof(ushort) || typeof(T) == typeof(ushort?) ||
                  typeof(T) == typeof(uint) || typeof(T) == typeof(uint?) ||
                  typeof(T) == typeof(System.Numerics.BigInteger) || typeof(T) == typeof(System.Numerics.BigInteger?) ||
+                 typeof(T) == typeof(System.Net.IPNetwork) || typeof(T) == typeof(System.Net.IPNetwork?) ||
                  typeof(T) == typeof(SqlTupleId) || typeof(T) == typeof(SqlTupleId?) ||
                  typeof(T) == typeof(SqlOffsetTime) || typeof(T) == typeof(SqlOffsetTime?) ||
                  typeof(T) == typeof(bool) || typeof(T) == typeof(bool?) ||

@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "8fcd5ed5cd24f48f91315925781893c75cccbb5336c16d31ef7774dbb0c62ad7";
+    internal const string Hash = "5b1b29ec1935b5582c1a81ffb616da1723536903bf8466568a48088ac285fe2f";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5157,6 +5157,8 @@ internal static class ExpansionCatalog
             ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("pg-type.cidr", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
+        new("pg-type.cidr", "pg_catalog.cidr", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.cidr.exact.v1"], CommandTransportRequirement.Any),
         new("pg-type.citext", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
         new("pg-type.declaration", "pg-type.declaration", SqlCapabilityState.Native,
@@ -5173,6 +5175,10 @@ internal static class ExpansionCatalog
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
         new("pg-type.range", "default", SqlCapabilityState.Unimplemented,
             ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
+        new("pg-type.range", "pg_catalog.int4range", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["pg.int4range"], CommandTransportRequirement.Any),
+        new("pg-type.range", "pg_catalog.int8range", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["pg.int8range"], CommandTransportRequirement.Any),
         new("pg-type.range-contains", "default", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("postgresql.declared-oid", "default", SqlCapabilityState.Native,
