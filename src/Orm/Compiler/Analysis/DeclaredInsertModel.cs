@@ -21,6 +21,7 @@ internal static partial class NameInspectionLiteral
         {
             result = method.ContainingType.Name switch
             {
+                nameof(MutationSort) => Sort(args[0]),
                 nameof(MutationField) => MutationField.From(ClosedField(args[0], matcher, bindings)),
                 nameof(MutationAssignment) => MutationAssignment.From(Known<Assignment>(args[0])),
                 nameof(MutationRow) => MutationRow.From(Fields(args[0])),
@@ -96,6 +97,13 @@ internal static partial class NameInspectionLiteral
                     nameof(InsertSourceOptions.AsInsert) => options.AsInsert(),
                     _ => throw new UnprovenOperand()
                 },
+                MutationSort sort => name switch
+                {
+                    "get_Direction" => sort.Direction,
+                    "get_Nulls" => sort.Nulls,
+                    "get_Field" => sort.Field,
+                    _ => throw new UnprovenOperand()
+                },
                 MutationRow row when name == "get_Fields" => row.Fields,
                 MutationField field when name == "get_Type" => field.Type,
                 MutationField field when name == "get_ColumnName" => field.ColumnName,
@@ -115,6 +123,23 @@ internal static partial class NameInspectionLiteral
         bindings.Add(binding);
         return result ?? MissingMetadataMember.Value;
 
+        MutationSort Sort(IOperation term)
+        {
+            if (term is not IInvocationOperation key || matcher.Match(key.TargetMethod).Binding is not { OperationId: "order.key" } sortBinding)
+                throw new UnprovenOperand();
+            var parts = key.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
+            var direction = key.TargetMethod.Name switch
+            {
+                nameof(FieldOperations.Asc) => SortDirection.Ascending,
+                nameof(FieldOperations.Desc) => SortDirection.Descending,
+                nameof(SortFieldModel.SortDefault) => SortDirection.Default,
+                _ => throw new UnprovenOperand()
+            };
+            var nulls = parts.Length == 1 ? NullOrder.Unspecified : parts[1].ConstantValue is { HasValue: true, Value: int n } ? (NullOrder)n : throw new UnprovenOperand();
+            var result = MutationSort.From(FieldOperations.Order(ClosedField(parts[0], matcher, bindings), direction, nulls));
+            bindings.Add(sortBinding);
+            return result;
+        }
         T Known<T>(IOperation v) where T : class => Declaration(v, matcher, bindings) as T ?? throw new UnprovenOperand();
         IEnumerable<T> Items<T>() where T : class => ModelItems<T>(args[0], matcher, bindings);
         IField[] Fields(IOperation v) => [.. Elements(v, "Korda.Orm.IField").Select(f => ClosedField(f, matcher, bindings))];

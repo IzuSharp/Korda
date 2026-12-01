@@ -7,6 +7,41 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
+    private static IField MutationOperandField(IInvocationOperation call, MethodBinding binding, KnownMethodMatcher matcher,
+        ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
+        IField result;
+        if (call.Instance is { } receiver && Declaration(receiver, matcher, bindings) is MutationField model)
+        {
+            var descriptor = ClosedDescriptor(args[0], matcher, bindings);
+            result = descriptor.ClrType == typeof(int) ? model.AsField(SqlTypes.Define(descriptor, SqlTypes.Int32)) :
+                descriptor.ClrType == typeof(int?) ? model.AsField(SqlTypes.Define(descriptor, SqlTypes.NullableInt32)) :
+                descriptor.ClrType == typeof(long) ? model.AsField(SqlTypes.Define(descriptor, SqlTypes.Int64)) :
+                descriptor.ClrType == typeof(string) ? model.AsField(SqlTypes.Define(descriptor, SqlTypes.Text)) :
+                descriptor.ClrType == typeof(bool) ? model.AsField(SqlTypes.Define(descriptor, SqlTypes.Boolean)) : throw new UnprovenOperand();
+        }
+        else
+        {
+            var field = ClosedField(args[0], matcher, bindings);
+            result = field switch
+            {
+                Field<int> f => Excluded(f), Field<int?> f => Excluded(f), Field<long> f => Excluded(f),
+                Field<bool> f => Excluded(f), Field<string> f => Excluded(f), _ => throw new UnprovenOperand()
+            };
+        }
+        bindings.Add(binding);
+        return result;
+
+        Field<T> Excluded<T>(Field<T> field) => call.TargetMethod.Name switch
+        {
+            nameof(Sql.Excluded) => Sql.Excluded(field),
+            nameof(MutationModel.GetExcludedField) => field.GetExcludedField(),
+            nameof(MutationModel.WithExcludedField) when ClosedField(args[1], matcher, bindings) is Field<T> replacement => field.WithExcludedField(replacement),
+            _ => throw new UnprovenOperand()
+        };
+    }
+
     private static IField ClosedField(IOperation source, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
         if (source is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } reference)
@@ -17,11 +52,16 @@ internal static partial class NameInspectionLiteral
             return PhysicalColumn(column, matcher, bindings);
         if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding)
             throw new UnprovenOperand();
+        if (binding.ResultRuleId == "mutation.field-operand") return MutationOperandField(call, binding, matcher, bindings);
         if (binding.ResultRuleId is "field.alias" or "metadata.closed-field")
             return InspectField(call, binding, matcher, bindings) as IField ?? throw new UnprovenOperand();
         if (binding.OperationId != "atom.a02.literal") throw new UnprovenOperand();
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
-        if (args[0].ConstantValue is not { HasValue: true } constant) throw new UnprovenOperand();
+        var literal = args[0];
+        if (literal is IConversionOperation { OperatorMethod: null, Type: INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T,
+                TypeArguments: [var underlyingType] }, Operand: var value } && SymbolEqualityComparer.Default.Equals(value.Type, underlyingType))
+            literal = value;
+        if (literal.ConstantValue is not { HasValue: true } constant) throw new UnprovenOperand();
         var carrier = call.TargetMethod.ReturnType is INamedTypeSymbol { TypeArguments: [var fieldType] } ? fieldType : null;
         var nullable = carrier is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var underlying] }
             ? underlying.SpecialType : SpecialType.None;

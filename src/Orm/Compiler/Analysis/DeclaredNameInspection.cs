@@ -13,7 +13,7 @@ internal static partial class NameInspectionLiteral
             operand = conversion.Operand;
         if (operand is ILocalReferenceOperation local && local.Type is INamedTypeSymbol { ContainingNamespace.Name: "Orm" } carrier &&
             carrier.ContainingAssembly.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" &&
-            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(Asterisk))
+            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(Asterisk))
             return RetainedLocal(local, matcher, bindings);
         if (RecordResult(operand, matcher, bindings) is { } recordResult) return recordResult;
         if (operand is IInvocationOperation { TargetMethod.Name: nameof(Enumerable.Count), Arguments: [var source], SemanticModel: { } model } count &&
@@ -88,6 +88,10 @@ internal static partial class NameInspectionLiteral
             return DeclaredInsert(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "insert.closed-model")
             return InsertModel(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "mutation.field-operand" && call is not null)
+            return MutationOperandField(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "mutation.assignment-stage" && call is not null)
+            return AssignmentStage(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "ddl.constraint-model")
             return ConstraintModel(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "merge.action-model" && call is not null)

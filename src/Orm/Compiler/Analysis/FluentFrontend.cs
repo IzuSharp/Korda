@@ -121,7 +121,7 @@ internal static class FluentFrontend
             var mutation = terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
             if (mutation is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) mutation = upcast.Operand;
             if (mutation is IInvocationOperation builder && matcher.Match(builder.TargetMethod).Binding is { } recipe &&
-                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.typed-values" or "insert.closed-model" ||
+                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.typed-values" or "insert.closed-model" or "mutation.assignment-stage" ||
                     recipe is { ResultRuleId: "metadata.cte-mutation", OperationId: "keyed-merge.values" or "keyed-merge.select" }))
             {
                 var proof = NameInspectionLiteral.ReadClosedMutationCommand(builder, matcher, out var diagnostic);
