@@ -90,7 +90,18 @@ internal static class RowComparisonConsumer
             CheckConvertedPages(session, original, hit);
             CheckFrozenPages(session, original, hit);
             int? firstId = original ? OriginalRows.WindowFirst(session) : CompiledRows.WindowFirst(session);
-            int previousId = original ? OriginalRows.WindowLag(session) : CompiledRows.WindowLag(session);
+            int? previousId = original ? OriginalRows.WindowPrevious(session) : CompiledRows.WindowPrevious(session);
+            if (db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    _ = original ? OriginalRows.WindowLag(session) : CompiledRows.WindowLag(session);
+                    throw new Exception("MariaDB unexpectedly accepted a navigation default.");
+                }
+                catch (KordaOrmException e) when (e.Operation == "window.default") { }
+            }
+            else if ((original ? OriginalRows.WindowLag(session) : CompiledRows.WindowLag(session)) != 21)
+                throw new Exception("The preceding window value changed.");
             long rowNumber = original ? OriginalRows.WindowRank(session) : CompiledRows.WindowRank(session);
             if (firstId != 21 || previousId != 21 || rowNumber != 2)
                 throw new Exception($"Window frame, preceding value or named ordering changed: {firstId}, {previousId}, {rowNumber}.");

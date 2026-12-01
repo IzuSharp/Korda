@@ -37,6 +37,7 @@ internal static class ReaderCodec
         {
             "cast.int16.checked" => SqlTypes.Int16.Descriptor,
             "cast.int32.checked" => SqlTypes.Int32.Descriptor,
+            "mysql.window-rank.int64" when family == DatabaseFamily.MySql => SqlTypes.Int64.Descriptor,
             "mariadb.signed.int64" when family == DatabaseFamily.MariaDb => SqlTypes.Int64.Descriptor,
             _ when carrier == typeof(bool) => SqlTypes.Boolean.Descriptor,
             _ when carrier == typeof(Guid) => SqlTypes.Uuid.Descriptor,

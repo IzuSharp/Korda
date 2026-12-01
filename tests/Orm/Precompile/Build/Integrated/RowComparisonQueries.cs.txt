@@ -127,6 +127,14 @@ internal static class CompiledRows
             .OrderBy(data.Column("id", SqlTypes.Int32).Desc()).First(session);
     }
 
+    internal static int? WindowPrevious(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_row_bag_data"));
+        return Sql.Select(Sql.Lag(data.Column("id", SqlTypes.Int32), Sql.One())
+            .Over(Sql.Window().OrderBy(data.Column("id", SqlTypes.Int32).Asc()))).From(data)
+            .OrderBy(data.Column("id", SqlTypes.Int32).Desc()).First(session);
+    }
+
     internal static int WindowLag(OrmSession session)
     {
         var data = Table.Define(Sql.Name("orm_row_bag_data"));
