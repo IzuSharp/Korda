@@ -37,6 +37,17 @@ internal static class ScalarTests
         Reject("KORM-MAP-002", () => readMicros(reader,2));
     }
 
+    internal static async Task SignedBitResults(OrmSession session)
+    {
+        var signed = Sql.Select(Sql.BitXor(Sql.Value(int.MinValue), Sql.Value(7)).As("bits"));
+        if (await signed.SingleAsync(session) != (int.MinValue ^ 7) ||
+            await Sql.Select(Sql.BitOr(int.MinValue, int.MaxValue)).SingleAsync(session) != -1 ||
+            await Sql.Select(Sql.BitAnd(-1, int.MaxValue)).SingleAsync(session) != int.MaxValue ||
+            await Sql.Select(Sql.BitNot(int.MaxValue)).SingleAsync(session) != int.MinValue ||
+            await Sql.Select(Sql.BitXorNullable((int?)null, 7)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A signed bit result lost its Int32 value or SQL NULL.");
+    }
+
     internal static async Task VendorBinary(OrmSession session, DatabaseFamily family)
     {
         byte[] message = [0, 255];
