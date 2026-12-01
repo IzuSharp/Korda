@@ -9,6 +9,8 @@ import subprocess
 from zipfile import ZipFile
 from xml.etree import ElementTree as XML
 
+from profile_policy import template_sql, verify as verify_profile_policy
+
 
 PACKAGE = "Fixture.Readings"
 VERSION = "1.0.0"
@@ -62,6 +64,10 @@ def verify(root, config, product_feed, product_version, run):
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType><PublishAot>true</PublishAot>
 <RuntimeIdentifier>linux-x64</RuntimeIdentifier><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
 <ItemGroup><PackageReference Include="{PACKAGE}" Version="[{VERSION}]" /></ItemGroup>
+<ItemGroup Condition="'$(FixtureIncludeMySql)' == 'true'">
+  <KordaOrmProviderCatalog Include="$(NuGetPackageRoot)/korda.orm/{product_version}/{assets["MySql"][0]}"
+    KordaOrmProviderFamily="MySql" KordaOrmCohort="0.4.0" KordaOrmCatalogSha256="{assets["MySql"][1]}" />
+</ItemGroup>
 <Target Name="ObserveConsumerTools" BeforeTargets="CoreCompile">
   <WriteLinesToFile File="$(IntermediateOutputPath)analyzers.txt" Lines="@(Analyzer->'%(FullPath)')" Overwrite="true" />
 </Target>
@@ -88,6 +94,7 @@ def verify(root, config, product_feed, product_version, run):
         publish(project, mode, env, run)
     assert [Path(p).resolve() for p in observed_hosts.read_text().splitlines()] == [dotnet, dotnet]
     verify_host_selection(app, project, env, dotnet, observed_hosts, run)
+    verify_catalog_selection(project, intermediate, assets, env, run)
     verify_rejection(project, env, cache / "korda.orm" / product_version, store, library, producer, feed, run)
 
     # Each upstream project has its own business package. Both packages transitively
@@ -120,7 +127,6 @@ def verify(root, config, product_feed, product_version, run):
     assert (observed / "observed-host.txt").read_text().splitlines() == [str(dotnet)]
     publish(source_project, "Auto", env, run)
     assert (observed / "observed-host.txt").read_text().splitlines() == [str(dotnet)] * 2
-    from profile_policy import verify as verify_profile_policy
     verify_profile_policy(source_project, cache / "korda.orm" / product_version / assets["Sqlite"][0], env, run)
 
 
@@ -155,6 +161,52 @@ def check_profiles(intermediate, selected, assets):
         identities = [c["profileIdentity"] for c in site["candidates"]]
         assert len(identities) == len(set(identities)) and all(c["rejectionReason"] is None for c in site["candidates"])
         assert sorted(t["profileIdentity"] for t in site["templates"]) == sorted(identities)
+    return request, manifest
+
+
+def verify_catalog_selection(project, intermediate, assets, env, run):
+    expected_sql = {"PostgreSql": 'SELECT $1 AS "Value1"', "Sqlite": 'SELECT @p0 AS "Value1"',
+                    "MySql": "SELECT @p0 AS `Value1`"}
+
+    def build(include_mysql):
+        run("dotnet", "build", project, "-c", "Release", "-m:1", "--no-restore",
+            "-p:FixtureIncludeMySql=" + str(include_mysql).lower(), env=env)
+        selected = {"PostgreSql", "Sqlite"}
+        if include_mysql:
+            selected.add("MySql")
+        request, manifest = check_profiles(intermediate, selected, assets)
+        families = {"catalog:" + assets[family][1]: family for family in selected}
+        plans = {}
+        helpers = {Path(f["ownedRelativePath"]).name: intermediate / f["ownedRelativePath"]
+                   for f in manifest["generatedFiles"] if f["kind"] == "Plan"}
+        for site in manifest["sites"]:
+            if site["classification"] != "Compiled":
+                continue
+            helper = helpers["Site_" + site["siteId"] + ".g.cs"].read_text(encoding="utf-8-sig")
+            profiles = {c["profileIdentity"]: families[c["provenance"]] for c in site["candidates"]}
+            for template in site["templates"]:
+                profile = template["profileIdentity"]
+                family = profiles[profile]
+                template_id = template["templateId"]
+                sql = template_sql(helper, template_id)
+                assert sql == expected_sql[family], (family, sql)
+                plans[site["siteId"], family, profile] = (template_id, sql)
+
+        # Output coordination is per invocation. Asset declarations are the only semantic change.
+        assert request.pop("output")["inputHash"] == manifest["inputHash"]
+        inputs = request["generators"]["additionalFiles"]
+        inputs[:] = [item for item in inputs if "KordaOrmProviderFamily" not in item["metadata"]]
+        managed = hashlib.sha256((intermediate / "Consumer.dll").read_bytes()).digest()
+        return request, manifest["inputHash"], plans, managed
+
+    baseline = build(False)
+    request, fingerprint, plans, managed = build(True)
+    old_request, old_fingerprint, old_plans, old_managed = baseline
+    assert request == old_request
+    assert fingerprint != old_fingerprint and managed != old_managed
+    assert {key: plan for key, plan in plans.items() if key[1] != "MySql"} == old_plans
+    assert build(False) == baseline, "Removing the MySQL asset did not restore the original plans and assembly."
+
 
 
 def check_analyzer(intermediate, cache):

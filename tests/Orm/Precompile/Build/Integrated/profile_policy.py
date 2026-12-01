@@ -4,6 +4,12 @@ import json
 import re
 
 
+def template_sql(helper_source, template_id):
+    marker = re.escape('TemplateId("' + template_id + '"), ')
+    sql, = re.findall(marker + r'("(?:\\.|[^"\\])*")', helper_source)
+    return json.loads(sql)
+
+
 def verify(project, sqlite_asset, env, run):
     app = project.parent
     obj = app / "obj/Release/net11.0/linux-x64"
@@ -31,13 +37,12 @@ def verify(project, sqlite_asset, env, run):
         assert template["profileIdentity"] == candidate["profileIdentity"] and candidate["provenance"] == policy.name
         generated = [obj / f["ownedRelativePath"] for f in manifest["generatedFiles"]]
         helper, = (obj / f["ownedRelativePath"] for f in manifest["generatedFiles"] if f["kind"] == "Plan")
-        marker = re.escape('TemplateId("' + template["templateId"] + '"), ')
-        sql, = re.findall(marker + r'("(?:\\.|[^"\\])*")', helper.read_text(encoding="utf-8-sig"))
+        sql = template_sql(helper.read_text(encoding="utf-8-sig"), template["templateId"])
         files = {}
         for path in (stamp, current, managed, native, manifest_file, *generated):
             with path.open("rb") as content:
                 files[path] = (hashlib.file_digest(content, "sha256").digest(), path.stat().st_mtime_ns)
-        return json.loads(sql), files
+        return sql, files
 
     def change(expected, previous=None):
         policy.write_text(json.dumps(config))
