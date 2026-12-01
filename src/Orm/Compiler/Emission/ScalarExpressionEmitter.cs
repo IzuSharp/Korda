@@ -27,7 +27,7 @@ internal sealed class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (node.Binding.OperationId is
+    internal static bool Supports(ScalarExpressionPlan node) => (TextFieldRecipes.Has(node.Binding) || node.Binding.OperationId is
         ("atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply" or
         "select.where" or "select.projection" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or
@@ -93,11 +93,11 @@ internal sealed class ScalarExpressionEmitter
                 parameters.Add(children[i].Type + " " + name);
                 foreach (int slot in children[i].Ordinals) sources.Add(slot, name + ".C" + slot);
             }
-            else if (parameter.Type.SpecialType == SpecialType.System_Int32)
-                parameters.Add("int " + name);
+            else if (ScalarValueType.Find(parameter.Type.SpecialType) is { } scalar)
+                parameters.Add(scalar.Keyword + " " + name);
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
-                TypeArguments: [{ SpecialType: SpecialType.System_Int32 }] })
-                parameters.Add(Orm + "SqlType<int> " + name);
+                TypeArguments: [var carrier] } && ScalarValueType.Find(carrier.SpecialType) is { } declared)
+                parameters.Add(Orm + "SqlType<" + declared.Keyword + "> " + name);
             else throw RewriteVerifier.Invalid("Unsupported scalar helper parameter.");
         }
 
@@ -106,13 +106,13 @@ internal sealed class ScalarExpressionEmitter
         if (capture is int ordinal)
         {
             if ((uint)ordinal >= (uint)site.Captures.Length || site.Captures[ordinal] is not
-                { ValueType.SpecialType: SpecialType.System_Int32, CaptureGuard: null } slot ||
-                slot.Descriptor != SqlTypes.Int32.Descriptor || slot.Operation.SourceSpan != syntax.Span ||
+                { CaptureGuard: null } slot || ScalarValueType.Find(slot.ValueType.SpecialType) is not { } typeInfo ||
+                slot.Descriptor != typeInfo.Descriptor || slot.Operation.SourceSpan != syntax.Span ||
                 slot.Ordinal != ordinal || !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span &&
                     g.Result.Slots.Any(s => s.CaptureOrdinal == ordinal)))
-                throw RewriteVerifier.Invalid("The expression does not own its Int32 capture.");
+                throw RewriteVerifier.Invalid("The expression does not own this scalar capture.");
             string value = node.RawOperandCaptureOrdinal.HasValue ? "@right" : "@value";
-            string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" : Orm + "SqlTypes.Int32";
+            string descriptor = method.Parameters.Any(p => p.Name == "type") ? "@type" : Orm + "SqlTypes." + typeInfo.Member;
             sources.Add(ordinal, Orm + "ParameterCapture.Capture(" + descriptor + ", " + value + ")");
             replayOperands.Add("global::" + Frozen + "(in field.C" + ordinal + ")");
         }
@@ -129,10 +129,10 @@ internal sealed class ScalarExpressionEmitter
             _ => throw RewriteVerifier.Invalid("The scalar expression has no matching frozen replay operation.")
         };
         recipes.Add(recipe);
-        const string token = Orm + "CapturedParameter<int>";
+        string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.Of(site.Captures[i].Descriptor).Keyword + ">";
         var ordinals = sources.Keys.ToImmutableArray();
-        string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {token} C{i} = c{i};"));
-        string constructor = ordinals.IsEmpty ? "" : "(" + string.Join(", ", ordinals.Select(i => $"{token} c{i}")) + ")";
+        string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {Token(i)} C{i} = c{i};"));
+        string constructor = ordinals.IsEmpty ? "" : "(" + string.Join(", ", ordinals.Select(i => $"{Token(i)} c{i}")) + ")";
         helpers.AppendLine($"    internal readonly struct {type}{constructor} {{ {fields} }}");
         // The node's capture runs in the helper body, after C# evaluated every source operand.
         // This also applies when a static extension call puts a named raw right operand first.

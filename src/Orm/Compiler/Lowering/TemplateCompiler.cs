@@ -21,9 +21,28 @@ internal static class TemplateCompiler
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
-        var (root, shape) = rowType.SpecialType == SpecialType.System_Int64
-            ? Render(ScalarQuery(expression, WideField, planner.Int32Descriptor))
-            : Render(ScalarQuery(expression, IntField, planner.Int32Descriptor));
+        var (root, shape) = rowType.SpecialType switch
+        {
+            SpecialType.System_Int32 => Render(ScalarQuery(expression, IntField, planner.Int32Descriptor)),
+            SpecialType.System_Int64 => Render(ScalarQuery<long>(expression, (e, d) => e.CaptureOrdinal.HasValue
+                ? CapturedField(e, SqlTypes.Int64) : WideField(e, d), planner.Int32Descriptor)),
+            SpecialType.System_Boolean => RenderCaptured(SqlTypes.Boolean),
+            SpecialType.System_String => Render(ScalarQuery<string>(expression, (e, _) => TextField(e), planner.Int32Descriptor)),
+            SpecialType.System_Double => RenderCaptured(SqlTypes.Float64),
+            SpecialType.System_Decimal => RenderCaptured(SqlTypes.Decimal),
+            _ => throw new InvalidOperationException("Unknown scalar projection carrier.")
+        };
+        Field<string> TextField(ScalarExpressionPlan e) => e.CaptureOrdinal.HasValue
+            ? CapturedField(e, SqlTypes.Text)
+            : TextFieldRecipes.Construct(e.Binding, [.. e.Operands.Select(TextField)]);
+        (SqlNode, ResultShape) RenderCaptured<T>(SqlType<T> type) =>
+            Render(ScalarQuery(expression, (e, _) => CapturedField(e, type), planner.Int32Descriptor));
+        Field<T> CapturedField<T>(ScalarExpressionPlan e, SqlType<T> type)
+        {
+            if (e.CaptureOrdinal is not int ordinal || captures[ordinal].Descriptor != type.Descriptor)
+                throw new InvalidOperationException("Projection capture differs from its planned type.");
+            return new(type, SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), captures[ordinal].Descriptor), ParameterValues.Empty);
+        }
         var steps = planner.Steps;
         var inputs = Enumerable.Range(0, steps.Count).ToImmutableArray();
         int bind = steps.Count;

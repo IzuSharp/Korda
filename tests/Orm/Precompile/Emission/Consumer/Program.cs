@@ -274,6 +274,13 @@ internal static partial class Program
         return query.SingleAsync(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
     }
 
+    private static string LocalText(SqliteConnection db, SqliteServices services, int limit, string input)
+    {
+        Query<string> query = Sql.Select(Sql.Upper(Sql.Value(Read(input, "capture"))));
+        input = Read("later", "changed");
+        return query.First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+    }
+
     private static void CheckLocalQueries(SqliteConnection db, SqliteServices services, int limit, bool original)
     {
         int Call(long input, bool fail) => original ? OriginalLocalCapture(db, services, limit, input, fail) :
@@ -290,6 +297,16 @@ internal static partial class Program
             .GetAwaiter().GetResult() != 15 || string.Join(",", Events) != "capture,between,profile" ||
             Sql.Param("probe", SqlTypes.Int32).Id.Value - start - 1 != slots)
             throw new Exception("A filtered explicit query local lost its capture or result.");
+        string Text(string value) => original ? OriginalLocalText(db, services, limit, value) : LocalText(db, services, limit, value);
+        Events.Clear();
+        start = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if (Text("abc") != "ABC" || string.Join(",", Events) != "capture,changed,profile" ||
+            Sql.Param("probe", SqlTypes.Int32).Id.Value - start - 1 != slots)
+            throw new Exception("A typed local lost its definition-time text value.");
+        Events.Clear();
+        try { Text(null!); throw new Exception("Missing non-null capture guard."); }
+        catch (KordaOrmException e) when (e.Code == "KORM-BIND-004") { }
+        if (string.Join(",", Events) != "capture") throw new Exception("A local non-null guard moved past the definition.");
         Events.Clear();
         try { Call(13, true); throw new Exception("Expected an intervening exception."); }
         catch (FormatException e) when (e.Message == "between") { }
@@ -298,6 +315,91 @@ internal static partial class Program
         try { Call(long.MaxValue, false); throw new Exception("Expected capture overflow."); }
         catch (OverflowException) { }
         if (string.Join(",", Events) != "capture") throw new Exception("The definition did not throw before later statements.");
+    }
+
+    private static void CheckTextFunctions(SqliteConnection db, SqliteServices services, int limit)
+    {
+        (string Value, string Trace)[] expected = [
+            ("AB", "a,profile"),
+            ("ab", "a,profile"),
+            ("Ab  ", "a,profile"),
+            ("  Ab", "a,profile"),
+            ("Ab", "a,profile"),
+            ("abxx", "a,b,profile"),
+            ("xxab", "a,b,profile"),
+            ("ab", "a,b,profile"),
+            ("bλa", "a,profile"),
+            ("O'Brien λ", "a,b,profile"),
+            ("brcdbr", "a,b,profile"),
+            ("λλ-bb", "a,b,c,profile")
+        ];
+        for (int i = 0; i < expected.Length; i++)
+        {
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            string row = i switch
+            {
+                0 => Sql.Select(Sql.Upper(Sql.Value(Read("aB", "a"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                1 => Sql.Select(Sql.Lower(Sql.Value(Read("aB", "a"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                2 => Sql.Select(Sql.Ltrim(Sql.Value(Read("  Ab  ", "a"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                3 => Sql.Select(Sql.Rtrim(Sql.Value(Read("  Ab  ", "a"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                4 => Sql.Select(Sql.Trim(Sql.Value(Read("  Ab  ", "a"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                5 => Sql.Select(Sql.Ltrim(Sql.Value(Read("xxabxx", "a")), Sql.Value(Read("x", "b"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                6 => Sql.Select(Sql.Rtrim(Sql.Value(Read("xxabxx", "a")), Sql.Value(Read("x", "b"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                7 => Sql.Select(Sql.Trim(Sql.Value(Read("xxabxx", "a")), Sql.Value(Read("x", "b"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                8 => Sql.Select(Sql.Reverse(Sql.Value(Read("aλb", "a"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                9 => Sql.Select(Sql.Concat(Sql.Value(Read("O'Brien ", "a")), Sql.Value(Read("λ", "b"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                10 => Sql.Select(Sql.Replace(Sql.Value(Read("abracadabra", "a")), Sql.Value(Read("a", "b"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                11 => Sql.Select(Sql.Replace(Sql.Value(Read("aa-bb", "a")), Sql.Value(Read("a", "b")), Sql.Value(Read("λ", "c"))))
+                    .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)),
+                _ => throw new ArgumentOutOfRangeException(nameof(i))
+            };
+            long after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            if (row != expected[i].Value || string.Join(",", Events) != expected[i].Trace || (after - before == 1) != (limit == 32766))
+                throw new InvalidOperationException($"Text function {i} returned '{row}' with trace {string.Join(",", Events)}.");
+        }
+    }
+
+    private static void CheckTypedValues(SqliteConnection db, SqliteServices services, int limit)
+    {
+        Events.Clear();
+        long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        long wide = Sql.Select(Sql.Value(Read(7_000_000_031L, "long"))).First(
+            OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+        bool flag = Sql.Select(Sql.Value(Read(true, "bool"))).Single(
+            OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+        string? text = Sql.Select(Sql.Value<string>(Read("O'Brien λ", "text"), SqlTypes.Text))
+            .Where(Sql.Value(Read(41, "number")).Eq(41)).FirstOrDefaultAsync(
+                OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services)).GetAwaiter().GetResult();
+        double floating = Sql.Select(Sql.Value(Read(21.125d, "double"))).First(
+            OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+        decimal exact = Sql.Select(Sql.Value(Read(19.125m, "decimal"))).First(
+            OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+        long after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        if (wide != 7_000_000_031L || !flag || text != "O'Brien λ" || floating != 21.125d || exact != 19.125m ||
+            (after - before == 1) != (limit == 32766) ||
+            string.Join(",", Events) != "long,profile,bool,profile,text,number,profile,double,profile,decimal,profile")
+            throw new InvalidOperationException("Mixed scalar captures did not keep their typed values or evaluation order.");
+        Events.Clear();
+        try
+        {
+            Sql.Select(Sql.Value(Read((string)null!, "null"))).First(
+                OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "late profile")), services));
+            throw new InvalidOperationException("A required text capture accepted null.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-BIND-004") { }
+        if (string.Join(",", Events) != "null") throw new InvalidOperationException("The null guard moved past session creation.");
     }
 
     public static void Main()
@@ -310,6 +412,8 @@ internal static partial class Program
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             CheckLocalQueries(connection, services, limit, original: true);
             CheckLocalQueries(connection, services, limit, original: false);
+            CheckTypedValues(connection, services, limit);
+            CheckTextFunctions(connection, services, limit);
             CheckExpressions(connection, services, limit);
             CheckFilters(connection, services, limit, original: true);
             CheckFilters(connection, services, limit, original: false);
