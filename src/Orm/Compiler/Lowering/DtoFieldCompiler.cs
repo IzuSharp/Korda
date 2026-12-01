@@ -32,9 +32,10 @@ internal sealed partial class ScalarFieldCompiler
                 if (NestedQueryProof.Collection(source.Invocation.TargetMethod))
                 {
                     var query = Subquery(source.Operands[0]);
-                    field = SqlSemanticBuilder.NestedCollection(query.Node, member.Member.Nested.ElementIdentity, null, ordered: false);
                     try
                     {
+                        field = SqlSemanticBuilder.NestedCollection(query.Node, member.Member.Nested.ElementIdentity, null,
+                            ordered: source.Binding.OperationId == "nested.collect");
                         string? innerAlias = source.Operands.Length == 2 ? Sql.ColumnName(Field(source.Operands[1])) : source.ConstantValue as string;
                         if (innerAlias is not null) field = SqlSemanticBuilder.Alias(field, innerAlias);
                     }

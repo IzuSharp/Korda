@@ -37,6 +37,12 @@ internal static class NestedProjectionCases
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.AsMultiset(alias: Sql.Value(values[1]).As(\"bag_name\"), query: Sql.Select(Sql.Value(values[0]))).As(\"Items\")))", 1));
         queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Multiset(Sql.Multiset(Sql.Select(Sql.One()).Where(Sql.Value(values[0]).Eq(1)))" +
             ".GetMultisetSource().AsQuery(Sql.Project<int>(Sql.One()))).As(\"Items\")))", 1));
+        for (int degree = 1; degree <= 22; degree++)
+        {
+            string keys = string.Join(", ", Enumerable.Range(1, degree).Reverse().Select(i => $"key{i}: Sql.Value(values[{i - 1}])"));
+            queries.Add(($"Sql.Select(Sql.Project<ScalarBag>(Sql.Collect(Sql.Select(Sql.Value(values[0])).OrderBy({keys}).AddOrderBy()).As(\"Items\")))", 1));
+        }
+        queries.Add(("Sql.Select(Sql.Project<ScalarBag>(Sql.Multiset(Sql.Select(Sql.One()).OrderBy(Sql.Two()).OrderBy()).As(\"Items\")))", 1));
         source.AppendLine("public static class NestedCases {");
         for (int i = 0; i < queries.Count; i++)
         {
@@ -142,6 +148,7 @@ internal static class NestedProjectionCases
                     .GetMultisetSource().AsQuery(Sql.Project<int>(Sql.Two()))).As("Items"))).Single(s);
                 Bag OpaqueSource(SqlMultisetSource<int> source, OrmSession s) => Sql.Select(Sql.Project<Bag>(
                     Sql.Multiset(source.AsQuery(Sql.Project<int>(Sql.One()))).As("Items"))).Single(s);
+                Bag NoOrder(OrmSession s) => Sql.Select(Sql.Project<Bag>(Sql.Collect(Sql.Select(Sql.One()).OrderBy()).As("Items"))).Single(s);
             }
             """;
         var text = SourceText.From(code, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -150,7 +157,7 @@ internal static class NestedProjectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 16 || sites[14].Diagnostic?.Code != "ORMPC008" || sites[15].Diagnostic?.Code != "ORMPC003" || sites[13].Diagnostic?.Code != "ORMPC008" || sites[10].Diagnostic?.Code != "ORMPC003" || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
+        if (sites.Length != 17 || sites[16].Diagnostic?.Code != "ORMPC008" || sites[14].Diagnostic?.Code != "ORMPC008" || sites[15].Diagnostic?.Code != "ORMPC003" || sites[13].Diagnostic?.Code != "ORMPC008" || sites[10].Diagnostic?.Code != "ORMPC003" || sites.Skip(2).Take(2).Concat(sites.Skip(7).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC014") ||
             sites.Skip(4).Take(3).Append(sites[9]).Concat(sites.Skip(11).Take(2)).Any(site => site.Diagnostic?.Code != "ORMPC004"))
             throw new InvalidOperationException("A wrong nested mapping or unproved argument lost its source diagnostic.");
         for (int i = 0; i < 2; i++)

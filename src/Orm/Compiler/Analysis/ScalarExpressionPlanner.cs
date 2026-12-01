@@ -76,7 +76,9 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
             return Composite(call, binding, null, id is "select.projection" or "select.distinct-projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
-        if (id == "nested.multiset" && NestedQueryProof.Collection(call.TargetMethod))
+        if (id == "query.order" && QueryOrderProof.FixedKeys(call.TargetMethod))
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+        if (id is "nested.multiset" or "nested.collect" && NestedQueryProof.Collection(call.TargetMethod))
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
         if (id == "row.components" && ScalarFieldCompiler.OperandRead(call.TargetMethod))
         {
@@ -268,7 +270,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
-            if ((DtoProjectionProof.DeclaredNested(call.TargetMethod) || call.TargetMethod.Name == nameof(Sql.Multiset) && NestedQueryProof.Collection(call.TargetMethod)) && parameter.Ordinal is 1 or 2)
+            if ((DtoProjectionProof.DeclaredNested(call.TargetMethod) || QueryOrderProof.Collection(call.TargetMethod) && NestedQueryProof.Collection(call.TargetMethod)) && parameter.Ordinal is 1 or 2)
             {
                 if (argument.Value.ConstantValue is not { HasValue: true, Value: null })
                     return Reject(argument.Value, "ORMPC004", "A mapped nested projection requires known mapping and budget arguments.");
@@ -372,7 +374,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(argument.Value, "ORMPC012", "The field operand must match the registered scalar type.");
             int start = Steps.Count;
             int group = nextGroup;
-            var child = binding.OperationId == "row.constructor" || binding.OperationId == "nested.multiset" && parameter.Type.Name == nameof(IField)
+            var child = binding.OperationId == "row.constructor" || binding.OperationId == "query.order" && parameter.Ordinal > 0 ||
+                binding.OperationId == "nested.multiset" && parameter.Type.Name == nameof(IField)
                 ? ProjectedField(argument.Value, id) : Build(argument.Value, id);
             if (child is null) return null;
             children[parameter.Ordinal + receiverCount] = child;

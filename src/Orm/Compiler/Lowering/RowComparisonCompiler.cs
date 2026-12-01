@@ -347,6 +347,14 @@ internal sealed partial class ScalarFieldCompiler
                 var projection = Sql.Project<DynamicRecord>([.. expression.Operands[1].Operands.Select(Field)]);
                 return bag.GetMultisetSource().AsQuery(projection);
             }
+            if (expression.Binding.OperationId == "query.order" && QueryOrderProof.FixedKeys(expression.Invocation.TargetMethod))
+            {
+                var source = Subquery(expression.Operands[0]);
+                bool replace = expression.Invocation.TargetMethod.Name == nameof(OrderFields.OrderBy);
+                if (expression.Operands.Length == 1) return replace ? source.OrderBy() : source.AddOrderBy();
+                IOrderField[] keys = [.. expression.Operands.Skip(1).Select(Field)];
+                return replace ? source.OrderBy(keys) : source.AddOrderBy(keys);
+            }
             if (expression.Binding.OperationId == "select.where")
                 return Subquery(expression.Operands[0]).Where(Predicate(expression.Operands[1]));
             if (expression.Binding.OperationId is "select.projection" or "select.distinct-projection" &&

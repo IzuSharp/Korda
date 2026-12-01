@@ -46,8 +46,8 @@ def verify(root, config, version, env, run):
     assert len(operands) == 3
     overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
     assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
-    nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.multiset", "nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
-    assert len(nested) == 12 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
+    nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.collect", "nested.multiset", "nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
+    assert len(nested) == 13 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
     sites = [s for s in sites if s not in nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)

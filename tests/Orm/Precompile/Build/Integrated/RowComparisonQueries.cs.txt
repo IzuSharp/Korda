@@ -119,6 +119,10 @@ internal static class CompiledRows
         Sql.Multiset(Sql.Multiset(Sql.Select(Sql.One()).Where(Sql.Value(number()).Eq(19)))
             .GetMultisetSource().AsQuery(Sql.Project<int>(Sql.One()))).As("Items"))).Single(open());
 
+    internal static ScalarList OrderedBag(Func<string, int> read, Func<OrmSession> open) => Sql.Select(Sql.Project<ScalarList>(
+        Sql.Collect(Sql.Select(Sql.Value(read("item"))).OrderBy(key2: Sql.Value(read("second")), key1: Sql.Value(read("first")))
+            .AddOrderBy()).As("Items"))).Single(open());
+
     internal static MappedSample MappedFields(Func<string> text, Func<int> number, Func<OrmSession> session) =>
         Sql.Select(Sql.Project<MappedSample>(new IField[] {
             Sql.Value(text(), SqlTypes.Text).As("Label"), Sql.Value(number()).As("Id") })).Single(session());

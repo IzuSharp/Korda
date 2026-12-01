@@ -16,7 +16,8 @@ internal sealed partial class ScalarFieldCompiler
 
     private Field<System.Collections.Immutable.ImmutableArray<DynamicRecord>> SourceBag(ScalarExpressionPlan source)
     {
-        var bag = Sql.Multiset(Subquery(source.Operands[0]));
+        var query = Subquery(source.Operands[0]);
+        var bag = source.Binding.OperationId == "nested.collect" ? Sql.Collect(query) : Sql.Multiset(query);
         if (source.Operands.Length == 2) return bag.As(Sql.ColumnName(Field(source.Operands[1])));
         return source.ConstantValue is string alias ? bag.As(alias) : bag;
     }
