@@ -16,9 +16,9 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
     internal SqlTypeDescriptor Int32Descriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_Int32), model.Compilation);
     internal SqlTypeDescriptor TextDescriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_String), model.Compilation);
 
-    private static SqlTypeDescriptor Metadata(ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation)
+    private static SqlTypeDescriptor Metadata(ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation, SqlTypeDescriptor? builtin = null)
     {
-        var builtin = ScalarValueType.Find(carrier)!.Descriptor;
+        builtin ??= ScalarValueType.Find(carrier)!.Descriptor;
         var identity = ClrIdentityBuilder.FromSymbol(carrier, compilation);
         return SqlTypeDescriptor.FromMetadata(builtin.Id, identity, builtin.Nullability, builtin.Facets);
     }
@@ -158,7 +158,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 return Reject(value.Value, "ORMPC010", $"The structural integer exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
             if (!constant.HasValue)
                 return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# constant.");
-            if (constant.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable)
+            if (constant.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
+                !ScalarValueType.UsesInferredText(binding, call.TargetMethod))
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
             return new(binding, call, constant.Value, null, [], []);
         }
@@ -274,7 +275,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 .Single().Construct(value.ParameterType);
             Steps.Add(new(step, EvaluationStepKind.Capture, call.Syntax.Span,
                 [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], value.ParameterType));
-            var descriptor = Metadata(value.ParameterType, model.Compilation);
+            var descriptor = Metadata(value.ParameterType, model.Compilation,
+                ScalarValueType.UsesInferredText(binding, call.TargetMethod) ? SqlTypes.NullableText.Descriptor : null);
             Captures.Add(new(ordinal, value.ParameterType, descriptor, value.Expression, operation, value.ParameterOrdinal,
                 capture, null, step, result.Count));
             result.Add(new(result.Count, ordinal, value.ParameterType, descriptor));

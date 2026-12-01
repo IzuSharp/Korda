@@ -27,13 +27,18 @@ internal sealed class ScalarFieldCompiler(ImmutableArray<CaptureSlot> captures, 
         return SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), descriptor);
     }
 
-    internal Field<string> Text(ScalarExpressionPlan expression) => new(SqlTypes.Text, TextNode(expression), ParameterValues.Empty);
+    private static SqlType<string> TextType(ScalarExpressionPlan expression) =>
+        ScalarValueType.UsesInferredText(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
+
+    internal Field<string> Text(ScalarExpressionPlan expression) => new(TextType(expression), TextNode(expression), ParameterValues.Empty);
 
     private SqlNode TextNode(ScalarExpressionPlan expression)
     {
         if (ScalarFunctionRecipes.TryGet(expression.Binding, out var function)) return ScalarNode(expression, function, text);
-        if (expression.ConstantValue is string value) return SqlSemanticBuilder.Literal(LiteralValue.Create(value, SqlTypes.Text), text);
-        if (expression.CaptureOrdinal is { } capture) return Captured(capture, text);
+        var type = TextType(expression);
+        if (expression.Binding.OperationId == "atom.a02.literal")
+            return SqlSemanticBuilder.Literal(LiteralValue.Create((string)expression.ConstantValue!, type), type.Descriptor);
+        if (expression.CaptureOrdinal is { } capture) return Captured(capture, type.Descriptor);
         return Function(TextFieldRecipes.Function(expression.Binding), TextOperands(expression), text);
     }
 
