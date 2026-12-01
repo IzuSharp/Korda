@@ -32,6 +32,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (ConditionalFieldRecipe.Matches(expression.Binding)) return ConditionalFields<T>(expression);
         if (expression.ConstantValue is ScalarFieldModel) return (Field<T>)ReadConditionalModel(expression);
         if (ScalarModelSlot.Replacement(expression.Binding) is { } slot) return ReplacedOperand<T>(expression, slot);
         if (AggregateFieldRecipes.Function(expression.Binding) is { } aggregate) return Aggregate(expression, aggregate, type);
@@ -133,7 +134,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         expression.Binding.ResultRuleId == "scalar.nullable-text" ||
         ScalarValueType.UsesInferredReference(expression.Binding, expression.Invocation.TargetMethod) ? Sql.GetDataType<string>() : SqlTypes.Text;
 
-    internal Field<string> Text(ScalarExpressionPlan expression) => FixedRowComparison.IsComponent(expression.Binding.OperationId)
+    internal Field<string> Text(ScalarExpressionPlan expression) => ConditionalFieldRecipe.Matches(expression.Binding) ? ConditionalFields<string>(expression) :
+        FixedRowComparison.IsComponent(expression.Binding.OperationId)
         ? Component<string>(expression) : new(TextType(expression), TextNode(expression), ParameterValues.Empty);
 
     internal Field<byte[]> Binary(ScalarExpressionPlan expression) => Leaf(expression,
@@ -629,7 +631,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         }
     }
 
-    internal Field<int> Int32(ScalarExpressionPlan expression) => new(SqlTypes.Int32, Int32Node(expression), ParameterValues.Empty);
+    internal Field<int> Int32(ScalarExpressionPlan expression) => ConditionalFieldRecipe.Matches(expression.Binding) ?
+        ConditionalFields<int>(expression) : new(SqlTypes.Int32, Int32Node(expression), ParameterValues.Empty);
 
     private SqlNode Int32Node(ScalarExpressionPlan expression)
     {

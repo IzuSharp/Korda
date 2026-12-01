@@ -31,7 +31,7 @@ internal sealed partial class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || ConditionalFieldRecipe.Matches(node.Binding) || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarModelSlot.Replacement(node.Binding) is not null || ScalarModelSlot.Operand(node.Binding) is not null ||
         node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
@@ -245,6 +245,13 @@ internal sealed partial class ScalarExpressionEmitter
                 parameters.Add(Orm + "SqlDatePart " + name);
                 replayOperands.Add("(" + Orm + "SqlDatePart)" + ((int)part).ToString(CultureInfo.InvariantCulture));
             }
+            else if (node.Binding.ResultRuleId == "scalar.choose-fields" && node.Binding.ParameterRoles[i].Role == ArgumentRole.SqlTypeReference &&
+                node.ConstantValue is SqlTypeDescriptor resultType)
+            {
+                string member = resultType == SqlTypes.NullableText.Descriptor ? nameof(SqlTypes.NullableText) : ScalarValueType.Of(resultType).Member;
+                parameters.Add(parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + " " + name);
+                replayOperands.Add(Orm + "SqlTypes." + member);
+            }
             else if (fold && node.Binding.ParameterRoles[i].Role == ArgumentRole.SqlChildList)
             {
                 var list = call.Arguments.Single(a => a.Parameter!.Ordinal == i);
@@ -434,7 +441,7 @@ internal sealed partial class ScalarExpressionEmitter
                 node.Operands[child].Collector is not null) AddChild(name);
             else if (FixedRowComparison.FieldSequence(parameter.Type) is not null && child < children.Length &&
                 FixedRowComparison.FieldAccessor(node.Operands[child].Invocation.TargetMethod)) AddChild(name);
-            else if ((FixedRowComparison.SqlRowSequence(parameter.Type) ?? FixedRowComparison.FieldSequence(parameter.Type) ?? QueryOrderProof.Sequence(parameter.Type)) is { } rowElement)
+            else if ((FixedRowComparison.SqlRowSequence(parameter.Type) ?? FixedRowComparison.FieldSequence(parameter.Type) ?? QueryOrderProof.Sequence(parameter.Type) ?? ConditionalFieldRecipe.ArrayElement(node.Binding, parameter.Type)) is { } rowElement)
             {
                 var argument = call.Arguments.Single(a => a.Parameter?.Ordinal == i);
                 var elements = FixedRowComparison.SequenceElements(argument.Value) ??
@@ -673,7 +680,14 @@ internal sealed partial class ScalarExpressionEmitter
         }
         if (elements.IsEmpty)
         {
-            edits.Add(new(source.Span, function + "()"));
+            if (expanded && argument.Parent?.Syntax is InvocationExpressionSyntax call)
+            {
+                // Roslyn gives an omitted params array the span of the enclosing invocation.
+                string prefix = call.ArgumentList.Arguments.Count == 0 ? "" : ", ";
+                edits.Add(new(new TextSpan(call.ArgumentList.CloseParenToken.SpanStart, 0),
+                    prefix + "@" + argument.Parameter!.Name + ": " + function + "()"));
+            }
+            else edits.Add(new(source.Span, function + "()"));
             return;
         }
         static TextSpan ElementSpan(IOperation element)

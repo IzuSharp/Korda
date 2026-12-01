@@ -39,6 +39,15 @@ internal sealed record ScalarCaseStage(SqlTypeDescriptor? Value, SqlTypeDescript
         "atom.a07.else.searched" or "atom.a07.else.simple" or "atom.a07.end.searched" or "atom.a07.end.simple";
 }
 
+internal static class ConditionalFieldRecipe
+{
+    internal static bool Matches(MethodBinding binding) => binding.ResultRuleId is "scalar.field-list" or "scalar.required-fallback" or "scalar.decode-fields" or "scalar.decode-tail" or "scalar.choose-fields";
+
+    internal static INamedTypeSymbol? ArrayElement(MethodBinding binding, ITypeSymbol type) =>
+        binding.ResultRuleId is "scalar.field-list" or "scalar.choose-fields" && type is IArrayTypeSymbol { Rank: 1, ElementType: INamedTypeSymbol { Name: "Field", Arity: 1 } field }
+            ? field : null;
+}
+
 internal sealed record ScalarConditional(string ResultMember, string RawMember)
 {
     internal static bool Matches(string? id) => id is "atom.a07.if" or "atom.a07.iif" or "atom.a07.nvl2" or

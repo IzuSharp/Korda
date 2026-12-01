@@ -1083,6 +1083,16 @@ internal static partial class Program
             }).Execute(Read(session, "session"));
     }
 
+    private static string? ConditionalFieldList(OrmSession session, long index) =>
+        Sql.Select(Sql.ChooseReference(Sql.Value(checked((int)Read(index, "index"))),
+            Sql.Coalesce(rest: new[] { Sql.Value<string?>(Read("tail", "tail")) },
+                second: Sql.Value<string?>(Read("second", "second")), first: Sql.Value<string?>(Read<string?>(null, "first"))),
+            Sql.DecodeReference(Sql.Value(2), Sql.One(), Sql.Value("one", SqlTypes.Text),
+                new IField[] { Sql.Two(), Sql.Value(Read("two", "other"), SqlTypes.Text) }))).First(Read(session, "session"));
+
+    private static int? EmptyChoices(OrmSession session, long index) =>
+        Sql.Select(Sql.Choose<int, int?>(Sql.Value(checked((int)Read(index, "index"))), SqlTypes.NullableInt32)).First(Read(session, "session"));
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -1093,6 +1103,7 @@ internal static partial class Program
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             CheckFrozenWrites(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), connection, limit == 32766);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
+            CheckConditionalFieldList(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
             CheckScalarComparisons(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit == 32766);
             foreach (double? value in new double?[] { Math.BitIncrement(1d), null })
             {

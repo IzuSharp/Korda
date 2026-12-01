@@ -21,6 +21,28 @@ internal static class ConditionalFunctionCases
             var rendered = SqlRenderer.Render(Sql.Select(field), profile);
             return (rendered.Sql, rendered.Id.ToString(), rendered.Parameters.Select(p => p.Type).ToArray());
         }));
+        Add(Sql.Coalesce(new Field<int?>[] { Sql.Value((int?)null), Sql.Value((int?)7), Sql.Value((int?)9) }));
+        Add(Sql.Coalesce(rest: new[]{Sql.Value(3)}, second: Sql.Value(2), first: Sql.Value(1)));
+        Add(Sql.Value((int?)null).Coalesce(Sql.Value((int?)8), Sql.Value((int?)9)));
+        Add(Sql.Value((int?)null).Coalesce(Sql.Value(12)));
+        Add(Sql.Value<string?>((string?)null).CoalesceReference(Sql.Literal("fallback",SqlTypes.Text)));
+        Add(Sql.Decode(Sql.Value((int?)null),Sql.Value((int?)null),Sql.Value(24)));
+        Add(Sql.Decode(fallback: Sql.Value(4), result: Sql.Value(8), search: Sql.Literal(2), value: Sql.Literal(2)));
+        Add(Sql.DecodeReference(Sql.Value(2),Sql.Value(3),Sql.Literal("match",SqlTypes.Text)));
+        Add(Sql.Choose(Sql.Value(2), Sql.Value(3), Sql.Value(5)));
+        Add(Sql.ChooseReference(Sql.Value(0), Sql.Literal("a", SqlTypes.Text)));
+        Add(Sql.Choose<int, int?>(Sql.Value(6), SqlTypes.NullableInt32, Sql.Value(3), Sql.Value(9)));
+        Add(Sql.Choose<int, int?>(Sql.Value(2), SqlTypes.NullableInt32, new Field<int>[] {}));
+        Add(Sql.Choose<int, int?>(choices: new[] { Sql.Value(8) }, nullableResult: SqlTypes.NullableInt32, index: 1));
+        Add(Sql.Decode(Sql.Value(2), Sql.Value(1), Sql.Value(10), new IField[] { Sql.Value(2), Sql.Value(20) }));
+        Add(Sql.Value(0).Decode(Sql.Value(1), Sql.Value(10), Sql.Value(2), Sql.Value(20), Sql.Value(30)));
+        Add(Sql.DecodeReference(Sql.Value(3), Sql.Value(2), Sql.Value("yes", SqlTypes.Text), new IField[] {}));
+        Add(Sql.Value(3).DecodeReference(Sql.Value(2), Sql.Value("yes", SqlTypes.Text), Sql.Value("no", SqlTypes.Text)));
+        Add(Sql.Greatest(Sql.Value(7)));
+        Add(Sql.Greatest(Sql.Value(7), Sql.Value(11), Sql.Value(9)));
+        Add(Sql.Least(Sql.Literal("z",SqlTypes.Text), new[]{Sql.Literal("a",SqlTypes.Text),Sql.Literal("m",SqlTypes.Text)}));
+        Add(Sql.FirstNonNull(Sql.Value((int?)null), Sql.Value((int?)12)));
+        Add(Sql.FirstNonNull(Sql.Value(6)));
         Add(Sql.Nvl(Sql.Value(1), Sql.Value(2)).WithNvlDefault(Sql.Value(3)).GetNvlDefault().AsField(SqlTypes.Int32));
         Add(Sql.Nvl(Sql.Value(1), Sql.Value(2)).WithNullFunctionValue(Sql.Value(3)).GetNullFunctionValue().AsField(SqlTypes.Int32));
         Add(Sql.One().NullIf(Sql.Two()).WithNullIfOther(Sql.Value(3)).GetNullIfOther().AsField(SqlTypes.Int32));
@@ -85,6 +107,11 @@ internal static class ConditionalFunctionCases
             object Mismatched(OrmSession s) => Sql.Select(Sql.If(Sql.Unknown(), Sql.Value("v", SqlTypes.Text), Sql.Value<string?>("b"))).First(s);
             object WrongNullModel(OrmSession s) => Sql.Select(Sql.Nvl(Sql.One(), Sql.Two()).GetNullIfOther().AsField(SqlTypes.Int32)).First(s);
             object WrongCaseModel(OrmSession s) => Sql.Select(Sql.One().WithIfTrue(Sql.Two())).First(s);
+            object UnknownList(OrmSession s, Field<int>[] fields) => Sql.Select(Sql.Coalesce(fields)).First(s);
+            object TooShort(OrmSession s) => Sql.Select(Sql.Coalesce<int>(new[]{Sql.One()})).First(s);
+            object ChooseType(OrmSession s, SqlType<int?> type) => Sql.Select(Sql.Choose<int, int?>(Sql.Value(3), type, Sql.One())).First(s);
+            object ChooseNonNull(OrmSession s) => Sql.Select(Sql.Choose<int, int>(Sql.One(), SqlTypes.Int32, Sql.One())).First(s);
+            object DecodeTail(OrmSession s) => Sql.Select(Sql.Decode(Sql.One(), Sql.One(), Sql.One(), new IField[] { Sql.Value("bad", SqlTypes.Text) })).First(s);
             object UnknownType(OrmSession s, SqlType<int> type) => Sql.Select(Sql.Iif(Sql.True(), 1, 2, type)).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
@@ -96,14 +123,14 @@ internal static class ConditionalFunctionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 4 || !sites.Skip(cases.Count).Select(site => site.Diagnostic?.Code)
-            .SequenceEqual(["ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004"]))
+        if (sites.Length != cases.Count + 9 || !sites.Skip(cases.Count).Select(site => site.Diagnostic?.Code)
+            .SequenceEqual(["ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004"]))
             throw new InvalidOperationException("Unexpected conditional diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         var replacements = new List<SiteReplacement>();
         foreach (var (site, test) in sites.Zip(cases))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(test.Source + ": " + site.Diagnostic?.Message);
-            if (test.Source.Contains(".Get", StringComparison.Ordinal) || test.Source.Contains(".WithCaseElse(null)", StringComparison.Ordinal))
+            if (plan.ScalarExpression is { } scalar && ConditionalFieldRecipe.Matches(scalar.Binding) || test.Source.Contains(".Get", StringComparison.Ordinal) || test.Source.Contains(".WithCaseElse(null)", StringComparison.Ordinal))
             {
                 if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var errorText) || replacement is null)
                     throw new InvalidOperationException(test.Source + ": " + errorText);

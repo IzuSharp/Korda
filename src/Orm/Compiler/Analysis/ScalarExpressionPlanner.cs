@@ -82,6 +82,12 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return operands is null ? null : operands with { ConstantValue = new ScalarFieldModel(modelType) };
         }
         if (ScalarCaseStage.Matches(id)) return CaseStage(call, binding, parentGroup);
+        if (ConditionalFieldRecipe.Matches(binding))
+        {
+            if (call.TargetMethod.TypeArguments.Any(t => ScalarValueType.Find(t) is null))
+                return Reject(call, "ORMPC012", "The conditional operation requires known scalar input and result carriers.");
+            return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup, scalarOperands: true);
+        }
         if (ScalarConditional.Matches(id)) return Conditional(call, binding, parentGroup);
         if (id == "comparison.quantified" && call.TargetMethod.Name is "Any" or "All" && call.TargetMethod.TypeArguments is [{ SpecialType: SpecialType.System_String }])
         {
@@ -796,6 +802,16 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
+            if (binding.ResultRuleId == "scalar.choose-fields" && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.SqlTypeReference)
+            {
+                var type = ScalarValueType.Find(call.TargetMethod.TypeArguments[^1])!;
+                if (KnownDescriptor(model, argument.Value, type.Member)) structural = type.Descriptor;
+                else if (type.Carrier == SpecialType.System_String && KnownDescriptor(model, argument.Value, nameof(SqlTypes.NullableText)))
+                    structural = SqlTypes.NullableText.Descriptor;
+                else return Reject(argument.Value, "ORMPC004", "CHOOSE requires a statically known result type.");
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
             if (scalarOperands && binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.StructuralConstant)
             {
                 if (!SymbolEqualityComparer.Default.Equals(parameter.Type, model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlDatePart")) ||
@@ -906,7 +922,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            bool fieldSequence = FixedRowComparison.FieldSequence(parameter.Type) is not null || QueryOrderProof.Sequence(parameter.Type) is not null;
+            bool fieldSequence = FixedRowComparison.FieldSequence(parameter.Type) is not null || QueryOrderProof.Sequence(parameter.Type) is not null ||
+                ConditionalFieldRecipe.ArrayElement(binding, parameter.Type) is not null;
             if (fieldSequence || binding.OperationId == "row.membership" && FixedRowComparison.SqlRowSequence(parameter.Type) is not null)
             {
                 var converted = argument.Value is IConversionOperation { IsImplicit: true, OperatorMethod: null } c ? c.Operand : argument.Value;
