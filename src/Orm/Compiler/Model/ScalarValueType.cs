@@ -41,6 +41,10 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.None, "global::System.DateTimeOffset?", nameof(SqlTypes.NullableTimestampTz), SqlTypes.NullableTimestampTz.Descriptor),
         new(SpecialType.None, "global::System.Guid", nameof(SqlTypes.Uuid), SqlTypes.Uuid.Descriptor),
         new(SpecialType.None, "global::System.Guid?", nameof(SqlTypes.NullableUuid), SqlTypes.NullableUuid.Descriptor),
+        new(SpecialType.None, "global::Korda.Orm.SqlOffsetTime", nameof(SqlTypes.OffsetTime), SqlTypes.OffsetTime.Descriptor),
+        new(SpecialType.None, "global::Korda.Orm.SqlOffsetTime?", nameof(SqlTypes.NullableOffsetTime), SqlTypes.NullableOffsetTime.Descriptor),
+        new(SpecialType.None, "global::System.TimeSpan", nameof(SqlTypes.DayToSecond), SqlTypes.DayToSecond.Descriptor),
+        new(SpecialType.None, "global::System.TimeSpan?", nameof(SqlTypes.NullableDayToSecond), SqlTypes.NullableDayToSecond.Descriptor),
         new(SpecialType.System_Decimal, "decimal", nameof(SqlTypes.Decimal), SqlTypes.Decimal.Descriptor),
         new(SpecialType.System_Decimal, "decimal?", nameof(SqlTypes.NullableDecimal), SqlTypes.NullableDecimal.Descriptor)
     ];
@@ -62,11 +66,16 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         var carrier = lifted ? nullable!.TypeArguments[0] : type;
         if (carrier.SpecialType == SpecialType.None)
         {
+            if (carrier.Name == nameof(SqlOffsetTime) &&
+                carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) == "global::Korda.Orm.SqlOffsetTime" &&
+                carrier.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlOffsetTime).Assembly.FullName)
+                return Of(lifted ? SqlTypes.NullableOffsetTime.Descriptor : SqlTypes.OffsetTime.Descriptor);
             string? platform = carrier.Name switch
             {
                 "BigInteger" => "System.Numerics.BigInteger",
                 "DateOnly" => "System.DateOnly",
                 "TimeOnly" => "System.TimeOnly",
+                "TimeSpan" => "System.TimeSpan",
                 "DateTimeOffset" => "System.DateTimeOffset",
                 "Guid" => "System.Guid",
                 _ => null

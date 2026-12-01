@@ -34,6 +34,8 @@ internal sealed partial class ScalarFieldCompiler
             if (function == FunctionId.Trunc)
                 return SqlSemanticBuilder.TemporalTrunc(first.Node, first.Type, expression.DatePart!.Value);
             var second = values[1];
+            if (expression.Binding.OperationId is "duration.localDateTimeDiff" or "duration.timestampDiff")
+                return SqlSemanticBuilder.TemporalDuration(function, first.Node, first.Type, second.Node, second.Type);
             if (TemporalParts.IsDifference(function))
                 return SqlSemanticBuilder.TemporalDifference(function, first.Node, first.Type, second.Node, second.Type,
                     expression.DatePart!.Value, result);

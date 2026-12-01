@@ -14,6 +14,8 @@ internal static class TemporalFieldRecipes
 
     private static FunctionId? Lookup(string? operation) => operation switch
     {
+        "duration.localDateTimeDiff" => FunctionId.LocalDateTimeDiff,
+        "duration.timestampDiff" => FunctionId.TimestampDiff,
         "temporal.dateAdd" => FunctionId.DateAdd,
         "temporal.dateSub" => FunctionId.DateSub,
         "temporal.dateDiff" => FunctionId.DateDiff,

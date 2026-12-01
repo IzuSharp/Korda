@@ -12,7 +12,7 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class ScalarFunctionCases
 {
-    private sealed record Shape(string Name, string Arguments, IField Field);
+    private sealed record Shape(string Name, string Arguments, IField Field, int FieldOnlyOperands = 0);
 
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
@@ -48,7 +48,30 @@ internal static class ScalarFunctionCases
         var nullableInstants = Fields(SqlTypes.NullableTimestampTz);
         var uuids = Fields(SqlTypes.Uuid);
         var nullableUuids = Fields(SqlTypes.NullableUuid);
+        var offsets = Fields(SqlTypes.OffsetTime);
+        var nullableOffsets = Fields(SqlTypes.NullableOffsetTime);
         Shape[] shapes = [
+            new("CurrentOffsetTime", "", Sql.CurrentOffsetTime()),
+            new("Extract", "oh", Sql.Extract(offsets[0], SqlDatePart.Hour)),
+            new("ExtractLarge", "oh", Sql.ExtractLarge(offsets[0], SqlDatePart.Hour)),
+            new("ExtractLargeNullable", "Oh", Sql.ExtractLargeNullable(nullableOffsets[0], SqlDatePart.Hour)),
+            new("ExtractNullable", "Oh", Sql.ExtractNullable(nullableOffsets[0], SqlDatePart.Hour)),
+            new("LocalDateTimeDiff", "cc", Sql.LocalDateTimeDiff(timestamps[0], timestamps[1])),
+            new("LocalDateTimeDiffNullable", "CC", Sql.LocalDateTimeDiffNullable(nullableTimestamps[0], nullableTimestamps[1])),
+            new("LocalDateTimeDiffNullable", "Cc", Sql.LocalDateTimeDiffNullable(nullableTimestamps[0], timestamps[1]), FieldOnlyOperands: 2),
+            new("LocalDateTimeDiffNullable", "cC", Sql.LocalDateTimeDiffNullable(timestamps[0], nullableTimestamps[1]), FieldOnlyOperands: 1),
+            new("OffsetTime", "o", Sql.OffsetTime(offsets[0])),
+            new("OffsetTimeNullable", "O", Sql.OffsetTimeNullable(nullableOffsets[0])),
+            new("TimestampDiff", "cc", Sql.TimestampDiff(timestamps[0], timestamps[1])),
+            new("TimestampDiffNullable", "CC", Sql.TimestampDiffNullable(nullableTimestamps[0], nullableTimestamps[1])),
+            new("TimestampDiffNullable", "Cc", Sql.TimestampDiffNullable(nullableTimestamps[0], timestamps[1]), FieldOnlyOperands: 2),
+            new("TimestampDiffNullable", "cC", Sql.TimestampDiffNullable(timestamps[0], nullableTimestamps[1]), FieldOnlyOperands: 1),
+            new("Timezone", "o", Sql.Timezone(offsets[0])),
+            new("TimezoneHour", "o", Sql.TimezoneHour(offsets[0])),
+            new("TimezoneHourNullable", "O", Sql.TimezoneHourNullable(nullableOffsets[0])),
+            new("TimezoneMinute", "o", Sql.TimezoneMinute(offsets[0])),
+            new("TimezoneMinuteNullable", "O", Sql.TimezoneMinuteNullable(nullableOffsets[0])),
+            new("TimezoneNullable", "O", Sql.TimezoneNullable(nullableOffsets[0])),
             new("DateAdd", "aim", Sql.DateAdd(dates[0], integers[1], SqlDatePart.Month)),
             new("DateAddNullable", "AIm", Sql.DateAddNullable(nullableDates[0], liftedIntegers[1], SqlDatePart.Month)),
             new("DateDiff", "maa", Sql.DateDiff(SqlDatePart.Month, dates[1], dates[2])),
@@ -436,7 +459,7 @@ internal static class ScalarFunctionCases
             new("Translate", "sss", Sql.Translate(texts[0], texts[1], texts[2])),
         ];
         var calls = shapes.SelectMany(shape => Enumerable.Range(0, 1 << shape.Arguments.Length)
-            .Where(mask => !shape.Arguments.Where((kind, index) => (kind is 'h' or 'm') && (mask & (1 << index)) != 0).Any())
+            .Where(mask => (mask & shape.FieldOnlyOperands) == 0 && !shape.Arguments.Where((kind, index) => (kind is 'h' or 'm') && (mask & (1 << index)) != 0).Any())
             .Select(mask => (Shape: shape, Mask: mask)));
         foreach (var batch in calls.Chunk(80))
             CheckOverloads(basis, profiles, batch, indices);
@@ -451,7 +474,7 @@ internal static class ScalarFunctionCases
         {
             string carrier = char.ToLowerInvariant(kind) switch
             {
-                'a' => "DateOnly", 't' => "TimeOnly", 'c' => "DateTime", 'z' => "DateTimeOffset", 'g' => "Guid",
+                'o' => "SqlOffsetTime", 'a' => "DateOnly", 't' => "TimeOnly", 'c' => "DateTime", 'z' => "DateTimeOffset", 'g' => "Guid",
                 'b' => "byte[]", 's' => "string", 'i' => "int", 'd' => "double", 'l' => "long",
                 _ => throw new InvalidOperationException("Unexpected scalar fixture type.")
             };
@@ -465,6 +488,8 @@ internal static class ScalarFunctionCases
                 call.Shape.Arguments[i] == 'B' ? $"Sql.Value<byte[]?>(p{i})" : call.Shape.Arguments[i] == 'S' ? $"Sql.Value<string?>(p{i})" : $"Sql.Value(p{i})");
             string result = call.Shape.Field switch
             {
+                Field<TimeSpan> => "TimeSpan", Field<TimeSpan?> => "TimeSpan?",
+                Field<SqlOffsetTime> => "SqlOffsetTime", Field<SqlOffsetTime?> => "SqlOffsetTime?",
                 Field<DateOnly> => "DateOnly", Field<DateOnly?> => "DateOnly?",
                 Field<TimeOnly> => "TimeOnly", Field<TimeOnly?> => "TimeOnly?",
                 Field<DateTime> => "DateTime", Field<DateTime?> => "DateTime?",
@@ -497,6 +522,10 @@ internal static class ScalarFunctionCases
                         case Field<int?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<double> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<double?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<SqlOffsetTime> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<SqlOffsetTime?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<TimeSpan> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
+                        case Field<TimeSpan?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<DateOnly> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<DateOnly?> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
                         case Field<TimeOnly> f: Compare(SqlRenderer.Render(Sql.Select(f), profile.Profile)); break;
