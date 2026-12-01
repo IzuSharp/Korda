@@ -46,14 +46,36 @@ internal static class NarrowValuesCases
             wideWriter.Visit(wide.Node, 0);
             File.WriteAllText(Path.Combine(directory, $"wide-values-{profile.Family}.sql"), wideWriter.ToString());
 
-            RejectWidth(Sql.Value((sbyte)1, SqlTypes.Int8));
-            RejectWidth(Sql.Value((byte)1, SqlTypes.UInt8));
-            RejectWidth(Sql.Value((ushort)1, SqlTypes.UInt16));
-            RejectWidth(Sql.Value(1u, SqlTypes.UInt32));
+            CheckCarrier((sbyte)1, SqlTypes.Int8);
+            CheckCarrier((byte)1, SqlTypes.UInt8);
+            CheckCarrier((ushort)1, SqlTypes.UInt16);
+            CheckCarrier(1u, SqlTypes.UInt32);
+            CheckCarrier("x", SqlTypes.Text);
+            CheckCarrier(new byte[] { 7 }, SqlTypes.Binary);
+            CheckCarrier(new DateOnly(2024, 2, 29), SqlTypes.Date);
+            CheckCarrier(new TimeOnly(12, 34, 56), SqlTypes.Time);
+            CheckCarrier(new DateTime(2024, 2, 29), SqlTypes.Timestamp);
+            CheckCarrier(1.25m, SqlTypes.Decimal);
+
+            var nanoseconds = SqlTypes.Define<TimeSpan>(SqlTypes.DayToSecond.Descriptor with { Facets = new(Precision: 7) });
+            var wrongInstant = SqlTypes.Define<int>(new(new("timestamptz"), typeof(int), SqlNullability.NonNull, new()));
+            Reject(() => new Writer(profile).Visit(Sql.Values(Sql.Row(Sql.Value(Sql.Param("too_precise", nanoseconds)))).Node, 0));
+            Reject(() => new Writer(profile).Visit(Sql.Values(Sql.Row(Sql.Value(Sql.Param("invalid_clock", wrongInstant)))).Node, 0));
         }
 
-        void RejectWidth<T>(Field<T> field) =>
-            Reject(() => new Writer(profile).Visit(Sql.Values(Sql.Row(field)).Node, 0));
+        void CheckCarrier<T>(T value, SqlType<T> type)
+        {
+            var field = Sql.Value(value, type);
+            var row = Sql.Values(Sql.Row(field));
+            var checkedWriter = new Writer(profile);
+            checkedWriter.Visit(row.Node, 0);
+            if (checkedWriter.Slots is not [var slot] || slot != ((ParameterNode)field.Node).Slot)
+                throw new Exception("A VALUES conversion must retain its one captured operand.");
+            var unavailable = new Writer(profile, noReadCodecs);
+            Reject(() => unavailable.Visit(row.Node, 0));
+            Reject(() => unavailable.Visit(Sql.Values(Sql.Row(Sql.Literal(value, type))).Node, 0));
+            if (unavailable.Slots.Count != 0) throw new Exception("An unavailable VALUES carrier consumed a bind slot.");
+        }
     }
 
     private static void Reject(Action action)

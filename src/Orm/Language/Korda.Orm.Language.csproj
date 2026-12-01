@@ -11,6 +11,7 @@
     <InternalsVisibleTo Include="Korda.Orm.Rendering" />
     <InternalsVisibleTo Include="Korda.Orm.AdvancedTypes" />
     <InternalsVisibleTo Include="Korda.Orm.Nested" />
+    <InternalsVisibleTo Include="Korda.Orm.PostgreSql" />
     <InternalsVisibleTo Include="Korda.Orm.Dialects.PostgreSql" />
     <InternalsVisibleTo Include="Korda.Orm.Dialects.Sqlite" />
     <InternalsVisibleTo Include="Korda.Orm.Dialects.MySql" />
