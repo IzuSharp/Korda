@@ -125,7 +125,7 @@ internal static class ScalarExpressionCases
             throw new InvalidOperationException("Auto must reject proven SQL argument errors.");
     }
 
-    private static void Compare<T>(CompiledSitePlan plan, ProfileCandidate profile, Query<T> query)
+    internal static void Compare<T>(CompiledSitePlan plan, ProfileCandidate profile, Query<T> query)
     {
         var runtime = SqlRenderer.Render(query, profile.Profile);
         var compiled = plan.Variants.Single().Templates[profile.Name];

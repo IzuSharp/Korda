@@ -22,8 +22,8 @@ internal static class TemplateCompiler
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
         var captures = planner.Captures.ToImmutable();
         var (root, shape) = rowType.SpecialType == SpecialType.System_Int64
-            ? Render(Sql.Select(WideField(expression, planner.Int32Descriptor)))
-            : Render(Sql.Select(IntField(expression, planner.Int32Descriptor)));
+            ? Render(ScalarQuery(expression, WideField, planner.Int32Descriptor))
+            : Render(ScalarQuery(expression, IntField, planner.Int32Descriptor));
         var steps = planner.Steps;
         var inputs = Enumerable.Range(0, steps.Count).ToImmutableArray();
         int bind = steps.Count;
@@ -32,11 +32,14 @@ internal static class TemplateCompiler
         var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.TerminalInternalBind, operation, terminal.Syntax.Span,
             inputs, bind, null, -1, [], layouts.ToImmutable(), 0, site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
         var identity = ClrIdentityBuilder.FromSymbol(rowType, model.Compilation);
-        var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. expression.ReplayRecipes(), projection.ReplayRecipeId!],
+        var recipes = expression.ReplayRecipes();
+        if (expression.Binding.OperationId != "select.where") recipes = recipes.Append(projection.ReplayRecipeId!);
+        var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. recipes],
             [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. inputs, bind], [],
             identity.CanonicalName);
+        var usedCaptures = layouts.Values.SelectMany(l => l.OccurrenceTokenMap).Select(o => o.SourceId).Distinct().Order();
         return new(site, captures, steps.ToImmutable(), planner.Groups, [], [boundary],
-            [new([], 0, root, [.. captures.Select(c => c.Ordinal)], templates.ToImmutable())], "Args_" + site.SiteId,
+            [new([], 0, root, [.. usedCaptures], templates.ToImmutable())], "Args_" + site.SiteId,
             shape, identity.CanonicalName, [], profiles, replay, "Entry_" + site.SiteId) { ScalarExpression = expression };
 
         (SqlNode, ResultShape) Render<T>(Query<T> query)
@@ -60,6 +63,40 @@ internal static class TemplateCompiler
             }
             return (query.Node, query.Projection.Shape);
         }
+    }
+
+    private static Query<T> ScalarQuery<T>(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, SqlTypeDescriptor, Field<T>> field,
+        SqlTypeDescriptor descriptor) => expression.Binding.OperationId switch
+    {
+        "select.where" => ScalarQuery(expression.Operands[0], field, descriptor).Where(Predicate(expression.Operands[1], descriptor)),
+        "select.projection" => Sql.Select(field(expression.Operands[0], descriptor)),
+        _ => Sql.Select(field(expression, descriptor))
+    };
+
+    private static Condition Predicate(ScalarExpressionPlan expression, SqlTypeDescriptor descriptor)
+    {
+        var operands = expression.Operands;
+        switch (expression.Binding.OperationId)
+        {
+            case "atom.a04.true": return Sql.True();
+            case "atom.a04.false": return Sql.False();
+            case "atom.a04.unknown": return Sql.Unknown();
+            case "atom.a04.and": return Predicate(operands[0], descriptor).And(Predicate(operands[1], descriptor));
+            case "atom.a04.or": return Predicate(operands[0], descriptor).Or(Predicate(operands[1], descriptor));
+            case "atom.a04.not": return Predicate(operands[0], descriptor).Not();
+        }
+        var left = IntField(operands[0], descriptor);
+        var right = expression.RawOperandCaptureOrdinal is { } capture ? Parameter(capture, descriptor) : IntField(operands[1], descriptor);
+        return expression.Binding.OperationId switch
+        {
+            "atom.a05.eq" => left.Eq(right),
+            "atom.a05.ne" => left.Ne(right),
+            "atom.a05.lt" => left.Lt(right),
+            "atom.a05.le" => left.Le(right),
+            "atom.a05.gt" => left.Gt(right),
+            "atom.a05.ge" => left.Ge(right),
+            _ => throw new InvalidOperationException("Unknown scalar predicate recipe.")
+        };
     }
 
     // Lower with the runtime's own field constructors. Host-local slots carry only a

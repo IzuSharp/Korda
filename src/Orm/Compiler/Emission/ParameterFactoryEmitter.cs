@@ -14,8 +14,7 @@ internal static class ParameterFactoryEmitter
         var pure = new StringBuilder();
         var validate = new StringBuilder();
         var add = new StringBuilder();
-        if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || !layout.ListShapeInputIds.IsEmpty ||
-            captureCount > 0 && plan.Parameters.IsEmpty)
+        if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || !layout.ListShapeInputIds.IsEmpty)
             throw RewriteVerifier.Invalid("Inconsistent direct capture layout.");
         foreach (var occurrence in plan.Parameters)
         {

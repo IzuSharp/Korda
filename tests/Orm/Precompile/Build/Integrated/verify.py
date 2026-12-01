@@ -128,7 +128,9 @@ def verify(root):
         manifest = json.loads((folder / "manifest.json").read_bytes())
         assert manifest["outcome"] == "Completed" and manifest["inputHash"] == pointer["inputHash"]
         compiled = [site for site in manifest["sites"] if site["classification"] == "Compiled"]
-        assert len(compiled) == 1 and compiled[0]["templates"] and compiled[0]["replay"]
+        assert len(compiled) == 2 and all(site["templates"] and site["replay"] for site in compiled)
+        assert any({"select.where", "atom.a05.ge", "execution.single-or-default-async"} <= set(site["bindingIds"])
+                   for site in compiled)
         assert any("atom.a02.value" in site["bindingIds"] for site in compiled)
         assert any(site["classification"].startswith("Runtime") for site in manifest["sites"])
         return folder, {intermediate / item["ownedRelativePath"] for item in manifest["generatedFiles"]}
@@ -145,7 +147,7 @@ def verify(root):
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     generated_input.verify(root, env)
     build_folder, build_files = generation()
-    assert len(build_files) == 2 and all(path.is_file() for path in build_files)
+    assert len(build_files) == 3 and all(path.is_file() for path in build_files)
     from overlapping_builds import verify as verify_overlapping_builds
     verify_overlapping_builds(root, env)
 

@@ -41,6 +41,10 @@ internal static class Program
 #line default
 #endif
 
+    private static Task<int> Filtered(SqliteConnection db, SqliteServices services, int limit, int threshold, CancellationToken token) =>
+        Sql.Select(Sql.Literal(42)).Where(Sql.Value(Read(4, "left")).Ge(Read(threshold, "right"))).SingleOrDefaultAsync(
+            cancellationToken: Read(token, "token"), session: OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+
 #if EXPLICIT_RUNTIME_DTO
     [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Exercise the generated DTO mapper at runtime.")]
 #endif
@@ -71,6 +75,21 @@ internal static class Program
             try { Query(connection, services, limit, long.MaxValue); throw new Exception("Overflow guard lost."); }
             catch (OverflowException) { }
             if (string.Join(',', Events) != "value") throw new Exception("Session ran after failed conversion.");
+            foreach (int threshold in new[] { 4, 5 })
+            {
+                Events.Clear();
+                before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                int filtered = Filtered(connection, services, limit, threshold, default).GetAwaiter().GetResult();
+                after = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                if (filtered != (threshold == 4 ? 42 : 0) || after - before - 1 != (compiled ? 0 : 2) ||
+                    string.Join(',', Events) != "left,right,token,profile")
+                    throw new Exception($"Filtered async route changed in {args[0]}, limit={limit}.");
+            }
+            var canceled = new CancellationToken(canceled: true);
+            Events.Clear();
+            try { _ = Filtered(connection, services, limit, 4, canceled); throw new Exception("Canceled call returned a task."); }
+            catch (OperationCanceledException e) when (e.CancellationToken == canceled) { }
+            if (string.Join(',', Events) != "left,right,token,profile") throw new Exception("Canceled filter changed argument order.");
             var session = OrmSession.Borrow(connection, profile, services);
             var reading = ReadDto(session);
             if (reading.Value != 1) throw new Exception("Ordinary generated DTO mapping failed.");

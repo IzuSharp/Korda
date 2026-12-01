@@ -206,6 +206,49 @@ internal static partial class Program
         if (string.Join(",", Events) != "token,value") throw new Exception("Session ran after an overflowing capture.");
     }
 
+    private static int Filtered(SqliteConnection db, SqliteServices services, int limit, long right) =>
+        QueryOperations.Where(condition: FieldOperations.Gt(right: checked((int)Read(right, "right")),
+                left: Sql.Value(Read(3, "left"))), query: Sql.Select(Sql.Value(Read(42, "projection"))))
+            .SingleOrDefault(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+
+    private static int Replaced(SqliteConnection db, SqliteServices services, int limit) =>
+        Sql.Select(Sql.Two()).Where(Sql.One().Eq(Read(0, "unused"))).Where(Sql.True())
+            .First(OrmSession.Borrow(db, SqliteProfile.Create(Read(limit, "profile")), services));
+
+    private static Task<long> NoRows(SqliteConnection db, SqliteServices services, int limit) =>
+        Sql.Select(Sql.Two().Add(Sql.One())).Where(Sql.False().Or(Sql.Unknown()).Not().And(Sql.True()))
+            .FirstAsync(OrmSession.Borrow(db, SqliteProfile.Create(limit), services));
+
+    private static void CheckFilters(SqliteConnection db, SqliteServices services, int limit, bool original)
+    {
+        int Run(long right) => original ? OriginalFiltered(db, services, limit, right) : Filtered(db, services, limit, right);
+        bool hit = !original && limit == 32766;
+        foreach (int right in new[] { 2, 4 })
+        {
+            Events.Clear();
+            long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+            int result = Run(right);
+            if (result != (right == 2 ? 42 : 0) || Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1 != (hit ? 0 : 3) ||
+                string.Join(",", Events) != "right,left,projection,profile") throw new Exception("Filtered row, route or effects changed.");
+        }
+        Events.Clear();
+        try { Run(long.MaxValue); throw new Exception("Expected checked conversion."); }
+        catch (OverflowException) { }
+        if (string.Join(",", Events) != "right") throw new Exception("Throwing predicate evaluated later source arguments.");
+        Events.Clear();
+        long first = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+        int retained = original ? OriginalReplaced(db, services, limit) : Replaced(db, services, limit);
+        if (retained != 2 || string.Join(",", Events) != "unused,profile" ||
+            Sql.Param("probe", SqlTypes.Int32).Id.Value - first - 1 != (hit ? 0 : 1))
+            throw new Exception("A replaced WHERE must retain its original effects and disappear from the SQL.");
+        try
+        {
+            (original ? OriginalNoRows(db, services, limit) : NoRows(db, services, limit)).GetAwaiter().GetResult();
+            throw new Exception("SQL UNKNOWN passed the filter.");
+        }
+        catch (InvalidOperationException) { }
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -215,6 +258,8 @@ internal static partial class Program
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             CheckExpressions(connection, services, limit);
+            CheckFilters(connection, services, limit, original: true);
+            CheckFilters(connection, services, limit, original: false);
             CheckAsync(connection, services, limit, original: true);
             CheckAsync(connection, services, limit, original: false);
             Events.Clear();

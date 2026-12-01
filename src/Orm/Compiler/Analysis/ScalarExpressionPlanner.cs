@@ -44,10 +44,20 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Reject(call, "ORMPC012", "The field has no frozen replay recipe.");
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
+        string id = binding.OperationId;
+        if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" && call.Arguments.IsEmpty)
+            return new(binding, call, null, null, [], null);
+        if (id is "select.projection" or "select.where" or "atom.a04.and" or "atom.a04.or" or "atom.a04.not")
+            return Composite(call, binding, null, id is "select.projection" or "atom.a04.not" ? 1 : 2, false, parentGroup);
+        if (id is "atom.a05.eq" or "atom.a05.ne" or "atom.a05.lt" or "atom.a05.le" or "atom.a05.gt" or "atom.a05.ge")
+        {
+            if (field is null || call.TargetMethod.TypeArguments is not [{ SpecialType: SpecialType.System_Int32 }])
+                return Reject(call, "ORMPC012", "This comparison requires a proved Int32 operand recipe.");
+            return Composite(call, binding, field, 2, true, parentGroup);
+        }
         if (field is null || call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
             !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
-        string id = binding.OperationId;
         bool numeric = id is "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply";
         if (carrier.SpecialType != (numeric ? SpecialType.System_Int64 : SpecialType.System_Int32))
             return Reject(call, "ORMPC012", "This scalar carrier has no typed result recipe.");
@@ -88,7 +98,7 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
         return new(binding, call, null, captured, [], null);
     }
 
-    private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol field,
+    private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
         int arity, bool allowRawRight, int? parentGroup)
     {
         if (call.Arguments.Length != arity || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
@@ -107,8 +117,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.RawValue, [], null));
                 continue;
             }
-            if (parameter.Type is not INamedTypeSymbol { TypeArguments: [{ SpecialType: SpecialType.System_Int32 }] } childType ||
-                !SymbolEqualityComparer.Default.Equals(childType.OriginalDefinition, field))
+            if (field is not null && (parameter.Type is not INamedTypeSymbol { TypeArguments: [{ SpecialType: SpecialType.System_Int32 }] } childType ||
+                !SymbolEqualityComparer.Default.Equals(childType.OriginalDefinition, field)))
                 return Reject(argument.Value, "ORMPC012", "The operation requires closed Int32 field operands.");
             int start = Steps.Count;
             int group = nextGroup;

@@ -15,12 +15,12 @@ var source = SourceText.From(input, Encoding.UTF8, SourceHashAlgorithm.Sha256);
 var tree = CSharpSyntaxTree.ParseText(source, path: args[0]);
 var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
     .Distinct().Select(path => MetadataReference.CreateFromFile(path));
-// Compile the exact original async method alongside the generated sites, so the native
-// consumer observes the same C# source once through each route.
+// Run the identical expressions in the same native binary with and without compilation.
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
-var asyncOriginal = consumer.Members.OfType<MethodDeclarationSyntax>().Single(m => m.Identifier.ValueText == "AsyncCardinality")
-    .WithIdentifier(SyntaxFactory.Identifier("OriginalAsyncCardinality"));
+var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
+    .Where(m => m.Identifier.ValueText is "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows")
+    .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
 bool runtimeGuard = typeof(Korda.Orm.Execution.OrmSession).GetMethod("MatchesCompiledProfile",
@@ -28,7 +28,7 @@ bool runtimeGuard = typeof(Korda.Orm.Execution.OrmSession).GetMethod("MatchesCom
     && resultType == typeof(bool);
 var expectedGuard = SyntaxFactory.ParseMemberDeclaration("private static bool HasCallerSessionGuard => " +
     (runtimeGuard ? "true;" : "false;"))!;
-var baseline = unit.WithMembers([consumer.WithMembers([asyncOriginal, expectedGuard])]);
+var baseline = unit.WithMembers([consumer.WithMembers([.. originalMethods, expectedGuard])]);
 var oracle = CSharpSyntaxTree.Create(baseline, (CSharpParseOptions)tree.Options, "OriginalAsync.g.cs", Encoding.UTF8);
 var compilation = CSharpCompilation.Create("IndependentConsumer", [tree, oracle], references,
     new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable));
@@ -36,7 +36,7 @@ var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
 var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, checksum, SqlPrecompilePolicy.Auto,
     [new("sqlite", SqliteProfile.Create(), "fixture")], catalog.Bindings, catalog.Matches, default);
-if (sites.Length != 35) throw new Exception("Expected all original scalar terminal and expression sites.");
+if (sites.Length != 38) throw new Exception("Expected all original scalar terminal and expression sites.");
 var replacements = new List<SiteReplacement>();
 foreach (var site in sites)
 {

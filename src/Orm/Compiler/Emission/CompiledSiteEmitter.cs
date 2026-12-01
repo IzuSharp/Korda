@@ -33,13 +33,19 @@ internal static class CompiledSiteEmitter
             boundary.Operation.BindingId != terminal.OperationId)
             return false;
 
-        if (call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation select ||
-            select.Syntax is not InvocationExpressionSyntax query || select.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != SelectField ||
-            select.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" || select.Arguments is not [{ Value: IInvocationOperation atom }] ||
-            atom.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" || atom.Syntax is not InvocationExpressionSyntax field)
+        if (call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation queryCall ||
+            queryCall.Syntax is not InvocationExpressionSyntax query || queryCall.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" ||
+            plan.ScalarExpression is not { } expression || !ScalarExpressionEmitter.Supports(expression))
             return false;
-        if (plan.ScalarExpression is not { } expression || expression.Invocation.Syntax != field ||
-            !ScalarExpressionEmitter.Supports(expression)) return false;
+        bool filtered = expression.Binding.OperationId == "select.where";
+        var root = queryCall;
+        if (!filtered)
+        {
+            if (queryCall.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != SelectField ||
+                queryCall.Arguments is not [{ Value: IInvocationOperation atom }]) return false;
+            root = atom;
+        }
+        if (expression.Invocation.Syntax != root.Syntax) return false;
         if (plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')) ||
             original.Span != plan.Site.SourceSpan || plan.ProfileCandidates.IsEmpty || boundary.TerminalSiteId != plan.Site.SiteId ||
             variant.Templates.Count != plan.ProfileCandidates.Length ||
@@ -68,7 +74,7 @@ internal static class CompiledSiteEmitter
             return false;
         }
         var scalar = ScalarExpressionEmitter.Build(expression, plan, variant, replay, qualified);
-        var replacement = QueryExpressionRewriter.Replace(original, qualified, query, scalar.Edits, operand.Rewrite, staticCall);
+        var replacement = QueryExpressionRewriter.Replace(original, qualified, query, scalar.Edits, operand.Rewrite, staticCall, filtered);
         string resultType = terminal.RowType.SpecialType == SpecialType.System_Int32 ? "int" : "long";
         var source = EmitClass(className, plan, variant, boundary, operand, scalar, resultType, call.TargetMethod.Name, terminal.IsAsync);
         output = new(original, replacement, className + ".g.cs", source);
@@ -113,7 +119,7 @@ internal static class CompiledSiteEmitter
                 internal static {{returnType}} Run(Args field, {{sessionType}} session{{tokenParameter}})
                 {
             {{dispatch}}
-                    return {{Exec}}QueryExecutionExtensions.{{terminal}}({{Orm}}Sql.Select({{scalar.Replay}}), {{actual}}{{tokenArgument}});
+                    return {{Exec}}QueryExecutionExtensions.{{terminal}}({{scalar.Replay}}, {{actual}}{{tokenArgument}});
                 }
             }
             """;

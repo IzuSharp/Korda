@@ -10,7 +10,7 @@ internal static class QueryExpressionRewriter
     // Apply every span against the original document. Preserve the caller's complete value,
     // type, connection and session argument syntax (including named arguments and conversions).
     internal static InvocationExpressionSyntax Replace(InvocationExpressionSyntax original, string owner,
-        InvocationExpressionSyntax select, IReadOnlyList<TextChange> scalar, TextChange? session, bool staticCall)
+        InvocationExpressionSyntax select, IReadOnlyList<TextChange> scalar, TextChange? session, bool staticCall, bool filtered)
     {
         var source = SourceText.From(original.ToString());
         var edits = new List<TextChange>();
@@ -26,10 +26,18 @@ internal static class QueryExpressionRewriter
             Edit(original.Expression.Span, owner + ".Run");
             var argument = (ArgumentSyntax)select.Parent!;
             if (argument.NameColon is { } name) Edit(name.Name.Span, "field");
-            // Retain checked/unchecked and parenthesized contexts surrounding the field.
-            Edit(TextSpan.FromBounds(select.SpanStart, select.ArgumentList.OpenParenToken.Span.End), "");
-            if (select.ArgumentList.Arguments[0].NameColon is { } fieldName) Edit(fieldName.Span, "");
-            Edit(select.ArgumentList.CloseParenToken.Span, "");
+            if (!filtered)
+            {
+                // The plain scalar form stores the field directly. A filtered query owns all its clauses.
+                Edit(TextSpan.FromBounds(select.SpanStart, select.ArgumentList.OpenParenToken.Span.End), "");
+                if (select.ArgumentList.Arguments[0].NameColon is { } fieldName) Edit(fieldName.Span, "");
+                Edit(select.ArgumentList.CloseParenToken.Span, "");
+            }
+        }
+        else if (filtered)
+        {
+            Edit(new TextSpan(select.SpanStart, 0), owner + ".Run(");
+            Edit(TextSpan.FromBounds(select.Span.End, original.ArgumentList.OpenParenToken.Span.End), ",");
         }
         else
         {
