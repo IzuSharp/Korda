@@ -97,6 +97,36 @@ def verify():
             msbuild("Apply", invocation, error="ORMPC018")
             assert source.read_text() == "// normal source edit: " + name
             assert {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in protected} == before
+        # Exercise path validation against inert fixture files. Each generation is
+        # independent of the currently applied Compile items and all sources.
+        neighbor = project / "outside-generated-root.cs"
+        neighbor.write_text("// test fixture")
+        for shape in ("parent segment", "absolute file", "linked file"):
+            source.write_text("// source edited before " + shape)
+            invocation = prepare()
+            receipt = private / "requests" / invocation / "result.json"
+            result = json.loads(receipt.read_bytes())
+            plan, = (f for f in result["generatedFiles"] if f["kind"] == "Plan")
+            owned = Path(plan["ownedRelativePath"])
+            candidate = obj / owned
+            if shape == "parent segment":
+                # This spelling denotes the same file and still violates the canonical path contract.
+                plan["ownedRelativePath"] = str(owned.parent / ".." / owned.parent.name / owned.name)
+            elif shape == "absolute file":
+                plan["ownedRelativePath"] = str(neighbor)
+            else:
+                candidate.unlink()
+                candidate.symlink_to(neighbor)
+            if shape != "parent segment":
+                plan["sha256"] = hashlib.sha256(neighbor.read_bytes()).hexdigest()
+            for record in (receipt, candidate.parent / "manifest.json"):
+                record.write_text(json.dumps(result))
+            untouched = [neighbor, source, project / "A.cs", *protected]
+            snapshot = {path: (path.read_bytes(), path.stat().st_mtime_ns) for path in untouched}
+            msbuild("Apply", invocation, error="ORMPC018")
+            assert {path: (path.read_bytes(), path.stat().st_mtime_ns) for path in untouched} == snapshot, shape
+            if shape == "linked file":
+                assert candidate.is_symlink() and candidate.resolve() == neighbor
         source.write_bytes(saved)
         swapped = prepare()
         receipt = private / "requests" / swapped / "result.json"
