@@ -24,6 +24,12 @@ var source = $$"""
         int ReadFirstOrDefault(OrmSession session, Query<int> query) => query.FirstOrDefault(session);
         int ReadSingle(OrmSession session, Query<int> query) => query.Single(session);
         int ReadSingleOrDefault(OrmSession session, Query<int> query) => query.SingleOrDefault(session);
+        System.Threading.Tasks.Task<int> FirstAsync(OrmSession s, Query<int> q) => q.FirstAsync(s);
+        System.Threading.Tasks.Task<int> FirstOrDefaultAsync(OrmSession s, Query<int> q) => q.FirstOrDefaultAsync(s);
+        System.Threading.Tasks.Task<int> SingleAsync(OrmSession s, Query<int> q) =>
+            QueryExecutionExtensions.SingleAsync(cancellationToken: default, query: q, session: s);
+        System.Threading.Tasks.Task<int> SingleOrDefaultAsync(OrmSession s, Query<int> q) => q.SingleOrDefaultAsync(s, default);
+        System.Threading.Tasks.Task<int> BoundAsync(OrmSession s, BoundCommand<int> cmd) => cmd.SingleAsync(s);
         int BoundFirstOrDefault(OrmSession session, BoundCommand<int> command) => command.FirstOrDefault(session);
         int BoundSingle(OrmSession session, BoundCommand<int> command) => command.Single(session);
         int BoundSingleOrDefault(OrmSession session, BoundCommand<int> command) => command.SingleOrDefault(session);
@@ -68,7 +74,9 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
     string? endpoint = method.Identifier.ValueText switch
     {
         "ReadFirstOrDefault" => "execution.first-or-default", "ReadSingle" => "execution.single",
-        "ReadSingleOrDefault" => "execution.single-or-default", _ => null
+        "ReadSingleOrDefault" => "execution.single-or-default",
+        "FirstAsync" => "execution.first-async", "FirstOrDefaultAsync" => "execution.first-or-default-async",
+        "SingleAsync" => "execution.single-async", "SingleOrDefaultAsync" => "execution.single-or-default-async", _ => null
     };
     if (endpoint is not null) Check(seen.SetEquals([endpoint]), "Wrong cardinality endpoint: " + endpoint);
     if (method.Identifier.ValueText == "Capture")

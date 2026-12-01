@@ -52,13 +52,16 @@ internal static class CompilerHost
         var sites = ImmutableArray.CreateBuilder<SiteEvidence>();
         var coverage = ImmutableArray.CreateBuilder<SourceCoverage>();
         List<SiteReplacement> replacements = [];
+        var deferredInputs = new List<Diagnostic>();
         var policy = Enum.Parse<SqlPrecompilePolicy>(request.Mode);
         var matcher = new KnownMethodMatcher(catalog.Bindings, catalog.Matches);
         foreach (var (source, tree) in request.Sources.Zip(original.SyntaxTrees))
         {
             token.ThrowIfCancellationRequested();
+            var missing = FluentFrontend.MissingSymbols(schema.Compilation.GetSemanticModel(tree), token);
+            deferredInputs.AddRange(missing);
             var found = FluentFrontend.Analyze(schema.Compilation, tree, source.File.LogicalPath, source.File.Sha256,
-                policy, profiles, catalog.Bindings, catalog.Matches, token, declared?.DefaultProfiles);
+                policy, profiles, catalog.Bindings, catalog.Matches, token, declared?.DefaultProfiles, missing);
             var evidence = new List<SiteEvidence>();
             foreach (var candidate in found)
             {
@@ -109,7 +112,7 @@ internal static class CompilerHost
             return result with { Outcome = CompilerOutcome.Rejected };
         token.ThrowIfCancellationRequested();
         Microsoft.CodeAnalysis.CSharp.CSharpCompilation bound;
-        try { bound = RewriteVerifier.Apply(schema.Compilation, replacements); }
+        try { bound = RewriteVerifier.Apply(schema.Compilation, replacements, deferredInputs); }
         catch (RebindException e)
         {
             var issue = e.Diagnostic;
@@ -119,8 +122,8 @@ internal static class CompilerHost
                     Range(issue.Location.SourceSpan, location.Span, location.Path), null, null)]);
         }
         if (request.Project.DesignTimeBuild) return result;
-        var outputs = schema.Sources.Select(s => new DocumentOutput(s.HintName, "Schema", null, Encoding.UTF8.GetBytes(s.Text))).ToList();
-        outputs.AddRange(replacements.Select(r => new DocumentOutput(r.GeneratedPath, "Plan", null, Encoding.UTF8.GetBytes(r.GeneratedSource))));
+        var outputs = schema.Sources.Select(s => new DocumentOutput(s.HintName, "Schema", null, GeneratedSourceBytes(s.Text))).ToList();
+        outputs.AddRange(replacements.Select(r => new DocumentOutput(r.GeneratedPath, "Plan", null, GeneratedSourceBytes(r.GeneratedSource))));
         var changed = replacements.Select(r => r.Original.SyntaxTree.FilePath).ToHashSet(StringComparer.Ordinal);
         foreach (var source in request.Sources.Where(s => changed.Contains(s.File.FullPath)))
         {
@@ -136,6 +139,10 @@ internal static class CompilerHost
         }
         return GenerationDirectory.Publish(request, result, outputs, token);
     }
+
+    // These files have no original encoding. Mark them explicitly so Csc does not use /codepage.
+    private static byte[] GeneratedSourceBytes(string text) =>
+        [.. Encoding.UTF8.GetPreamble(), .. Encoding.UTF8.GetBytes(text)];
 
     private static SourceRange Range(Microsoft.CodeAnalysis.Text.TextSpan span, Microsoft.CodeAnalysis.Text.LinePositionSpan line, string path) =>
         new(path, span.Start, span.Length, line.Start.Line + 1, line.Start.Character + 1, line.End.Line + 1, line.End.Character + 1);

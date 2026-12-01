@@ -41,6 +41,8 @@ def verify():
         snapshot = json.loads((ROOT / "tests/Orm/Schema/Archive.korda-schema.json").read_bytes())
         settings = json.loads((host / "catalog/profiles/sqlite-3.45.json").read_bytes())["ProfileDomain"]["RequiredSettings"]
         snapshot["profile"]["settings"] = [{"name": key, "value": value} for key, value in settings.items()]
+        # Csc's fallback code page also applies to newly generated physical C# files.
+        snapshot["generation"]["namespace"] = "Example.Archivé"
         canonical = json.dumps(snapshot).encode()
         # The same semantic snapshot can have a different byte fingerprint.
         schema.write_bytes(b"\n" + canonical)
@@ -48,13 +50,13 @@ def verify():
 using Korda.Orm;
 using Korda.Orm.Execution;
 public class App {
-    public object Archive => Example.Archive.Tables.Archive;
+    public object Archive => Example.Archiv\\u00e9.Tables.Archive;
     public int Read(System.Data.Common.DbConnection connection, ProviderServices services) =>
         Sql.Select(Sql.One()).First(OrmSession.Borrow(connection, SqliteProfile.Create(), services));
 }
 """)
         project = XML.fromstring("""<Project Sdk="Microsoft.NET.Sdk">
-<PropertyGroup><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup>
+<PropertyGroup><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable><CodePage>1252</CodePage></PropertyGroup>
 <Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.props"/>
 <ItemGroup><AdditionalFiles Include="Archive.korda-schema.json" KordaOrmGeneration="Generate" /></ItemGroup>
 <Import Project="../cohort/buildTransitive/Korda.Orm.Precompile.targets"/>
@@ -91,7 +93,7 @@ public class App {
         candidate, = site["candidates"]
         assert candidate["provenance"] == "schema:" + evidence["canonicalHash"]
         assert len(site["templates"]) == 1
-        assert evidence["referenceHash"] == "source" and evidence["schemaId"] == "korda-schema-v1:Example.Archive"
+        assert evidence["referenceHash"] == "source" and evidence["schemaId"] == "korda-schema-v1:Example.Archivé"
         assert len(evidence["memberMapHash"]) == 64 and evidence["additionalFileIdentity"] == schema.name
         assert evidence["canonicalHash"] != hashlib.sha256(schema.read_bytes()).hexdigest()
         assert any(f["kind"] == "Schema" for f in manifest["generatedFiles"])

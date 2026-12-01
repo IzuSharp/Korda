@@ -9,6 +9,8 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as XML
 
+import generated_input
+import reference_inputs
 import source_edits
 import transitive
 
@@ -121,8 +123,12 @@ def verify(root):
     with local_package.open("rb") as candidate, restored_package.open("rb") as consumed:
         assert hashlib.file_digest(candidate, "sha256").digest() == hashlib.file_digest(consumed, "sha256").digest()
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
+    generated_input.verify(root, env)
     build_folder, build_files = generation()
     assert len(build_files) == 2 and all(path.is_file() for path in build_files)
+    from overlapping_builds import verify as verify_overlapping_builds
+    verify_overlapping_builds(root, env)
+
     def modes(enabled, *options):
         folder = None
         requests = set()
@@ -172,6 +178,7 @@ def verify(root):
     assert require_folder != auto_folder
     sdk("clean")
     assert not require_folder.exists() and not auto_folder.exists() and not build_folder.exists() and (intermediate / "KordaOrm.Build.lock").is_file()
+    reference_inputs.verify(root, env)
     source_edits.verify(app, sdk, env)
     print("Automatic compiler import, Native AOT Auto/Off/Auto and Require/Off/Require, immutable output reuse and corruption checks passed.")
 
