@@ -37,6 +37,7 @@ internal sealed partial class ScalarCodecs
             v => new NpgsqlInet(v.Address, v.PrefixLength), v => new SqlInet(v.Address, v.Netmask), AdvancedTypeCatalog.Inet.CodecId);
         Identity<System.Net.IPNetwork>(AdvancedTypeCatalog.Cidr.Type.Descriptor.Id.Value, NpgsqlDbType.Cidr, "cidr",
             AdvancedTypeCatalog.Cidr.CodecId);
+        RegisterExtensions();
         RegisterJson();
         RegisterTemporal();
         RegisterArrays();
@@ -55,9 +56,9 @@ internal sealed partial class ScalarCodecs
 
     private void Add<T, TStore>(string id, NpgsqlDbType store, string[] wires, Func<T, TStore> encode, Func<TStore, T> decode,
         string[]? aliases = null, SqlTypeId? element = null, Func<DbDataReader, int, TStore>? read = null,
-        Func<NpgsqlParameter>? createOutput = null)
+        Func<NpgsqlParameter>? createOutput = null, string wireSchema = "pg_catalog")
     {
-        var codec = new PgCodec<T, TStore>(id, store, wires, encode, decode, element, read, createOutput);
+        var codec = new PgCodec<T, TStore>(id, store, wires, encode, decode, element, read, createOutput, wireSchema);
         builder.AddWrite<T>(new(id), codec).AddRead<T>(new(id), null, codec);
         foreach (var alias in aliases ?? []) builder.AddRead<T>(new(id), alias, codec);
     }

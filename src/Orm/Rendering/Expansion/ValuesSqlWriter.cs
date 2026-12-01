@@ -24,6 +24,52 @@ internal static class ValuesSqlWriter
         var facets = type.Facets;
         if (facets.Domain is not null || facets.ElementType is not null || cell.ConversionId is not null)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+        if (type.Id.Value is "timestamptz" or "interval-day-second")
+        {
+            bool elapsed = type.Id.Value == "interval-day-second";
+            bool nullable = type.Nullability == SqlNullability.Nullable;
+            var expected = elapsed
+                ? (nullable ? SqlTypes.NullableDayToSecond.Descriptor : SqlTypes.DayToSecond.Descriptor)
+                : (nullable ? SqlTypes.NullableTimestampTz.Descriptor : SqlTypes.TimestampTz.Descriptor);
+            var dateTimeCarrier = nullable ? SqlTypes.NullableTimestamp.Descriptor.ClrIdentity : SqlTypes.Timestamp.Descriptor.ClrIdentity;
+            if (type.Nullability == SqlNullability.Unknown || facets.Length is not null || facets.Scale is not null ||
+                facets.Precision is < 0 or > 6 ||
+                type.ClrIdentity != expected.ClrIdentity && (elapsed || type.ClrIdentity != dateTimeCarrier))
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            string codec = (elapsed, writer.Profile.Family) switch
+            {
+                (false, _) => "clock.utc-datetime",
+                (true, DatabaseFamily.MySql) => "mysql.interval-day-second.micros.v1",
+                _ => "mariadb.interval-day-second.micros.v1"
+            };
+            var row = capabilities.Require("relation.values", type.Id.Value);
+            if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.Contains(codec))
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            WriteCast(elapsed ? "SIGNED" : FormattableString.Invariant($"DATETIME({facets.Precision ?? 6})"));
+            return;
+        }
+        if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor)
+        {
+            var row = capabilities.Require("relation.values", "uuid");
+            if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.Contains("values.uuid.canonical"))
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            WriteCast("CHAR(36) CHARACTER SET ascii");
+            return;
+        }
+        if (type == Sql.GetDataType<JsonText>().Descriptor || type == Sql.GetDataType<JsonText?>().Descriptor)
+        {
+            if (capabilities.Require("relation.values", "json").State != SqlCapabilityState.Emulated)
+                throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
+            if (writer.Profile.Family == DatabaseFamily.MySql) WriteCast("JSON");
+            else
+            {
+                // MariaDB 11.8 represents JSON as text. Its root path keeps the complete document and SQL NULL.
+                writer.Write("JSON_EXTRACT(");
+                writer.Visit(cell.Value, 0);
+                writer.Write(", '$')");
+            }
+            return;
+        }
         if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor)
         {
             var row = capabilities.Require("relation.values", "float32");
@@ -47,6 +93,12 @@ internal static class ValuesSqlWriter
         }
         var target = type.Id.Value switch
         {
+            "boolean" when type == SqlTypes.Boolean.Descriptor || type == SqlTypes.NullableBoolean.Descriptor => "SIGNED",
+            "int8" when type == SqlTypes.Int8.Descriptor || type == SqlTypes.NullableInt8.Descriptor => "SIGNED",
+            "uint8" when type == SqlTypes.UInt8.Descriptor || type == SqlTypes.NullableUInt8.Descriptor => "UNSIGNED",
+            "uint16" when type == SqlTypes.UInt16.Descriptor || type == SqlTypes.NullableUInt16.Descriptor => "UNSIGNED",
+            "uint32" when type == SqlTypes.UInt32.Descriptor || type == SqlTypes.NullableUInt32.Descriptor => "UNSIGNED",
+            "decimal-integer" when type == SqlTypes.DecimalInteger.Descriptor || type == SqlTypes.NullableDecimalInteger.Descriptor => "DECIMAL(65,0)",
             "int64" when type == SqlTypes.Int64.Descriptor || type == SqlTypes.NullableInt64.Descriptor => "SIGNED",
             "uint64" when type == SqlTypes.UInt64.Descriptor || type == SqlTypes.NullableUInt64.Descriptor => "UNSIGNED",
             "float64" when type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor => "DOUBLE",
@@ -61,13 +113,8 @@ internal static class ValuesSqlWriter
                 FormattableString.Invariant($"DECIMAL({precision},{facets.Scale ?? 0})"),
             _ => throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire")
         };
-        var availability = target switch
-        {
-            "SIGNED" or "UNSIGNED" => "integral",
-            "DOUBLE" => "float64",
-            _ => null
-        };
-        if (availability is not null && capabilities.Require("relation.values", availability).State != SqlCapabilityState.Emulated)
+        string availability = type.Id.Value is "int64" or "uint64" ? "integral" : type.Id.Value;
+        if (capabilities.Require("relation.values", availability).State != SqlCapabilityState.Emulated)
             throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
         WriteCast(target);
 

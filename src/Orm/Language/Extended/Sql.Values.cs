@@ -137,9 +137,11 @@ public static partial class Sql
     {
         // A NULL in the first prepared row must not determine the physical UNION column type.
         if (expression is ParameterNode or LiteralNode { Value: TypedLiteral.NullValue } ||
-            column.Type.Id.Value == "float32" ||
+            column.Type.Id.Value is "float32" or "json" or "uuid" or "timestamptz" or "interval-day-second" ||
             column.ConversionId is not null && column.ConversionId == ValuesCheckedConversion(column.Type) ||
-            expression is LiteralNode && column.Type.Id.Value is ("int8" or "uint8" or "uint16" or "uint32" or "int64" or "uint64" or "float64"))
+            expression is LiteralNode && column.Type.Id.Value is
+                ("boolean" or "int8" or "uint8" or "uint16" or "uint32" or "int64" or "uint64" or "decimal-integer" or "float64" or
+                 "text" or "binary" or "date" or "time" or "timestamp" or "decimal"))
             return new CastNode(expression, column.Type, column.ConversionId) { ValuesParameterType = true };
         return expression;
     }

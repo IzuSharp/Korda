@@ -20,13 +20,18 @@ internal static class MySqlResultConversions
         {
             var column = shape.Columns[i];
             typeId = column.Type.Id.Value;
-            if (column.ConversionId is not null || typeId is not ("int16" or "int32" or "float32")) continue;
+            if (column.ConversionId is not null || typeId is not ("int16" or "int32" or "float32" or "uuid" or "timestamptz")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
             if (!requiresConversion) continue;
             physical ??= shape.Columns.ToBuilder();
-            physical[i] = column with { ConversionId = typeId == "float32"
-                ? "values.float32.exact" : SqlSemanticBuilder.CheckedIntegerConversion(column.Type) };
+            physical[i] = column with { ConversionId = typeId switch
+            {
+                "float32" => "values.float32.exact",
+                "uuid" => "values.uuid.canonical",
+                "timestamptz" => "clock.utc-datetime",
+                _ => SqlSemanticBuilder.CheckedIntegerConversion(column.Type)
+            } };
         }
         return physical is null ? shape : shape with { Columns = physical.MoveToImmutable() };
 
@@ -41,7 +46,11 @@ internal static class MySqlResultConversions
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
-                case CastNode { ValuesParameterType: true, ResultType.Id.Value: "float32" } when typeId == "float32":
+                case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
+                    when typeId == "timestamptz":
+                case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }
+                    when typeId == "timestamptz":
+                case CastNode { ValuesParameterType: true, ResultType.Id.Value: var id } when id == typeId && id is "float32" or "uuid" or "timestamptz":
                     return true;
                 case NullabilityNode lift:
                     return Carries(lift.Value);

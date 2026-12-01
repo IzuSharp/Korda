@@ -42,6 +42,12 @@ internal static class ScalarCodecs
             v => DateTime.SpecifyKind(v, DateTimeKind.Unspecified), v => TemporalCodecs.Utc((DateTime)v));
         Add("timestamptz", MySqlDbType.Timestamp, (r,i) => new DateTimeOffset(TemporalCodecs.Utc(r.GetDateTime(i))),
             v => v.UtcDateTime, v => new DateTimeOffset(TemporalCodecs.Utc((DateTime)v)));
+        Add("timestamptz", MySqlDbType.DateTime, (r,i) => TemporalCodecs.Utc(r.GetDateTime(i)),
+            accepts: c => c.ProviderType is MySqlDbType.DateTime or MySqlDbType.Timestamp,
+            readOnly: "clock.utc-datetime");
+        Add("timestamptz", MySqlDbType.DateTime, (r,i) => new DateTimeOffset(TemporalCodecs.Utc(r.GetDateTime(i))),
+            accepts: c => c.ProviderType is MySqlDbType.DateTime or MySqlDbType.Timestamp,
+            readOnly: "clock.utc-datetime");
         Add("interval-day-second", MySqlDbType.Int64, (r,i) => TimeSpan.FromTicks(checked(r.GetInt64(i) * 10)),
             v => v.Ticks / 10, v => TimeSpan.FromTicks(checked((long)v * 10)),
             conversions: [family == DatabaseFamily.MySql
@@ -58,6 +64,9 @@ internal static class ScalarCodecs
         Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)),
             accepts: SignedCast, readOnly: "cast.int32.checked");
 
+        Add("uuid", MySqlDbType.VarChar, (r,i) => Guid.ParseExact(r.GetString(i), "D"),
+            accepts: column => column.ProviderType is MySqlDbType.VarChar or MySqlDbType.VarString && column.ColumnSize == 36,
+            readOnly: "values.uuid.canonical");
         Add("float32", MySqlDbType.Double, (r,i) => ExactSingle(r.GetDouble(i)), readOnly: "values.float32.exact");
 
         var strictUtf8 = new UTF8Encoding(false, true);

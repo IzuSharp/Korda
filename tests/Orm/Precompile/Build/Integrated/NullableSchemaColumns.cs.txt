@@ -1,0 +1,58 @@
+using Example.Archive;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+internal static class NullableSchemaColumns
+{
+    private static Row<long?, string?> ReadPair(OrmSession session) =>
+        Sql.Select(second: Tables.Archive.Note, first: Tables.Archive.MaybeNumber).From(Tables.Archive.Table).Single(session);
+
+    private static Row<long?, string?> DistinctPair(OrmSession session) =>
+        Sql.SelectDistinct(Tables.Archive.MaybeNumber, Tables.Archive.Note).From(Tables.Archive.Table).Single(session);
+
+    private static long? Number(OrmSession session) =>
+        Sql.Select(Tables.Archive.MaybeNumber).From(Tables.Archive.Table).Single(session);
+
+    private static string? Note(OrmSession session) =>
+        Sql.Select(Tables.Archive.Note).From(Tables.Archive.Table).Single(session);
+
+    private static Row<string?, long?> Returned(OrmSession session) =>
+        Sql.Update(Tables.Archive.Table).Set(Tables.Archive.Id, 19L).AllRows()
+            .ReturningResult(Tables.Archive.Note, Tables.Archive.MaybeNumber).Single(session);
+
+    internal static void Verify()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var command = db.CreateCommand();
+        command.CommandText = "CREATE TABLE Archive(Id INTEGER, Note TEXT, Tag TEXT, MaybeNumber INTEGER); INSERT INTO Archive(Id) VALUES(7)";
+        command.ExecuteNonQuery();
+        foreach (int limit in new[] { 32766, 41 })
+        {
+            var profile = SqliteProfile.Create(limit);
+            var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+            foreach (bool missing in new[] { true, false })
+            {
+                command.CommandText = missing ? "UPDATE Archive SET Note=NULL, MaybeNumber=NULL" :
+                    "UPDATE Archive SET Note='value', MaybeNumber=4294967309";
+                command.ExecuteNonQuery();
+                string? text = missing ? null : "value";
+                long? number = missing ? null : 4294967309L;
+                long before = Sql.Param("probe", SqlTypes.Int32).Id.Value;
+                if (ReadPair(session) != new Row<long?, string?>(number, text) || Number(session) != number || Note(session) != text ||
+                    Returned(session) != new Row<string?, long?>(text, number))
+                    throw new Exception("A generated physical column lost its SQL NULL, value or ordinal.");
+                if (Sql.Param("probe", SqlTypes.Int32).Id.Value - before - 1 != (limit == 32766 ? 0 : 1))
+                    throw new Exception("The nullable schema update did not follow the expected compiled or replay route.");
+                command.CommandText = "INSERT INTO Archive(Id, Note, MaybeNumber) SELECT Id, Note, MaybeNumber FROM Archive";
+                command.ExecuteNonQuery();
+                if (DistinctPair(session) != new Row<long?, string?>(number, text))
+                    throw new Exception("DISTINCT changed duplicate nullable physical columns.");
+                command.CommandText = "DELETE FROM Archive WHERE rowid=(SELECT max(rowid) FROM Archive)";
+                command.ExecuteNonQuery();
+            }
+        }
+    }
+}

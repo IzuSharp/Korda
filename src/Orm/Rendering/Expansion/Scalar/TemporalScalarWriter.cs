@@ -68,6 +68,21 @@ internal static class TemporalScalarWriter
                 if (node.Function == FunctionId.OffsetDateTime) Argument();
                 else Text("(REPLACE(CURRENT_TIMESTAMP, ' ', 'T') || '.000000Z')");
                 return true;
+            case FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime when mysql:
+                string instantId = node.Function switch
+                {
+                    FunctionId.OffsetDateTime => "scalar.offsetDateTime",
+                    FunctionId.CurrentOffsetDateTime => "scalar.currentOffsetDateTime",
+                    _ => "scalar.currentInstant"
+                };
+                var instant = writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(instantId, instantId);
+                if (writer.Profile.Settings.GetValueOrDefault("time_zone") != "+00:00" ||
+                    instant is not { State: SqlCapabilityState.Emulated } || !instant.RequiredCodecIds.Contains("clock.utc-datetime"))
+                    throw ExpansionSelect.Unsupported(writer.Profile, "clock.utc-datetime");
+                if (node.Function == FunctionId.OffsetDateTime) Wrap("CAST(", " AS DATETIME(6))");
+                // jOOQ's zero-argument clocks use the server's default whole-second precision.
+                else Text("UTC_TIMESTAMP()");
+                return true;
             case FunctionId.CurrentInstant when postgres:
                 Text("CURRENT_TIMESTAMP");
                 return true;
@@ -112,9 +127,10 @@ internal static class TemporalScalarWriter
                 return true;
             case FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime:
                 string clockId = node.Function == FunctionId.CurrentOffsetDateTime ? "scalar.currentOffsetDateTime" : "scalar.offsetDateTime";
-                if (!postgres || writer.Profile.MinimumVersion.Major != 18 || !writer.Profile.Settings.TryGetValue("TimeZone", out string? timeZone) ||
-                    timeZone != "UTC" || writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(clockId, clockId) is not { State: SqlCapabilityState.Native })
-                    throw new KordaOrmException("KORM-DIALECT-001", "OffsetDateTime", "The UTC-only constructor requires a PostgreSQL UTC session.");
+                if (!postgres || writer.Profile.MinimumVersion.Major != 18 ||
+                    writer.Profile.Rules?.DescribeCapabilities(writer.Profile).Require(clockId, clockId) is not { State: SqlCapabilityState.Native })
+                    throw ExpansionSelect.Unsupported(writer.Profile, clockId);
+                // PostgreSQL transmits timestamptz as an instant. Session TimeZone changes its text display only.
                 if (node.Function == FunctionId.CurrentOffsetDateTime) Text("CURRENT_TIMESTAMP");
                 else Argument();
                 return true;
