@@ -154,6 +154,7 @@ if (suite is "all" or "semantics")
     }
     FilteredScalarCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarExpressionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    TextMeasureCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarValueCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ConditionalProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

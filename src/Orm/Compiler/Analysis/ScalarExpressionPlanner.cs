@@ -60,7 +60,8 @@ internal sealed class ScalarExpressionPlanner(SemanticModel model, QuerySite sit
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier.SpecialType) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
-        if (carrier.SpecialType == SpecialType.System_String && TextFieldRecipes.Has(binding))
+        if (carrier.SpecialType == SpecialType.System_String && TextFieldRecipes.Has(binding) ||
+            carrier.SpecialType == SpecialType.System_Int32 && TextFieldRecipes.IsMeasure(binding))
             return Composite(call, binding, field, binding.ParameterRoles.Length, false, parentGroup, SpecialType.System_String);
         bool numeric = id is "arithmetic.add" or "arithmetic.subtract" or "arithmetic.multiply";
         if (carrier.SpecialType != (numeric ? SpecialType.System_Int64 : SpecialType.System_Int32))
