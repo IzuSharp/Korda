@@ -27,7 +27,7 @@ internal static partial class ExplicitBindingProof
                 Match(combined, "execution.render-and-bind", out var combinedMethod) && Positional(terminal) &&
                 combined.Arguments is [{ Value: IInvocationOperation mixedQuery }, { Value: IInvocationOperation selected }, { }] &&
                 Positional(combined) && ProviderProfileFactory.IsTrusted(selected) &&
-                mixedQuery.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed"))
+                mixedQuery.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter"))
                 return ExplicitQueryProof.Read(terminal, combined, combined, mixedQuery, selected, combinedMethod!, combinedMethod!, combinedResult, model, matcher, token);
             if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var endpoint) ||
                 !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
@@ -50,7 +50,7 @@ internal static partial class ExplicitBindingProof
                 query = select;
             }
             if (page is null && endpoint.ValueType is { } expressionType && query.Descendants().OfType<IInvocationOperation>().Any(call =>
-                matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed"))
+                matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter"))
                 return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, expressionType, model, matcher, token);
             if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
                 query.Arguments is not [{ Value: IInvocationOperation field }]) return null;

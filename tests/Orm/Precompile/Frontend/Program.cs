@@ -150,6 +150,9 @@ if (suite is "all" or "semantics" or "sources")
 
 if (suite is "all" or "semantics" or "routines")
     RoutineMetadataCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "percentiles")
+    PercentileCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+
 if (suite is "all" or "semantics" or "postgres")
 {
     PostgresDeclarationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
