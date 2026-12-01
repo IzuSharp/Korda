@@ -3,6 +3,8 @@ using System.Text;
 using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Emission;
+using Korda.Orm.Compiler.Rewrite;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Precompile.Protocol;
@@ -37,8 +39,13 @@ internal static class SchemaProjectionCases
                 long Mixed(OrmSession s) => Sql.Select(Tables.Archive.Id).From(alternate::Example.Archive.Tables.Archive.Table).First(s);
             }
             """ : source;
+        var degrees = Enumerable.Range(2, 21);
+        var wide = degrees.Select(degree =>
+            $"Row<{string.Join(',', Enumerable.Repeat("long", degree))}> Degree{degree}(OrmSession s) => " +
+            $"Sql.Select({string.Join(',', Enumerable.Repeat("Tables.Archive.Id", degree))}).From(Tables.Archive.Table).First(s);");
+        program += "\nclass WideQueries {" + string.Join("\n", wide) + "}";
         var text = SourceText.From(program, Encoding.UTF8, SourceHashAlgorithm.Sha256);
-        var tree = CSharpSyntaxTree.ParseText(text, path: "Queries.cs");
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("Queries.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
         var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
         if (errors.Length > 0) throw new Exception(string.Join("\n", errors.AsEnumerable()));
@@ -46,9 +53,10 @@ internal static class SchemaProjectionCases
         var schemas = CompiledSchemaReader.Read(compilation, references, inputs, default);
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default, schemas: schemas);
-        if (sites.Length != (inputs.IsEmpty ? 6 : 5) || sites.Skip(2).Take(2).Any(s => s.Diagnostic?.Code != "ORMPC003") ||
+        int originalCount = inputs.IsEmpty ? 6 : 5;
+        if (sites.Length != originalCount + 21 || sites.Skip(2).Take(2).Any(s => s.Diagnostic?.Code != "ORMPC003") ||
             sites[4].Diagnostic?.Code != "ORMPC002" || inputs.IsEmpty && sites[5].Diagnostic?.Code != "ORMPC003" ||
-            sites.Skip(2).Any(s => s.Plan is not null))
+            sites.Skip(2).Take(originalCount - 2).Any(s => s.Plan is not null))
             throw new Exception("An unverified receiver, FROM overload or differently owned source was accepted.");
         var declaration = Table.Define(new SqlName(["Archive"]));
         var id = declaration.Column("Id", SqlTypes.Int64);
@@ -63,6 +71,31 @@ internal static class SchemaProjectionCases
             if (!spans.SequenceEqual(order) || site.EvaluationSteps[i == 0 ? 2 : 0].Kind != EvaluationStepKind.TerminalArgument)
                 throw new Exception("A generated schema getter crossed another original evaluation boundary.");
         }
+        var replacements = new List<SiteReplacement>();
+        var table = declaration.WithColumns(id);
+        foreach (var (degree, site) in degrees.Zip(sites.Skip(originalCount)))
+        {
+            var plan = site.Plan ?? throw new Exception(site.Diagnostic?.Message);
+            var select = typeof(Sql).GetMethods().Single(m => m.Name == "Select" && m.GetGenericArguments().Length == degree &&
+                m.GetParameters().Length == degree && m.GetParameters().All(p => p.ParameterType.IsGenericType && p.ParameterType.GetGenericTypeDefinition() == typeof(Field<>)));
+            var method = select.MakeGenericMethod(Enumerable.Repeat(typeof(long), degree).ToArray());
+            var ordinary = method.Invoke(null, Enumerable.Repeat<object>(id, degree).ToArray())!;
+            var check = typeof(SchemaProjectionCases).GetMethod(nameof(CompareProjection),
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.MakeGenericMethod(method.ReturnType.GetGenericArguments()[0]);
+            foreach (var profile in profiles) check.Invoke(null, [plan, profile, ordinary, table, degree]);
+            if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var reason)) throw new Exception(reason);
+            replacements.Add(replacement);
+        }
+        RewriteVerifier.Apply(compilation, replacements);
+    }
+
+    private static void CompareProjection<T>(CompiledSitePlan plan, ProfileCandidate profile, Query<T> query, Table from, int degree)
+    {
+        var ordinary = SqlRenderer.Render(query.From(from), profile.Profile);
+        var compiled = plan.Variants.Single().Templates[profile.Name];
+        if (ordinary.Result.Columns.Length != degree || ordinary.Id != compiled.TemplateId || ordinary.Sql != compiled.Sql ||
+            !ordinary.Result.Members.SequenceEqual(compiled.Result!.Members) || !ordinary.Result.Columns.SequenceEqual(compiled.Result.Columns))
+            throw new Exception($"SELECT degree {degree} differs from the ordinary projection on {profile.Name}.");
     }
 
     internal static void Carriers(CSharpCompilation basis, SchemaSnapshot snapshot, SchemaInput original, ImmutableArray<ProfileCandidate> profiles)
