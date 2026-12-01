@@ -43,12 +43,13 @@ def verify_published(app, env):
     sites = [s for s in sites if s not in document_access]
     document_changes = [s for s in sites if set(s["bindingIds"]) & {
         "document.json-keys", "document.json-set", "document.json-replace", "document.json-insert", "document.json-remove",
-        "model.e13.jsonbreplace.replace-value"}]
-    assert len(document_changes) == 6 and all(len(s["templates"]) == 1 for s in document_changes)
+        "model.e13.jsonbreplace.replace-value", "model.e13.jsonbinsert.read-value"}]
+    assert len(document_changes) == 9 and all(len(s["templates"]) == 1 for s in document_changes)
     assert any({"model.e13.jsonbreplace.replace-value", "model.e13.jsonbreplace.read-value"} <= set(s["bindingIds"]) for s in document_changes)
+    assert any("model.e13.jsonbinsert.read-value" in s["bindingIds"] for s in document_changes)
     sites = [s for s in sites if s not in document_changes]
     document_queries = [s for s in sites if "document.json-query" in s["bindingIds"]]
-    assert len(document_queries) == 3 and all(len(s["templates"]) == 1 for s in document_queries)
+    assert len(document_queries) == 4 and all(len(s["templates"]) == 1 for s in document_queries)
     assert any({"model.e13.jsonquery.read-type", "model.e13.jsonquery.replace-type"} <= set(s["bindingIds"]) for s in document_queries)
     assert any({"model.e13.jsonquery.read-path", "model.e13.jsonquery.replace-path"} <= set(s["bindingIds"]) for s in document_queries)
     sites = [s for s in sites if s not in document_queries]

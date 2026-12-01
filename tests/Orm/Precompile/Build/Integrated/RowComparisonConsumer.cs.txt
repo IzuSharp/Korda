@@ -208,6 +208,45 @@ internal static class RowComparisonConsumer
                 catch (KordaOrmException error) when (error.Code == "KORM-BIND-001") { }
                 if (openCalls != 1) throw new Exception("A missing window parameter advanced to the session.");
             }
+            var mutationTrace = new List<string>();
+            int ReadReplacement() { mutationTrace.Add("value"); return 29; }
+            string ReadPath() { mutationTrace.Add("path"); return "$.n"; }
+            OrmSession ChangeSession() { mutationTrace.Add("open"); return session; }
+            bool pgMutation = db.GetType().Namespace == "Npgsql";
+            try
+            {
+                var changed = original ? OriginalRows.CapturedJsonChange(ReadReplacement, ReadPath, ChangeSession) :
+                    CompiledRows.CapturedJsonChange(ReadReplacement, ReadPath, ChangeSession);
+                using var result = System.Text.Json.JsonDocument.Parse(changed!.Value.JsonData());
+                if (pgMutation || result.RootElement.GetProperty("n").GetInt32() != 29)
+                    throw new Exception("The typed JSON replacement lost its integral representation.");
+            }
+            catch (KordaOrmException error) when (pgMutation && error.Code == "KORM-DIALECT-001" && error.Operation == "json.mutation.path-lowering") { }
+            if (!mutationTrace.SequenceEqual(["value", "path", "open"])) throw new Exception("Named JSON mutation arguments changed order.");
+            mutationTrace.Clear();
+            int replacement = original ? OriginalRows.CapturedJsonChangeOperand(ReadReplacement, ReadPath, ChangeSession) :
+                CompiledRows.CapturedJsonChangeOperand(ReadReplacement, ReadPath, ChangeSession);
+            if (replacement != 29 || !mutationTrace.SequenceEqual(["value", "path", "open"])) throw new Exception("The JSON change model lost an evaluated argument.");
+            mutationTrace.Clear();
+            string RefusePath() { mutationTrace.Add("path"); throw new FormatException("invalid replacement path"); }
+            try
+            {
+                _ = original ? OriginalRows.CapturedJsonChangeOperand(ReadReplacement, RefusePath, ChangeSession) :
+                    CompiledRows.CapturedJsonChangeOperand(ReadReplacement, RefusePath, ChangeSession);
+                throw new Exception("A discarded JSON path lost its getter exception.");
+            }
+            catch (FormatException error) when (error.Message == "invalid replacement path") { }
+            if (!mutationTrace.SequenceEqual(["value", "path"])) throw new Exception("The session was evaluated after the failing JSON path.");
+            mutationTrace.Clear();
+            string SelectPath() { mutationTrace.Add("path"); return "$.row"; }
+            JsonText SourceDocument() { mutationTrace.Add("doc"); return JsonText.Parse("{\"field\":2}"); }
+            var selectedValue = original ? OriginalRows.CapturedDocumentQuery(SelectPath, ChangeSession) : CompiledRows.CapturedDocumentQuery(SelectPath, ChangeSession);
+            var selectedKeys = original ? OriginalRows.CapturedDocumentKeys(SourceDocument, ChangeSession) : CompiledRows.CapturedDocumentKeys(SourceDocument, ChangeSession);
+            using (var result = System.Text.Json.JsonDocument.Parse(selectedValue!.Value.JsonData()))
+            using (var keys = System.Text.Json.JsonDocument.Parse(selectedKeys!.Value.JsonData()))
+                if (result.RootElement.GetArrayLength() != 2 || result.RootElement[1].GetInt32() != 2 ||
+                    keys.RootElement.GetArrayLength() != 1 || keys.RootElement[0].GetString() != "field" ||
+                    !mutationTrace.SequenceEqual(["path", "open", "doc", "open"])) throw new Exception("Captured JSON paths or document keys changed.");
             JsonText? keyList = original ? OriginalRows.ClosedJsonKeys(session) : CompiledRows.ClosedJsonKeys(session);
             using (var keys = System.Text.Json.JsonDocument.Parse(keyList!.Value.JsonData()))
                 if (keys.RootElement.GetArrayLength() != 1 || keys.RootElement[0].GetString() != "n") throw new Exception("JSON keys changed.");

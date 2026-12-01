@@ -13,14 +13,17 @@ internal sealed partial class StructuralSqlOperand
         if (input is not IInvocationOperation call || !ReferenceEquals(call, CapturedCall)) return false;
         var method = call.TargetMethod;
         var binding = matcher.Match(method).Binding;
-        if (binding?.ResultRuleId != "document.captured-access") return false;
-        if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != "Korda.Orm.Sql." + method.Name ||
-            method.Parameters.Length != 2) throw new Unproved(call, "ORMPC004", "The document access requires its registered two-operand overload.");
-        var arguments = new object?[2];
+        if (binding?.ResultRuleId is not ("document.captured-access" or "document.captured-change" or "document.captured-query")) return false;
+        if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != "Korda.Orm.Sql." + method.Name)
+            throw new Unproved(call, "ORMPC004", "The JSON operation requires its registered overload.");
+        var declaration = call.Arguments.SingleOrDefault(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.SqlTypeReference);
+        var type = declaration is null ? null : Read(declaration.Value, declaration.Parameter!.Type) as SqlTypeDescriptor;
+        var arguments = new object?[method.Parameters.Length - (declaration is null ? 0 : 1)];
         var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>();
         foreach (var inputArgument in call.Arguments.OrderBy(a => a.Parameter!.Ordinal))
         {
             var parameter = inputArgument.Parameter!;
+            if (ReferenceEquals(inputArgument, declaration)) continue;
             if (binding.ParameterRoles[parameter.Ordinal].Role == ArgumentRole.SqlChild)
             {
                 arguments[parameter.Ordinal] = Read(inputArgument.Value, parameter.Type);
@@ -33,6 +36,9 @@ internal sealed partial class StructuralSqlOperand
             {
                 SpecialType.System_String when parameter.Ordinal == 1 => (ParameterField(SqlTypes.Text, ordinal), StructuralInputType.Text),
                 SpecialType.System_Int32 when parameter.Ordinal == 1 => (ParameterField(SqlTypes.Int32, ordinal), StructuralInputType.Int32),
+                _ when parameter.Ordinal == 2 && type is not null => (StructuralArrayModel.RecoverField(
+                    new SqlFieldOperand(SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1), type), ParameterValues.Empty, type), type, inputArgument),
+                    StructuralInputType.DeclaredType),
                 _ when parameter.Ordinal == 0 && DocumentScalar.Find(parameter.Type)?.Member == nameof(Sql.JsonType) =>
                     (ParameterField(Sql.JsonType, ordinal), StructuralInputType.Json),
                 _ when parameter.Ordinal == 0 && DocumentScalar.Find(parameter.Type)?.Member == nameof(Sql.JsonbType) =>
@@ -42,7 +48,12 @@ internal sealed partial class StructuralSqlOperand
             arguments[parameter.Ordinal] = operand.Field;
             slots.Add(new(ordinal, inputArgument, operand.Field.TypeDescriptor, operand.Type));
         }
-        result = StructuralJsonAccess.Apply(method.Name, arguments, call);
+        result = binding.ResultRuleId switch
+        {
+            "document.captured-query" => ReadJsonQuery(method.Name, arguments, call),
+            "document.captured-change" => StructuralJsonChange.Apply(method.Name, arguments, call),
+            _ => StructuralJsonAccess.Apply(method.Name, arguments, call)
+        };
         IncludesStructuralQuery = true;
         recipes.Add(binding.ReplayRecipeId);
         CapturedSlots = slots.ToImmutable();

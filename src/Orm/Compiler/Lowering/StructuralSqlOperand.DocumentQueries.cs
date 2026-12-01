@@ -15,15 +15,7 @@ internal sealed partial class StructuralSqlOperand
         foreach (var argument in call.Arguments)
             args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
         bool change = binding.ResultRuleId == "document.closed-change";
-        result = change ? StructuralJsonChange.Apply(call.TargetMethod.Name, args, input) : (call.TargetMethod.Name, args) switch
-        {
-            (nameof(Sql.JsonQuery), [Field<JsonText> value, Field<string> path]) => Sql.JsonQuery(value, path),
-            (nameof(Sql.JsonQuery), [Field<JsonText?> value, Field<string> path]) => Sql.JsonQuery(value, path),
-            (nameof(Sql.JsonbQuery), [Field<JsonbText> value, Field<string> path]) => Sql.JsonbQuery(value, path),
-            (nameof(Sql.JsonbQuery), [Field<JsonbText?> value, Field<string> path]) => Sql.JsonbQuery(value, path),
-            (_, [IField model, ..]) => StructuralFieldDispatch.Visit(model, new JsonQueryModel(call.TargetMethod.Name, args, input), input),
-            _ => throw new Unproved(input, "ORMPC004", "The JSON query requires closed document and path fields.")
-        };
+        result = change ? StructuralJsonChange.Apply(call.TargetMethod.Name, args, input) : ReadJsonQuery(call.TargetMethod.Name, args, input);
         if (!binding.ReceiverOperations.IsEmpty && args[0] is IField receiver)
         {
             var family = change ? StructuralJsonChange.Kind(receiver, input) : QueryProjection.Payload(receiver).Node switch
@@ -38,6 +30,16 @@ internal sealed partial class StructuralSqlOperand
         recipes.Add(binding.ReplayRecipeId);
         return true;
     }
+
+    private static object? ReadJsonQuery(string name, object?[] args, IOperation input) => (name, args) switch
+    {
+        (nameof(Sql.JsonQuery), [Field<JsonText> value, Field<string> path]) => Sql.JsonQuery(value, path),
+        (nameof(Sql.JsonQuery), [Field<JsonText?> value, Field<string> path]) => Sql.JsonQuery(value, path),
+        (nameof(Sql.JsonbQuery), [Field<JsonbText> value, Field<string> path]) => Sql.JsonbQuery(value, path),
+        (nameof(Sql.JsonbQuery), [Field<JsonbText?> value, Field<string> path]) => Sql.JsonbQuery(value, path),
+        (_, [IField model, ..]) => StructuralFieldDispatch.Visit(model, new JsonQueryModel(name, args, input), input),
+        _ => throw new Unproved(input, "ORMPC004", "The JSON query requires closed document and path fields.")
+    };
 
     private sealed record JsonQueryModel(string Name, object?[] Arguments, IOperation At) : IStructuralFieldOperation
     {

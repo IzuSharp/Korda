@@ -31,16 +31,17 @@ internal static class StructuralInputEmitter
         var fields = new List<string>();
         var assignments = new List<string>();
         var replayArguments = new List<ArgumentSyntax>();
-        string? declaredType = input.ArrayDeclaration?.Parameter!.Type.ToDisplayString(TypeName);
+        var declaration = input.Declaration;
+        string? declaredType = declaration?.Parameter!.Type.ToDisplayString(TypeName);
         foreach (var argument in input.Arguments)
         {
             int ordinal = argument.Parameter!.Ordinal;
             string source = RuntimeValuePlanner.SourceExpression(argument).ToString();
-            if (ordinal == 0 && declaredType is not null)
+            if (ReferenceEquals(argument, declaration))
             {
                 declarations.Add(declaredType + " declaration");
                 callArguments.Add("declaration: " + source);
-                names[ordinal] = state + ".Declaration";
+                if (input.Method.ResultRuleId == "array.captured") names[ordinal] = state + ".Declaration";
             }
             else if (StructuralInputQuery.IsRaw(input.Method.ParameterRoles[ordinal].Role))
             {
@@ -79,6 +80,7 @@ internal static class StructuralInputEmitter
             {
                 StructuralInputType.ArrayType => "declaration.Type",
                 StructuralInputType.ElementType => "declaration.Element",
+                StructuralInputType.DeclaredType => "declaration",
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
                 StructuralInputType.Text => Orm + "SqlTypes.Text",
                 StructuralInputType.Json => Orm + "Sql.GetDataType<" + Orm + "JsonText>()",
