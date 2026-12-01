@@ -39,7 +39,7 @@ internal static class MySqlJsonValueWriter
         {
             // Native RETURNING FLOAT produces zero on overflow even with DEFAULT ON ERROR.
             // Materialize one DOUBLE extraction before applying the requested FLOAT error policy.
-            writer.Write("(SELECT CAST(");
+            writer.Write("(SELECT CAST(CAST(");
             if (node.OnError.Policy == DocumentOnOutcome.Error)
                 writer.Write("j.v");
             else
@@ -47,7 +47,8 @@ internal static class MySqlJsonValueWriter
                 string overflow = node.OnError.Policy == DocumentOnOutcome.Value ? SingleDefault(node.OnError) : "NULL";
                 writer.Write("CASE WHEN ABS(j.v) > 3.4028234663852886e38 THEN " + overflow + " ELSE j.v END");
             }
-            writer.Write(" AS FLOAT) FROM (SELECT ");
+            // FLOAT text metadata loses low binary32 bits. The result reader checks the widened exact value.
+            writer.Write(" AS FLOAT) AS DOUBLE) FROM (SELECT ");
         }
         // PREPARE otherwise infers a generic document marker that JSON_VALUE rejects.
         writer.Write("JSON_VALUE(CAST(");

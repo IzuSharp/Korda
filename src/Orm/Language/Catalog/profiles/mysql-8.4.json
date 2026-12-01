@@ -14022,7 +14022,9 @@
       "LoweringRuleId": "mysql.json-value.checked-float",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -14190,7 +14192,9 @@
       "LoweringRuleId": "mysql.json-value.checked-float",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -14410,7 +14414,9 @@
       "LoweringRuleId": "mysql.json-value.checked-float",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -14588,7 +14594,9 @@
       "LoweringRuleId": "mysql.json-value.checked-float",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -15516,7 +15524,9 @@
       "LoweringRuleId": "mysql.json-value.checked-float",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -15961,7 +15971,9 @@
       "LoweringRuleId": "mysql.json-value.checked-float",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -16139,7 +16151,9 @@
       "LoweringRuleId": "mysql.json-value.checked-float",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {
@@ -16356,7 +16370,9 @@
       "LoweringRuleId": "mysql.json-value.checked-float",
       "Phase": "Dialect",
       "ReasonId": null,
-      "RequiredCodecIds": [],
+      "RequiredCodecIds": [
+        "values.float32.exact"
+      ],
       "Transport": "Any"
     },
     {

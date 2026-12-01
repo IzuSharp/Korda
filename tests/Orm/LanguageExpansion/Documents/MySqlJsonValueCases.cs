@@ -53,6 +53,9 @@ internal static class MySqlJsonValueCases
         foreach (var id in new[] { "document.returning", "document.null-on-empty", "document.error-on-empty", "document.default-on-empty",
                                    "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
+            var singleRow = caps.Require(id, "mysql.json-value.fixed-path.float");
+            if (singleRow.State != SqlCapabilityState.Emulated || !singleRow.RequiredCodecIds.Contains("values.float32.exact"))
+                throw new Exception("Missing checked FLOAT wire capability " + id);
             if (caps.Require(id, "mysql.json-value.fixed-path.signed").State != SqlCapabilityState.Native ||
                 caps.Require(id, "mysql.json-value.parameter-path").ReasonId != "document.mysql.json-value.path")
                 throw new Exception("Missing exact MySQL JSON_VALUE capability " + id);

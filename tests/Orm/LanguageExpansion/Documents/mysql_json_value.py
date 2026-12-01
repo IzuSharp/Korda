@@ -43,7 +43,7 @@ def verify(client, directory, env=None):
             assert result.returncode and expected in result.stderr, (label, result.stderr)
         else:
             assert result.returncode == 0 and result.stdout.strip() == expected, (label, result.stdout, result.stderr)
-    for label, sql_type in [("ordinary", "bigint"), ("single", "float")]:
+    for label, sql_type in [("ordinary", "bigint"), ("single", "double")]:
         selected = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
         create = "CREATE TEMPORARY TABLE korda_json_value_metadata AS " + selected + " AS extracted"
         script = ("SET @cmd=CONVERT(0x" + create.encode().hex() +

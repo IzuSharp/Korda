@@ -36,6 +36,8 @@ internal static class MySqlResultConversions
             switch (node)
             {
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
+                case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
+                    when typeId == "float32" && target == SqlTypes.NullableFloat32.Descriptor:
                 case CastNode { ValuesParameterType: true, ResultType.Id.Value: "float32" } when typeId == "float32":
                     return true;
                 case NullabilityNode lift:
