@@ -48,6 +48,19 @@ internal static partial class NameInspectionLiteral
         catch (Exception e) when (e is KordaOrmException or ArgumentException) { diagnostic = "ORMPC008"; return null; }
     }
 
+    internal static SqlName? ReadIdentifier(IOperation expression, KnownMethodMatcher matcher,
+        ImmutableArray<MethodBinding>.Builder bindings, out string diagnostic)
+    {
+        diagnostic = "ORMPC004";
+        try { return Name(expression, matcher, bindings); }
+        catch (UnprovenOperand) { return null; }
+        catch (Exception error) when (error is KordaOrmException or ArgumentException)
+        {
+            diagnostic = "ORMPC008";
+            return null;
+        }
+    }
+
     private static SqlName? Name(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
         if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier" } operation)

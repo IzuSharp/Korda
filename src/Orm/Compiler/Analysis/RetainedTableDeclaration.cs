@@ -8,8 +8,15 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
-    private static object? RetainedLocal(ILocalReferenceOperation local, KnownMethodMatcher matcher,
+    internal static Table? ReadRetainedPhysicalTable(ILocalReferenceOperation local, KnownMethodMatcher matcher,
         ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        try { return RetainedLocal(local, matcher, bindings, physicalDefinitionOnly: true) as Table; }
+        catch (UnprovenOperand) { return null; }
+    }
+
+    private static object? RetainedLocal(ILocalReferenceOperation local, KnownMethodMatcher matcher,
+        ImmutableArray<MethodBinding>.Builder bindings, bool physicalDefinitionOnly = false)
     {
         if (local.SemanticModel is not { } model || local.Local.RefKind != RefKind.None ||
             local.Local.DeclaringSyntaxReferences is not [var reference] || reference.SyntaxTree != local.Syntax.SyntaxTree ||
@@ -36,8 +43,9 @@ internal static partial class NameInspectionLiteral
         {
             // This local initializer stays in the caller. Its declaration position identifies the same
             // relation on every host-side read without allocating or predicting an application ID.
-            return new Table(new RelationId(reference.Span.Start + 1L), identifier, null, []);
+            return new Table(new RelationId(-1L - reference.Span.Start), identifier, null, []);
         }
+        if (physicalDefinitionOnly) throw new UnprovenOperand();
         if (value.Type is INamedTypeSymbol { Name: "Field" }) return ClosedField(value, matcher, bindings);
         return Declaration(value, matcher, bindings);
     }
@@ -121,7 +129,7 @@ internal static partial class NameInspectionLiteral
         else if (method.Name == nameof(SchemaMetadata.GetTable) && method.ContainingType.Name == nameof(SchemaMetadata))
             result = ClosedField(args[0], matcher, bindings) is Field<int> field ? field.GetTable() : throw new UnprovenOperand();
         else if (method.Name == nameof(DdlModel.WithEnforced)) result = Known<SqlConstraint>(args[0]).WithEnforced(args[1].ConstantValue is { HasValue: true, Value: bool enforced } ? enforced : throw new UnprovenOperand());
-        else if (method.Name == nameof(DdlModel.WithName)) result = Known<SqlConstraint>(args[0]).WithName(Name(args[1], matcher, bindings) ?? throw new UnprovenOperand());
+        else if (method.Name == nameof(DdlModel.WithName)) result = Known<SqlConstraint>(args[0]).WithName(IsNull(args[1]) ? null : Name(args[1], matcher, bindings) ?? throw new UnprovenOperand());
         else if (receiver is null) throw new UnprovenOperand();
         else
         {

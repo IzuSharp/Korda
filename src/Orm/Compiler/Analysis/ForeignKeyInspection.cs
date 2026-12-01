@@ -7,6 +7,13 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
+    internal static SqlConstraint? ReadForeignKey(IInvocationOperation expression, KnownMethodMatcher matcher,
+        ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        try { return Declaration(expression, matcher, bindings) as SqlConstraint; }
+        catch (UnprovenOperand) { return null; }
+    }
+
     private static object DeclaredForeignKey(IInvocationOperation call, MethodBinding binding, KnownMethodMatcher matcher,
         ImmutableArray<MethodBinding>.Builder bindings)
     {

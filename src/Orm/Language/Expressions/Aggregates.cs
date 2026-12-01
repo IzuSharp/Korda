@@ -42,110 +42,119 @@ public static partial class Sql
 
     /// <summary>Returns a nullable decimal using SQL SUM over int16.</summary>
     public static Field<decimal?> Sum(Field<short> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int16", "aggregate.int-sum.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int16");
 
     /// <summary>Returns a nullable decimal using SQL SUM over int16.</summary>
     public static Field<decimal?> Sum(Field<short?> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int16", "aggregate.int-sum.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int16");
 
     /// <summary>Returns a nullable decimal using SQL AVG over int16.</summary>
     public static Field<decimal?> Avg(Field<short> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int16", "aggregate.numeric-avg.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int16");
 
     /// <summary>Returns a nullable decimal using SQL AVG over int16.</summary>
     public static Field<decimal?> Avg(Field<short?> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int16", "aggregate.numeric-avg.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int16");
 
     /// <summary>Returns a nullable decimal using SQL SUM over int32.</summary>
     public static Field<decimal?> Sum(Field<int> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int32", "aggregate.int-sum.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int32");
 
     /// <summary>Returns a nullable decimal using SQL SUM over int32.</summary>
     public static Field<decimal?> Sum(Field<int?> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int32", "aggregate.int-sum.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int32");
 
     /// <summary>Returns a nullable decimal using SQL AVG over int32.</summary>
     public static Field<decimal?> Avg(Field<int> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int32", "aggregate.numeric-avg.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int32");
 
     /// <summary>Returns a nullable decimal using SQL AVG over int32.</summary>
     public static Field<decimal?> Avg(Field<int?> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int32", "aggregate.numeric-avg.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int32");
 
     /// <summary>Returns a nullable decimal using SQL SUM over int64.</summary>
     public static Field<decimal?> Sum(Field<long> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int64", "aggregate.int-sum.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int64");
 
     /// <summary>Returns a nullable decimal using SQL SUM over int64.</summary>
     public static Field<decimal?> Sum(Field<long?> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int64", "aggregate.int-sum.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "int64");
 
     /// <summary>Returns a nullable decimal using SQL AVG over int64.</summary>
     public static Field<decimal?> Avg(Field<long> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int64", "aggregate.numeric-avg.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int64");
 
     /// <summary>Returns a nullable decimal using SQL AVG over int64.</summary>
     public static Field<decimal?> Avg(Field<long?> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int64", "aggregate.numeric-avg.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "int64");
 
     /// <summary>Returns a nullable decimal using SQL SUM over decimal.</summary>
     public static Field<decimal?> Sum(Field<decimal> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "decimal", "aggregate.decimal-sum.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "decimal");
 
     /// <summary>Returns a nullable decimal using SQL SUM over decimal.</summary>
     public static Field<decimal?> Sum(Field<decimal?> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "decimal", "aggregate.decimal-sum.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Sum, "decimal");
 
     /// <summary>Returns a nullable decimal using SQL AVG over decimal.</summary>
     public static Field<decimal?> Avg(Field<decimal> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "decimal", "aggregate.numeric-avg.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "decimal");
 
     /// <summary>Returns a nullable decimal using SQL AVG over decimal.</summary>
     public static Field<decimal?> Avg(Field<decimal?> value) =>
-        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "decimal", "aggregate.numeric-avg.decimal");
+        NumericAggregate(value, SqlTypes.NullableDecimal, FunctionId.Avg, "decimal");
 
     /// <summary>Returns a nullable double using SQL SUM over float32.</summary>
     public static Field<double?> Sum(Field<float> value) =>
-        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Sum, "float32", "aggregate.floating.double");
+        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Sum, "float32");
 
     /// <summary>Returns a nullable double using SQL SUM over float32.</summary>
     public static Field<double?> Sum(Field<float?> value) =>
-        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Sum, "float32", "aggregate.floating.double");
+        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Sum, "float32");
 
     /// <summary>Returns a nullable double using SQL AVG over float32.</summary>
     public static Field<double?> Avg(Field<float> value) =>
-        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Avg, "float32", "aggregate.floating.double");
+        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Avg, "float32");
 
     /// <summary>Returns a nullable double using SQL AVG over float32.</summary>
     public static Field<double?> Avg(Field<float?> value) =>
-        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Avg, "float32", "aggregate.floating.double");
+        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Avg, "float32");
 
     /// <summary>Returns a nullable double using SQL SUM over float64.</summary>
     public static Field<double?> Sum(Field<double> value) =>
-        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Sum, "float64", "aggregate.floating.double");
+        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Sum, "float64");
 
     /// <summary>Returns a nullable double using SQL SUM over float64.</summary>
     public static Field<double?> Sum(Field<double?> value) =>
-        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Sum, "float64", "aggregate.floating.double");
+        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Sum, "float64");
 
     /// <summary>Returns a nullable double using SQL AVG over float64.</summary>
     public static Field<double?> Avg(Field<double> value) =>
-        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Avg, "float64", "aggregate.floating.double");
+        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Avg, "float64");
 
     /// <summary>Returns a nullable double using SQL AVG over float64.</summary>
     public static Field<double?> Avg(Field<double?> value) =>
-        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Avg, "float64", "aggregate.floating.double");
+        NumericAggregate(value, SqlTypes.NullableFloat64, FunctionId.Avg, "float64");
 
     internal static SqlType<T?> ReferenceResult<T>(SqlType<T> type) where T : class? =>
         new(type.Descriptor with { Nullability = SqlNullability.Nullable },
             type.Snapshot is { } copy ? value => value is null ? null : copy(value) : null);
 
-    private static Field<TResult> NumericAggregate<T, TResult>(Field<T> value, SqlType<TResult> result,
-        FunctionId kind, string inputId, string conversion)
+    internal static Field<TResult> NumericAggregate<TResult>(IField value, SqlType<TResult> result,
+        FunctionId kind, string inputId)
     {
         if (value.TypeDescriptor.Id.Value != inputId || value.TypeDescriptor.Facets.Domain is not null)
             throw SqlSemanticBuilder.UnsupportedType("Aggregate.Type");
-        return Aggregate(value, result, kind, conversion, false);
+        string conversion = (kind, inputId) switch
+        {
+            (FunctionId.Avg or FunctionId.Sum, "float32" or "float64") => "aggregate.floating.double",
+            (FunctionId.Avg, "int16" or "int32" or "int64" or "decimal") => "aggregate.numeric-avg.decimal",
+            (FunctionId.Sum, "decimal") => "aggregate.decimal-sum.decimal",
+            (FunctionId.Sum, "int16" or "int32" or "int64") => "aggregate.int-sum.decimal",
+            _ => throw SqlSemanticBuilder.UnsupportedType("Aggregate.Type")
+        };
+        var payload = QueryProjection.Payload(value);
+        return new(result, SqlSemanticBuilder.Function(kind, [payload.Node], result.Descriptor, conversion, false), payload.Captured);
     }
 
     private static Field<TResult> OrderedAggregate<T, TResult>(Field<T> value, SqlType<TResult> result, FunctionId kind)

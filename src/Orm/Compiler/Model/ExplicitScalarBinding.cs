@@ -6,4 +6,8 @@ namespace Korda.Orm.Compiler.Model;
 
 internal sealed record ExplicitScalarBinding(IInvocationOperation Render, IInvocationOperation Bind, IInvocationOperation Query,
     ImmutableArray<ILocalReferenceOperation> Handles, IOperation Profile, IOperation Values,
-    MethodBinding BindMethod, ScalarValueType ValueType, ImmutableArray<string> Recipes);
+    MethodBinding BindMethod, ScalarValueType ValueType, ImmutableArray<string> Recipes)
+{
+    internal PostgresDeclarationRecipe? Declaration { get; init; }
+    internal IOperation? Receiver { get; init; }
+}

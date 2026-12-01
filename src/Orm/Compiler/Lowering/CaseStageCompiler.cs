@@ -46,7 +46,7 @@ internal sealed partial class ScalarFieldCompiler
                     }
                     if (parameter.Type.Name == "Query")
                     {
-                        var query = Subquery(child);
+                        var query = ScalarSubquery(child);
                         var column = query.Projection.Shape.Columns.Single();
                         descriptor = plan.Result!;
                         node = SqlSemanticBuilder.ScalarSubquery(query.Node, descriptor, column.ConversionId);

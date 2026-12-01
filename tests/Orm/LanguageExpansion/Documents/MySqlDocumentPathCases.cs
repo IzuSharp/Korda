@@ -34,6 +34,8 @@ internal static class MySqlDocumentPathCases
                 Outside(query.NullOnEmpty(), "document.json-table-path.version");
                 if (family == DatabaseFamily.MySql)
                     Outside(Sql.JsonValue(input,path).Returning(SqlTypes.NullableInt64), "document.mysql.json-value.version");
+                else
+                    Outside(Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32), "document.json-table-path.version");
             }
             Emit("query", query.WithoutWrapper().NullOnEmpty().ErrorOnError());
             Emit("quoted-member", Sql.JsonQuery(input, Sql.Literal("$.\"o'clock.🍑\"", SqlTypes.Text)).NullOnEmpty());
@@ -103,12 +105,108 @@ internal static class MySqlDocumentPathCases
                 Emit("missing-error", text.ErrorOnEmpty());
                 Reject(text.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
                 if (family == DatabaseFamily.MariaDb)
-                    Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt64), "document.maria.json-value.conversion-warning");
+                    Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float64), "document.maria.json-value.conversion-warning");
+            }
+            if (family == DatabaseFamily.MariaDb)
+            {
+                var single = Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32);
+                Emit("single", single.DefaultOnEmpty(Sql.Literal((float?)-1.5f, SqlTypes.NullableFloat32))
+                    .DefaultOnError(Sql.Literal((float?)-7.25f, SqlTypes.NullableFloat32)));
+                Emit("single-null", single);
+                Emit("single-error", single.ErrorOnError().ErrorOnEmpty());
+                foreach (string operation in new[] { "document.json-value", "document.returning", "document.null-on-empty",
+                    "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
+                {
+                    var row = caps.Require(operation, "maria.json-value.singular-path.float32");
+                    if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.SequenceEqual(["values.float32.exact"]))
+                        throw new Exception("Missing checked MariaDB FLOAT result " + operation);
+                }
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float32), "document.maria.json-value.conversion-warning");
+                var wideFloat = Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64);
+                Emit("double", wideFloat.DefaultOnEmpty(Sql.Literal((double?)-1.5, SqlTypes.NullableFloat64))
+                    .DefaultOnError(Sql.Literal((double?)-7.25, SqlTypes.NullableFloat64)));
+                Emit("double-error", wideFloat.ErrorOnError());
+                Emit("double-null", wideFloat);
+                foreach (string operation in new[] { "document.json-value", "document.returning", "document.null-on-empty",
+                    "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
+                {
+                    var row = caps.Require(operation, "maria.json-value.singular-path.float64");
+                    if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.IsEmpty)
+                        throw new Exception("Missing exact MariaDB DOUBLE result " + operation);
+                }
+                var money = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 28, Scale: 4) });
+                var fractional = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 2, Scale: 2) });
+                var whole = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 3, Scale: 0) });
+                var exact = Sql.JsonValue(input, path).Returning(money);
+                Emit("decimal-28-4", exact.DefaultOnEmpty(Sql.Literal((decimal?)7.1250m, money)).DefaultOnError(Sql.Literal((decimal?)11.875m, money)));
+                Emit("decimal-28-4-error", exact.ErrorOnError());
+                Emit("decimal-2-2", Sql.JsonValue(input, path).Returning(fractional));
+                Emit("decimal-3-0", Sql.JsonValue(input, path).Returning(whole));
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimal), "document.maria.json-value.decimal-facets");
+                var wide = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 29, Scale: 4) });
+                Reject(Sql.JsonValue(input, path).Returning(wide), "document.maria.json-value.decimal-facets");
+                Reject(exact.DefaultOnError(Table.Define(Sql.Name("s")).Column("other", money)), "document.maria.json-value.decimal-default");
+                if (caps.Require("document.json-value", "maria.json-value.singular-path.decimal-facets").State != SqlCapabilityState.Emulated ||
+                    caps.Require("document.default-on-error", "maria.json-value.singular-path.decimal-facets.bound-default").State != SqlCapabilityState.Emulated ||
+                    caps.Require("document.returning", "maria.json-value.decimal-unknown-or-wide").ReasonId != "document.maria.json-value.decimal-facets")
+                    throw new Exception("Missing MariaDB faceted decimal JSON result or bound default.");
+
+                Integer(SqlTypes.NullableInt8, (sbyte)7, (sbyte)11);
+                Integer(SqlTypes.NullableUInt8, (byte)7, (byte)11);
+                Integer(SqlTypes.NullableInt16, (short)7, (short)11);
+                Integer(SqlTypes.NullableUInt16, (ushort)7, (ushort)11);
+                Integer(SqlTypes.NullableInt32, 7, 11);
+                Integer(SqlTypes.NullableUInt32, 7u, 11u);
+                Integer(SqlTypes.NullableInt64, 7L, 11L);
+                Integer(SqlTypes.NullableUInt64, 7UL, 11UL);
+                foreach (string operation in new[] { "document.json-value", "document.default-on-empty", "document.default-on-error" })
+                    foreach (string target in new[] { "int8", "uint8", "int16", "uint16", "int32", "uint32", "int64", "uint64", "decimal-facets", "float32", "float64" })
+                        if (caps.Require(operation, "maria.json-value.singular-path." + target + ".outer-column-default").State != SqlCapabilityState.Emulated)
+                            throw new Exception("Missing MariaDB outer-column default " + operation + "/" + target);
+                var number = Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32);
+                var outsideColumn = Table.Define(Sql.Name("j")).Column("other", SqlTypes.NullableInt32);
+                Reject(number.DefaultOnEmpty(Sql.Value((int?)7, SqlTypes.NullableInt32)).DefaultOnError(outsideColumn),
+                    "document.maria.json-value.integer-default");
+                Reject(number.DefaultOnEmpty(Sql.Value((int?)7, SqlTypes.NullableInt32)).DefaultOnError(Sql.Coalesce(outsideColumn, outsideColumn)),
+                    "document.maria.json-value.integer-default");
+                Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
+                    "document.json-table-path.path-parameter");
+                Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableInt32),
+                    "document.json-table-path.path-cardinality");
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int32), "document.maria.json-value.conversion-warning");
+
+                void Integer<T>(SqlType<T?> type, T missing, T invalid) where T : struct
+                {
+                    var field = Sql.JsonValue(input, path).Returning(type);
+                    var target = type.Descriptor.Id.Value;
+                    foreach (string operation in new[] { "document.json-value", "document.returning", "document.null-on-empty",
+                        "document.error-on-empty", "document.default-on-empty", "document.null-on-error",
+                        "document.error-on-error", "document.default-on-error" })
+                    {
+                        if (caps.Require(operation, "maria.json-value.singular-path." + target).State != SqlCapabilityState.Emulated)
+                            throw new Exception("Missing MariaDB integer JSON_VALUE capability " + operation + "/" + target);
+                    }
+                    Emit("integer-default-" + target, field.DefaultOnEmpty(Sql.Literal<T?>(missing, type)).DefaultOnError(Sql.Literal<T?>(invalid, type)));
+                    var emptyValue = Sql.Param("on_empty_integer", type);
+                    var errorValue = Sql.Param("on_error_integer", type);
+                    var dynamicDefaults = field.DefaultOnEmpty(Sql.Value(emptyValue)).DefaultOnError(Sql.Value(errorValue));
+                    var visits = new List<(SlotId, SqlTypeDescriptor)>();
+                    var boundSql = new TestWriter(profile, item => visits.Add((item.Slot, item.Type))).Render(dynamicDefaults.Node);
+                    if (!visits.SequenceEqual(new[] { (emptyValue.Id, type.Descriptor), (errorValue.Id, type.Descriptor),
+                            (document.Id, Sql.NullableJsonType.Descriptor) }))
+                        throw new Exception("MariaDB JSON fallback changed the parameter order or width " + target);
+                    File.WriteAllText(Path.Combine(directory, family + "-path-integer-bound-" + target + ".sql"), "SELECT " + boundSql);
+                    foreach (string operation in new[] { "document.json-value", "document.default-on-empty", "document.default-on-error" })
+                        if (caps.Require(operation, "maria.json-value.singular-path." + target + ".bound-default").State != SqlCapabilityState.Emulated)
+                            throw new Exception("Missing bound MariaDB integer fallback " + target);
+                    Emit("integer-null-" + target, field.DefaultOnEmpty(Sql.Literal<T?>(null, type)).NullOnError());
+                    Emit("integer-error-" + target, field.ErrorOnEmpty().ErrorOnError());
+                }
             }
             if (family == DatabaseFamily.MySql)
             {
                 Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDecimal), "document.mysql.json-value.decimal-facets");
-                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableTime), "document.mysql.json-value.temporal-domain");
+                Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableTimestampTz), "document.mysql.json-value.temporal-domain");
                 var amount = SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 28, Scale: 4) });
                 var numeric = Sql.JsonValue(input, path).Returning(amount);
                 Emit("decimal", numeric.DefaultOnEmpty(Sql.Literal((decimal?)1.1250m, amount)).NullOnError());

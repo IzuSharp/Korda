@@ -7,6 +7,10 @@ namespace Korda.Orm.Compiler.Model;
 internal sealed record ConditionalProjection(IConditionalOperation Source, ScalarExpressionPlan WhenTrue,
     ScalarExpressionPlan WhenFalse, int SelectorStep);
 
+internal sealed record CollectorSelector(IInvocationOperation Value, MethodBinding Binding, ScalarValueType Carrier,
+    SqlTypeDescriptor Descriptor);
+internal sealed record FiniteRowCollector(int Count, ImmutableArray<CollectorSelector> Selectors);
+
 internal sealed record RawOperandCapture(int ParameterOrdinal, int CaptureOrdinal);
 
 internal sealed record DeclaredPredicate(SqlProfile Profile, string Text)
@@ -69,8 +73,33 @@ internal sealed record ConditionMap(ScalarValueType ValueType, ImmutableArray<IO
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
+    internal SqlDatePart? DatePart { get; init; }
+
     internal ImmutableArray<MethodBinding> ConstantBindings { get; init; } = [];
-    internal bool IsQuery => Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where";
+    internal PostgresDeclarationRecipe? Declaration { get; init; }
+    internal PostgresDeclarationRecipe? RangePredicate { get; init; }
+    internal PostgresDeclarationRecipe? ProjectionDeclaration => IsQuery ? Operands[0].ProjectionDeclaration : Declaration;
+    internal FiniteRowCollector? Collector { get; init; }
+    internal MethodBinding? ReceiverProperty { get; init; }
+    internal MethodBinding? RecordRowProperty { get; init; }
+    internal ImmutableArray<string?> RecordConversions { get; init; }
+
+    internal static bool IsQueryLayer(string? operation) => operation is "query.order" or "query.seek" or "query.limit" or "query.offset" or "query.fetch-percent" or "query.fetch-ties" or
+        "set.union" or "set.unionall" or "set.except" or "set.exceptall" or "set.intersect" or "set.intersectall";
+
+    internal bool IsQuery => IsQueryLayer(Binding.OperationId) || Binding.OperationId is "select.projection" or "select.distinct-projection" or "select.where" or "model.n01.multisetsource.read-query";
+
+    internal void RequireDeclarations(SqlProfile profile)
+    {
+        Declaration?.RequireProfile(profile);
+        if (RangePredicate is not null)
+        {
+            var row = profile.Rules?.DescribeCapabilities(profile).Require(Binding.OperationId!, Binding.AvailabilityId!);
+            if (row?.State is not (SqlCapabilityState.Native or SqlCapabilityState.Emulated))
+                throw new KordaOrmException("KORM-DIALECT-001", Binding.OperationId!, "The profile cannot use PostgreSQL range membership.") { Profile = profile };
+        }
+        foreach (var operand in Operands) operand.RequireDeclarations(profile);
+    }
 
     internal IEnumerable<string> ReplayRecipes()
     {
@@ -78,6 +107,10 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
             foreach (var recipe in operand.ReplayRecipes())
                 yield return recipe;
         foreach (var constant in ConstantBindings) yield return constant.ReplayRecipeId!;
+        if (Collector is { } collector)
+            foreach (var selector in collector.Selectors) yield return selector.Binding.ReplayRecipeId!;
+        if (ReceiverProperty is { } property) yield return property.ReplayRecipeId!;
         yield return Binding.ReplayRecipeId!;
+        if (RecordRowProperty is { } recordProperty) yield return recordProperty.ReplayRecipeId!;
     }
 }

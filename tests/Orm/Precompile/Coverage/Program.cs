@@ -146,6 +146,26 @@ foreach (Action<JsonObject> corrupt in new Action<JsonObject>[] {
     corrupt(fixedDegree);
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "malformed fixed RETURNING receiver metadata");
 }
+foreach (Action<JsonObject> corrupt in new Action<JsonObject>[] {
+    row => row["ReceiverOperations"]![0]!["AvailabilityId"] = "default",
+    row => row["ReceiverOperations"]![1]!["ReceiverKind"] = "Cidr",
+    row => row["EvaluationRecipeId"] = "parameter.reference",
+    row => row["ParameterRoles"]![0]!["Role"] = "SqlChild" })
+{
+    var metadata = Bindings();
+    var declared = metadata["Bindings"]!.AsArray().Single(row =>
+        (string?)row!["EvaluationRecipeId"] == "postgres.declaration.capture")!.AsObject();
+    corrupt(declared);
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "malformed PostgreSQL declared capture metadata");
+}
+foreach (string method in new[] { "Set", "To" })
+{
+    var metadata = Bindings();
+    var ddl = metadata["Bindings"]!.AsArray().First(row => (string?)row!["ReceiverRole"] == "DdlBuilder" &&
+        (string?)row["MethodName"] == method && row["ReceiverOperations"] is JsonArray)!;
+    ddl["ReceiverOperations"]!.AsArray().RemoveAt(0);
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "missing DDL " + method + " receiver");
+}
 var wrong = Bindings();
 wrong["Bindings"]!.AsArray().Single(row => (string?)row!["DocumentationId"] == firstId)!["ReturnType"] = "System.Void";
 var altered = MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrong.ToJsonString()));

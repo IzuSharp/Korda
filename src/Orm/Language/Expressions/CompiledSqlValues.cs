@@ -17,6 +17,15 @@ public static class CompiledSqlValues
             ParameterValues.FromCaptured(slot, value));
     }
 
+    /// <summary>Replays a frozen PostgreSQL value with its declared binding and result codec.</summary>
+    internal static Field<T> FromCaptured<T>(PostgresTypeDeclaration<T> declaration, in CapturedParameter<T> value)
+    {
+        ArgumentNullException.ThrowIfNull(declaration);
+        if (!value.IsInitialized) throw Diagnostics.Missing();
+        SqlSemanticBuilder.RequireMatch(declaration.Type.Descriptor, value.Type.Descriptor, "PostgresType.Parameter");
+        return declaration.WithCodec(FromCaptured(in value));
+    }
+
     /// <summary>Tests membership against an ordered collection of frozen elements.</summary>
     public static Condition In<T>(Field<T> value, ImmutableArray<CapturedParameter<T>> elements) =>
         ReplayList(value, elements, false);

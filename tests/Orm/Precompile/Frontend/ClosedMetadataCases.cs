@@ -13,13 +13,14 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class ClosedMetadataCases
 {
-    internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string name,
-        IReadOnlyList<(string Setup, string Result, int Expected)> positive, params (string Source, string Code)[] negative)
+    internal static void Verify<T>(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, string name,
+        IReadOnlyList<(string Setup, string Result, T Expected)> positive, params (string Source, string Code)[] negative)
     {
+        string resultType = typeof(T) == typeof(int) ? "int" : typeof(T) == typeof(bool) ? "bool" : throw new NotSupportedException(typeof(T).Name);
         var input = string.Join("\n", positive.Select((item, i) =>
-            $"static int Q{i}(OrmSession s) {{ {item.Setup} return Sql.Select(Sql.Literal({item.Result})).Single(s); }}"));
+            $"static {resultType} Q{i}(OrmSession s) {{ {item.Setup} return Sql.Select(Sql.Literal({item.Result})).Single(s); }}"));
         input += string.Join("\n", positive.Select((item, i) =>
-            $"public static int Ordinary{i}() {{ {item.Setup} return {item.Result}; }}"));
+            $"public static {resultType} Ordinary{i}() {{ {item.Setup} return {item.Result}; }}"));
         input += string.Join("\n", negative.Select(n => n.Source));
         var text = SourceText.From("using System.Linq; using Korda.Orm; using Korda.Orm.Execution; class " + name + " {" + input + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -46,8 +47,16 @@ internal static class ClosedMetadataCases
         {
             var plan = planSite.Plan ?? throw new InvalidOperationException(sample.Result + ": " + planSite.Diagnostic?.Message);
             foreach (var profile in profiles)
-                if (plan.Variants.Single().Templates[profile.Name].TemplateId != SqlRenderer.Render(Sql.Select(Sql.Literal(sample.Expected)), profile.Profile).Id)
+            {
+                TemplateId expected = sample.Expected switch
+                {
+                    int number => SqlRenderer.Render(Sql.Select(Sql.Literal(number)), profile.Profile).Id,
+                    bool flag => SqlRenderer.Render(Sql.Select(Sql.Literal(flag)), profile.Profile).Id,
+                    _ => throw new InvalidOperationException(sample.Result)
+                };
+                if (plan.Variants.Single().Templates[profile.Name].TemplateId != expected)
                     throw new InvalidOperationException(sample.Result);
+            }
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var reason) || replacement is null)
                 throw new InvalidOperationException(sample.Result + ": " + reason);
             replacements.Add(replacement);

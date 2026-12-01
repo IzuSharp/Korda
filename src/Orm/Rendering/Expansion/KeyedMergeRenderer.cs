@@ -15,7 +15,8 @@ internal static class KeyedMergeRenderer
         var keys = KeyedMergeSemantics.KeyNames(command);
         if (command.Source is QuerySource query)
         {
-            MergeRenderer.Write(FromQuery(command, query, keys), writer);
+            // A query source introduces a derived relation with its own visible columns.
+            writer.Visit(FromQuery(command, query, keys), 0);
             return;
         }
 

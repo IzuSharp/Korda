@@ -22,7 +22,7 @@ internal static class ExplicitBindingProof
         ExplicitScalarBinding? Find()
         {
             if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var endpoint) ||
-                ScalarValueType.Find(endpoint.RowType) is not { } valueType ||
+                endpoint.ValueType is not { } valueType ||
                 !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
                 !Receiver(bind, out var render) || !Match(render, "execution.render", out var renderMethod) ||
                 render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile },
@@ -39,13 +39,19 @@ internal static class ExplicitBindingProof
                 field.Arguments is [{ Value: IInvocationOperation left }, { Value: IInvocationOperation right }] && Positional(field))
                 operands = [left, right];
             else operands = [field];
+            PostgresDeclarationRecipe? declaration = null;
             foreach (var operand in operands)
             {
-                if (!Match(operand, "atom.a02.value", out var value) || value!.EvaluationRecipeId != "parameter.reference" ||
-                    operand.Arguments is not [{ Value: ILocalReferenceOperation local }] || !Positional(operand) ||
+                bool ordinary = Match(operand, "atom.a02.value", out var value) && value!.EvaluationRecipeId == "parameter.reference";
+                if (!ordinary && (operands.Length != 1 || value?.EvaluationRecipeId != "postgres.declaration.reference" ||
+                    (declaration = PostgresDeclarationRecipe.FromReceiver(operand.Instance, model.Compilation)) is null ||
+                    operand.Type is not INamedTypeSymbol { TypeArguments: [var declaredRow] } ||
+                    !SymbolEqualityComparer.Default.Equals(endpoint.RowType, declaredRow) || !value.ReceiverOperations.Contains(new(declaration.Member, declaration.OperationId, declaration.AvailabilityId)))) return null;
+                if (declaration is not null) valueType = declaration.ValueType;
+                if (operand.Arguments is not [{ Value: ILocalReferenceOperation local }] || !Positional(operand) ||
                     handles.Count > 0 && !SymbolEqualityComparer.Default.Equals(handles[0].Local, local.Local)) return null;
                 handles.Add(local);
-                recipes.Add(value.ReplayRecipeId!);
+                recipes.Add(value!.ReplayRecipeId!);
             }
             if (operands.Length == 2) recipes.Add(xor!.ReplayRecipeId!);
 
@@ -53,14 +59,18 @@ internal static class ExplicitBindingProof
             if (handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
                 variable.Initializer?.Value is not { } initializer || model.GetOperation(initializer, token) is not IInvocationOperation factory ||
                 !Match(factory, "atom.a02.param", out _) || factory.Arguments is not [{ Value.ConstantValue.Value: string },
-                    { Value: var type }] || !ScalarExpressionPlanner.KnownDescriptor(model, type, valueType.Member) ||
+                    { Value: var type }] || !(declaration is null ? ScalarExpressionPlanner.KnownDescriptor(model, type, valueType.Member) :
+                        type is IPropertyReferenceOperation { Property.Name: "Type" } property &&
+                        SymbolEqualityComparer.Default.Equals(property.Property.ContainingType.OriginalDefinition,
+                            model.Compilation.GetTypeByMetadataName("Korda.Orm.PostgresTypeDeclaration`1")) &&
+                        PostgresDeclarationRecipe.FromReceiver(property.Instance, model.Compilation) == declaration) ||
                 variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                 handle.Local.RefKind != RefKind.None || HasWrite(block, handle.Local, model, token)) return null;
             recipes.Add(selectMethod!.ReplayRecipeId!);
             recipes.Add(renderMethod!.ReplayRecipeId!);
             recipes.Add(bindMethod!.ReplayRecipeId!);
             return new(render, bind, query, handles.ToImmutable(), profile, bind.Arguments[1].Value,
-                bindMethod, valueType, recipes.ToImmutable());
+                bindMethod, valueType, recipes.ToImmutable()) { Declaration = declaration, Receiver = declaration is null ? null : field.Instance };
         }
 
         bool Match(IInvocationOperation call, string id, out MethodBinding? binding)

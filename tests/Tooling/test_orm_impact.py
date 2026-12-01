@@ -621,6 +621,9 @@ class OrmImpactTests(unittest.TestCase):
             (["src/Orm/Rendering/Expansion/Scalar/TemporalExtractWriter.cs"], {"scalar", "scalar.mysql", "scalar.mariadb", "scalar.postgres"}),
             (["src/Orm/Rendering/Expansion/Scalar/PortableTextWriter.cs"], {"scalar"}),
             (["src/Orm/Rendering/Expansion/Documents/MySqlJsonValueWriter.cs"], {"documents", "documents.mysql"}),
+            (["src/Orm/Rendering/Expansion/Documents/MariaJsonNumberWriter.cs"], {"documents", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/JsonNumberTarget.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
+            (["src/Orm/Rendering/Expansion/Documents/JsonNumberDigits.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
             (["src/Orm/Rendering/Expansion/Documents/JsonFunctionWriter.cs"], {"documents", "documents.mysql", "documents.mariadb"}),
             (["src/Orm/Rendering/Expansion/Documents/JsonArrayQueryWriter.cs"], {"documents", "documents.mariadb"}),
         ]:

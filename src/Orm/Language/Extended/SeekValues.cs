@@ -22,7 +22,7 @@ public static partial class SeekOperations
             values = new IField[degree];
         }
 
-        private IField? Witness(int index)
+        internal IField? Witness(int index)
         {
             var sorted = SqlSemanticBuilder.Unalias(order[index].Expression);
             return query.Projection.Fields.FirstOrDefault(f =>
@@ -54,6 +54,19 @@ public static partial class SeekOperations
         }
 
         internal Query<TRow> Finish(SeekDirection direction) => Start(query, direction, values);
+    }
+
+    internal static ImmutableArray<IField?> CursorWitnesses<T>(Query<T> query, int degree)
+    {
+        var cursor = new Cursor<T>(query, degree);
+        return [.. Enumerable.Range(0, degree).Select(cursor.Witness)];
+    }
+
+    internal static Query<T> BindKnownCursorFields<T>(Query<T> query, SeekDirection direction, IField[] values)
+    {
+        var cursor = new Cursor<T>(query, values.Length);
+        for (int i = 0; i < values.Length; i++) cursor.Bind(i, values[i]);
+        return cursor.Finish(direction);
     }
 
     /// <summary>Captures a runtime-degree cursor using projected SQL type witnesses.</summary>

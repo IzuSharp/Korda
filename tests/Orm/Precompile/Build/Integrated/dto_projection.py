@@ -1,4 +1,5 @@
-"""Run scalar and mixed-carrier DTO queries through the installed precompiler, mapper and SQLite."""
+"""Verify mixed-carrier DTOs and row queries through the installed precompiler, generated mapper and SQLite."""
+from collections import Counter
 import json
 from pathlib import Path
 import shutil
@@ -23,6 +24,10 @@ def verify(root, config, version, env, run):
 <ImplicitUsings>enable</ImplicitUsings><KordaOrmPrecompileMode>Require</KordaOrmPrecompileMode></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>""")
     run("dotnet", "publish", project, "-c", "Release", "-m:1", env=env)
+    verify_published(app, env)
+
+
+def verify_published(app, env):
     native = app / "bin/Release/net11.0/linux-x64/publish/App"
     runtime_id, row_identity = subprocess.check_output([native], env=env, text=True).splitlines()
     obj = app / "obj/Release/net11.0/linux-x64"
@@ -31,19 +36,42 @@ def verify(root, config, version, env, run):
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
     rows = [s for s in sites if "row.compare" in s["bindingIds"]]
-    assert len(rows) == 14 and all("row.constructor" in s["bindingIds"] for s in rows)
+    assert len(rows) == 19 and all("row.constructor" in s["bindingIds"] for s in rows)
     ranges = [s for s in sites if "row.range" in s["bindingIds"]]
     nulls = [s for s in sites if "row.null-test" in s["bindingIds"]]
-    assert len(ranges) == 8 and len(nulls) == 2
+    assert len(ranges) == 10 and len(nulls) == 3
     memberships = [s for s in sites if "row.membership" in s["bindingIds"]]
-    assert len(memberships) == 9
+    assert len(memberships) == 16 and sum("query.seek" in s["bindingIds"] for s in memberships) == 1
     subqueries = [s for s in sites if "row.subquery-compare" in s["bindingIds"] or "row.quantified" in s["bindingIds"]]
-    assert len(subqueries) == 2
+    assert len(subqueries) == 4
     components = [s for s in sites if "row.components" in s["bindingIds"]]
     record_fields = [s for s in sites if "model.n01.record.read-field" in s["bindingIds"]]
     assert len(record_fields) == 1 and "row.record" in record_fields[0]["bindingIds"]
-    assert len(components) == 1
-    sites = [s for s in sites if s not in rows + ranges + nulls + memberships + components + record_fields + subqueries]
+    accessors = {"Korda.Orm.SqlRowOperand.Field", "Korda.Orm.ExtendedRowOperations.Size",
+                 "Korda.Orm.ExtendedRowOperations.Fields", "Korda.Orm.ExtendedRowOperations.Field2"}
+    component_reads = Counter(recipe for site in components for recipe in site["replay"]["recipeIds"] if recipe in accessors)
+    assert len(components) == sum(component_reads.values()) and component_reads == {
+        "Korda.Orm.SqlRowOperand.Field": 3, "Korda.Orm.ExtendedRowOperations.Size": 2,
+        "Korda.Orm.ExtendedRowOperations.Fields": 1, "Korda.Orm.ExtendedRowOperations.Field2": 3,
+    }
+    variable_fields, = [site for site in components if "Korda.Orm.ExtendedRowOperations.Fields" in site["replay"]["recipeIds"]]
+    assert variable_fields["replay"]["recipeIds"][-2:] == ["Korda.Orm.ExtendedRowOperations.Eq", "Korda.Orm.QueryOperations.Where"]
+    for operation in ("model.n01.record.read-fieldsrow", "model.n01.record.read-valuesrow"):
+        assert sum(operation in s["bindingIds"] for s in components) == 1
+    operands = [s for s in components if any(op in s["bindingIds"] for op in ("model.n01.rowisnull.read-field", "model.n01.multisetagg.read-row", "model.n01.multisetsource.read-fields"))]
+    assert len(operands) == 3
+    overlaps = [s for s in sites if "row.overlaps" in s["bindingIds"]]
+    assert len(overlaps) == 1 and sum("model.operator-converse" in s["bindingIds"] for s in sites) == 1
+    nested = [s for s in sites if s not in operands and any(op in s["bindingIds"] for op in ("nested.collect", "nested.multiset", "nested.row", "row.static-mapping", "nested.multiset-agg", "nested.multiset-agg-distinct"))]
+    assert len(nested) == 15 and len({s["replay"]["resultMappingId"] for s in nested}) == 6
+    direct_sets = [s for s in sites if "set.unionall" in s["bindingIds"] and s not in nested]
+    assert len(direct_sets) == 1 and "query.order" in direct_sets[0]["bindingIds"]
+    integers, = [site for site in sites if site["source"]["logicalPath"] == "MixedIntegerProjection.cs"]
+    integer_replay = integers["replay"]["recipeIds"]
+    assert integer_replay.count("Korda.Orm.FieldOperations.As") == 15
+    assert integer_replay.count("Korda.Orm.Compilation.CompiledSqlValues.FromCaptured") == 5
+    assert integer_replay.count("Korda.Orm.Sql.Literal") == 10 and integer_replay[-2:] == ["Korda.Orm.Sql.Project", "Korda.Orm.Sql.Select"]
+    sites = [s for s in sites if s is not integers and s not in direct_sets + nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
     assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])

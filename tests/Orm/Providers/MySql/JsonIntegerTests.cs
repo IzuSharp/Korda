@@ -1,0 +1,57 @@
+using System.Globalization;
+using System.Numerics;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class JsonIntegerTests
+{
+    internal static async Task Run(OrmSession session, DatabaseFamily family)
+    {
+        await Check(SqlTypes.NullableInt8, sbyte.MinValue, sbyte.MaxValue);
+        await Check(SqlTypes.NullableUInt8, byte.MinValue, byte.MaxValue);
+        await Check(SqlTypes.NullableInt16, short.MinValue, short.MaxValue);
+        await Check(SqlTypes.NullableUInt16, ushort.MinValue, ushort.MaxValue);
+        await Check(SqlTypes.NullableInt32, int.MinValue, int.MaxValue);
+        await Check(SqlTypes.NullableUInt32, uint.MinValue, uint.MaxValue);
+        await Check(SqlTypes.NullableInt64, long.MinValue, long.MaxValue);
+        await Check(SqlTypes.NullableUInt64, ulong.MinValue, ulong.MaxValue);
+
+        async Task Check<T>(SqlType<T?> type, T minimum, T maximum) where T : struct, IBinaryInteger<T>
+        {
+            var path = Sql.Literal("$.n", SqlTypes.Text);
+            Field<T?> Value(string number) => Sql.JsonValue(Sql.Value(JsonText.Parse("{\"n\":" + number + "}")), path).Returning(type);
+            var high = Value(maximum.ToString(null, CultureInfo.InvariantCulture));
+            if (await Sql.Select(high).SingleAsync(session) != maximum)
+                throw new Exception("Incorrect upper endpoint for JSON_VALUE " + type.Descriptor.Id);
+            var low = Value(minimum.ToString(null, CultureInfo.InvariantCulture));
+            var cte = Sql.Cte("json_numbers", Sql.Select(low.As("n")));
+            var table = cte.As("j");
+            if (await Sql.Select(table.Column("n", type)).From(table).With(cte).SingleAsync(session) != minimum)
+                throw new Exception("The forwarded JSON_VALUE lost the declared integer width " + type.Descriptor.Id);
+            string overflow = (BigInteger.CreateChecked(maximum) + 1).ToString(CultureInfo.InvariantCulture);
+            var choice = Value(overflow).DefaultOnError(Sql.Literal<T?>(T.One, type));
+            if (await Sql.Select(choice).SingleAsync(session) != T.One || await Sql.Select(Value(overflow)).SingleAsync(session) is not null)
+                throw new Exception("Unchecked JSON_VALUE overflow for " + type.Descriptor.Id);
+            if (family == DatabaseFamily.MariaDb)
+            {
+                var missing = Sql.JsonValue(Sql.Value(JsonText.Parse("{}")), path).Returning(type);
+                // Both outer aliases would collide with successive private JSON_TABLE aliases.
+                var source = Sql.Cte("json_fallbacks", Sql.Select(low.As("n"), high.As("sig")));
+                var first = source.As("k");
+                var second = source.As("q0s");
+                async Task<T?> SelectFallback(Field<T?> field)
+                    => await Sql.Select(field.DefaultOnEmpty(first.Column("n", type))
+                        .DefaultOnError(second.Column("sig", type))).From(first).CrossJoin(second).With(source).SingleAsync(session);
+                if (await SelectFallback(missing) != minimum || await SelectFallback(Value(overflow)) != maximum ||
+                    await SelectFallback(Value("null")) is not null || await SelectFallback(Value("1")) != T.One)
+                    throw new Exception("MariaDB JSON_VALUE shadowed a correlated integer default for " + type.Descriptor.Id);
+                var onEmpty = Sql.Value<T?>(minimum, type);
+                var onError = Sql.Value<T?>(maximum, type);
+                if (await Sql.Select(missing.DefaultOnEmpty(onEmpty).DefaultOnError(onError)).SingleAsync(session) != minimum ||
+                    await Sql.Select(Value(overflow).DefaultOnEmpty(onEmpty).DefaultOnError(onError)).SingleAsync(session) != maximum ||
+                    await Sql.Select(Value(overflow).DefaultOnError(Sql.Value<T?>(null, type))).SingleAsync(session) is not null)
+                    throw new Exception("MariaDB integer JSON fallback lost its bound value or width " + type.Descriptor.Id);
+            }
+        }
+    }
+}

@@ -1,0 +1,69 @@
+using System.Collections.Immutable;
+using Korda.Orm.Compiler.Analysis;
+using Korda.Orm.Compiler.Metadata;
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal sealed partial class ScalarFieldCompiler
+{
+    internal IStatementPart MappedDto(ScalarExpressionPlan expression, DtoProjection dto, Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        var output = expression.Operands.Single().Operands;
+        if (output.Length != dto.OutputFields.Length) throw new InvalidOperationException("The DTO projection changed its physical degree.");
+        var items = ImmutableArray.CreateBuilder<ProjectionItem>(output.Length);
+        var columns = ImmutableArray.CreateBuilder<ResultColumn>(output.Length);
+        for (int index = 0; index < output.Length; index++)
+        {
+            var alias = output[index];
+            var member = dto.OutputFields[index];
+            if (alias.Binding.OperationId != "metadata.a01.field.as" || !Equals(alias.ConstantValue, member.Alias))
+                throw new InvalidOperationException("The mapped field changed its bound alias.");
+            var source = alias.Operands.Single();
+            SqlNode field;
+            SqlTypeDescriptor descriptor;
+            if (member.Member.Nested is not null)
+            {
+                var carrier = ((INamedTypeSymbol)source.Invocation.Type!).TypeArguments.Single();
+                bool row = source.Binding.OperationId is "nested.row" or "row.static-mapping";
+                descriptor = SqlTypeDescriptor.FromMetadata(new(row ? "nested.row" : "nested.collection"), ClrIdentityBuilder.FromSymbol(carrier, compilation),
+                    SqlNullability.NonNull, new());
+                if (NestedQueryProof.Collection(source.Invocation.TargetMethod))
+                {
+                    var query = Subquery(source.Operands[0]);
+                    try
+                    {
+                        field = SqlSemanticBuilder.NestedCollection(query.Node, member.Member.Nested.ElementIdentity, null,
+                            ordered: source.Binding.OperationId == "nested.collect");
+                        string? innerAlias = source.Operands.Length == 2 ? Sql.ColumnName(Field(source.Operands[1])) : source.ConstantValue as string;
+                        if (innerAlias is not null) field = SqlSemanticBuilder.Alias(field, innerAlias);
+                    }
+                    catch (KordaOrmException failure) { throw new ScalarValidationException(source.Invocation, failure); }
+                }
+                else
+                {
+                    bool declared = DtoProjectionProof.DeclaredNested(source.Invocation.TargetMethod);
+                    var cells = declared ? source.Operands.Single().Operands : source.Operands;
+                    var fields = source.Binding.OperationId == "row.static-mapping" ? RowFields(source.Operands.Single()) : cells.Select(Field).ToArray();
+                    var projected = QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: !declared);
+                    var children = QueryProjection.Items(projected);
+                    field = row ? SqlSemanticBuilder.NestedRow(children, member.Member.Nested.ElementIdentity, null) :
+                        SqlSemanticBuilder.CollectionAggregate(children, member.Member.Nested.ElementIdentity,
+                            null, descriptor, source.Binding.OperationId == "nested.multiset-agg-distinct");
+                }
+            }
+            else
+            {
+                var scalar = Field(source);
+                field = QueryProjection.Payload(scalar).Node;
+                descriptor = scalar.TypeDescriptor;
+            }
+            var named = SqlSemanticBuilder.Alias(field, member.Alias);
+            var column = SqlSemanticBuilder.ProjectColumn(named, descriptor, index, ordinalAliases: false);
+            items.Add(new(SqlSemanticBuilder.Unalias(named), column.Alias, descriptor));
+            columns.Add(column);
+        }
+        return new CompiledStatement(SqlSemanticBuilder.SelectProjection(items.MoveToImmutable()), ResultShape.Flat(columns.MoveToImmutable()));
+    }
+}

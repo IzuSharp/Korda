@@ -66,12 +66,14 @@ public sealed class SqlNestedTableField<T>
 public static partial class ExtendedRowOperations
 {
     /// <summary>Gets the projected components of a row-valued field or multiset aggregate.</summary>
-    public static SqlRowOperand GetRow<T>(this Field<T> field) => SqlSemanticBuilder.Unalias(field.Node) switch
+    public static SqlRowOperand GetRow<T>(this Field<T> field) => ReadRowOperand(field.Node, field.Captured);
+
+    internal static SqlRowOperand ReadRowOperand(SqlNode original, ParameterValues captured) => SqlSemanticBuilder.Unalias(original) switch
     {
-        NestedRowNode row => Items(row.Items, field.Captured),
-        NestedOptionalRowNode optional => Items(optional.Items, field.Captured),
+        NestedRowNode row => Items(row.Items, captured),
+        NestedOptionalRowNode optional => Items(optional.Items, captured),
         AggregateCallNode a when a.Operation is AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct =>
-            new(a.Arguments, [.. SqlSemanticBuilder.RequireCollectionShape(a).JsonMembers.Select(m => m.LogicalType)], field.Captured),
+            new(a.Arguments, [.. SqlSemanticBuilder.RequireCollectionShape(a).JsonMembers.Select(m => m.LogicalType)], captured),
         _ => throw InvalidOperand("Row")
     };
 

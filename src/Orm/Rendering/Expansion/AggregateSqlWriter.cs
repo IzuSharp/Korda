@@ -130,11 +130,14 @@ internal static class AggregateSqlWriter
         }
         else if (!mode)
         {
-            if (node.ResultType.Id.Value == "float64" && profile is DatabaseFamily.PostgreSql or DatabaseFamily.MariaDb && !orderedSet &&
-                node.Operation is AggregateId.VarPop or AggregateId.VarSamp or AggregateId.StddevPop or AggregateId.StddevSamp)
+            bool typedStatistic = node.ResultType.Id.Value == "float64" && profile is DatabaseFamily.PostgreSql or DatabaseFamily.MariaDb &&
+                !orderedSet && node.Operation is AggregateId.VarPop or AggregateId.VarSamp or AggregateId.StddevPop or AggregateId.StddevSamp;
+            bool floatingAggregate = node.ConversionId == "aggregate.floating.double" && profile is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
+                node.Operation is AggregateId.Sum or AggregateId.Avg;
+            if (typedStatistic || floatingAggregate)
             {
-                // PostgreSQL chooses numeric/float8 by the input. MariaDB exposes only four
-                // decimal places for integral inputs unless the argument is typed DOUBLE.
+                // Integral-looking parameters otherwise select DECIMAL aggregate results on MySQL and MariaDB.
+                // PostgreSQL and MariaDB statistics also require floating input to retain the declared precision.
                 w.Write("CAST("); w.Visit(node.Arguments[0], 0);
                 w.Write(profile == DatabaseFamily.PostgreSql ? " AS double precision)" : " AS DOUBLE)");
             }

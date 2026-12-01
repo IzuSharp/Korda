@@ -13,7 +13,52 @@ public readonly record struct SlotId(long Value)
 public readonly record struct RelationId(long Value)
 {
     private static long next;
-    internal static RelationId Allocate() => new(Interlocked.Increment(ref next));
+    [ThreadStatic] private static AllocationScope? scope;
+
+    internal static RelationId Allocate() =>
+        scope is { } current ? current.Take() : new(Interlocked.Increment(ref next));
+
+    internal static long Reserve(int count)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+        return unchecked(Interlocked.Add(ref next, count) - count);
+    }
+
+    // Replays use a disjoint range reserved at the original argument. A renderer can
+    // count allocations while retaining the enclosing allocator and its relation identities.
+    internal sealed class AllocationScope : IDisposable
+    {
+        private readonly AllocationScope? previous;
+        private readonly long start;
+        private readonly int limit;
+        private readonly bool countOnly;
+        internal int Used { get; private set; }
+
+        internal AllocationScope(long start = 0, int limit = int.MaxValue)
+        {
+            previous = scope;
+            this.start = start;
+            this.limit = limit;
+            scope = this;
+        }
+
+        private AllocationScope(bool countOnly) : this() => this.countOnly = countOnly;
+
+        internal static AllocationScope CountAllocations() => new(countOnly: true);
+
+        internal RelationId Take()
+        {
+            if (countOnly)
+            {
+                Used = checked(Used + 1);
+                return previous?.Take() ?? new(Interlocked.Increment(ref next));
+            }
+            if (Used == limit) throw new InvalidOperationException("The DDL replay exceeded its reserved relation identities.");
+            return new(unchecked(start + ++Used));
+        }
+
+        public void Dispose() => scope = previous;
+    }
 }
 
 /// <summary>Identifies a common table expression within a query.</summary>
