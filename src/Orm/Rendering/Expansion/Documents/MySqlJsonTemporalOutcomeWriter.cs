@@ -1,0 +1,38 @@
+namespace Korda.Orm;
+
+internal static class MySqlJsonTemporalOutcomeWriter
+{
+    internal static void Write(JsonConstructionNode node, SqlNode document, string path, string store, ISqlWriter writer)
+    {
+        string prefix = MySqlJsonScalarScope.Prefix(node, writer, Unsupported);
+        string extracted = prefix + "s", converted = prefix + "j";
+        string value = converted + ".v", typed = converted + ".w";
+        string? onEmpty = Outcome(node.OnEmpty, true);
+        string? onError = Outcome(node.OnError, false);
+        string literal = "'" + path.Replace("'", "''", StringComparison.Ordinal) + "'";
+
+        // Native DEFAULT requires a literal. Keep the singular path's presence and unconverted JSON
+        // beside the typed extraction so JSON null, absence and conversion failure remain distinct.
+        writer.Write("(SELECT CAST(CASE WHEN " + converted + ".present=0 THEN ");
+        MySqlJsonTemporal.WriteOutcome(writer, onEmpty, node.OnEmpty, store);
+        writer.Write(" WHEN " + value + " IS NULL THEN NULL WHEN " + typed + " IS NULL OR " +
+            MySqlJsonTemporal.InvalidResult(typed, store) + " THEN ");
+        MySqlJsonTemporal.WriteOutcome(writer, onError, node.OnError, store);
+        writer.Write(" ELSE " + typed + " END AS " + store + ") FROM (SELECT " + extracted + ".present, " +
+            extracted + ".v, JSON_VALUE(" + extracted + ".v, '$' RETURNING " + store + " NULL ON EMPTY NULL ON ERROR) AS w FROM JSON_TABLE(CAST(");
+        writer.Visit(document, 0);
+        writer.Write(" AS JSON), '$' COLUMNS(present INT EXISTS PATH " + literal + ", v JSON PATH " + literal +
+            " NULL ON EMPTY NULL ON ERROR)) AS " + extracted + " LIMIT 1) AS " + converted + ")");
+
+        string? Outcome(DocumentOutcome outcome, bool empty)
+        {
+            if (outcome.Policy != DocumentOnOutcome.Error) return MySqlJsonTemporal.Fallback(outcome, store, Unsupported);
+            if (empty) return "JSON_VALUE(JSON_OBJECT('actual'," + value + "), '$.missing' RETURNING " + store + " ERROR ON EMPTY)";
+            return "CASE WHEN " + typed + " IS NULL THEN JSON_VALUE(" + value + ", '$' RETURNING " + store +
+                " ERROR ON ERROR) ELSE JSON_VALUE(JSON_ARRAY(" + typed + "), '$' RETURNING " + store + " ERROR ON ERROR) END";
+        }
+    }
+
+    private static KordaOrmException Unsupported() => new("KORM-DIALECT-001", "document.mysql.json-value.default",
+        "A temporal outcome requires a typed literal inside the provider domain, a parameter, or a qualified outer column.");
+}

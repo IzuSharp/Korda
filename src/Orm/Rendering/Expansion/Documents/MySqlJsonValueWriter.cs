@@ -34,9 +34,16 @@ internal static class MySqlJsonValueWriter
         if (path.Value.IndexOf((char)0) >= 0 || (!noBackslashEscapes && path.Value.Contains((char)92)))
             throw Unsupported("document.mysql.json-value.path-spelling", "This path requires the declared NO_BACKSLASH_ESCAPES mode.");
 
+        bool temporal = result is "DATE" or "TIME(6)" or "DATETIME(6)";
+        if (temporal && (node.OnEmpty.DefaultValue is ParameterNode or ColumnNode || node.OnError.DefaultValue is ParameterNode or ColumnNode))
+        {
+            if (SingleTargetJsonPath.Normalize(path.Value, DatabaseFamily.MySql) is not { } singular)
+                throw Unsupported("document.mysql.json-value.path-cardinality", "A typed temporal fallback requires a fixed singular path.");
+            MySqlJsonTemporalOutcomeWriter.Write(node, document, singular, result, writer);
+            return;
+        }
         var onEmpty = Outcome(node.OnEmpty, result, type!);
         var onError = Outcome(node.OnError, result, type!);
-        bool temporal = result is "DATE" or "TIME(6)" or "DATETIME(6)";
         if (narrow is { } integer)
         {
             string failure = node.OnError.Policy switch
@@ -52,11 +59,7 @@ internal static class MySqlJsonValueWriter
         {
             // MySQL DATE can contain zero or incomplete dates, and TIME can contain a signed duration.
             // Inspect the native result once before exposing the provider's date and time-of-day domains.
-            string invalid = result == "TIME(6)"
-                ? "j.v<CAST('00:00:00' AS TIME(6)) OR j.v>=CAST('24:00:00' AS TIME(6))"
-                : "YEAR(j.v)<1000 OR MONTH(j.v)=0 OR DAY(j.v)=0 OR LAST_DAY(j.v) IS NULL OR DAY(j.v)>DAY(LAST_DAY(j.v))";
-            if (result == "DATETIME(6)")
-                invalid += " OR j.v>CAST('" + MySqlJsonTemporal.LastTimestampText + "' AS DATETIME(6))";
+            string invalid = MySqlJsonTemporal.InvalidResult("j.v", result);
             string failure = node.OnError.Policy switch
             {
                 DocumentOnOutcome.Value when onError != "NULL" => "CAST('" + MySqlJsonTemporal.Literal(node.OnError.DefaultValue, result) + "' AS " + result + ")",

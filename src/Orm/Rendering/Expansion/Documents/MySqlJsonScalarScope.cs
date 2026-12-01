@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Korda.Orm;
 
-internal static class MariaJsonScalarScope
+internal static class MySqlJsonScalarScope
 {
     internal static string Prefix(JsonConstructionNode node, ISqlWriter writer, Func<KordaOrmException> unsupported)
     {

@@ -74,8 +74,12 @@ internal static class MySqlJsonValueCases
             Sql.Literal<DateTime?>(lastStamp, SqlTypes.NullableTimestamp), Sql.Literal<DateTime?>(null, SqlTypes.NullableTimestamp));
         Reject(stamp.DefaultOnError(Sql.Literal<DateTime?>(lastStamp.AddMicroseconds(1), SqlTypes.NullableTimestamp)), "document.mysql.json-value.default");
         Reject(date.DefaultOnError(Sql.Literal<DateOnly?>(DateOnly.MinValue, SqlTypes.NullableDate)), "document.mysql.json-value.default");
-        Reject(date.DefaultOnEmpty(Sql.Value<DateOnly?>(new DateOnly(2000, 1, 1), SqlTypes.NullableDate)), "document.mysql.json-value.default");
-        Reject(time.DefaultOnError(Sql.Value<TimeOnly?>(new TimeOnly(1, 2, 3), SqlTypes.NullableTime)), "document.mysql.json-value.default");
+        var dateParameter = Sql.Value<DateOnly?>(new DateOnly(2000, 1, 1), SqlTypes.NullableDate);
+        Reject(date.DefaultOnEmpty(dateParameter).DefaultOnError(Sql.Coalesce(dateParameter, dateParameter)), "document.mysql.json-value.default");
+        Reject(date.DefaultOnEmpty(dateParameter).DefaultOnError(Sql.Literal<DateOnly?>(new DateOnly(999, 12, 31), SqlTypes.NullableDate)),
+            "document.mysql.json-value.default");
+        Reject(Sql.JsonValue(input, Sql.Literal("$[*]", SqlTypes.Text)).Returning(SqlTypes.NullableDate).DefaultOnError(dateParameter),
+            "document.mysql.json-value.path-cardinality");
         Narrow(SqlTypes.NullableInt8, (sbyte)7, (sbyte)11);
         Narrow(SqlTypes.NullableUInt8, (byte)7, (byte)11);
         Narrow(SqlTypes.NullableInt16, (short)7, (short)11);
@@ -126,6 +130,34 @@ internal static class MySqlJsonValueCases
 
         void EmitTemporal<T>(string name, Field<T> value, Field<T> missing, Field<T> invalid, Field<T> nullValue)
         {
+            string availability = "mysql.json-value.singular-path." + (name switch { "time" => "time6", "stamp" => "datetime6", _ => name });
+            var capabilities = ExpansionCatalog.Describe(profile);
+            foreach (string operation in new[] { "document.json-value", "document.default-on-empty", "document.default-on-error" })
+                foreach (string kind in new[] { ".bound-default", ".outer-column-default" })
+                    if (capabilities.Require(operation, availability + kind).State != SqlCapabilityState.Emulated)
+                        throw new Exception("Missing typed temporal outcome " + operation + "/" + availability + kind);
+
+            var emptyParameter = Sql.Param("empty", value.Type);
+            var errorParameter = Sql.Param("invalid", value.Type);
+            var emptyField = Sql.Value(emptyParameter);
+            var errorField = Sql.Value(errorParameter);
+            Bound("-bound", value.DefaultOnEmpty(emptyField).DefaultOnError(errorField), emptyParameter.Id, errorParameter.Id, document.Id);
+            Bound("-missing-error", value.ErrorOnEmpty().DefaultOnError(errorField), errorParameter.Id, document.Id);
+            Bound("-conversion-error", value.DefaultOnEmpty(emptyField).ErrorOnError(), emptyParameter.Id, document.Id);
+
+            void Bound(string suffix, Field<T> field, params SlotId[] expected)
+            {
+                List<SlotId> visits = [];
+                string sql = new TestWriter(profile, item =>
+                {
+                    if (item.Type != (item.Slot == document.Id ? Sql.NullableJsonType.Descriptor : value.Type.Descriptor))
+                        throw new Exception("Unexpected temporal JSON parameter type.");
+                    visits.Add(item.Slot);
+                }).Render(field.Node);
+                if (!visits.SequenceEqual(expected)) throw new Exception("Unexpected temporal JSON parameter order.");
+                File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + suffix + ".sql"), "SELECT " + sql);
+            }
+
             foreach (var (suffix, field) in new[] { ("", value.DefaultOnEmpty(missing).DefaultOnError(invalid)),
                 ("-null", value), ("-default-null", value.DefaultOnEmpty(nullValue).DefaultOnError(nullValue)),
                 ("-error", value.ErrorOnEmpty().ErrorOnError()) })

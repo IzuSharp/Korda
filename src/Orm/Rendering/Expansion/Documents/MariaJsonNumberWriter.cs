@@ -9,7 +9,7 @@ internal static class MariaJsonNumberWriter
     {
         // The enclosing SELECT has already bound each outer column. Keep the three private
         // JSON_TABLE aliases disjoint even when an outer table uses one of the same names.
-        string prefix = MariaJsonScalarScope.Prefix(node, writer, () => UnsupportedDefault(target));
+        string prefix = MySqlJsonScalarScope.Prefix(node, writer, () => UnsupportedDefault(target));
         string? empty = Outcome(node.OnEmpty, target, prefix);
         string? error = Outcome(node.OnError, target, prefix);
         bool floating = target.Store == "DOUBLE";

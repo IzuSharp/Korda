@@ -91,14 +91,42 @@ def verify(client, directory, env=None):
             ("null-" + target, {"n": maximum+1}, "NULL"),
             ("error-" + target, {"n": maximum+1}, "1690 (22003)"),
         ])
+    temporal = {
+        "date": ("2001-02-03", "2004-05-06", "2024-02-29", "0000-00-00"),
+        "time": ("01:02:03.444555", "20:15:30.111222", "23:59:59.999999", "-00:00:00.000001"),
+        "stamp": ("2001-02-03 01:02:03.444555", "2004-05-06 20:15:30.111222",
+                  "2024-02-29 23:59:59.999999", "9999-12-31 23:59:59.500000")
+    }
+    for name, (missing, invalid, accepted, outside) in temporal.items():
+        cases.extend([
+            (name + "-bound", {}, missing), (name + "-bound", {"n": "bad"}, invalid),
+            (name + "-bound", {"n": outside}, invalid), (name + "-bound", {"n": accepted}, accepted),
+            (name + "-bound", {"n": None}, "NULL"), (name + "-bound", None, "NULL"),
+            (name + "-missing-error", {}, "3966 (22035)"), (name + "-missing-error", {"n": outside}, invalid),
+            (name + "-conversion-error", {}, missing), (name + "-conversion-error", {"n": outside}, "1690 (22003)"),
+            (name + "-conversion-error", {"n": "bad"}, "1690 (22003)"),
+            (name + "-conversion-error", {"n": None}, "NULL")])
+
+    cases.append(("date-bound", b'{"n":', "3141 (22032)"))
+
+    def parameters(label):
+        name, _, suffix = label.partition("-")
+        if name not in temporal or suffix not in {"bound", "missing-error", "conversion-error"}:
+            return "", "@doc"
+        missing, invalid, _, _ = temporal[name]
+        setup = f"SET @e='{missing}', @r='{invalid}'; "
+        values = {"bound": "@e,@r,@doc", "missing-error": "@r,@doc", "conversion-error": "@e,@doc"}
+        return setup, values[suffix]
+
     for label, document, expected in cases:
         select = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
         query = "CONVERT(0x" + select.encode().hex() + " USING utf8mb4)"
         encoded = document if isinstance(document, bytes) else json.dumps(document).encode()
         payload = "NULL" if document is None else "CONVERT(0x" + encoded.hex() + " USING utf8mb4)"
-        script = ("SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
+        setup, arguments = parameters(label)
+        script = (setup + "SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=" + query + ", @doc=" + payload + "; PREPARE j FROM @stmt; "
-                  "EXECUTE j USING @doc; DEALLOCATE PREPARE j;")
+                  "EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
         result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 text=True, input=script, capture_output=True, env=env)
         if expected in {"1690 (22003)", "3141 (22032)", "3966 (22035)", "3967 (22034)"}:
@@ -108,11 +136,13 @@ def verify(client, directory, env=None):
     wire_types = [("ordinary", "bigint"), ("single", "double"), ("double", "double"), ("date", "date"), ("time", "time(6)"), ("stamp", "datetime(6)")]
     wire_types += [("defaults-" + target, "bigint unsigned" if target.startswith("u") else "bigint")
                    for target in ("int8", "uint8", "int16", "uint16", "int32", "uint32")]
+    wire_types += [("date-bound", "date"), ("time-bound", "time(6)"), ("stamp-bound", "datetime(6)")]
     for label, sql_type in wire_types:
+        setup, arguments = parameters(label)
         selected = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
         create = "CREATE TEMPORARY TABLE korda_json_value_metadata AS " + selected + " AS extracted"
-        script = ("SET @cmd=CONVERT(0x" + create.encode().hex() +
-                  " USING utf8mb4), @doc='{}'; PREPARE j FROM @cmd; EXECUTE j USING @doc; "
+        script = (setup + "SET @cmd=CONVERT(0x" + create.encode().hex() +
+                  " USING utf8mb4), @doc='{}'; PREPARE j FROM @cmd; EXECUTE j USING " + arguments + "; "
                   "SHOW COLUMNS FROM korda_json_value_metadata;")
         metadata = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], check=True,
                                   text=True, input=script, capture_output=True, env=env).stdout.strip().split("\t")
