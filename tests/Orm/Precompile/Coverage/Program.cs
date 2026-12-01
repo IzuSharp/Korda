@@ -128,6 +128,12 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(duplicate.ToJsonSt
 var bad = Bindings();
 bad["Bindings"]![0]!["GenericArity"] = -1;
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(bad.ToJsonString())), "negative arity");
+var getControlName = rows.Single(row =>
+    (string?)row!["DocumentationId"] == "M:Korda.Orm.ControlStatementModel.GetName(Korda.Orm.SqlStatement)")!.DeepClone();
+var controlNames = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(getControlName) };
+getControlName["ReceiverOperations"]![0]!["OperationId"] = "r02.model.savepoint.name";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(controlNames.ToJsonString())), "release and savepoint control receiver mix-up");
+
 var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));
 var firstSymbol = (IMethodSymbol)model.GetSymbolInfo(first).Symbol!;

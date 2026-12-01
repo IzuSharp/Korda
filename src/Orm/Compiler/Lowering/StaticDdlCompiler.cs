@@ -11,24 +11,34 @@ internal static class StaticDdlCompiler
     internal static bool IsTerminal(IInvocationOperation call, string? operation)
     {
         const string prefix = "M:Korda.Orm.Execution.DdlExecutionExtensions.";
+        const string statements = "M:Korda.Orm.Execution.SqlStatementExecutionExtensions.";
         return call.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Execution" &&
             (operation, call.TargetMethod.OriginalDefinition.GetDocumentationCommentId()) is
             ("execution.execute", prefix + "Execute(Korda.Orm.DdlCommand,Korda.Orm.Execution.OrmSession)") or
-            ("execution.execute-async", prefix + "ExecuteAsync(Korda.Orm.DdlCommand,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)");
+            ("execution.execute-async", prefix + "ExecuteAsync(Korda.Orm.DdlCommand,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)") or
+            ("execution.execute", statements + "Execute(Korda.Orm.SqlStatement,Korda.Orm.Execution.OrmSession)") or
+            ("execution.execute-async", statements + "ExecuteAsync(Korda.Orm.SqlStatement,Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)");
     }
 
     internal static StaticDdl? Prove(IOperation operand, KnownMethodMatcher matcher, out ScalarProblem? problem)
     {
         problem = new(operand, "ORMPC003", "The DDL command must have a proved builder and completion.");
+        if (operand is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } cast)
+            operand = cast.Operand;
         if (operand is not IInvocationOperation completion) return null;
         var (finish, finishError) = matcher.Match(completion.TargetMethod);
         if (finishError is not null) { problem = new(completion, finishError, "The DDL completion needs an exact binding."); return null; }
-        if (finish!.OperationId != "public.d01.complete-command" || finish.ReplayRecipeId != "Korda.Orm.DdlOperations.ToCommand" ||
-            completion.Arguments is not [{ Value: IInvocationOperation builder }]) return null;
-
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var relations = new RelationId.AllocationScope();
         var operands = new StructuralSqlOperand(matcher, recipes);
+        if (finish!.ResultRuleId == "statement.part")
+        {
+            var statement = operands.ProveStatement(completion, out problem);
+            return statement is null ? null : new(completion, statement, recipes.ToImmutable(), relations.Used, [.. operands.TableReads]);
+        }
+        if (finish.OperationId != "public.d01.complete-command" || finish.ReplayRecipeId != "Korda.Orm.DdlOperations.ToCommand" ||
+            completion.Arguments is not [{ Value: IInvocationOperation builder }]) return null;
+
         var result = Builder(builder, matcher, recipes, operands, out problem);
         if (result is null) return null;
         try
@@ -111,7 +121,8 @@ internal static class StaticDdlCompiler
         var planner = new ScalarExpressionPlanner(model, site, matcher, token);
         foreach (var argument in terminal.Arguments)
             if (argument.ArgumentKind != ArgumentKind.DefaultValue && argument.Parameter!.Ordinal != 0) planner.TerminalArgument(argument);
-        return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, command.Node, ddl.Recipes,
-            profile => SqlRenderer.Render(command, profile), profiles, rejected, token) with { Ddl = ddl };
+        return SchemaCommandCompiler.CompileNonQuery(model, site, terminal, endpoint, planner, command.StatementNode, ddl.Recipes,
+            profile => command is SqlStatement statement ? SqlRenderer.Render(statement, profile) : SqlRenderer.Render((DdlCommand)command, profile),
+            profiles, rejected, token) with { Ddl = ddl };
     }
 }

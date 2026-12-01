@@ -92,6 +92,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadControl(input, out var control)) return control;
         if (TryInspect(input, out var inspected)) return inspected;
         if (input is IInvocationOperation operationCall && TryReadRelational(operationCall, out var relational))
             return relational;
@@ -116,6 +117,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 var frozen = Read(source, actual);
                 return frozen switch
                 {
+                    ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
                     ImmutableArray<SqlViewField> fields => Array.AsReadOnly(fields.ToArray()),
                     ImmutableArray<SqlKeyColumn> columns => Array.AsReadOnly(columns.ToArray()),
                     ImmutableArray<SqlNamedType> types => Array.AsReadOnly(types.ToArray()),
@@ -228,6 +230,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             "Korda.Orm.JoinColumnPair" => Materialize<JoinColumnPair>(),
             "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),
+            "Korda.Orm.SqlStatement" => Materialize<SqlStatement>(),
             "Korda.Orm.Table" => Materialize<Table>(),
             "Korda.Orm.TableLike" => Materialize<TableLike>(),
             "Korda.Orm.IField" => Materialize<IField>(),

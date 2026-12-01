@@ -2,7 +2,7 @@ using System.ComponentModel;
 
 namespace Korda.Orm.Execution;
 
-/// <summary>Retains the relation identities of one closed DDL expression for a possible profile miss.</summary>
+/// <summary>Retains the relation identities of a closed DDL or control statement for a possible profile miss.</summary>
 [EditorBrowsable(EditorBrowsableState.Never)]
 public sealed class CompiledDdlCapture : CompiledRelationCapture
 {
@@ -31,4 +31,8 @@ public sealed class CompiledDdlCapture : CompiledRelationCapture
     /// <summary>Reconstructs the command with the original retained declarations and reserved identities.</summary>
     public DdlCommand Replay<TState>(TState state, Func<TState, DdlCommand> factory) =>
         base.Replay<TState, DdlCommand>(state, factory);
+
+    /// <summary>Reconstructs a static control statement with its retained declarations and original relation identities.</summary>
+    public SqlStatement ReplayStatement<TState>(TState state, Func<TState, SqlStatement> factory) =>
+        base.Replay<TState, SqlStatement>(state, factory);
 }

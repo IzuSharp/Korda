@@ -54,10 +54,11 @@ internal sealed class MethodBindingCatalog
                 var replay = row.GetProperty("ReplayRecipeId").ValueKind == JsonValueKind.Null ? null : Get("ReplayRecipeId");
                 bool declaredValue = PostgresValueBinding.IsValue(signature);
                 bool ddl = DdlReceiverBinding.NeedsReceivers(signature.DocumentationId);
-                if (!contextual && (declaredValue || ddl || ReturningBinding.IsFixed(signature)))
+                bool control = ControlNameBinding.NeedsReceivers(signature.DocumentationId);
+                if (!contextual && (declaredValue || ddl || control || ReturningBinding.IsFixed(signature)))
                     throw CatalogValidator.Invalid("The operation requires its receiver table.");
                 var receivers = !contextual ? [] : declaredValue ? PostgresValueBinding.Read(row, signature) :
-                    ddl ? DdlReceiverBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
+                    ddl ? DdlReceiverBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
                 entries.Add((new(contextual ? null : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
                     CatalogValidator.EnumValue<ReceiverRole>(row.GetProperty("ReceiverRole")), roles, Get("SemanticRecipeId"),
                     Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, contextual ? null : Get("AvailabilityId")) { ReceiverOperations = receivers }, signature));

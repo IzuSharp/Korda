@@ -49,7 +49,7 @@ internal static class CompiledSiteEmitter
             plan.Ddl is not null ? StaticDdlCompiler.IsTerminal(call, boundary.Operation.BindingId) : SchemaCommandCompiler.IsTerminal(call, boundary.Operation.BindingId)))
             return false;
         var queryOperand = call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value;
-        if ((command is not null || plan.ClosedMutationCommand is not null) && queryOperand is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast)
+        if ((command is not null || plan.ClosedMutationCommand is not null || plan.Ddl?.Command is SqlStatement) && queryOperand is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } upcast)
             queryOperand = upcast.Operand;
         var local = plan.Site.QueryLocal;
         if (local is not null && (queryOperand is not ILocalReferenceOperation read || read.Syntax != local.Use ||
@@ -87,7 +87,7 @@ internal static class CompiledSiteEmitter
         else if (plan.Ddl is { } ddl)
         {
             if (ddl.Completion.Syntax != query || !plan.Captures.IsEmpty || plan.ResultShape is not null ||
-                !replay.ReplayRecipeIds.SequenceEqual(ddl.Recipes) || ddl.Completion.Arguments is not [{ Value: IInvocationOperation }])
+                !replay.ReplayRecipeIds.SequenceEqual(ddl.Recipes) || ddl.Command is DdlCommand && ddl.Completion.Arguments is not [{ Value: IInvocationOperation }])
                 return false;
         }
         else if (plan.SchemaReturning is { } returning)
@@ -171,7 +171,8 @@ internal static class CompiledSiteEmitter
             (edits, helpers, replayQuery) = DeclaredCommandEmitter.Build(plan, sql, replay, qualified);
         else if (plan.Ddl is { } structuralDdl)
         {
-            (edits, helpers) = StructuralReplayEmitter.Build(structuralDdl.RelationCount, structuralDdl.TableReads, query, qualified, "global::Korda.Orm.DdlCommand");
+            string carrier = structuralDdl.Command is SqlStatement ? "global::Korda.Orm.SqlStatement" : "global::Korda.Orm.DdlCommand";
+            (edits, helpers) = StructuralReplayEmitter.Build(structuralDdl.RelationCount, structuralDdl.TableReads, query, qualified, carrier);
             replayQuery = "field.Replay()";
         }
         else if (plan.StructuralQuery is { } closedQuery)
@@ -250,7 +251,12 @@ internal static class CompiledSiteEmitter
                 index++;
             }
         }
-        string fallback = plan.Ddl is not null ? "DdlExecutionExtensions" : plan.IsNonQuery ? "MutationExecutionExtensions" : "QueryExecutionExtensions";
+        string fallback = plan.Ddl?.Command switch
+        {
+            SqlStatement => "SqlStatementExecutionExtensions",
+            DdlCommand => "DdlExecutionExtensions",
+            _ => plan.IsNonQuery ? "MutationExecutionExtensions" : "QueryExecutionExtensions"
+        };
         return $$"""
             #nullable enable
             namespace Korda.Orm.Generated;
