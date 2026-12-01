@@ -6,6 +6,8 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Korda.Orm.Compiler.Analysis;
 
@@ -90,6 +92,16 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             return Composite(call, binding, null, arity, false, parentGroup);
         if (id is "select.projection" or "select.distinct-projection" or "select.where")
             return Composite(call, binding, null, id == "select.where" ? 2 : 1, false, parentGroup);
+        if (id == "pg-type.range-contains")
+        {
+            var descriptor = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+            var declaration = PostgresDeclarationRecipe.FromReceiver(descriptor.Value, model.Compilation);
+            if (declaration is null || ScalarValueType.Find(call.TargetMethod.TypeArguments[1]) is null)
+                return Reject(call, "ORMPC012", "The PostgreSQL range declaration and element must have closed recipes.");
+            if (declaration.Member is not (nameof(AdvancedTypeCatalog.Int4Range) or nameof(AdvancedTypeCatalog.Int8Range)))
+                return Reject(call, "ORMPC008", SqlSemanticBuilder.TypeMismatch("RangeContains").Message);
+            return Composite(call, binding, null, 3, false, parentGroup, rangeDeclaration: declaration);
+        }
         if (ScalarComparisonRecipe.Matches(id))
         {
             if (field is null || call.TargetMethod.TypeArguments is not [var operand] ||
@@ -100,6 +112,26 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (field is null || call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
             !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, field))
             return Reject(call, "ORMPC012", "Unexpected scalar field carrier.");
+        if (binding.ReceiverRole == ReceiverRole.Descriptor && !binding.ReceiverOperations.IsEmpty)
+        {
+            var declaration = PostgresDeclarationRecipe.FromReceiver(call.Instance, model.Compilation);
+            if (declaration is null || binding.EvaluationRecipeId != "postgres.declaration.capture" ||
+                call.Arguments is not [{ Parameter: { RefKind: RefKind.None } parameter } argument] ||
+                !SymbolEqualityComparer.Default.Equals(parameter.Type, carrier) ||
+                call.Instance?.Syntax is not ExpressionSyntax receiver ||
+                !binding.ReceiverOperations.Contains(new(declaration.Member, declaration.OperationId, declaration.AvailabilityId)))
+                return Reject(call, "ORMPC012", "The PostgreSQL value requires a proved closed declaration and capture policy.");
+            var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
+            int receiverStep = Steps.Count;
+            Steps.Add(new(receiverStep, EvaluationStepKind.Value, receiver.Span, [], call.Instance.Type));
+            var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
+            inputs.Add(new(0, receiverStep, EvaluationInputKind.Barrier, call.Instance.Type!, call.Instance,
+                receiver.Span, model.GetConversion(receiver, token), -1, null, null, null));
+            var valueInput = Input(argument, operation, 0, EvaluationInputKind.RawValue, [receiverStep], null);
+            inputs.Add(valueInput with { InputIndex = 1 });
+            int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, declaration.ValueType.Descriptor).Single().CaptureOrdinal;
+            return new ScalarExpressionPlan(binding, call, null, captured, [], []) { Declaration = declaration };
+        }
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
         if ((TemporalFieldRecipes.Function(binding).HasValue || AggregateFieldRecipes.Function(binding).HasValue ||
@@ -612,7 +644,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
     private ScalarExpressionPlan? Composite(IInvocationOperation call, MethodBinding binding, INamedTypeSymbol? field,
         int arity, bool allowRawRight, int? parentGroup, SpecialType childCarrier = SpecialType.System_Int32,
-        ScalarFunctionSignature? signature = null, bool liftedArithmetic = false, bool scalarOperands = false)
+        ScalarFunctionSignature? signature = null, bool liftedArithmetic = false, bool scalarOperands = false, PostgresDeclarationRecipe? rangeDeclaration = null)
     {
         if (call.Arguments.Length != arity || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
             return Reject(call, "ORMPC012", "Unexpected scalar operation inputs.");
@@ -636,6 +668,11 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                     argument.Value.ConstantValue is not { HasValue: true, Value: int number })
                     return Reject(argument.Value, "ORMPC004", "The temporal unit must be a compile-time SQL date part.");
                 unit = (SqlDatePart)number;
+                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                continue;
+            }
+            if (rangeDeclaration is not null && parameter.Ordinal == 0)
+            {
                 inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
@@ -681,7 +718,10 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
         var rawCaptures = FinishGroup(call, binding, operation, inputs, id, parentGroup, scalarType: receiverType);
-        return new(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures) { DatePart = unit };
+        if (rangeDeclaration is not null && children[1]?.Declaration != rangeDeclaration)
+            return Reject(call, "ORMPC012", "The range operand must retain the proved PostgreSQL declaration.");
+        return new ScalarExpressionPlan(binding, call, null, null, [.. children.OfType<ScalarExpressionPlan>()], rawCaptures)
+            { RangePredicate = rangeDeclaration, DatePart = unit };
     }
 
     internal void CaptureColumnComparison(SchemaComparison comparison)

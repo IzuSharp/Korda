@@ -49,10 +49,23 @@ internal static class MySqlJsonValueCases
             File.WriteAllText(Path.Combine(directory, "mysql-json-value-" + name + ".sql"), "SELECT " + sql);
         }
 
+        Narrow(SqlTypes.NullableInt8, (sbyte)7, (sbyte)11);
+        Narrow(SqlTypes.NullableUInt8, (byte)7, (byte)11);
+        Narrow(SqlTypes.NullableInt16, (short)7, (short)11);
+        Narrow(SqlTypes.NullableUInt16, (ushort)7, (ushort)11);
+        Narrow(SqlTypes.NullableInt32, 7, 11);
+        Narrow(SqlTypes.NullableUInt32, 7u, 11u);
         var caps = ExpansionCatalog.Describe(profile);
         foreach (var id in new[] { "document.returning", "document.null-on-empty", "document.error-on-empty", "document.default-on-empty",
                                    "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
+            foreach (var target in new[] { "int8", "uint8", "int16", "uint16", "int32", "uint32" })
+            {
+                var row = caps.Require(id, "mysql.json-value.fixed-path." + target);
+                string[] codecs = target is "int16" or "int32" ? ["cast." + target + ".checked"] : [];
+                if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.SequenceEqual(codecs))
+                    throw new Exception("Missing JSON_VALUE integer width or checked reader " + target);
+            }
             var singleRow = caps.Require(id, "mysql.json-value.fixed-path.float");
             if (singleRow.State != SqlCapabilityState.Emulated || !singleRow.RequiredCodecIds.Contains("values.float32.exact"))
                 throw new Exception("Missing checked FLOAT wire capability " + id);
@@ -67,8 +80,28 @@ internal static class MySqlJsonValueCases
 
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableInt64), "document.mysql.json-value.path");
         Reject(value.DefaultOnError(Sql.Value((long?)-7, SqlTypes.NullableInt64)), "document.mysql.json-value.default");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32), "document.mysql.json-value.returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32).DefaultOnError(Sql.Value((int?)7, SqlTypes.NullableInt32)),
+            "document.mysql.json-value.default");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int32), "document.mysql.json-value.returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "document.mysql.json-value.returning");
+
+        void Narrow<T>(SqlType<T?> type, T missing, T invalid) where T : struct
+        {
+            var field = Sql.JsonValue(input, path).Returning(type);
+            var choices = new[] { ("defaults", field.DefaultOnEmpty(Sql.Literal<T?>(missing, type)).DefaultOnError(Sql.Literal<T?>(invalid, type))),
+                                  ("null", field.NullOnError()), ("error", field.ErrorOnError()) };
+            foreach (var (policy, expression) in choices)
+            {
+                int count = 0;
+                string sql = new TestWriter(profile, p =>
+                {
+                    if (p.Slot != document.Id) throw new Exception("Unexpected JSON_VALUE input.");
+                    ++count;
+                }).Render(expression.Node);
+                if (count != 1) throw new Exception("Narrow JSON_VALUE must evaluate its document exactly once.");
+                File.WriteAllText(Path.Combine(directory, $"mysql-json-value-{policy}-{type.Descriptor.Id.Value}.sql"), "SELECT " + sql);
+            }
+        }
 
         void Reject<T>(Field<T> field, string reason)
         {

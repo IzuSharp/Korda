@@ -30,6 +30,18 @@ def verify(client, directory, env=None):
         ("error-on-empty", {}, "3966 (22035)"),
         ("error-on-error", {"n": "invalid"}, "1690 (22003)"),
     ]
+    for target, minimum, maximum in [
+            ("int8", -128, 127), ("uint8", 0, 255), ("int16", -32768, 32767),
+            ("uint16", 0, 65535), ("int32", -(2**31), 2**31-1), ("uint32", 0, 2**32-1)]:
+        defaults = "defaults-" + target
+        cases.extend([
+            (defaults, {"n": minimum}, str(minimum)), (defaults, {"n": maximum}, str(maximum)),
+            (defaults, {"n": minimum-1}, "11"), (defaults, {"n": maximum+1}, "11"),
+            (defaults, {"n": "invalid"}, "11"), (defaults, {}, "7"), (defaults, {"n": None}, "NULL"),
+            (defaults, None, "NULL"), (defaults, {"n": 1.5}, "2"),
+            ("null-" + target, {"n": maximum+1}, "NULL"),
+            ("error-" + target, {"n": maximum+1}, "1690 (22003)"),
+        ])
     for label, document, expected in cases:
         select = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
         query = "CONVERT(0x" + select.encode().hex() + " USING utf8mb4)"
@@ -43,7 +55,10 @@ def verify(client, directory, env=None):
             assert result.returncode and expected in result.stderr, (label, result.stderr)
         else:
             assert result.returncode == 0 and result.stdout.strip() == expected, (label, result.stdout, result.stderr)
-    for label, sql_type in [("ordinary", "bigint"), ("single", "double")]:
+    wire_types = [("ordinary", "bigint"), ("single", "double")]
+    wire_types += [("defaults-" + target, "bigint unsigned" if target.startswith("u") else "bigint")
+                   for target in ("int8", "uint8", "int16", "uint16", "int32", "uint32")]
+    for label, sql_type in wire_types:
         selected = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
         create = "CREATE TEMPORARY TABLE korda_json_value_metadata AS " + selected + " AS extracted"
         script = ("SET @cmd=CONVERT(0x" + create.encode().hex() +
@@ -67,4 +82,4 @@ def verify(client, directory, env=None):
     # MySQL's native FLOAT conversion silently substitutes zero at this boundary.
     native = "SELECT JSON_VALUE(CAST(? AS JSON), '$.n' RETURNING FLOAT DEFAULT '7.25' ON ERROR)"
     assert prepared(native, {"n": 1e39}) == "0"
-    print(f"MySQL 8.4 returned or rejected {len(cases)} prepared signed and FLOAT JSON_VALUE cases.")
+    print(f"MySQL 8.4 returned or rejected {len(cases)} prepared integer and FLOAT JSON_VALUE cases.")

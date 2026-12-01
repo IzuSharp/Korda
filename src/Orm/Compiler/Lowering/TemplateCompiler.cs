@@ -23,12 +23,13 @@ internal static class TemplateCompiler
         var captures = planner.Captures.ToImmutable();
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
         IStatementPart part = dto is null
-            ? fields.Query(expression, e => fields.ProjectedField(e, ScalarValueType.Find(rowType)!, null))
+            ? fields.Query(expression, e => fields.ProjectedField(e, e.Declaration?.ValueType ?? ScalarValueType.Find(rowType)
+                ?? PostgresDeclarationRecipe.Result(rowType, model.Compilation) ?? throw new InvalidOperationException("Unknown scalar projection carrier."), null))
             : Sql.Select(Sql.Project<object>([.. dto.Columns.Zip(expression.Operands,
                 (column, operand) => fields.ProjectedField(operand, column.Type, column.Alias))]));
         var known = SessionProfileFacts.ExactProfile(terminal, model, token);
         foreach (var (profile, template) in ProfileLowering.Render(profiles, known,
-            p => SqlRenderer.Compile(part, p, null), rejected, token))
+            p => { expression.RequireDeclarations(p); return SqlRenderer.Compile(part, p, null); }, rejected, token))
             Record(profile, new(template.Id, template.Sql, profile.Profile, template.Parameters, template.Lists,
                 template.Result) { AppliedRuleIds = template.AppliedRules });
         var root = part.StatementNode;

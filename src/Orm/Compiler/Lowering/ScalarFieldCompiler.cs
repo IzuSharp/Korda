@@ -110,6 +110,13 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         return new(type, Captured(ordinal, type.Descriptor), ParameterValues.Empty);
     }
 
+    internal Field<T> Declared<T>(ScalarExpressionPlan expression, PostgresTypeDeclaration<T> declaration)
+    {
+        if (expression.Declaration?.CodecId != declaration.CodecId || expression.CaptureOrdinal is not int ordinal)
+            throw new InvalidOperationException("The scalar capture does not select the declared PostgreSQL type.");
+        return new(declaration.Type, Captured(ordinal, declaration.Type.Descriptor) with { ConversionId = declaration.CodecId }, ParameterValues.Empty);
+    }
+
     private ParameterNode Captured(int ordinal, SqlTypeDescriptor expected)
     {
         var descriptor = captures[ordinal].Descriptor;
@@ -231,6 +238,13 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         }
         return type.Member switch
         {
+            nameof(AdvancedTypeCatalog.Cidr) => Project<System.Net.IPNetwork>(e => Declared(e, AdvancedTypeCatalog.Cidr)),
+            nameof(AdvancedTypeCatalog.Citext) => Project<string>(e => Declared(e, AdvancedTypeCatalog.Citext)),
+            nameof(AdvancedTypeCatalog.Hstore) => Project<ImmutableDictionary<string, string?>>(e => Declared(e, AdvancedTypeCatalog.Hstore)),
+            nameof(AdvancedTypeCatalog.Ltree) => Project<string>(e => Declared(e, AdvancedTypeCatalog.Ltree)),
+            nameof(AdvancedTypeCatalog.Inet) => Project<SqlInet>(e => Declared(e, AdvancedTypeCatalog.Inet)),
+            nameof(AdvancedTypeCatalog.Int4Range) => Project<SqlRange<int>>(e => Declared(e, AdvancedTypeCatalog.Int4Range)),
+            nameof(AdvancedTypeCatalog.Int8Range) => Project<SqlRange<long>>(e => Declared(e, AdvancedTypeCatalog.Int8Range)),
             nameof(SqlTypes.Int8) => Project<sbyte>(e => Leaf(e, SqlTypes.Int8)),
             nameof(SqlTypes.NullableInt8) => Project<sbyte?>(e => Leaf(e, SqlTypes.NullableInt8)),
             nameof(SqlTypes.UInt8) => Project<byte>(e => Leaf(e, SqlTypes.UInt8)),
@@ -295,7 +309,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     };
 
     private static ScalarValueType? FieldCarrier(ScalarExpressionPlan expression) =>
-        expression.Invocation.Type is INamedTypeSymbol { TypeArguments: [var carrier] } ? ScalarValueType.Find(carrier) : null;
+        expression.Declaration?.ValueType ?? (expression.Invocation.Type is INamedTypeSymbol { TypeArguments: [var carrier] } ? ScalarValueType.Find(carrier) : null);
 
     private Condition ConditionOperand(ScalarExpressionPlan expression) => FieldCarrier(expression)?.Member switch
     {
@@ -420,6 +434,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "model.a04.conditionoperations.and.template": return ConditionOperand(operands[0]).And(Fragment(operands[1]));
             case "model.a04.conditionoperations.or.template": return ConditionOperand(operands[0]).Or(Fragment(operands[1]));
             case "model.a04.conditionoperations.xor.template": return ConditionOperand(operands[0]).Xor(Fragment(operands[1]));
+            case "pg-type.range-contains": return PostgresRangeContains(expression);
             case "atom.a04.true": return Sql.True();
             case "atom.a04.false": return Sql.False();
             case "atom.a04.unknown": return Sql.Unknown();

@@ -9,6 +9,10 @@ public sealed record ProviderCapabilities(bool AsyncIo, bool InFlightCancellatio
 /// <summary>Driver-specific closed readers, writers and connection policy.</summary>
 public abstract class ProviderServices
 {
+    // Providers can own additional closed scalar carriers without introducing a dependency
+    // from the execution assembly to their optional type adapters.
+    internal virtual bool HasProviderScalar<T>() => false;
+
     /// <summary>The immutable dialect and driver settings.</summary>
     public abstract SqlProfile Profile { get; }
     /// <summary>The provider's session capabilities.</summary>

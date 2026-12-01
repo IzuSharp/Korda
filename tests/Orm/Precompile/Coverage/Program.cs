@@ -146,6 +146,18 @@ foreach (Action<JsonObject> corrupt in new Action<JsonObject>[] {
     corrupt(fixedDegree);
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "malformed fixed RETURNING receiver metadata");
 }
+foreach (Action<JsonObject> corrupt in new Action<JsonObject>[] {
+    row => row["ReceiverOperations"]![0]!["AvailabilityId"] = "default",
+    row => row["ReceiverOperations"]![1]!["ReceiverKind"] = "Cidr",
+    row => row["EvaluationRecipeId"] = "parameter.reference",
+    row => row["ParameterRoles"]![0]!["Role"] = "SqlChild" })
+{
+    var metadata = Bindings();
+    var declared = metadata["Bindings"]!.AsArray().Single(row =>
+        (string?)row!["EvaluationRecipeId"] == "postgres.declaration.capture")!.AsObject();
+    corrupt(declared);
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "malformed PostgreSQL declared capture metadata");
+}
 var wrong = Bindings();
 wrong["Bindings"]!.AsArray().Single(row => (string?)row!["DocumentationId"] == firstId)!["ReturnType"] = "System.Void";
 var altered = MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(wrong.ToJsonString()));

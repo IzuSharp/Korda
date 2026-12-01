@@ -124538,6 +124538,188 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetWidthBucketLow",
       "AvailabilityId": "model.scalar.getWidthBucketLow"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PostgresTypeDeclaration`1.Value(`0)",
+      "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+      "MethodName": "Value",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "!0"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!0>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PostgresTypeDeclaration.Value",
+      "ResultRuleId": "declaration.descriptor",
+      "EvaluationRecipeId": "postgres.declaration.capture",
+      "ReplayRecipeId": "Korda.Orm.Execution.CompiledParameterReplay.FromCaptured",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "Cidr",
+          "OperationId": "pg-type.cidr",
+          "AvailabilityId": "pg_catalog.cidr"
+        },
+        {
+          "ReceiverKind": "Citext",
+          "OperationId": "pg-type.citext",
+          "AvailabilityId": "public.citext"
+        },
+        {
+          "ReceiverKind": "Hstore",
+          "OperationId": "pg-type.hstore",
+          "AvailabilityId": "public.hstore"
+        },
+        {
+          "ReceiverKind": "Inet",
+          "OperationId": "pg-type.inet",
+          "AvailabilityId": "pg_catalog.inet"
+        },
+        {
+          "ReceiverKind": "Int4Range",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.int4range"
+        },
+        {
+          "ReceiverKind": "Int8Range",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.int8range"
+        },
+        {
+          "ReceiverKind": "Ltree",
+          "OperationId": "pg-type.ltree",
+          "AvailabilityId": "public.ltree"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PostgresTypeDeclaration`1.Value(Korda.Orm.Param{`0})",
+      "DeclaringType": "Korda.Orm.PostgresTypeDeclaration`1",
+      "MethodName": "Value",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Param`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!0>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PostgresTypeDeclaration.Value",
+      "ResultRuleId": "declaration.descriptor",
+      "EvaluationRecipeId": "postgres.declaration.reference",
+      "ReplayRecipeId": "Korda.Orm.PostgresTypeDeclaration.Value",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "Cidr",
+          "OperationId": "pg-type.cidr",
+          "AvailabilityId": "pg_catalog.cidr"
+        },
+        {
+          "ReceiverKind": "Citext",
+          "OperationId": "pg-type.citext",
+          "AvailabilityId": "public.citext"
+        },
+        {
+          "ReceiverKind": "Hstore",
+          "OperationId": "pg-type.hstore",
+          "AvailabilityId": "public.hstore"
+        },
+        {
+          "ReceiverKind": "Inet",
+          "OperationId": "pg-type.inet",
+          "AvailabilityId": "pg_catalog.inet"
+        },
+        {
+          "ReceiverKind": "Int4Range",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.int4range"
+        },
+        {
+          "ReceiverKind": "Int8Range",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "pg_catalog.int8range"
+        },
+        {
+          "ReceiverKind": "Ltree",
+          "OperationId": "pg-type.ltree",
+          "AvailabilityId": "public.ltree"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.RangeContains``2(Korda.Orm.PostgresTypeDeclaration{``0},Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "RangeContains",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.PostgresTypeDeclaration`1<!!0>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "pg-type.range-contains",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.RangeContains",
+      "ResultRuleId": "condition.three-valued",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.RangeContains",
+      "AvailabilityId": "default"
     }
   ]
 }

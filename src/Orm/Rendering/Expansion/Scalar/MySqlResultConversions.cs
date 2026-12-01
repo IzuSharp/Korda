@@ -63,7 +63,8 @@ internal static class MySqlResultConversions
                 case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
                     Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":
                 case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
-                    when typeId == "float32" && target == SqlTypes.NullableFloat32.Descriptor:
+                    when typeId == target?.Id.Value && (target == SqlTypes.NullableFloat32.Descriptor ||
+                        target == SqlTypes.NullableInt16.Descriptor || target == SqlTypes.NullableInt32.Descriptor):
                 case LiteralNode { Value: TypedLiteral.InstantValue or TypedLiteral.TimestampValue { Value.Kind: DateTimeKind.Utc } }
                     when typeId == "timestamptz":
                 case FunctionNode { Function: FunctionId.CurrentInstant or FunctionId.CurrentOffsetDateTime or FunctionId.OffsetDateTime }
