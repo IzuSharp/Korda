@@ -28,6 +28,10 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.System_Decimal, "decimal", nameof(SqlTypes.Decimal), SqlTypes.Decimal.Descriptor)
     ];
 
+    internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
+        binding.OperationId is "atom.a02.value" or "atom.a02.literal" &&
+        method is { Parameters.Length: 1, TypeArguments: [{ SpecialType: SpecialType.System_String }] };
+
     internal static ScalarValueType? Find(ITypeSymbol type)
     {
         var nullable = type as INamedTypeSymbol;
