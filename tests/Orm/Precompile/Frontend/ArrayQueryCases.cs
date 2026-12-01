@@ -63,7 +63,7 @@ internal static partial class ArrayQueryCases
     }
 
     private static void VerifyCases(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, IEnumerable<ArrayCase> examples,
-        string[] resultRules, string fixtureName, string arguments = "")
+        string[] resultRules, string fixtureName, string arguments = "", IReadOnlyDictionary<ArrayCase, string[]>? receiverRoutes = null)
     {
         var catalog = MethodBindingCatalog.Core;
         var uncovered = catalog.Bindings.Where(b => resultRules.Contains(b.ResultRuleId)).Select(b => b.DocumentationId).ToHashSet();
@@ -84,6 +84,8 @@ internal static partial class ArrayQueryCases
             foreach (var (site, fixture) in sites.Zip(cases))
             {
                 if (site.Plan is not { } plan) throw new InvalidDataException($"{fixture.Source}: {site.Diagnostic}");
+                if (receiverRoutes is not null && plan.StructuralQuery?.ReceiverOperations.Values.ToHashSet().SetEquals(receiverRoutes[fixture]) != true)
+                    throw new InvalidDataException($"The bound model receiver changed for {fixture.Source}.");
                 foreach (var profile in profiles)
                 {
                     Rendered expected;

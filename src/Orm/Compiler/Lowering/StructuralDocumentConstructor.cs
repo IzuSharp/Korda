@@ -2,7 +2,7 @@ using Microsoft.CodeAnalysis;
 
 namespace Korda.Orm.Compiler.Lowering;
 
-internal static class StructuralDocumentConstructor
+internal static partial class StructuralDocumentConstructor
 {
     internal static string ReceiverKind(object? receiver, IOperation at)
     {
