@@ -86,6 +86,6 @@ internal static class SemanticValidation
                 throw new KordaOrmException("KORM-MODEL-001", "Projection", "The lowered output differs from its physical descriptor.") { ColumnOrdinal = i };
         }
         return profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb
-            ? MySqlBitResults.Apply(root, items, shape) : shape;
+            ? MySqlResultConversions.Apply(root, items, shape) : shape;
     }
 }
