@@ -142,7 +142,7 @@ foreach (Action<JsonObject> corrupt in new Action<JsonObject>[] {
     row => row["ReturnType"] = "System.Void" })
 {
     var metadata = Bindings();
-    var fixedDegree = metadata["Bindings"]!.AsArray().Single(row => row!["ReceiverOperations"] != null)!.AsObject();
+    var fixedDegree = metadata["Bindings"]!.AsArray().Single(row => row!["ReceiverOperations"] != null && (int)row["GenericArity"]! == 22)!.AsObject();
     corrupt(fixedDegree);
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadata.ToJsonString())), "malformed fixed RETURNING receiver metadata");
 }
