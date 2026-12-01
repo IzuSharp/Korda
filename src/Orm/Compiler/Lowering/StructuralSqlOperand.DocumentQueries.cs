@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
