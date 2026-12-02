@@ -300,6 +300,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, scalarType: declaration.ValueType.Descriptor).Single().CaptureOrdinal;
             return new ScalarExpressionPlan(binding, call, null, captured, [], []) { Declaration = declaration, ConstantBindings = factory };
         }
+        if (binding.ResultRuleId == "parameter.named-capture" && ScalarValueType.Find(carrier) is { } named)
+            return NamedParameter(call, binding, parentGroup, named);
         if (id is "atom.a02.value" or "atom.a02.literal" && call.TargetMethod.Parameters.Length == 1 && ScalarValueType.DocumentAtom(carrier) is { } documentType)
             return Leaf(call, binding, parentGroup, documentType);
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
@@ -817,6 +819,17 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(value.Value, "ORMPC010", $"The structural literal exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
             if (!constant.HasValue && type.Carrier is SpecialType.System_Int32 or SpecialType.System_Boolean or SpecialType.System_String)
             {
+                var inspected = ParameterInspectionLiteral.Read(value.Value, matcher, out var inspectionFailure);
+                if (inspectionFailure is not null) return Reject(value.Value, inspectionFailure, "The parameter inspection needs a proved source.");
+                if (inspected is not null)
+                {
+                    if (inspected.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
+                        !ScalarValueType.UsesInferredReference(binding, call.TargetMethod))
+                        return Reject(value.Value, "ORMPC008", "A required structural literal cannot contain a null parameter name.");
+                    if (inspected.Value is string name && System.Text.Encoding.UTF8.GetByteCount(name) > site.MaxSqlBytes)
+                        return Reject(value.Value, "ORMPC010", "The parameter name exceeds the SQL literal budget.");
+                    return new ScalarExpressionPlan(binding, call, inspected.Value, null, [], []) { ParameterInspection = inspected };
+                }
                 var metadata = StructuralMetadataLiteral.Read(value.Value, matcher, out string? diagnostic);
                 if (diagnostic is not null) return Reject(value.Value, diagnostic, "The structural literal requires valid, closed SQL metadata.");
                 if (metadata?.Value is string text && System.Text.Encoding.UTF8.GetByteCount(text) > site.MaxSqlBytes)

@@ -91,12 +91,7 @@ internal static partial class ExplicitBindingProof
             var handle = handles[0];
             if (handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
                 variable.Initializer?.Value is not { } initializer || model.GetOperation(initializer, token) is not IInvocationOperation factory ||
-                !Match(factory, "atom.a02.param", out _) || factory.Arguments is not [{ Value.ConstantValue.Value: string },
-                    { Value: var type }] || !(declaration is null ? ScalarExpressionPlanner.KnownDescriptor(model, type, valueType.Member) :
-                        type is IPropertyReferenceOperation { Property.Name: "Type" } property &&
-                        SymbolEqualityComparer.Default.Equals(property.Property.ContainingType.OriginalDefinition,
-                            model.Compilation.GetTypeByMetadataName("Korda.Orm.PostgresTypeDeclaration`1")) &&
-                        PostgresDeclarationFactory.Resolve(property.Instance, matcher, model.Compilation, out _) == declaration) ||
+                !ParameterFactoryProof.UsesType(factory, valueType, declaration, model, matcher) ||
                 variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                 handle.Local.RefKind != RefKind.None || HasWrite(block, handle.Local, model, token)) return null;
             recipes.Add(selectMethod!.ReplayRecipeId!);

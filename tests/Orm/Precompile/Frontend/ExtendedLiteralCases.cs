@@ -21,6 +21,24 @@ internal static class ExtendedLiteralCases
         void Reject(string source, string code) => cases.Add((source, null, 0, code));
 
         Add(Sql.Literal('\''));
+        Add(Sql.Param("score", 51), 1);
+        Add(Sql.Param("text", "abc", SqlTypes.Text), 1);
+        Add(Sql.Param<string?>("optional", null, SqlTypes.NullableText), 1);
+        Reject("Sql.Param(opaque, 19)", "ORMPC004");
+        Add(Sql.Literal(Sql.Param<int>("score").GetParamName()!));
+        Add(Sql.Literal<string?>(Sql.Param<int>().GetParamName()));
+        Add(Sql.Literal((int)Sql.Param(SqlTypes.Int32).GetParamMode()));
+        Add(Sql.Literal((int)Sql.Param(Sql.Literal(5)).GetParamType()));
+        Add(Sql.Literal((int)Sql.Param("score", Sql.Literal(5)).GetParamType()));
+        Add(Sql.Literal((int)Sql.Value(37).GetParamMode()));
+        Add(Sql.Literal((int)Sql.Literal(37).GetParamType()));
+        Add(Sql.Literal((int)Sql.Value(Sql.Param<int>("shared")).GetParamType()));
+        Add(Sql.Literal(Sql.Literal(17).IsInline()));
+        Add(Sql.Literal(Sql.Value(17).IsInline()), 0, "Sql.Literal(Sql.Value(opaque.Length).IsInline())");
+        Add(Sql.Literal(Sql.Param("current", 37).GetBoundParameter().GetParamName()!));
+        Add(Sql.Literal(Sql.Param("current", 37, SqlTypes.Int32).GetParamName()!));
+        Reject("Sql.Literal(Sql.Literal(17).GetBoundParameter().GetParamName()!)", "ORMPC008");
+        Reject("Sql.Literal(Sql.Param<int>(opaque).GetParamName()!)", "ORMPC004");
         Add(Sql.Literal(ulong.MaxValue));
         Add(Sql.Literal((ulong?)17));
         Add(Sql.Literal((ulong?)null));
