@@ -115,7 +115,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -168,7 +171,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -267,7 +273,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -320,7 +329,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -463,7 +475,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -498,7 +513,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -543,7 +561,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -588,7 +609,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -623,7 +647,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -700,7 +727,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -816,7 +846,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -869,7 +902,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -968,7 +1004,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1021,7 +1060,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1056,7 +1098,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1091,7 +1136,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1207,7 +1255,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1260,7 +1311,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1359,7 +1413,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1412,7 +1469,10 @@
       "Fixtures": [
         "Atoms/Program.cs",
         "Atoms/ProfileCases.cs",
-        "Atoms/profile_cases.py"
+        "Atoms/profile_cases.py",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1547,7 +1607,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1598,7 +1661,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1665,7 +1731,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1708,7 +1777,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1751,7 +1823,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1794,7 +1869,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1837,7 +1915,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1888,7 +1969,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -1955,7 +2039,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -2029,7 +2116,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -2080,7 +2170,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -2131,7 +2224,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -2205,7 +2301,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -2256,7 +2355,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -2323,7 +2425,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -2399,7 +2504,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -2442,7 +2550,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -2485,7 +2596,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     },
     {
@@ -2536,7 +2650,10 @@
         }
       ],
       "Fixtures": [
-        "Operands/AtomModels.cs#Run"
+        "Operands/AtomModels.cs#Run",
+        "tests/Orm/Precompile/Corpus/condition_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/condition_consumer.py#prepare"
       ]
     }
   ],
@@ -2572,7 +2689,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.and.2c5e8f13a2cf9260e9e0ed93",
@@ -2628,7 +2745,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.and.ee60babc0c03fc608ee8c1a9",
@@ -2675,7 +2792,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.and.f397200e538902795e9c766e",
@@ -2708,7 +2825,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractCondition forwards both operands to DSL.condition(Operator.AND, this, arg2)."
     },
     {
       "Id": "org.jooq.Condition.and.fd3c7433fad398fc7ddd4837",
@@ -2755,7 +2873,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.and.fe93775909ed64e5ca2cf654",
@@ -2802,7 +2920,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.andExists.edefb9b7f07c8cd2530c6452",
@@ -2835,7 +2953,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.andNot.5f13d4552b45f061ddeffa39",
@@ -2891,7 +3009,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.andNot.806685fed378b8aedfbf60b7",
@@ -2924,7 +3042,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.andNotExists.0abbc738d36439bf4e7c8c41",
@@ -2957,7 +3075,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.not.7a2711bea425b3389a0540aa",
@@ -2983,7 +3101,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractCondition calls DSL.not(this)."
     },
     {
       "Id": "org.jooq.Condition.or.0e2d59dd57520a55090d8e15",
@@ -3016,7 +3135,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.or.1c150259d1b245a012518e8e",
@@ -3063,7 +3182,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.or.39434f90ea2579fb9834ddda",
@@ -3110,7 +3229,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.or.476dc2ded40872261504f052",
@@ -3157,7 +3276,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.or.b715037bbfd6e866f58af5eb",
@@ -3190,7 +3309,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractCondition forwards both operands to DSL.condition(Operator.OR, this, arg2)."
     },
     {
       "Id": "org.jooq.Condition.or.fcb685efe4487592b8bd5717",
@@ -3246,7 +3366,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.orExists.faad73dc2094314311ebb30f",
@@ -3279,7 +3399,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.orNot.557d36b2cf8392477d443e51",
@@ -3312,7 +3432,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.orNot.6015a4ac372eb8af4dcc9253",
@@ -3368,7 +3488,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.orNotExists.0d40124a0ee65a1e5a873d4d",
@@ -3401,7 +3521,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.xor.2809e1970a3504f64ff6a9f7",
@@ -3434,7 +3554,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.xor.4eeee91a6a7791a8768bf6ee",
@@ -3481,7 +3601,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.xor.62550fae68875f07856ea8bc",
@@ -3514,7 +3634,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractCondition forwards both operands to DSL.condition(Operator.XOR, this, arg2)."
     },
     {
       "Id": "org.jooq.Condition.xor.834de4cac315b83294a5a576",
@@ -3570,7 +3691,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.xor.90851b3052d3ca452e0147e7",
@@ -3617,7 +3738,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.xor.cc19bbd5b6cc21ab3f18527c",
@@ -3664,7 +3785,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.xorExists.50780cc9b893a5cedf6a5f96",
@@ -3697,7 +3818,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.xorNot.4e562d411ea9ac86c12638ca",
@@ -3730,7 +3851,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.xorNot.910d34927c275835a21950b7",
@@ -3786,7 +3907,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Condition.xorNotExists.d07f03e48f205e11fdf937d3",
@@ -3819,7 +3940,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConditionProvider.addConditions.260b26a6173db86fe1b25628",
@@ -3859,7 +3980,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
     },
     {
@@ -3893,8 +4014,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned ConditionProviderImpl overload passes its original condition or conditions to addConditions(Operator.AND, conditions)."
     },
     {
       "Id": "org.jooq.ConditionProvider.addConditions.59541224cea95b5b7e2e4bbc",
@@ -3927,8 +4048,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned ConditionProviderImpl overload passes its original condition or conditions to addConditions(Operator.AND, conditions)."
     },
     {
       "Id": "org.jooq.ConditionProvider.addConditions.9052a333a1319f4e741bb5d8",
@@ -3961,8 +4082,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned ConditionProviderImpl overload passes its original condition or conditions to addConditions(Operator.AND, conditions)."
     },
     {
       "Id": "org.jooq.ConditionProvider.addConditions.b6fb77ee9a7d6142a1cfb4d3",
@@ -4002,7 +4123,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
     },
     {
@@ -4043,7 +4164,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Mutable Java condition composition requires an immutable SQL predicate recipe."
     },
     {
@@ -4070,7 +4191,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.isTrue.7612807cc796c3284ab9c4ee",
@@ -4096,7 +4217,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Operator.identity.6a4331debd12e0ed11894097",
@@ -4122,7 +4243,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "SQL boolean operator token and identity element."
     },
     {
@@ -4149,7 +4270,7 @@
           "ReturnType": "Korda.Orm.SqlKeyword"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "SQL boolean operator token and identity element."
     },
     {
@@ -4176,7 +4297,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "SQL boolean operator token and identity element."
     },
     {
@@ -4203,7 +4324,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards this overload to condition(Operator.AND, operands), retaining the order of the conditions."
     },
     {
       "Id": "org.jooq.impl.DSL.and.ba2c1bbb4898dca3dd040587",
@@ -4229,7 +4351,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards this overload to condition(Operator.AND, operands), retaining the order of the conditions."
     },
     {
       "Id": "org.jooq.impl.DSL.and.de9dd88a63c14d5c6ff33b98",
@@ -4262,7 +4385,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards this overload to condition(Operator.AND, operands), retaining the order of the conditions."
     },
     {
       "Id": "org.jooq.impl.DSL.condition.091e0986551cb5225a6e71a0",
@@ -4295,7 +4419,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.condition.5172f6c117d544123510be15",
@@ -4321,7 +4445,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.condition.583ca371a3adfd43c866f9d9",
@@ -4354,7 +4478,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.condition.715a0eed874d7e541a532367",
@@ -4387,7 +4511,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.condition.9d3aa2311333aaa29e6ea2ff",
@@ -4429,7 +4553,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.condition.c1704f9f93304f3f04a91101",
@@ -4455,7 +4579,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.condition.f8a4164acb79fc59e2913efe",
@@ -4488,7 +4612,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.falseCondition.04496a4c0284f3524f5fa530",
@@ -4506,7 +4630,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.noCondition.8968a673571e1b924ee307f9",
@@ -4524,7 +4648,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.not.24a501be4dccc16ec45381f1",
@@ -4566,7 +4690,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.not.6630c968213c35d232a8e250",
@@ -4592,7 +4716,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.nullCondition.7b9e978b55bb7a8007ea23bb",
@@ -4610,7 +4734,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.or.411b5e8ee24420ea689c8c4b",
@@ -4643,7 +4767,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards this overload to condition(Operator.OR, operands), retaining the order of the conditions."
     },
     {
       "Id": "org.jooq.impl.DSL.or.5722f58034a8478599f130b7",
@@ -4669,7 +4794,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards this overload to condition(Operator.OR, operands), retaining the order of the conditions."
     },
     {
       "Id": "org.jooq.impl.DSL.or.a27d70493a0eebbbdf8b1063",
@@ -4695,7 +4821,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards this overload to condition(Operator.OR, operands), retaining the order of the conditions."
     },
     {
       "Id": "org.jooq.impl.DSL.trueCondition.fcd985c6f0cfdff694357293",
@@ -4713,7 +4840,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xor.72acb0c76ba9f0ae065df0a7",
@@ -4746,7 +4873,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards this overload to condition(Operator.XOR, operands), retaining the order of the conditions."
     },
     {
       "Id": "org.jooq.impl.DSL.xor.9807932eae0441ea0c0c2544",
@@ -4772,7 +4900,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards this overload to condition(Operator.XOR, operands), retaining the order of the conditions."
     },
     {
       "Id": "org.jooq.impl.DSL.xor.dc24be7c21d9e146b337b3a5",
@@ -4798,7 +4927,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards this overload to condition(Operator.XOR, operands), retaining the order of the conditions."
     },
     {
       "Id": "org.jooq.impl.QOM.ConditionAsField.$condition.c111a36dc1564f1c75dbbee3",
@@ -4831,7 +4961,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4858,7 +4988,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4915,7 +5045,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4942,7 +5072,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4976,7 +5106,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5003,7 +5133,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5060,7 +5190,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5087,7 +5217,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
