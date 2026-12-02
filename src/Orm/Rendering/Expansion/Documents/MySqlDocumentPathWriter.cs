@@ -35,11 +35,17 @@ internal static class MySqlDocumentPathWriter
             throw Guard("returning", "The path requires a registered nullable JSON or SQL text result.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
-        if (SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } normalized)
+        bool sequence = path.Value.EndsWith("[*]", StringComparison.Ordinal);
+        if (SingleTargetJsonPath.Normalize(sequence ? path.Value[..^3] : path.Value, writer.Profile.Family) is not { } normalized)
             throw Guard("path-cardinality", "An array wildcard, range or unverified path may select a sequence.");
         if (normalized.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
         string sqlPath = normalized.Replace("'", "''", StringComparison.Ordinal);
+        if (sequence)
+        {
+            MySqlJsonArrayPath.Write(node, document, sqlPath, writer, enclosingBytes);
+            return;
+        }
         if (temporal is not null)
         {
             MariaJsonTemporalWriter.Write(node, document, sqlPath, temporal, writer);
@@ -122,7 +128,7 @@ internal static class MySqlDocumentPathWriter
         writer.Write(" END");
     }
 
-    private static void WriteFallback(DocumentOutcome outcome, bool mysql, ISqlWriter writer, int enclosingBytes)
+    internal static void WriteFallback(DocumentOutcome outcome, bool mysql, ISqlWriter writer, int enclosingBytes)
     {
         if (outcome.Policy != DocumentOnOutcome.Value) { writer.Write("NULL"); return; }
         // The fallback is bound and checked inside its CASE arm only. A non-null JSON null

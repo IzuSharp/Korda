@@ -57,6 +57,29 @@ def verify(client, family, directory, env=None):
                 value = json.loads(text)
                 assert type(value) is type(expected) and value == expected, (case, document, text, expected)
 
+    for i, role in enumerate(("plain", "conditional", "wrapped", "scalar")):
+        for document, expected in (
+            (None, [None] * 4), ({}, ["empty"] * 4), ({"items": []}, ["empty"] * 4),
+            ({"items": None}, ["null", "null", "[null]", None]),
+            ({"items": [None]}, ["null", "null", "[null]", None]),
+            ({"items": "é"}, ['"é"', '"é"', '["é"]', "é"]),
+            ({"items": [[1, 2]]}, ["[1,2]", "[1,2]", "[[1,2]]", "error"]),
+            ({"items": [None, 12, "hi", {}]}, ["error", '[null,12,"hi",{}]', '[null,12,"hi",{}]', "error"]),
+        ):
+            actual = execute("sequence-" + role, document)
+            assert actual.returncode == 0, (family, role, document, actual.stderr)
+            got = actual.stdout.rstrip("\n")
+            wanted = expected[i]
+            if wanted and wanted.startswith("["):
+                assert json.loads(got) == json.loads(wanted), (family, role, document, got)
+            else:
+                assert got == ("NULL" if wanted is None else wanted), (family, role, document, got, wanted)
+    for doc, expected in (({"items": 7}, [7]), ({"items": ["s"]}, ["s"]),
+                          ({"items": {"n": 3}}, [{"n": 3}]), ({"items": [None, 2]}, [[None, 2]])):
+        nested = execute("sequence-nested", doc)
+        assert nested.returncode == 0 and json.loads(nested.stdout) == expected, (family, doc, nested.stdout, nested.stderr)
+    many = execute("sequence-error", {"items": [1, 2]})
+    assert many.returncode and "1242" in many.stderr, (family, many)
     for fallback in ("raw æ text", "null", '"quoted"', None):
         for document, expected in (({}, fallback), (None, None), ({"n": None}, "null"), ({"n": "real"}, '"real"')):
             value = execute("serialized-default", document, fallbacks=(fallback, None))
@@ -334,6 +357,20 @@ def verify_packet(client, family, directory, env=None):
                     assert len(value) == 1
                     value = value[0]
                 assert value == [1000] * n, (family, n, name, form)
+    for n in (682, 683):
+        for name, depth in (("sequence-conditional", 0), ("sequence-nested", 1)):
+            selected = (directory / (prefix + "-path-" + name + ".sql")).read_text()
+            script = ("SET @doc=CONCAT('{\"items\":[',REPEAT('1000,'," + str(n - 1) + "),'1000]}'); "
+                      "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); "
+                      "PREPARE p FROM @s; EXECUTE p USING @doc;")
+            actual = run(script)
+            checked += 1
+            if n == 683 and (family == "mysql" or depth):
+                assert actual.returncode and ("1242" in actual.stderr or "1301" in actual.stderr), (family, name, n, actual)
+            else:
+                assert actual.returncode == 0, (family, name, n, actual.stderr)
+                value = json.loads(actual.stdout)
+                assert value == ([[1000] * n] if depth else [1000] * n), (family, name, n)
     fallback = (directory / (prefix + "-path-scalar-default.sql")).read_text()
     for n in (681, 683):
         for document in ({"n": 12}, {}, {"n": []}):
