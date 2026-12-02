@@ -16,26 +16,27 @@ internal static class MySqlJsonPathDefaults
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, () =>
             Reject("default-scope", "The document fallback column must have a visible qualifier and its declared value type."));
         string alias = prefix + "j";
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
+        bool counted = !mysql && member is not null;
         string parent = alias + ".v";
         string isArray = $"JSON_TYPE({parent})='ARRAY'";
-        string multiple = $"({isArray} AND JSON_LENGTH({parent})>1)";
-        string item = sequence
+        string multiple = counted ? alias + ".present>1" : $"({isArray} AND JSON_LENGTH({parent})>1)";
+        string item = sequence && !counted
             ? $"(CASE WHEN {isArray} THEN JSON_EXTRACT({parent},'$[0]') ELSE COALESCE({parent},'null') END)"
             : $"COALESCE({parent},'null')";
 
         bool wrapped = query && node.Wrapper is JsonWrapper.Conditional or JsonWrapper.Unconditional;
-        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         if (!text) writer.Write("JSON_EXTRACT(");
         writer.Write("(SELECT ");
         if (text) writer.Write("CAST(");
         writer.Write("CASE");
         if (ranges?.Strict == true || member?.Strict == true)
         {
-            writer.Write(" WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
+            writer.Write(counted ? " WHEN " + alias + ".present<0 THEN " : " WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
             Fallback(node.OnError);
         }
         writer.Write($" WHEN {alias}.present=0");
-        if (sequence) writer.Write($" OR ({isArray} AND JSON_LENGTH({parent})=0)");
+        if (sequence && !counted) writer.Write($" OR ({isArray} AND JSON_LENGTH({parent})=0)");
         writer.Write(" THEN ");
         Fallback(node.OnEmpty, empty: true);
         if (!wrapped && (sequence || !query))
@@ -72,12 +73,18 @@ internal static class MySqlJsonPathDefaults
             writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
                 "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + ")");
         }
+        else if (counted)
+        {
+            writer.Write(" FROM ");
+            MySqlJsonMemberWriter.WriteMariaRows(document, member!, wrapped, writer);
+            writer.Write(" AS " + alias + ")");
+        }
         else
         {
             // A computed range is already a JSON array. MySQL does not accept a scalar
             // subquery as a JSON_TABLE argument. Keep SQL NULL documents as zero input rows.
             writer.Write(" FROM (SELECT 1 AS present, d.a AS v FROM (SELECT ");
-            if (member is not null) MySqlJsonMemberWriter.Write(document, member, wrapped, writer);
+            if (member is not null) MySqlJsonMemberWriter.WriteMySql(document, member, writer);
             else MySqlJsonSubscriptWriter.Write(document, ranges!, wrapped, writer);
             writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + ")");
         }

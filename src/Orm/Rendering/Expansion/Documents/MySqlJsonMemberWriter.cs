@@ -17,13 +17,8 @@ internal static class MySqlJsonMemberWriter
         return new(path[2..].ToString(), strict);
     }
 
-    internal static void Write(SqlNode document, Selection member, bool wrapMultiple, ISqlWriter writer)
+    internal static void WriteMySql(SqlNode document, Selection member, ISqlWriter writer)
     {
-        if (writer.Profile.Family == DatabaseFamily.MariaDb)
-        {
-            WriteMaria(document, member, wrapMultiple, writer);
-            return;
-        }
         string key = member.Name;
         writer.Write("(SELECT CASE ");
         if (member.Strict) StrictError(member, writer);
@@ -38,33 +33,36 @@ internal static class MySqlJsonMemberWriter
         writer.Write("WHEN COALESCE(JSON_TYPE(d.v),'NULL')<>'OBJECT' OR COALESCE(JSON_CONTAINS_PATH(d.v,'one','$." +
             member.Name + "'),0)=0 THEN JSON_OBJECT() ");
 
-    private static void WriteMaria(SqlNode document, Selection member, bool wrapMultiple, ISqlWriter writer)
+    internal static void WriteMariaRows(SqlNode document, Selection member, bool wrapMultiple, ISqlWriter writer)
     {
-        // MariaDB preserves duplicate names. Rank each object's matching members by
-        // physical ordinal and keep the last one before checking scalar cardinality.
-        writer.Write("(WITH d AS (SELECT j.v FROM JSON_TABLE(");
+        string key = member.Name;
+        // JSON_TABLE retains the original compact value on ordinary object lookups.
+        // Adding an intermediate wrapper would expand otherwise valid near-packet documents.
+        writer.Write("(WITH d AS (SELECT j.*, JSON_TYPE(j.doc)='OBJECT' AND JSON_LENGTH(j.doc)=JSON_LENGTH(JSON_KEYS(j.doc)) AS plain FROM JSON_TABLE(");
         writer.Visit(document, 0);
-        writer.Write(", '$' COLUMNS(v JSON PATH '$')) AS j), m AS (SELECT e.i,k.v, " +
-            "COUNT(*) OVER (PARTITION BY e.i) AS copies, ROW_NUMBER() OVER (PARTITION BY e.i ORDER BY k.j DESC) AS r FROM d " +
-            "JOIN JSON_TABLE(CASE WHEN JSON_TYPE(d.v)='ARRAY' THEN d.v ELSE JSON_ARRAY(JSON_EXTRACT(d.v,'$')) END," +
-            " '$[*]' COLUMNS(i FOR ORDINALITY, item JSON PATH '$')) AS e " +
+        writer.Write(", '$' COLUMNS(doc JSON PATH '$', found INT EXISTS PATH '$." + key + "', item JSON PATH '$." + key + "')) AS j), " +
+            "elements AS (SELECT 1 AS i, doc AS item FROM d WHERE NOT plain AND JSON_TYPE(doc)='OBJECT' UNION ALL " +
+            "SELECT e.i,e.item FROM d JOIN JSON_TABLE(CASE WHEN JSON_TYPE(d.doc)='ARRAY' THEN d.doc ELSE JSON_ARRAY() END," +
+            " '$[*]' COLUMNS(i FOR ORDINALITY, item JSON PATH '$')) AS e), " +
+            "m AS (SELECT e.i,k.v, COUNT(*) OVER (PARTITION BY e.i) AS copies, " +
+            "ROW_NUMBER() OVER (PARTITION BY e.i ORDER BY k.j DESC) AS r FROM elements e " +
             "JOIN JSON_TABLE(CASE WHEN JSON_TYPE(e.item)='OBJECT' THEN JSON_OBJECT_TO_ARRAY(e.item) ELSE JSON_ARRAY() END," +
             " '$[*]' COLUMNS(j FOR ORDINALITY, name LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
-            "ON BINARY k.name=BINARY '" + member.Name + "'), hits AS (SELECT COUNT(*) AS n, MAX(v) AS one_v, MAX(copies) AS copies FROM m WHERE r=1)");
+            "ON BINARY k.name=BINARY '" + key + "'), hits AS (SELECT COUNT(*) AS n, MAX(v) AS one_v, MAX(copies) AS copies FROM m WHERE r=1)");
         if (wrapMultiple)
             writer.Write(", packed AS (SELECT SUM(OCTET_LENGTH(JSON_COMPACT(COALESCE(v,'null'))))+COUNT(*)+1 AS needed, " +
                 "JSON_ARRAYAGG(JSON_EXTRACT(COALESCE(v,'null'),'$') ORDER BY i) AS all_v " +
                 "FROM m CROSS JOIN hits WHERE r=1 AND hits.n>1 AND hits.copies>1)");
         writer.Write(" SELECT CASE ");
-        if (member.Strict) StrictError(member, writer);
-        writer.Write("WHEN hits.n=0 THEN JSON_ARRAY() WHEN hits.n=1 THEN JSON_ARRAY(JSON_EXTRACT(COALESCE(hits.one_v,'null'),'$')) ");
+        if (member.Strict)
+            writer.Write("WHEN COALESCE(JSON_TYPE(d.doc),'NULL')<>'OBJECT' OR d.found=0 THEN -1 ");
+        writer.Write("WHEN d.plain THEN d.found ELSE hits.n END AS present, CASE WHEN d.plain THEN d.item WHEN hits.n=1 THEN hits.one_v ");
         if (wrapMultiple)
-            writer.Write("WHEN hits.copies=1 THEN JSON_EXTRACT(d.v,'$[*]." + member.Name + "') " +
+            writer.Write("WHEN hits.n>1 AND hits.copies=1 THEN JSON_EXTRACT(d.doc,'$[*]." + key + "') " +
                 "WHEN packed.needed>LEAST(@@group_concat_max_len,@@max_allowed_packet) OR " +
                 "COALESCE(JSON_LENGTH(packed.all_v),0)<>hits.n THEN " +
                 "(SELECT NULL FROM (SELECT 1 UNION ALL SELECT 2) AS oversize WHERE hits.n>1) ELSE packed.all_v ");
-        else writer.Write("ELSE JSON_ARRAY(NULL,NULL) ");
-        writer.Write("END FROM d CROSS JOIN hits");
+        writer.Write("END AS v FROM d CROSS JOIN hits");
         if (wrapMultiple) writer.Write(" CROSS JOIN packed");
         writer.Write(")");
     }
