@@ -54,8 +54,19 @@ def prepare(app, families=("Sqlite",)):
     checks = []
     for name, (carrier, setup, expression, expected) in tests.items():
         source.append(f'internal static {carrier} {name}(OrmSession s) {{ {setup}\nreturn {expression}.First(s); }}')
-        guard = "family == DatabaseFamily." + name.removeprefix("Template") + " && " if name.startswith("Template") else ""
-        checks.append(f'if ({guard}(compiled ? CompiledSchemaMembers.{name}(s) : OrdinarySchemaMembers.{name}(s)) != {expected}) throw new Exception("{name}");')
+        value = f'(compiled ? CompiledSchemaMembers.{name}(s) : OrdinarySchemaMembers.{name}(s))'
+        check = f'if ({value} != {expected}) throw new Exception("{name}");'
+        if name.startswith("Template"):
+            provider = name.removeprefix("Template")
+            check = f'''if (family == DatabaseFamily.{provider}) {{
+                if (hit) {{ {check} }}
+                else {{
+                    try {{ _ = {value}; throw new Exception("{name} accepted a different profile."); }}
+                    catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                        error.Operation == "Sql.Fragment" && error.Profile?.Family == family) {{ }}
+                }}
+            }}'''
+        checks.append(check)
     source.append('''internal static DynamicRecord PhysicalStar(OrmSession s) {
         var table = Table.Define(Sql.Name("schema_member_rows"));
         return Sql.Select(table.Asterisk(table.Column("id", SqlTypes.Int32), table.Column("tag", SqlTypes.NullableInt32))).From(table).First(s);
