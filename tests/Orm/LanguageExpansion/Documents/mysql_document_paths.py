@@ -48,6 +48,7 @@ def verify(client, family, directory, env=None):
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
 
     verify_root_subscripts(execute)
+    verify_object_members(execute, client, family, env)
 
     if mysql:
         for document, expected in (({}, "from parameter"), ({"n": 12}, "12"), (None, "NULL")):
@@ -403,6 +404,40 @@ def verify(client, family, directory, env=None):
     print(f"{prefix} verified {executed} prepared SQL/JSON outcome, wrapper, type and error cases.")
 
 
+def verify_object_members(execute, client, family, env):
+    source = '{"n":12345678901234567890123}'
+    physical = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+        input=("CREATE TEMPORARY TABLE wildcard_number(j JSON NOT NULL); INSERT INTO wildcard_number VALUES('" +
+               source + "'); SELECT JSON_TYPE(JSON_EXTRACT(j,'$.n')),JSON_UNQUOTE(JSON_EXTRACT(j,'$.n')) FROM wildcard_number;"),
+        capture_output=True, text=True, check=True, env=env).stdout.rstrip("\n").split("\t")
+    # MySQL stores this number as a binary JSON double before the path is evaluated.
+    # MariaDB retains its decimal digits in the JSON column.
+    expected_number = "1.2345678901234568e22" if family == "mysql" else "12345678901234567890123"
+    assert physical == ["DOUBLE" if family == "mysql" else "INTEGER", expected_number], physical
+    for mode in ("lax", "strict"):
+        on_non_object = "missing" if mode == "lax" else "invalid"
+        for document, value, query in (
+            ("{}", "missing", "missing"),
+            (source, expected_number, expected_number),
+            ("null", on_non_object, on_non_object),
+            ('{"n":null}', "NULL", "null"),
+            ('{"n":[3]}', "invalid", "[3]"),
+            ('{"bb":2,"z":1,"ab":3}', "invalid", "[1,3,2]"),
+            ('{"ab":7,"aa":1,"ab":18,"z":2}', "invalid", "[2,1,18]"),
+            (r'{"q":1,"q":7,"\u0071":9,"é":16,"ab":15,"z":14}', "invalid", "[9,14,15,16]"),
+            ('[{"bb":2,"z":1},{"b":4,"a":5},true,[{"n":100}]]', "invalid", "[1,2,5,4]" if mode == "lax" else "invalid"),
+            ('[null,{"n":7},[]]', "7" if mode == "lax" else "invalid", "7" if mode == "lax" else "invalid"),
+        ):
+            for name, expected in (("values", value), ("members", query)):
+                result = execute("object-" + name + "-" + mode, document, raw=True)
+                assert result.returncode == 0, (mode, document, result.stderr)
+                actual = result.stdout.rstrip("\n")
+                if expected.startswith("["):
+                    assert json.loads(actual) == json.loads(expected), (mode, document, expected, actual)
+                else:
+                    assert actual == expected, (mode, document, expected, actual)
+
+
 def verify_root_subscripts(execute):
     # Orders from the matching PostgreSQL 18 SQL/JSON paths. Each entry gives selected
     # positions for a four-element input and the number of repetitions of a scalar.
@@ -539,6 +574,30 @@ def verify_packet(client, family, directory, env=None):
             assert result.returncode == 0 and result.stdout.strip() == "invalid", (family, role, result.stderr)
         else:
             assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (family, role, result.stderr)
+    selected = (directory / (prefix + "-path-object-members-lax.sql")).read_text()
+    for doc, expected in (
+        ("JSON_OBJECT('zz',REPEAT('x',80),'a',REPEAT('y',80))", ["y" * 80, "x" * 80]),
+        ("""CONCAT('{"a":0,"a":"',REPEAT('x',80),'","b":323}')""", ["x" * 80, 323]),
+        ("""CONCAT('{"n":[',REPEAT('1000,',681),'1000]}')""", [1000] * 682),
+        ("""CONCAT('{"n":[',REPEAT('1000,',682),'1000]}')""", [1000] * 683),
+    ):
+        # MariaDB can return a JSON array larger than the session's aggregate limit.
+        # MySQL's spaced form for the final input exceeds the packet by two bytes.
+        original = selected + " AS result"
+        for form in forms:
+            statement = (original if form == "direct" else "SELECT result FROM (" + original + ") AS d"
+                         if form == "derived" else "CREATE TEMPORARY TABLE path_check AS " + original)
+            script = ("SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
+                      "SET SESSION group_concat_max_len=32; SET @doc=" + doc + "; SET @s='" +
+                      statement.replace("'", "''") + "'; PREPARE p FROM @s; EXECUTE p USING @doc;")
+            if form == "ctas":
+                script += " SELECT result FROM path_check;"
+            result = run(script)
+            checked += 1
+            if family == "mysql" and len(expected) == 683:
+                assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (form, result)
+            else:
+                assert result.returncode == 0 and json.loads(result.stdout) == expected, (family, form, result)
     if family == "mariadb":
         # The coefficient fits one packet. Its shortened scientific form must stay bounded too.
         for case in ("integer-default-int64", "single", "double"):
