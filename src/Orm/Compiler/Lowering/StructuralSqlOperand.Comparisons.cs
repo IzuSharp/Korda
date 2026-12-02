@@ -30,7 +30,15 @@ internal sealed partial class StructuralSqlOperand
         if (binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
 
-        if (binding.ResultRuleId == "subquery.field-metadata" && owner == nameof(QueryFieldMetadata))
+        if (binding.OperationId == "atom.a04.not" && call.Arguments is [var truthArgument] &&
+            Read(truthArgument.Value, truthArgument.Parameter!.Type) is Condition truth)
+            result = truth.Not();
+        else if (binding.OperationId == "row.quantified" && owner == nameof(ExtendedRowOperations))
+        {
+            result = ReadQuantifiedRow(call);
+            IncludesStructuralQuery = true;
+        }
+        else if (binding.ResultRuleId == "subquery.field-metadata" && owner == nameof(QueryFieldMetadata))
         {
             var arguments = call.Arguments.OrderBy(arg => arg.Parameter!.Ordinal).ToArray();
             var query = arguments[0];

@@ -14,6 +14,19 @@ internal sealed partial class StructuralSqlOperand
         string name = method.Name;
         var rule = binding.ResultRuleId;
         if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != "Korda.Orm." + method.ContainingType.MetadataName + "." + name) return false;
+        if (binding.OperationId == "atom.a07.iif" && call.Arguments.Length == 3 &&
+            method.Parameters[1].Type.Name == nameof(Field<int>) && method.Parameters[2].Type.Name == nameof(Field<int>))
+        {
+            var ordered = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+            if (Read(ordered[0].Value, ordered[0].Parameter!.Type) is not Condition predicate ||
+                Read(ordered[1].Value, ordered[1].Parameter!.Type) is not IField yes ||
+                Read(ordered[2].Value, ordered[2].Parameter!.Type) is not IField no)
+                throw StructuralCase.Unknown(call);
+            value = StructuralFieldDispatch.Visit(yes, new ConditionalFields(predicate, no, call), call);
+            IncludesStructuralQuery = true;
+            recipes.Add(binding.ReplayRecipeId);
+            return true;
+        }
         if (rule == "conditional.captured" && ReferenceEquals(call, CapturedCall))
         {
             value = CaptureCase(call, binding);
@@ -56,6 +69,12 @@ internal sealed partial class StructuralSqlOperand
         IncludesStructuralQuery |= rule != "case.staged";
         recipes.Add(binding.ReplayRecipeId);
         return true;
+    }
+
+    private sealed record ConditionalFields(Condition Predicate, IField Alternative, IOperation At) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => Alternative is Field<T> alternative
+            ? Sql.Iif(Predicate, field, alternative) : throw StructuralCase.Unknown(At);
     }
 
     private StructuralCase.Pairs ReadCasePairs(IOperation value)

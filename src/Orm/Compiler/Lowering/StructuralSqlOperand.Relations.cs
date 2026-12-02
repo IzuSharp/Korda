@@ -169,6 +169,9 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(id);
             return true;
         }
+        else if (binding.OperationId == "query.limit" && id == "Korda.Orm.QueryOperations.LimitLiteral" &&
+            ReadArguments() is [Query<object> limited, int count])
+            result = limited.LimitLiteral(count);
         else if (binding.OperationId == "select.where" && id == "Korda.Orm.QueryOperations.Where" &&
             method.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.QueryOperations.Where``1(Korda.Orm.Query{``0},Korda.Orm.Condition)")
         {
