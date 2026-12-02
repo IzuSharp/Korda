@@ -20,6 +20,15 @@ internal static class PostgresDeclarationFactory
             args["nullability"].ConstantValue is not { HasValue: true, Value: int nullability } ||
             nullability is not ((int)SqlNullability.NonNull or (int)SqlNullability.Nullable) ||
             NameInspectionLiteral.TryReadName(args["name"], matcher, out var names, out _) is not { Segments.Length: 2 } name) return null;
+        if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "postgresql.enum.text-labels.v1" &&
+            args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
+            args["facets"].ConstantValue is { HasValue: true, Value: null } &&
+            call.TargetMethod.TypeArguments is [{ SpecialType: SpecialType.System_String } label] &&
+            (label.NullableAnnotation == NullableAnnotation.Annotated) == (nullability == (int)SqlNullability.Nullable))
+        {
+            proof = names.Add(factory);
+            return PostgresDeclarationRecipe.LabelEnum(name, (SqlNullability)nullability);
+        }
         if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "enum.labels" &&
             args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
             args["facets"].ConstantValue is { HasValue: true, Value: null })

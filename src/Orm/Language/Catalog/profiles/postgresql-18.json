@@ -35484,14 +35484,16 @@
     {
       "OperationId": "pg-type.enum",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "nested.closed-declaration"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.closed-provider-codec",
-      "RequiredCodecIds": [],
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.enum.text-labels.v1"
+      ],
       "Transport": "Any"
     },
     {

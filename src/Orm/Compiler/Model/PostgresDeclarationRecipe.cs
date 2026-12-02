@@ -18,6 +18,14 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
     internal SqlName? DomainName { get; init; }
     internal SqlName? EnumName { get; init; }
     internal bool UsesPortableCarrier { get; init; }
+    internal static readonly ReceiverOperation TextEnum = new("TextEnum", "pg-type.enum", "default");
+    internal static PostgresDeclarationRecipe LabelEnum(SqlName name, SqlNullability nullable)
+    {
+        var type = SqlTypes.Text.Descriptor with { Id = SqlSemanticBuilder.QualifiedTypeId("pg.enum", name), Nullability = nullable };
+        return new(TextEnum.ReceiverKind, TextEnum.OperationId, TextEnum.AvailabilityId, "postgresql.enum.text-labels.v1",
+            new(SpecialType.System_String, "string", TextEnum.ReceiverKind, type)) { EnumName = name, UsesPortableCarrier = true };
+    }
+
     internal static readonly ReceiverOperation ReferenceDomain = new("ReferenceDomain", "pg-type.domain", "default");
     internal bool IsReferenceDomain => Member == ReferenceDomain.ReceiverKind;
     internal static readonly ReceiverOperation RegisteredEnum = new("Enum", "pg-type.enum", "registered.enum.labels");

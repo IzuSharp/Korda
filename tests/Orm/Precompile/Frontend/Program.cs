@@ -227,6 +227,7 @@ if (suite is "all" or "semantics" or "postgres")
     PortableDomainCarrierCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     OptionalNetworkCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ReferenceDomainCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    DeclaredLabelCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     QualifiedExtensionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PostgresEnumCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PostgresDomainStoreCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
