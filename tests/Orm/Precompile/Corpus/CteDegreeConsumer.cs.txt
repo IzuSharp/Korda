@@ -1,0 +1,24 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CteDegreeConsumer
+{
+    internal static void Verify(OrmSession session, DatabaseFamily family, string source, int expected, bool materializationHint,
+        Func<OrmSession, int> compiled, Func<OrmSession, int> ordinary)
+    {
+        bool unsupported = materializationHint && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+        Observe(ordinary);
+        Observe(compiled);
+
+        void Observe(Func<OrmSession, int> run)
+        {
+            try
+            {
+                int actual = run(session);
+                if (unsupported || actual != expected)
+                    throw new InvalidDataException($"{source} on {family}: expected {expected}, received {actual}, hint={materializationHint}.");
+            }
+            catch (KordaOrmException error) when (unsupported && error.Code == "KORM-DIALECT-001" && error.Operation == "Cte.Materialize") { }
+        }
+    }
+}
