@@ -165,6 +165,12 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     builder = "Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table}"
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
     rename_ids = {f"M:Korda.Orm.DdlOperations.To({builder},{value})" for value in ("Korda.Orm.SqlName", "System.String")}
+    declared_variants = defaultdict(set)
+    for cells in profile_cells.values():
+        for operation, variant in cells:
+            declared_variants[operation].add(variant)
+    common_cells = set.intersection(*profile_cells.values())
+    single_cells = {operation: variant for operation, variant in common_cells if len(declared_variants[operation]) == 1}
     for key, row in registered.items():
         if row["ResultRuleId"] == "query.closed-lock":
             operation = row["OperationId"]
@@ -174,6 +180,10 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
             if (operations.get(key) != {operation} or row["AvailabilityId"] != variant or
                     any((operation, variant) not in cells for cells in profile_cells.values())):
                 raise ValueError(f"ORMPC026 invalid lock or view-access profile cell for {row['DocumentationId']}")
+        operation = row["OperationId"]
+        if operation in single_cells and row["AvailabilityId"] != single_cells[operation]:
+            raise ValueError(f"ORMPC026 invalid availability cell for {row['DocumentationId']}: "
+                             f"{operation} requires {single_cells[operation]}, received {row['AvailabilityId']}")
         if row["ResultRuleId"] == "document.table" and len(operations.get(key, set())) == 2:
             ids = sorted(operations[key])
             arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": "default" if op == "nested." + kind else op}
