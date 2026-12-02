@@ -41,10 +41,18 @@ internal static class FluentRenderCases
             .Returning(SqlTypes.NullableText);
         var condition = Sql.Case(SqlTypes.NullableText)
             .When(parentId.Eq(Sql.One()), parentValue).Else(Sql.Literal("other", SqlTypes.NullableText));
+        var documentType = Sql.GetDataType<JsonText?>();
+        var documentCondition = Sql.Case(documentType).When(parentId.Eq(Sql.One()), Sql.Value((JsonText?)JsonText.Parse("[1]")))
+            .Else(Sql.Value((JsonText?)JsonText.Parse("[2]")));
+        var wrapped = Sql.JsonQuery(Sql.Value((JsonText?)JsonText.Parse("{}")), Sql.Literal("$.items[*]"))
+            .Returning(documentType).WithUnconditionalWrapper().DefaultOnEmpty(documentCondition);
         var subquery = Sql.Select(childValue).From(child).Where(childId.Eq(parentId));
         foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })
         {
             var profile = RenderProfiles.For(family);
+            var document = SqlRenderer.Render(Sql.Select(wrapped).From(parent), profile);
+            Require(document.Sql.Contains("`j`.`id`") && document.Sql.Contains(" AS q0f") &&
+                document.Parameters.Length == 3, document.Sql);
             var chosen = SqlRenderer.Render(Sql.Select(scalar.DefaultOnEmpty(condition)).From(parent), profile).Sql;
             Require(chosen.Contains("`j`.`id`") && chosen.Contains("`j`.`v`") &&
                 chosen.Contains(" AS q0j"), chosen);
