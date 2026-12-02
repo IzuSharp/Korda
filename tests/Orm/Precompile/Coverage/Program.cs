@@ -163,6 +163,13 @@ var optionRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new Json
 sequenceOptionsRow["ReceiverOperations"]![0]!["OperationId"] = sequenceOptionsRow["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(optionRows.ToJsonString())), "a sequence DDL target cannot claim a metadata use");
 
+var recordOrigin = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlTableRecord`1.get_Table")!.DeepClone();
+var originRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(recordOrigin) };
+recordOrigin["SourceAliases"]![0] = "model.n04.udtrecord.read-udt";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(originRows.ToJsonString())), "a table record cannot claim the UDT source");
+recordOrigin.AsObject().Remove("SourceAliases");
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(originRows.ToJsonString())), "a qualified record cannot lose its shared source");
+
 var qualifierRow = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlCompositePath.get_Qualifier")!.DeepClone();
 var qualifierRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(qualifierRow) };
 qualifierRow["ReceiverOperations"]![0]!["OperationId"] = qualifierRow["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();
