@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 import insert_sources
+import merge_sources
 import query_degrees
 import qualified_joins
 
@@ -68,3 +69,4 @@ JoinCaptureOrder.Verify(session);
         expected = sum(case["group"] == group for case in cases_by_group)
         actual = [site["classification"] for site in sites if site["source"]["logicalPath"] == f"{group}.cs"]
         assert actual.count("Compiled") == actual.count("RuntimeExplicit") == expected
+    merge_sources.verify(root, config, project, env, run)
