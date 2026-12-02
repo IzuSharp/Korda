@@ -14,6 +14,8 @@ def cases():
         owner = re.fullmatch(r"org\.jooq\.(Row|BetweenAndStep)(\d+)", row["DeclaringType"])
         if not owner or row["OperationId"] != "row.range":
             continue
+        if row["Disposition"] != "accepted":
+            raise ValueError(f"Missing fixed range source admission for {row['Id']}")
         name, args = re.search(r" (\w+)\((.*)\)$", row["Signature"]).groups()
         method, = row["CSharpMethods"]
         degree = int(owner[2])
