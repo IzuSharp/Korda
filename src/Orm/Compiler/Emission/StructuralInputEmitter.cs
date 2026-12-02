@@ -52,6 +52,12 @@ internal static class StructuralInputEmitter
         {
             int ordinal = argument.Parameter!.Ordinal;
             string source = RuntimeValuePlanner.SourceExpression(argument).ToString();
+            if (input.Method.ResultRuleId == "text.captured" && argument.ArgumentKind == ArgumentKind.ParamArray)
+            {
+                var array = (IArrayTypeSymbol)argument.Parameter.Type;
+                var elements = original.ArgumentList.Arguments.Skip(ordinal).Select(a => a.Expression.ToString());
+                source = $"new {array.ElementType.ToDisplayString(TypeName)}[] {{ {string.Join(", ", elements)} }}";
+            }
             if (ReferenceEquals(argument, declaration))
             {
                 declarations.Add(declaredType + " declaration");
@@ -65,7 +71,8 @@ internal static class StructuralInputEmitter
             {
                 var slots = input.Slots.Where(s => s.Argument.Parameter!.Ordinal == ordinal).ToArray();
                 bool sequence = argument.Parameter.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T };
-                if (slots.Length == 0 && !sequence)
+                bool textArray = input.Method.ResultRuleId == "text.captured" && argument.Parameter.Type is IArrayTypeSymbol { ElementType.SpecialType: SpecialType.System_String };
+                if (slots.Length == 0 && !sequence && !textArray)
                 {
                     names[ordinal] = "null";
                     continue;
@@ -82,7 +89,9 @@ internal static class StructuralInputEmitter
                 }
                 callArguments.Add(name + ": " + source);
                 string Field(StructuralInputSlot slot) => $"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.C{slot.Ordinal})";
-                if (sequence)
+                if (textArray)
+                    names[ordinal] = $"new {Orm}Field<string?>[] {{ {string.Join(", ", slots.Select(Field))} }}";
+                else if (sequence)
                 {
                     var item = ((INamedTypeSymbol)argument.Parameter.Type).TypeArguments[0].ToDisplayString(TypeName);
                     names[ordinal] = $"new {Orm}Field<{item}>[] {{ {string.Join(", ", slots.Select(Field))} }}";
@@ -91,7 +100,7 @@ internal static class StructuralInputEmitter
                     names[ordinal] = slot.ElementIndex is null ? Field(slot) : $"{Orm}Sql.Array({Orm}Sql.ArrayType({Orm}SqlTypes.Int32), {Field(slot)})";
                 else throw RewriteVerifier.Invalid("The scalar array input has an unexpected number of snapshots.");
             }
-            else if (input.Method.ResultRuleId is "aggregate.captured-separator" or "subquery.captured-comparison" or "comparison.captured" or "relation.captured-sample" or "relation.captured-series")
+            else if (input.Method.ResultRuleId is "aggregate.captured-separator" or "subquery.captured-comparison" or "text.captured" or "comparison.captured" or "relation.captured-sample" or "relation.captured-series")
             {
                 string type = argument.Parameter!.Type.ToDisplayString(TypeName);
                 string local = "argument" + ordinal;
@@ -120,6 +129,9 @@ internal static class StructuralInputEmitter
                 StructuralInputType.ArrayType => "declaration.Type",
                 StructuralInputType.ElementType => "declaration.Element",
                 StructuralInputType.DeclaredType => "declaration",
+                StructuralInputType.ReceiverType => "argument0.Type",
+                StructuralInputType.NullableText => Orm + "SqlTypes.NullableText",
+                StructuralInputType.Characters => Orm + "SqlTypes.Text",
                 StructuralInputType.QuantifiedArray => Orm + "Sql.ArrayType(declaration).Type",
                 StructuralInputType.QueryColumn => $"(({Orm}Field<{slot.Carrier.ToDisplayString(TypeName)}>){Orm}ProjectionMetadata.Fields(declaration.Projection)[0]).Type",
                 StructuralInputType.FieldType => "declaration.Type",
@@ -138,7 +150,9 @@ internal static class StructuralInputEmitter
             string carrier = ScalarValueType.CaptureKeyword(capture);
             fields.Add($"internal readonly {Orm}CapturedParameter<{carrier}> C{slot.Ordinal};");
             string raw = "raw" + slot.Argument.Parameter!.Ordinal;
-            if (slot.TypeSource == StructuralInputType.QuantifiedArray)
+            if (slot.TypeSource == StructuralInputType.Characters)
+                raw = $"new string({raw} ?? throw new global::System.ArgumentNullException(\"characters\"))";
+            else if (slot.TypeSource == StructuralInputType.QuantifiedArray)
                 raw = $"{carrier}.Create(declaration, {raw})";
             else if (slot.ElementIndex is not null)
             {
@@ -184,7 +198,7 @@ internal static class StructuralInputEmitter
                 target = member.WithName(SyntaxFactory.IdentifierName(nameof(XmlExistsPassingStep.PassingByRef)));
         }
         var replayCall = original.WithExpression(target).WithArgumentList(SyntaxFactory.ArgumentList(SyntaxFactory.SeparatedList(replayArguments)));
-        if (input.Method.ResultRuleId is "aggregate.captured-separator" or "subquery.captured-comparison" or "comparison.captured" or "relation.captured-sample" && input.Call.TargetMethod.IsExtensionMethod)
+        if (input.Method.ResultRuleId is "aggregate.captured-separator" or "subquery.captured-comparison" or "text.captured" or "comparison.captured" or "relation.captured-sample" && input.Call.TargetMethod.IsExtensionMethod)
         {
             string name = original.Expression switch
             {

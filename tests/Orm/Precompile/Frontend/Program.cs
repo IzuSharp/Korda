@@ -227,6 +227,8 @@ ExplicitListCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyTemporal(compilation.RemoveAllSyntaxTrees(), profiles);
 ArrayQueryCases.VerifyRoutines(compilation.RemoveAllSyntaxTrees(), profiles);
 ArrayQueryCases.VerifyOperators(compilation.RemoveAllSyntaxTrees(), profiles);
+WindowQueryCases.VerifyTextParameters(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyTextPatterns(compilation.RemoveAllSyntaxTrees(), profiles);
 ArrayQueryCases.VerifyModelCollections(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentInputs(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
