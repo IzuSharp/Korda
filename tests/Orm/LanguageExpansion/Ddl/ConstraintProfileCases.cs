@@ -29,12 +29,16 @@ internal static partial class RenderCases
                 .Constraint(Sql.ForeignKey(key).References(parentTable)).ToCommand();
             if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
             {
-                Reject(family, implicitKey.Node);
+                string absent = family == DatabaseFamily.MySql ? "mysql.foreign-key.explicit-target-columns" :
+                    "mariadb.foreign-key.unknown-primary-key";
+                Reject(family, implicitKey.Node, absent);
                 var table = Sql.CreateTable(Sql.Name("first_schema", "same_table")).Columns(nullable);
                 var reference = Sql.ForeignKey(key).References(Sql.Name("first_schema", "same_table"));
-                Reject(family, table.Unique(key).Constraint(reference).ToCommand().Node);
+                Reject(family, table.Unique(key).Constraint(reference).ToCommand().Node, absent);
                 Reject(family, table.PrimaryKey(key).Constraint(
-                    Sql.ForeignKey(key).References(Sql.Name("second_schema", "same_table"))).ToCommand().Node);
+                    Sql.ForeignKey(key).References(Sql.Name("second_schema", "same_table"))).ToCommand().Node, absent);
+                Reject(family, table.Constraint(reference.OnDelete(ReferentialAction.SetDefault)).ToCommand().Node,
+                    family == DatabaseFamily.MySql ? absent : "innodb.foreign-key.set-default");
             }
             else WriteOperations(directory, family + ".implicit-fk.sql", [implicitKey.Node], family);
             var actions = Enum.GetValues<ReferentialAction>();

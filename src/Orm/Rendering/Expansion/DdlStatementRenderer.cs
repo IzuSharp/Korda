@@ -371,21 +371,27 @@ internal sealed partial class DdlStatementRenderer
                 Text(")");
                 break;
             case DdlConstraintKind.ForeignKey:
-                Need(!Mysql || (c.OnDelete != DdlReferenceAction.SetDefault && c.OnUpdate != DdlReferenceAction.SetDefault),
-                    "innodb.foreign-key.set-default");
-                Text("FOREIGN KEY "); Names(c.Columns); Words(" REFERENCES ", c.ReferencedTable!);
-                if (!c.ReferencedColumns.IsEmpty) Names(c.ReferencedColumns);
-                else if (Mysql)
+                var targets = c.ReferencedColumns;
+                bool implicitTarget = Mysql && targets.IsEmpty;
+                if (implicitTarget)
                 {
                     // An omitted MariaDB target can silently resolve to a same-named secondary key.
                     // The CREATE TABLE definition or a declared parent supplies the ordered primary columns.
-                    var primary = selfPrimaryKey.IsDefault ? c.DeclaredPrimaryKey : selfPrimaryKey;
-                    Need(!primary.IsDefaultOrEmpty, family == DatabaseFamily.MySql
-                        ? "mysql.foreign-key.explicit-target-columns" : "mariadb.foreign-key.unknown-primary-key");
-                    Need(c.Columns.Length == primary.Length, family == DatabaseFamily.MySql
-                        ? "mysql.foreign-key.primary-degree" : "mariadb.foreign-key.primary-degree");
-                    Names(primary);
+                    targets = selfPrimaryKey.IsDefault ? c.DeclaredPrimaryKey : selfPrimaryKey;
+                    if (family == DatabaseFamily.MySql)
+                        Need(!targets.IsDefaultOrEmpty, "mysql.foreign-key.explicit-target-columns");
                 }
+                Need(!Mysql || (c.OnDelete != DdlReferenceAction.SetDefault && c.OnUpdate != DdlReferenceAction.SetDefault),
+                    "innodb.foreign-key.set-default");
+                if (implicitTarget)
+                {
+                    if (family == DatabaseFamily.MariaDb)
+                        Need(!targets.IsDefaultOrEmpty, "mariadb.foreign-key.unknown-primary-key");
+                    Need(c.Columns.Length == targets.Length, family == DatabaseFamily.MySql
+                        ? "mysql.foreign-key.primary-degree" : "mariadb.foreign-key.primary-degree");
+                }
+                Text("FOREIGN KEY "); Names(c.Columns); Words(" REFERENCES ", c.ReferencedTable!);
+                if (!targets.IsEmpty) Names(targets);
                 if (c.OnDelete != DdlReferenceAction.Default) { Text(" ON DELETE "); Text(ReferentialAction(c.OnDelete)); }
                 if (c.OnUpdate != DdlReferenceAction.Default) { Text(" ON UPDATE "); Text(ReferentialAction(c.OnUpdate)); }
                 break;
