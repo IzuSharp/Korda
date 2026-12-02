@@ -69,7 +69,7 @@ def operations(catalog):
     return originals
 
 
-AVAILABLE = ("Member", "MembersAtIndex", "LaxMembersAtIndex", "StrictMembersAtIndex", "TypeMethod", "RootIndex", "TerminalSequence")
+AVAILABLE = ("Member", "MembersAtIndex", "LaxMembersAtIndex", "StrictMembersAtIndex", "TypeMethod", "Filter", "RootIndex", "TerminalSequence")
 JSON_TABLE = "document.json-table-path."
 
 
