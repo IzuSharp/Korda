@@ -115837,7 +115837,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/nested_row_mappings.py#declarations",
+        "tests/Orm/Precompile/Coverage/NestedRowMappingCases.cs#Verify"
       ]
     },
     {
@@ -140262,8 +140264,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row1.mapping.fb05ff16ef3f8d833c6bbabb",
@@ -140296,8 +140298,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row1.ne.26c1f3c117f3d3d54e550ef7",
@@ -146672,8 +146674,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row10.mapping.89ec3ced7267a425548183fc",
@@ -146706,8 +146708,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row10.ne.0b401ec9f1181bc598376ab4",
@@ -153822,8 +153824,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row11.mapping.3a77cd3768b1fb61b30e7fd4",
@@ -153856,8 +153858,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row11.ne.3f7081c673299a85898d6bd3",
@@ -161264,8 +161266,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row12.mapping.870601dcd4ad89c360255929",
@@ -161298,8 +161300,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row12.ne.11e7c1ff3b6b42d63ae1bdba",
@@ -168998,8 +169000,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row13.mapping.4d92d188729ea26cd3629665",
@@ -169032,8 +169034,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row13.ne.15e038ec21276f62cd73982d",
@@ -177024,8 +177026,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row14.mapping.56fcea99c692700ea2117b6d",
@@ -177058,8 +177060,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row14.ne.3f13d7c280cf469aecc6ed4f",
@@ -185342,8 +185344,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row15.mapping.727bd3167aa98797debbe1ae",
@@ -185376,8 +185378,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row15.ne.2b670a0be60dfa5ac4f2de43",
@@ -193952,8 +193954,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row16.mapping.ffaf61fd7bd3cf9707be3a51",
@@ -193986,8 +193988,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row16.ne.09c80f8ffa237adf63fc95ff",
@@ -202854,8 +202856,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row17.mapping.fe40dd4fc26fdf3f145a1e17",
@@ -202888,8 +202890,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row17.ne.14d093ef37919ce76da086f8",
@@ -212048,8 +212050,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row18.mapping.fd5619dd7ff43a1c392ac560",
@@ -212082,8 +212084,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row18.ne.40379e609618bfd561d3ce75",
@@ -221534,8 +221536,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!19>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row19.mapping.dcbd4ac2f77543a349aa971d",
@@ -221568,8 +221570,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!19>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row19.ne.1e0c9e87d0e26cea42dcab6a",
@@ -227064,8 +227066,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row2.mapping.ce17269df62c4cbb40c3c44c",
@@ -227098,8 +227100,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row2.ne.1628c3d739e665bc66fdd0e7",
@@ -236003,8 +236005,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!20>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row20.mapping.e3c24b6267fec8df17da7942",
@@ -236037,8 +236039,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!20>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row20.ne.0d240599a13059bea6e6b457",
@@ -246073,8 +246075,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!21>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row21.mapping.b47730dd5913f129a6ae60f4",
@@ -246107,8 +246109,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!21>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row21.ne.02da274c939afe8e9b8ed193",
@@ -256435,8 +256437,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!22>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row22.mapping.b9263d23ebf7d35d8c32b38c",
@@ -256469,8 +256471,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!22>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row22.ne.08a08a2b2bd6fbc398dcc635",
@@ -262369,8 +262371,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row3.mapping.a0252a747353c3260a5e8f28",
@@ -262403,8 +262405,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row3.ne.676d82af1a253c47f4b18247",
@@ -267475,8 +267477,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row4.mapping.f9107977fafeea9c7455a391",
@@ -267509,8 +267511,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row4.ne.35581ff78665e874d610fbad",
@@ -272873,8 +272875,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row5.mapping.b19d9351bc806fbc41ab745f",
@@ -272907,8 +272909,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row5.ne.08a73681e7fe11b85fae0bc7",
@@ -278563,8 +278565,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row6.mapping.79f34e802007b770a453b267",
@@ -278597,8 +278599,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row6.ne.225f4e73586527b9081be634",
@@ -284545,8 +284547,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row7.mapping.69fcb0993c2b9b56b411ffe6",
@@ -284579,8 +284581,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row7.ne.18254d6c10de7efe4424a02b",
@@ -290819,8 +290821,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row8.mapping.861c76cf537ee54a9f61131b",
@@ -290853,8 +290855,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row8.ne.3ec0448036e24f258a90b5da",
@@ -297385,8 +297387,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row9.mapping.5c8998e73887b930ed3a7d69",
@@ -297419,8 +297421,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row9.ne.2b816537b26108204556efe8",
@@ -302093,8 +302095,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.RowN.mapping.3764c05bbd49dd1ded10b54f",
@@ -302127,8 +302129,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.RowN.ne.234660a806f21714d5a72e35",
