@@ -33,7 +33,7 @@ foreach (int limit in new[] { 32766, 41 }) {
     var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
     var cteSession = Korda.Orm.Execution.OrmSession.Borrow(connection, profile, services);
     CteCaptureConsumer.Verify(cteSession);
-    var ordered = new SeekDeclarationConsumer(connection, cteSession);
+    var ordered = new SeekDeclarationConsumer(connection, cteSession, profile);
     ordered.Prepare();
     var navigationValues = RelationalMetadataConsumer.Prepare(connection, cteSession);
     void Check(string id, int expected, bool hint, System.Func<Korda.Orm.Execution.OrmSession, int> compiled,

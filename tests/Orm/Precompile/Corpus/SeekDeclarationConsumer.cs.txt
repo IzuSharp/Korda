@@ -3,7 +3,7 @@ using System.Globalization;
 using Korda.Orm;
 using Korda.Orm.Execution;
 
-internal sealed class SeekDeclarationConsumer(DbConnection connection, OrmSession session)
+internal sealed class SeekDeclarationConsumer(DbConnection connection, OrmSession session, SqlProfile profile)
 {
     private const int MaximumDegree = 22;
     private readonly Dictionary<int, int[]> rows = [];
@@ -57,9 +57,9 @@ internal sealed class SeekDeclarationConsumer(DbConnection connection, OrmSessio
             foreach (var execute in new[] { ordinary, compiled })
             {
                 // SQLite emits each bound cursor key in the null test, directional comparison and equality test.
-                int maximum = int.Parse(session.Profile.Settings["max_parameters"], CultureInfo.InvariantCulture);
+                int maximum = int.Parse(profile.Settings["max_parameters"], CultureInfo.InvariantCulture);
                 int occurrences = 3 * boundKeys;
-                if (session.Profile.Family == DatabaseFamily.Sqlite && occurrences > maximum)
+                if (profile.Family == DatabaseFamily.Sqlite && occurrences > maximum)
                 {
                     try { execute(session, shift); }
                     catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-002" && error.Operation == "render.parameter-limit" &&
