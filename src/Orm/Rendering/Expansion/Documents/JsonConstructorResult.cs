@@ -6,8 +6,10 @@ internal static class JsonConstructorResult
 {
     internal static bool Matches(JsonConstructionNode node) =>
         node.Operation is FunctionId.JsonArray or FunctionId.JsonObject &&
-        node.Returning is { } type && (type == Sql.JsonType.Descriptor || type == Sql.NullableJsonType.Descriptor ||
-            type == SqlTypes.Text.Descriptor || type == SqlTypes.NullableText.Descriptor);
+        node.Returning is { } type && Supports(type);
+
+    internal static bool Supports(SqlTypeDescriptor type) => type == Sql.JsonType.Descriptor ||
+        type == Sql.NullableJsonType.Descriptor || type == SqlTypes.Text.Descriptor || type == SqlTypes.NullableText.Descriptor;
 
     internal static SqlNode Lower(JsonConstructionNode node)
     {

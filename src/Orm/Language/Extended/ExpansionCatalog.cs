@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "bd9ba654bbc69cf16ccf77288eba5f830127f11f73dbcf5f577c1761a740b1e3";
+    internal const string Hash = "f68507f06ff18ab7bf796241be1d725e8dfd89a7ae8fffe1499f1d800354fe16";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -1904,6 +1904,8 @@ internal static class ExpansionCatalog
         new("document.null-on-error", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.null-on-null", "default", SqlCapabilityState.Native,
+            ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "aggregate-document", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.returning", "constructed-document", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -9184,6 +9186,8 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-null", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "aggregate-document", SqlCapabilityState.Emulated,
+            ["document.json-options"], "json.aggregate.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "constructed-document", SqlCapabilityState.Emulated,
             ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
@@ -16684,6 +16688,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "mysql.json-value.checked-time-facets", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-null", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "aggregate-document", SqlCapabilityState.Emulated,
+            ["document.json-options"], "json.aggregate.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "constructed-document", SqlCapabilityState.Emulated,
             ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
@@ -24211,6 +24217,8 @@ internal static class ExpansionCatalog
             ["document.json-options"], "maria.json-value.checked-integer", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-null", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "aggregate-document", SqlCapabilityState.Emulated,
+            ["document.json-options"], "json.aggregate.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "constructed-document", SqlCapabilityState.Emulated,
             ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,

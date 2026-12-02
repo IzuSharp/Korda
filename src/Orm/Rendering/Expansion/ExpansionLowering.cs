@@ -9,6 +9,7 @@ internal static class ExpansionLowering
         Action<string>? report = null)
     {
         Validate(profile, capabilities);
+        root = JsonAggregateResult.Apply(root, profile, capabilities, report);
         StoredAggregateInputs.Validate(root, profile);
         var withChanges = DataChangeDeltaLowering.Apply(root, profile, report);
         var paged = new SeekPass(profile, capabilities, report).Visit(withChanges);
