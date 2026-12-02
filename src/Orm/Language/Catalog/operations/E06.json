@@ -44,7 +44,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BinToUuid-bytes-read"
+        "SCALAR-QOM-BinToUuid-bytes-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -89,7 +91,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-UuidToBin-uuid-read"
+        "SCALAR-QOM-UuidToBin-uuid-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -142,7 +146,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BinToUuid-bytes-replace"
+        "SCALAR-QOM-BinToUuid-bytes-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -195,7 +201,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-UuidToBin-uuid-replace"
+        "SCALAR-QOM-UuidToBin-uuid-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -805,7 +813,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BinToUuid bytes replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -832,7 +840,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BinToUuid bytes accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -866,7 +874,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named UuidToBin uuid replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -893,7 +901,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named UuidToBin uuid accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     }
   ],

@@ -124,9 +124,12 @@ internal sealed partial class StructuralSqlOperand
             SqlTypeDescriptor? descriptor = null;
             foreach (var argument in call.Arguments)
             {
-                var part = Read(argument.Value, argument.Parameter!.Type);
-                if (argument.Parameter.Ordinal == 0) raw = part;
-                else descriptor = part as SqlTypeDescriptor;
+                if (argument.Parameter!.Ordinal == 0)
+                {
+                    var closed = TemporalLiteralConstant.Read(argument.Value, QuerySite.DefaultMaxSqlBytes, out _);
+                    raw = closed.HasValue ? closed.Value : Read(argument.Value, argument.Parameter.Type);
+                }
+                else descriptor = Read(argument.Value, argument.Parameter.Type) as SqlTypeDescriptor;
             }
             if (descriptor is null) throw UnknownTypedLiteral(call);
             var typed = StructuralDocumentConstructor.WithType(descriptor, new DeclaredLiteral(raw, call), call);

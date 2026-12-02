@@ -949,7 +949,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-DateAdd-date-read"
+        "SCALAR-QOM-DateAdd-date-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -994,7 +996,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-DateAdd-datePart-read"
+        "SCALAR-QOM-DateAdd-datePart-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1039,7 +1043,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-DateAdd-interval-read"
+        "SCALAR-QOM-DateAdd-interval-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1084,7 +1090,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Extract-datePart-read"
+        "SCALAR-QOM-Extract-datePart-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1129,7 +1137,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Extract-field-read"
+        "SCALAR-QOM-Extract-field-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1174,7 +1184,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-TimestampDiff-minuend-read"
+        "SCALAR-QOM-TimestampDiff-minuend-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1219,7 +1231,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-TimestampDiff-subtrahend-read"
+        "SCALAR-QOM-TimestampDiff-subtrahend-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1264,7 +1278,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToChar-formatMask-read"
+        "SCALAR-QOM-ToChar-formatMask-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1309,7 +1325,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToChar-value-read"
+        "SCALAR-QOM-ToChar-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1354,7 +1372,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToDate-formatMask-read"
+        "SCALAR-QOM-ToDate-formatMask-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1399,7 +1419,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToDate-value-read"
+        "SCALAR-QOM-ToDate-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1444,7 +1466,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToTimestamp-formatMask-read"
+        "SCALAR-QOM-ToTimestamp-formatMask-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1489,7 +1513,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToTimestamp-value-read"
+        "SCALAR-QOM-ToTimestamp-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1542,7 +1568,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-DateAdd-date-replace"
+        "SCALAR-QOM-DateAdd-date-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1595,7 +1623,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-DateAdd-datePart-replace"
+        "SCALAR-QOM-DateAdd-datePart-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1648,7 +1678,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-DateAdd-interval-replace"
+        "SCALAR-QOM-DateAdd-interval-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1701,7 +1733,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToChar-formatMask-replace"
+        "SCALAR-QOM-ToChar-formatMask-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1754,7 +1788,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToChar-value-replace"
+        "SCALAR-QOM-ToChar-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1807,7 +1843,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToDate-formatMask-replace"
+        "SCALAR-QOM-ToDate-formatMask-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1860,7 +1898,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToDate-value-replace"
+        "SCALAR-QOM-ToDate-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1913,7 +1953,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToTimestamp-formatMask-replace"
+        "SCALAR-QOM-ToTimestamp-formatMask-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1966,7 +2008,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-ToTimestamp-value-replace"
+        "SCALAR-QOM-ToTimestamp-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -27061,7 +27105,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named DateAdd date replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27088,7 +27132,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named DateAdd date accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27115,7 +27159,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.SqlDatePart>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named DateAdd datePart accessor, QOM ordinal 3. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27149,7 +27193,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named DateAdd datePart replacement, QOM ordinal 3. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27183,7 +27227,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named DateAdd interval replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27210,7 +27254,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named DateAdd interval accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27237,7 +27281,7 @@
           "ReturnType": "Korda.Orm.SqlDatePart"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Extract datePart accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27264,7 +27308,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Extract field accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27291,7 +27335,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named TimestampDiff minuend accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27318,7 +27362,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named TimestampDiff subtrahend accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27345,7 +27389,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToChar formatMask accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27379,7 +27423,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToChar formatMask replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27413,7 +27457,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToChar value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27440,7 +27484,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToChar value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27474,7 +27518,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToDate formatMask replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27501,7 +27545,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToDate formatMask accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27535,7 +27579,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToDate value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27562,7 +27606,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToDate value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27596,7 +27640,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToTimestamp formatMask replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27623,7 +27667,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToTimestamp formatMask accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27657,7 +27701,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToTimestamp value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -27684,7 +27728,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named ToTimestamp value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     }
   ],

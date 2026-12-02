@@ -126,7 +126,7 @@ internal static class PortableScalarWriter
             if (c < 'a' || c > 'd' || i>0 && char.IsAsciiLetterOrDigit(expression[i-1]) ||
                 i+1<expression.Length && char.IsAsciiLetterOrDigit(expression[i+1])) continue;
             writer.Write(expression[start..i]);
-            writer.Write("("); writer.Visit(field.Arguments[c-'a'], 0); writer.Write(")");
+            writer.Write("("); ScalarFunctionWriter.WriteArgument(field, writer, c-'a'); writer.Write(")");
             start = i + 1;
         }
         writer.Write(expression[start..]);
@@ -143,7 +143,7 @@ internal static class PortableScalarWriter
             bool binary = writer.Profile.Family == DatabaseFamily.MySql &&
                 SqlSemanticBuilder.RelationalFieldType(argument)?.Id.Value == "binary";
             if (binary) writer.Write("CAST(");
-            writer.Visit(argument, 0);
+            ScalarFunctionWriter.WriteArgument(field, writer, i);
             if (binary) writer.Write(" AS BINARY)");
         }
     }
