@@ -99,7 +99,8 @@ internal static class MySqlJsonPathDefaults
     }
 
     private static bool Allowed(DocumentOutcome outcome) =>
-        outcome.Policy != DocumentOnOutcome.Value || outcome.DefaultValue is LiteralNode or ParameterNode or ColumnNode;
+        outcome.Policy != DocumentOnOutcome.Value || outcome.DefaultValue is LiteralNode or ParameterNode ||
+        MySqlJsonScalarScope.IsColumnExpression(outcome.DefaultValue);
 
     private static KordaOrmException Reject(string role, string reason) => new("KORM-DIALECT-001", "document.json-table-path." + role, reason);
 }
