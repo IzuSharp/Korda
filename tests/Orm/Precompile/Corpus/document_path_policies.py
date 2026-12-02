@@ -71,10 +71,10 @@ using Korda.Orm;
 using Korda.Orm.Execution;
 ''' + attribute + "\ninternal static class " + name + '''
 {
-    internal static string? Read(JsonText? doc, OrmSession session)
+    internal static string? Read(OrmSession session)
     {
         var t = Table.Define(Sql.Name("korda_path_rows")).As("r");
-        return Sql.Select(Sql.JsonValue(Sql.Value(doc), t.Column("selector", SqlTypes.Text)).Returning(SqlTypes.NullableText).NullOnError()).From(t).Single(session);
+        return Sql.Select(Sql.JsonValue(t.Column("payload", Sql.GetDataType<JsonText?>()), t.Column("selector", SqlTypes.Text)).Returning(SqlTypes.NullableText).NullOnError()).From(t).Single(session);
     }
 }
 ''')

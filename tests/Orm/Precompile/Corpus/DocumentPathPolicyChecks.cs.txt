@@ -86,17 +86,17 @@ internal static partial class PathPolicyChecks
     private static void VerifyColumnPath(DbConnection db, OrmSession session)
     {
         using var cmd = db.CreateCommand();
-        cmd.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS korda_path_rows(selector VARCHAR(100))";
+        cmd.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS korda_path_rows(payload JSON,selector VARCHAR(100))";
         cmd.ExecuteNonQuery();
         cmd.CommandText = "DELETE FROM korda_path_rows";
         cmd.ExecuteNonQuery();
-        cmd.CommandText = "INSERT INTO korda_path_rows VALUES ('$.items[0].v')";
+        cmd.CommandText = """INSERT INTO korda_path_rows VALUES ('{"items":[{"v":"present"}]}','$.items[0].v')""";
         cmd.ExecuteNonQuery();
-        foreach (var read in new Func<JsonText?, OrmSession, string?>[] { OriginalColumnPath.Read, CompiledColumnPath.Read })
+        foreach (var read in new Func<OrmSession, string?>[] { OriginalColumnPath.Read, CompiledColumnPath.Read })
         {
             try
             {
-                _ = read(JsonText.Parse("""{"items":[{"v":"present"}]}"""), session);
+                _ = read(session);
                 throw new InvalidDataException("A row-dependent selector was substituted for a captured path.");
             }
             catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
@@ -111,12 +111,17 @@ internal static partial class PathPolicyChecks
         const string source = """{"items":[{"v":"first"},{"v":"second"}],"name":"old","name":"new"}""";
         foreach (var read in new[] { site.Original, site.Compiled })
         {
+            var trace = new List<string>();
+            string currentPath = "";
+            string ReadPath() { trace.Add("path"); return currentPath; }
+            Func<string> sameGetter = ReadPath;
             foreach (var (path, expected) in new[] { ("$.items[0].v", "first"), ("$.items[1].v", "second"),
                 ("strict $.items[2].v", null), (" lax $.name ", "new"), ("$.items[0].v", "first") })
             {
-                var trace = new List<string>();
+                trace.Clear();
+                currentPath = path;
                 string? result = read(() => { trace.Add("doc"); return JsonText.Parse(source); },
-                    () => { trace.Add("path"); return path; }, () => { trace.Add("session"); return session; });
+                    sameGetter, () => { trace.Add("session"); return session; });
                 if (result != expected || !trace.SequenceEqual(["doc", "path", "session"]))
                     throw new InvalidDataException($"Changing path {path} returned {result} on {family}.");
             }
@@ -124,10 +129,11 @@ internal static partial class PathPolicyChecks
             foreach (string unsupported in new[] { "$[*]", "$.a ? (@ > 1)", "$.a.type()", "$[-1]", "$[01]",
                 "$[2147483648]", "$.\"quoted\"", "$.λ", "$.n\0tail" })
             {
-                var trace = new List<string>();
+                trace.Clear();
+                currentPath = unsupported;
                 try
                 {
-                    read(() => { trace.Add("doc"); return null; }, () => { trace.Add("path"); return unsupported; },
+                    read(() => { trace.Add("doc"); return null; }, sameGetter,
                         () => { trace.Add("session"); return session; });
                     throw new InvalidDataException($"A SQL NULL document hid the unsupported selector {unsupported}.");
                 }
