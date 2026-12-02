@@ -189,6 +189,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadWritableCte(input, out var writable)) return writable;
         if (TryReadCteQuery(input, out var withQuery)) return withQuery;
         if (TryReadDomainChecks(input, out var domainValue)) return domainValue;
+        if (TryReadConstraint(input, out var declaredConstraint)) return declaredConstraint;
         if (TryReadDdlDeclaration(input, out var declarationValue)) return declarationValue;
         if (TryInspect(input, out var inspected)) return inspected;
         if (input is IInvocationOperation operationCall && TryReadRelational(operationCall, out var relational))

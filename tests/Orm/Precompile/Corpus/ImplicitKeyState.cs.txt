@@ -1,0 +1,109 @@
+using System;
+using System.Data.Common;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using Korda.Orm;
+
+internal sealed class ImplicitKeyState(DbConnection db, DatabaseFamily family, Func<DbException, int> errorNumber)
+{
+    private const string Parent = "ddl_d07_implicit_parent", Child = "ddl_d07_implicit_child";
+    private bool Pg => family == DatabaseFamily.PostgreSql;
+    private bool Lite => family == DatabaseFamily.Sqlite;
+    private bool Maria => family == DatabaseFamily.MariaDb;
+    private bool initialized, active;
+    private int width;
+    private bool useSameNames;
+
+    internal void Prepare(string scenario)
+    {
+        if (!initialized)
+        {
+            if (Exists(Parent) || Exists(Child))
+                throw new InvalidDataException("Expected unused foreign-key fixture names.");
+            if (Lite)
+                Execute("PRAGMA foreign_keys=ON");
+            initialized = true;
+        }
+        active = true;
+        bool declared = scenario.StartsWith("Declared", StringComparison.Ordinal);
+        width = int.Parse(scenario[(declared ? 8 : 4)..], CultureInfo.InvariantCulture);
+        useSameNames = Maria && !declared;
+        if (family == DatabaseFamily.MySql && width > 16)
+            return;
+        var ordinals = Enumerable.Range(1, width).ToArray();
+        string p = useSameNames ? "c" : "p";
+        string columns = string.Join(",", ordinals.Select(i => $"{p}{i} INTEGER NOT NULL"));
+        if (!useSameNames)
+            columns += "," + string.Join(",", ordinals.Select(i => $"c{i} INTEGER NOT NULL"));
+        string primary = string.Join(",", (useSameNames ? ordinals.AsEnumerable() : ordinals.Reverse()).Select(i => p + i));
+        // A same-name candidate key is deliberately present. Platform inference must
+        // still refer to the declared primary key in its actual order.
+        string candidate = useSameNames ? "" : ", UNIQUE(" + string.Join(",", ordinals.Select(i => "c" + i)) + ")";
+        Execute($"CREATE TABLE {Parent} ({columns}, PRIMARY KEY({primary}){candidate})");
+        var values = ordinals.Select(i => 100 + i);
+        if (!useSameNames)
+            values = values.Concat(ordinals.Select(i => 900 + i));
+        Execute($"INSERT INTO {Parent} VALUES({string.Join(",",values)})");
+    }
+    internal void Finish()
+    {
+        if (!active)
+            return;
+        Execute($"DROP TABLE IF EXISTS {Child}");
+        Execute($"DROP TABLE IF EXISTS {Parent}");
+        active = false;
+    }
+    internal string Snapshot(string scenario) => Exists(Child) + "/" + (Exists(Parent) ? Number($"SELECT count(*) FROM {Parent}") : -1);
+    private bool Exists(string name) =>
+        Number(Pg     ? $"SELECT count(*) FROM pg_class WHERE oid=to_regclass('{name}')"
+               : Lite ? $"SELECT count(*) FROM sqlite_schema WHERE name='{name}'"
+                      : $"SELECT count(*) FROM information_schema.tables WHERE table_schema=database() AND table_name='{name}'") != 0;
+
+    internal void Check(string scenario)
+    {
+        var ordinals = Enumerable.Range(1, width).ToArray();
+        if (Maria)
+        {
+            using var command = db.CreateCommand();
+            command.CommandText =
+                $"SELECT column_name,referenced_column_name FROM information_schema.key_column_usage WHERE table_schema=database() AND table_name='{Child}' AND referenced_table_name='{Parent}' ORDER BY ordinal_position";
+            using var rd = command.ExecuteReader();
+            foreach (int i in ordinals)
+            {
+                string expected = useSameNames ? "c" + i : "p" + (width + 1 - i);
+                if (!rd.Read() || rd.GetString(0) != "c" + i || rd.GetString(1) != expected)
+                    throw new InvalidDataException("Incorrect physical foreign key at column " + i);
+            }
+            if (rd.Read())
+                throw new InvalidDataException("Foreign key had an additional column.");
+        }
+        var expectedTuple = (useSameNames ? ordinals.AsEnumerable() : ordinals.Reverse()).Select(i => 100 + i);
+        Insert(expectedTuple);
+        try
+        {
+            Insert(ordinals.Select(i => 900 + i));
+        }
+        catch (DbException e) when (Pg && e.SqlState == "23503" || Lite && errorNumber(e) == 19 || Maria && errorNumber(e) == 1452)
+        {
+            if (Number($"SELECT count(*) FROM {Child}") == 1)
+                return;
+            throw new InvalidDataException("Foreign key rejection left an extra tuple.");
+        }
+        throw new InvalidDataException("Child referenced the secondary candidate instead of the ordered primary key.");
+    }
+    private void Insert(System.Collections.Generic.IEnumerable<int> values) =>
+        Execute($"INSERT INTO {Child} VALUES({string.Join(",",values)})");
+    private void Execute(string sql)
+    {
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = sql;
+        cmd.ExecuteNonQuery();
+    }
+    private long Number(string sql)
+    {
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = sql;
+        return Convert.ToInt64(cmd.ExecuteScalar());
+    }
+}

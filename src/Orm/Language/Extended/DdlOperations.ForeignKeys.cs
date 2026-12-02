@@ -178,6 +178,7 @@ public static partial class DdlOperations
 
     private static SqlConstraint TypedReferences(SqlConstraint key, Table table, IField[] fields)
     {
+        if (fields.Length == 0) return key.References(table);
         var referenced = fields.Select(ColumnNodeOf).ToImmutableArray();
         return new(SqlSemanticBuilder.ForeignKeyTarget(key.Node, table.Node, referenced), key.Captured);
     }
@@ -196,8 +197,13 @@ public static partial class DdlOperations
     {
         var primary = table.Node.Keys.SingleOrDefault(k => k.IsPrimary);
         Require(primary is null || primary.Columns.Length == key.Node.Columns.Length, "The target primary key has a different degree.");
-        return key.References(TableName(table));
+        var reference = key.References(TableName(table));
+        return new(reference.Node with { DeclaredPrimaryKey = DeclaredPrimaryColumns(table) }, reference.Captured);
     }
+
+    internal static ImmutableArray<SqlName> DeclaredPrimaryColumns(Table? table) =>
+        table?.Node.Keys.SingleOrDefault(k => k.IsPrimary && !k.IsPartial) is { } primary
+            ? [.. primary.Columns.Select(column => new SqlName([column]))] : [];
 
     /// <summary>References the target table's declared primary key.</summary>
     public static SqlConstraint References<TRow>(this SqlForeignKey<TRow> key, Table table) => key.Definition.References(table);

@@ -368,6 +368,13 @@ internal sealed partial class DdlStatementRenderer
                     "innodb.foreign-key.set-default");
                 Text("FOREIGN KEY "); Names(c.Columns); Words(" REFERENCES ", c.ReferencedTable!);
                 if (!c.ReferencedColumns.IsEmpty) Names(c.ReferencedColumns);
+                else if (family == DatabaseFamily.MariaDb && !c.DeclaredPrimaryKey.IsEmpty)
+                {
+                    // MariaDB interprets an omitted list as the child column names. Use the
+                    // declared parent key to preserve REFERENCES semantics across different names.
+                    Need(c.Columns.Length == c.DeclaredPrimaryKey.Length, "mariadb.foreign-key.primary-degree");
+                    Names(c.DeclaredPrimaryKey);
+                }
                 if (c.OnDelete != DdlReferenceAction.Default) { Text(" ON DELETE "); Text(ReferentialAction(c.OnDelete)); }
                 if (c.OnUpdate != DdlReferenceAction.Default) { Text(" ON UPDATE "); Text(ReferentialAction(c.OnUpdate)); }
                 break;

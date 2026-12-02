@@ -117,7 +117,8 @@ public static partial class DdlModel
         var n = Foreign(c);
         if (table is not null && n.TargetFields.OfType<ColumnNode>().Any(f => f.Relation != table.Id))
             throw new KordaOrmException("KORM-SCOPE-001", "Constraint", "The declared reference columns belong to another target.");
-        return new(n with { ReferencedTable = table is null ? null : DdlOperations.TableName(table), ReferencedRelation = table?.Id }, c.Captured);
+        return new(n with { ReferencedTable = table is null ? null : DdlOperations.TableName(table), ReferencedRelation = table?.Id,
+            DeclaredPrimaryKey = DdlOperations.DeclaredPrimaryColumns(table) }, c.Captured);
     }
 
     private static ReferentialAction? Rule(DdlReferenceAction rule) =>

@@ -160,6 +160,13 @@ if (args is [_, _, "array-xml-declarations", var arrayXml])
     DegreeSourceCases.Verify(arrayXml, "xml-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "sequence-constraint-sources", var sequenceConstraints])
+{
+    foreach (string name in new[] { "sequence-sources.json", "constraint-sources.json", "implicit-key-sources.json" })
+        DegreeSourceCases.Verify(sequenceConstraints, name, compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+
 if (args is [_, _, "object-ddl-sources", var objectDdl])
 {
     foreach (string family in new[] { "d02", "d03" })
@@ -254,6 +261,8 @@ DegreeSourceCases.Verify(args[3], "xml-declarations.json", compilation.RemoveAll
 DegreeSourceCases.Verify(args[3], "table-ddl-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 foreach (string family in new[] { "d02", "d03" })
     DegreeSourceCases.Verify(args[3], family + "-object-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+foreach (string name in new[] { "sequence-sources.json", "constraint-sources.json", "implicit-key-sources.json" })
+    DegreeSourceCases.Verify(args[3], name, compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "case-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "value-cast-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "field-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -373,6 +382,12 @@ var getControlName = rows.Single(row =>
 var controlNames = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(getControlName) };
 getControlName["ReceiverOperations"]![0]!["OperationId"] = "r02.model.savepoint.name";
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(controlNames.ToJsonString())), "release and savepoint control receiver mix-up");
+
+var constraintFields = rows.Single(row => (string?)row!["DocumentationId"] ==
+    "M:Korda.Orm.DdlModel.GetFields(Korda.Orm.SqlConstraint)")!.DeepClone();
+var constraintRoutes = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(constraintFields) };
+constraintFields["ReceiverOperations"]![0]!["OperationId"] = "model.d07.uniquekey.GetFields";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(constraintRoutes.ToJsonString())), "constraint receiver mix-up");
 
 var ddlFlag = rows.Single(row => (string?)row!["DocumentationId"] ==
     "M:Korda.Orm.DdlModel.WithIfExists``1(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Drop,``0},System.Boolean)")!.DeepClone();

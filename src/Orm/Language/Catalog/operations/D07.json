@@ -51,7 +51,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -96,7 +99,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -148,7 +154,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -193,7 +202,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -238,7 +250,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -283,7 +298,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -328,7 +346,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -373,7 +394,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -425,7 +449,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -470,7 +497,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -515,7 +545,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -560,7 +593,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -605,7 +641,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -650,7 +689,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -5783,7 +5825,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -8139,7 +8184,10 @@
       ],
       "Fixtures": [
         "Ddl/ConstructorProfileCases.cs#KeyConstructionPaths",
-        "Ddl/ConstraintProfileCases.cs#WriteConstraintProfileFixtures"
+        "Ddl/ConstraintProfileCases.cs#WriteConstraintProfileFixtures",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -8254,7 +8302,10 @@
       ],
       "Fixtures": [
         "Ddl/ConstructorProfileCases.cs#KeyConstructionPaths",
-        "Ddl/ConstraintProfileCases.cs#WriteConstraintProfileFixtures"
+        "Ddl/ConstraintProfileCases.cs#WriteConstraintProfileFixtures",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -8299,7 +8350,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -8368,7 +8422,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -10493,7 +10550,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-09"
+        "LANGX-09",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -10586,7 +10646,10 @@
         }
       ],
       "Fixtures": [
-        "LANGX-11"
+        "LANGX-11",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -10631,7 +10694,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -10676,7 +10742,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -10721,7 +10790,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -10773,7 +10845,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -10825,7 +10900,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -10877,7 +10955,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -10922,7 +11003,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -10967,7 +11051,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11012,7 +11099,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11057,7 +11147,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11102,7 +11195,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11147,7 +11243,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11192,7 +11291,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11244,7 +11346,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11296,7 +11401,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11348,7 +11456,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11400,7 +11511,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11452,7 +11566,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11504,7 +11621,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11556,7 +11676,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11601,7 +11724,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11646,7 +11772,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11691,7 +11820,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11743,7 +11875,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11795,7 +11930,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11847,7 +11985,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11892,7 +12033,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11937,7 +12081,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -11982,7 +12129,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -12034,7 +12184,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -12086,7 +12239,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -12138,7 +12294,10 @@
         }
       ],
       "Fixtures": [
-        "D07-CONSTRAINT-MODEL"
+        "D07-CONSTRAINT-MODEL",
+        "tests/Orm/Precompile/Corpus/constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_constraints"
       ]
     },
     {
@@ -12407,7 +12566,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintEnforcementStep.notEnforced.773adb20f5f128e7e63a1a97",
@@ -12433,7 +12592,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onDelete.94a1f825d11b18e9b3c04db0",
@@ -12466,7 +12625,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onDeleteCascade.13c5e1d2b004433c1857d32c",
@@ -12492,7 +12651,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onDeleteNoAction.41a4fa915705cb7629f92add",
@@ -12518,7 +12677,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onDeleteRestrict.39ee40cad2818dc9e45187e9",
@@ -12544,7 +12703,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onDeleteSetDefault.a93bcced5607761293513326",
@@ -12570,7 +12729,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onDeleteSetNull.e5be47f6964bd5e30cb727e4",
@@ -12596,7 +12755,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdate.fc1060d90453f0f834146b14",
@@ -12629,7 +12788,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdateCascade.a371fc622ff41ea1ec52b2bc",
@@ -12655,7 +12814,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdateNoAction.1426b59036ef5c4c61584c66",
@@ -12681,7 +12840,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdateRestrict.c51673c4bc6e9f1aa49c055d",
@@ -12707,7 +12866,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdateSetDefault.ec010a4133df68e754885c11",
@@ -12733,7 +12892,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyOnStep.onUpdateSetNull.a3a767339eaea1cb55cba370",
@@ -12759,7 +12918,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep1.references.5c30876f38a7abc0ffd255f3",
@@ -19957,7 +20116,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintTypeStep.foreignKey.00244e0f5b2f110d730bba04",
@@ -23756,7 +23915,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintTypeStep.primaryKey.992eeaf1c2639169d88930b0",
@@ -23782,7 +23941,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintTypeStep.primaryKey.9a0cffd1b2aaeccfa49f8f97",
@@ -23815,7 +23974,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintTypeStep.primaryKey.f05a0be0c2d013f8103c1b1c",
@@ -23848,7 +24007,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintTypeStep.unique.710f4efd5596c1386aed6203",
@@ -23874,7 +24033,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintTypeStep.unique.76e3fbb2d2c5fe1d7ccf4f6f",
@@ -23907,7 +24066,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintTypeStep.unique.ad15f6ff421593360d57a1aa",
@@ -23940,7 +24099,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.ConstraintTypeStep.unique.e44ea41bd3024e8b8ac707e6",
@@ -23973,7 +24132,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.check.6fc644faaaa271d88679103e",
@@ -23999,7 +24158,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.constraint.29c21509f9573443b72dcd66",
@@ -24025,7 +24184,7 @@
           "ReturnType": "Korda.Orm.SqlConstraintName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.constraint.d302e1d7fd0c1cc4b5de54f9",
@@ -24051,7 +24210,7 @@
           "ReturnType": "Korda.Orm.SqlConstraintName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.constraint.ec52e723a8f8000eea518481",
@@ -24069,7 +24228,7 @@
           "ReturnType": "Korda.Orm.SqlConstraintName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.foreignKey.00244e0f5b2f110d730bba04",
@@ -27532,7 +27691,7 @@
           "ReturnType": "Korda.Orm.SqlJsonKey"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.key.bd48a97de6aba8daed96ffa2",
@@ -27558,7 +27717,7 @@
           "ReturnType": "Korda.Orm.SqlJsonKey"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.primaryKey.1529e0b4b8a860f438673935",
@@ -27584,7 +27743,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.primaryKey.992eeaf1c2639169d88930b0",
@@ -27610,7 +27769,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.primaryKey.9a0cffd1b2aaeccfa49f8f97",
@@ -27636,7 +27795,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.primaryKey.f05a0be0c2d013f8103c1b1c",
@@ -27662,7 +27821,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.Check.$condition.3cefcc95a87d4c576a8fecda",
@@ -27695,7 +27854,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -27722,7 +27881,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -27756,7 +27915,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -27783,7 +27942,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -27817,7 +27976,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -27844,7 +28003,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -27878,7 +28037,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -27905,7 +28064,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.ReferentialAction>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -27939,7 +28098,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -27966,7 +28125,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28000,7 +28159,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28027,7 +28186,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28061,7 +28220,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28088,7 +28247,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28115,7 +28274,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28149,7 +28308,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28183,7 +28342,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28210,7 +28369,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28244,7 +28403,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28271,7 +28430,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.ReferentialAction>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28305,7 +28464,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28332,7 +28491,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28359,7 +28518,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28393,7 +28552,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28427,7 +28586,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28454,7 +28613,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28488,7 +28647,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28515,7 +28674,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28549,7 +28708,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28576,7 +28735,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28610,7 +28769,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -28637,7 +28796,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],
