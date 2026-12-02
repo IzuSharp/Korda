@@ -9889,8 +9889,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step-n.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step-n.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step1.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step1.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step1.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step1.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
@@ -9917,8 +9973,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step10.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step10.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step11.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step11.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step11.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step11.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
@@ -9945,8 +10057,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step12.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step12.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step13.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step13.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step13.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step13.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
@@ -9973,8 +10141,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step14.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step14.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step15.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step15.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step15.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step15.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
@@ -10001,8 +10225,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step16.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step16.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step17.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step17.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step17.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step17.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
@@ -10029,8 +10309,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step18.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step18.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step19.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step19.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step19.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step19.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
@@ -10057,8 +10393,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step2.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step2.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step20.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step20.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step20.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step20.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
@@ -10085,8 +10477,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step21.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step21.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step22.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step22.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step22.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step22.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
@@ -10113,8 +10561,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step3.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step3.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step4.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step4.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step4.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step4.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
@@ -10141,8 +10645,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step5.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step5.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step6.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step6.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step6.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step6.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",
@@ -10169,6 +10729,34 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step7.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step7.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step8.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step8.references",
       "State": "Native",
@@ -10183,8 +10771,64 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "d07.constraint-foreign-key-references-step8.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step8.references",
+      "AvailabilityId": "implicit-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "d07.constraint-foreign-key-references-step9.references",
       "AvailabilityId": "d07.constraint-foreign-key-references-step9.references",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step9.references",
+      "AvailabilityId": "declared-primary-key",
+      "State": "Native",
+      "ValidatorIds": [
+        "ddl.d07.shape",
+        "ddl.d07.scope"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "d07.constraint-foreign-key-references-step9.references",
+      "AvailabilityId": "implicit-primary-key",
       "State": "Native",
       "ValidatorIds": [
         "ddl.d07.shape",

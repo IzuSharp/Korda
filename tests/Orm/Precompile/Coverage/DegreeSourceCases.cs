@@ -15,7 +15,7 @@ internal static class DegreeSourceCases
 {
     private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended,
         bool? Distinct, string? SelectedOperation, bool NoSupportedProfile, int MaterializedRecordProducers,
-        string? Scenario, bool RenderAndBind, string? ExpectedDiagnostic);
+        string? Scenario, bool RenderAndBind, string? ExpectedDiagnostic, bool ReversedOperands);
 
     internal static void VerifyDeclaredValues(string directory, CSharpCompilation basis, MethodBindingCatalog catalog)
     {
@@ -114,6 +114,17 @@ internal static class DegreeSourceCases
                         string.Join(", ", candidates.Select(m => m.GetDocumentationCommentId())));
                     continue;
                 }
+                if (row.ReversedOperands)
+                {
+                    foreach (var template in site.Plan.Variants.Single().Templates.Values)
+                    {
+                        var numbers = System.Text.RegularExpressions.Regex.Matches(template.Sql, @"\b(11|22)\b");
+                        if (!numbers.Select(number => number.Value).SequenceEqual(["22", "11"]))
+                            failures.Add($"{row.Source} lost its reversed operands: {template.Sql}");
+                    }
+                }
+                if (manifest == "implicit-key-sources.json")
+                    ForeignKeyDegreeCases.CheckImplicitProfile(row.Scenario!, site, profiles);
                 if (row.SelectedOperation is { } selected &&
                     site.Plan.ScalarExpression?.SelectedMetadataOperations().Contains(selected) != true &&
                     site.Plan.StructuralQuery?.ReceiverOperations.Values.Contains(selected) != true &&

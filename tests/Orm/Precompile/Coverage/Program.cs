@@ -72,6 +72,16 @@ if (args is [_, _, "write-sets", var writeSets])
     DegreeSourceCases.Verify(writeSets, "write-sets.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "declared-fragments", var declaredFragments])
+{
+    DegreeSourceCases.Verify(declaredFragments, "declared-fragment-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "operator-models", var operatorModels])
+{
+    DegreeSourceCases.Verify(operatorModels, "operator-model-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "declared-values", var declaredValues])
 {
     DegreeSourceCases.VerifyDeclaredValues(declaredValues, compilation.RemoveAllSyntaxTrees(), catalog);
@@ -467,6 +477,8 @@ DegreeSourceCases.Verify(args[3], "pattern-sources.json", compilation.RemoveAllS
 DegreeSourceCases.Verify(args[3], "condition-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 foreach (string family in new[] { "e00", "e10" })
     DegreeSourceCases.Verify(args[3], family + "-analytic-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "declared-fragment-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "operator-model-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "window-frame-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.VerifyDeclaredValues(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "array-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -688,16 +700,16 @@ Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(originRows.ToJsonS
 recordOrigin.AsObject().Remove("SourceAliases");
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(originRows.ToJsonString())), "a qualified record cannot lose its shared source");
 
-foreach (string kind in new[] { "System.String", "Korda.Orm.SqlName" })
+foreach (string target in new[] { "System.String,System.String[]", "Korda.Orm.SqlName,Korda.Orm.SqlName[]", "Korda.Orm.Table" })
 {
-    var referenceId = "M:Korda.Orm.DdlOperations.References``1(Korda.Orm.SqlForeignKey{``0}," + kind + "," + kind + "[])";
+    var referenceId = "M:Korda.Orm.DdlOperations.References``1(Korda.Orm.SqlForeignKey{``0}," + target + ")";
     var reference = rows.Single(row => (string?)row!["DocumentationId"] == referenceId)!.DeepClone();
     var referenceRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(reference) };
     var aliases = reference["SourceAliases"]!.AsArray();
     aliases[20] = aliases[19]!.DeepClone();
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(referenceRows.ToJsonString())), "degree 22 cannot claim degree 21");
     reference.AsObject().Remove("SourceAliases");
-    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(referenceRows.ToJsonString())), "explicit target references require every fixed-degree source");
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(referenceRows.ToJsonString())), "shared references require every fixed-degree source");
 }
 
 var qualifierRow = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlCompositePath.get_Qualifier")!.DeepClone();
