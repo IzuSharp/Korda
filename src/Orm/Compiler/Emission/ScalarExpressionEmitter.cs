@@ -772,7 +772,7 @@ internal sealed partial class ScalarExpressionEmitter
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredReference(node.Binding, method) &&
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
-                Orm + "Sql.Literal<" + ScalarValueType.Find(method.TypeArguments[0])!.Keyword + ">(" +
+                Orm + "Sql.Literal<" + ScalarValueType.Find(method.TypeArguments[0])!.SourceKeyword(method.TypeArguments[0]) + ">(" +
                 (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",
             "atom.a02.literal" when node.Binding.ResultRuleId == "literal.char-text" &&
                 call.Arguments is [var argument] && argument.Value.ConstantValue is { HasValue: true, Value: char character } &&
