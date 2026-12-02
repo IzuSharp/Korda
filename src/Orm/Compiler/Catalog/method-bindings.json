@@ -552343,6 +552343,234 @@
       "EvaluationRecipeId": "fluent.arguments",
       "ReplayRecipeId": "Korda.Orm.Sql.OldTable",
       "AvailabilityId": "data-change.old.update"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.InsertText(Korda.Orm.Field{System.String},Korda.Orm.Field{System.Int32},Korda.Orm.Field{System.Int32},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "InsertText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Field`1<System.Int32>",
+        "Korda.Orm.Field`1<System.Int32>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "insert.text-overlay",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.InsertText",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.InsertText",
+      "AvailabilityId": "insert.text-overlay"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.InsertText(Korda.Orm.Field{System.String},System.Int32,System.Int32,System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "InsertText",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.Int32",
+        "System.Int32",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "insert.text-overlay",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.InsertText",
+      "ResultRuleId": "scalar.text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.InsertText",
+      "AvailabilityId": "insert.text-overlay"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.InsertTextNullable(Korda.Orm.Field{System.String},Korda.Orm.Field{System.Nullable{System.Int32}},Korda.Orm.Field{System.Nullable{System.Int32}},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "InsertTextNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+        "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "insert.text-overlay",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.InsertTextNullable",
+      "ResultRuleId": "scalar.nullable-text",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.InsertTextNullable",
+      "AvailabilityId": "insert.text-overlay"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.InsertTextNullable(Korda.Orm.Field{System.String},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "InsertTextNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.Nullable`1<System.Int32>",
+        "System.Nullable`1<System.Int32>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "insert.text-overlay",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.InsertTextNullable",
+      "ResultRuleId": "scalar.nullable-text",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.InsertTextNullable",
+      "AvailabilityId": "insert.text-overlay"
     }
   ]
 }

@@ -233,7 +233,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         }
         try
         {
-            return Function(function, operands.MoveToImmutable(), result);
+            return Function(function, ScalarFunctionRecipes.SqlOperandOrder(expression.Invocation.TargetMethod, operands.MoveToImmutable()), result);
         }
         catch (KordaOrmException error) when (error.Code is "KORM-QUERY-002" or "KORM-TYPE-001")
         {

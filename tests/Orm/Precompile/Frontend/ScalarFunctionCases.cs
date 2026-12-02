@@ -751,6 +751,24 @@ internal static class ScalarFunctionCases
         VerifyTextDescriptorMismatch(basis, profiles);
     }
 
+
+    internal static void VerifyInsertText(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        var indices = new Dictionary<SlotId, int>();
+        Field<T> Operand<T>(int index, SqlType<T> type)
+        {
+            var parameter = Sql.Param("p" + index, type);
+            indices.Add(parameter.Id, index);
+            return Sql.Value(parameter);
+        }
+        var text = new Shape("InsertText", "siis", Sql.InsertText(Operand(0, SqlTypes.Text),
+            Operand(1, SqlTypes.Int32), Operand(2, SqlTypes.Int32), Operand(3, SqlTypes.Text)));
+        var nullable = new Shape("InsertTextNullable", "SIIS", Sql.InsertTextNullable(Operand(0, SqlTypes.NullableText),
+            Operand(1, SqlTypes.NullableInt32), Operand(2, SqlTypes.NullableInt32), Operand(3, SqlTypes.NullableText)));
+        // The first operand is always a field. The remaining three are either all fields or all values.
+        CheckOverloads(basis, profiles, [(text, 0), (text, 14), (nullable, 0), (nullable, 14)], indices);
+    }
+
     private static void CheckOverloads(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles,
         (Shape Shape, int Mask)[] calls, Dictionary<SlotId, int> indices)
     {
