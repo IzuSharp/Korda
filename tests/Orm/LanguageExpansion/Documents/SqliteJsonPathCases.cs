@@ -81,6 +81,10 @@ internal static class SqliteJsonPathCases
         var errorWord = Tick("tick_error", errorText);
         Emit("word-fallbacks", text.DefaultOnEmpty(Sql.TrimNullable(emptyWord))
             .DefaultOnError(Sql.ReplaceNullable(errorWord, Sql.Literal((string?)"x", SqlTypes.NullableText))), doc, emptyText, errorText);
+        var start = Sql.Literal((int?)2, SqlTypes.NullableInt32);
+        var length = Sql.Literal((int?)1, SqlTypes.NullableInt32);
+        Emit("slice-fallbacks", text.Default(Sql.SubstringNullable(emptyWord, start)).OnEmpty()
+            .Default(Sql.SubstringNullable(errorWord, start, length)).OnError(), doc, emptyText, errorText);
         Emit("length-fallbacks", Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32)
             .DefaultOnEmpty(Sql.CharLengthNullable(emptyWord)).DefaultOnError(Sql.CharLengthNullable(errorWord)), doc, emptyText, errorText);
         var pick = Sql.Value(Sql.Param("pick", SqlTypes.Int32));
@@ -248,7 +252,10 @@ internal static class SqliteJsonPathCases
         Emit("parameter-value", boundValue, doc, parameterPath);
         Emit("parameter-query", Sql.JsonQuery(input, parameterPath).WithConditionalWrapper().Returning(type), doc, parameterPath);
         var pathColumn = Table.Define(Sql.Name("paths")).Column("path", SqlTypes.Text);
-        Reject(Sql.JsonValue(input, Sql.Coalesce(pathColumn, Sql.Literal("$"))).Returning(type), "path");
+        Reject(Sql.JsonValue(input, Tick("tick_path", Sql.Literal("$.n", SqlTypes.Text))).Returning(type), "path");
+        var aggregatePath = Sql.Aggregate(new SqlFunctionSignature<string>(Sql.Name("group_path"), SqlTypes.Text,
+            "fixture.tick", RoutineVolatility.Volatile, SqlTypes.Text.Descriptor), pathColumn);
+        Reject(Sql.JsonValue(input, aggregatePath).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
@@ -289,6 +296,8 @@ internal static class SqliteJsonPathCases
             RoutineVolatility.Volatile, type.Descriptor), doc);
         Reject(value.DefaultOnError(aggregate), "default");
         Reject(value.DefaultOnError(Sql.Coalesce(aggregate, empty)), "default");
+        Reject(text.Default(Sql.SubstringNullable(emptyWord, Sql.Max(start))).OnEmpty(), "default");
+        Reject(text.Default(Sql.SubstringNullable(errorWord, Sql.RowNumber().Over().Cast(SqlTypes.NullableInt32))).OnError(), "default");
         Reject(Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", doc)), path).Returning(type), "evaluation");
         Reject(value, "profile", profile with { MinimumVersion = new Version(3, 40) });
         var caps = ExpansionCatalog.Describe(profile);

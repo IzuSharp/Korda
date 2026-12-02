@@ -29,6 +29,18 @@ internal static class SqliteJsonColumnPathCases
                         if (capabilities.Require(id, "sqlite.json-value.single-target." + target).State != SqlCapabilityState.Emulated)
                             throw new InvalidOperationException($"Missing SQLite {target} capability for {id}");
             }
+            var tick = Sql.Function(new SqlFunctionSignature<string>(Sql.Name("tick_path"), SqlTypes.Text, "fixture.tick",
+                RoutineVolatility.Volatile, SqlTypes.Text.Descriptor), path);
+            foreach (var (pathKind, expression) in new[] {
+                ("concat", Sql.Concat(path, Sql.Literal("", SqlTypes.Text))),
+                ("coalesce", Sql.Coalesce(path, Sql.Literal("$", SqlTypes.Text))),
+                ("tick", Sql.Concat(tick, Sql.Literal("", SqlTypes.Text))) })
+            {
+                var computed = query ? Sql.JsonQuery(document, expression) : Sql.JsonValue(document, expression);
+                var result = computed.DefaultOnEmpty(table.Column("empty_value", Sql.NullableJsonType))
+                    .DefaultOnError(table.Column("error_value", Sql.NullableJsonType));
+                File.WriteAllText(Path.Combine(directory, $"sqlite-computed-{receiverId}-{pathKind}.sql"), writer.Render(result.Node));
+            }
             var receiver = query ? Sql.JsonQuery(document, path) : Sql.JsonValue(document, path);
             var empty = table.Column("empty_value", Sql.NullableJsonType);
             var error = table.Column("error_value", Sql.NullableJsonType);
