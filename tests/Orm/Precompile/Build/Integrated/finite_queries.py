@@ -17,8 +17,9 @@ def verify_manifest(manifest):
         sites = [site for site in manifest["sites"] if site["source"]["logicalPath"] == filename]
         assert len(sites) == 5 and all(site["classification"] == classification for site in sites), sites
         assert all("execution.single" in site["bindingIds"] for site in sites[:3])
-        assert all("select.where" in site["bindingIds"] for site in sites[3:])
+        assert all("execution.first-or-default" in site["bindingIds"] for site in sites[3:])
         if classification == "Compiled":
+            assert all("select.where" in site["bindingIds"] for site in sites[3:])
             assert [len({t["variantIndex"] for t in s["templates"]}) for s in sites] == [2, 3, 4, 2, 1]
 
 
