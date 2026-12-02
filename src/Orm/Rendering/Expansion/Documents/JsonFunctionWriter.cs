@@ -206,7 +206,17 @@ internal static class JsonFunctionWriter
         }
         void JsonArgument(SqlNode value)
         {
-            bool json = SqlSemanticBuilder.RelationalFieldType(value)?.Id.Value is "json" or "pg.jsonb";
+            var type = SqlSemanticBuilder.RelationalFieldType(value);
+            // MariaDB derives the JSON wire charset from its operands. A nullable text
+            // parameter can arrive with binary metadata when its current value is SQL NULL.
+            if (family == DatabaseFamily.MariaDb && type is { Id.Value: "text", Nullability: SqlNullability.Nullable })
+            {
+                writer.Write("CONVERT(");
+                writer.Visit(value, 0);
+                writer.Write(" USING utf8mb4)");
+                return;
+            }
+            bool json = type?.Id.Value is "json" or "pg.jsonb";
             if (json && !pg) writer.Write(sqlite ? "json(" : mysql ? "CAST(" : "JSON_EXTRACT(");
             writer.Visit(value, 0);
             if (json && !pg) writer.Write(sqlite ? ")" : mysql ? " AS JSON)" : ", '$')");
@@ -231,7 +241,7 @@ internal static class JsonFunctionWriter
             {
                 if (node.NullPolicy == DocumentNullPolicy.Absent) writer.Write(" ABSENT ON NULL");
                 else writer.Write(" NULL ON NULL");
-                ReturnType(node.Returning ?? node.ResultType);
+                writer.Write(" RETURNING " + JsonConstructorResult.PostgresType(node.Returning ?? node.ResultType, writer.Profile));
             }
             writer.Write(")");
         }

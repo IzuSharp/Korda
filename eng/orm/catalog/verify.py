@@ -105,6 +105,18 @@ QUANTIFIED_FIELD_ALIASES = {
 }
 
 
+JSON_RETURNING_METHOD = "M:Korda.Orm.Sql.Returning``2(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1})"
+# The public CLR receiver also accepts JSON_VALUE and JSON_QUERY. Each pinned
+# constructor step can only produce the corresponding constructor or aggregate.
+CONSTRUCTED_RETURNING = {
+    "org.jooq.JSONArrayReturningStep": ("jsonarray", "constructed-document"),
+    "org.jooq.JSONArrayQueryReturningStep": ("jsonarrayquery", "constructed-document"),
+    "org.jooq.JSONObjectReturningStep": ("jsonobject", "constructed-document"),
+    "org.jooq.JSONArrayAggReturningStep": ("jsonarrayagg", "aggregate-document"),
+    "org.jooq.JSONObjectAggReturningStep": ("jsonobjectagg", "aggregate-document"),
+}
+
+
 def admission_gaps(signature, registered, profile_states):
     operation = signature["OperationId"]
     if not signature["CSharpMethods"]:
@@ -115,6 +127,18 @@ def admission_gaps(signature, registered, profile_states):
             yield f"no binding for {method['MethodName']} on {method['DeclaringType']}"
             continue
         cells = {arm["AvailabilityId"] for arm in binding.get("ReceiverOperations", []) if arm["OperationId"] == operation}
+        returning = CONSTRUCTED_RETURNING.get(signature["DeclaringType"])
+        if operation == "document.returning" and binding["DocumentationId"] == JSON_RETURNING_METHOD and returning:
+            receiver, availability = returning
+            model = f"model.e13.{receiver}.replace-returning"
+            arms = binding.get("ReceiverOperations", [])
+            if ({"ReceiverKind": receiver, "OperationId": model, "AvailabilityId": model} not in arms or
+                    {"ReceiverKind": "field", "OperationId": operation, "AvailabilityId": "default"} not in arms):
+                yield f"missing {receiver} SQL/JSON RETURNING route on {binding['DocumentationId']}"
+            for profile, states in profile_states.items():
+                if states.get((model, model)) in {None, "Unimplemented"}:
+                    yield f"no completed {profile} cell for {model} on {binding['DocumentationId']}"
+            cells = {availability}
         if binding["OperationId"] == operation:
             cells.add(binding["AvailabilityId"])
         if operation in {"join.cross-apply", "join.outer-apply"} and binding["OperationId"] == operation:
@@ -533,7 +557,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
                 raise ValueError(f"ORMPC026 invalid document predicate model routes for {row['DocumentationId']}")
             continue
-        if row["DocumentationId"] == "M:Korda.Orm.Sql.Returning``2(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1})":
+        if row["DocumentationId"] == JSON_RETURNING_METHOD:
             arms = [{"ReceiverKind": "field", "OperationId": "document.returning", "AvailabilityId": "default"}]
             for kind in ("jsonarray", "jsonarrayagg", "jsonarrayquery", "jsonobject", "jsonobjectagg", "jsonquery", "jsonvalue"):
                 op = f"model.e13.{kind}.replace-returning"

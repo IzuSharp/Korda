@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "3b3152de1c103c82f72e65859683b06b4573e1340428d8e53d9ef67fd5dea220";
+    internal const string Hash = "1bb8516c7fec2e98692a6cde4b8fbf931c2e30d4320b675eef2a4f2b37d0d28c";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -1904,6 +1904,10 @@ internal static class ExpansionCatalog
         new("document.null-on-error", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.null-on-null", "default", SqlCapabilityState.Native,
+            ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "aggregate-document", SqlCapabilityState.Native,
+            ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "constructed-document", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -9184,6 +9188,10 @@ internal static class ExpansionCatalog
             ["document.json-options", "document.sqlite.json-path.path", "document.sqlite.json-path.returning", "document.sqlite.json-path.evaluation", "document.sqlite.json-path.default"], "document.sqlite.json1-single-target", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-null", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "aggregate-document", SqlCapabilityState.Emulated,
+            ["document.json-options"], "json.aggregate.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "constructed-document", SqlCapabilityState.Emulated,
+            ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.sqlite.json-path.unverified-result-path-or-evaluation", [], CommandTransportRequirement.Any),
         new("document.returning", "sqlite.json-path.array-steps.nullable-json", SqlCapabilityState.Emulated,
@@ -16780,6 +16788,10 @@ internal static class ExpansionCatalog
             ["document.json-options"], "mysql.json-value.checked-time-facets", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-null", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "aggregate-document", SqlCapabilityState.Emulated,
+            ["document.json-options"], "json.aggregate.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "constructed-document", SqlCapabilityState.Emulated,
+            ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,
@@ -24431,6 +24443,10 @@ internal static class ExpansionCatalog
             ["document.json-options"], "maria.json-value.checked-integer", ExpansionPhase.Dialect, null, [], CommandTransportRequirement.Any),
         new("document.null-on-null", "default", SqlCapabilityState.Native,
             ["document.json-options"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "aggregate-document", SqlCapabilityState.Emulated,
+            ["document.json-options"], "json.aggregate.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("document.returning", "constructed-document", SqlCapabilityState.Emulated,
+            ["document.json-options"], "json.constructor.returning", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("document.returning", "default", SqlCapabilityState.Unimplemented,
             ["document.json-options"], null, ExpansionPhase.None, "document.path.unverified-return-or-sequence", [], CommandTransportRequirement.Any),
         new("document.returning", "json-path.root-ascii-member.bound-or-literal.nullable-json", SqlCapabilityState.Emulated,

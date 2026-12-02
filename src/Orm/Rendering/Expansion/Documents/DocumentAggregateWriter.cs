@@ -3,7 +3,7 @@ namespace Korda.Orm;
 // jOOQ 3.21.10 JSONArrayAgg, JSONObjectAgg and XMLAgg (3c58109e7ab69772de75e640852935ee7e284177).
 internal static class DocumentAggregateWriter
 {
-    internal static void Write(AggregateCallNode node, ISqlWriter writer)
+    internal static void Write(AggregateCallNode node, ISqlWriter writer, OverNode? window = null)
     {
         bool pg = writer.Profile.Family == DatabaseFamily.PostgreSql;
         bool sqlite = writer.Profile.Family == DatabaseFamily.Sqlite;
@@ -30,6 +30,8 @@ internal static class DocumentAggregateWriter
             throw Unsupported("document.aggregate.json-equality");
         if (pg && node.Distinct && node.WithinGroup.Any(key => !node.Arguments.Contains(key.Expression)))
             throw Unsupported("document.aggregate.distinct-order");
+        if (window is not null && (node.Distinct || !node.WithinGroup.IsEmpty))
+            throw Unsupported("document.aggregate.sqlite-window-options");
         if (sqlite)
         {
             // SQLite returns [] or {} for an empty group. SQL/JSON aggregates return SQL NULL.
@@ -60,7 +62,7 @@ internal static class DocumentAggregateWriter
         if (standard)
         {
             writer.Write(node.DocumentNulls == DocumentNullPolicy.Absent ? " ABSENT ON NULL" : " NULL ON NULL");
-            writer.Write(" RETURNING " + JsonFunctionWriter.ReturningType(node.Returning ?? node.ResultType));
+            writer.Write(" RETURNING " + JsonConstructorResult.PostgresType(node.Returning ?? node.ResultType, writer.Profile));
         }
         writer.Write(")");
         if (node.Filter is not null)
@@ -68,6 +70,8 @@ internal static class DocumentAggregateWriter
             writer.Write(" FILTER (WHERE ");
             writer.Visit(node.Filter, 0); writer.Write(")");
         }
+        // The frame belongs to the aggregate. NULLIF then translates its empty SQL/JSON result.
+        if (window is not null) AggregateSqlWriter.Over(window.WindowName, window.InlineWindow, writer);
         if (sqlite) writer.Write(obj ? ", '{}')" : ", '[]')");
         KordaOrmException Unsupported(string role) => new("KORM-DIALECT-001", role, "This profile has no verified form for the document aggregate and its options.") { Profile = writer.Profile };
     }
