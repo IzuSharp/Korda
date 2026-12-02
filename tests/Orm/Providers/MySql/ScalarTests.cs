@@ -118,6 +118,14 @@ internal static class ScalarTests
         if (await derived.SingleAsync(session) != 1)
             throw new InvalidOperationException("An aliased derived literal lost its result reader.");
 
+        var guid = new Guid("967518a5-cf74-431b-a2df-1b7296bd8e74");
+        var elapsed = TimeSpan.FromTicks(-12345670L);
+        if (await Sql.Select(Sql.Literal(guid)).SingleAsync(session) != guid ||
+            await Sql.Select(Sql.Literal(elapsed)).SingleAsync(session) != elapsed ||
+            await Sql.Select(Sql.Literal((TimeSpan?)null)).SingleAsync(session) is not null ||
+            await Sql.Select(Sql.Literal((JsonText?)null)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A typed literal lost its value or SQL nullability on the wire.");
+
         var unsigned = Sql.Select(Sql.Literal((ulong?)17));
         if (await unsigned.SingleAsync(session) != 17UL ||
             await Sql.Select(Sql.Value(ulong.MaxValue)).SingleAsync(session) != ulong.MaxValue ||

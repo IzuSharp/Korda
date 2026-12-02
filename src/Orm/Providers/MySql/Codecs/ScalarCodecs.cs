@@ -71,7 +71,11 @@ internal static class ScalarCodecs
         if (family == DatabaseFamily.MySql)
             Add("int64", MySqlDbType.UInt64, (r,i) => checked((long)r.GetUInt64(i)), readOnly: "mysql.window-rank.int64");
         if (family == DatabaseFamily.MariaDb)
+        {
+            Add("interval-day-second", MySqlDbType.Int64, (r,i) => TimeSpan.FromTicks(checked(r.GetInt64(i) * 10)),
+                accepts: SignedCast, readOnly: "mariadb.literal.interval-micros");
             Add("int64", MySqlDbType.Int64, (r,i) => r.GetInt64(i), accepts: SignedCast, readOnly: "mariadb.signed.int64");
+        }
 
         Add("uuid", MySqlDbType.VarChar, (r,i) => Guid.ParseExact(r.GetString(i), "D"),
             accepts: column => column.ProviderType is MySqlDbType.VarChar or MySqlDbType.VarString && column.ColumnSize == 36,
