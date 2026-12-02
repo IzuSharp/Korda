@@ -27,6 +27,7 @@ internal static partial class NameInspectionLiteral
             (MergeExistingRow row, nameof(MergeOperations.ThenUpdate)) when args.Length == i => row.ThenUpdate(),
             (MergeExistingRow row, nameof(MergeOperations.ThenUpdate)) => row.ThenUpdate(Assignments(args[i])),
             (MergeNewRow row, nameof(MergeOperations.ThenInsert)) when args.Length == i => row.ThenInsert(),
+            (MergeTarget target, nameof(MergeOperations.UsingDual)) => target.UsingDual(),
             (MergeTarget target, nameof(MergeTarget.Using)) => target.Using(Relation(args[i])),
             (WithMergeTarget target, nameof(WithMergeTarget.Using)) => target.Using(Relation(args[i])),
             (MergeSource source, nameof(MergeSource.On)) when method.Parameters[i].Type is IArrayTypeSymbol =>

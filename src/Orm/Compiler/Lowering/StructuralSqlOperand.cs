@@ -171,6 +171,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             matcher.Match(view.TargetMethod).Binding is { ResultRuleId: "ddl.mapped-view" or "cte.query-model" })
             return ReadProjectionName(naming);
         if (TryReadRecursiveCte(input, out var recursive)) return recursive;
+        if (input is IInvocationOperation write && TryReadWriteSource(write, out var writeSource)) return writeSource;
         if (TryReadWritableCte(input, out var writable)) return writable;
         if (TryReadCteQuery(input, out var withQuery)) return withQuery;
         if (TryReadDomainChecks(input, out var domainValue)) return domainValue;
