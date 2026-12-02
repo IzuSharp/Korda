@@ -34,7 +34,8 @@ internal static class SqliteJsonPathWriter
         // Other inputs require a proof that reuse is unobservable.
         bool column = false;
         bool correlatedRoutine = document is NamedFunctionNode && RoutineInput(document, ref column) && column;
-        if (!correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
+        // The temporal proof admits a single literal or parameter in a fixed constructor.
+        if (temporal is null && !correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
             throw Reject("default", "This fallback requires an unverified SQL evaluation phase.");
