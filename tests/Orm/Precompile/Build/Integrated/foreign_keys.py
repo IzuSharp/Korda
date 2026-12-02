@@ -30,6 +30,7 @@ def verify(root, config, version, env, run):
   <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup>
 </Project>''')
     calls = "\n".join(f"{group}Controls.Run(Check);" for group in groups)
+    key_calls = "\n".join(f"    {Path(name).stem}Controls.Run(joins.Check);" for name in joins if name.startswith("RelationshipJoin"))
     (app / "Program.cs").write_text('''using Korda.Orm;
 using Korda.Orm.Execution;
 using Korda.Orm.Sqlite;
@@ -53,7 +54,7 @@ foreach (bool right in new[] { false, true })
 {
     joins.Populate(left, right);
     QualifiedJoinInnerControls.Run(joins.Check);
-    RelationshipJoinInnerControls.Run(joins.Check);
+''' + key_calls + '''
     foreach (bool witness in new[] { false, true })
     {
         joins.SetWitness(witness);

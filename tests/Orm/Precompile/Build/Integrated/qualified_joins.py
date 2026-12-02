@@ -1,4 +1,5 @@
 """Stage the source-bound inner joins in the already installed SQLite consumer."""
+from collections import Counter
 from pathlib import Path
 import json
 import shutil
@@ -18,9 +19,12 @@ def prepare(app, root):
     shutil.copyfile(predicates / "PredicateExtendPredicate.cs", app / "PredicateExtendPredicate.cs")
     keys = root / "relationship-join-sources"
     subprocess.run([sys.executable, corpus / "join_key_sources.py", keys], check=True)
-    shutil.copyfile(keys / "RelationshipJoinInner.cs", app / "RelationshipJoinInner.cs")
+    key_rows = json.loads((keys / "join-keys.json").read_bytes())
+    key_counts = Counter(row["group"] + ".cs" for row in key_rows)
+    for filename in key_counts:
+        shutil.copyfile(keys / filename, app / filename)
     return {
-        "RelationshipJoinInner.cs": sum(r["group"] == "RelationshipJoinInner" for r in json.loads((keys / "join-keys.json").read_bytes())),
+        **key_counts,
         "QualifiedJoinInner.cs": sum(r["group"] == "QualifiedJoinInner" for r in json.loads((cases / "qualified-joins.json").read_bytes())),
         "PredicateExtendPredicate.cs": sum(r["group"] == "PredicateExtendPredicate" for r in json.loads((predicates / "join-predicates.json").read_bytes())),
     }
