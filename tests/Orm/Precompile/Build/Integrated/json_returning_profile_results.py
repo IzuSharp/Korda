@@ -38,9 +38,9 @@ JsonReturningProfileChecks.Run(session, DatabaseFamily.Sqlite);
     active = [s for s in sites if s["classification"] == "Compiled"]
     assert len(active) == 4 and all("Window" in source[s["source"]["startLine"] - 1] and
                                     "document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in active)
-    misses = [s for s in sites if s["classification"] == "RuntimeOptimizationMiss"]
+    misses = [s for s in sites if s["classification"] == "RuntimeProfileUnknown"]
     assert len(misses) == 10 and all("Jsonb" in source[s["source"]["startLine"] - 1] and
-                                     s["missReasons"] == ["ORMPC012"] for s in misses)
+                                     s["missReasons"] == ["ORMPC027"] for s in misses)
     assert len(sites) == 28 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 14
-    run("dotnet", "build", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env, failure="ORMPC012")
+    run("dotnet", "build", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env, failure="ORMPC027")
     assert pointer.read_bytes() == last

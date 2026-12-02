@@ -51,7 +51,17 @@ def write(directory):
                 try { json = read(session); }
                 catch (KordaOrmException ex) when (!available && ex.Code == "KORM-DIALECT-001")
                 {
-                    Console.WriteLine($"{family} {name} refused {ex.Operation}");
+                    bool aggregate = shape.EndsWith("Agg", StringComparison.Ordinal);
+                    string operation = window ? "document.aggregate.window" :
+                        name.EndsWith("JsonbToText", StringComparison.Ordinal) ? (aggregate ? "document.aggregate.type" : "jsonb.type") :
+                        family switch
+                        {
+                            DatabaseFamily.Sqlite => "Sqlite.Type",
+                            DatabaseFamily.MySql => "mysql.type",
+                            DatabaseFamily.MariaDb => aggregate ? "document.aggregate.options" : "mariadb.type",
+                            _ => throw new InvalidOperationException(name)
+                        };
+                    if (ex.Operation != operation) throw new InvalidDataException($"{family} {name}: expected {operation}, got {ex.Operation}.", ex);
                     continue;
                 }
                 if (!available) throw new InvalidDataException($"{family} accepted {name}.");
