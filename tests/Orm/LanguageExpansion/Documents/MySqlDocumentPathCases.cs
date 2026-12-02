@@ -200,7 +200,9 @@ internal static class MySqlDocumentPathCases
                 Emit("text-default", text.DefaultOnEmpty(Sql.Literal("missing's", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("bad", SqlTypes.NullableText)));
                 Emit("type-error", text.ErrorOnError());
                 Emit("missing-error", text.ErrorOnEmpty());
-                Reject(text.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
+                Emit("text-captured-missing", text.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)));
+                var nestedText = Sql.JsonValue(input, Sql.Literal("$.nested.n")).Returning(SqlTypes.NullableText);
+                Reject(nestedText.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
                 if (family == DatabaseFamily.MariaDb)
                     Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float64), "document.maria.json-value.conversion-warning");
             }

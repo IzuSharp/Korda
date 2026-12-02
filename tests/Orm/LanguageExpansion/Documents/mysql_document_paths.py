@@ -35,7 +35,7 @@ def verify(client, family, directory, env=None):
             missing, invalid = map(sql_value, fallbacks)
             values = f"SET @e={missing}, @r={invalid}; "
         arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
-        if case == "serialized-default":
+        if case in ("serialized-default", "text-captured-missing"):
             arguments = "@e,@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
@@ -46,6 +46,11 @@ def verify(client, family, directory, env=None):
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
 
     verify_root_subscripts(execute)
+
+    if mysql:
+        for document, expected in (({}, "from parameter"), ({"n": 12}, "12"), (None, "NULL")):
+            current = execute("text-captured-missing", document, fallbacks=("from parameter", None))
+            assert current.returncode == 0 and current.stdout.rstrip("\n") == expected, (document, current.stderr, current.stdout)
 
     for label, document, value, query in (
         ("auto", '[{"n":3},{"n":5}]', "invalid", "[3,5]"),
