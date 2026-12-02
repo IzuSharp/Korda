@@ -17,6 +17,12 @@ internal static class StructuralInputEmitter
 
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery input, CompiledSitePlan site, string owner, string row)
     {
+        if (!input.NavigationCells.IsDefault && input.Root.Syntax is ExpressionSyntax navigation)
+        {
+            var (navEdits, navHelpers) = StructuralReplayEmitter.Build(input.RelationCount, input.SurroundingTables, navigation, owner,
+                $"global::Korda.Orm.Query<{row}>", recordInputs: input);
+            return (navEdits, navHelpers, "field.Replay()");
+        }
         if (input.Method.ResultRuleId == "conditional.captured") return ConditionalInputEmitter.Build(input, site, owner, row);
         if (input.Method.ResultRuleId == "subquery.record-comparison") return SubqueryRecordEmitter.Build(input, site, owner, row);
         if (!input.RoutineValues.IsEmpty) return RoutineValueEmitter.Build(input, site, owner, row);

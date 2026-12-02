@@ -21,7 +21,10 @@ internal static partial class NameInspectionLiteral
         var keys = ImmutableArray.CreateBuilder<TableKeyDefinition>();
         foreach (var entry in Entries(input))
         {
-            if (entry is not IObjectCreationOperation { Constructor: { } ctor, Initializer: null } key ||
+            // Target-typed new has an implicit conversion to its constructor's own type.
+            var value = entry is IConversionOperation { IsImplicit: true, OperatorMethod: null, Operand: IObjectCreationOperation creation } wrap &&
+                SymbolEqualityComparer.Default.Equals(wrap.Type, creation.Type) ? creation : entry;
+            if (value is not IObjectCreationOperation { Constructor: { } ctor, Initializer: null } key ||
                 !SymbolEqualityComparer.Default.Equals(ctor.ContainingType, keyType)) throw new UnprovenOperand();
             var parameters = key.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
             if (parameters.Length != 4 || parameters[1].Value.ConstantValue is not { HasValue: true, Value: bool primary } ||
