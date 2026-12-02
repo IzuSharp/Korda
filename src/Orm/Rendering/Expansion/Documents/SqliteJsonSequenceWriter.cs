@@ -4,12 +4,16 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonSequenceWriter
 {
-    internal readonly record struct Step(char Kind, string Path);
+    internal readonly record struct Step(char Kind, string Path, IReadOnlyList<SqliteJsonSubscripts.Range>? Ranges = null);
 
     // SQL/JSON lax member access unwraps one array level. Numeric access wraps a
     // non-array as a singleton. An explicit wildcard consumes one array level.
     internal static List<Step>? Parse(string path)
     {
+        var trimmed = SqliteJsonSubscripts.TrimStart(path.AsSpan()).TrimEnd(" \t\r\n".AsSpan());
+        if (trimmed.StartsWith("lax", StringComparison.OrdinalIgnoreCase))
+            trimmed = SqliteJsonSubscripts.TrimStart(trimmed[3..]);
+        path = trimmed.ToString();
         if (path.Length == 0 || path[0] != '$') return null;
         var steps = new List<Step>();
         for (int i = 1; i < path.Length;)
@@ -34,11 +38,18 @@ internal static class SqliteJsonSequenceWriter
                 int end = path.IndexOf(']', i);
                 if (end < 0) return null;
                 i = end + 1;
-                if (path.AsSpan(start, i - start).SequenceEqual("[*]"))
+                var contents = path.AsSpan(start + 1, end - start - 1).Trim(" \t\r\n".AsSpan());
+                if (contents.SequenceEqual("*"))
                 {
                     steps.Add(new('*', ""));
                     continue;
                 }
+                if (SingleTargetJsonPath.Normalize("$" + path[start..i], DatabaseFamily.Sqlite) is { } direct)
+                    steps.Add(new('[', direct));
+                else if (SqliteJsonSubscripts.Parse(contents) is { } ranges)
+                    steps.Add(new('r', "", ranges));
+                else return null;
+                continue;
             }
             else return null;
             string? step = SingleTargetJsonPath.Normalize("$" + path[start..i], DatabaseFamily.Sqlite);
@@ -57,14 +68,23 @@ internal static class SqliteJsonSequenceWriter
             writer.Write("SELECT d AS j, NULL AS many");
             return;
         }
-        writer.Write("WITH RECURSIVE steps(i, op, p) AS (VALUES ");
+        writer.Write("WITH RECURSIVE steps(i, part, op, p, start_last, first, end_last, final) AS (VALUES ");
         for (int i = 0; i < steps.Count; i++)
         {
-            if (i != 0) writer.Write(",");
             var step = steps[i];
-            writer.Write("(" + i.ToString(CultureInfo.InvariantCulture) + ",'" + step.Kind + "',");
-            writer.Visit(path with { Value = new TypedLiteral.TextValue(step.Path) }, 0);
-            writer.Write(")");
+            for (int part = 0; part < (step.Ranges?.Count ?? 1); part++)
+            {
+                if (i != 0 || part != 0) writer.Write(",");
+                writer.Write("(" + i.ToString(CultureInfo.InvariantCulture) + "," + part.ToString(CultureInfo.InvariantCulture) + ",'" + step.Kind + "',");
+                writer.Visit(path with { Value = new TypedLiteral.TextValue(step.Path) }, 0);
+                if (step.Ranges is { } ranges)
+                {
+                    var range = ranges[part];
+                    writer.Write((range.First.FromLast ? ",1," : ",0,") + range.First.Offset.ToString(CultureInfo.InvariantCulture));
+                    writer.Write((range.Last.FromLast ? ",1," : ",0,") + range.Last.Offset.ToString(CultureInfo.InvariantCulture) + ")");
+                }
+                else writer.Write(",0,0,0,0)");
+            }
         }
         // Duplicate object names follow the last matching member. Removing an
         // earlier match preserves both the next member and its original JSON number.
@@ -77,12 +97,14 @@ internal static class SqliteJsonSequenceWriter
                   SELECT CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END,0
                   UNION ALL SELECT json_remove(doc,s.p),n+1 FROM member WHERE json_remove(doc,s.p) -> s.p IS NOT NULL
                 ) SELECT doc -> s.p FROM member ORDER BY n DESC LIMIT 1)
-                WHEN '*' THEN CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END
-                ELSE CASE WHEN json_type(w.item)='array' THEN w.item -> s.p WHEN s.p IN ('$[0]','$[#-1]') THEN w.item END END,
-                w.ord || printf('%010d',a.key)
+                WHEN '[' THEN CASE WHEN json_type(w.item)='array' THEN w.item -> s.p WHEN s.p IN ('$[0]','$[#-1]') THEN w.item END
+                ELSE CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END END,
+                w.ord || printf('%010d%010d',s.part,a.key)
               FROM walk w JOIN steps s ON s.i=w.i
-              JOIN json_each(CASE WHEN s.op IN ('.','*') AND json_type(w.item)='array' THEN w.item ELSE '[0]' END) a
-              WHERE w.item IS NOT NULL
+              JOIN json_each(CASE WHEN s.op IN ('.','*','r') AND json_type(w.item)='array' THEN w.item ELSE '[0]' END) a
+              WHERE w.item IS NOT NULL AND (s.op <> 'r' OR a.key BETWEEN
+                s.first + s.start_last * (CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item)-1 ELSE 0 END) AND
+                s.final + s.end_last * (CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item)-1 ELSE 0 END))
             )
             """);
         if (wrapMultiple)
