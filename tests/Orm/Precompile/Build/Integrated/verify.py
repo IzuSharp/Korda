@@ -33,6 +33,7 @@ import with_queries
 import series_sources
 import value_relations
 import routine_controls
+import explicit_settings
 import alias_hints
 import sample_sources
 import filtered_tables
@@ -254,6 +255,7 @@ def verify(root):
     series_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_relations.verify(root, app / "NuGet.Config", VERSION, env, run)
     routine_controls.verify(root, app / "NuGet.Config", VERSION, env, run)
+    explicit_settings.verify(root, app / "NuGet.Config", VERSION, env, run)
     alias_hints.verify(root, app / "NuGet.Config", VERSION, env, run)
     sample_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     filtered_tables.verify(root, app / "NuGet.Config", VERSION, env, run)
