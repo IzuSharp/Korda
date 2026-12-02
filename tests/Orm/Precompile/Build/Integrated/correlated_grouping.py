@@ -12,6 +12,14 @@ def prepare(app):
     shutil.copyfile(Path(__file__).with_name("CorrelatedGroupConsumer.cs.txt"), app / "CorrelatedGroupConsumer.cs")
 
 
+def prepare_json(app):
+    queries = Path(__file__).with_name("CorrelatedJsonQueries.cs.txt").read_text()
+    (app / "CorrelatedJsonQueries.cs").write_text(queries)
+    (app / "OriginalCorrelatedJsonQueries.cs").write_text(queries.replace("internal static class CorrelatedJsonQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare correlated SQL/JSON outcomes.")] internal static class OriginalCorrelatedJsonQueries'))
+    shutil.copyfile(Path(__file__).with_name("CorrelatedJsonConsumer.cs.txt"), app / "CorrelatedJsonConsumer.cs")
+
+
 def check_manifest(manifest):
     matched, = (site for site in manifest["sites"] if site["source"]["logicalPath"] == "CorrelatedGroupQueries.cs")
     ordinary, = (site for site in manifest["sites"] if site["source"]["logicalPath"] == "OrdinaryCorrelatedGroupQueries.cs")
@@ -34,9 +42,32 @@ using var connection = new SqliteConnection("Data Source=:memory:");
 connection.Open();
 foreach (int limit in new[] { 32766, 41 }) {
     var profile = SqliteProfile.Create(limit);
-    CorrelatedGroupConsumer.Verify(connection, OrmSession.Borrow(connection, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs)));
+    var session = OrmSession.Borrow(connection, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+    CorrelatedGroupConsumer.Verify(connection, session);
 }''')
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     folder = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
-    check_manifest(json.loads((folder / "manifest.json").read_bytes()))
+    manifest = json.loads((folder / "manifest.json").read_bytes())
+    check_manifest(manifest)
+    prepare_json(app)
+    program = app / "Program.cs"
+    program.write_text(program.read_text().replace("connection.Open();", "connection.Open(); CorrelatedJsonConsumer.Prepare(connection);")
+        .replace("CorrelatedGroupConsumer.Verify(connection, session);", "CorrelatedJsonConsumer.Verify(connection, session, profile.Family);"))
+    run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", env=env)
+    generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
+    sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
+    outcomes = sorted((s for s in sites if s["source"]["logicalPath"] == "CorrelatedJsonQueries.cs"),
+                      key=lambda s: s["source"]["startLine"])
+    controls = [s for s in sites if s["source"]["logicalPath"] == "OriginalCorrelatedJsonQueries.cs"]
+    assert len(outcomes) == len(controls) == 6 and all(s["classification"] == "RuntimeExplicit" for s in controls)
+    for site in [*outcomes[:2], *outcomes[3:5]]:
+        assert site["classification"] == "Compiled" and site["templates"], site
+        assert {"document.json-value", "atom.a02.value"} <= set(site["bindingIds"])
+    assert all("subquery.scalar" in outcomes[i]["bindingIds"] for i in (1, 4))
+    assert outcomes[5]["classification"] == "Compiled" and "document.json-query" in outcomes[5]["bindingIds"]
+    refused = outcomes[2]
+    assert refused["classification"] == "RuntimeProfileUnknown" and refused["missReasons"] == ["ORMPC027"] and not refused["templates"], refused
+    assert len(refused["candidates"]) == 1 and refused["candidates"][0]["rejectionReason"] == "Scalar", refused
+    diagnostic, = refused["diagnostics"]
+    assert diagnostic["code"] == "ORMPC027" and diagnostic["source"] == refused["source"], diagnostic

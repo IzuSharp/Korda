@@ -132,11 +132,11 @@ internal static class MySqlDocumentPathCases
                 Emit("member-json-value-error-" + label, jsonValue.ErrorOnEmpty().ErrorOnError());
                 Emit("member-json-query-error-" + label, jsonQuery.WithoutWrapper().ErrorOnEmpty().ErrorOnError());
             }
-            foreach (string shape in new[] { "root-quoted-member", "strict-root-quoted-member" })
+            foreach (string shape in new[] { "root-quoted-member", "strict-root-quoted-member", "root-object-wildcard", "strict-root-object-wildcard" })
                 foreach (string operation in new[] { "json-query", "json-value" })
                     foreach (string role in new[] { operation, "returning", "default-on-empty", "default-on-error" })
                         if (caps.Require("document." + role, operation + "." + shape + ".bound-or-literal.nullable-text").State != SqlCapabilityState.Emulated)
-                            throw new InvalidOperationException("Missing quoted member " + operation + "/" + role);
+                            throw new InvalidOperationException("Missing object member capability for " + shape + " " + operation + "/" + role);
             foreach (var (name, token) in new[] {
                 ("empty", "\"\""),
                 ("dot", "\"a.b\""),
@@ -158,6 +158,16 @@ internal static class MySqlDocumentPathCases
                     Emit("quoted-query-" + mode + "-" + name, Sql.JsonQuery(input, field).Returning(SqlTypes.NullableText)
                         .WithConditionalWrapper().DefaultOnEmpty(onEmpty).DefaultOnError(onError));
                 }
+            }
+            foreach (string mode in new[] { "lax", "strict" })
+            {
+                var pathField = Sql.Literal(mode + " $.*");
+                var onEmpty = Sql.Literal("missing", SqlTypes.NullableText);
+                var onError = Sql.Literal("invalid", SqlTypes.NullableText);
+                Emit("object-values-" + mode, Sql.JsonValue(input, pathField).Returning(SqlTypes.NullableText)
+                    .DefaultOnEmpty(onEmpty).DefaultOnError(onError));
+                Emit("object-members-" + mode, Sql.JsonQuery(input, pathField).Returning(SqlTypes.NullableText)
+                    .WithConditionalWrapper().DefaultOnEmpty(onEmpty).DefaultOnError(onError));
             }
             Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
             Emit("nested", Sql.JsonArray(Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty())));

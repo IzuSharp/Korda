@@ -179,6 +179,7 @@ internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? docu
             case AggregateCallNode aggregate: DocumentAggregateWriter.Write(aggregate, this); break;
             case PredicateNode predicate: DocumentPredicateWriter.Write(predicate, this); break;
             case FunctionNode { Function: FunctionId.Xmlcomment or FunctionId.Xmlconcat } function: XmlFunctionWriter.Write(function, this); break;
+            case FunctionNode function when ScalarFunctionWriter.TryWrite(function, this): break;
             case FunctionNode function: ArrayFunctionWriter.Write(function, this); break;
             default: throw new InvalidOperationException("Unexpected child " + node.Kind);
         }

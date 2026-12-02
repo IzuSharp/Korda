@@ -1,0 +1,176 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+using System.Data.Common;
+using System.Text.Json;
+internal static class CorrelatedJsonConsumer
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        foreach (string sql in new[] {
+            "CREATE TABLE outcome_parent(id INTEGER PRIMARY KEY, v VARCHAR(40))",
+            "CREATE TABLE outcome_child(id INTEGER, v VARCHAR(40))",
+            "INSERT INTO outcome_parent VALUES (1, 'parent-first'), (2, NULL), (3, 'parent-last')",
+            "INSERT INTO outcome_child VALUES (1, 'child-first'), (2, 'child-next')"
+        }) { command.CommandText = sql; command.ExecuteNonQuery(); }
+    }
+
+    internal static void Verify(DbConnection connection, OrmSession session, DatabaseFamily family)
+    {
+        foreach (var kind in Enum.GetValues<QueryKind>())
+        foreach (bool ordinary in new[] { true, false })
+        {
+            bool conditional = kind is QueryKind.Conditional or QueryKind.ErrorConditional;
+            var trace = new List<string>();
+            List<string?> Query(Func<JsonText?> document, Func<int> key, Func<string?> alternate, Func<OrmSession> borrow) =>
+                (kind, ordinary) switch
+                {
+                    (QueryKind.Conditional, true) => OriginalCorrelatedJsonQueries.Conditional(document, key, alternate, borrow),
+                    (QueryKind.Conditional, false) => CorrelatedJsonQueries.Conditional(document, key, alternate, borrow),
+                    (QueryKind.Scalar, true) => OriginalCorrelatedJsonQueries.Scalar(document, key, borrow),
+                    (QueryKind.Scalar, false) => CorrelatedJsonQueries.Scalar(document, key, borrow),
+                    (QueryKind.Unbounded, true) => OriginalCorrelatedJsonQueries.UnboundedScalar(document, key, borrow),
+                    (QueryKind.Unbounded, false) => CorrelatedJsonQueries.UnboundedScalar(document, key, borrow),
+                    (QueryKind.ErrorConditional, true) => OriginalCorrelatedJsonQueries.ErrorConditional(document, key, alternate, borrow),
+                    (QueryKind.ErrorConditional, false) => CorrelatedJsonQueries.ErrorConditional(document, key, alternate, borrow),
+                    (QueryKind.ErrorScalar, true) => OriginalCorrelatedJsonQueries.ErrorScalar(document, key, borrow),
+                    (QueryKind.ErrorScalar, false) => CorrelatedJsonQueries.ErrorScalar(document, key, borrow),
+                    _ => throw new InvalidOperationException("Unknown query control.")
+                };
+            foreach (string? input in new[] { null, "{}", """{"items":null}""", """{"items":"actual"}""", """{"items":[1,2]}""" })
+            {
+                trace.Clear();
+                JsonText? Document() { trace.Add("document"); return input is null ? null : JsonText.Parse(input); }
+                int Key() { trace.Add("key"); return conditional ? 1 : 2; }
+                string? Alternate() { trace.Add("fallback"); return "other"; }
+                OrmSession Borrow() { trace.Add("session"); return session; }
+                VerifyResult(() => Query(Document, Key, Alternate, Borrow), family, kind, input);
+                string[] calls = conditional ? ["document", "key", "fallback", "session"] : ["document", "key", "session"];
+                if (!trace.SequenceEqual(calls)) throw new InvalidOperationException("A correlated default changed source argument order.");
+            }
+            var expected = new FormatException("outcome argument");
+            for (int failure = 0; failure < (conditional ? 3 : 2); failure++)
+            {
+                trace.Clear();
+                void Read(int position, string name)
+                {
+                    trace.Add(name);
+                    if (position == failure) throw expected;
+                }
+                try
+                {
+                    Query(() => { Read(0, "document"); return JsonText.Parse("""{"items":"present"}"""); },
+                        () => { Read(1, "key"); return 1; }, () => { Read(2, "fallback"); return "unused"; },
+                        () => { trace.Add("session"); return session; });
+                    throw new InvalidOperationException("A failing input was skipped.");
+                }
+                catch (FormatException error) when (ReferenceEquals(error, expected) &&
+                    trace.SequenceEqual(new[] { "document", "key", "fallback" }.Take(failure + 1))) { }
+            }
+        }
+        if (family == DatabaseFamily.PostgreSql) VerifyCardinality(connection, session);
+        VerifyWrapped(session, family, OriginalCorrelatedJsonQueries.Wrapped);
+        VerifyWrapped(session, family, CorrelatedJsonQueries.Wrapped);
+    }
+
+    private enum QueryKind { Conditional, Scalar, Unbounded, ErrorConditional, ErrorScalar }
+
+    private static void VerifyResult(Func<List<string?>> query, DatabaseFamily family, QueryKind kind, string? input)
+    {
+        List<string?> rows;
+        try { rows = query(); }
+        catch (KordaOrmException error) when (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && kind == QueryKind.Unbounded &&
+            error is { Code: "KORM-DIALECT-001", Operation: "document.json-table-path.default-scope" }) { return; }
+        catch (KordaOrmException error) when (family == DatabaseFamily.Sqlite && kind == QueryKind.Unbounded &&
+            error is { Code: "KORM-DIALECT-006", Operation: "Scalar" }) { return; }
+        if (kind == QueryKind.Unbounded && family != DatabaseFamily.PostgreSql)
+            throw new InvalidDataException($"{family} unexpectedly accepted the {kind} SQL/JSON default.");
+        string?[] expected = input switch
+        {
+            null or """{"items":null}""" => [null, null, null],
+            "{}" when kind is QueryKind.ErrorConditional or QueryKind.ErrorScalar => ["parent-first", null, "parent-last"],
+            "{}" when kind == QueryKind.Conditional => ["parent-first", "other", "other"],
+            "{}" => [null, "child-next", null],
+            """{"items":"actual"}""" => ["actual", "actual", "actual"],
+            _ when kind == QueryKind.ErrorConditional => ["parent-first", "other", "other"],
+            _ when kind == QueryKind.ErrorScalar => [null, "child-next", null],
+            _ => ["parent-first", null, "parent-last"]
+        };
+        if (!rows.SequenceEqual(expected)) throw new InvalidDataException($"Incorrect rows for the {kind} default and document {input}.");
+    }
+
+    private static void VerifyCardinality(DbConnection connection, OrmSession session)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "INSERT INTO outcome_child VALUES (2, 'duplicate')";
+        command.ExecuteNonQuery();
+        try
+        {
+            foreach (var query in new Func<Func<JsonText?>, Func<int>, Func<OrmSession>, List<string?>>[]
+                { OriginalCorrelatedJsonQueries.UnboundedScalar, CorrelatedJsonQueries.UnboundedScalar })
+            {
+                var rows = query(() => JsonText.Parse("""{"items":"present"}"""), () => 2, () => session);
+                if (!rows.SequenceEqual(["present", "present", "present"]))
+                    throw new InvalidDataException("An unused correlated subquery changed a present result.");
+                try { query(() => JsonText.Parse("{}"), () => 2, () => session); }
+                catch (DbException error) when (error.SqlState == "21000") { continue; }
+                throw new InvalidDataException("A selected multirow scalar default must raise a cardinality violation.");
+            }
+        }
+        finally
+        {
+            command.CommandText = "DELETE FROM outcome_child WHERE v = 'duplicate'";
+            command.ExecuteNonQuery();
+        }
+    }
+
+    private delegate List<JsonText?> WrappedQuery(Func<JsonText?> document, Func<int> key, Func<JsonText?> left,
+        Func<JsonText?> right, Func<OrmSession> borrow);
+
+    private static void VerifyWrapped(OrmSession session, DatabaseFamily family, WrappedQuery query)
+    {
+        var trace = new List<string>();
+        foreach (var (input, first, other) in new (string?, string?, string?)[]
+        {
+            (null, null, null), ("{}", "[1]", "[2]"), ("""{"items":null}""", "[null]", "[null]"),
+            ("""{"items":"actual"}""", """["actual"]""", """["actual"]"""), ("""{"items":[1,2]}""", "[1,2]", "[1,2]")
+        })
+        {
+            trace.Clear();
+            JsonText? Document() { trace.Add("document"); return input is null ? null : JsonText.Parse(input); }
+            int Key() { trace.Add("key"); return 1; }
+            JsonText? Left() { trace.Add("left"); return JsonText.Parse("[1]"); }
+            JsonText? Right() { trace.Add("right"); return JsonText.Parse("[2]"); }
+            OrmSession Borrow() { trace.Add("session"); return session; }
+            List<JsonText?>? result = null;
+            try { result = query(Document, Key, Left, Right, Borrow); }
+            catch (DbException error) when (family == DatabaseFamily.PostgreSql && error.SqlState == "42804") { }
+            if (!trace.SequenceEqual(["document", "key", "left", "right", "session"]))
+                throw new InvalidOperationException("A JSON outcome skipped or reordered a C# value.");
+            if (family != DatabaseFamily.PostgreSql)
+            {
+                if (result is not { Count: 3 }) throw new InvalidDataException("Expected three wrapped SQL/JSON rows.");
+                foreach (var (row, expected) in result.Zip(new[] { first, other, other }))
+                {
+                    if (row is null && expected is null) continue;
+                    if (row is null || expected is null) throw new InvalidDataException("SQL NULL changed to or from a JSON value.");
+                    using var actual = JsonDocument.Parse(row.Value.JsonData());
+                    using var expectedValue = JsonDocument.Parse(expected);
+                    if (!JsonElement.DeepEquals(actual.RootElement, expectedValue.RootElement))
+                        throw new InvalidDataException("Incorrect wrapped SQL/JSON result.");
+                }
+            }
+            else if (result is not null) throw new InvalidDataException($"{family} unexpectedly accepted the JSON conditional default.");
+        }
+        trace.Clear();
+        var failure = new FormatException("unused SQL fallback");
+        try
+        {
+            query(() => { trace.Add("document"); return JsonText.Parse("""{"items":1}"""); }, () => { trace.Add("key"); return 1; },
+                () => { trace.Add("left"); return null; }, () => { trace.Add("right"); throw failure; },
+                () => { trace.Add("session"); return session; });
+            throw new InvalidOperationException("A failing JSON syntax argument was skipped.");
+        }
+        catch (FormatException error) when (ReferenceEquals(error, failure) && trace.SequenceEqual(["document", "key", "left", "right"])) { }
+    }
+}
