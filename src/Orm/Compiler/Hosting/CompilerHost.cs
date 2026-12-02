@@ -140,7 +140,12 @@ internal static class CompilerHost
                 {
                     if (operation is IInvocationOperation or IPropertyReferenceOperation &&
                         receiverOperations?.TryGetValue(operation.Syntax.Span, out var selected) == true)
+                    {
                         bindingIds.Add(selected);
+                        if (operation is IInvocationOperation selectedCall && matcher.Match(selectedCall.TargetMethod).Binding is
+                            { DocumentationId: JsonOutcomeBinding.ReturningId, OperationId: { } primary })
+                            bindingIds.Add(primary);
+                    }
                     else if (operation is IInvocationOperation call && candidate.Plan?.SchemaReturning is { } returning && call.Syntax == returning.Call.Syntax)
                     {
                         if (returning.Selected?.OperationId is { } id) bindingIds.Add(id);

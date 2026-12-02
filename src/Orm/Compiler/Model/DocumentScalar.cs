@@ -38,6 +38,7 @@ internal static class DocumentScalar
 
     internal static bool HasOperandRoutes(MethodBinding binding) => binding.ReceiverOperations.Length == 2 &&
         binding.ReceiverOperations[0].OperationId is
+            "model.e13.isjson.read-field" or "model.e13.isjson.replace-field" or
             "model.e13.jsonarraylength.read-field" or "model.e13.jsonarraylength.replace-field" or
             "model.e13.jsonkeyexists.read-json" or "model.e13.jsonkeyexists.replace-json" or
             "model.e13.jsonkeyexists.read-key" or "model.e13.jsonkeyexists.replace-key";
