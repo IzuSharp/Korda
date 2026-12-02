@@ -116,7 +116,14 @@ def verify_published(app, env):
                for s in fallbacks}
     assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
-    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] not in ("CompiledOperatorQueries.cs", "CompiledTextPatterns.cs")]
+    verified_sources = {
+        "CompiledOperatorQueries.cs",
+        "CompiledTextPatterns.cs",
+        "CompiledConditionals.cs",
+        "CompiledSchemaMembers.cs",
+        "CompiledRecordNavigation.cs",
+    }
+    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] not in verified_sources]
     membership = [s for s in sites if s["source"]["logicalPath"] == "CompiledMembershipQueries.cs"]
     verify_membership(app, membership, 1)
     sites = [s for s in sites if s not in membership]
