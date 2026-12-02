@@ -67,18 +67,17 @@ internal static class CorrelatedJsonConsumer
         List<string?> rows;
         try { rows = query(); }
         catch (DbException error) when (family == DatabaseFamily.PostgreSql && error.SqlState == "42804") { return; }
-        catch (KordaOrmException error) when (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
+        catch (KordaOrmException error) when (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && kind == QueryKind.Unbounded &&
             error is { Code: "KORM-DIALECT-001", Operation: "document.json-table-path.default-scope" }) { return; }
-        catch (KordaOrmException error) when (family == DatabaseFamily.Sqlite && kind == QueryKind.Scalar &&
-            error is { Code: "KORM-DIALECT-001", Operation: "document.sqlite.json-path.default" }) { return; }
         catch (KordaOrmException error) when (family == DatabaseFamily.Sqlite && kind == QueryKind.Unbounded &&
             error is { Code: "KORM-DIALECT-006", Operation: "Scalar" }) { return; }
-        if (family != DatabaseFamily.Sqlite || kind != QueryKind.Conditional)
+        if (family == DatabaseFamily.PostgreSql || kind == QueryKind.Unbounded)
             throw new InvalidDataException($"{family} unexpectedly accepted the {kind} SQL/JSON default.");
         string?[] expected = input switch
         {
             null or """{"items":null}""" => [null, null, null],
-            "{}" => ["parent-first", "other", "other"],
+            "{}" when kind == QueryKind.Conditional => ["parent-first", "other", "other"],
+            "{}" => [null, "child-next", null],
             """{"items":"actual"}""" => ["actual", "actual", "actual"],
             _ => ["parent-first", null, "parent-last"]
         };
