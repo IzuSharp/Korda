@@ -110,6 +110,10 @@ internal static class AggregateSqlWriter
             throw Unsupported(node.Operation, w, "ordered-set");
         string name = Name(node.Operation, profile) ?? throw Unsupported(node.Operation, w, "aggregate.grammar");
         bool approximateCount = node.Operation is AggregateId.ApproxCountDistinct or AggregateId.ApproxCountLargeDistinct;
+        // PostgreSQL returns the ordering key's type for percentile_disc. Expose the declared decimal result.
+        bool decimalPercentile = profile == DatabaseFamily.PostgreSql &&
+            node.Operation is AggregateId.PercentileDisc or AggregateId.ApproxPercentileDisc;
+        if (decimalPercentile) w.Write("CAST(");
         w.Write(name + "(");
         if (node.Distinct || approximateCount) w.Write("DISTINCT ");
         if (node.Operation == AggregateId.Count && node.Arguments.IsEmpty) w.Write("*");
@@ -147,6 +151,7 @@ internal static class AggregateSqlWriter
         w.Write(")");
         if (orderedSet) { w.Write(" WITHIN GROUP (ORDER BY "); WriteOrder(order, w); w.Write(")"); }
         Filter(node, w);
+        if (decimalPercentile) w.Write(" AS numeric)");
         if (inverseBits) w.Write(")");
     }
 

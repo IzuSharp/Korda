@@ -14,6 +14,8 @@ internal static partial class ExplicitBindingProof
     internal static ExplicitScalarBinding? Recognize(IInvocationOperation terminal, SemanticModel model, KnownMethodMatcher matcher,
         CancellationToken token, out ScalarProblem? problem)
     {
+        var membership = RecognizeMembership(terminal, model, matcher, token, out var listProblem);
+        if (membership is not null || listProblem is not null) { problem = listProblem; return membership; }
         ScalarProblem? missing = null;
         var binding = terminal.TargetMethod.ContainingType.Name == "MutationExecutionExtensions"
             ? RecognizeSetting(terminal, model, matcher, token, out missing) : Find();
@@ -27,7 +29,7 @@ internal static partial class ExplicitBindingProof
                 Match(combined, "execution.render-and-bind", out var combinedMethod) && Positional(terminal) &&
                 combined.Arguments is [{ Value: IInvocationOperation mixedQuery }, { Value: IInvocationOperation selected }, { }] &&
                 Positional(combined) && ProviderProfileFactory.IsTrusted(selected) &&
-                mixedQuery.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed"))
+                mixedQuery.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "text.parameter" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter"))
                 return ExplicitQueryProof.Read(terminal, combined, combined, mixedQuery, selected, combinedMethod!, combinedMethod!, combinedResult, model, matcher, token);
             if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var endpoint) ||
                 !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
@@ -50,7 +52,7 @@ internal static partial class ExplicitBindingProof
                 query = select;
             }
             if (page is null && endpoint.ValueType is { } expressionType && query.Descendants().OfType<IInvocationOperation>().Any(call =>
-                matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed"))
+                matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "text.parameter" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter"))
                 return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, expressionType, model, matcher, token);
             if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
                 query.Arguments is not [{ Value: IInvocationOperation field }]) return null;

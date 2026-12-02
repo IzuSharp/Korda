@@ -17,9 +17,9 @@ public sealed class SqliteServices : ProviderServices
     public SqliteServices(SqlProfile profile, ProviderCodecCatalog codecs)
     {
         if (!int.TryParse(profile?.Settings.GetValueOrDefault("max_parameters"), NumberStyles.None,
-            CultureInfo.InvariantCulture, out int limit) || limit < 1 || !SqliteProfile.Create(limit).Equals(profile))
+            CultureInfo.InvariantCulture, out int limit) || limit < 1)
             throw OrmSession.Incompatible();
-        Profile = SqliteProfile.Create(limit);
+        Profile = RoutineProfileSettings.ForProvider(SqliteProfile.Create(limit), profile) ?? throw OrmSession.Incompatible();
         this.codecs = codecs ?? throw OrmSession.Incompatible();
         Parameters = new SqliteParameterEncoder(codecs);
         Commands = new LayoutCommandFactory(Parameters, this);

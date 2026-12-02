@@ -5,7 +5,7 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
-parser.add_argument("--suite", choices=("binding", "evaluation", "semantics", "joins", "filters", "sources", "documents", "ddl-model", "postgres", "routines", "coverage"), default="all")
+parser.add_argument("--suite", choices=("binding", "evaluation", "semantics", "joins", "filters", "sources", "documents", "ddl-model", "postgres", "percentiles", "locators", "cte-queries", "sampling", "series", "bit-positions", "function-outputs", "locks", "subqueries", "routines", "ddl-declarations", "coverage"), default="all")
 if __name__ == "__main__":
     args = parser.parse_args()
     if args.suite == "coverage":

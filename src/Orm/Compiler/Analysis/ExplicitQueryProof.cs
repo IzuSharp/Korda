@@ -39,7 +39,7 @@ internal static class ExplicitQueryProof
                     factory.Arguments is not [{ Value.ConstantValue.Value: string name }, { Value: var descriptor }] ||
                     read.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
                     !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Param`1")) ||
-                    ScalarValueType.Find(carrier) is not { } scalar || read.Local.RefKind != RefKind.None ||
+                    (carrier.SpecialType == SpecialType.System_UInt64 ? ScalarValueType.UInt64 : ScalarValueType.Find(carrier)) is not { } scalar || read.Local.RefKind != RefKind.None ||
                     variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                     ExplicitBindingProof.HasWrite(block, read.Local, model, token)) return null;
                 bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.KnownDescriptor(model, descriptor, nameof(SqlTypes.NullableText));
@@ -47,6 +47,7 @@ internal static class ExplicitQueryProof
                 var id = new SlotId(parameters.Count + (mixed ? 2L : 1L));
                 IField? field = scalar.Member switch
                 {
+                    nameof(SqlTypes.UInt64) => Field(SqlTypes.UInt64),
                     nameof(SqlTypes.Int16) => Field(SqlTypes.Int16), nameof(SqlTypes.NullableInt16) => Field(SqlTypes.NullableInt16),
                     nameof(SqlTypes.Float32) => Field(SqlTypes.Float32), nameof(SqlTypes.NullableFloat32) => Field(SqlTypes.NullableFloat32),
                     nameof(SqlTypes.Float64) => Field(SqlTypes.Float64), nameof(SqlTypes.NullableFloat64) => Field(SqlTypes.NullableFloat64),
@@ -55,7 +56,7 @@ internal static class ExplicitQueryProof
                     nameof(SqlTypes.Int32) => Field(SqlTypes.Int32), nameof(SqlTypes.NullableInt32) => Field(SqlTypes.NullableInt32),
                     nameof(SqlTypes.Int64) => Field(SqlTypes.Int64), nameof(SqlTypes.NullableInt64) => Field(SqlTypes.NullableInt64),
                     nameof(SqlTypes.Text) when optionalText => Field(SqlTypes.NullableText),
-                    nameof(SqlTypes.Text) => Field(SqlTypes.Text), _ => null
+                    nameof(SqlTypes.Text) => Field(SqlTypes.Text), nameof(SqlTypes.Binary) => Field(SqlTypes.Binary), _ => null
                 };
                 if (field is null) return null;
                 handle = new(read.Local, carrier, scalar, field.TypeDescriptor, field);

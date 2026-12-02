@@ -82,6 +82,18 @@ def verify():
         assert keys == sorted(set(keys)) and len(keys) == summary["MissingBindings"]
         assert gaps["SourceCatalogHash"] == source_catalog.read(root / "catalog.json")[1]
         assert gaps["MethodBindingsHash"] == source_catalog.read(selected)[1]
+        cell = next(row for row in bindings["Bindings"] if row["OperationId"] == "query.asterisk")
+        declared = cell["AvailabilityId"]
+        cell["AvailabilityId"] = "missing-profile-cell"
+        invalid = Path(folder) / "invalid-cell.json"
+        invalid.write_bytes(source_catalog.canonical(bindings))
+        try:
+            inspect(root, invalid)
+        except ValueError as error:
+            assert "ORMPC026 invalid availability cell" in str(error) and cell["DocumentationId"] in str(error)
+        else:
+            raise AssertionError("A bound overload with no declared profile cell was accepted")
+        cell["AvailabilityId"] = declared
         removed = rows[keys.index(binding_key(value))]
         assert {"OperationId": "atom.a02.value", "Families": ["A02"]} in removed["Operations"]
         assert any(len(row["Operations"]) > 1 for row in rows), "Lost shared operation ownership"

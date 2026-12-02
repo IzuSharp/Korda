@@ -32,7 +32,8 @@ internal static class PhysicalLocatorWriter
         if (node.Locator == PhysicalLocatorKind.PostgresTid)
         {
             var conversion = node.Column.ConversionId;
-            var key = conversion is null ? "postgresql.tid" : "postgresql.tid:" + conversion;
+            bool builtin = conversion is null || conversion == "postgresql.tid.exact.v1" && node.Column.Type == SqlTypes.TupleId.Descriptor;
+            var key = builtin ? "postgresql.tid" : "postgresql.tid:" + conversion;
             var row = capabilities.Require("relation.rowid", key);
             if (!node.Table.PostgresHeap || row.State != SqlCapabilityState.Native ||
                 !row.RequiredCodecIds.Contains(conversion ?? "postgresql.tid.exact.v1"))

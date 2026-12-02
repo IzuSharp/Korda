@@ -25,6 +25,8 @@ internal sealed record ServerProfile(SqlProfile Profile, Version ServerVersion, 
     internal static void ValidateProfile(SqlProfile profile)
     {
         RequireFamily(profile.Family);
+        if (profile.Settings.Any(p => p.Key.StartsWith(RoutineProfileSettings.Prefix, StringComparison.Ordinal) &&
+            !RoutineProfileSettings.IsSetting(p.Key, p.Value))) throw OrmSession.Incompatible();
         if (!int.TryParse(profile.Settings.GetValueOrDefault("lower_case_table_names"),
                 NumberStyles.None, CultureInfo.InvariantCulture, out var casing) || casing is < 0 or > 2)
             throw OrmSession.Incompatible();

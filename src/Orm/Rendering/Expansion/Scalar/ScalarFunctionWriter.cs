@@ -143,7 +143,7 @@ internal static class ScalarFunctionWriter
             case FunctionId.Abs: Call("ABS"); break;
             case FunctionId.Minus:
             case FunctionId.Neg: Sql("(-"); Arg(0); Sql(")"); break;
-            case FunctionId.E: Sql("EXP(1.0)"); break;
+            case FunctionId.E: Sql(family == DatabaseFamily.PostgreSql ? "EXP(CAST(1 AS double precision))" : "EXP(1.0)"); break;
             case FunctionId.Tau: Sql("(2.0 * PI())"); break;
             case FunctionId.Rand: Sql(postgres ? "RANDOM()" : "RAND()"); break;
             case FunctionId.Sign: Call("SIGN"); break;
