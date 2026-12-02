@@ -9,7 +9,8 @@ internal static class MySqlJsonScalarScope
     {
         if (value is ColumnNode) return true;
         if (value is CaseNode { CaseKind: CaseKind.Searched, Operand: null, ConversionId: null } searched)
-            return searched.ResultType.Id.Value == "text" && searched.Branches.Length != 0 &&
+            return (searched.ResultType.Id.Value == "text" || searched.ResultType == Sql.NullableJsonType.Descriptor) &&
+                searched.Branches.Length != 0 &&
                 searched.Branches.All(arm => Predicate(arm.Test) && Operand(arm.Result)) &&
                 (searched.Else is null || Operand(searched.Else));
         if (value is ScalarSubqueryNode { ResultType.Id.Value: "text", ConversionId: null, Query: SelectNode select })
