@@ -1,0 +1,29 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class StableSqliteDefaultQueries
+{
+    internal static string? SingleValue(OrmSession session, JsonText? document, string? fallback) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(Sql.ScalarReference(Sql.Select(Sql.Value(fallback, SqlTypes.NullableText))))).Single(session);
+
+    internal static string? KeyLookup(OrmSession session, JsonText? document, int id)
+    {
+        var table = Table.Define(Sql.Name("stable_default_words"), [new TableKeyDefinition(["id"], true, true)]);
+        return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(Sql.ScalarReference(Sql.Select(table.Column("word", SqlTypes.NullableText)).From(table)
+                .Where(table.Column("id", SqlTypes.Int32).Eq(Sql.Value(id)))))
+            .DefaultOnError(Sql.ScalarReference(Sql.Select(table.Column("word", SqlTypes.NullableText)).From(table)
+                .OrderBy(table.Column("id", SqlTypes.Int32).Asc()).LimitLiteral(1)))).Single(session);
+    }
+
+    internal static string? QueryValue(OrmSession session, JsonText? document, string? fallback)
+    {
+        var table = Table.Define(Sql.Name("stable_default_words"));
+        return Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n[*]")).Returning(SqlTypes.NullableText)
+            .WithoutWrapper()
+            .DefaultOnEmpty(Sql.ScalarReference(Sql.Select(table.Column("word", SqlTypes.NullableText)).From(table).LimitLiteral(0)))
+            .DefaultOnError(Sql.ScalarReference(Sql.Select(Sql.Value(fallback, SqlTypes.NullableText))))).Single(session);
+    }
+}

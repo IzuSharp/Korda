@@ -12,6 +12,14 @@ def prepare(app):
     shutil.copyfile(Path(__file__).with_name("CorrelatedGroupConsumer.cs.txt"), app / "CorrelatedGroupConsumer.cs")
 
 
+def prepare_stable_defaults(app):
+    queries = Path(__file__).with_name("StableSqliteDefaultQueries.cs.txt").read_text()
+    (app / "StableSqliteDefaultQueries.cs").write_text(queries)
+    (app / "OrdinaryStableSqliteDefaultQueries.cs").write_text(queries.replace("internal static class StableSqliteDefaultQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare SQLite scalar defaults.")] internal static class OrdinaryStableSqliteDefaultQueries'))
+    shutil.copyfile(Path(__file__).with_name("StableSqliteDefaultConsumer.cs.txt"), app / "StableSqliteDefaultConsumer.cs")
+
+
 def prepare_json(app):
     queries = Path(__file__).with_name("CorrelatedJsonQueries.cs.txt").read_text()
     (app / "CorrelatedJsonQueries.cs").write_text(queries)
@@ -33,6 +41,7 @@ def verify(root, config, version, env, run):
     app.mkdir(exist_ok=True)
     shutil.copyfile(config, app / "NuGet.Config")
     prepare(app)
+    prepare_stable_defaults(app)
     project = app / "Probe.csproj"
     project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework>
 <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup>
@@ -44,12 +53,15 @@ foreach (int limit in new[] { 32766, 41 }) {
     var profile = SqliteProfile.Create(limit);
     var session = OrmSession.Borrow(connection, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     CorrelatedGroupConsumer.Verify(connection, session);
+    StableSqliteDefaultConsumer.Verify(connection, session);
 }''')
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     folder = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     manifest = json.loads((folder / "manifest.json").read_bytes())
     check_manifest(manifest)
+    stable = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "StableSqliteDefaultQueries.cs"]
+    assert len(stable) == 3 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
     prepare_json(app)
     program = app / "Program.cs"
     program.write_text(program.read_text().replace("connection.Open();", "connection.Open(); CorrelatedJsonConsumer.Prepare(connection);")
