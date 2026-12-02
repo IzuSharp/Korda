@@ -27,9 +27,24 @@ internal sealed record MySqlJsonFilter(MySqlJsonMemberWriter.Selection? Member, 
         string expand = strict ? "FALSE" : "s.bad=0 AND JSON_TYPE(s.v)='ARRAY'";
         writer.Write(", candidates" + index + " AS (SELECT s.pos AS parent,e.n AS part,s.bad," +
             "CASE WHEN " + expand + " THEN e.v ELSE s.v END AS v FROM " + previous +
-            " AS s CROSS JOIN " + Items(expand, "s.v", "e") + "), s" + index +
-            " AS (SELECT ROW_NUMBER() OVER(ORDER BY f.parent,f.part) AS pos,f.v,f.bad FROM candidates" + index +
-            " AS f WHERE f.bad<>0 OR ");
+            " AS s CROSS JOIN " + Items(expand, "s.v", "e") + ")");
+        if (mysql && Member is { } member)
+        {
+            // A nested correlated EXISTS can lose every match when the starting
+            // document comes from an outer table. Keep the pairs in the same FROM.
+            string unwrap = strict ? "FALSE" : "JSON_TYPE(f.v)='ARRAY'";
+            string obj = "CASE WHEN " + unwrap + " THEN o.v ELSE f.v END";
+            string path = "'$." + member.SqlToken + "'";
+            writer.Write(", s" + index + " AS (SELECT ROW_NUMBER() OVER(ORDER BY f.parent,f.part) AS pos," +
+                "ANY_VALUE(f.v) AS v,MAX(f.bad) AS bad FROM candidates" + index +
+                " AS f LEFT JOIN " + Items(unwrap, "f.v", "o") + " ON TRUE LEFT JOIN JSON_TABLE(CASE WHEN JSON_TYPE(" +
+                obj + ")='OBJECT' THEN " + obj + " ELSE JSON_OBJECT() END,'$' COLUMNS(found INT EXISTS PATH " +
+                path + ",v JSON PATH " + path + ")) AS k ON TRUE GROUP BY f.parent,f.part HAVING MAX(f.bad)<>0 " +
+                "OR MAX(CASE WHEN k.found=1 AND " + Compare("k.v", strict, true) + " THEN 1 ELSE 0 END)=1)");
+            return;
+        }
+        writer.Write(", s" + index + " AS (SELECT ROW_NUMBER() OVER(ORDER BY f.parent,f.part) AS pos,f.v,f.bad FROM candidates" +
+            index + " AS f WHERE f.bad<>0 OR ");
         WritePredicate("f.v", strict, mysql, writer);
         writer.Write(")");
     }
