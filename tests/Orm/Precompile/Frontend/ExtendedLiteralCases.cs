@@ -21,6 +21,14 @@ internal static class ExtendedLiteralCases
         void Reject(string source, string code) => cases.Add((source, null, 0, code));
 
         Add(Sql.Literal('\''));
+        Add(Sql.Literal(42, Sql.Value(17)));
+        Add(Sql.Value(37, Sql.Literal(15)), 1);
+        Add(Sql.Value(17, Sql.Value(23)), 1, "Sql.Value(type: Sql.Value(opaque.Length), value: opaque.Length)");
+        Add(Sql.Literal("a'b", Sql.Literal("text")));
+        Add(Sql.Literal<string?>(null, Sql.Value<string?>((string?)null)));
+        Add(Sql.Value<string?>(null, Sql.Value<string?>((string?)null)), 1);
+        Reject("Sql.Literal(opaque.Length, Sql.Literal(17))", "ORMPC004");
+        Reject("Sql.Value(4, Identity(Sql.Literal(17)))", "ORMPC004");
         Add(Sql.Literal(ulong.MaxValue));
         Add(Sql.Literal((ulong?)17));
         Add(Sql.Literal((ulong?)null));
@@ -72,7 +80,7 @@ internal static class ExtendedLiteralCases
         Reject("Sql.Literal(new Guid(\"" + new string(' ', 270) + "0\"))", "ORMPC010");
 
         var methods = cases.Select((c, i) => $"object Q{i}(OrmSession s, string opaque) => Sql.Select({c.Source}).First(s);");
-        var text = SourceText.From("using System; using Korda.Orm; using Korda.Orm.Execution; class App {\n" +
+        var text = SourceText.From("using System; using Korda.Orm; using Korda.Orm.Execution; class App { static Field<T> Identity<T>(Field<T> f) => f;\n" +
             string.Join("\n", methods) + "\n}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("ExtendedLiterals.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
