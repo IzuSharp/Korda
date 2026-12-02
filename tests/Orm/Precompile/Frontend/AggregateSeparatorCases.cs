@@ -52,8 +52,9 @@ internal static partial class ArrayQueryCases
             var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
             if (errors.Length != 0) throw new InvalidDataException(string.Join("\n", errors.AsEnumerable()));
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
-                SqlPrecompilePolicy.Require, [profile], catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != names.Length * 2) throw new InvalidDataException("Lost an aggregate separator site.");
+                SqlPrecompilePolicy.Require, [profile], catalog.Bindings, catalog.Matches, default)
+                .Where(s => s.Site.Root is Microsoft.CodeAnalysis.Operations.IInvocationOperation { TargetMethod.Name: "Single" }).ToArray();
+            if (sites.Length != names.Length * 2) throw new InvalidDataException($"Expected {names.Length * 2} aggregate separator sites on {profile.Name}, found {sites.Length}: " + string.Join("\n", sites.Select(s => $"{s.Site.Root.Syntax}: {s.Diagnostic}")));
             var edits = new List<SiteReplacement>();
             var model = compilation.GetSemanticModel(tree);
             for (int i = 0; i < sites.Length; i++)

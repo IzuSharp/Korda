@@ -56,7 +56,7 @@ internal static class ExplicitQueryProof
                     nameof(SqlTypes.Int32) => Field(SqlTypes.Int32), nameof(SqlTypes.NullableInt32) => Field(SqlTypes.NullableInt32),
                     nameof(SqlTypes.Int64) => Field(SqlTypes.Int64), nameof(SqlTypes.NullableInt64) => Field(SqlTypes.NullableInt64),
                     nameof(SqlTypes.Text) when optionalText => Field(SqlTypes.NullableText),
-                    nameof(SqlTypes.Text) => Field(SqlTypes.Text), _ => null
+                    nameof(SqlTypes.Text) => Field(SqlTypes.Text), nameof(SqlTypes.Binary) => Field(SqlTypes.Binary), _ => null
                 };
                 if (field is null) return null;
                 handle = new(read.Local, carrier, scalar, field.TypeDescriptor, field);
