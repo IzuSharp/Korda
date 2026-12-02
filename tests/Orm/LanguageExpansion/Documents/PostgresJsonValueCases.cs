@@ -1,0 +1,55 @@
+using Korda.Orm;
+
+internal static class PostgresJsonValueCases
+{
+    internal static void Run(string directory)
+    {
+        var writer = new TestWriter(ExpansionFixtureProfiles.For(DatabaseFamily.PostgreSql));
+        var rows = Table.Define(Sql.Name("source_rows"));
+        var empty = rows.Column("e", SqlTypes.NullableText);
+        var error = rows.Column("r", SqlTypes.NullableText);
+        string[] paths = ["$.n", "strict $.n", "$.n[*]", "strict $.n[*]", "$[*].n", "$ ? (@.x == 1)", "$.*",
+            "$.n.date()", "$.n.datetime()", "$.n.double()", "$.n.string()", "$.n.boolean()", "$.n.integer()", "$.n.timestamp_tz()", "$.n.type()"];
+        for (int i = 0; i < paths.Length; i++)
+        {
+            var path = Sql.Literal(paths[i]);
+            var text = Sql.JsonValue(rows.Column("d", Sql.NullableJsonType), path).Returning(SqlTypes.NullableText);
+            var binary = Sql.JsonbValue(rows.Column("d", Sql.NullableJsonbType), path).Returning(SqlTypes.NullableText);
+            Save("json-" + i, text.DefaultOnEmpty(empty).DefaultOnError(error));
+            Save("jsonb-" + i, binary.DefaultOnEmpty(empty).DefaultOnError(error));
+            var jsonQuery = Sql.JsonQuery(rows.Column("d", Sql.NullableJsonType), path);
+            var jsonbQuery = Sql.JsonbQuery(rows.Column("d", Sql.NullableJsonbType), path);
+            SaveQueries("json-json-" + i, jsonQuery.Returning(Sql.NullableJsonType), Sql.NullableJsonType);
+            SaveQueries("json-jsonb-" + i, jsonQuery.Returning(Sql.NullableJsonbType), Sql.NullableJsonbType);
+            SaveQueries("jsonb-json-" + i, jsonbQuery.Returning(Sql.NullableJsonType), Sql.NullableJsonType);
+            SaveQueries("jsonb-jsonb-" + i, jsonbQuery.Returning(Sql.NullableJsonbType), Sql.NullableJsonbType);
+            if (i == 0)
+            {
+                Save("calls", text.DefaultOnEmpty(Observe("empty_tick", empty)).DefaultOnError(Observe("error_tick", error)));
+                Save("value-empty-error", text.ErrorOnEmpty().DefaultOnError(error));
+                Save("value-error-error", text.DefaultOnEmpty(empty).ErrorOnError());
+                var json = jsonQuery.Returning(Sql.NullableJsonType).WithoutWrapper();
+                var outerEmpty = rows.Column("e", Sql.NullableJsonType);
+                var outerError = rows.Column("r", Sql.NullableJsonType);
+                Save("query-empty-error", json.ErrorOnEmpty().DefaultOnError(outerError));
+                Save("query-error-error", json.DefaultOnEmpty(outerEmpty).ErrorOnError());
+                Save("query-empty-array", json.WithJsonOnEmpty(JsonPathOutcome.EmptyArray).DefaultOnError(outerError));
+                Save("query-error-object", json.DefaultOnEmpty(outerEmpty).WithJsonOnError(JsonPathOutcome.EmptyObject));
+            }
+        }
+
+        void SaveQueries<T>(string name, Field<T> query, SqlType<T> type)
+        {
+            var selected = query.DefaultOnEmpty(rows.Column("e", type)).DefaultOnError(rows.Column("r", type));
+            Save(name + "-without", selected.WithoutWrapper());
+            Save(name + "-conditional", selected.WithConditionalWrapper());
+            Save(name + "-unconditional", selected.WithUnconditionalWrapper());
+        }
+
+        Field<string?> Observe(string name, Field<string?> value) =>
+            Sql.Function(new SqlFunctionSignature<string?>(Sql.Name("pg_temp", name), SqlTypes.NullableText,
+                "fixture.tick", RoutineVolatility.Volatile, SqlTypes.NullableText.Descriptor), value);
+        void Save<T>(string name, Field<T> field) =>
+            File.WriteAllText(Path.Combine(directory, "postgres-correlated-" + name + ".sql"), writer.Render(field.Node));
+    }
+}
