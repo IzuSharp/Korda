@@ -9,13 +9,13 @@ internal static class CorrelatedJsonConsumer
         using var command = db.CreateCommand();
         foreach (string sql in new[] {
             "CREATE TABLE outcome_parent(id INTEGER PRIMARY KEY, v VARCHAR(40))",
-            "CREATE TABLE outcome_child(id INTEGER PRIMARY KEY, v VARCHAR(40))",
+            "CREATE TABLE outcome_child(id INTEGER, v VARCHAR(40))",
             "INSERT INTO outcome_parent VALUES (1, 'parent-first'), (2, NULL), (3, 'parent-last')",
             "INSERT INTO outcome_child VALUES (1, 'child-first'), (2, 'child-next')"
         }) { command.CommandText = sql; command.ExecuteNonQuery(); }
     }
 
-    internal static void Verify(OrmSession session, DatabaseFamily family)
+    internal static void Verify(DbConnection connection, OrmSession session, DatabaseFamily family)
     {
         foreach (var kind in Enum.GetValues<QueryKind>())
         foreach (bool ordinary in new[] { true, false })
@@ -68,6 +68,7 @@ internal static class CorrelatedJsonConsumer
                     trace.SequenceEqual(new[] { "document", "key", "fallback" }.Take(failure + 1))) { }
             }
         }
+        if (family == DatabaseFamily.PostgreSql) VerifyCardinality(connection, session);
         VerifyWrapped(session, family, OriginalCorrelatedJsonQueries.Wrapped);
         VerifyWrapped(session, family, CorrelatedJsonQueries.Wrapped);
     }
@@ -78,12 +79,11 @@ internal static class CorrelatedJsonConsumer
     {
         List<string?> rows;
         try { rows = query(); }
-        catch (DbException error) when (family == DatabaseFamily.PostgreSql && error.SqlState == "42804") { return; }
         catch (KordaOrmException error) when (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && kind == QueryKind.Unbounded &&
             error is { Code: "KORM-DIALECT-001", Operation: "document.json-table-path.default-scope" }) { return; }
         catch (KordaOrmException error) when (family == DatabaseFamily.Sqlite && kind == QueryKind.Unbounded &&
             error is { Code: "KORM-DIALECT-006", Operation: "Scalar" }) { return; }
-        if (family == DatabaseFamily.PostgreSql || kind == QueryKind.Unbounded)
+        if (kind == QueryKind.Unbounded && family != DatabaseFamily.PostgreSql)
             throw new InvalidDataException($"{family} unexpectedly accepted the {kind} SQL/JSON default.");
         string?[] expected = input switch
         {
@@ -97,6 +97,31 @@ internal static class CorrelatedJsonConsumer
             _ => ["parent-first", null, "parent-last"]
         };
         if (!rows.SequenceEqual(expected)) throw new InvalidDataException($"Incorrect rows for the {kind} default and document {input}.");
+    }
+
+    private static void VerifyCardinality(DbConnection connection, OrmSession session)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "INSERT INTO outcome_child VALUES (2, 'duplicate')";
+        command.ExecuteNonQuery();
+        try
+        {
+            foreach (var query in new Func<Func<JsonText?>, Func<int>, Func<OrmSession>, List<string?>>[]
+                { OriginalCorrelatedJsonQueries.UnboundedScalar, CorrelatedJsonQueries.UnboundedScalar })
+            {
+                var rows = query(() => JsonText.Parse("""{"items":"present"}"""), () => 2, () => session);
+                if (!rows.SequenceEqual(["present", "present", "present"]))
+                    throw new InvalidDataException("An unused correlated subquery changed a present result.");
+                try { query(() => JsonText.Parse("{}"), () => 2, () => session); }
+                catch (DbException error) when (error.SqlState == "21000") { continue; }
+                throw new InvalidDataException("A selected multirow scalar default must raise a cardinality violation.");
+            }
+        }
+        finally
+        {
+            command.CommandText = "DELETE FROM outcome_child WHERE v = 'duplicate'";
+            command.ExecuteNonQuery();
+        }
     }
 
     private delegate List<JsonText?> WrappedQuery(Func<JsonText?> document, Func<int> key, Func<JsonText?> left,
@@ -120,11 +145,9 @@ internal static class CorrelatedJsonConsumer
             List<JsonText?>? result = null;
             try { result = query(Document, Key, Left, Right, Borrow); }
             catch (DbException error) when (family == DatabaseFamily.PostgreSql && error.SqlState == "42804") { }
-            catch (KordaOrmException error) when (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
-                error is { Code: "KORM-DIALECT-001", Operation: "document.json-table-path.default-scope" }) { }
             if (!trace.SequenceEqual(["document", "key", "left", "right", "session"]))
                 throw new InvalidOperationException("A JSON outcome skipped or reordered a C# value.");
-            if (family == DatabaseFamily.Sqlite)
+            if (family != DatabaseFamily.PostgreSql)
             {
                 if (result is not { Count: 3 }) throw new InvalidDataException("Expected three wrapped SQL/JSON rows.");
                 foreach (var (row, expected) in result.Zip(new[] { first, other, other }))
