@@ -56,7 +56,10 @@ internal static class CompilerHost
         var deferredInputs = new List<Diagnostic>();
         var policy = Enum.Parse<SqlPrecompilePolicy>(request.Mode);
         var matcher = new KnownMethodMatcher(catalog.Bindings, catalog.Matches);
-        foreach (var (source, tree) in request.Sources.Zip(original.SyntaxTrees))
+        // Keep Csc's compilation order intact. Only the reporting/analysis traversal is canonical.
+        foreach (var (source, tree) in request.Sources.Zip(original.SyntaxTrees)
+            .OrderBy(pair => pair.First.File.LogicalPath, StringComparer.Ordinal)
+            .ThenBy(pair => pair.First.File.FullPath, StringComparer.Ordinal))
         {
             token.ThrowIfCancellationRequested();
             var missing = FluentFrontend.MissingSymbols(schema.Compilation.GetSemanticModel(tree), token);
