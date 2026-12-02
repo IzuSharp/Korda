@@ -20,6 +20,13 @@ def verify(root, config, version, env, run):
     app.mkdir()
     shutil.copyfile(cases / "UniqueConstraints.cs", app / "UniqueConstraints.cs")
     shutil.copyfile(corpus / "FieldPredicateOrder.cs.txt", app / "FieldPredicateOrder.cs")
+    filters = root / "select-filter-sources"
+    subprocess.run([sys.executable, corpus / "select_filter_sources.py", filters, "Sqlite"], check=True)
+    filter_rows = json.loads((filters / "select-filters.json").read_bytes())
+    filter_groups = ("FilterWhereAnd", "FilterHavingOr", "FilterQualifySet")
+    shutil.copyfile(corpus / "SelectFilterConsumer.cs.txt", app / "SelectFilterConsumer.cs")
+    for group in filter_groups:
+        shutil.copyfile(filters / (group + ".cs"), app / (group + ".cs"))
     inserts = insert_sources.prepare(app, root)
     joins = qualified_joins.prepare(app, root)
     shutil.copyfile(config, app / "NuGet.Config")
@@ -55,6 +62,14 @@ void Check(string id, int width, bool implicitTarget, Func<OrmSession, int> comp
 UniqueConstraintControls.Verify(connection, session);
 FieldPredicateOrder.Verify(session);
 InsertDegreeDriver.Verify(connection, session, profile.Family);
+var filters = new SelectFilterConsumer(connection, session, true);
+filters.Prepare();
+foreach (bool populated in new[] { false, true })
+foreach (bool witness in new[] { false, true })
+{
+    filters.Populate(populated, witness);
+    FILTER_CALLS
+}
 var joins = new QualifiedJoinConsumer(connection, session, profile.Family, true);
 joins.Prepare();
 foreach (bool left in new[] { false, true })
@@ -73,13 +88,15 @@ foreach (bool right in new[] { false, true })
 JoinCaptureOrder.Verify(session);
 joins.Populate(true, true);
 DivisionCaptureOrder.Verify(session);
-''')
+'''.replace("FILTER_CALLS", "\n    ".join(group + "Controls.Run(filters.Check);" for group in filter_groups)))
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     manifest = json.loads((generation / "manifest.json").read_bytes())
     query_degrees.verify(inserts, manifest)
     qualified_joins.check_manifest(manifest, joins)
+    query_degrees.verify({group + ".cs": sum(row["group"] == group for row in filter_rows)
+                          for group in filter_groups}, manifest)
     sites = manifest["sites"]
     uniqueness = [site["classification"] for site in sites if site["source"]["logicalPath"] == "UniqueConstraints.cs"]
     assert uniqueness.count("Compiled") == uniqueness.count("RuntimeExplicit") == 4

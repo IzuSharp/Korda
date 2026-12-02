@@ -59,7 +59,8 @@ internal static class StructuralQueryCompiler
                 !a.Value.ConstantValue.HasValue)) structuralField = true;
             if (rule == "operator.closed") operatorModel = true;
             if (rule is "routine.closed" or "aggregate.filter" or "document.closed-query" || nested?.OperationId == "query.qualify") valueInputs = true;
-            if (nested?.OperationId == "atom.a02.value" && WithinJoinTemplate(call, matcher)) valueInputs = true;
+            if (nested?.OperationId == "atom.a02.value" && (WithinJoinTemplate(call, matcher) || WithinFilterBindings(call, matcher)))
+                valueInputs = true;
             if (nested?.OperationId == "atom.a05.in.fields") valueInputs = true;
             if (binding.ResultRuleId == "cte.closed-select" && nested?.SemanticRecipeId == "Korda.Orm.Sql.Cte")
                 valueInputs = true;
@@ -82,6 +83,11 @@ internal static class StructuralQueryCompiler
             operatorModel && binding.OperationId == "select.from" || structuralField && binding.OperationId is "select.projection" or "select.where")
             return true;
         if (structuralField && binding.ResultRuleId == "metadata.cte-select") return true;
+        if (binding.OperationId == "select.where" && source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is IInvocationOperation from &&
+            matcher.Match(from.TargetMethod).Binding?.OperationId == "select.from" &&
+            from.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 1) is { } table && Unwrap(table.Value) is ILocalReferenceOperation local &&
+            local.Type?.ToDisplayString() == typeof(Table).FullName && Prove(source, matcher, out _) is not null)
+            return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&
             Unwrap(projection.Value) is IInvocationOperation window &&
             (matcher.Match(window.TargetMethod).Binding?.ResultRuleId == "window.closed" ||
@@ -112,6 +118,19 @@ internal static class StructuralQueryCompiler
                 array.ElementType.ToDisplayString() == typeof(SqlTemplatePart).FullName &&
                 matcher.Match(join.TargetMethod).Binding?.ResultRuleId == "relation.closed-join")
                 return true;
+        return false;
+    }
+
+    private static bool WithinFilterBindings(IInvocationOperation value, KnownMethodMatcher matcher)
+    {
+        for (var parent = value.Parent; parent is not null; parent = parent.Parent)
+        {
+            if (parent is not IArgumentOperation { Parameter: { } parameter, Parent: IInvocationOperation filter } ||
+                filter.TargetMethod.ContainingType.Name != nameof(SelectFilters) ||
+                matcher.Match(filter.TargetMethod).Binding is not { ResultRuleId: "query.closed-filter" }) continue;
+            return parameter.Type.ToDisplayString() == typeof(IField).FullName ||
+                parameter.Type is IArrayTypeSymbol array && array.ElementType.ToDisplayString() == typeof(IField).FullName;
+        }
         return false;
     }
 
