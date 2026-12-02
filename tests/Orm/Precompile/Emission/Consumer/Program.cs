@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
+using Korda.Orm.Compilation;
 using System.Globalization;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -1513,6 +1515,14 @@ internal static partial class Program
         Check(() => ExplicitDecimal(session, limit, 19.625m), 19.625m);
         Check(() => ExplicitFloat64(session, limit, -19.625d), -19.625d);
     }
+
+    private static bool? ReplayFrozenChoice(OrmSession session, bool missing) =>
+        Sql.Select(Sql.Field(CompiledSqlValues.NotIn(Sql.One(), Read(missing, "choice")
+            ? default(ImmutableArray<CapturedParameter<int>>) : ImmutableArray<CapturedParameter<int>>.Empty))).Single(Read(session, "session"));
+
+    private static bool? ReplayFrozenItem(OrmSession session, bool missing, Func<CapturedParameter<int>> token) =>
+        Sql.Select(Sql.Field(CompiledSqlValues.In(Sql.One(), Read(!missing, "choice")
+            ? [token()] : default(ImmutableArray<CapturedParameter<int>>)))).Single(Read(session, "session"));
 
     private static int FrozenExplicitScalar(OrmSession session, int limit, Func<int, int> copy, Func<Param<int>, ParameterValues> values)
     {

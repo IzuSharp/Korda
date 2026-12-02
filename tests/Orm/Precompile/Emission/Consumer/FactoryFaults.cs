@@ -27,6 +27,24 @@ internal static partial class Program
         foreach (bool original in new[] { true, false })
         {
             Events.Clear();
+            foreach (bool missing in new[] { false, true })
+            foreach (bool withItem in new[] { false, true })
+            {
+                Events.Clear();
+                CapturedParameter<int> Token() => ParameterCapture.Capture(SqlTypes.Define<int>(SqlTypes.Int32.Descriptor,
+                    n => Read(n + 1, "snapshot")), 0);
+                try
+                {
+                    bool? result = withItem
+                        ? (original ? OriginalReplayFrozenItem(session, missing, Token) : ReplayFrozenItem(session, missing, Token))
+                        : (original ? OriginalReplayFrozenChoice(session, missing) : ReplayFrozenChoice(session, missing));
+                    if (missing || result != true) throw new InvalidOperationException("Invalid or altered frozen list.");
+                }
+                catch (KordaOrmException e) when (missing && e.Code == "KORM-BIND-001" && e.Operation == "Bind") { }
+                string expected = missing ? "choice" : withItem ? "choice,snapshot,session" : "choice,session";
+                if (string.Join(",", Events) != expected) throw new InvalidOperationException("The frozen list choice or token moved across dispatch.");
+            }
+            Events.Clear();
             int snapshots = 0;
             int Copy(int n) { snapshots++; return Read(n + 1, "copy"); }
             ParameterValues Scalar(Param<int> slot)
