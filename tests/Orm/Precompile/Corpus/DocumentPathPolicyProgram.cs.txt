@@ -1,0 +1,28 @@
+using System.Data.Common;
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.MySql;
+using Korda.Orm.PostgreSql;
+using MySqlConnector;
+using Npgsql;
+
+if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+string family = args.Single();
+string dsn = Environment.GetEnvironmentVariable("KORDA_TASK06_DSN") ?? throw new ArgumentException("A database connection string is required.");
+using var pg = family == "PostgreSql" ? new NpgsqlSlimDataSourceBuilder(dsn).Build() : null;
+using DbConnection connection = pg is null ? new MySqlConnection(dsn) : pg.CreateConnection();
+connection.Open();
+var profile = family switch
+{
+    "PostgreSql" => PostgreSqlProfile.Create(),
+    "MySql" => MySqlProfile.Create(0),
+    "MariaDb" => MariaDbProfile.Create(0),
+    _ => throw new ArgumentException("Expected PostgreSql, MySql or MariaDb.")
+};
+ProviderServices services = pg is null
+    ? new MySqlServices(profile, MySqlServices.DefaultCodecs(profile.Family))
+    : new PostgreSqlServices(profile, PostgreSqlServices.DefaultCodecs);
+await using var session = OrmSession.Borrow(connection, profile, services);
+PathPolicyChecks.Run(connection, session, profile.Family);
+Console.WriteLine($"{family} {connection.ServerVersion} dynamic={RuntimeFeature.IsDynamicCodeSupported} JSON path policies verified");

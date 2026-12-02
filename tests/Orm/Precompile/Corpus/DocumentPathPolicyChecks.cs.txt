@@ -1,0 +1,127 @@
+#nullable enable
+using System.Data.Common;
+using System.Text.Json;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static partial class PathPolicyChecks
+{
+    private delegate string? Read(Func<JsonText?> document, Func<string> path, Func<OrmSession> session);
+    private sealed record PathCase(string Receiver, string Policy, string Source, string Path, Read Compiled, Read Original);
+    private static readonly string?[] Documents = [
+        null, "null", "{}", """{"v":"direct"}""", """{"v":null}""", """{"v":[1,2]}""", "[]", "[1,2]",
+        """{"items":[]}""", """{"items":{"v":"object"}}""", """{"items":[{"v":"a","ok":true}]}""",
+        """{"items":[{"v":null,"ok":true},{"v":"b","ok":false}]}""",
+        """{"items":[{"v":"a","ok":true},{"v":"b","ok":true}]}""", """{"items":[{"v":[1,2],"ok":true}]}""",
+        """{"items":[[{"v":"nested"}]]}""", """{"items":[[{"v":"left"},{"v":"right"}]]}""",
+        """{"items":[[[],{"v":"last"}]]}""", """[{"v":"one"},{"v":"two"}]""",
+        """{"items":[{"ok":false,"v":"wrong"},{"ok":true,"v":"right"}]}""", """{"items":null}""",
+        """{"items":[1]}""", """{"items":[[{"v":null},{"other":2}]]}"""
+    ];
+
+    internal static void Run(DbConnection db, OrmSession session, DatabaseFamily family)
+    {
+        if (family == DatabaseFamily.PostgreSql)
+            Reference(db);
+        foreach (var path in Cases)
+        for (int index = 0; index < Documents.Length; index++)
+        {
+            string? input = Documents[index];
+            string? original = null;
+            foreach (var execute in new[] { path.Original, path.Compiled })
+            {
+                var events = new List<string>();
+                string result;
+                try
+                {
+                    var value = execute(() => { events.Add("doc"); return input is null ? null : JsonText.Parse(input); },
+                        () => { events.Add("path"); return path.Path; }, () => { events.Add("session"); return session; });
+                    result = Observed(value, path.Receiver);
+                }
+                catch (KordaOrmException error) { result = "korda/" + error.Code + "/" + error.Operation; }
+                catch (MySqlConnector.MySqlException error) { result = $"db/{error.SqlState}/{error.Number}"; }
+                catch (DbException error) { result = "db/" + error.SqlState; }
+                if (!events.SequenceEqual(path.Source == "Runtime" ? ["doc", "path", "session"] : ["doc", "session"]))
+                    throw new InvalidDataException("The document and path getters moved for " + path);
+                if (original is not null && result != original) throw new InvalidDataException($"Original {original}, Auto {result} for {path} document {index}.");
+                original = result;
+            }
+            Console.WriteLine($"policy\t{path.Receiver}\t{path.Policy}\t{path.Source}\t{index}\t{original}");
+        }
+        if (family != DatabaseFamily.PostgreSql) PreparePath(db, family);
+    }
+
+    private static string Observed(string? value, string receiver)
+    {
+        if (value is null) return "null";
+        if (receiver == "Value") return "text/" + value;
+        using var dom = JsonDocument.Parse(value);
+        using var bytes = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(bytes)) dom.RootElement.WriteTo(writer);
+        return "json/" + System.Text.Encoding.UTF8.GetString(bytes.ToArray());
+    }
+
+    private static void Reference(DbConnection db)
+    {
+        foreach (var path in Cases)
+        for (int i = 0; i < Documents.Length; i++)
+        {
+            string policy = path.Policy.StartsWith("Error", StringComparison.Ordinal) ? "ERROR" : "NULL";
+            policy += path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? " ON EMPTY" : " ON ERROR";
+            string operation = path.Receiver == "Value" ? "JSON_VALUE" : "JSON_QUERY";
+            string target = path.Receiver switch { "Value" => "text", "Query" => "json WITHOUT WRAPPER", _ => "json WITH UNCONDITIONAL WRAPPER" };
+            using var command = db.CreateCommand();
+            command.CommandText = $"SELECT {operation}(CAST(@d AS json), '{path.Path.Replace("'", "''")}' RETURNING {target} {policy})::text";
+            var parameter = command.CreateParameter();
+            parameter.ParameterName = "d";
+            parameter.DbType = System.Data.DbType.String;
+            parameter.Value = (object?)Documents[i] ?? DBNull.Value;
+            command.Parameters.Add(parameter);
+            string result;
+            try { result = Observed(command.ExecuteScalar() as string, path.Receiver); }
+            catch (DbException error) { result = "db/" + error.SqlState; }
+            Console.WriteLine($"reference\t{path.Receiver}\t{path.Policy}\t{path.Source}\t{i}\t{result}");
+        }
+    }
+
+    private static void PreparePath(DbConnection db, DatabaseFamily family)
+    {
+        foreach (bool parameterized in new[] { false, true })
+        {
+            string path = parameterized ? "@path" : "'$[0]'";
+            Probe("table-row", $"SELECT v FROM JSON_TABLE('[7]', {path} COLUMNS(v INT PATH '$')) AS jt");
+            Probe("table-column", $"SELECT v FROM JSON_TABLE('[7]', '$' COLUMNS(v INT PATH {path})) AS jt");
+            if (family == DatabaseFamily.MySql)
+                Probe("native-value-policies", $"SELECT JSON_VALUE('[7]', {path} RETURNING SIGNED NULL ON EMPTY NULL ON ERROR)");
+            else
+            {
+                Probe("native-value", $"SELECT JSON_VALUE('[7]', {path})");
+                Probe("native-query", $"SELECT JSON_QUERY('[[7]]', {path})");
+                Probe("native-value-policies", $"SELECT JSON_VALUE('[7]', {path} RETURNING SIGNED NULL ON EMPTY NULL ON ERROR)");
+            }
+
+            void Probe(string name, string sql)
+            {
+                using var command = db.CreateCommand();
+                command.CommandText = sql;
+                if (parameterized)
+                {
+                    var argument = command.CreateParameter();
+                    argument.ParameterName = "path";
+                    argument.Value = "$[0]";
+                    command.Parameters.Add(argument);
+                }
+                string stage = "prepare";
+                string observed;
+                try
+                {
+                    command.Prepare();
+                    stage = "execute";
+                    observed = "value/" + Convert.ToString(command.ExecuteScalar(), System.Globalization.CultureInfo.InvariantCulture);
+                }
+                catch (MySqlConnector.MySqlException error) { observed = $"{stage}/{error.SqlState}/{error.Number}"; }
+                Console.WriteLine($"prepared\t{name}\t{parameterized}\t{observed}");
+            }
+        }
+    }
+}

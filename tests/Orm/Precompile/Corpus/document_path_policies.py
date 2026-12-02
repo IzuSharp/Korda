@@ -1,0 +1,196 @@
+"""Exercise the four original JSON_VALUE and JSON_QUERY policies on literal and runtime paths."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+
+PATHS = {
+    "Runtime": None,
+    "Member": "$.v",
+    "MembersAtIndex": "$.items[0].v",
+    "LaxMembersAtIndex": "lax $.items[0].v",
+    "StrictMembersAtIndex": "strict $.items[0].v",
+    "TypeMethod": "$.items[0].v.type()",
+    "Filter": "$.items[*] ? (@.ok == true).v",
+    "RootIndex": "$[0]",
+    "TerminalSequence": "$.items[*]",
+}
+RECEIVERS = ("Value", "Query", "WrappedQuery")
+POLICIES = ("NullOnEmpty", "ErrorOnEmpty", "NullOnError", "ErrorOnError")
+
+
+def write(app, paths=PATHS):
+    methods, cases = [], []
+    for receiver in RECEIVERS:
+        for policy in POLICIES:
+            for path in paths:
+                literal = PATHS[path]
+                name = receiver + policy + path
+                document = "Sql.Value(doc())"
+                operand = "Sql.Value(path(), SqlTypes.Text)" if literal is None else f"Sql.Literal({json.dumps(literal)}, SqlTypes.Text)"
+                if receiver == "Value":
+                    sql = f"Sql.JsonValue({document}, {operand}).Returning(SqlTypes.NullableText)"
+                    result = "result"
+                else:
+                    wrapper = "WithoutWrapper" if receiver == "Query" else "WithUnconditionalWrapper"
+                    sql = f"Sql.JsonQuery({document}, {operand}).Returning(Sql.GetDataType<JsonText?>()).{wrapper}()"
+                    result = "result?.JsonData()"
+                methods.append(f"    internal static string? {name}(Func<JsonText?> doc, Func<string> path, Func<OrmSession> session)"
+                               f" {{ var result = Sql.Select({sql}.{policy}()).Single(session()); return {result}; }}")
+                cases.append(f"        new({json.dumps(receiver)}, {json.dumps(policy)}, {json.dumps(path)}, {json.dumps(literal or '$.items[0].v')}, "
+                             f"CompiledPathPolicies.{name}, OriginalPathPolicies.{name}),")
+    for original in (False, True):
+        name = "OriginalPathPolicies" if original else "CompiledPathPolicies"
+        preamble = ["#nullable enable", "using Korda.Orm; using Korda.Orm.Execution;"]
+        if original:
+            preamble.append('[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Run the original SQL/JSON expression.")]')
+        (app / (name + ".cs")).write_text("\n".join([*preamble, "internal static class " + name, "{", *methods, "}"]) + "\n")
+    (app / "PathPolicyCases.cs").write_text(
+        "#nullable enable\ninternal static partial class PathPolicyChecks\n{\n    private static readonly PathCase[] Cases = [\n"
+        + "\n".join(cases) + "\n    ];\n}\n")
+    (app / "Program.cs").write_bytes(Path(__file__).with_name("DocumentPathPolicyProgram.cs.txt").read_bytes())
+    (app / "PathPolicyChecks.cs").write_bytes(Path(__file__).with_name("DocumentPathPolicyChecks.cs.txt").read_bytes())
+
+
+def operations(catalog):
+    records = json.loads((catalog / "operations/E13.json").read_bytes())["Signatures"]
+    originals, signatures = {}, set()
+    for row in records:
+        if row["DeclaringType"] not in ("org.jooq.JSONQueryOnStep", "org.jooq.JSONValueOnStep"):
+            continue
+        method, = row["CSharpMethods"]
+        if method["MethodName"] in POLICIES:
+            receiver = "Value" if row["DeclaringType"].endswith("ValueOnStep") else "Query"
+            key = receiver, method["MethodName"]
+            assert key not in originals
+            originals[key] = (row["Id"], row["OperationId"])
+            signatures.add(json.dumps(method, sort_keys=True))
+    assert len(originals) == 8 and len(signatures) == len({op for _, op in originals.values()}) == 4
+    return originals
+
+
+AVAILABLE = ("Member", "MembersAtIndex", "RootIndex", "TerminalSequence")
+JSON_TABLE = "document.json-table-path."
+
+
+def check_manifest(manifest, sources, catalog):
+    data = json.loads(manifest.read_bytes())
+    compiled = {s["source"]["startLine"]: s for s in data["sites"]
+                if s["source"]["logicalPath"] == "CompiledPathPolicies.cs"}
+    profile_ids = {name: "catalog:" + hashlib.sha256((catalog / (name + ".json")).read_bytes()).hexdigest()
+                   for name in ("mysql-8.4", "mariadb-11.8", "postgresql-18")}
+    names = {(receiver + policy + path): (receiver, policy, path)
+             for receiver in RECEIVERS for policy in POLICIES for path in PATHS}
+    identities = operations(Path(__file__).resolve().parents[4] / "src/Orm/Language/Catalog")
+    covered = set()
+    for number, site in compiled.items():
+        line = sources.read_text().splitlines()[number - 1]
+        name = line.split("internal static string? ", 1)[1].split("(", 1)[0]
+        receiver, policy, path = names[name]
+        semantic = "Value" if receiver == "Value" else "Query"
+        assert site["classification"] == "Compiled" and identities[semantic, policy][1] in site["bindingIds"], name
+        assert ("document.json-value" if semantic == "Value" else "document.json-query") in site["bindingIds"], name
+        templates = {t["profileIdentity"] for t in site["templates"]}
+        for profile, provenance in profile_ids.items():
+            candidates = [c for c in site["candidates"] if c["provenance"] == provenance]
+            assert len(candidates) == (1 if profile == "postgresql-18" else 3), (name, profile)
+            reason = None if profile == "postgresql-18" or path in AVAILABLE else (
+                JSON_TABLE + ("path-parameter" if path == "Runtime" else "path-cardinality"))
+            assert all(c["rejectionReason"] == reason and
+                       ((c["profileIdentity"] in templates) == (reason is None)) for c in candidates), (name, profile)
+        covered.add(name)
+    original = [s for s in data["sites"] if s["source"]["logicalPath"] == "OriginalPathPolicies.cs"]
+    assert covered == names.keys() and len(original) == len(covered)
+    assert all(s["classification"] == "RuntimeExplicit" and not s["templates"] for s in original)
+    return len(compiled), sum(len(s["templates"]) for s in compiled.values()), len(original)
+
+
+def outcomes(log, record="policy"):
+    rows, prepared = {}, set()
+    for line in log.read_text().splitlines():
+        fields = line.split("\t")
+        if fields[0] == record:
+            _, receiver, operation, path, index, value = fields
+            key = receiver, operation, path, int(index)
+            assert rows.setdefault(key, value) == value, key
+        elif fields[0] == "prepared":
+            prepared.add(tuple(fields[1:]))
+    assert len(rows) == len(RECEIVERS) * len(POLICIES) * len(PATHS) * 22, log
+    return rows, prepared
+
+
+def equivalent_value(actual, expected):
+    if actual.startswith("json/") and expected.startswith("json/"):
+        return json.loads(actual[5:]) == json.loads(expected[5:])
+    return actual == expected
+
+
+def check_database(pg, log, family):
+    actual, prepared = outcomes(log)
+    errors = {("db/21000/1242", code) for code in ("db/22034", "db/22035", "db/2203F")}
+    if family == "MySql":
+        errors.update({("db/22035/3665", "db/22035"), ("db/2203F/3666", "db/2203F"), ("db/2203F/3666", "db/22034")})
+    elif family == "MariaDb":
+        errors.update({("db/HY000/4176", "db/22035"), ("db/HY000/4178", "db/2203F"), ("db/HY000/4178", "db/22034")})
+    elif family != "PostgreSql":
+        raise ValueError(family)
+    if family == "PostgreSql":
+        assert not prepared
+    else:
+        failure = "prepare/42000/1064"
+        expected_probes = {(name, "False", "value/7") for name in ("table-row", "table-column")}
+        expected_probes.update((name, "True", failure) for name in ("table-row", "table-column"))
+        if family == "MySql":
+            expected_probes.update({("native-value-policies", "False", "value/7"),
+                                    ("native-value-policies", "True", failure)})
+        else:
+            for parameterized in ("True", "False"):
+                expected_probes.update({("native-value", parameterized, "value/7"),
+                                        ("native-query", parameterized, "value/[7]"),
+                                        ("native-value-policies", parameterized, failure)})
+        assert prepared == expected_probes, (family, prepared)
+    counts, differences = Counter(), []
+    assert actual.keys() == pg.keys()
+    for key, result in actual.items():
+        expected, path = pg[key], key[2]
+        if result.startswith("korda/") and family != "PostgreSql" and path not in AVAILABLE:
+            refusal = "path-parameter" if path == "Runtime" else "path-cardinality"
+            assert result == "korda/KORM-DIALECT-001/" + JSON_TABLE + refusal, (key, result)
+            counts[refusal] += 1
+        elif (result, expected) in errors or equivalent_value(result, expected):
+            counts["error" if result.startswith("db/") else "value"] += 1
+        else:
+            differences.append([*key, result, expected])
+    return counts, differences, prepared
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", type=Path, help="Write standalone package-consumer sources into this directory")
+    parser.add_argument("--check-logs", type=Path, help="Directory containing PostgreSql.log, MySql.log and MariaDb.log")
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--sources", type=Path, help="Original CompiledPathPolicies.cs source used by the manifest")
+    parser.add_argument("--profiles", type=Path, help="Installed catalog/profiles directory")
+    args = parser.parse_args()
+    if args.write:
+        args.write.mkdir(parents=True, exist_ok=True)
+        write(args.write)
+    if args.manifest:
+        if not args.sources or not args.profiles:
+            parser.error("--manifest requires --sources and --profiles")
+        print("Compiled / templates / Off", check_manifest(args.manifest, args.sources, args.profiles))
+    if args.check_logs:
+        pg, _ = outcomes(args.check_logs / "PostgreSql.log", "reference")
+        differences = []
+        for family in ("PostgreSql", "MySql", "MariaDb"):
+            counts, different, prepared = check_database(pg, args.check_logs / (family + ".log"), family)
+            print(family, dict(counts), "different", len(different), "prepared", sorted(prepared))
+            for diff in different:
+                print(family, json.dumps(diff))
+            differences.extend(different)
+        if differences:
+            raise SystemExit("SQL/JSON results differ from the direct PostgreSQL reference.")
+    if not (args.write or args.check_logs or args.manifest):
+        parser.error("choose --write, --manifest or --check-logs")
