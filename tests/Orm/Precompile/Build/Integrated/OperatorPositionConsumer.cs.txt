@@ -1,0 +1,36 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class OperatorPositionConsumer
+{
+    internal static void Verify(OrmSession session)
+    {
+        foreach (bool compiled in new[] { false, true })
+        {
+            int count = compiled ? CompiledOperatorQueries.EmptyModel(session) : OrdinaryOperatorQueries.EmptyModel(session);
+            string unary = compiled ? CompiledOperatorQueries.UnaryArgument(session) : OrdinaryOperatorQueries.UnaryArgument(session);
+            double? power = compiled ? CompiledOperatorQueries.Power(session) : OrdinaryOperatorQueries.Power(session);
+            string delimiter = compiled ? CompiledOperatorQueries.SplitArgument(session) : OrdinaryOperatorQueries.SplitArgument(session);
+            int bucket = compiled ? CompiledOperatorQueries.BucketArgument(session) : OrdinaryOperatorQueries.BucketArgument(session);
+            int seed = compiled ? CompiledOperatorQueries.SampleArgument(session) : OrdinaryOperatorQueries.SampleArgument(session);
+            string path = compiled ? CompiledOperatorQueries.QueryPath(session) : OrdinaryOperatorQueries.QueryPath(session);
+            int outcome = compiled ? CompiledOperatorQueries.ValuePolicy(session) : OrdinaryOperatorQueries.ValuePolicy(session);
+            int mask = compiled ? CompiledOperatorQueries.Commutative(session) : OrdinaryOperatorQueries.Commutative(session);
+            bool? swapped = compiled ? CompiledOperatorQueries.Swapped(session) : OrdinaryOperatorQueries.Swapped(session);
+            double pi = compiled ? CompiledOperatorQueries.Pi(session) : OrdinaryOperatorQueries.Pi(session);
+            double tau = compiled ? CompiledOperatorQueries.Tau(session) : OrdinaryOperatorQueries.Tau(session);
+            double random = compiled ? CompiledOperatorQueries.RandomValue(session) : OrdinaryOperatorQueries.RandomValue(session);
+            if (Math.Abs(pi - Math.PI) > 0.000001 || Math.Abs(tau - Math.Tau) > 0.000001 || !(random >= 0 && random <= 1))
+                throw new Exception("A zero-argument numeric function returned the wrong value or range.");
+            if (count != 0 || unary != "A" || power != 9 || delimiter != "," || bucket != 2 || seed != 2 ||
+                path != "$.other" || outcome != (int)JsonPathOutcome.Null || mask != 0 || swapped != false)
+                throw new Exception("Operator tuple position, constructor, policy or reconstructed SQL changed.");
+            try
+            {
+                if (compiled) CompiledOperatorQueries.InvalidSwap(session); else OrdinaryOperatorQueries.InvalidSwap(session);
+                throw new Exception("An asymmetric comparison was accepted as commutative.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002" && e.Operation == "Operator.Swap") { }
+        }
+    }
+}

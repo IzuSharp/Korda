@@ -1,0 +1,50 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CompiledOperatorQueries
+{
+    internal static int EmptyModel(OrmSession s) =>
+        Sql.Select(Sql.Literal(Sql.Pi().GetScalarOperator().GetArguments().Length)).First(s);
+
+    internal static string UnaryArgument(OrmSession s) =>
+        Sql.Select(Sql.Lower(Sql.Literal("A")).GetScalarOperator(SqlTypes.Text).GetArg1()).First(s);
+
+    internal static double? Power(OrmSession s) =>
+        Sql.Select(Sql.Power(Sql.Literal(2D), Sql.Literal(3D)).GetScalarOperator(SqlTypes.Float64, SqlTypes.Float64)
+            .GetConstructor()((Sql.Literal(3D), Sql.Literal(2D)))).First(s);
+
+    internal static string SplitArgument(OrmSession s) =>
+        Sql.Select(Sql.SplitPart(Sql.Literal("a,b"), Sql.Literal(","), Sql.Two()).GetScalarOperator(SqlTypes.Text, SqlTypes.Text, SqlTypes.Int32)
+            .GetArg2()).First(s);
+
+    internal static int BucketArgument(OrmSession s) =>
+        Sql.Select(Sql.WidthBucket(Sql.Literal(2D), Sql.Literal(0D), Sql.Literal(9D), Sql.Two())
+            .GetScalarOperator(SqlTypes.Float64, SqlTypes.Float64, SqlTypes.Float64, SqlTypes.Int32).GetArg4()).First(s);
+
+    internal static int SampleArgument(OrmSession s) =>
+        Sql.Select(Table.Define(Sql.Name("sampling_source")).TableSample(Sql.Literal(25L)).Repeatable(Sql.Two())
+            .GetSampleOperator(SqlTypes.Int64, SqlTypes.Int32).GetArg5()!).First(s);
+
+    internal static string QueryPath(OrmSession s) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonObject(Sql.One().As("x")), Sql.Literal("$.x"))
+            .GetJsonQueryOperator(Sql.GetDataType<JsonText?>(), Sql.GetDataType<JsonText>(), SqlTypes.Text)
+            .WithArg3(Sql.Literal("$.other")).GetJsonQueryPath().AsField(SqlTypes.Text)).First(s);
+
+    internal static int ValuePolicy(OrmSession s) =>
+        Sql.Select(Sql.Literal((int)Sql.JsonValue(Sql.JsonObject(Sql.One().As("x")), Sql.Literal("$.x"))
+            .Returning(SqlTypes.Int32).DefaultOnEmpty(Sql.One())
+            .GetJsonValueOperator(Sql.GetDataType<JsonText?>(), Sql.GetDataType<JsonText>(), SqlTypes.Text)
+            .WithArg5(JsonPathOutcome.Null).GetJsonOnError())).First(s);
+
+    internal static int Commutative(OrmSession s) =>
+        Sql.Select(Sql.BitAnd(Sql.One(), Sql.Two()).Converse()).First(s);
+
+    internal static bool? Swapped(OrmSession s) => Sql.Select(Sql.Field(Sql.One().Eq(Sql.Two()).Swap())).First(s);
+
+    internal static double Pi(OrmSession s) => Sql.Select(Sql.Pi()).First(s);
+    internal static double Tau(OrmSession s) => Sql.Select(Sql.Tau()).First(s);
+    internal static double RandomValue(OrmSession s) => Sql.Select(Sql.Rand()).First(s);
+
+    [SqlPrecompile(SqlPrecompilePolicy.Auto)]
+    internal static bool? InvalidSwap(OrmSession s) => Sql.Select(Sql.Field(Sql.One().Gt(Sql.Two()).Swap())).First(s);
+}

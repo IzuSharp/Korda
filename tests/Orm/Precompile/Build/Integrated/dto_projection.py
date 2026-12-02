@@ -6,6 +6,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
+import operator_positions
+
 
 SQLITE_DOCUMENT_TABLES = {
     "CapturedJsonTable", "CapturedBinaryTable", "CapturedXmlTable",
@@ -42,6 +44,7 @@ def verify(root, config, version, env, run):
     (app / "CompiledMembershipQueries.cs").write_text(membership)
     (app / "OrdinaryMembershipQueries.cs").write_text(membership.replace("internal static class CompiledMembershipQueries",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary membership control.")]\ninternal static class OrdinaryMembershipQueries'))
+    operator_positions.prepare(app)
     project = app / "App.csproj"
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType>
@@ -59,6 +62,7 @@ def verify_published(app, env):
     store = obj / "KordaOrm"
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
+    operator_positions.verify_manifest(app, manifest, 1)
     source = (app / "CompiledRows.cs").read_text().splitlines()
     fallbacks = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "CompiledRows.cs"
                  and s["classification"] == "RuntimeProfileUnknown"]
@@ -67,7 +71,7 @@ def verify_published(app, env):
                for s in fallbacks}
     assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
-    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] != "CompiledOperatorQueries.cs"]
     membership = [s for s in sites if s["source"]["logicalPath"] == "CompiledMembershipQueries.cs"]
     assert len(membership) == 6 and all(len(s["templates"]) == 1 for s in membership)
     assert sum("atom.a05.and.upper" in s["bindingIds"] for s in membership) == 1
