@@ -99,6 +99,17 @@ internal static partial class NameInspectionLiteral
                 TypeArguments: [var underlyingType] }, Operand: var value } && SymbolEqualityComparer.Default.Equals(value.Type, underlyingType))
             literal = value;
         if (literal.ConstantValue is not { HasValue: true } constant) throw new UnprovenOperand();
+        if (binding.DocumentationId == "M:Korda.Orm.Sql.Literal``1(``0,Korda.Orm.SqlType{``0})" && args.Length == 2)
+        {
+            var descriptor = ClosedDescriptor(args[1], matcher, bindings);
+            try
+            {
+                var typed = StructuralSqlOperand.ClosedTypedLiteral(descriptor, constant.Value, call);
+                bindings.Add(binding);
+                return typed;
+            }
+            catch (StructuralSqlOperand.Unproved) { throw new UnprovenOperand(); }
+        }
         var carrier = call.TargetMethod.ReturnType is INamedTypeSymbol { TypeArguments: [var fieldType] } ? fieldType : null;
         var nullable = carrier is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var underlying] }
             ? underlying.SpecialType : SpecialType.None;

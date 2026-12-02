@@ -46,6 +46,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/select_degrees.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/insert_degrees.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/merge_degrees.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/merge_predicates.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_comparisons.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_ranges.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_subqueries.py", row_fields], check=True)

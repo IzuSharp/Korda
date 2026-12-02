@@ -15,9 +15,8 @@ internal static partial class NameInspectionLiteral
         object result;
         if (method.ContainingType.Name == nameof(WithClause))
         {
-            // The application's local prefix remains in the source and owns its CTE definitions.
-            if (call.Instance is not ILocalReferenceOperation prefixSource ||
-                RetainedLocal(prefixSource, matcher, bindings) is not WithClause prefix ||
+            if (call.Instance is not { } receiver ||
+                Declaration(receiver, matcher, bindings) is not WithClause prefix ||
                 Declaration(args[0], matcher, bindings) is not Table target) throw new UnprovenOperand();
             switch (method.Name)
             {
