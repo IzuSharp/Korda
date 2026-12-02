@@ -33,7 +33,7 @@ internal static partial class ExplicitScalarEmitter
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
 
-        string row = binding.Window is not null && binding.Query.Type is INamedTypeSymbol { TypeArguments: [var resultCarrier] }
+        string row = !setting && binding.Query.Type is INamedTypeSymbol { TypeArguments: [var resultCarrier] }
             ? binding.ValueType.SourceKeyword(resultCarrier) : binding.ValueType.Keyword;
         string templateType = setting ? Orm + "RenderedMutationTemplate" : $"{Orm}RenderedTemplate<{row}>";
         string planType = setting ? Exec + "CompiledCommand<Args>" : $"{Exec}CompiledQuery<Args,{row}>";
