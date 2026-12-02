@@ -78,6 +78,7 @@ void Check(bool value, string reason)
     if (!value) throw new InvalidOperationException(reason);
 }
 var suite = args.SingleOrDefault() ?? "all";
+if (suite is "all" or "retained-values") RetainedValuesCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
 if (suite is "all" or "semantics" or "catalog-extensions") ExtensionProtocolCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "dto-projections") DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

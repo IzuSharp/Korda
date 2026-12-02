@@ -243,6 +243,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
             return descriptor;
         }
+        if (input is ILocalReferenceOperation retainedLocal && TryReadValuesLocal(retainedLocal, out var retainedValues)) return retainedValues;
         if (ReadProjectedColumns && input is ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "Field" } } column)
         {
             var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
