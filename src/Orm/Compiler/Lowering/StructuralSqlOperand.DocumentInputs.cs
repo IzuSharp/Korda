@@ -12,7 +12,7 @@ internal sealed partial class StructuralSqlOperand
         result = null;
         if (input is not IInvocationOperation call || !ReferenceEquals(call, CapturedCall)) return false;
         var method = call.TargetMethod;
-        var binding = matcher.Match(method).Binding;
+        var binding = StructuralQueryCompiler.InputBinding(call, matcher);
         if (binding?.ResultRuleId is not ("document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor")) return false;
         if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{method.ContainingType.MetadataName}.{method.Name}")
             throw new Unproved(call, "ORMPC004", "The JSON operation requires its registered overload.");
