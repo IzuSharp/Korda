@@ -18,10 +18,11 @@ def column_list(kind, owner, names, container=""):
         items = [f'{owner}.Column("{name}", SqlTypes.Int32)' for name in names]
         csharp = "IField"
     arguments = ", ".join(items)
-    if container:
-        arguments = f"new {csharp}[] {{ {arguments} }}"
-        if container == "collection":
-            arguments = f"(System.Collections.Generic.IEnumerable<{csharp}>){arguments}"
+    if container == "collection":
+        arguments = f"(System.Collections.Generic.IEnumerable<{csharp}>)new {csharp}[] {{ {arguments} }}"
+    elif container == "array" and kind == "Field":
+        # An IField[] argument also converts to the higher-priority IEnumerable<IField> overload.
+        arguments = ", ".join(f"(IField){item}" for item in items)
     return arguments
 
 
@@ -47,7 +48,11 @@ def key_case(row, width, variable):
         constraint = f"{key}.References({table}{suffix})"
     else:
         type_arguments = f"<{qualifiers}>" if kind == "Field" and not variable else ""
-        key = f"{owner}.ForeignKey{type_arguments}({column_list(kind, 'child', source, container)})"
+        arguments = column_list(kind, "child", source, container)
+        if row["CSharpMethods"][0]["DeclaringType"] == "Korda.Orm.DdlOperations":
+            key = f"DdlOperations.ForeignKey{type_arguments}({owner}, {arguments})"
+        else:
+            key = f"{owner}.ForeignKey{type_arguments}({arguments})"
         constraint = f'{key}.References("fk_parent", {column_list("String", "parent", target)})'
     columns = ", ".join(f'Sql.Column(Sql.Name("{c}"), SqlTypes.Int32)' for c in source)
     declaration = f'Sql.CreateTable("fk_child").Columns(new[] {{ {columns} }}).Constraint({constraint}).ToCommand().Execute(session)'
@@ -79,11 +84,11 @@ def write(directory):
             continue
         width = 3 if degree == "N" else int(degree)
         group = "ForeignKeys" + degree
-        method = "Key" + row["Id"].rsplit(".", 1)[1]
+        method = "Key" + row["DeclaringType"].split(".")[-1] + "_" + row["Id"].rsplit(".", 1)[1]
         expression, implicit = key_case(row, width, degree == "N")
         groups.setdefault(group, []).append(f"    internal static int {method}(OrmSession session) {expression}")
         controls.setdefault(group, []).append(
-            f"        check({width}, {str(implicit).lower()}, {group}.{method}, Ordinary{group}.{method});")
+            f'        check("{row["Id"]}", {width}, {str(implicit).lower()}, {group}.{method}, Ordinary{group}.{method});')
         (binding,) = row["CSharpMethods"]
         rows.append(dict(group=group, method=method, source=row["Id"], symbol=documentation_id(binding)))
     directory.mkdir(parents=True, exist_ok=True)
@@ -91,7 +96,7 @@ def write(directory):
         header = "using Korda.Orm;\nusing Korda.Orm.Execution;\n"
         body = "{\n" + "\n".join(methods) + "\n}\n"
         checks = ("internal static class " + group + "Controls\n{\n"
-                  + "    internal static void Run(System.Action<int, bool, System.Func<OrmSession, int>, System.Func<OrmSession, int>> check)\n    {\n"
+                  + "    internal static void Run(System.Action<string, int, bool, System.Func<OrmSession, int>, System.Func<OrmSession, int>> check)\n    {\n"
                   + "\n".join(controls[group]) + "\n    }\n}\n")
         policy = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare the original foreign key and its enforced column order.")]\n'
         (directory / (group + ".cs")).write_text(header + "internal static class " + group + "\n" + body

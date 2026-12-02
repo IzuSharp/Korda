@@ -36,13 +36,15 @@ internal static class ForeignKeyDegreeCases
             foreach (var row in group)
             {
                 var declaration = declarations[row.Method];
-                bool bound = declaration.DescendantNodes().OfType<InvocationExpressionSyntax>()
+                var candidates = declaration.DescendantNodes().OfType<InvocationExpressionSyntax>()
                     .Select(call => model.GetSymbolInfo(call).Symbol).OfType<IMethodSymbol>()
                     .Select(method => (method.ReducedFrom ?? method).OriginalDefinition)
-                    .Any(method => method.GetDocumentationCommentId() == row.Symbol && catalog.Matches(method, symbols[row.Symbol]));
+                    .ToArray();
+                bool bound = candidates.Any(method => method.GetDocumentationCommentId() == row.Symbol && catalog.Matches(method, symbols[row.Symbol]));
                 var site = sites.Single(s => declaration.Span.Contains(s.Site.SourceSpan));
                 if (!bound || site.Plan is null || site.Plan.Variants.Single().Templates.Count == 0)
-                    throw new InvalidDataException($"{row.Source} requires {row.Symbol} and a compiled command: {site.Diagnostic}");
+                    throw new InvalidDataException($"{row.Source} requires {row.Symbol} and a compiled command: {site.Diagnostic}; " +
+                        string.Join(", ", candidates.Where(m => m.Name is "ForeignKey" or "References").Select(m => m.GetDocumentationCommentId())));
             }
         }
     }

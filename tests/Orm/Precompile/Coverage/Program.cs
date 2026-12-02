@@ -54,6 +54,11 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
     new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
+if (args is [_, _, "foreign-keys", var foreignKeyCases])
+{
+    ForeignKeyDegreeCases.Verify(foreignKeyCases, compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 PublicInventory.Verify(compilation, directory);
 if (args.Length == 5)
 {
