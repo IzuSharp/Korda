@@ -347,7 +347,10 @@
         "Q09-CURSOR-PREFIX",
         "Q09-SORT-MODEL",
         "Q09-RANK-PREFERENCE",
-        "Q09-ORDINAL"
+        "Q09-ORDINAL",
+        "tests/Orm/Precompile/Corpus/sort_key_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -388,7 +391,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -429,7 +435,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -470,7 +479,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -511,7 +523,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -552,7 +567,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -593,7 +611,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -950,7 +971,10 @@
         "Q09-CURSOR-PREFIX",
         "Q09-SORT-MODEL",
         "Q09-RANK-PREFERENCE",
-        "Q09-ORDINAL"
+        "Q09-ORDINAL",
+        "tests/Orm/Precompile/Corpus/sort_key_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -1068,7 +1092,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -1186,7 +1213,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -1503,7 +1533,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -1767,7 +1800,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -4252,7 +4288,10 @@
         }
       ],
       "Fixtures": [
-        "Fetch/Program.cs"
+        "Fetch/Program.cs",
+        "tests/Orm/Precompile/Corpus/order_metadata_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/seek_writers.py#verify"
       ]
     },
     {
@@ -10970,7 +11009,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.desc.065731ba6b6a5f327ae6075d",
@@ -11003,7 +11042,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.nullsFirst.5617d4ea4d94db45f9221a7d",
@@ -11029,7 +11068,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.nullsLast.ad20cfea558f45b85af096d6",
@@ -11055,7 +11094,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.sort.3988295be3a421c7e90ee7aa",
@@ -11155,7 +11194,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.sort.704ae61868074dfb9b181fae",
@@ -11188,7 +11227,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.sortAsc.771db0604e61be6dec36b489",
@@ -11221,7 +11260,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.sortAsc.f839807931974a8dbce01722",
@@ -11254,7 +11293,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.sortDefault.478001a536e9cb3ad7d71ab9",
@@ -11280,7 +11319,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.sortDesc.11666b31755b78da18cf8b61",
@@ -11313,7 +11352,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.sortDesc.cefd5c6d3001ec24e12c3eb7",
@@ -11346,7 +11385,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.$limit.3d3c8e079fba7b5964bb610e",
@@ -11405,7 +11444,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.$limitPercent.59321624ace9a8239b4bb4f5",
@@ -11464,7 +11503,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.$limitWithTies.01c008e9a7798a38a1e0a400",
@@ -11490,7 +11529,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.$limitWithTies.af9dd1f1cc4baad14942874c",
@@ -11549,7 +11588,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.$offset.f9827df62f2e24629d304a3f",
@@ -11608,7 +11647,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlSortOperand>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.$orderBy.e565b455fe6abc9cd7585ec8",
@@ -25116,7 +25155,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SortField.$field.37df79a8dbc763158e66abab",
@@ -25142,7 +25181,7 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SortField.$nullOrdering.a33e2a57644d11d173dce3f6",
@@ -25175,7 +25214,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SortField.$nullOrdering.ad88f4c26cd477195c74ceec",
@@ -25201,7 +25240,7 @@
           "ReturnType": "Korda.Orm.NullOrder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SortField.$sortOrder.11b8fbe85dbf522a5cc5fda3",
@@ -25234,7 +25273,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SortField.$sortOrder.de128fa6be0a8aec2ef3feca",
@@ -25260,7 +25299,7 @@
           "ReturnType": "Korda.Orm.SortDirection"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SortField.getName.662a9140393600dd525d60c1",
@@ -25286,7 +25325,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SortField.getOrder.650d78e66887a6797658cb9a",
@@ -25312,7 +25351,8 @@
           "ReturnType": "Korda.Orm.SortDirection"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SortFieldImpl returns the same declared SortOrder as org.jooq.SortField.$sortOrder.de128fa6be0a8aec2ef3feca."
     },
     {
       "Id": "org.jooq.SortField.nullsFirst.5617d4ea4d94db45f9221a7d",
@@ -25338,7 +25378,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SortField.nullsLast.ad20cfea558f45b85af096d6",
@@ -25364,7 +25404,7 @@
           "ReturnType": "Korda.Orm.SortField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SortOrder.toKeyword.07dfdad567a2a5836d73bf1e",
@@ -25390,7 +25430,7 @@
           "ReturnType": "Korda.Orm.SqlKeyword"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Structural SQL order direction."
     },
     {
@@ -25417,7 +25457,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Structural SQL order direction."
     }
   ],
