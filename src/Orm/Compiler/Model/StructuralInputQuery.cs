@@ -44,6 +44,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
     internal SubqueryRecordLower? RecordLower { get; init; }
     internal string? ClosedComparisonType { get; init; }
     internal int RelationCount { get; init; }
+    internal int RelationsBeforeRoutineValue { get; init; }
     internal ImmutableArray<ILocalReferenceOperation> SurroundingTables { get; init; } = [];
     internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;
     internal static bool IsRaw(ArgumentRole role) => role is ArgumentRole.RuntimeValue or ArgumentRole.RuntimeValueList;

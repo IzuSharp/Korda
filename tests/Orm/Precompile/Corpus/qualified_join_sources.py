@@ -64,6 +64,20 @@ def declaration(row, method, family):
     return f'{{ var left = Table.Define(Sql.Name("left_rows")); return {expression}.ToList(session); }}', threshold
 
 
+def write_group(directory, group, cases):
+    imports = "using System.Collections.Generic;\nusing Korda.Orm;\nusing Korda.Orm.Execution;\n"
+    body = "\n{\n" + "\n".join(f"    internal static List<int> {name}(OrmSession session, int gate) {expr}"
+                              for name, expr, _, _ in cases) + "\n}\n"
+    off = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare join multiplicity on the physical tables.")]\n'
+    run = "\n".join(f'        check("{name}", "{kind}", "{threshold}", {group}.{name}, Ordinary{group}.{name});'
+                    for name, _, threshold, kind in cases)
+    controls = (f"internal static class {group}Controls\n{{\n"
+                "    internal static void Run(System.Action<string, string, string, System.Func<OrmSession, int, List<int>>, "
+                "System.Func<OrmSession, int, List<int>>> check)\n    {\n" + run + "\n    }\n}\n")
+    (directory / (group + ".cs")).write_text(imports + "internal static class " + group + body +
+        off + "internal static class Ordinary" + group + body + controls)
+
+
 def write(directory, family):
     root = Path(__file__).resolve().parents[4]
     catalog = json.loads((root / "src/Orm/Language/Catalog/operations/Q02.json").read_bytes())
@@ -86,17 +100,7 @@ def write(directory, family):
     assert len(rows) == len({row["source"] for row in rows}) == 168
     directory.mkdir(parents=True, exist_ok=True)
     for group, cases in groups.items():
-        imports = "using System.Collections.Generic;\nusing Korda.Orm;\nusing Korda.Orm.Execution;\n"
-        body = "\n{\n" + "\n".join(f"    internal static List<int> {name}(OrmSession session, int gate) {expr}"
-                                  for name, expr, _, _ in cases) + "\n}\n"
-        off = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare join multiplicity on the physical tables.")]\n'
-        run = "\n".join(f'        check("{name}", "{kind}", "{threshold}", {group}.{name}, Ordinary{group}.{name});'
-                        for name, _, threshold, kind in cases)
-        controls = (f"internal static class {group}Controls\n{{\n"
-                    "    internal static void Run(System.Action<string, string, string, System.Func<OrmSession, int, List<int>>, "
-                    "System.Func<OrmSession, int, List<int>>> check)\n    {\n" + run + "\n    }\n}\n")
-        (directory / (group + ".cs")).write_text(imports + "internal static class " + group + body +
-            off + "internal static class Ordinary" + group + body + controls)
+        write_group(directory, group, cases)
     (directory / "qualified-joins.json").write_text(json.dumps(rows, indent=2) + "\n")
 
 

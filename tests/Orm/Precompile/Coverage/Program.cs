@@ -67,6 +67,16 @@ if (args is [_, _, "insert-degrees", var insertDegrees])
     DegreeSourceCases.Verify(insertDegrees, "insert-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "join-keys", var keys])
+{
+    DegreeSourceCases.Verify(keys, "join-keys.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "join-predicates", var predicates])
+{
+    DegreeSourceCases.Verify(predicates, "join-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "qualified-joins", var joins])
 {
     DegreeSourceCases.Verify(joins, "qualified-joins.json", compilation.RemoveAllSyntaxTrees(), catalog);

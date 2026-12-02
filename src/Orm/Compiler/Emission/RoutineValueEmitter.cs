@@ -70,10 +70,25 @@ internal static class RoutineValueEmitter
             fields.Add($"internal {Orm}Query<{row}> Replay() => replay(this);");
         else
         {
-            // The input proof observed every capture before the first query-local relation allocation.
-            fields.Add($"private readonly {Orm}Execution.CompiledRelationCapture ids;");
-            assignments.Add($"ids = new({input.RelationCount});");
-            fields.Add($"internal {Orm}Query<{row}> Replay() => ids.Replay(this, replay);");
+            const string captureType = Orm + "Execution.CompiledRelationCapture";
+            int before = input.RelationsBeforeRoutineValue, after = input.RelationCount - before;
+            fields.Add($"private readonly {captureType} ids;");
+            if (before == 0)
+                assignments.Add($"ids = new({after});");
+            else
+            {
+                parameters.Add($"{captureType} prefix");
+                arguments.Add((int.MinValue, $"prefix: new {captureType}({before})"));
+                assignments.Add("ids = prefix;");
+            }
+            if (before > 0 && after > 0)
+            {
+                fields.Add($"private readonly {captureType} following;");
+                assignments.Add($"following = new({after});");
+                fields.Add($"internal {Orm}Query<{row}> Replay() => ids.ReplayWithFollowing(following, this, replay);");
+            }
+            else
+                fields.Add($"internal {Orm}Query<{row}> Replay() => ids.Replay(this, replay);");
         }
         assignments.Add("this.replay = replay;");
         string helpers = "internal readonly struct Args {\n" + string.Join("\n", fields) + "\ninternal Args(" +

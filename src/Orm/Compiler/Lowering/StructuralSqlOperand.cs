@@ -65,7 +65,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             input.Syntax.SyntaxTree == capturedRoutineValue.Call.Syntax.SyntaxTree && SymbolEqualityComparer.Default.Equals(valueCall.TargetMethod, capturedRoutineValue.Call.TargetMethod))
         {
             (readRoutineValues ??= []).Add(input.Syntax.Span);
-            AllocatedBeforeRoutineValue |= RoutineRelationScope is { Used: > 0 };
+            RelationsBeforeRoutineValue = RoutineRelationScope?.Used ?? 0;
             recipes.Add("Korda.Orm.Compilation.CompiledSqlValues.FromCaptured");
             return capturedRoutineValue.Field;
         }

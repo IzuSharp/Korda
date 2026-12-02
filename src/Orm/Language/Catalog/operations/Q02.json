@@ -141,7 +141,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -1004,7 +1007,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3248,7 +3254,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3371,7 +3380,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_key_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3593,7 +3605,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_key_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4052,7 +4067,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_key_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -6300,7 +6318,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -6594,7 +6615,10 @@
       "Fixtures": [
         "JOIN-KEY",
         "JOIN-AMBIGUOUS",
-        "JOIN-KEY-DEGREE"
+        "JOIN-KEY-DEGREE",
+        "tests/Orm/Precompile/Corpus/join_key_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -6893,7 +6917,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -7105,7 +7132,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_key_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -9106,7 +9136,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -9403,7 +9436,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -10348,7 +10384,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_key_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -10558,7 +10597,10 @@
         }
       ],
       "Fixtures": [
-        "JOIN-USING"
+        "JOIN-USING",
+        "tests/Orm/Precompile/Corpus/join_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -12029,7 +12071,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.crossApply.503bf37fcaf7b5b7b589edd9",
@@ -12062,7 +12104,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.crossApply.5f5970012453b1e514f8f4d5",
@@ -12123,7 +12165,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.crossApply.891f37116026e2dfa16ff67e",
@@ -12184,7 +12226,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.crossApply.b93a9423ec7d9abd347fba3d",
@@ -12245,7 +12287,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.crossApply.e6570b9a578f4ae3bc5ae693",
@@ -12278,7 +12320,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.crossJoin.075035e39d651236ed87c55a",
@@ -12703,7 +12745,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl.fullJoin preserves the same pinned path and join kind as org.jooq.SelectJoinStep.fullOuterJoin.26d6a4ae17497799dbe76db2."
     },
     {
       "Id": "org.jooq.SelectJoinStep.fullJoin.8c523671077a70023dbe5b74",
@@ -13036,7 +13079,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.fullOuterJoin.2f85295d68cdc3ffc96b164a",
@@ -13379,7 +13422,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.innerJoin.3f9d014e5e6ecde0dbb12db0",
@@ -13662,7 +13705,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl.join preserves the same pinned path and join kind as org.jooq.SelectJoinStep.innerJoin.2ab4f5fbb6fdf4b426409783."
     },
     {
       "Id": "org.jooq.SelectJoinStep.join.50d3f02febc99d3e73f56b66",
@@ -14052,7 +14096,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.leftAntiJoin.dd688af544e38b1cbe15f016",
@@ -14085,7 +14129,7 @@
           "ReturnType": "Korda.Orm.JoinOnStep`1<Korda.Orm.Query`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.leftJoin.014df3422734a96e53593722",
@@ -14118,7 +14162,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl.leftJoin preserves the same pinned path and join kind as org.jooq.SelectJoinStep.leftOuterJoin.2e288fc06e6b6c4b78e3a2d4."
     },
     {
       "Id": "org.jooq.SelectJoinStep.leftJoin.78da0fa79f3ae8abbd98dc23",
@@ -14547,7 +14592,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.leftOuterJoin.4113a834b37fd6899da08a35",
@@ -14782,7 +14827,7 @@
           "ReturnType": "Korda.Orm.JoinOnStep`1<Korda.Orm.Query`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.leftSemiJoin.deed4ae6e153e50733c34fc8",
@@ -14815,7 +14860,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.naturalFullOuterJoin.65ede94d77cb8a3ca3ca5234",
@@ -16053,7 +16098,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.outerApply.a905b7b79a93c9965d891050",
@@ -16086,7 +16131,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.outerApply.c42cea0b6867cc5fd2a90826",
@@ -16147,7 +16192,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.outerApply.cd17f5560323844e3118bbdc",
@@ -16180,7 +16225,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.outerApply.e0c5261c2e9f0989401539a3",
@@ -16241,7 +16286,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.outerApply.e3859267c40ef6d7871d8e28",
@@ -16302,7 +16347,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.rightJoin.4888d4dafa4c7dc0fcbf39a0",
@@ -16575,7 +16620,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl.rightJoin preserves the same pinned path and join kind as org.jooq.SelectJoinStep.rightOuterJoin.606e23a9a1f046245d8c318a."
     },
     {
       "Id": "org.jooq.SelectJoinStep.rightJoin.ab7863b64379fcf6c7afba2d",
@@ -16764,7 +16810,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.rightOuterJoin.8ec8eb8587628ef57dce9024",
@@ -17234,7 +17280,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.straightJoin.dba0428d4b47cde3962f035e",
@@ -17328,7 +17374,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.and.3be0f806f4ec1b2d54a297f1",
@@ -17375,7 +17421,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.and.b56d04192e3ed0cb9f9c2b35",
@@ -17422,7 +17468,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.and.c9287b87a5055615a9dd7dbe",
@@ -17469,7 +17515,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.and.d72193cb2befdf9126696655",
@@ -17525,7 +17571,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.and.deaae0416e3bee867cdbacb8",
@@ -17558,7 +17604,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.andExists.e6fe6ea431da7cbac3bdb523",
@@ -17614,7 +17660,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.andNot.0de4b879b94a021508c0f610",
@@ -17647,7 +17693,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.andNot.4475747f75b1e6cb6f9fae91",
@@ -17703,7 +17749,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.andNotExists.a80ce47fccf5523e4ca16b26",
@@ -17759,7 +17805,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.or.0770827a4feb5c290778952c",
@@ -17815,7 +17861,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.or.1a8a0957dd0de0505a450072",
@@ -17862,7 +17908,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.or.9ffbb7deab4fad15449ece5b",
@@ -17895,7 +17941,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.or.a734b39497304ae6bbba383d",
@@ -17942,7 +17988,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.or.b657921e67d34c57a0f8fcaa",
@@ -17989,7 +18035,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.or.bec617e7d9568d2295b8ff5e",
@@ -18022,7 +18068,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.orExists.035e668e3940ed7e3ee5aa62",
@@ -18078,7 +18124,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.orNot.a1286b7f1715cabb5da5d169",
@@ -18111,7 +18157,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.orNot.e68212a13b23304aef3bd14b",
@@ -18167,7 +18213,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnConditionStep.orNotExists.2e158ef51bd3e5db9e5a7749",
@@ -18223,7 +18269,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.on.0c5a581c69936b8c9ad1bfb0",
@@ -18263,7 +18309,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.on.1d9f18e0253d943fcd90ea6c",
@@ -18305,7 +18351,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.on.76a3d5edf4cd9017c2eacfb1",
@@ -18331,7 +18377,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.on.8687d664bf9b97b41f172666",
@@ -18357,7 +18403,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.on.8c181cecb3fe52c91edf9ea0",
@@ -18383,7 +18429,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.on.b2dd8c1cc346d2d72a5f53ea",
@@ -18423,7 +18469,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.on.d7484f5d594f4946a96313ec",
@@ -18463,7 +18509,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.onKey.831b5821e0857fb3295507dc",
@@ -18489,7 +18535,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.onKey.f8f58d174bc6dbd2d6042b13",
@@ -18515,7 +18561,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.onKey.ffca336a3d920752f37b1987",
@@ -18541,7 +18587,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.using.067cd216d8000b590cfdfe10",
@@ -18567,7 +18613,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectOnStep.using.18769e8a645147abf18a113a",
@@ -18593,7 +18639,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoin.56ee4d03403a3b3d0c93c89d",
@@ -18640,7 +18686,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoin.79642350a3fc44b905f4e775",
@@ -18680,7 +18726,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoin.89455ecce3e671a5dc54e6f3",
@@ -18720,7 +18766,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoin.ca22a723c49b96b26799ba18",
@@ -18774,7 +18820,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoin.caee1e46826c653afad43669",
@@ -18821,7 +18867,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoin.e7a029968a377eb0af26f75f",
@@ -18875,7 +18921,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoinOnKey.01bd6b94f74eb15eb72de21b",
@@ -18922,7 +18968,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoinOnKey.3651844d893e5d966fd0dc8e",
@@ -18976,7 +19022,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoinOnKey.90aeefb04bb3282ba6f91830",
@@ -19030,7 +19076,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoinOnKey.a26493e8eed4da637d5843d8",
@@ -19077,7 +19123,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoinOnKey.b71d2ad45fc8f34e3e73f9e4",
@@ -19131,7 +19177,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoinOnKey.ca188ef5cd75f4260edee5e1",
@@ -19178,7 +19224,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoinUsing.2bd97de10f2853133e3fa15e",
@@ -19218,7 +19264,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoinUsing.83dc084548e910a43d114687",
@@ -19272,7 +19318,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addJoinUsing.abb10e6767df5b9e9e71b247",
@@ -19319,7 +19365,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.crossApply.1c70a5246e928a89621184d4",
@@ -19352,7 +19398,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.crossApply.7091d53f3df5bfaa949831c9",
@@ -19413,7 +19459,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.crossApply.9d731719583c7a2878bf8762",
@@ -19446,7 +19492,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.crossApply.abb193f020c9560c977517b9",
@@ -19507,7 +19553,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.crossApply.cd0826485fffab184e16fd83",
@@ -19568,7 +19614,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.crossApply.f0eb496fb75683b888c47b9e",
@@ -19615,7 +19661,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.crossJoin.159342569de7e887a343919a",
@@ -20010,7 +20056,8 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable.fullJoin preserves the same pinned path and join kind as org.jooq.Table.fullOuterJoin.e773d30fbe3a3238007345ef."
     },
     {
       "Id": "org.jooq.Table.fullJoin.106be4ac0c2337513e72abb1",
@@ -20641,7 +20688,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.ignoreIndexForJoin.fe8c45cba89279de83b279a8",
@@ -20768,7 +20815,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.innerJoin.62b435f7ae3b65d934f53fb9",
@@ -21304,7 +21351,8 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable.join preserves the same pinned path and join kind as org.jooq.Table.innerJoin.60f009c0c17d8d8ab6e4c9e7."
     },
     {
       "Id": "org.jooq.Table.join.6f232929b5f83c882b8a82db",
@@ -21488,7 +21536,7 @@
           "ReturnType": "Korda.Orm.JoinOnStep`1<Korda.Orm.JoinedTable>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.leftAntiJoin.9937c7dab61005eabcdb55d8",
@@ -21521,7 +21569,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.leftJoin.0294451399fdf5c194850cfb",
@@ -21712,7 +21760,8 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable.leftJoin preserves the same pinned path and join kind as org.jooq.Table.leftOuterJoin.44f0aa3b18696331696fc31d."
     },
     {
       "Id": "org.jooq.Table.leftJoin.a20ec47317f33bc42368f054",
@@ -21936,7 +21985,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.leftOuterJoin.4c0b31a9ecd001034b2bb517",
@@ -22218,7 +22267,7 @@
           "ReturnType": "Korda.Orm.JoinOnStep`1<Korda.Orm.JoinedTable>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.leftSemiJoin.a45a22dd10b970b7272dfbd7",
@@ -22251,7 +22300,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.naturalFullOuterJoin.4054d7c2c270c9244c69bdc9",
@@ -23468,7 +23517,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.outerApply.15bc72cc01459bab978d5df2",
@@ -23501,7 +23550,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.outerApply.3946ffd8ba60c07f1a02ff17",
@@ -23562,7 +23611,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.outerApply.414ae9fefb545d90400be6b1",
@@ -23623,7 +23672,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.outerApply.473fb3f8582389389f6b6f19",
@@ -23684,7 +23733,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.outerApply.596644997e8a81436ecb489f",
@@ -23731,7 +23780,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.rightJoin.0ac1bc16af49510e67b2f328",
@@ -23956,7 +24005,8 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable.rightJoin preserves the same pinned path and join kind as org.jooq.Table.rightOuterJoin.4ea91c51dfd474fe7a9d5bd5."
     },
     {
       "Id": "org.jooq.Table.rightJoin.dc33b9dca1df78988ae3eeeb",
@@ -24207,7 +24257,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.rightOuterJoin.67ab2180506867810afb01b7",
@@ -24536,7 +24586,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.straightJoin.917bf34f38239db5ebdb1492",
@@ -24804,7 +24854,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.and.50a263774897f16fe859672f",
@@ -24851,7 +24901,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.and.6b46ca2f360765a896607710",
@@ -24884,7 +24934,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.and.701ca8a614f7afca7627bb80",
@@ -24917,7 +24967,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.and.ade3219671ffd0c9cce8342e",
@@ -24973,7 +25023,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.and.e51367933dfd6e8b7edb616e",
@@ -25020,7 +25070,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.andExists.a70f1e20a36315562ffe1caa",
@@ -25076,7 +25126,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.andNot.f232e0ff797261b324e8b80b",
@@ -25109,7 +25159,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.andNot.fe9feffd1fdb1663eeba8806",
@@ -25165,7 +25215,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.andNotExists.c63d5ac5197cf4f685e2feb2",
@@ -25221,7 +25271,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.or.131148b6bb16b4ec690b3261",
@@ -25268,7 +25318,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.or.6b01172e0c057d6ff20ef2f1",
@@ -25301,7 +25351,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.or.811c79221de5ba2cb5910105",
@@ -25357,7 +25407,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.or.93af98970d312c524b1ece50",
@@ -25404,7 +25454,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.or.f1d7922266d58b5bcd266a8e",
@@ -25437,7 +25487,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.or.fdb223bf5125f1f86cdd3350",
@@ -25484,7 +25534,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.orExists.5f25856971b2b923581aa388",
@@ -25540,7 +25590,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.orNot.40ee880987a7fe6760823da9",
@@ -25596,7 +25646,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.orNot.6b066f90b642ddd60d690375",
@@ -25629,7 +25679,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.orNotExists.c7253b1bcd4c53588aac2b74",
@@ -25685,7 +25735,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.on.05f044aa0b860ca5550c05f5",
@@ -25711,7 +25761,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.on.3e83151fd49192db055dcc89",
@@ -25753,7 +25803,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.on.6c031826c76fae5b572a38b9",
@@ -25793,7 +25843,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.on.8f5d411f08406df534e434cb",
@@ -25819,7 +25869,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.on.9819473abfc03f81deb57959",
@@ -25859,7 +25909,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.on.ca5c90b6a593cf9579260079",
@@ -25899,7 +25949,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.on.f21f8ea4ab6afd83ac21dacf",
@@ -25925,7 +25975,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.onKey.92f4394ae2a5d89f07b75bfd",
@@ -25951,7 +26001,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.onKey.cefab4214a08dcb33f6f5f90",
@@ -25977,7 +26027,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.onKey.fd9b7df6d7834e3d6c1b3e4e",
@@ -26003,7 +26053,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.using.671b4a44b5bfe7bdfc8bb867",
@@ -26029,7 +26079,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnStep.using.ef61b246933c20104ca43ee0",
@@ -26055,7 +26105,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.FullJoin.$partitionBy1.2e352da63a06f36ec91f8cfb",

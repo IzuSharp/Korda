@@ -65,8 +65,7 @@ internal static class RoutineValueInputs
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
                 return null;
             }
-            if (reader.IncludesArrayLambda || ids.Used != 0 && (reader.AllocatedBeforeRoutineValue ||
-                ordered.Length != 1 || !StructuralQueryCompiler.WithinJoinTemplate(ordered[0], matcher)) ||
+            if (reader.IncludesArrayLambda || ids.Used != 0 && (ordered.Length != 1 || !StructuralQueryCompiler.WithinJoinTemplate(ordered[0], matcher)) ||
                 !ReferenceEquals(body.StatementCaptures, ParameterValues.Empty))
             {
                 problem = new(root, "ORMPC004", "The routine capture path requires a scalar query without inline relation allocation or other captures.");
@@ -83,6 +82,7 @@ internal static class RoutineValueInputs
                 {
                     RoutineValues = ordered,
                     RelationCount = ids.Used,
+                    RelationsBeforeRoutineValue = reader.RelationsBeforeRoutineValue,
                     ReceiverOperations = reader.ReceiverOperations.ToImmutable(),
                     SurroundingTables = [.. reader.TableReads],
                     DtoResultType = multiset?.Mapping.ResultTypeName ?? mapping?.TypeName,
