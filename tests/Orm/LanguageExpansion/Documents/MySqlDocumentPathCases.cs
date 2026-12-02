@@ -74,10 +74,40 @@ internal static class MySqlDocumentPathCases
                 .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).ErrorOnError());
             Emit("padded-index", Sql.JsonQuery(input, Sql.Literal("$.n[ 0 ][\t1 ]", SqlTypes.Text)).NullOnEmpty());
             Emit("large-index", Sql.JsonQuery(input, Sql.Literal("$.n[last-2147483647]", SqlTypes.Text)).NullOnEmpty());
-            foreach (var invalidIndex in new[] { "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[last to 3]", "$[#-1]", "$[-1]", "$[0,1]" })
+            foreach (var invalidIndex in new[] { "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483648]", "$[0 to]", "$[#-1]", "$[-1]", "$[0,,1]", "$[0,1].a" })
                 Reject(Sql.JsonQuery(input, Sql.Literal(invalidIndex, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
             foreach (var invalidPath in new[] { "$.\"bad\\q\"", "$.\"\\ud800\"", "$.\"a\\\"b\"[*].nested" })
                 Reject(Sql.JsonQuery(input, Sql.Literal(invalidPath, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
+            foreach (string route in new[] { "json-query.root-subscripts.bound-or-literal.nullable-text", "json-value.root-subscripts.bound-or-literal.nullable-text",
+                "json-path.root-subscripts.bound-or-literal.nullable-json" })
+            {
+                var roles = route.StartsWith("json-path.", StringComparison.Ordinal)
+                    ? new[] { "json-value", "json-query", "returning", "null-on-empty", "null-on-error", "error-on-empty", "error-on-error" }
+                    : new[] { route.StartsWith("json-value.", StringComparison.Ordinal) ? "json-value" : "json-query", "returning", "default-on-empty", "default-on-error" };
+                foreach (string role in roles)
+                    if (caps.Require("document." + role, route).State != SqlCapabilityState.Emulated)
+                        throw new InvalidOperationException("Missing SQL/JSON range capability " + route);
+            }
+            foreach (var (label, target) in new[] {
+                ("first", "$[0 to 2]"), ("tail", "$[1 to last]"), ("last-two", "$[last-1 to last]"),
+                ("clipped", "$[last-7 to 2]"), ("before", "$[0 to last-7]"), ("descending", "$[1 to 0]"),
+                ("last-first", "$[last to 0]"), ("repeat", "$[0,0,1]"), ("mixed", "$[2,0 to 1,last-1]"),
+                ("empty-middle", "$[0,2 to 1,0]"), ("negative", "$[-1 to 1]"), ("negative-first", "$[-2,0,1]") })
+            {
+                var rangePath = Sql.Literal(target);
+                var missing = Sql.Literal("missing", SqlTypes.NullableText);
+                var invalid = Sql.Literal("invalid", SqlTypes.NullableText);
+                var rangeValue = Sql.JsonValue(input, rangePath).Returning(SqlTypes.NullableText);
+                var rangeQuery = Sql.JsonQuery(input, rangePath).Returning(SqlTypes.NullableText);
+                Emit("range-value-" + label, rangeValue.DefaultOnEmpty(missing).DefaultOnError(invalid));
+                Emit("range-query-" + label, rangeQuery.WithConditionalWrapper().DefaultOnEmpty(missing).DefaultOnError(invalid));
+                var jsonValue = Sql.JsonValue(input, rangePath).Returning(Sql.NullableJsonType);
+                var jsonQuery = Sql.JsonQuery(input, rangePath).Returning(Sql.NullableJsonType);
+                Emit("range-json-value-" + label, jsonValue.NullOnEmpty().NullOnError());
+                Emit("range-json-query-" + label, jsonQuery.WithConditionalWrapper().NullOnEmpty().NullOnError());
+                Emit("range-json-value-error-" + label, jsonValue.ErrorOnEmpty().ErrorOnError());
+                Emit("range-json-query-error-" + label, jsonQuery.WithoutWrapper().ErrorOnEmpty().ErrorOnError());
+            }
             Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
             Emit("nested", Sql.JsonArray(Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty())));
             var sub = Sql.Select(query.WithoutWrapper().As("payload"));

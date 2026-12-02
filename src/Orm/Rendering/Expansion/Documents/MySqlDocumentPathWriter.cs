@@ -35,6 +35,12 @@ internal static class MySqlDocumentPathWriter
             throw Guard("returning", "The path requires a registered nullable JSON or SQL text result.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
+        if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
+            document is LiteralNode or ParameterNode && MySqlJsonSubscriptWriter.RootRanges(path.Value) is { } ranges)
+        {
+            MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, ranges);
+            return;
+        }
         bool sequence = path.Value.EndsWith("[*]", StringComparison.Ordinal);
         if (SingleTargetJsonPath.Normalize(sequence ? path.Value[..^3] : path.Value, writer.Profile.Family) is not { } normalized)
             throw Guard("path-cardinality", "An array wildcard, range or unverified path may select a sequence.");

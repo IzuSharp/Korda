@@ -45,6 +45,8 @@ def verify(client, family, directory, env=None):
         executed += 1
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
 
+    verify_root_subscripts(execute)
+
     for case in ("query", "conditional", "wrapped", "serialized", "serialized-wrapped"):
         for document in (None, {}, {"n": None}, {"n": True}, {"n": "é"}, {"n": [1, 2]}, {"n": {"nested": 5}}):
             result = execute(case, document)
@@ -323,6 +325,49 @@ def verify(client, family, directory, env=None):
     print(f"{prefix} verified {executed} prepared SQL/JSON outcome, wrapper, type and error cases.")
 
 
+def verify_root_subscripts(execute):
+    # Orders from the matching PostgreSQL 18 SQL/JSON paths. Each entry gives selected
+    # positions for a four-element input and the number of repetitions of a scalar.
+    paths = {"first": ([0, 1, 2], 1), "tail": ([1, 2, 3], 0), "last-two": ([2, 3], 1),
+             "clipped": ([0, 1, 2], 1), "before": ([], 0), "descending": ([], 0),
+             "last-first": ([], 1), "repeat": ([0, 0, 1], 2), "mixed": ([2, 0, 1, 2], 1),
+             "empty-middle": ([0, 0], 2), "negative": ([0, 1], 1), "negative-first": ([0, 1], 1)}
+    array = [None, True, {"k": "v"}, [7]]
+    for name, (indices, copies) in paths.items():
+        for document, matches in (([], []), (array, [array[i] for i in indices]), (3, [3] * copies),
+                                  ({"k": 4}, [{"k": 4}] * copies), ("null", [None] * copies)):
+            for operation in ("value", "query"):
+                result = execute(f"range-{operation}-{name}", document, raw=document == "null")
+                assert result.returncode == 0, (name, document, result.stderr)
+                actual = result.stdout.rstrip("\n")
+                if not matches:
+                    assert actual == "missing", (name, operation, document, actual)
+                elif operation == "query":
+                    expected = matches if len(matches) > 1 else matches[0]
+                    assert json.loads(actual) == expected, (name, document, actual, expected)
+                elif len(matches) != 1 or isinstance(matches[0], (list, dict)):
+                    assert actual == "invalid", (name, document, actual)
+                elif matches[0] is None:
+                    assert actual == "NULL", (name, document, actual)
+                else:
+                    assert actual == json.dumps(matches[0]), (name, document, actual)
+            for role in ("value", "query"):
+                result = execute(f"range-json-{role}-{name}", document, raw=document == "null")
+                assert result.returncode == 0, (name, role, document, result.stderr)
+                text = result.stdout.rstrip("\n")
+                if not matches or role == "value" and (len(matches) != 1 or matches[0] is None or isinstance(matches[0], (dict, list))):
+                    assert text == "NULL", (name, role, document, text)
+                else:
+                    expected = matches[0] if len(matches) == 1 else matches
+                    assert json.loads(text) == expected, (name, role, document, text, expected)
+                strict = execute(f"range-json-{role}-error-{name}", document, raw=document == "null")
+                if len(matches) != 1 or role == "value" and isinstance(matches[0], (dict, list)):
+                    assert strict.returncode and "1242" in strict.stderr, (name, role, document, strict.stderr)
+                else:
+                    assert strict.returncode == 0 and strict.stdout == result.stdout, (name, role, document, strict.stderr)
+        assert execute("range-query-" + name, None).stdout.strip() == "NULL", name
+
+
 def verify_packet(client, family, directory, env=None):
     """Replay the prepared source at the actual 4096-byte server limit."""
     prefix = "MySql" if family == "mysql" else "MariaDb"
@@ -386,6 +431,17 @@ def verify_packet(client, family, directory, env=None):
                 assert actual.returncode and ("1242" in actual.stderr or "1301" in actual.stderr), (family, n, document, actual.stderr)
             else:
                 assert actual.returncode == 0 and json.loads(actual.stdout) == [1000] * n, (family, n, document, actual.stderr)
+    for role in ("value", "query"):
+        selected = (directory / (prefix + "-path-range-" + role + "-repeat.sql")).read_text()
+        script = ("SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
+                  "SET @d=JSON_ARRAY(REPEAT('x',2500)); SET @s='" + selected.replace("'", "''") +
+                  "'; PREPARE p FROM @s; EXECUTE p USING @d;")
+        result = run(script)
+        checked += 1
+        if role == "value":
+            assert result.returncode == 0 and result.stdout.strip() == "invalid", (family, role, result.stderr)
+        else:
+            assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (family, role, result.stderr)
     if family == "mariadb":
         # The coefficient fits one packet. Its shortened scientific form must stay bounded too.
         for case in ("integer-default-int64", "single", "double"):

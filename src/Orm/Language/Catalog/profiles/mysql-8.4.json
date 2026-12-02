@@ -13961,6 +13961,20 @@
     },
     {
       "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-query.root-subscripts.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
       "AvailabilityId": "json-query.singular-path.outer-column.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -14010,6 +14024,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.terminal-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-value.root-subscripts.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -14874,6 +14902,20 @@
     },
     {
       "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-query.root-subscripts.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
       "AvailabilityId": "json-query.singular-path.outer-column.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -14909,6 +14951,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.terminal-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-value.root-subscripts.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
@@ -15785,6 +15841,20 @@
     },
     {
       "OperationId": "document.error-on-empty",
+      "AvailabilityId": "json-path.root-subscripts.bound-or-literal.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-empty",
       "AvailabilityId": "json-path.terminal-array.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -16163,6 +16233,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.path.unverified-return-or-sequence",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.error-on-error",
+      "AvailabilityId": "json-path.root-subscripts.bound-or-literal.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -17197,6 +17281,20 @@
     },
     {
       "OperationId": "document.json-query",
+      "AvailabilityId": "json-path.root-subscripts.bound-or-literal.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
       "AvailabilityId": "json-path.terminal-array.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -17258,6 +17356,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-query",
+      "AvailabilityId": "json-query.root-subscripts.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -17385,6 +17497,20 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "json-path.root-subscripts.bound-or-literal.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "json-path.terminal-array.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -17407,6 +17533,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.json-table-path.enclosing-packet",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "json-value.root-subscripts.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -18505,6 +18645,20 @@
     },
     {
       "OperationId": "document.null-on-empty",
+      "AvailabilityId": "json-path.root-subscripts.bound-or-literal.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-empty",
       "AvailabilityId": "json-path.terminal-array.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -18883,6 +19037,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.path.unverified-return-or-sequence",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.null-on-error",
+      "AvailabilityId": "json-path.root-subscripts.bound-or-literal.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -19284,6 +19452,20 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-path.root-subscripts.bound-or-literal.nullable-json",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-path.terminal-array.nullable-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -19345,6 +19527,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "document.json-table-path.path-parameter",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-query.root-subscripts.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
+      "Phase": "Dialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },
@@ -19413,6 +19609,20 @@
         "document.json-table-path.packet-width"
       ],
       "LoweringRuleId": "document.json-table-path.terminal-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-value.root-subscripts.bound-or-literal.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.root-subscripts",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],
