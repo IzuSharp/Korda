@@ -5766,7 +5766,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/tablelike_multisets.py#declarations",
+        "tests/Orm/Precompile/Coverage/TableLikeSourceCases.cs#Verify"
       ]
     },
     {
@@ -308146,7 +308148,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Installed table and query consumers verify the collection contents, duplicates and empty input on all four engines, including direct String, Name and Field member aliases."
     },
     {
       "Id": "org.jooq.TableLike.asMultiset.c0085f40935db8e3d4a5e26a",
@@ -308195,7 +308198,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Installed table and query consumers verify the collection contents, duplicates and empty input on all four engines, including direct String, Name and Field member aliases."
     },
     {
       "Id": "org.jooq.TableLike.asMultiset.ea81a2c8d6677892527f1f8e",
@@ -308244,7 +308248,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Installed table and query consumers verify the collection contents, duplicates and empty input on all four engines, including direct String, Name and Field member aliases."
     },
     {
       "Id": "org.jooq.TableLike.asMultiset.f28c76c5cd1340240761eb84",
@@ -308278,7 +308283,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable.asMultiset() forwards the table directly to org.jooq.impl.DSL.multiset.70371073db0b5716d9d75eb7. Both the retained table and query forms preserve the resulting collection."
     },
     {
       "Id": "org.jooq.impl.DSL.multiset.70371073db0b5716d9d75eb7",
@@ -308334,7 +308340,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Installed table and query consumers verify the collection contents, duplicates and empty input on all four engines, including direct String, Name and Field member aliases."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.1f006361aca6cee6b122c3e8",
