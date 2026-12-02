@@ -35,6 +35,7 @@ internal static class ReaderCodec
         var carrier = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
         var type = member.ConversionId switch
         {
+            "mysql.expression.uint64" => SqlTypes.UInt64.Descriptor,
             "cast.int16.checked" => SqlTypes.Int16.Descriptor,
             "cast.int32.checked" => SqlTypes.Int32.Descriptor,
             "mysql.window-rank.int64" when family == DatabaseFamily.MySql => SqlTypes.Int64.Descriptor,

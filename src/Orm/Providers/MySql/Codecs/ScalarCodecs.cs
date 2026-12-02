@@ -59,6 +59,10 @@ internal static class ScalarCodecs
         Register(new ScalarCodec<string>("text", MySqlDbType.Text, Text, (r,i) => r.GetString(i), v => v, v => (string)v), "text");
         Register(new ScalarCodec<byte[]>("binary", MySqlDbType.Blob, Binary, (r,i) => r.GetFieldValue<byte[]>(i).ToArray(),
             v => v, v => ((byte[])v).ToArray()), "binary");
+        // Untyped protocol integers use the smallest available signed or unsigned width for a
+        // projected UInt64 parameter/literal. Keep the default BIGINT UNSIGNED column codec exact.
+        Add("uint64", MySqlDbType.UInt64, IntegerCodecs.Read<ulong>, accepts: IntegerCodecs.IntegralWire,
+            readOnly: "mysql.expression.uint64");
         static bool SignedCast(MySqlDbColumn column) => column.ProviderType is MySqlDbType.Int32 or MySqlDbType.Int64;
         Add("int16", MySqlDbType.Int64, (r,i) => checked((short)r.GetInt64(i)), accepts: c => c.ProviderType == MySqlDbType.Int16 || SignedCast(c), readOnly: "cast.int16.checked");
         Add("int32", MySqlDbType.Int64, (r,i) => checked((int)r.GetInt64(i)),

@@ -118,7 +118,15 @@ internal static class ScalarTests
         if (await derived.SingleAsync(session) != 1)
             throw new InvalidOperationException("An aliased derived literal lost its result reader.");
 
+        var unsigned = Sql.Select(Sql.Literal((ulong?)17));
+        if (await unsigned.SingleAsync(session) != 17UL ||
+            await Sql.Select(Sql.Value(ulong.MaxValue)).SingleAsync(session) != ulong.MaxValue ||
+            await Sql.Select(Sql.Literal((ulong?)null)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A projected UInt64 lost its width or SQL nullability.");
+
         var table = Table.Define(new(["physical_column"]));
+        if (SqlRenderer.Render(Sql.Select(table.Column("number", SqlTypes.UInt64)).From(table), profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("A physical BIGINT UNSIGNED column acquired an expression conversion.");
         var ordinary = Sql.Select(table.Column("number", SqlTypes.Int32)).From(table);
         if (SqlRenderer.Render(ordinary, profile).Result.Columns[0].ConversionId is not null)
             throw new InvalidOperationException("An ordinary Int32 column acquired a literal conversion.");

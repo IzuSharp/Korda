@@ -34,7 +34,7 @@ internal static class MySqlResultConversions
                 continue;
             }
             if (
-                typeId is not ("int16" or "int32" or "float32" or "uuid" or "timestamptz") &&
+                typeId is not ("int16" or "int32" or "uint64" or "float32" or "uuid" or "timestamptz") &&
                 !(family == DatabaseFamily.MariaDb && typeId == "int64")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
@@ -45,6 +45,7 @@ internal static class MySqlResultConversions
                 ConversionId = typeId switch
                 {
                     "int64" => "mariadb.signed.int64",
+                    "uint64" => "mysql.expression.uint64",
                     "uuid" => "values.uuid.canonical",
                     "timestamptz" => "clock.utc-datetime",
                     "float32" => "values.float32.exact",
@@ -66,7 +67,8 @@ internal static class MySqlResultConversions
             {
                 // Direct result parameters and literals may use a wider signed protocol type.
                 case ParameterNode { Type.Id.Value: var parameterType }
-                    when typeId == parameterType && typeId is "int16" or "int32" or "int64":
+                    when typeId == parameterType && typeId is "int16" or "int32" or "int64" or "uint64":
+                case LiteralNode { Type.Id.Value: "uint64", Value: TypedLiteral.UnsignedValue or TypedLiteral.NullValue } when typeId == "uint64":
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode { Function: FunctionId.Extract } when typeId == "int16":
