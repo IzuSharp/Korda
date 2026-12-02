@@ -18,8 +18,7 @@ internal static class DegreeSourceCases
         bool? Distinct, string? SelectedOperation, bool NoSupportedProfile, int MaterializedRecordProducers,
         string? Scenario, bool RenderAndBind, string? ExpectedDiagnostic, bool ReversedOperands);
 
-    internal static void VerifyDeclaredValues(string directory, CSharpCompilation basis, MethodBindingCatalog catalog,
-        ImmutableArray<ProfileCandidate> selectedProfiles = default)
+    internal static void VerifyDeclaredValues(string directory, CSharpCompilation basis, MethodBindingCatalog catalog)
     {
         var pair = new SqlFunctionSignature<int>(Sql.Name("korda_fixture_pair"), SqlTypes.Int32, "fixture.pair",
             RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor, SqlTypes.Int32.Descriptor);
@@ -43,15 +42,13 @@ internal static class DegreeSourceCases
     }
 
     internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog,
-        Func<SqlProfile, SqlProfile>? configure = null)
+        Func<SqlProfile, SqlProfile>? configure = null, ImmutableArray<ProfileCandidate> selectedProfiles = default)
     {
         var cases = JsonSerializer.Deserialize<Case[]>(File.ReadAllBytes(Path.Combine(directory, manifest)),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
         var symbols = catalog.Bindings.ToDictionary(binding => binding.DocumentationId);
-        var profiles = (selectedProfiles.IsDefault ? MathProfileCases.Profiles(false) : selectedProfiles).Select(p => p with { Opportunistic = true, Profile = configure?.Invoke(p.Profile) ?? p.Profile }).ToImmutableArray();
-    }
-
-        var profiles = MathProfileCases.Profiles(false).Select(p => p with { Opportunistic = true, Profile = configure?.Invoke(p.Profile) ?? p.Profile }).ToImmutableArray();
+        var availableProfiles = selectedProfiles.IsDefault ? MathProfileCases.Profiles(false) : selectedProfiles;
+        var profiles = availableProfiles.Select(p => p with { Opportunistic = true, Profile = configure?.Invoke(p.Profile) ?? p.Profile }).ToImmutableArray();
         var failures = new List<string>();
         foreach (var group in cases.GroupBy(row => row.Group))
         {

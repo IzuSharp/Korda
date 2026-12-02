@@ -159,7 +159,7 @@ if (args is [_, _, "order-metadata", var orderMetadata])
 }
 if (args is [_, _, "vendor-binary-sources", var binarySources])
 {
-    DegreeSourceCases.Verify(binarySources, "vendor-binary-sources.json", compilation.RemoveAllSyntaxTrees(), catalog, VendorProfileCases.Profiles());
+    DegreeSourceCases.Verify(binarySources, "vendor-binary-sources.json", compilation.RemoveAllSyntaxTrees(), catalog, selectedProfiles: VendorProfileCases.Profiles());
     return;
 }
 if (args is [_, _, "numeric-scalars", var numericScalars])
@@ -474,7 +474,7 @@ DegreeSourceCases.Verify(args[3], "page-declarations.json", compilation.RemoveAl
 DegreeSourceCases.Verify(args[3], "compound-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "order-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
 MathProfileCases.WriteConfiguration(Path.Combine(args[3], "vendor-profiles.json"), VendorProfileCases.Profiles(), "have_compress");
-DegreeSourceCases.Verify(args[3], "vendor-binary-sources.json", compilation.RemoveAllSyntaxTrees(), catalog, VendorProfileCases.Profiles());
+DegreeSourceCases.Verify(args[3], "vendor-binary-sources.json", compilation.RemoveAllSyntaxTrees(), catalog, selectedProfiles: VendorProfileCases.Profiles());
 DegreeSourceCases.Verify(args[3], "numeric-scalar-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "numeric-field-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "sort-keys.json", compilation.RemoveAllSyntaxTrees(), catalog);
