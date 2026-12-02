@@ -17,7 +17,8 @@ public sealed class SqliteCatalogReader : ISchemaCatalogReader
         ArgumentNullException.ThrowIfNull(options);
         if (connection is not SqliteConnection { State: ConnectionState.Open } sqlite) throw OrmSession.Incompatible();
         cancellationToken.ThrowIfCancellationRequested();
-        var profile = ServerProfile.Verify(sqlite, null, false, cancellationToken);
+        var mathSetting = options.Profile.Settings.GetValueOrDefault(SqlProfile.SqliteMathFunctions);
+        var profile = ServerProfile.Verify(sqlite, null, false, mathSetting, cancellationToken);
         if (!profile.Equals(options.Profile)) throw OrmSession.Incompatible();
         var queries = new CatalogQueries(sqlite, cancellationToken);
         var versions = Versions(queries);

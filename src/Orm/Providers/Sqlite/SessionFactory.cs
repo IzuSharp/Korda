@@ -8,8 +8,12 @@ namespace Korda.Orm.Sqlite;
 public static class SqliteSession
 {
     /// <summary>Opens and owns a connection, disabling SQLite double-quoted string literals.</summary>
-    public static async Task<OrmSession> OpenAsync(string connectionString, CommandOptions? options = null,
-        CancellationToken cancellationToken = default)
+    public static Task<OrmSession> OpenAsync(string connectionString, CommandOptions? options = null,
+        CancellationToken cancellationToken = default) => OpenAsync(connectionString, options, cancellationToken, false);
+
+    /// <summary>Opens a verified session and optionally requires SQLite's ENABLE_MATH_FUNCTIONS build option.</summary>
+    public static async Task<OrmSession> OpenAsync(string connectionString, CommandOptions? options,
+        CancellationToken cancellationToken, bool enableMathFunctions)
     {
         ArgumentNullException.ThrowIfNull(connectionString);
         cancellationToken.ThrowIfCancellationRequested();
@@ -17,7 +21,7 @@ public static class SqliteSession
         try
         {
             await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
-            var profile = ServerProfile.Verify(connection, null, true, cancellationToken);
+            var profile = ServerProfile.Verify(connection, null, true, enableMathFunctions ? "1" : null, cancellationToken);
             return OrmSession.Own(connection, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs), options);
         }
         catch (Exception error)
@@ -30,12 +34,17 @@ public static class SqliteSession
 
     /// <summary>Borrows an open connection with DQS disabled and an optional active transaction.</summary>
     public static Task<OrmSession> BorrowAsync(SqliteConnection connection, SqliteTransaction? transaction = null,
-        CommandOptions? options = null, CancellationToken cancellationToken = default)
+        CommandOptions? options = null, CancellationToken cancellationToken = default) =>
+        BorrowAsync(connection, transaction, options, cancellationToken, false);
+
+    /// <summary>Borrows a verified connection and optionally requires SQLite's ENABLE_MATH_FUNCTIONS build option.</summary>
+    public static Task<OrmSession> BorrowAsync(SqliteConnection connection, SqliteTransaction? transaction,
+        CommandOptions? options, CancellationToken cancellationToken, bool enableMathFunctions)
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (connection?.State != ConnectionState.Open || transaction is not null && transaction.Connection != connection)
             throw OrmSession.Incompatible();
-        var profile = ServerProfile.Verify(connection, transaction, false, cancellationToken);
+        var profile = ServerProfile.Verify(connection, transaction, false, enableMathFunctions ? "1" : null, cancellationToken);
         return Task.FromResult(OrmSession.Borrow(connection, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs),
             transaction, options));
     }
