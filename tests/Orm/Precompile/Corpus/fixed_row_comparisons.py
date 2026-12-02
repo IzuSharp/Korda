@@ -26,12 +26,22 @@ TRUTH = {
 
 
 def cases():
-    for source in json.loads(FAMILY.read_bytes())["Signatures"]:
+    declarations = json.loads(FAMILY.read_bytes())["Signatures"]
+    by_signature = {(row["DeclaringType"], row["Signature"]): row for row in declarations}
+    for source in declarations:
         owner = re.fullmatch(r"org\.jooq\.Row(\d+)", source["DeclaringType"])
         if not owner or source["OperationId"] != "row.compare":
             continue
         degree = int(owner[1])
         name, arguments = re.fullmatch(r"Condition (\w+)\((.*)\)", source["Signature"]).groups()
+        if name in ALIASES:
+            canonical = source["Signature"].replace("Condition " + name + "(", "Condition " + ALIASES[name] + "(", 1)
+            target = by_signature[source["DeclaringType"], canonical]
+            if (source["Disposition"] != "alias" or target["Disposition"] != "accepted"
+                    or source["CSharpMethods"] != target["CSharpMethods"] or target["Id"] not in source["DispositionReason"]):
+                raise ValueError(f"Wrong upstream comparison alias {source['Id']}")
+        elif source["Disposition"] != "accepted":
+            raise ValueError(f"Missing primary comparison disposition for {source['Id']}")
         arguments = arguments.removeprefix("Comparator comparator, ")
         shape = next((k for k, start in (("Row", "Row"), ("Record", "Record"), ("Raw", "T1 "), ("Fields", "Field<"))
                       if arguments.startswith(start)), None)
