@@ -112,6 +112,7 @@ internal static class ExplicitListCases
     private static void VerifyNestedLists(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         const string source = """
+            #nullable enable
             using Korda.Orm; using Korda.Orm.Execution;
             class NestedMembership {
                 public bool? Nested(SqlProfile p, ParameterValues v, OrmSession s) {
@@ -163,7 +164,9 @@ internal static class ExplicitListCases
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var diagnostic)) throw new InvalidDataException(diagnostic);
             edits.Add(edit);
         }
-        RewriteVerifier.Apply(compilation, edits);
+        var rewritten = RewriteVerifier.Apply(compilation, edits);
+        var nullable = rewritten.GetDiagnostics().Where(d => d.Id == "CS8604").ToArray();
+        if (nullable.Length != 0) throw new InvalidDataException(string.Join("\n", nullable.AsEnumerable()));
     }
 
     private static void VerifyRecords(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)

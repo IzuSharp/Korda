@@ -50,7 +50,7 @@ internal static class ExplicitListEmitter
         var renderCases = new StringBuilder();
         var bindCases = new StringBuilder();
         var elements = plan.ExplicitInputs.Where(i => i.SourceKind == ExplicitInputKind.ListElement).ToArray();
-        string handles = string.Join(", ", originals.Select((r, i) => $"{Carrier(r.Local.Type)} Value{i}"));
+        string handles = string.Join(", ", originals.Select((r, i) => $"{Carrier(r.Local.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated))} Value{i}"));
         int n = 0;
         foreach (var candidate in plan.ProfileCandidates.OrderBy(p => p.Name, StringComparer.Ordinal))
         {
