@@ -22,7 +22,7 @@ internal static class SqliteJsonPathWriter
             || pathNode.Type != SqlTypes.Text.Descriptor)
             throw Reject("path", "A literal SQL/JSON path is required.");
         if (SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps)
-            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards and type(), size(), abs(), floor() and ceiling() item methods.");
+            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence and item-type filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
@@ -47,8 +47,8 @@ internal static class SqliteJsonPathWriter
         writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN 0 " +
             "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN 1 ELSE (SELECT ");
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
-        bool numeric = SqliteJsonNumericStep.Includes(steps);
-        writer.Write(strict || numeric ? "CASE WHEN failed THEN 1 " : "CASE ");
+        var methods = SqliteJsonItemMethods.For(steps);
+        writer.Write(strict || methods.NeedsErrors ? "CASE WHEN failed THEN 1 " : "CASE ");
         writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : "WHEN many IS NOT NULL THEN 1 ELSE ");
         if (query && !typedScalar)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
@@ -73,7 +73,7 @@ internal static class SqliteJsonPathWriter
         // OFFSET prevents flattening: the document and extracted item each evaluate once.
         // The derived-table aliases aren't in scope inside their input SELECTs.
         writer.Write(" END FROM (");
-        SqliteJsonSequenceWriter.Write(steps, pathNode, strict, numeric, wrapsMany, writer);
+        SqliteJsonSequenceWriter.Write(steps, pathNode, strict, methods, wrapsMany, writer);
         writer.Write(")) END FROM (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS d LIMIT 1 OFFSET 0)), coalesce(");
@@ -112,7 +112,7 @@ internal static class SqliteJsonPathWriter
 
     // JSON numbers use their original decimal lexeme. SQLite's conversion through REAL
     // would lose scale, precision and the distinction between 1e0 and 1.0e0.
-    private const string BooleanValue = $$"""
+    private static readonly string BooleanValue = $$"""
         CASE WHEN j IS NULL THEN NULL ELSE CASE json_type(j)
           WHEN 'null' THEN 0 WHEN 'true' THEN '1' WHEN 'false' THEN '0'
           WHEN 'object' THEN 1 WHEN 'array' THEN 1
@@ -128,7 +128,7 @@ internal static class SqliteJsonPathWriter
 
     // The underlying UUID reader consumes canonical D format. A valid input may use
     // braces and an optional hyphen after each complete four-hex-digit group.
-    private const string UuidValue = $$"""
+    private static readonly string UuidValue = $$"""
         CASE WHEN j IS NULL THEN NULL WHEN json_type(j) = 'null' THEN 0 WHEN json_type(j) NOT IN ('integer','real','text') THEN 1
         ELSE (WITH RECURSIVE
           {{SqliteJsonIntegerWriter.DecimalParts}},
@@ -175,7 +175,8 @@ internal static class SqliteJsonPathWriter
         LiteralNode or ParameterNode or ColumnNode or TruthNode => true,
         AliasNode or NullabilityNode or CastNode or CaseNode or CompareNode or NullTestNode or
             NotNode or JunctionNode or ArithmeticNode or BetweenNode => QueryExpressions.Children(node).All(Scalar),
-        FunctionNode { Function: FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length } call =>
+        FunctionNode { Function: FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length or
+            FunctionId.Trim or FunctionId.Replace or FunctionId.CharLength } call =>
             call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
         JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>

@@ -77,6 +77,12 @@ internal static class SqliteJsonPathCases
                 Emit("query-" + label + "-containers", result.WithJsonOnEmpty(JsonPathOutcome.EmptyArray).WithJsonOnError(JsonPathOutcome.EmptyObject), doc);
             }
         }
+        var emptyWord = Tick("tick_empty", emptyText);
+        var errorWord = Tick("tick_error", errorText);
+        Emit("word-fallbacks", text.DefaultOnEmpty(Sql.TrimNullable(emptyWord))
+            .DefaultOnError(Sql.ReplaceNullable(errorWord, Sql.Literal((string?)"x", SqlTypes.NullableText))), doc, emptyText, errorText);
+        Emit("length-fallbacks", Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32)
+            .DefaultOnEmpty(Sql.CharLengthNullable(emptyWord)).DefaultOnError(Sql.CharLengthNullable(errorWord)), doc, emptyText, errorText);
         var pick = Sql.Value(Sql.Param("pick", SqlTypes.Int32));
         var first = Tick("tick_first", emptyText);
         var next = Tick("tick_next", errorText);
@@ -161,7 +167,16 @@ internal static class SqliteJsonPathCases
             ("object-members", "$.*"), ("strict-object-members", "strict $.*"),
             ("names-in-arrays", "$.n[*].*"), ("strict-names-in-arrays", "strict $.n[*].*"),
             ("absolute", "$.AbS()"), ("floor", "$.floor()"), ("ceiling", "strict $.ceiling()"),
-            ("numeric-members", "$.n.*.floor()"), ("numeric-failure", "$[*].ceiling().type()") })
+            ("numeric-members", "$.n.*.floor()"), ("numeric-failure", "$[*].ceiling().type()"),
+            ("to-string-lax", "$.string()"), ("to-string", "strict $.string()"), ("to-boolean", "strict $.boolean()"),
+            ("to-int", "strict $.integer()"), ("to-bigint", "strict $.bigint()"),
+            ("array-int", "$.integer()"), ("mixed-methods", "$[*].floor().string()"),
+            ("has-a", "$ ? (exists (@.a))"), ("missing-a", "$ ? (!(exists (@.a)))"),
+            ("strict-has-a", "strict $ ? (exists (@.a))"), ("strict-missing-a", "strict $ ? (!exists (@.a))"),
+            ("filtered-value", "$[*] ? (exists (@.\"a.b\")).\"a.b\""),
+            ("numeric-filter", "$ ? (@.type() == \"number\")"), ("filter-chain", "$ ? (@.type() <> \"number\") ? (((exists (@.a))))"),
+            ("filter-int", "$ ? (exists (@.a)).a.integer()"),
+            ("strict-array-filter", "strict $ ? (@.type() == \"array\")") })
         {
             var source = Sql.Literal(expression, SqlTypes.Text);
             Emit("strict-" + label, Sql.JsonQuery(input, source).WithUnconditionalWrapper().Returning(type)
@@ -172,10 +187,12 @@ internal static class SqliteJsonPathCases
         }
         Emit("absolute-number-spelling", Sql.JsonValue(input, Sql.Literal("$.abs()", SqlTypes.Text))
             .Returning(SqlTypes.NullableText), doc);
-        foreach (var invalid in new[] { "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
+        foreach (var invalid in new[] { "$ ? (exists(@.1))", "$ ? (@.type() == \"a\\u0000b\")", "$ ? (exists(@.a)", "$ ? (@.type() = 0)", "$.integer(3)", "$.boolean(1)", "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "returning");
         foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })
             Reject(Sql.JsonValue(input, Sql.Literal(invalid, SqlTypes.Text)).Returning(type), "path");

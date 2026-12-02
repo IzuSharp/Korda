@@ -6,11 +6,16 @@ internal static class SqliteJsonSequenceWriter
 {
     internal readonly record struct Step(char Kind, string Path, IReadOnlyList<SqlJsonSubscripts.Range>? Ranges = null);
 
+    private static readonly (string Name, char Op)[] ItemMethods = [
+        ("type()", 't'), ("size()", 's'), ("abs()", 'a'), ("floor()", 'f'), ("ceiling()", 'c'),
+        ("string()", 'q'), ("boolean()", 'b'), ("integer()", 'i'), ("bigint()", 'l')];
+
     // JSON1 distinguishes its SQL text representation from the SQL/JSON item type.
-    internal const string ItemType = """
-        json_quote(CASE json_type(w.item)
-          WHEN 'integer' THEN 'number' WHEN 'real' THEN 'number' WHEN 'text' THEN 'string'
-          WHEN 'true' THEN 'boolean' WHEN 'false' THEN 'boolean' ELSE json_type(w.item) END)
+    internal static readonly string ItemType = "json_quote(" + TypeName("w.item") + ")";
+
+    internal static string TypeName(string item) => $$"""
+        CASE json_type({{item}}) WHEN 'integer' THEN 'number' WHEN 'real' THEN 'number' WHEN 'text' THEN 'string'
+          WHEN 'true' THEN 'boolean' WHEN 'false' THEN 'boolean' ELSE json_type({{item}}) END
         """;
 
     // SQL/JSON lax member access unwraps one array level. Numeric access wraps a
@@ -27,6 +32,13 @@ internal static class SqliteJsonSequenceWriter
         var steps = new List<Step>();
         for (int i = 1; i < path.Length;)
         {
+            if (path[i] is ' ' or '\t' or '\r' or '\n') { i++; continue; }
+            if (path[i] == '?')
+            {
+                if (SqliteJsonFilter.Parse(path, ref i) is not { } filter) return null;
+                steps.Add(filter);
+                continue;
+            }
             int start = i;
             if (path[i++] == '.')
             {
@@ -42,20 +54,19 @@ internal static class SqliteJsonSequenceWriter
                 }
                 else
                 {
-                    while (i < path.Length && path[i] is not ('.' or '[')) i++;
+                    while (i < path.Length && path[i] is not ('.' or '[' or '?' or ' ' or '\t' or '\r' or '\n')) i++;
                     var member = path.AsSpan(start + 1, i - start - 1);
                     if (member.SequenceEqual("*"))
                     {
                         steps.Add(new('o', ""));
                         continue;
                     }
-                    if (member.Equals("abs()", StringComparison.OrdinalIgnoreCase) ||
-                        member.Equals("floor()", StringComparison.OrdinalIgnoreCase) ||
-                        member.Equals("ceiling()", StringComparison.OrdinalIgnoreCase) ||
-                        member.Equals("size()", StringComparison.OrdinalIgnoreCase) ||
-                        member.Equals("type()", StringComparison.OrdinalIgnoreCase))
+                    char method = '\0';
+                    foreach (var (name, op) in ItemMethods)
+                        if (member.Equals(name, StringComparison.OrdinalIgnoreCase)) { method = op; break; }
+                    if (method != '\0')
                     {
-                        steps.Add(new(char.ToLowerInvariant(member[0]), ""));
+                        steps.Add(new(method, ""));
                         continue;
                     }
                 }
@@ -88,7 +99,7 @@ internal static class SqliteJsonSequenceWriter
 
     // Walk JSON lexemes. json_each provides array indices only, because its SQL
     // value column rounds large numbers and removes the quotes around strings.
-    internal static void Write(IReadOnlyList<Step> steps, LiteralNode path, bool strict, bool numeric, bool wrapMultiple, ISqlWriter writer)
+    internal static void Write(IReadOnlyList<Step> steps, LiteralNode path, bool strict, SqliteJsonItemMethods methods, bool wrapMultiple, ISqlWriter writer)
     {
         if (steps.Count == 0)
         {
@@ -114,24 +125,26 @@ internal static class SqliteJsonSequenceWriter
             }
         }
         bool members = steps.Any(step => step.Kind == 'o');
+        bool filters = steps.Any(SqliteJsonFilter.IsFilter);
         if (strict)
         {
-            SqliteStrictJsonSequence.Write(steps.Count, wrapMultiple, members, numeric, writer);
+            SqliteStrictJsonSequence.Write(steps.Count, wrapMultiple, members, filters, methods, writer);
             return;
         }
         const string candidate = "CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END";
-        string numericOps = numeric ? ",'a','f','c'" : "";
-        string numericValue = numeric ? " WHEN s.op IN ('a','f','c') THEN " + SqliteJsonNumericStep.Value(candidate) : "";
+        bool checkedItems = methods.NeedsErrors;
+        string itemOps = checkedItems ? SqliteJsonItemMethods.Opcodes : "";
+        string itemValue = checkedItems ? " WHEN " + SqliteJsonItemMethods.Predicate + " THEN " + methods.Value(candidate) : "";
         string memberJoin = members ? " JOIN json_each(CASE WHEN s.op<>'o' THEN '[null]' WHEN json_type(" +
             candidate + ")='object' THEN " + SqliteJsonObjectMembers.Values(candidate) + " ELSE '[]' END) m" : "";
         // Duplicate object names follow the last matching member. Removing an
         // earlier match preserves both the next member and its original JSON number.
         writer.Write($$"""
-            ), walk(i, item, ord{{(numeric ? ",number_step" : "")}}) AS (
-              SELECT 0,d,''{{(numeric ? ",0" : "")}}
+            ), walk(i, item, ord{{(checkedItems ? ",checked_step" : "")}}) AS (
+              SELECT 0,d,''{{(checkedItems ? ",0" : "")}}
               UNION ALL
               SELECT w.i+1, CASE
-                {{numericValue}}
+                {{itemValue}}
                 WHEN s.op='.' THEN (WITH RECURSIVE member(doc, n) AS (
                   SELECT CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END,0
                   UNION ALL SELECT json_remove(doc,s.p),n+1 FROM member WHERE json_remove(doc,s.p) -> s.p IS NOT NULL
@@ -141,21 +154,22 @@ internal static class SqliteJsonSequenceWriter
                 WHEN s.op='s' THEN CAST(CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item) ELSE 1 END AS TEXT)
                 WHEN s.op='[' THEN CASE WHEN json_type(w.item)='array' THEN w.item -> s.p WHEN s.p IN ('$[0]','$[#-1]') THEN w.item END
                 ELSE CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END END,
-                w.ord || printf('%010d%010d',s.part,a.key){{(members ? " || printf('%010d',m.key)" : "")}}{{(numeric ? ",s.op IN ('a','f','c')" : "")}}
+                w.ord || printf('%010d%010d',s.part,a.key){{(members ? " || printf('%010d',m.key)" : "")}}{{(checkedItems ? "," + SqliteJsonItemMethods.Predicate : "")}}
               FROM walk w JOIN steps s ON s.i=w.i
-              JOIN json_each(CASE WHEN s.op IN ('.','*','r'{{(members ? ",'o'" : "")}}{{numericOps}}) AND json_type(w.item)='array' THEN w.item ELSE '[0]' END) a{{memberJoin}}
-              WHERE w.item IS NOT NULL AND (s.op <> 'r' OR a.key BETWEEN
+              JOIN json_each(CASE WHEN s.op IN ('.','*','r'{{(members ? ",'o'" : "")}}{{itemOps}}) AND json_type(w.item)='array' THEN w.item ELSE '[0]' END) a{{memberJoin}}
+              WHERE w.item IS NOT NULL {{(filters ? "AND s.op NOT IN (" + SqliteJsonFilter.Operators + ")" : "")}} AND (s.op <> 'r' OR a.key BETWEEN
                 s.first + s.start_last * (CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item)-1 ELSE 0 END) AND
                 s.final + s.end_last * (CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item)-1 ELSE 0 END))
+              {{(filters ? SqliteJsonFilter.Rows(false, checkedItems) : "")}}
             )
             """);
-        if (numeric)
+        if (checkedItems)
         {
-            // A missing member is an empty path. An invalid numeric item on any
+            // A missing member is an empty path. An invalid item conversion on any
             // branch is an error even when a different branch produces a value.
             writer.Write(" SELECT min(item) AS j, CASE WHEN count(item)>1 THEN ");
             writer.Write(wrapMultiple ? "'[' || group_concat(item, ',' ORDER BY ord) || ']'" : "1");
-            writer.Write(" END AS many, max(item IS NULL AND number_step) AS failed FROM walk WHERE item IS NULL OR i=" +
+            writer.Write(" END AS many, max(item IS NULL AND checked_step) AS failed FROM walk WHERE item IS NULL OR i=" +
                 steps.Count.ToString(CultureInfo.InvariantCulture));
             return;
         }

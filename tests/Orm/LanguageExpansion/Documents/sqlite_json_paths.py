@@ -4,6 +4,9 @@ import sqlite3
 
 
 def verify(db, directory):
+    # SQLite converts a bound IEEE NaN into SQL NULL. An unrestricted floating
+    # JSON_VALUE target cannot preserve the two results in a REAL projection.
+    assert db.execute("SELECT typeof(?1), ?1 IS NULL", (float("nan"),)).fetchone() == ("null", 1)
     calls = []
     for name in ("doc", "empty", "error", "first", "next", "inner"):
         def tick(value, label=name):
@@ -20,6 +23,14 @@ def verify(db, directory):
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
 
+    check("word-fallbacks", ('{}', "  empty ", "xx!"), "empty", ("doc", "empty"))
+    check("word-fallbacks", ('{"n":[]}', "  empty ", "xx!"), "!", ("doc", "error"))
+    check("word-fallbacks", ('{"n":"actual"}', "  empty ", "xx!"), "actual")
+    check("word-fallbacks", ('{"n":null}', "  empty ", "xx!"), None)
+    check("length-fallbacks", ('{}', "é😀", None), 2, ("doc", "empty"))
+    check("length-fallbacks", ('{}', "", None), 0, ("doc", "empty"))
+    check("length-fallbacks", ('{"n":[]}', "é😀", None), None, ("doc", "error"))
+    check("length-fallbacks", ('{"n":17}', "é😀", None), 17)
     check("composed-case", ('{}', 1, "left", "right", "bad"), "left", ("doc", "first"))
     check("composed-case", ('{}', 0, "left", "right", "bad"), "right", ("doc", "next"))
     check("composed-case", ('{"n":"present"}', 0, "left", "right", "bad"), "present")
@@ -240,6 +251,35 @@ def verify(db, directory):
         ("floor", "1e131072", "{}", -17),
         ("floor", "-0e1073741823", "[0]", 0),
         ("floor", "0e1073741824", "{}", -17),
+        ("to-string-lax", "null", "{}", -17),
+        ("to-string-lax", "33", '["33"]', 33),
+        ("to-string", "-4.50", '["-4.50"]', -17),
+        ("to-string", "true", '["true"]', -17),
+        ("to-boolean", "81", "[true]", -17),
+        ("to-boolean", '"off"', "[false]", -17),
+        ("to-boolean", '" of "', "{}", -17),
+        ("to-boolean", "1.0", "{}", -17),
+        ("to-boolean", "2147483648", "{}", -17),
+        ("to-int", "-4.50", "[-5]", -5),
+        ("to-int", '"0x2a"', "[42]", 42),
+        ("to-int", "2147483647.50", "{}", -17),
+        ("to-bigint", "9223372036854775807", "[9223372036854775807]", -17),
+        ("to-bigint", "-9223372036854775809", "{}", -17),
+        ("array-int", '[2.5,"0b_10"]', "[3,2]", -17),
+        ("array-int", '[2.5,"bad"]', "{}", -17),
+        ("mixed-methods", "[2.7,-3.3]", '["2","-4"]', -17),
+        ("has-a", '[{"a":null},3,{"b":1}]', '[{"a":null}]', -17),
+        ("has-a", '[[{"a":7}],[]]', '[[{"a":7}]]', -17),
+        ("missing-a", '[{"a":null},3,{"b":1}]', '[3,{"b":1}]', -17),
+        ("strict-has-a", '{"a":null}', '[{"a":null}]', -17),
+        ("strict-missing-a", '{}', '[]', -19),
+        ("filtered-value", '[{"a.b":19},{}]', '[19]', 19),
+        ("numeric-filter", '[3,true,[7]]', '[3]', 3),
+        ("numeric-filter", '[-0.0300,true,999999999999999999999.50]', '[-0.0300,999999999999999999999.50]', -17),
+        ("filter-chain", '[{"a":null},3,{"b":1}]', '[{"a":null}]', -17),
+        ("filter-int", '[{"a":1},{"b":9},{"a":"wrong"}]', '{}', -17),
+        ("filter-int", '[{"a":1},{"b":9}]', '[1]', 1),
+        ("strict-array-filter", '[1,2]', '[[1,2]]', -17),
     ):
         check("strict-" + label, (document,), wrapped)
         check("strict-scalar-" + label, (document,), value)
