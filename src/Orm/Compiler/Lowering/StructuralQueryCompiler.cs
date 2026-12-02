@@ -38,7 +38,9 @@ internal static class StructuralQueryCompiler
             var nested = InputBinding(call, matcher);
             var rule = nested?.ResultRuleId;
             if (nested?.OperationId is { } operation && (operation.StartsWith("join.model-", StringComparison.Ordinal) ||
-                operation.StartsWith("join.kind-metadata", StringComparison.Ordinal) || operation.StartsWith("join.inverse-key", StringComparison.Ordinal)))
+                operation.StartsWith("join.kind-metadata", StringComparison.Ordinal) ||
+                operation.StartsWith("join.inverse-key", StringComparison.Ordinal) &&
+                (binding.OperationId != "select.projection" || !IsProvenInverseKeyLiteral(call, matcher))))
                 joinInspection = true;
             if (nested?.OperationId is "row.quantified" or "atom.a05.exists" or "atom.a05.notExists" &&
                 call.Descendants().OfType<ILocalReferenceOperation>()
@@ -112,6 +114,15 @@ internal static class StructuralQueryCompiler
                 array.ElementType.ToDisplayString() == typeof(SqlTemplatePart).FullName &&
                 matcher.Match(join.TargetMethod).Binding?.ResultRuleId == "relation.closed-join")
                 return true;
+        return false;
+    }
+
+    private static bool IsProvenInverseKeyLiteral(IOperation operation, KnownMethodMatcher matcher)
+    {
+        for (var parent = operation.Parent; parent is not null; parent = parent.Parent)
+            if (parent is IArgumentOperation { Parameter.Ordinal: 0, Parent: IInvocationOperation literal } argument &&
+                matcher.Match(literal.TargetMethod).Binding?.OperationId == "atom.a02.literal")
+                return NameInspectionLiteral.Read(argument.Value, matcher, out _) is not null;
         return false;
     }
 
