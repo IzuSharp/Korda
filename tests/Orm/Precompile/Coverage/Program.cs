@@ -262,10 +262,24 @@ Check(!altered.Bindings.Any(b => altered.Matches(firstSymbol, b)), "Return-type 
 
 Tamper("catalog.json", data => Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(data).Replace("0.4.0", "0.4.1")));
 Tamper("catalog.json", data => Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(data).Replace("\"Kind\":", "\"Kind\": \"package\",\n  \"Kind\":")));
+Tamper("catalog.json", data => Replace(data, "\"FormatVersion\": 1", "\"FormatVersion\": 2"));
+Tamper("catalog.json", data => Replace(data, "\"RulesVersion\": \"0.3.0\"", "\"RulesVersion\": \"0.3.1\""));
+Tamper("catalog.json", data => Replace(data, "\"Kind\":", "\"FutureField\": false, \"Kind\":"));
+Tamper("catalog.json", data =>
+{
+    using var manifest = JsonDocument.Parse(data);
+    string hash = manifest.RootElement.GetProperty("SourceCatalogHash").GetString()!;
+    return Replace(data, hash, new string('2', 64));
+});
+Tamper("profiles/sqlite-3.45.json", data => Replace(data, "\"json\": \"required\"", "\"json\": \"disabled\""));
+Tamper("profiles/sqlite-3.45.json", data => Replace(data, "qualify.window-filter", "qualify.unregistered-filter"));
 Tamper("profiles/mysql-8.4.json", data => Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(data).Replace("8.4.0", "8.5.0")));
 Tamper("method-bindings.json", _ => bytes[..^1]);
 Tamper("coverage-manifest.json", data => data[..^1]);
 Console.WriteLine($"Verified {catalog.Bindings.Length} published method bindings, package integrity and selected profile renderings.");
+
+static byte[] Replace(byte[] input, string before, string after) =>
+    Encoding.UTF8.GetBytes(Encoding.UTF8.GetString(input).Replace(before, after, StringComparison.Ordinal));
 
 void Tamper(string path, Func<byte[], byte[]> change)
 {
