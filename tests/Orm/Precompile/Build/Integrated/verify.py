@@ -28,6 +28,7 @@ import seek_writers
 import foreign_keys
 import write_sources
 import with_mutations
+import grouping_declarations
 import with_queries
 import series_sources
 import value_relations
@@ -247,6 +248,7 @@ def verify(root):
     foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
     write_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     with_mutations.verify(root, app / "NuGet.Config", VERSION, env, run)
+    grouping_declarations.verify(root, app / "NuGet.Config", VERSION, env, run)
     with_queries.verify(root, app / "NuGet.Config", VERSION, env, run)
     series_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_relations.verify(root, app / "NuGet.Config", VERSION, env, run)
