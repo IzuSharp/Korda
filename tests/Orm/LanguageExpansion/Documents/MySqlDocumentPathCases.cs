@@ -47,6 +47,18 @@ internal static class MySqlDocumentPathCases
                 ColumnCase("wrapped-" + label, Sql.JsonQuery(payload, Sql.Literal(selector))
                     .Returning(Sql.NullableJsonType).WithUnconditionalWrapper().NullOnError());
 
+            foreach (var (label, selector) in new[] {
+                ("lax", "$.items[*] ? (@.ok == true).v"),
+                ("strict", "strict $.items[*] ? (@.ok == true).v"),
+                ("negated", "$.items[*] ? (@.ok != true).v"),
+                ("null", "$.items[*] ? (@.ok == null).v") })
+            {
+                var filter = Sql.Literal(selector);
+                ColumnCase("filter-" + label, Sql.JsonQuery(payload, filter)
+                    .Returning(Sql.NullableJsonType).WithUnconditionalWrapper()
+                    .NullOnEmpty().NullOnError());
+            }
+
             if (family == DatabaseFamily.MariaDb)
             {
                 var derivedSource = Sql.Select(payload.As("payload")).From(source).AsTable("member_view");

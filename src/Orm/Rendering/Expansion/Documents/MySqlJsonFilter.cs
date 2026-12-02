@@ -30,13 +30,19 @@ internal sealed record MySqlJsonFilter(MySqlJsonMemberWriter.Selection? Member, 
             " AS s CROSS JOIN " + Items(expand, "s.v", "e") + "), s" + index +
             " AS (SELECT ROW_NUMBER() OVER(ORDER BY f.parent,f.part) AS pos,f.v,f.bad FROM candidates" + index +
             " AS f WHERE f.bad<>0 OR ");
+        WritePredicate("f.v", strict, mysql, writer);
+        writer.Write(")");
+    }
+
+    internal void WritePredicate(string item, bool strict, bool mysql, ISqlWriter writer)
+    {
         if (Member is not { } member)
-            writer.Write(Compare("f.v", strict, mysql));
+            writer.Write(Compare(item, strict, mysql));
         else
         {
-            string unwrap = strict ? "FALSE" : "JSON_TYPE(f.v)='ARRAY'";
-            string obj = "CASE WHEN " + unwrap + " THEN o.v ELSE f.v END";
-            writer.Write("EXISTS (SELECT 1 FROM " + Items(unwrap, "f.v", "o"));
+            string unwrap = strict ? "FALSE" : "JSON_TYPE(" + item + ")='ARRAY'";
+            string obj = "CASE WHEN " + unwrap + " THEN o.v ELSE " + item + " END";
+            writer.Write("EXISTS (SELECT 1 FROM " + Items(unwrap, item, "o"));
             if (mysql)
             {
                 string path = "'$." + member.SqlToken + "'";
@@ -54,7 +60,6 @@ internal sealed record MySqlJsonFilter(MySqlJsonMemberWriter.Selection? Member, 
                     "CONVERT(later.label USING binary)=" + name + ") AND " + Compare("k.v", strict, mysql) + ")");
             }
         }
-        writer.Write(")");
     }
 
     private string Compare(string item, bool strict, bool mysql)

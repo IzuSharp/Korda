@@ -13,7 +13,7 @@ def verify(client, family, directory, env=None):
                            text=True, capture_output=True, env=env, check=True)
     if int(limit.stdout.strip()) == 4096:
         return verify_packet(client, family, directory, env)
-    executed = 0
+    executed = verify_column_filters(client, directory, prefix, env)
 
     statements = {
         "text": ["invalid", "8", "missing", "NULL"],
@@ -582,6 +582,43 @@ def verify(client, family, directory, env=None):
     else:
         assert proof.stdout.rstrip("\n") == "NULL", proof.stdout
     print(f"{prefix} verified {executed} prepared SQL/JSON outcome, wrapper, type and error cases.")
+
+
+def verify_column_filters(client, directory, prefix, env):
+    # Each expected array was selected by PostgreSQL 18.7 JSON_QUERY over these same rows.
+    documents = [
+        None,
+        'null',
+        '{}',
+        '{"items":[]}',
+        '{"items":{"ok":true,"v":0}}',
+        '{"items":[{"ok":true,"v":1},{"ok":false,"v":2},{"ok":null,"v":3},{"v":4}]}',
+        '{"items":[{"ok":[false,true],"v":"pair"},{"ok":[true],"v":"one"}]}',
+        '{"items":[[{"ok":true,"v":"a"},{"ok":true,"v":"b"}]]}',
+        '{"items":[{"ok":true},{"ok":true,"v":8}]}',
+        '{"items":[{"ok":"true","v":"string"},{"ok":1,"v":"number"}]}',
+        '{"items":[{"ok":null,"v":null},{"ok":false,"v":[]}]}',
+        '{"items":[{"ok":false,"ok":true,"v":0},{"ok":false,"v":1}]}',
+        '{"items":[{"ok":true,"v":1},{"ok":false,"v":2},{"ok":null,"v":3},{"v":4}]}',
+    ]
+    expected = {
+        'lax': [None, None, None, None, [0], [1], ['pair', 'one'], ['a', 'b'], [8], None, None, [0], [1]],
+        'strict': [None, None, None, None, None, [1], None, None, None, None, None, [0], [1]],
+        'negated': [None, None, None, None, None, [2, 3], ['pair'], None, None, None, [None, []], [1], [2, 3]],
+        'null': [None, None, None, None, None, [3], None, None, None, None, [None], None, [3]],
+    }
+    def literal(raw):
+        return "NULL" if raw is None else "CONVERT(0x" + raw.encode().hex() + " USING utf8mb4)"
+    rows = ",".join(f"({i},{literal(doc)})" for i, doc in enumerate(documents))
+    setup = ("CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); "
+             "INSERT INTO member_source VALUES " + rows + "; ")
+    for shape, values in expected.items():
+        sql = (directory / (prefix + "-column-chain-filter-" + shape + ".sql")).read_text()
+        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+                                input=setup + sql, text=True, capture_output=True, env=env, check=True)
+        actual = [None if line == "NULL" else json.loads(line) for line in result.stdout.splitlines()]
+        assert actual == values, (prefix, shape, actual, values)
+    return len(expected) * len(documents)
 
 
 def verify_object_members(execute, client, family, env):

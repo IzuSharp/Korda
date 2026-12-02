@@ -38,9 +38,7 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
 
     internal static MySqlJsonMemberChain? ForInput(SqlNode document, string path)
     {
-        if (document is not (LiteralNode or ParameterNode or ColumnNode) || Parse(path) is not { } chain) return null;
-        if (document is ColumnNode && chain.Steps.Any(step => step is Filter)) return null;
-        return chain;
+        return document is LiteralNode or ParameterNode or ColumnNode ? Parse(path) : null;
     }
 
     internal static MySqlJsonMemberChain? Parse(string input)

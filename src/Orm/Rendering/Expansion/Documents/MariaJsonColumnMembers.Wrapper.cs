@@ -21,7 +21,7 @@ internal static partial class MariaJsonColumnMembers
         bool direct = chain.Steps[^1] is not MySqlJsonMemberChain.Member;
         string item = Item(last, direct);
         string order = string.Join(",", chain.Steps.Select((step, index) =>
-            (step is MySqlJsonMemberChain.Member or MySqlJsonMemberChain.ArrayElements ? "e" : "a") +
+            (step is MySqlJsonMemberChain.Member or MySqlJsonMemberChain.ArrayElements or MySqlJsonMemberChain.Filter ? "e" : "a") +
             (index + 1).ToString(CultureInfo.InvariantCulture) + ".n"));
 
         writer.Write("COALESCE((WITH " + id + "src AS (SELECT ROW_NUMBER() OVER() AS id," + field +
