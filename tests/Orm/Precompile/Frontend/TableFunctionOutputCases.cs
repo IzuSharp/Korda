@@ -101,6 +101,8 @@ internal static class TableFunctionOutputCases
                 }
                 catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001")
                 {
+                    if (i is 3 or 4 && profile.Profile.Family == DatabaseFamily.Sqlite)
+                        throw new InvalidDataException("SQLite rejected its native JSON table source.", e);
                     if (sites[i].Plan is not null || sites[i].Diagnostic?.Code != "ORMPC009") throw;
                     continue;
                 }
