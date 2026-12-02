@@ -21328,6 +21328,60 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.typed-constructor.nullable-date",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.temporal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-typed-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.typed-constructor.nullable-time",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.temporal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-typed-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-query.typed-constructor.nullable-timestamp",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.temporal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-typed-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "sqlite.json-value.array-steps.nullable-boolean",
       "State": "Emulated",
       "ValidatorIds": [
@@ -21831,6 +21885,60 @@
         "document.sqlite.json-path.default"
       ],
       "LoweringRuleId": "document.sqlite.json1-single-target",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.typed-constructor.nullable-date",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.temporal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-typed-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.typed-constructor.nullable-time",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.temporal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-typed-temporal",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "sqlite.json-value.typed-constructor.nullable-timestamp",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.sqlite.json-path.path",
+        "document.sqlite.json-path.returning",
+        "document.sqlite.json-path.evaluation",
+        "document.sqlite.json-path.default",
+        "document.sqlite.json-path.temporal-domain"
+      ],
+      "LoweringRuleId": "document.sqlite.json1-typed-temporal",
       "Phase": "Dialect",
       "ReasonId": null,
       "RequiredCodecIds": [],

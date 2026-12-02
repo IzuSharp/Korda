@@ -6855,7 +6855,8 @@
         "tests/Orm/Precompile/Corpus/json_aggregate_returns.py#write",
         "tests/Orm/Precompile/Corpus/json_returning_profiles.py#write",
         "tests/Orm/Precompile/Corpus/json_binary_results.py#write",
-        "tests/Orm/Precompile/Corpus/json_character_results.py#write"
+        "tests/Orm/Precompile/Corpus/json_character_results.py#write",
+        "tests/Orm/Precompile/Corpus/sqlite_json_temporal_carriers.py#write"
       ]
     },
     {

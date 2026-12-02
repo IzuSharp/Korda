@@ -27,7 +27,7 @@ foreach (int limit in new[] { 32766, 41 })
 {
     var profile = SqliteProfile.Create(limit);
     await using var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
-    TemporalCarrierChecks.Run(session);
+    TemporalCarrierChecks.Run(session, DatabaseFamily.Sqlite);
 }
 ''')
     output = app / "publish"
@@ -37,5 +37,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 21 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 42 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 21
+    assert len(primary) == 45 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 90 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 45
