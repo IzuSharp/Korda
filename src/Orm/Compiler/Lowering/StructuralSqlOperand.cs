@@ -90,7 +90,13 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             (readRoutineValues ??= []).Add(input.Syntax.Span);
             RelationsBeforeRoutineValue = RoutineRelationScope?.Used ?? 0;
             recipes.Add("Korda.Orm.Compilation.CompiledSqlValues.FromCaptured");
-            return capturedRoutineValue.Field;
+            if (!capturedRoutineValue.Comparison) return capturedRoutineValue.Field;
+            var left = valueCall.Arguments.Single(argument => argument.Parameter!.Ordinal == 0);
+            if (Read(left.Value, left.Parameter!.Type) is not IField subject || subject.TypeDescriptor != capturedRoutineValue.Field.TypeDescriptor)
+                throw ComparisonFailure(valueCall);
+            recipes.Add(matcher.Match(valueCall.TargetMethod).Binding!.ReplayRecipeId!);
+            return StructuralFieldDispatch.Visit(subject,
+                new ClosedComparison(valueCall.TargetMethod.Name, [subject, capturedRoutineValue.Field], null, valueCall), valueCall);
         }
         if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var underlying] })
         {

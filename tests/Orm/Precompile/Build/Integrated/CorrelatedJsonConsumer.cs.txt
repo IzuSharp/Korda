@@ -20,7 +20,7 @@ internal static class CorrelatedJsonConsumer
         foreach (var kind in Enum.GetValues<QueryKind>())
         foreach (bool ordinary in new[] { true, false })
         {
-            bool conditional = kind is QueryKind.Conditional or QueryKind.ErrorConditional;
+            bool conditional = kind is QueryKind.Conditional or QueryKind.ErrorConditional or QueryKind.RawConditional;
             var trace = new List<string>();
             List<string?> Query(Func<JsonText?> document, Func<int> key, Func<string?> alternate, Func<OrmSession> borrow) =>
                 (kind, ordinary) switch
@@ -35,6 +35,10 @@ internal static class CorrelatedJsonConsumer
                     (QueryKind.ErrorConditional, false) => CorrelatedJsonQueries.ErrorConditional(document, key, alternate, borrow),
                     (QueryKind.ErrorScalar, true) => OriginalCorrelatedJsonQueries.ErrorScalar(document, key, borrow),
                     (QueryKind.ErrorScalar, false) => CorrelatedJsonQueries.ErrorScalar(document, key, borrow),
+                    (QueryKind.RawConditional, true) => OriginalCorrelatedJsonQueries.RawConditional(document, key, alternate, borrow),
+                    (QueryKind.RawConditional, false) => CorrelatedJsonQueries.RawConditional(document, key, alternate, borrow),
+                    (QueryKind.RawScalar, true) => OriginalCorrelatedJsonQueries.RawScalar(document, key, borrow),
+                    (QueryKind.RawScalar, false) => CorrelatedJsonQueries.RawScalar(document, key, borrow),
                     _ => throw new InvalidOperationException("Unknown query control.")
                 };
             foreach (string? input in new[] { null, "{}", """{"items":null}""", """{"items":"actual"}""", """{"items":[1,2]}""" })
@@ -69,11 +73,13 @@ internal static class CorrelatedJsonConsumer
             }
         }
         if (family == DatabaseFamily.PostgreSql) VerifyCardinality(connection, session);
-        VerifyWrapped(session, family, OriginalCorrelatedJsonQueries.Wrapped);
-        VerifyWrapped(session, family, CorrelatedJsonQueries.Wrapped);
+        VerifyWrapped(session, OriginalCorrelatedJsonQueries.Wrapped);
+        VerifyWrapped(session, CorrelatedJsonQueries.Wrapped);
+        VerifyWrapped(session, OriginalCorrelatedJsonQueries.RawWrapped);
+        VerifyWrapped(session, CorrelatedJsonQueries.RawWrapped);
     }
 
-    private enum QueryKind { Conditional, Scalar, Unbounded, ErrorConditional, ErrorScalar }
+    private enum QueryKind { Conditional, Scalar, Unbounded, ErrorConditional, ErrorScalar, RawConditional, RawScalar }
 
     private static void VerifyResult(Func<List<string?>> query, DatabaseFamily family, QueryKind kind, string? input)
     {
@@ -89,7 +95,7 @@ internal static class CorrelatedJsonConsumer
         {
             null or """{"items":null}""" => [null, null, null],
             "{}" when kind is QueryKind.ErrorConditional or QueryKind.ErrorScalar => ["parent-first", null, "parent-last"],
-            "{}" when kind == QueryKind.Conditional => ["parent-first", "other", "other"],
+            "{}" when kind is QueryKind.Conditional or QueryKind.RawConditional => ["parent-first", "other", "other"],
             "{}" => [null, "child-next", null],
             """{"items":"actual"}""" => ["actual", "actual", "actual"],
             _ when kind == QueryKind.ErrorConditional => ["parent-first", "other", "other"],
@@ -127,7 +133,7 @@ internal static class CorrelatedJsonConsumer
     private delegate List<JsonText?> WrappedQuery(Func<JsonText?> document, Func<int> key, Func<JsonText?> left,
         Func<JsonText?> right, Func<OrmSession> borrow);
 
-    private static void VerifyWrapped(OrmSession session, DatabaseFamily family, WrappedQuery query)
+    private static void VerifyWrapped(OrmSession session, WrappedQuery query)
     {
         var trace = new List<string>();
         foreach (var (input, first, other) in new (string?, string?, string?)[]
@@ -142,25 +148,19 @@ internal static class CorrelatedJsonConsumer
             JsonText? Left() { trace.Add("left"); return JsonText.Parse("[1]"); }
             JsonText? Right() { trace.Add("right"); return JsonText.Parse("[2]"); }
             OrmSession Borrow() { trace.Add("session"); return session; }
-            List<JsonText?>? result = null;
-            try { result = query(Document, Key, Left, Right, Borrow); }
-            catch (DbException error) when (family == DatabaseFamily.PostgreSql && error.SqlState == "42804") { }
+            List<JsonText?> result = query(Document, Key, Left, Right, Borrow);
             if (!trace.SequenceEqual(["document", "key", "left", "right", "session"]))
                 throw new InvalidOperationException("A JSON outcome skipped or reordered a C# value.");
-            if (family != DatabaseFamily.PostgreSql)
+            if (result is not { Count: 3 }) throw new InvalidDataException("Expected three wrapped SQL/JSON rows.");
+            foreach (var (row, expected) in result.Zip(new[] { first, other, other }))
             {
-                if (result is not { Count: 3 }) throw new InvalidDataException("Expected three wrapped SQL/JSON rows.");
-                foreach (var (row, expected) in result.Zip(new[] { first, other, other }))
-                {
-                    if (row is null && expected is null) continue;
-                    if (row is null || expected is null) throw new InvalidDataException("SQL NULL changed to or from a JSON value.");
-                    using var actual = JsonDocument.Parse(row.Value.JsonData());
-                    using var expectedValue = JsonDocument.Parse(expected);
-                    if (!JsonElement.DeepEquals(actual.RootElement, expectedValue.RootElement))
-                        throw new InvalidDataException("Incorrect wrapped SQL/JSON result.");
-                }
+                if (row is null && expected is null) continue;
+                if (row is null || expected is null) throw new InvalidDataException("SQL NULL changed to or from a JSON value.");
+                using var actual = JsonDocument.Parse(row.Value.JsonData());
+                using var expectedValue = JsonDocument.Parse(expected);
+                if (!JsonElement.DeepEquals(actual.RootElement, expectedValue.RootElement))
+                    throw new InvalidDataException("Incorrect wrapped SQL/JSON result.");
             }
-            else if (result is not null) throw new InvalidDataException($"{family} unexpectedly accepted the JSON conditional default.");
         }
         trace.Clear();
         var failure = new FormatException("unused SQL fallback");
