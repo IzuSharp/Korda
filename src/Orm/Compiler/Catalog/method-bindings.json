@@ -124736,6 +124736,11 @@
           "ReceiverKind": "TextEnum",
           "OperationId": "pg-type.enum",
           "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "RegisteredRange",
+          "OperationId": "pg-type.range",
+          "AvailabilityId": "default"
         }
       ]
     },
@@ -124857,6 +124862,11 @@
         {
           "ReceiverKind": "TextEnum",
           "OperationId": "pg-type.enum",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "RegisteredRange",
+          "OperationId": "pg-type.range",
           "AvailabilityId": "default"
         }
       ]

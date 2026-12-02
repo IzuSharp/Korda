@@ -38,7 +38,8 @@ internal static partial class StaticTemplateEmitter
         {
             var element = range.ElementMember;
             var value = declaration.ValueType;
-            return $"{Orm}Sql.PostgresRange({Orm}Sql.Name(\"pg_catalog\", {Literal(range.Wire)}), {Orm}SqlTypes.{element}, " +
+            var qualified = declaration.RangeName!;
+            return $"{Orm}Sql.PostgresRange({Orm}Sql.Name({Literal(qualified.Segments[0])}, {Literal(qualified.Segments[1])}), {Orm}SqlTypes.{element}, " +
                 $"{Literal(declaration.CodecId)}, static ({value.Keyword} input) => input, {Orm}SqlNullability.{value.Descriptor.Nullability})";
         }
         var name = declaration.DomainName ?? declaration.EnumName ?? declaration.ExtensionName ?? declaration.NetworkName;

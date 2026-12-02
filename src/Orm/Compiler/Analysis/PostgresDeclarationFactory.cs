@@ -64,15 +64,21 @@ internal static class PostgresDeclarationFactory
                 return extension.QualifiedExtension(name, (SqlNullability)nullability);
             }
         }
-        if (call.TargetMethod.Name == nameof(Sql.PostgresRange) && name.Segments[0] == "pg_catalog" &&
-            PostgresDriverRange.All.FirstOrDefault(range => range.Wire == name.Segments[1]) is { } range &&
-            codec == "pg." + range.Wire && call.TargetMethod.TypeArguments is [var driverCarrier, var elementCarrier])
+        if (call.TargetMethod.Name == nameof(Sql.PostgresRange) && call.TargetMethod.TypeArguments is [var driverCarrier, var elementCarrier])
         {
             var rangeMethods = names.ToBuilder();
-            if (TypeInspectionLiteral.Descriptor(args["element"], matcher, rangeMethods, out _) != range.Element) return null;
-            rangeMethods.Add(factory);
-            proof = rangeMethods.ToImmutable();
-            return range.Bind(name, (SqlNullability)nullability, driverCarrier, elementCarrier, compilation);
+            var element = TypeInspectionLiteral.Descriptor(args["element"], matcher, rangeMethods, out _);
+            bool registered = codec == PostgresDriverRange.RegisteredCodec;
+            var range = registered ? PostgresDriverRange.BySubtype.FirstOrDefault(item => item.Element == element) :
+                PostgresDriverRange.All.FirstOrDefault(item => name.Segments[0] == "pg_catalog" && name.Segments[1] == item.Wire &&
+                    item.Element == element && codec == "pg." + item.Wire);
+            if (range is not null)
+            {
+                if (registered && name.Segments[0] == "pg_catalog" && name.Segments[1] == range.Wire) return null;
+                rangeMethods.Add(factory);
+                proof = rangeMethods.ToImmutable();
+                return range.Bind(name, (SqlNullability)nullability, driverCarrier, elementCarrier, compilation, registered);
+            }
         }
         if (nullability == (int)SqlNullability.Nullable)
         {

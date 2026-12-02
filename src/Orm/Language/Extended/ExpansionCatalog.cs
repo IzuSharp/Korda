@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "1e027ff16affad1d2cc1c4b927144df75e64da0809e6a5b0e95707009b07ae84";
+    internal const string Hash = "b126538b60d4a9f576bb69b889547354bd258835829237c8b1bd4950e269d537";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5191,8 +5191,8 @@ internal static class ExpansionCatalog
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.qualified.ltree.v1"], CommandTransportRequirement.Any),
         new("pg-type.ltree", "public.ltree", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.public.ltree.v1"], CommandTransportRequirement.Any),
-        new("pg-type.range", "default", SqlCapabilityState.Unimplemented,
-            ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
+        new("pg-type.range", "default", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.range.registered-subtype.v1"], CommandTransportRequirement.Any),
         new("pg-type.range", "pg_catalog.daterange", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["pg.daterange"], CommandTransportRequirement.Any),
         new("pg-type.range", "pg_catalog.int4range", SqlCapabilityState.Native,
