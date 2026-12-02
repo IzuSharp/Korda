@@ -56,7 +56,7 @@ internal static class MySqlDocumentPathWriter
             return;
         }
         if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
-            document is ParameterNode or LiteralNode && MySqlJsonMemberChain.Parse(path.Value) is { } chain)
+            MySqlJsonMemberChain.ForInput(document, path.Value) is { } chain)
         {
             if (chain.Steps.Any(step => step.PathToken.Contains('\\')) && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
                 throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");

@@ -56,6 +56,43 @@ internal static partial class ArrayQueryCases
                 Sql.One().Desc(), Sql.Two().Asc(NullOrder.First)])))] = ["document.aggregate-order"]
         };
         VerifyCases(basis, profiles, ordered.Keys, [], "JsonAggregateOrder", receiverRoutes: ordered);
+        const string columns = """
+            using Korda.Orm;
+            using Korda.Orm.Execution;
+            using System.Collections.Generic;
+            class ColumnMembers {
+                List<int?> Read(OrmSession s) {
+                    var row = Table.Define(Sql.Name("members")).As("j");
+                    return Sql.Select(Sql.JsonValue(row.Column("payload",Sql.GetDataType<JsonText?>()),Sql.Literal("$.n.k"))
+                        .Returning(SqlTypes.NullableInt32).DefaultOnError(Sql.Literal((int?)-97))).From(row)
+                        .OrderBy(row.Column("id",SqlTypes.Int32).Asc()).ToList(s);
+                }
+                List<JsonText?> Document(OrmSession s) {
+                    var row = Table.Define(Sql.Name("members")).As("j");
+                    return Sql.Select(Sql.JsonQuery(row.Column("payload",Sql.GetDataType<JsonText?>()),Sql.Literal("$.n.k"))
+                        .Returning(Sql.GetDataType<JsonText?>()).WithoutWrapper()).From(row).ToList(s);
+                }
+                List<JsonText?> Changed(OrmSession s, string userAlias) {
+                    var row = Table.Define(Sql.Name("members")).As(userAlias);
+                    return Sql.Select(Sql.JsonQuery(row.Column("payload",Sql.GetDataType<JsonText?>()),Sql.Literal("$.n.k"))
+                        .Returning(Sql.GetDataType<JsonText?>()).WithoutWrapper()).From(row).ToList(s);
+                }
+            }
+            """;
+        var columnSource = SourceText.From(columns, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var columnTree = CSharpSyntaxTree.ParseText(columnSource, path: Path.GetFullPath("ColumnMembers.cs"));
+        var compiledColumns = basis.AddSyntaxTrees(columnTree);
+        var columnSites = FluentFrontend.Analyze(compiledColumns, columnTree, columnTree.FilePath,
+            Convert.ToHexStringLower(columnSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles,
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).ToArray();
+        if (columnSites.Length != 3 || columnSites[2].Plan is not null || columnSites[2].Diagnostic?.Code != "ORMPC004")
+            throw new InvalidDataException("Unexpected table alias classification: " + string.Join(", ", columnSites.Select(x => x.Diagnostic)));
+        foreach (var site in columnSites.Take(2))
+        {
+            if (site.Plan is null || !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(compiledColumns, site.Plan, out var edit, out _))
+                throw new InvalidDataException("The retained document column did not produce a plan: " + site.Diagnostic);
+            Korda.Orm.Compiler.Rewrite.RewriteVerifier.Apply(compiledColumns, [edit]);
+        }
         const string uuidQuery = """
             using Korda.Orm; using Korda.Orm.Execution;
             class UuidOutcome {

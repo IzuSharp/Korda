@@ -81,6 +81,11 @@ internal static class StructuralQueryCompiler
             // The Int32 scalar recipe validates its column operand at the original call site.
             // A query over a retained table still takes the structural FROM path.
             if (rule == "numeric.cubrid-column" && !IntegerFieldRecipe.TryGet(nested!, out _)) structuralField = true;
+            if (nested?.OperationId is "document.json-value" or "document.jsonb-value" &&
+                call.Arguments.Any(arg => arg.Parameter?.Ordinal == 0 && Unwrap(arg.Value) is IInvocationOperation
+                { Instance: ILocalReferenceOperation { Type: { } owner }, TargetMethod.Name: nameof(Table.Column) } column &&
+                owner.ToDisplayString() == typeof(Table).FullName &&
+                column.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Contracts")) structuralField = true;
             if (nested?.OperationId == "document.returning" &&
                 !call.Arguments.Any(a => a.Parameter?.Ordinal == 0 && Unwrap(a.Value) is IInvocationOperation receiver &&
                     matcher.Match(receiver.TargetMethod).Binding is { ResultRuleId: "document.nullable-value",
