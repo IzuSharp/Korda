@@ -137,7 +137,10 @@ internal sealed partial class StructuralSqlOperand
         return true;
     }
 
-    private static int FixedArrayLength(IArgumentOperation argument)
+    private static int FixedArrayLength(IArgumentOperation argument) =>
+        TryFixedArrayLength(argument) ?? throw UnprovedInput(argument);
+
+    private static int? TryFixedArrayLength(IArgumentOperation argument)
     {
         IOperation input = argument.Value;
         while (input is IConversionOperation { OperatorMethod: null, Operand: var operand }) input = operand;
@@ -150,7 +153,7 @@ internal sealed partial class StructuralSqlOperand
             collection.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T }) &&
             collection.Elements.All(e => e is not ISpreadOperation))
             return collection.Elements.Length;
-        throw UnprovedInput(argument);
+        return null;
     }
 
     private static bool IsWireElement(SqlTypeDescriptor type) =>

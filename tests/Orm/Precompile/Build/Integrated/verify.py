@@ -23,6 +23,7 @@ import query_work
 import reference_inputs
 import runtime_closure
 import source_edits
+import textual_membership
 import variadic_predicates
 import source_order
 import finite_queries
@@ -212,6 +213,7 @@ def verify(root):
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
+    textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
     finite_queries.verify_budgets(root, app / "NuGet.Config", VERSION, env, run)
     nested_domain_site.verify(root, app / "NuGet.Config", VERSION, env, run)
     dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)
