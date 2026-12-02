@@ -55,13 +55,14 @@ internal static partial class NameInspectionLiteral
         var value = UnchangedLocalInitializer(local) ?? throw new UnprovenOperand();
         var model = local.SemanticModel!;
         var reference = local.Local.DeclaringSyntaxReferences[0];
-        if (value is IInvocationOperation factory && factory.TargetMethod is { Name: nameof(Table.Define), IsStatic: true, ContainingAssembly.Name: "Korda.Orm.Contracts" } &&
-            SymbolEqualityComparer.Default.Equals(factory.TargetMethod.ContainingType, model.Compilation.GetTypeByMetadataName("Korda.Orm.Table")) &&
-            factory.Arguments.Length is 1 or 2 && Name(factory.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, bindings) is { } identifier)
+        if (value is IInvocationOperation factory && ReadDefinition(factory) is { } definition) return definition;
+        Table? ReadDefinition(IInvocationOperation declaration)
         {
-            // This local initializer stays in the caller. Its declaration position identifies the same
-            // relation on every host-side read without allocating or predicting an application ID.
-            var keys = factory.Arguments.Length == 1 ? [] : ReadDeclaredKeys(factory.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value, model.Compilation);
+            if (declaration.TargetMethod is not { Name: nameof(Table.Define), IsStatic: true, ContainingAssembly.Name: "Korda.Orm.Contracts" } ||
+                !SymbolEqualityComparer.Default.Equals(declaration.TargetMethod.ContainingType, model.Compilation.GetTypeByMetadataName("Korda.Orm.Table")) ||
+                declaration.Arguments.Length is not (1 or 2) ||
+                Name(declaration.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, bindings) is not { } identifier) return null;
+            var keys = declaration.Arguments.Length == 1 ? [] : ReadDeclaredKeys(declaration.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value, model.Compilation);
             return new Table(new RelationId(-1L - reference.Span.Start), identifier, null, keys);
         }
         if (value is IInvocationOperation named && matcher.Match(named.TargetMethod).Binding is
@@ -75,10 +76,15 @@ internal static partial class NameInspectionLiteral
             var table = new Table(new RelationId(-1L - reference.Span.Start), name, null, []);
             return new Table(table.Node with { DeclaredComment = (string?)comment.Value });
         }
-        if (value is IInvocationOperation { Instance: ILocalReferenceOperation source,
+        if (value is IInvocationOperation { Instance: { } receiver,
                 Arguments: [{ Value.ConstantValue: { HasValue: true, Value: string alias } }] } aliasCall &&
             matcher.Match(aliasCall.TargetMethod).Binding is { ReplayRecipeId: "Korda.Orm.Table.As" } aliasBinding &&
-            RetainedLocal(source, matcher, bindings, physicalDefinitionOnly: true) is Table underlying)
+            (receiver switch
+            {
+                ILocalReferenceOperation source => RetainedLocal(source, matcher, bindings, physicalDefinitionOnly: true) as Table,
+                IInvocationOperation inline => ReadDefinition(inline),
+                _ => null
+            }) is { } underlying)
         {
             bindings.Add(aliasBinding);
             return underlying.WithAlias(alias, new RelationId(-1L - reference.Span.Start));
