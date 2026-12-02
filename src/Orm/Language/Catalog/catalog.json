@@ -227,15 +227,15 @@
     },
     {
       "Path": "operations/R01.json",
-      "Sha256": "842d38a88a84611c33e151a9816c9bc7fbb7b4c0d16edaf960ea63728764ec73"
+      "Sha256": "5bb061e0814f044d0c976167e64ce0eee5b441444d1e5179db9f383e44a384df"
     },
     {
       "Path": "operations/R02.json",
-      "Sha256": "28930170827e2ccf6f8ee6de914d5e744849a418e5f37d97758592cd75fdc924"
+      "Sha256": "8dbac3025cff8d9c917efb20f42a6fdca247cf070544d384820fc2703cb21fc7"
     },
     {
       "Path": "operations/R03.json",
-      "Sha256": "7117b9a01829c31cab1c7620e89a7e87f4ca5e1d175d62f86be8f709efdb8a3a"
+      "Sha256": "58fc3559c80cff91bd701fcf355e3b10e9d906f59788551e7180e887e3327766"
     },
     {
       "Path": "operations/X01.json",
