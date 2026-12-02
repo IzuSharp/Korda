@@ -48,16 +48,17 @@ def write(directory):
         owner = method["DeclaringType"].split(".")[-1]
         body = ('{ var table = Table.Define(Sql.Name("cursor_rows")); '
                 f'return {owner}.{method["MethodName"]}({query}, {args}).ToList(session); }}')
-        groups[group].append((name,body,width,before,id_key))
-        cases.append(dict(group=group,method=name,source=source["Id"],symbol=symbol,width=width,before=before,idKey=id_key))
+        bound_keys = width if types[1].startswith("!!") else 1
+        groups[group].append((name,body,width,before,id_key,bound_keys))
+        cases.append(dict(group=group,method=name,source=source["Id"],symbol=symbol,width=width,before=before,idKey=id_key,boundKeys=bound_keys))
     assert len(cases) == len({c["source"] for c in cases}) == 142
     directory.mkdir(parents=True, exist_ok=True)
     for group, entries in groups.items():
         imports = "using System.Collections.Generic;\nusing Korda.Orm;\nusing Korda.Orm.Execution;\n"
-        methods = "\n".join(f"    internal static List<int> {name}(OrmSession session, int shift) {body}" for name,body,_,_,_ in entries)
-        controls = "\n".join(f'        check("{name}", {width}, {str(before).lower()}, {str(id_key).lower()}, {group}.{name}, Ordinary{group}.{name});'
-                             for name,_,width,before,id_key in entries)
-        signature = "string,int,bool,bool,System.Func<OrmSession,int,List<int>>,System.Func<OrmSession,int,List<int>>"
+        methods = "\n".join(f"    internal static List<int> {name}(OrmSession session, int shift) {body}" for name,body,_,_,_,_ in entries)
+        controls = "\n".join(f'        check("{name}", {width}, {str(before).lower()}, {str(id_key).lower()}, {bound_keys}, {group}.{name}, Ordinary{group}.{name});'
+                             for name,_,width,before,id_key,bound_keys in entries)
+        signature = "string,int,bool,bool,int,System.Func<OrmSession,int,List<int>>,System.Func<OrmSession,int,List<int>>"
         text = (f"{imports}internal static class {group}\n{{\n{methods}\n}}\n"
                 '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Check ordered seek direction and composite cursor bounds.")]\n'
                 f"internal static class Ordinary{group}\n{{\n{methods}\n}}\ninternal static class {group}Controls\n{{\n"
