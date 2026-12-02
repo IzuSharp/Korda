@@ -6,8 +6,8 @@ import shutil
 
 PROFILE_LIMITED = {
     "Power": "sqlite.compile-option.enable-math-functions",
-    "DecrementColumn": "vendor.profile-unavailable",
-    "IncrementColumn": "vendor.profile-unavailable",
+    "DecrementColumn": "CubridDecr",
+    "IncrementColumn": "CubridIncr",
 }
 
 
