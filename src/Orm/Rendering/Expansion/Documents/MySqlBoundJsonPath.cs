@@ -25,8 +25,11 @@ internal static class MySqlBoundJsonPath
             "steps AS (SELECT i,LEFT(tail,1) AS kind,SUBSTRING(tail,2,(" + length + ")-IF(LEFT(tail,1)='[',2,1)) AS arg," +
             "strict_mode FROM tokens WHERE tail<>''),");
         const string unwrap = "s.kind='.' AND NOT s.strict_mode AND JSON_TYPE(w.v)='ARRAY'";
+        // MariaDB may evaluate a correlated JSON_OBJECT_TO_ARRAY on the empty
+        // object during recursion and raise 4038. An empty object has no members.
         string member = mysql ? "JSON_EXTRACT(h.obj,CONCAT('$.',s.arg))" :
-            "(SELECT COALESCE(k.v,'null') FROM JSON_TABLE(JSON_OBJECT_TO_ARRAY(h.obj),'$[*]' " +
+            "(SELECT COALESCE(k.v,'null') FROM JSON_TABLE(CASE WHEN JSON_TYPE(h.obj)='OBJECT' AND JSON_LENGTH(h.obj)>0 " +
+            "THEN JSON_OBJECT_TO_ARRAY(h.obj) ELSE '[]' END,'$[*]' " +
             "COLUMNS(n FOR ORDINALITY,label LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
             "WHERE CONVERT(k.label USING binary)=CONVERT(s.arg USING binary) ORDER BY k.n DESC LIMIT 1)";
         // Append an ordinal only while descending an array. Eight hexadecimal digits

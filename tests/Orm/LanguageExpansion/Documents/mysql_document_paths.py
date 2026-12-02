@@ -30,6 +30,8 @@ def verify(client, family, directory, env=None):
             (doc, "$.name", "new", ["new"]),
             (doc, "$.z", None, [None]),
             (doc, "$.absent", "missing", None),
+            ("{}", "$.items[0].v", "missing", None),
+            ("{}", "strict $.items[0].v", "invalid", None),
             (doc, "strict $.absent", "invalid", None),
             ("null", "$", None, [None]),
             (None, "$.items[0].v", None, None),
