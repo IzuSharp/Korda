@@ -11,13 +11,15 @@ internal static class SqliteJsonPathWriter
             throw Reject("profile", "This lowering requires the SQLite 3.45 JSON1 profile.");
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = node.ResultType == SqlTypes.NullableText.Descriptor;
+        int? width = !query && node.ResultType.Nullability == SqlNullability.Nullable ? JsonConstructorResult.CharacterLimit(node.ResultType) : null;
+        bool scalarWire = width.HasValue || !query && node.ResultType == SqlTypes.NullableBinary.Descriptor;
         bool boolean = node.ResultType == SqlTypes.NullableBoolean.Descriptor;
         var bounds = SqliteJsonIntegerWriter.Bounds(node.ResultType);
         bool integral = boolean || bounds.HasValue;
         bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor;
         var temporal = SqliteJsonTemporalReturning.Target(node.ResultType);
         bool typedScalar = integral || uuid || temporal is not null;
-        if (!text && !typedScalar && node.ResultType != Sql.NullableJsonType.Descriptor)
+        if (!text && !typedScalar && !scalarWire && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
             || pathNode.Type != SqlTypes.Text.Descriptor)
@@ -56,6 +58,12 @@ internal static class SqliteJsonPathWriter
         writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : "WHEN many IS NOT NULL THEN 1 ELSE ");
         if (query && !typedScalar)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
+        else if (scalarWire)
+        {
+            writer.Write("CASE WHEN j IS NULL THEN NULL ELSE ");
+            SqliteJsonScalarWire.Write(width, writer);
+            writer.Write(" END");
+        }
         else if (temporal is not null) temporal.WriteValue(query, writer);
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write("CASE WHEN j IS NULL THEN NULL ELSE 1 END");

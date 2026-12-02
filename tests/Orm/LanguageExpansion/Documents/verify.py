@@ -13,6 +13,7 @@ import os
 import platform
 import shlex
 import sqlite3
+import sqlite_json_scalar_wire
 import subprocess
 import sys
 import tempfile
@@ -80,6 +81,7 @@ def verify_postgres(psql, directory):
                               stdout=subprocess.PIPE, input=sql).stdout.strip()
 
     assert run((directory / "PostgreSql-inspection.sql").read_text()) == "17|23|<r/>|29"
+    sqlite_json_scalar_wire.verify(directory, run)
     assert int(run("SHOW server_version_num")) // 10000 == 18
     postgres_json_value_defaults.verify(directory, run)
     row = json.loads(run((directory / "postgres.sql").read_text()))
@@ -181,6 +183,7 @@ def main():
                         "-p:PublishAot=true", "-o", out], check=True)
         subprocess.run([out / "Korda.Orm.LanguageExpansion.Tests", sql], check=True)
         verify_sqlite(sql)
+        if not sys.argv[1:]: sqlite_json_scalar_wire.verify(sql)
         if low_packet := os.environ.get("KORDA_DOCUMENT_MYSQL_LOW_PACKET_CLIENT"):
             ordered_json_arrays.verify_low_packet(shlex.split(low_packet),sql)
         if sys.argv[1:]:
