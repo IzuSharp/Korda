@@ -152,6 +152,8 @@ if (suite is "all" or "semantics" or "grouping")
 if (suite is "all" or "semantics" or "sources")
     StructuralJoinCases.VerifySources(compilation.RemoveAllSyntaxTrees(), profiles);
 
+if (suite is "all" or "semantics" or "select-models")
+    StructuralJoinCases.VerifySelections(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "routines")
     RoutineMetadataCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "function-outputs")

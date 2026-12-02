@@ -156,6 +156,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadComposite(input, out var composite)) return composite;
         if (TryReadDecfloat(input, out var decfloatValue)) return decfloatValue;
         if (TryReadPercentile(input, out var percentile)) return percentile;
+        if (TryReadSelection(input, out var selection)) return selection;
         if (TryReadGrouping(input, out var grouping)) return grouping;
         if (TryReadAggregate(input, out var aggregate)) return aggregate;
         if (TryReadTypedAtom(input, out var typedAtom)) return typedAtom;
