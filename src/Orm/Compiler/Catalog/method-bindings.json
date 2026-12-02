@@ -559364,6 +559364,390 @@
       "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured",
       "AvailabilityId": "atom.a02.value"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.InsertRowSet`1.Values``1(System.Collections.Generic.ICollection{``0})",
+      "DeclaringType": "Korda.Orm.InsertRowSet`1",
+      "MethodName": "Values",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.Collections.Generic.ICollection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!0",
+      "OperationId": "insert.values",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.InsertRowSet`1.Values",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.InsertRowSet`1.Values",
+      "AvailabilityId": "insert.values"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.InsertRowsN.Values(Korda.Orm.DynamicRecord)",
+      "DeclaringType": "Korda.Orm.InsertRowsN",
+      "MethodName": "Values",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DynamicRecord"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertRowsN",
+      "OperationId": "insert.values",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.InsertRowsN.Values",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.InsertRowsN.Values",
+      "AvailabilityId": "insert.values"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.InsertRowsN.Values(System.Object[])",
+      "DeclaringType": "Korda.Orm.InsertRowsN",
+      "MethodName": "Values",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertRowsN",
+      "OperationId": "insert.values",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.InsertRowsN.Values",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.InsertRowsN.Values",
+      "AvailabilityId": "insert.values"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.InsertRowsN.ValuesOfRecords(Korda.Orm.DynamicRecord[])",
+      "DeclaringType": "Korda.Orm.InsertRowsN",
+      "MethodName": "ValuesOfRecords",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DynamicRecord[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertRowsN",
+      "OperationId": "insert.records",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.InsertRowsN.ValuesOfRecords",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.InsertRowsN.ValuesOfRecords",
+      "AvailabilityId": "insert.records"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.InsertRowsN.ValuesOfRecords(System.Collections.Generic.IEnumerable{Korda.Orm.DynamicRecord})",
+      "DeclaringType": "Korda.Orm.InsertRowsN",
+      "MethodName": "ValuesOfRecords",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.DynamicRecord>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertRowsN",
+      "OperationId": "insert.records",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.InsertRowsN.ValuesOfRecords",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.InsertRowsN.ValuesOfRecords",
+      "AvailabilityId": "insert.records"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Values(Korda.Orm.KeyedMergeColumnsN,System.Object[])",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Values",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.KeyedMergeColumnsN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMerge",
+      "OperationId": "keyed-merge.values",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Values",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Values",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Values``1(Korda.Orm.KeyedMergeColumns,System.Collections.Generic.ICollection{``0})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Values",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.KeyedMergeColumns",
+        "System.Collections.Generic.ICollection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMerge",
+      "OperationId": "keyed-merge.values",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Values",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Values",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.KeyedMergeOperations.Values``1(Korda.Orm.KeyedMergeColumnsN,System.Collections.Generic.ICollection{``0})",
+      "DeclaringType": "Korda.Orm.KeyedMergeOperations",
+      "MethodName": "Values",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.KeyedMergeColumnsN",
+        "System.Collections.Generic.ICollection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.KeyedMerge",
+      "OperationId": "keyed-merge.values",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.KeyedMergeOperations.Values",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.KeyedMergeOperations.Values",
+      "AvailabilityId": "keyed-merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.Values(Korda.Orm.MergeInsertValuesN,System.Object[])",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "Values",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.MergeInsertValuesN",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeBuilder",
+      "OperationId": "merge.insert-values",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.Values",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.Values",
+      "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.Values``1(Korda.Orm.MergeInsertValues,System.Collections.Generic.ICollection{``0})",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "Values",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.MergeInsertValues",
+        "System.Collections.Generic.ICollection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeBuilder",
+      "OperationId": "merge.insert-values",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.Values",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.Values",
+      "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.Values``1(Korda.Orm.MergeInsertValuesN,System.Collections.Generic.ICollection{``0})",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "Values",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.MergeInsertValuesN",
+        "System.Collections.Generic.ICollection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeBuilder",
+      "OperationId": "merge.insert-values",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.Values",
+      "ResultRuleId": "mutation.typed-values",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.Values",
+      "AvailabilityId": "merge.pg18"
     }
   ]
 }

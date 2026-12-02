@@ -16,5 +16,6 @@ internal sealed record ClosedMutationCommand(IInvocationOperation Call, Mutation
 internal sealed record FrozenMutationValues(MethodBinding Binding, ImmutableArray<SqlTypeDescriptor> Types,
     ImmutableArray<IArgumentOperation> Arguments, INamedTypeSymbol? Record, int RowCount, bool Sequence)
 {
+    internal IInvocationOperation? InputCall { get; init; }
     internal int SlotCount => RowCount * Types.Length;
 }
