@@ -192,6 +192,9 @@ internal static class SqliteJsonPathCases
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
+        Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Value("not a timestamp")), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "returning");
         foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })

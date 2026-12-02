@@ -17,10 +17,11 @@ def verify(root, config, version, env, run):
     shutil.copyfile(config, app / "NuGet.Config")
     project = app / "Consumer.csproj"
     project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
-<OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+<OutputType>Exe</OutputType><RuntimeIdentifier>linux-x64</RuntimeIdentifier><PublishAot>true</PublishAot><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]"/></ItemGroup></Project>''')
     (app / "Program.cs").write_text('''using Korda.Orm; using Korda.Orm.Execution; using Korda.Orm.Sqlite; using Microsoft.Data.Sqlite;
 [assembly: SqlPrecompile(SqlPrecompilePolicy.Require)]
+if (System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("This test requires Native AOT.");
 using var db = new SqliteConnection("Data Source=:memory:"); db.Open();
 foreach (int limit in new[] { 32766, 41 })
 {
@@ -29,7 +30,9 @@ foreach (int limit in new[] { 32766, 41 })
     TemporalCarrierChecks.Run(session);
 }
 ''')
-    run("dotnet", "run", "--project", project, "-c", "Release", env=env)
+    output = app / "publish"
+    run("dotnet", "publish", project, "-c", "Release", "-o", output, env=env)
+    run(output / "Consumer", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
