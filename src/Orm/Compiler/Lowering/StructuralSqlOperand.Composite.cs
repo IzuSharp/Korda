@@ -155,7 +155,7 @@ internal sealed partial class StructuralSqlOperand
         return Sql.CompositeHierarchy(entries);
     }
 
-    private static bool IsIdentitySnapshot(IOperation argument) =>
+    internal static bool IsIdentitySnapshot(IOperation argument) =>
         argument is IDelegateCreationOperation { Target: IAnonymousFunctionOperation lambda } &&
         !lambda.Symbol.IsAsync && lambda.Symbol.Parameters is [{ RefKind: RefKind.None } parameter] &&
         lambda.Body.Operations is [IReturnOperation { ReturnedValue: IParameterReferenceOperation value }] &&

@@ -1,12 +1,20 @@
 namespace Korda.Orm;
 
+internal interface ITableIdentity
+{
+    Table Table { get; }
+    IField Field { get; }
+}
+
 /// <summary>A schema assertion identifying the generated identity field of a physical table.</summary>
-public sealed class TableIdentity<T>
+public sealed class TableIdentity<T> : ITableIdentity
 {
     /// <summary>The table defining the identity.</summary>
     public Table Table { get; }
     /// <summary>The physical identity column with its declared carrier.</summary>
     public Field<T> Field { get; }
+
+    IField ITableIdentity.Field => Field;
 
     internal TableIdentity(Table table, Field<T> field) => (Table, Field) = (table, field);
 }
