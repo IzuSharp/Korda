@@ -23,8 +23,8 @@ def write(directory):
                                              ("Json", "Sql.GetDataType<JsonText?>()", "?.JsonData()")):
                 name = shape + ("Empty" if empty else "Rows") + target
                 query = (f'Sql.Select({aggregate}.NullOnNull().Returning({descriptor})).From(t)'
-                         f'.Where(t.Column("bucket",SqlTypes.Int32).Eq({2 if empty else 1})).Single(session){read}')
-                methods.append(f'    internal static string? {name}(OrmSession session) {{ var t=Table.Define(Sql.Name("constructor_aggregate_rows")); return {query}; }}')
+                         f'.Where(t.Column("bucket",SqlTypes.Int32).Eq(Sql.Literal({2 if empty else 1}))).Single(session)')
+                methods.append(f'    internal static string? {name}(OrmSession session) {{ var t=Table.Define(Sql.Name("constructor_aggregate_rows")); var result = {query}; return result{read}; }}')
                 cases.append(dict(method=name, shape=shape, empty=empty, source=entry["Id"], symbol=documentation_id(symbol)))
     assert len(cases) == 8 and len({r["source"] for r in cases}) == 2
     lines = ["#nullable enable", "using Korda.Orm;", "using Korda.Orm.Execution;", "using System.Text.Json;", "using System.Data.Common;"]
