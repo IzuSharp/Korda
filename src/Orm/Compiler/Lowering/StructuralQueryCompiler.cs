@@ -96,6 +96,7 @@ internal static class StructuralQueryCompiler
              matcher.Match(window.TargetMethod).Binding?.OperationId == "atom.a02.literal" &&
              window.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.closed")))
             return true;
+        if (binding.ResultRuleId == "cte.mutation-body" && StructuralSqlOperand.IsReturningCommand(source)) return true;
         if (binding.ResultRuleId is "declared.closed-fragment" or "metadata.star-projection" or "mutation.returning-model" or "cte.row-body" or "cte.query-model" or "relation.closed-join" or "query.closed-filter" or "query.closed-lock" or "relation.closed-source") return true;
         if ((binding.OperationId is "query.order" or "select.from" || binding.ReplayRecipeId == "Korda.Orm.QueryOperations.LimitLiteral") &&
             source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
@@ -171,7 +172,7 @@ internal static class StructuralQueryCompiler
     {
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
-        var reader = new StructuralSqlOperand(matcher, recipes);
+        var reader = new StructuralSqlOperand(matcher, recipes) { ReadProjectedColumns = StructuralSqlOperand.IsReturningCommand(source) };
         try
         {
             if (reader.Read(source, source.Type!) is IStatementPart statement &&

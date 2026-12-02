@@ -1,0 +1,66 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class InsertArbiterConsumer
+{
+    internal static void Prepare(DbConnection db, DatabaseFamily family)
+    {
+        using var command = db.CreateCommand();
+        void Run(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        Run("CREATE TEMPORARY TABLE IF NOT EXISTS write_arbiter_unique(id INTEGER NOT NULL,slot INTEGER UNIQUE,v INTEGER NOT NULL,active BOOLEAN,CONSTRAINT arbiter_unique_pk PRIMARY KEY(id))");
+        Run("CREATE TEMPORARY TABLE IF NOT EXISTS write_arbiter_partial(id INTEGER PRIMARY KEY,slot INTEGER NOT NULL,v INTEGER NOT NULL,active BOOLEAN)");
+        if (family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite)
+        {
+            Run("CREATE UNIQUE INDEX IF NOT EXISTS arbiter_only_active ON write_arbiter_partial(slot) WHERE active");
+            string boolean = family == DatabaseFamily.Sqlite ? "1" : "TRUE";
+            Run($"CREATE UNIQUE INDEX IF NOT EXISTS arbiter_active_equals_true ON write_arbiter_partial(slot) WHERE active = {boolean}");
+        }
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, DatabaseFamily family, string declaration,
+        string mode, string result, string form, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        bool mysql = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+        bool partial = mode == "Partial";
+        bool foreign = form == "Foreign" && family != DatabaseFamily.PostgreSql;
+        string? refusal = mysql && mode != "AnyUpdate" ? "AnyUniqueKeyUpdate" :
+            (!mysql && mode == "AnyUpdate" || family == DatabaseFamily.Sqlite && mode == "Constraint") ? "ConflictTarget" :
+            foreign ? "Sql.Fragment" : null;
+        string table = partial ? "write_arbiter_partial" : "write_arbiter_unique";
+        using var command = db.CreateCommand();
+        void Run(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        foreach (bool seeded in new[] {true,false})
+        foreach (var apply in new[] {ordinary,compiled})
+        {
+            Run("DELETE FROM " + table);
+            if (seeded) Run($"INSERT INTO {table} VALUES(201,10,41,TRUE)");
+            if (partial) Run($"INSERT INTO {table} VALUES(998,10,812,NULL)");
+            Run($"INSERT INTO {table} VALUES(999,{(partial ? 10 : 99)},811,FALSE)");
+            if (refusal is not null)
+            {
+                try { apply(session); throw new InvalidDataException(declaration + " accepted the unavailable arbiter."); }
+                catch (KordaOrmException e) when (e.Operation == refusal && e.Code == (foreign && !mysql ? "KORM-DIALECT-001" : "KORM-DIALECT-004")) { }
+            }
+            else
+            {
+                int expected = !seeded ? 1 : result == "Ignore" ? 0 : mysql ? 2 : 1;
+                if (apply(session) != expected) throw new InvalidDataException(declaration + " returned a wrong conflict count.");
+            }
+            command.CommandText = $"SELECT id,slot,v FROM {table} ORDER BY id";
+            using var rows = command.ExecuteReader();
+            if (seeded || refusal is null)
+            {
+                int key = partial && !seeded ? 202 : 201;
+                int slot = partial || seeded && (refusal is not null || result != "UpdateSlot") ? 10 : 20;
+                int value = seeded && (refusal is not null || result == "Ignore") ? 41 : 707;
+                if (!rows.Read() || rows.GetInt32(0) != key || rows.GetInt32(1) != slot || rows.GetInt32(2) != value)
+                    throw new InvalidDataException(declaration + " changed the matched row or proposed values.");
+            }
+            if (partial && (!rows.Read() || rows.GetInt32(0) != 998 || rows.GetInt32(1) != 10 || rows.GetInt32(2) != 812))
+                throw new InvalidDataException(declaration + " changed the row with a SQL NULL index predicate.");
+            if (!rows.Read() || rows.GetInt32(0) != 999 || rows.GetInt32(1) != (partial ? 10 : 99) || rows.GetInt32(2) != 811 || rows.Read())
+                throw new InvalidDataException(declaration + " changed the inactive or unrelated row.");
+        }
+    }
+}

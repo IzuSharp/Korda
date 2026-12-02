@@ -1,0 +1,51 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class WriteLimitConsumer
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS write_limit_rows(id INTEGER PRIMARY KEY,priority INTEGER NOT NULL,v INTEGER NOT NULL)";
+        command.ExecuteNonQuery();
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, DatabaseFamily family, string declaration,
+        string action, string effect, string mode, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        string? refusal = mode == "Ordinal" && (family == DatabaseFamily.MySql || family == DatabaseFamily.MariaDb && action == "Delete") ? "MutationOrderOrdinal" :
+            mode == "ReturnId" && (family == DatabaseFamily.MySql || family == DatabaseFamily.MariaDb && action == "Update") ? action + "Returning" : null;
+        int[] affected = refusal is null ? effect switch
+        {
+            "First" => [201], "Middle" => [202], "Last" => [203], "FirstTwo" => [201,202], "None" => [],
+            _ => throw new InvalidDataException("Unknown fixture effect.")
+        } : [];
+        using var command = db.CreateCommand();
+        foreach (var apply in new[] {ordinary,compiled})
+        {
+            command.CommandText = "DELETE FROM write_limit_rows"; command.ExecuteNonQuery();
+            command.CommandText = "INSERT INTO write_limit_rows VALUES(201,3,41),(202,3,42),(203,1,43),(999,9,811)"; command.ExecuteNonQuery();
+            if (refusal is null)
+            {
+                int expected = mode switch { "ReturnId" => 201, "MetadataTrue" => 1, "MetadataFalse" => 0, _ => affected.Length };
+                if (apply(session) != expected) throw new InvalidDataException(declaration + " returned a wrong count, projection or CTE value.");
+            }
+            else
+            {
+                try { apply(session); throw new InvalidDataException(declaration + " accepted an unavailable profile."); }
+                catch (KordaOrmException e) when (e.Operation == refusal && e.Code == (mode=="Ordinal" ? "KORM-DIALECT-001" : "KORM-DIALECT-005")) { }
+            }
+            command.CommandText = "SELECT id,v FROM write_limit_rows ORDER BY id";
+            using var rows = command.ExecuteReader();
+            foreach (var (key,original) in new[] {(201,41),(202,42),(203,43),(999,811)})
+            {
+                bool changed=Array.IndexOf(affected,key)>=0;
+                if (changed && action=="Delete") continue;
+                if (!rows.Read() || rows.GetInt32(0)!=key || rows.GetInt32(1)!=(changed ? 707 : original))
+                    throw new InvalidDataException(declaration + " selected the wrong row or changed the sentinel.");
+            }
+            if (rows.Read()) throw new InvalidDataException(declaration + " left unexpected rows.");
+        }
+    }
+}
