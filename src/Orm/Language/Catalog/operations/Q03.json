@@ -3916,7 +3916,7 @@
       "ConversionRule": "The SQL array element or builtin series result determines the output descriptor.",
       "ScopeRule": "Table functions bind a fresh relation identity; sibling references require a lateral join or decorated function.",
       "ResultShapeRule": "Statically named columns, optionally followed by the non-null ordinal.",
-      "SemanticConstructor": "Korda.Orm.Sql.Unnest",
+      "SemanticConstructor": "Korda.Orm.Sql.Unnest | Korda.Orm.SqlTableFunctionCall`1..ctor",
       "Renderer": "Korda.Orm.TableFunctionWriter.TryWrite",
       "AvailabilityId": "default",
       "ValidatorIds": [
