@@ -95,10 +95,11 @@ public sealed class PostgreSqlServices : ProviderServices
             type = range;
         else if (wire.Namespace == "pg_catalog" && wire.InternalName == "tid")
             type = member.IsNullable ? SqlTypes.NullableTupleId.Descriptor : SqlTypes.TupleId.Descriptor;
-        else if (wire.Namespace == "pg_catalog" && wire.InternalName == "inet")
-            type = member.IsNullable ? AdvancedTypeCatalog.Inet.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Inet.Type.Descriptor;
-        else if (wire.Namespace == "pg_catalog" && wire.InternalName == "cidr")
-            type = member.IsNullable ? AdvancedTypeCatalog.Cidr.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Cidr.Type.Descriptor;
+        else if (wire.Namespace == "pg_catalog" && wire.InternalName is "inet" or "cidr")
+        {
+            var id = wire.InternalName == "inet" ? AdvancedTypeCatalog.Inet.Type.Descriptor.Id : AdvancedTypeCatalog.Cidr.Type.Descriptor.Id;
+            type = new(id, typeof(T), member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull, new());
+        }
         else
         {
             try { type = Sql.GetDataType<T>().Descriptor; }

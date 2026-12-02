@@ -4,6 +4,8 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="../../Providers/PostgreSql/OptionalNetworkQueries.cs" Link="OptionalNetworkQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Providers/PostgreSql/NetworkCarriers.cs" Link="NetworkCarriers.cs.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Providers/PostgreSql/RegisteredNetworkQueries.cs" Link="RegisteredNetworkQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Providers/PostgreSql/ReferenceDomainQueries.cs" Link="ReferenceDomainQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Providers/PostgreSql/DeclaredLabelQueries.cs" Link="DeclaredLabelQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../Build/Integrated/QualifiedExtensionQueries.cs.txt" Link="QualifiedExtensionQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />

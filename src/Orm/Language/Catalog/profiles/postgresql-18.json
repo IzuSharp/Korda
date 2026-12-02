@@ -35383,14 +35383,16 @@
     {
       "OperationId": "pg-type.cidr",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "nested.closed-declaration"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.closed-provider-codec",
-      "RequiredCodecIds": [],
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.cidr.registered-carrier.v1"
+      ],
       "Transport": "Any"
     },
     {
@@ -35544,14 +35546,16 @@
     {
       "OperationId": "pg-type.inet",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "nested.closed-declaration"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.closed-provider-codec",
-      "RequiredCodecIds": [],
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "postgresql.inet.registered-carrier.v1"
+      ],
       "Transport": "Any"
     },
     {

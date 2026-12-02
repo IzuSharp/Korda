@@ -124741,6 +124741,16 @@
           "ReceiverKind": "RegisteredRange",
           "OperationId": "pg-type.range",
           "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "RegisteredCidr",
+          "OperationId": "pg-type.cidr",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "RegisteredInet",
+          "OperationId": "pg-type.inet",
+          "AvailabilityId": "default"
         }
       ]
     },
@@ -124867,6 +124877,16 @@
         {
           "ReceiverKind": "RegisteredRange",
           "OperationId": "pg-type.range",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "RegisteredCidr",
+          "OperationId": "pg-type.cidr",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "RegisteredInet",
+          "OperationId": "pg-type.inet",
           "AvailabilityId": "default"
         }
       ]

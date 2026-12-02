@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "b126538b60d4a9f576bb69b889547354bd258835829237c8b1bd4950e269d537";
+    internal const string Hash = "290a2a7357a9d5f7a68ce266b03e183b596f4b364596f9ca7d5612f24e920037";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5161,8 +5161,8 @@ internal static class ExpansionCatalog
             [], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("order.preference", "default", SqlCapabilityState.Native,
             ["order.field", "order.position", "order.cursor"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
-        new("pg-type.cidr", "default", SqlCapabilityState.Unimplemented,
-            ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
+        new("pg-type.cidr", "default", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.cidr.registered-carrier.v1"], CommandTransportRequirement.Any),
         new("pg-type.cidr", "pg_catalog.cidr", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.cidr.exact.v1"], CommandTransportRequirement.Any),
         new("pg-type.citext", "default", SqlCapabilityState.Native,
@@ -5183,8 +5183,8 @@ internal static class ExpansionCatalog
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.qualified.hstore.v1"], CommandTransportRequirement.Any),
         new("pg-type.hstore", "public.hstore", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.public.hstore.v1"], CommandTransportRequirement.Any),
-        new("pg-type.inet", "default", SqlCapabilityState.Unimplemented,
-            ["nested.closed-declaration"], null, ExpansionPhase.None, "postgresql.closed-provider-codec", [], CommandTransportRequirement.Any),
+        new("pg-type.inet", "default", SqlCapabilityState.Native,
+            ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.inet.registered-carrier.v1"], CommandTransportRequirement.Any),
         new("pg-type.inet", "pg_catalog.inet", SqlCapabilityState.Native,
             ["nested.closed-declaration"], null, ExpansionPhase.None, null, ["postgresql.inet.exact.v1"], CommandTransportRequirement.Any),
         new("pg-type.ltree", "default", SqlCapabilityState.Native,
