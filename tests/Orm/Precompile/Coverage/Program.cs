@@ -8,6 +8,11 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
+if (args is ["--write-vendor-profiles", var vendorOutput])
+{
+    MathProfileCases.WriteConfiguration(vendorOutput, VendorProfileCases.Profiles(), "have_compress");
+    return;
+}
 if (args is ["--write-math-profiles", var output])
 {
     MathProfileCases.WriteConfiguration(output);
@@ -139,7 +144,7 @@ if (args is [_, _, "order-metadata", var orderMetadata])
 }
 if (args is [_, _, "vendor-binary-sources", var binarySources])
 {
-    DegreeSourceCases.Verify(binarySources, "vendor-binary-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    DegreeSourceCases.Verify(binarySources, "vendor-binary-sources.json", compilation.RemoveAllSyntaxTrees(), catalog, VendorProfileCases.Profiles());
     return;
 }
 if (args is [_, _, "sort-keys", var sortKeys])
@@ -423,7 +428,8 @@ DegreeSourceCases.Verify(args[3], "order-declarations.json", compilation.RemoveA
 DegreeSourceCases.Verify(args[3], "page-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "compound-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "order-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
-DegreeSourceCases.Verify(args[3], "vendor-binary-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+MathProfileCases.WriteConfiguration(Path.Combine(args[3], "vendor-profiles.json"), VendorProfileCases.Profiles(), "have_compress");
+DegreeSourceCases.Verify(args[3], "vendor-binary-sources.json", compilation.RemoveAllSyntaxTrees(), catalog, VendorProfileCases.Profiles());
 DegreeSourceCases.Verify(args[3], "sort-keys.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "with-mutation-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "grouping-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);

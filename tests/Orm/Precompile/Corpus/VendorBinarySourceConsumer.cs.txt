@@ -10,6 +10,18 @@ internal sealed class VendorBinarySourceConsumer(DbConnection db, OrmSession ses
     private static readonly byte[] Key = [0x01, 0x02, 0x03];
     private const string Text = "Korda-é";
 
+    internal static void VerifyServer(DbConnection db, DatabaseFamily family)
+    {
+        if (family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)) return;
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = "SELECT @@have_compress, @@session.block_encryption_mode" +
+            (family == DatabaseFamily.MariaDb ? ", @@session.old_passwords, @@session.group_concat_max_len" : "");
+        using var settings = cmd.ExecuteReader();
+        if (!settings.Read() || settings.GetString(0) != "YES" || settings.GetString(1) != "aes-128-ecb" ||
+            family == DatabaseFamily.MariaDb && (Convert.ToInt32(settings.GetValue(2)) != 0 || Convert.ToUInt64(settings.GetValue(3)) != 1048576))
+            throw new InvalidDataException("The server configuration differs from the package fixture's declared profile.");
+    }
+
     internal void Check(string source, string operation, bool text, int arity,
         Func<OrmSession,byte[],byte[],string,object?> compiled, Func<OrmSession,byte[],byte[],string,object?> ordinary)
     {
