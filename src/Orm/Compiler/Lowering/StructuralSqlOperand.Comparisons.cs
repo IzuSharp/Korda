@@ -19,7 +19,7 @@ internal sealed partial class StructuralSqlOperand
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding) return false;
         var method = call.TargetMethod;
         string owner = method.ContainingType.Name;
-        if (binding.ResultRuleId == "subquery.record-comparison" && ReferenceEquals(call, CapturedCall) &&
+        if (binding.ResultRuleId == "subquery.record-comparison" && (ReferenceEquals(call, CapturedCall) || ReferenceEquals(call, CapturedRecordLower)) &&
             binding.SemanticRecipeId == $"Korda.Orm.{owner}.{method.Name}")
         {
             result = ReadRecordSubquery(call, binding);

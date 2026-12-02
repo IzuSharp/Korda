@@ -1555,7 +1555,9 @@
         "Q04-RANGE-NULLS",
         "Q04-RANGE-CARDINALITY",
         "Q04-RANGE-VOLATILITY",
-        "Q04-RECORD-CELL"
+        "Q04-RECORD-CELL",
+        "tests/Orm/Precompile/Corpus/select_record_bounds.py#write",
+        "tests/Orm/Precompile/Coverage/SelectRecordBoundCases.cs#Verify"
       ]
     },
     {
@@ -1947,8 +1949,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.cb6da065c66e5adb9bdea5cb",
@@ -1988,7 +1990,7 @@
           "Parameters": [
             {
               "Name": "upper",
-              "Type": "Korda.Orm.Query`1<!0>",
+              "Type": "Korda.Orm.DynamicRecord",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1997,8 +1999,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.compare.5147ae4a9058d5876622c15d",
@@ -4190,7 +4192,7 @@
           "Parameters": [
             {
               "Name": "upper",
-              "Type": "Korda.Orm.Query`1<!0>",
+              "Type": "Korda.Orm.DynamicRecord",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -4199,8 +4201,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.ef86adce026c2dbe1039bcb9",
@@ -4249,8 +4251,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.2aeddb5bb4bd760adf8e6a24",
@@ -4290,7 +4292,7 @@
           "Parameters": [
             {
               "Name": "upper",
-              "Type": "Korda.Orm.Query`1<!0>",
+              "Type": "Korda.Orm.DynamicRecord",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -4299,8 +4301,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.73d8f3886dfa52ebbff16879",
@@ -4349,8 +4351,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.7423c2ae5bc4d0d6240ab033",

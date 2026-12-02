@@ -26,6 +26,8 @@ internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argum
 
 internal sealed record RecordNavigationCell(ILocalReferenceOperation Record, int Column, string TypeMember);
 
+internal sealed record SubqueryRecordLower(IInvocationOperation Call, MethodBinding Binding);
+
 internal sealed record SamplingInputPair(IInvocationOperation Size, MethodBinding SizeMethod);
 
 internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocationOperation Call, MethodBinding Method,
@@ -37,6 +39,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
     internal ImmutableArray<IInvocationOperation> RoutineValues { get; init; } = [];
     internal ListParameterShape? MembershipList { get; init; }
     internal SamplingInputPair? SamplingPair { get; init; }
+    internal SubqueryRecordLower? RecordLower { get; init; }
     internal int RelationCount { get; init; }
     internal ImmutableArray<ILocalReferenceOperation> SurroundingTables { get; init; } = [];
     internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;
