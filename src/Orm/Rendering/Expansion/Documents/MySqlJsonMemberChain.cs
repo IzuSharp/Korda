@@ -6,7 +6,13 @@ namespace Korda.Orm;
 internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberWriter.Selection> Steps)
 {
     internal static MySqlJsonMemberChain? SignedInput(SqlTypeDescriptor? type, SqlNode document, string path) =>
-        type?.Id.Value is "int16" or "int32" or "int64" && document is ParameterNode or LiteralNode ? Parse(path) : null;
+        type?.Id.Value is "int16" or "int32" or "int64" ? ForInput(document, path) : null;
+
+    internal static MySqlJsonMemberChain? ForInput(SqlNode document, string path)
+    {
+        if (document is not (LiteralNode or ParameterNode or ColumnNode) || Parse(path) is not { } chain) return null;
+        return chain;
+    }
 
     internal static MySqlJsonMemberChain? Parse(string input)
     {

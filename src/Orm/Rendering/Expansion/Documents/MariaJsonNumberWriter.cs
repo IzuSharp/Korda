@@ -10,13 +10,20 @@ internal static class MariaJsonNumberWriter
         // The enclosing SELECT has already bound each outer column. Keep the three private
         // JSON_TABLE aliases disjoint even when an outer table uses one of the same names.
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, () => UnsupportedDefault(target));
-        string? empty = Outcome(node.OnEmpty, target, prefix);
-        string? error = Outcome(node.OnError, target, prefix);
+        bool mariaColumn = chain is not null && document is ColumnNode;
+        string present = prefix + (mariaColumn ? "status.present" : "j.present");
+        string? empty = Outcome(node.OnEmpty, target, present);
+        string? error = Outcome(node.OnError, target, present);
         bool floating = target.Store == "DOUBLE";
         bool single = node.Returning == SqlTypes.NullableFloat32.Descriptor;
         writer.Write(single ? "(SELECT CAST(CAST(" : "(SELECT CAST(");
-        writer.Write($"CASE WHEN {prefix}j.present=0 THEN ");
+        writer.Write($"CASE WHEN {present}=0 THEN ");
         WriteOutcome(empty, node.OnEmpty, target, writer);
+        if (mariaColumn)
+        {
+            writer.Write($" WHEN {present}<>1 THEN ");
+            WriteOutcome(error, node.OnError, target, writer);
+        }
         writer.Write($" WHEN {prefix}j.v IS NULL OR JSON_TYPE({prefix}j.v)='NULL' THEN NULL WHEN ");
         if (floating)
         {
@@ -39,7 +46,12 @@ internal static class MariaJsonNumberWriter
         // A FLOAT sent directly as text loses low bits. The existing checked Single reader accepts its exact widening.
         writer.Write(floating ? $" ELSE {prefix}j.w" : $" ELSE {prefix}k.n");
         writer.Write(single ? " END AS FLOAT) AS DOUBLE)" : $" END AS {target.Store})");
-        if (chain is not null)
+        if (mariaColumn)
+        {
+            writer.Write(" FROM ");
+            MariaJsonColumnMembers.WriteSources((ColumnNode)document, chain!, prefix, writer);
+        }
+        else if (chain is not null)
         {
             writer.Write(" FROM (SELECT picked.present, decoded.v, decoded.t FROM ");
             chain.WriteScalarInput(document, writer);
@@ -93,10 +105,10 @@ internal static class MariaJsonNumberWriter
         writer.Write(" AS " + target.Store + ")");
     }
 
-    private static string? Outcome(DocumentOutcome outcome, JsonNumberTarget target, string prefix) => outcome.Policy switch
+    private static string? Outcome(DocumentOutcome outcome, JsonNumberTarget target, string present) => outcome.Policy switch
     {
         DocumentOnOutcome.Default or DocumentOnOutcome.Null => "NULL",
-        DocumentOnOutcome.Error => $"(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE {prefix}j.present>=0)",
+        DocumentOnOutcome.Error => $"(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS e WHERE {present} IS NOT NULL)",
         DocumentOnOutcome.Value when outcome.DefaultValue is ParameterNode or ColumnNode => null,
         DocumentOnOutcome.Value when outcome.DefaultValue is LiteralNode { Value: TypedLiteral.NullValue } => "NULL",
         DocumentOnOutcome.Value when JsonNumberTarget.FixedValue(outcome, target.Store) is { } value => value,

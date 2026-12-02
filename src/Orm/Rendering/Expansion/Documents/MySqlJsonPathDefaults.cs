@@ -18,33 +18,37 @@ internal static class MySqlJsonPathDefaults
         string alias = prefix + "j";
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         bool counted = !mysql && member is not null || objectWildcardStrict.HasValue || memberChain is not null;
+        bool mariaColumn = !mysql && memberChain is not null && document is ColumnNode;
+        string present = (mariaColumn ? prefix + "status" : alias) + ".present";
         string parent = alias + ".v";
         string isArray = $"JSON_TYPE({parent})='ARRAY'";
-        string multiple = counted ? alias + ".present>1" : $"({isArray} AND JSON_LENGTH({parent})>1)";
+        string multiple = counted ? present + ">1" : $"({isArray} AND JSON_LENGTH({parent})>1)";
         string item = sequence && !counted
             ? $"(CASE WHEN {isArray} THEN JSON_EXTRACT({parent},'$[0]') ELSE COALESCE({parent},'null') END)"
             : $"COALESCE({parent},'null')";
 
         bool wrapped = query && node.Wrapper is JsonWrapper.Conditional or JsonWrapper.Unconditional;
+        if (mariaColumn && wrapped)
+            throw Reject("member-column-wrapper", "MariaDB cannot correlate the recursive JSON wrapper of this member sequence to its outer table.");
         if (!text) writer.Write("JSON_EXTRACT(");
         writer.Write("(SELECT ");
         if (text) writer.Write("CAST(");
         writer.Write("CASE");
         if (ranges?.Strict == true || member?.Strict == true || objectWildcardStrict == true || memberChain?.Strict == true)
         {
-            writer.Write(counted ? " WHEN " + alias + ".present<0 THEN " : " WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
+            writer.Write(counted ? " WHEN " + present + "<0 THEN " : " WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
             Fallback(node.OnError);
         }
         if (objectWildcardStrict.HasValue)
         {
             // A multi-item wrapper must carry an actual array. MySQL JSON_EXTRACT also
             // distinguishes a single JSON null from SQL NULL caused by a packet overflow.
-            string count = mysql ? alias + ".present=1" : "FALSE";
-            if (wrapped) count += " OR " + alias + ".present>1";
+            string count = mysql ? present + "=1" : "FALSE";
+            if (wrapped) count += " OR " + present + ">1";
             writer.Write(" WHEN (" + count + ") AND " + parent + " IS NULL THEN ");
             Error();
         }
-        writer.Write($" WHEN {alias}.present=0");
+        writer.Write($" WHEN {present}=0");
         if (sequence && !counted) writer.Write($" OR ({isArray} AND JSON_LENGTH({parent})=0)");
         writer.Write(" THEN ");
         Fallback(node.OnEmpty, empty: true);
@@ -85,10 +89,15 @@ internal static class MySqlJsonPathDefaults
         else if (counted)
         {
             writer.Write(" FROM ");
-            if (objectWildcardStrict is bool strict) MySqlJsonObjectWildcard.Write(document, strict, wrapped, writer);
-            else if (memberChain is not null) memberChain.Write(document, wrapped, writer);
-            else MySqlJsonMemberWriter.WriteMariaRows(document, member!, wrapped, writer);
-            writer.Write(" AS " + alias + ")");
+            if (mariaColumn) MariaJsonColumnMembers.WriteSources((ColumnNode)document, memberChain!, prefix, writer);
+            else
+            {
+                if (objectWildcardStrict is bool strict) MySqlJsonObjectWildcard.Write(document, strict, wrapped, writer);
+                else if (memberChain is not null) memberChain.Write(document, wrapped, writer);
+                else MySqlJsonMemberWriter.WriteMariaRows(document, member!, wrapped, writer);
+                writer.Write(" AS " + alias);
+            }
+            writer.Write(")");
         }
         else
         {
@@ -116,7 +125,7 @@ internal static class MySqlJsonPathDefaults
             writer.Write(" ELSE " + (wrap ? "JSON_ARRAY(JSON_EXTRACT(" + value + ",'$'))" : value) + " END");
         }
 
-        void Error() => writer.Write("(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS k_error WHERE " + alias + ".present>=0)");
+        void Error() => writer.Write("(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS k_error WHERE " + present + ">=0)");
 
         void Fallback(DocumentOutcome outcome, bool empty = false)
         {
@@ -127,7 +136,7 @@ internal static class MySqlJsonPathDefaults
                     // Ask the engine to raise its native missing-member or non-scalar
                     // JSON_TABLE error. Correlation keeps evaluation in the selected arm.
                     string pathClause = empty ? "PATH '$.missing' ERROR ON EMPTY" : "PATH '$' ERROR ON ERROR";
-                    writer.Write("(SELECT v FROM JSON_TABLE(JSON_ARRAY(" + alias + ".present), '$' COLUMNS(v LONGTEXT " +
+                    writer.Write("(SELECT v FROM JSON_TABLE(JSON_ARRAY(" + present + "), '$' COLUMNS(v LONGTEXT " +
                         pathClause + ")) AS j)");
                     break;
                 case DocumentOnOutcome.Error: Error(); break;
