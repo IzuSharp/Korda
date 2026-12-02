@@ -58,14 +58,14 @@ internal static class MySqlDocumentPathWriter
         if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
             MySqlJsonMemberChain.ForInput(document, path.Value) is { } chain)
         {
-            if (chain.Steps.Any(step => step.PathToken.Contains('\\')) && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+            if (chain.HasEscapedMember && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
                 throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
             MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, memberChain: chain);
             return;
         }
         if ((number.HasValue || temporal is not null) && MySqlJsonMemberChain.ForInput(document, path.Value) is { } typedChain)
         {
-            if (typedChain.Steps.Any(step => step.PathToken.Contains('\\')) && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+            if (typedChain.HasEscapedMember && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
                 throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
             if (number is { } targetNumber) MariaJsonNumberWriter.Write(node, document, "$", targetNumber, writer, typedChain);
             else MariaJsonTemporalWriter.Write(node, document, "$", temporal!, writer, typedChain);

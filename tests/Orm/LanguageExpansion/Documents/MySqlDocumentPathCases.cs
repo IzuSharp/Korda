@@ -30,6 +30,11 @@ internal static class MySqlDocumentPathCases
             ColumnCase("signed", Sql.JsonValue(payload, nestedPath).Returning(SqlTypes.NullableInt32)
                 .DefaultOnEmpty(Sql.Literal((int?)-91)).DefaultOnError(Sql.Literal((int?)-97)));
 
+            var mixedColumnPath = Sql.Literal("$.items[0].v");
+            ColumnCase("indexed-text", Sql.JsonValue(payload, mixedColumnPath).Returning(SqlTypes.NullableText)
+                .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
+            ColumnCase("indexed-query", Sql.JsonQuery(payload, mixedColumnPath).Returning(Sql.NullableJsonType).WithoutWrapper());
+
             void ColumnCase<T>(string label, Field<T> expression)
             {
                 var selected = Sql.Select(expression).From(source).OrderBy(source.Column("id", SqlTypes.Int32).Asc());
@@ -183,7 +188,10 @@ internal static class MySqlDocumentPathCases
                 Emit("member-json-query-error-" + label, jsonQuery.WithoutWrapper().ErrorOnEmpty().ErrorOnError());
             }
             foreach (var (name, pathText) in new[] { ("nested", "$.n.k"), ("strict", "strict $.n.k"),
-                ("three", "$.n.k.z"), ("quoted", "lax $.\"a.b\".\"é\"") })
+                ("three", "$.n.k.z"), ("subscript", "$.items[0].v"), ("strict-subscript", "strict $.items[0].v"),
+                ("last-member", "lax $.items[last - 1].v"), ("last-index", "strict $.items[last]"),
+                ("type", "$.type()"), ("upper-type", "$.TYPE()"), ("mixed-size-method", "$.SiZe()"), ("size", "$.size()"), ("size-strict", "strict $.size()"),
+                ("mixed-type", "$.items[0].v.type()"), ("mixed-size", "strict $.items[0].v.size()"), ("quoted", "lax $.\"a.b\".\"é\"") })
             {
                 var field = Sql.Literal(pathText);
                 var missing = Sql.Literal("missing", SqlTypes.NullableText);
@@ -339,7 +347,13 @@ internal static class MySqlDocumentPathCases
                     throw new Exception("Nested member fallback must bind the fallback and document once in SQL order.");
                 File.WriteAllText(Path.Combine(directory, family + "-path-chain-captured-empty.sql"), "SELECT " + nestedDefault);
                 var indexed = Sql.JsonValue(input, Sql.Literal("$.nested[0].n")).Returning(SqlTypes.NullableText);
-                Reject(indexed.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
+                slots.Clear();
+                var indexedDefault = new TestWriter(profile, p => slots.Add(p.Slot)).Render(indexed.DefaultOnEmpty(Sql.Value(fallback)).Node);
+                if (!slots.SequenceEqual(new[] { fallback.Id, document.Id }))
+                    throw new Exception("Mixed member/index fallback must bind the fallback and document once in SQL order.");
+                File.WriteAllText(Path.Combine(directory, family + "-path-indexed-captured-empty.sql"), "SELECT " + indexedDefault);
+                var unproved = Sql.JsonValue(input, Sql.Literal("$.nested[*].n")).Returning(SqlTypes.NullableText);
+                Reject(unproved.DefaultOnEmpty(Sql.Value(fallback)), "document.json-table-path.path-cardinality");
                 if (family == DatabaseFamily.MariaDb)
                     Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float64), "document.maria.json-value.conversion-warning");
             }

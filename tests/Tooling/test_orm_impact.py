@@ -394,6 +394,17 @@ class OrmImpactTests(unittest.TestCase):
         self.assertIn("orm.precompile.coverage", actions(p))
         self.assertTrue({f"orm.precompile.{f}.native" for f in FAMILIES} <= actions(p))
 
+    def test_document_path_policy_corpus_selects_frontend(self):
+        for name in ("DocumentPathPolicyChecks.cs.txt", "DocumentPathPolicyProgram.cs.txt",
+                     "document_path_policies.py", "document_path_policy_profiles.py"):
+            path = "tests/Orm/Precompile/Corpus/" + name
+            with self.subTest(path=path):
+                plan = self.plan(path)
+                self.assertEqual(plan["reasons"]["orm-precompile-frontend"], [path])
+                self.assertIn("orm-precompile-frontend", plan["modules"])
+                self.assertFalse(plan["module_packages"])
+                self.no_legacy(plan)
+
     def test_precompile_build_fixture_ownership(self):
         for directory, selector in [("Integrated", "native"), ("SchemaIntegration", "schema-staging"),
                                     ("Outputs", "failures"), ("Request", "protocol")]:
