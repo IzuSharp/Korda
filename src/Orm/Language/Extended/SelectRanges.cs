@@ -6,6 +6,7 @@ namespace Korda.Orm;
 public sealed class SelectBetweenStep<T>
 {
     private readonly Query<T> source;
+    internal Query<T> Source => source;
     private readonly (SqlNode Node, ParameterValues Captured) lower;
     private readonly bool symmetric;
     private readonly bool negated;

@@ -184,6 +184,17 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
         if operation in single_cells and row["AvailabilityId"] != single_cells[operation]:
             raise ValueError(f"ORMPC026 invalid availability cell for {row['DocumentationId']}: "
                              f"{operation} requires {single_cells[operation]}, received {row['AvailabilityId']}")
+        if row["ResultRuleId"] in {"subquery.closed-comparison", "subquery.scalar-field", "subquery.captured-comparison", "subquery.record-comparison"}:
+            ids = operations.get(key, set())
+            if ids == {"subquery.compare.quantified", "subquery.distinct-quantified"}:
+                arms = [{"ReceiverKind": "ordered-or-equality", "OperationId": "subquery.compare.quantified", "AvailabilityId": "subquery.compare.quantified"},
+                        {"ReceiverKind": "null-safe", "OperationId": "subquery.distinct-quantified", "AvailabilityId": "default"}]
+                if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                        any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                    raise ValueError(f"ORMPC026 invalid quantified comparison routes for {row['DocumentationId']}")
+                continue
+            if ids != {row["OperationId"]} or any((row["OperationId"], row["AvailabilityId"]) not in cells for cells in profile_cells.values()):
+                raise ValueError(f"ORMPC026 invalid scalar subquery availability for {row['DocumentationId']}")
         if row["ResultRuleId"] == "document.table" and len(operations.get(key, set())) == 2:
             ids = sorted(operations[key])
             arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": "default" if op == "nested." + kind else op}

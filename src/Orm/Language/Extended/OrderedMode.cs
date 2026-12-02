@@ -18,7 +18,7 @@ public sealed class OrderedAggregateFunctionOfDeferredType
     public Field<T?> WithinGroupOrderByReference<T>(Field<T> field, SortDirection direction = SortDirection.Ascending,
         NullOrder nulls = NullOrder.Unspecified) where T : class? => Ordered(Sql.ModeReference(field), field, direction, nulls);
 
-    private static Field<T> Ordered<T>(Field<T> result, IField field, SortDirection direction, NullOrder nulls) =>
+    internal static Field<T> Ordered<T>(Field<T> result, IField field, SortDirection direction, NullOrder nulls) =>
         result.WithinGroupOrderBy(new SortField(field, direction, nulls));
 }
 

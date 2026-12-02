@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -10,6 +11,13 @@ internal sealed partial class StructuralSqlOperand
         result = null;
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding) return false;
         var method = call.TargetMethod;
+        if (binding is { OperationId: "aggregate.count", DocumentationId: "M:Korda.Orm.Sql.Count",
+                SemanticRecipeId: "Korda.Orm.Sql.Count", ReplayRecipeId: "Korda.Orm.Sql.Count" } && call.Arguments.IsEmpty)
+        {
+            result = Sql.Count();
+            recipes.Add(binding.ReplayRecipeId);
+            return true;
+        }
         if (binding.ResultRuleId == "metadata.star" && method.Name == nameof(Sql.Asterisk) &&
             binding.ReplayRecipeId == binding.SemanticRecipeId &&
             binding.ReplayRecipeId == $"Korda.Orm.{method.ContainingType.Name}.{method.Name}")
@@ -36,6 +44,54 @@ internal sealed partial class StructuralSqlOperand
                 ? Sql.NumericSetAggregate(statistic, SqlTypes.Int64, false, y, x)
                 : Sql.NumericSetAggregate(statistic, SqlTypes.NullableFloat64, false, y, x);
             recipes.Add(binding.ReplayRecipeId!);
+            IncludesStructuralQuery = true;
+            return true;
+        }
+        if (binding.ResultRuleId is "aggregate.captured-separator" or "aggregate.separator-parameter")
+        {
+            if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{method.ContainingType.Name}.{method.Name}" ||
+                call.Arguments.Length != 2) throw StructuralSetAggregate.Unknown(call);
+            var inputs = new object?[2];
+            foreach (var argument in call.Arguments)
+            {
+                int ordinal = argument.Parameter!.Ordinal;
+                if (ordinal != 1 || binding.ResultRuleId != "aggregate.captured-separator")
+                {
+                    inputs[ordinal] = Read(argument.Value, argument.Parameter.Type);
+                    continue;
+                }
+                if (!ReferenceEquals(call, CapturedCall) || binding.ParameterRoles[ordinal].Role != ArgumentRole.RuntimeValue)
+                    throw StructuralSetAggregate.Unknown(argument);
+                bool binary = ScalarValueType.IsBinary(argument.Parameter.Type);
+                IField delimiter = binary ? ParameterField(SqlTypes.Binary, 0) : ParameterField(SqlTypes.Text, 0);
+                inputs[ordinal] = delimiter;
+                CapturedSlots = [new(0, argument, delimiter.TypeDescriptor, binary ? StructuralInputType.Binary : StructuralInputType.Text)];
+            }
+            result = method.Name is nameof(Sql.GroupConcat) or nameof(Sql.GroupConcatDistinct)
+                ? StructuralAggregateOrder.Apply(method.Name, inputs, call)
+                : StructuralFieldDispatch.Visit(inputs[0], new StructuralSetAggregate.Text(method.Name, inputs, call), call);
+            IncludesStructuralQuery = true;
+            recipes.Add(binding.ReplayRecipeId);
+            return true;
+        }
+        if (binding.ResultRuleId is "aggregate.filter" or "aggregate.deferred-mode" &&
+            binding.ReplayRecipeId == binding.SemanticRecipeId && binding.ReplayRecipeId == $"Korda.Orm.{method.ContainingType.Name}.{method.Name}")
+        {
+            if (binding.ResultRuleId == "aggregate.filter")
+            {
+                var filterOperands = Arguments();
+                result = StructuralFieldDispatch.Visit(filterOperands[0], new StructuralSetAggregate.Filter(filterOperands, call), call);
+            }
+            else if (method.ContainingType.Name == nameof(Sql) && method.Name == nameof(Sql.Mode) && call.Arguments.IsEmpty)
+                result = Sql.Mode();
+            else if (call.Instance is { } receiver && Read(receiver, receiver.Type!) is OrderedAggregateFunctionOfDeferredType &&
+                Arguments() is [IField key, SortDirection direction, NullOrder nulls])
+            {
+                object mode = StructuralSetAggregate.Scalar(nameof(Sql.Mode), [key], call);
+                result = StructuralFieldDispatch.Visit(mode, new StructuralSetAggregate.OrderMode(key, direction, nulls), call);
+            }
+            else throw StructuralSetAggregate.Unknown(call);
+            recipes.Add(binding.ReplayRecipeId);
             IncludesStructuralQuery = true;
             return true;
         }

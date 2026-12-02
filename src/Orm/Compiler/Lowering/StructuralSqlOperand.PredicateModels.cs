@@ -5,6 +5,33 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
+    private bool TryReadQueryWitness(IOperation source, out object? result)
+    {
+        result = null;
+        if (source is not IInvocationOperation { Instance: { } receiver, Arguments: [var arg] } call ||
+            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "query.operand-witness", ReplayRecipeId: { } recipe } binding ||
+            recipe != binding.SemanticRecipeId || recipe != $"Korda.Orm.SqlQueryOperand.{call.TargetMethod.Name}") return false;
+        if (Read(receiver, receiver.Type!) is not SqlQueryOperand operand) throw ComparisonFailure(receiver);
+        var witness = Read(arg.Value, arg.Parameter!.Type);
+        if (call.TargetMethod.Name == nameof(SqlQueryOperand.AsQuery) && witness is Projection<object> projection)
+            result = operand.AsQuery(projection);
+        else if (call.TargetMethod.Name == nameof(SqlQueryOperand.AsScalarQuery) && witness is SqlTypeDescriptor type)
+        {
+            var item = OperandQueries.ScalarItem(operand.Node, type);
+            var field = StructuralArrayModel.RecoverField(new SqlFieldOperand(item.Expression, operand.Captured, type), type, call);
+            result = StructuralFieldDispatch.Visit(field, new ScalarWitness(operand), call);
+        }
+        else throw ComparisonFailure(arg);
+        recipes.Add(recipe);
+        IncludesStructuralQuery = true;
+        return true;
+    }
+
+    private sealed class ScalarWitness(SqlQueryOperand operand) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => PreserveShape(operand.AsScalarQuery(field.Type));
+    }
+
     private bool TryReadPredicateProperty(IOperation source, out object? result)
     {
         result = null;

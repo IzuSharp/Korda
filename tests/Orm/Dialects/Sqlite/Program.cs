@@ -38,6 +38,11 @@ Reject("KORM-DIALECT-002", () => SqlRenderer.Render(membership, profile, RenderS
 var empty = SqlRenderer.Render(membership, small, RenderShape.Empty.WithList(list, 0));
 Check(empty.Parameters.IsEmpty && empty.Sql.EndsWith("WHERE FALSE", StringComparison.Ordinal), empty.Sql);
 
+var entries = Sql.JsonEach(name).As("entry");
+var correlatedJson = Sql.Select(entries.Column("type", SqlTypes.Text)).From(users).CrossJoin(entries);
+var jsonSql = SqlRenderer.Render(correlatedJson, profile).Sql;
+Check(jsonSql.Contains("json_each(", StringComparison.Ordinal) && !jsonSql.Contains("LATERAL", StringComparison.Ordinal), jsonSql);
+
 var marker = Sql.Value(two).As("marker");
 var localAlias = Sql.Select(marker).From(users).OrderBy(marker.Desc()).LimitLiteral(1);
 var aliasSort = SqlRenderer.Render(rows.UnionAll(localAlias), profile);

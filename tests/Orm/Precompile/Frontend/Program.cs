@@ -145,6 +145,8 @@ if (suite is "all" or "semantics" or "joins")
     StructuralJoinCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "filters")
     StructuralJoinCases.VerifyFilters(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "grouping")
+    StructuralJoinCases.VerifyGrouping(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "sources")
     StructuralJoinCases.VerifySources(compilation.RemoveAllSyntaxTrees(), profiles);
 
@@ -152,6 +154,9 @@ if (suite is "all" or "semantics" or "select-models")
     StructuralJoinCases.VerifySelections(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "routines")
     RoutineMetadataCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "function-outputs")
+    TableFunctionOutputCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite == "bit-positions") ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles, bitPositionsOnly: true);
 if (suite is "all" or "semantics" or "series")
     GenerateSeriesCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "sampling")
@@ -160,6 +165,8 @@ if (suite is "all" or "semantics" or "locks")
     StructuralJoinCases.VerifyLocks(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "subqueries")
     StructuralJoinCases.VerifySubqueries(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "cte-queries")
+    StructuralJoinCases.VerifyCteQueries(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "locators")
     PhysicalLocatorCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "percentiles")
@@ -217,11 +224,16 @@ if (suite is "all" or "semantics")
     ArrayQueryCases.VerifyScalarComparisons(compilation.RemoveAllSyntaxTrees(), profiles);
 ExplicitListCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifySetAggregates(compilation.RemoveAllSyntaxTrees(), profiles);
+    ArrayQueryCases.VerifyAggregateSeparators(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentAccess(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyXml(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyComposite(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyTemporal(compilation.RemoveAllSyntaxTrees(), profiles);
 ArrayQueryCases.VerifyRoutines(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyOperators(compilation.RemoveAllSyntaxTrees(), profiles);
+WindowQueryCases.VerifyTextParameters(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyTextPatterns(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyModelCollections(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentInputs(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

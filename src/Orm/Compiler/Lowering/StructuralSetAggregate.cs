@@ -99,6 +99,26 @@ internal static class StructuralSetAggregate
         _ => throw Unknown(at)
     };
 
+    internal sealed class Filter(object?[] operands, IOperation at) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => operands switch
+        {
+            [_, Condition condition] => field.FilterWhere(condition),
+            [_, Condition[] conditions] => field.FilterWhere(conditions),
+            [_, IEnumerable<Condition> conditions] => field.FilterWhere(conditions),
+            [_, Field<bool> flag] => field.FilterWhere(flag),
+            [_, Field<bool?> flag] => field.FilterWhere(flag),
+            [_, SqlFragment fragment] => field.FilterWhere(fragment),
+            [_, SqlProfile profile, string sql, SqlTemplatePart[] children] => field.FilterWhere(profile, sql, children),
+            _ => throw Unknown(at)
+        };
+    }
+
+    internal sealed class OrderMode(IField key, SortDirection direction, NullOrder nulls) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => OrderedAggregateFunctionOfDeferredType.Ordered(field, key, direction, nulls);
+    }
+
     internal sealed class Text(string name, object?[] args, IOperation at) : IStructuralFieldOperation
     {
         public object Run<T>(Field<T> field) => (name, args) switch

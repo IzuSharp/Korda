@@ -63,8 +63,11 @@ internal static class CompiledSiteEmitter
         if (local is not null && (queryOperand is not ILocalReferenceOperation read || read.Syntax != local.Use ||
             !SymbolEqualityComparer.Default.Equals(read.Local, local.Local)))
             throw RewriteVerifier.Invalid("The query local does not match its proved terminal use.");
-        if ((local?.Initializer ?? queryOperand) is not IInvocationOperation queryCall ||
-            queryCall.Syntax is not InvocationExpressionSyntax query || queryCall.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" ||
+        var querySource = local?.Initializer ?? queryOperand;
+        var queryCall = querySource as IInvocationOperation;
+        var sourceMethod = queryCall?.TargetMethod ?? (querySource as IPropertyReferenceOperation)?.Property.GetMethod;
+        if (querySource.Syntax is not ExpressionSyntax query || sourceMethod?.ContainingAssembly.Name != "Korda.Orm.Language" ||
+            (queryCall is null && plan.StructuralQuery?.Source.Syntax != query) ||
             plan.Conditional is null && plan.Variants is not [{ VariantIndex: 0, SelectorPath.IsEmpty: true }])
             return false;
         var expression = plan.ScalarExpression;
@@ -80,7 +83,7 @@ internal static class CompiledSiteEmitter
         }
         else if (plan.StructuralQuery is { } structural)
         {
-            if (structural.Call.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(structural.Recipes)) return false;
+            if (structural.Source.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(structural.Recipes)) return false;
         }
         else if (plan.ClosedMutationCommand is { } keyed)
         {
@@ -128,6 +131,7 @@ internal static class CompiledSiteEmitter
         else
         {
             if (choice is null && (expression is null || !ScalarExpressionEmitter.Supports(expression))) return false;
+            if (queryCall is null) return false;
             IOperation root = queryCall;
             if (!wholeQuery)
             {
@@ -159,6 +163,13 @@ internal static class CompiledSiteEmitter
         else if (!SessionConstruction.TryDescribe(session, model, execution, qualified, out operand, out missReason))
             return false;
         var operandSyntax = queryOperand.Syntax;
+        if (local is null && plan.StructuralQuery is not null)
+        {
+            while (operandSyntax.Parent is PostfixUnaryExpressionSyntax postfix && postfix.IsKind(SyntaxKind.SuppressNullableWarningExpression) ||
+                operandSyntax.Parent is ParenthesizedExpressionSyntax)
+                operandSyntax = operandSyntax.Parent!;
+            query = (ExpressionSyntax)operandSyntax;
+        }
         bool staticCall = operandSyntax.Parent is ArgumentSyntax argument && argument.Parent == original.ArgumentList;
         if (!staticCall && (original.Expression is not MemberAccessExpressionSyntax member || member.Expression != operandSyntax))
         {
@@ -177,6 +188,11 @@ internal static class CompiledSiteEmitter
             edits = [new(query.Span, "new " + qualified + ".Args()")];
             helpers = FixedCteEmitter.Helpers(fixedCte);
             replayQuery = "Replay()";
+        }
+        else if (plan.ClosedMutationCommand is { StructuralRelationCount: { } relationCount } writable)
+        {
+            (edits, helpers) = StructuralReplayEmitter.Build(relationCount, writable.Reads, query, qualified, "global::Korda.Orm.Mutation");
+            replayQuery = "field.Replay()";
         }
         else if (plan.ClosedMutationCommand is { } keyedCommand)
             (edits, helpers, replayQuery) = ClosedMutationCommandEmitter.Build(keyedCommand, qualified, plan.Site.SiteId, plan.Captures);

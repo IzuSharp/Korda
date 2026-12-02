@@ -80,6 +80,8 @@ internal static class MySqlResultConversions
                     AggregateId.BitAndAgg or AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitOrAgg or
                     AggregateId.BitXNorAgg or AggregateId.BitXorAgg, ResultType.Id.Value: var resultType }
                     when typeId == resultType && typeId is "int16" or "int32":
+                // MySQL GROUPING(key) returns a signed LONGLONG mask for a single Int32 key indicator.
+                case FunctionNode { Function: FunctionId.Grouping } when family == DatabaseFamily.MySql && typeId == "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 case JsonConstructionNode { Operation: FunctionId.JsonArrayLength } when typeId == "int32" && family == DatabaseFamily.MySql:
                 // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
@@ -114,7 +116,9 @@ internal static class MySqlResultConversions
                     visited ??= new(ReferenceEqualityComparer.Instance);
                     if (!visited.Add(column)) return false;
                     origins ??= Collect(root);
-                    return origins.Column(column.Relation, column.Name.Segments[^1], visited, Carries);
+                    return origins.Column(column.Relation, column.Name.Segments[^1], visited, Carries,
+                        (function, ordinal) => function.Operation == TableFunctionKind.GenerateSeries &&
+                            (ordinal == 0 && typeId == "int32" || ordinal == 1 && function.WithOrdinality && typeId == "int64"));
                 default:
                     return false;
             }
