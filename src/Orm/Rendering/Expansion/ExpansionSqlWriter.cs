@@ -17,7 +17,7 @@ internal static class ExpansionSqlWriter
 
     internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence, DialectCapabilitySet capabilities)
     {
-        if (node is SelectNode && AggregateSqlWriter.TryWrite(node, writer, parentPrecedence)) return true;
+        if (node is SelectNode && AggregateSqlWriter.TryWrite(node, writer, capabilities, parentPrecedence)) return true;
         if (ProductSqlWriter.TryWrite(node, writer, parentPrecedence)) return true;
         if (SelectComparisonWriter.TryWrite(node, writer)) return true;
         if (PhysicalLocatorWriter.TryWriteHeapPredicate(node, writer, capabilities)) return true;
@@ -248,7 +248,7 @@ internal static class ExpansionSqlWriter
             }
             if (ScalarFunctionWriter.TryWrite(function, writer)) return true;
         }
-        return AggregateSqlWriter.TryWrite(node, writer);
+        return AggregateSqlWriter.TryWrite(node, writer, capabilities);
     }
 
     // The SELECT writer appends this tail to the owning query block.

@@ -181,6 +181,7 @@ static void Fail(string code, Action action)
 internal sealed class FixtureWriter(DatabaseFamily family, IDialectRules? rules = null) : ISqlWriter
 {
     private readonly StringBuilder result = new();
+    private readonly DialectCapabilitySet capabilities = ExpansionCatalog.Describe(ExpansionFixtureProfiles.For(family));
     private readonly Dictionary<RelationId, string> names = [];
     public SqlProfile Profile { get; } = new(family, family switch
     {
@@ -202,7 +203,7 @@ internal sealed class FixtureWriter(DatabaseFamily family, IDialectRules? rules 
     {
         if (node is DdlCommandNode && DdlStatementRenderer.TryWrite(node, this)) return;
         if (node is NestedRowNode row) { MultisetAggregateWriter.WriteRow(row, this); return; }
-        if (AtomSqlWriter.TryWrite(node, this) || AggregateSqlWriter.TryWrite(node, this)) return;
+        if (AtomSqlWriter.TryWrite(node, this) || AggregateSqlWriter.TryWrite(node, this, capabilities)) return;
         if (node is FunctionNode { Function: FunctionId.Replace } replace && ScalarFunctionWriter.TryWrite(replace, this)) return;
         switch (node)
         {

@@ -72,7 +72,7 @@ internal static class ExpansionLowering
         }
     }
 
-    private static bool Emulated(DialectCapabilitySet capabilities, string operation, string availability,
+    internal static bool Emulated(DialectCapabilitySet capabilities, string operation, string availability,
         string rule, ExpansionPhase phase)
     {
         var entry = capabilities.Require(operation, availability);
@@ -191,10 +191,9 @@ internal static class ExpansionLowering
             // with FILTER. Its replacement has no FILTER and emits no Nested,
             // relation, or dialect-specific nodes. No revisit is necessary.
             var current = Children(node);
-            if (current is AggregateCallNode { Filter: not null } aggregate &&
-                Emulated(capabilities, "aggregate.filter", phase == ExpansionPhase.BeforeDialect ? "null-ignoring" : "dialect-emitted", "aggregate.filter.case", phase))
+            if (current is AggregateCallNode { Filter: not null } aggregate)
             {
-                var lowered = AggregateFilterLowering.LowerFilter(aggregate, profile);
+                var lowered = AggregateFilterLowering.LowerFilter(aggregate, profile, capabilities, phase);
                 if (phase == ExpansionPhase.AfterDialect) ValidateAfterFilter(aggregate, lowered, profile);
                 return Applied(aggregate, lowered, "aggregate.filter.case");
             }
