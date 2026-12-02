@@ -1,4 +1,6 @@
 using System.Collections.Immutable;
+using System.Reflection;
+using System.Runtime.Loader;
 using System.Text;
 using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
@@ -59,8 +61,49 @@ internal static class ExplicitListCases
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var diagnostic)) throw new InvalidDataException(diagnostic);
             edits.Add(edit);
         }
-        RewriteVerifier.Apply(compilation, edits);
+        var rewritten = RewriteVerifier.Apply(compilation, edits);
+        VerifyEmptyBinding(rewritten, sites[1].Site.SiteId, profiles.Length);
         VerifyRecords(basis, profiles);
+    }
+
+    private static void VerifyEmptyBinding(CSharpCompilation compilation, string siteId, int profileCount)
+    {
+        using var image = new MemoryStream();
+        var emitted = compilation.Emit(image);
+        if (!emitted.Success) throw new InvalidDataException(string.Join("\n", emitted.Diagnostics));
+        image.Position = 0;
+        var context = new AssemblyLoadContext(nameof(VerifyEmptyBinding), isCollectible: true);
+        try
+        {
+            var site = context.LoadFromStream(image).GetType("Korda.Orm.Generated.Site_" + siteId, throwOnError: true)!;
+            var args = site.GetNestedType("Args", BindingFlags.NonPublic)!;
+            var source = site.GetNestedType("Source", BindingFlags.NonPublic)!;
+            var list = Sql.ListParam("test", SqlTypes.Int32);
+            var wrong = Sql.ListParam("wrong", SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Id = new SqlTypeId("other") }));
+            var values = ParameterValues.Empty.WithList(list, Array.Empty<int>());
+            const BindingFlags methods = BindingFlags.NonPublic | BindingFlags.Static;
+            for (int i = 0; i < profileCount; i++)
+            {
+                var read = site.GetMethod("Read" + i, methods)!;
+                var validate = site.GetMethod("Validate" + i, methods)!;
+                var from = Activator.CreateInstance(source, list, null)!;
+                var validated = read.Invoke(null, [from, values]);
+                validate.Invoke(null, [validated]);
+                ExpectBind(() => validate.Invoke(null, [Activator.CreateInstance(args)]), "KORM-BIND-001");
+                ExpectBind(() => read.Invoke(null, [from, ParameterValues.Empty]), "KORM-BIND-001");
+                ExpectBind(() => read.Invoke(null, [from, ParameterValues.Empty.WithList(list, new[] { 1 })]), "KORM-BIND-003");
+                var other = Activator.CreateInstance(source, wrong, null)!;
+                ExpectBind(() => read.Invoke(null, [other, ParameterValues.Empty.WithList(wrong, Array.Empty<int>())]), "KORM-BIND-002");
+            }
+        }
+        finally { context.Unload(); }
+
+        static void ExpectBind(Action action, string code)
+        {
+            try { action(); }
+            catch (TargetInvocationException error) when (error.InnerException is KordaOrmException { Operation: "Bind" } bind && bind.Code == code) { return; }
+            throw new InvalidDataException("The generated empty list binding did not report " + code);
+        }
     }
 
     private static void VerifyRecords(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)

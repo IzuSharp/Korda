@@ -1206,6 +1206,7 @@ internal static partial class Program
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             if (limit == 32766) CheckCorruptDispatch(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
             CheckBoundEntries(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
+            CheckExplicitValidation(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckSnapshotPolicies(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
             CheckFrozenWrites(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), connection, limit == 32766);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
@@ -1511,6 +1512,27 @@ internal static partial class Program
         Check(() => ExplicitBoolean(session, limit, true), true);
         Check(() => ExplicitDecimal(session, limit, 19.625m), 19.625m);
         Check(() => ExplicitFloat64(session, limit, -19.625d), -19.625d);
+    }
+
+    private static bool? EmptyMembership(OrmSession session, int limit, Func<ListParam<int>, ParameterValues> values)
+    {
+        var list = Sql.ListParam("items", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Field(Sql.One().NotIn(list))), SqliteProfile.Create(limit), RenderShape.Empty.WithList(list, 0))
+            .Bind(values(list)).First(Read(session, "session"));
+    }
+
+    private static bool? InvalidEmptyMembership(OrmSession session)
+    {
+        var list = Sql.ListParam("items", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Field(Sql.One().NotIn(list))), SqliteProfile.Create(), RenderShape.Empty.WithList(list, 0))
+            .Bind(ParameterValues.Empty.WithList(list, Array.Empty<int>())).First(Read(session, "session"));
+    }
+
+    private static Task<int> ExplicitPrecedence(OrmSession session, int limit, Func<Param<int>, ParameterValues> values, CancellationToken token)
+    {
+        var slot = Sql.Param("precedence", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(slot)), SqliteProfile.Create(limit))
+            .Bind(values(slot)).FirstAsync(Read(session, "session"), Read(token, "token"));
     }
 
     private static int ExplicitParameter(OrmSession session, int limit, int mode, bool repeated)
