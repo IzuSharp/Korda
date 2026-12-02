@@ -556980,6 +556980,489 @@
       "EvaluationRecipeId": "evaluate.in-source-order",
       "ReplayRecipeId": "Korda.Orm.Sql.Field",
       "AvailabilityId": "atom.a01.field.position"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Storage(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table},Korda.Orm.SqlFragment)",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Storage",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.SqlFragment"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+      "OperationId": "declared.storage",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Storage",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Storage",
+      "AvailabilityId": "declared.storage"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Storage(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table},Korda.Orm.SqlProfile,System.String,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Storage",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+      "OperationId": "declared.storage",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.sql"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Storage",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Storage",
+      "AvailabilityId": "declared.storage"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlOperations.Storage(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table},Korda.Orm.SqlProfile,System.String,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.DdlOperations",
+      "MethodName": "Storage",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>",
+      "OperationId": "declared.storage",
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.sql"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlOperations.Storage",
+      "ResultRuleId": "ddl.builder",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.DdlOperations.Storage",
+      "AvailabilityId": "declared.storage"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DeclaredSqlCommand.get_DeclaredResult",
+      "DeclaringType": "Korda.Orm.DeclaredSqlCommand",
+      "MethodName": "get_DeclaredResult",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.ResultShape",
+      "OperationId": "declared.command-effect",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DeclaredSqlCommand.get_DeclaredResult",
+      "ResultRuleId": "declared.closed-fragment",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.DeclaredSqlCommand.get_DeclaredResult",
+      "AvailabilityId": "declared.command-effect"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ResultQuery``1(Korda.Orm.SqlFragment,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ResultQuery",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlFragment",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "declared.result-query",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ResultQuery",
+      "ResultRuleId": "declared.closed-fragment",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.Sql.ResultQuery",
+      "AvailabilityId": "declared.result-query"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ResultQuery``1(Korda.Orm.SqlProfile,System.String,Korda.Orm.Projection{``0},Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ResultQuery",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "declared.result-query",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "profile.exact"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.sql"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ResultQuery",
+      "ResultRuleId": "declared.closed-fragment",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.Sql.ResultQuery",
+      "AvailabilityId": "declared.result-query"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlFragment.AsField",
+      "DeclaringType": "Korda.Orm.SqlFragment",
+      "MethodName": "AsField",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.IField",
+      "OperationId": "declared.inferred-field",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlFragment.AsField",
+      "ResultRuleId": "declared.closed-fragment",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.SqlFragment.AsField",
+      "AvailabilityId": "declared.inferred-field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlFragment.AsField``1",
+      "DeclaringType": "Korda.Orm.SqlFragment",
+      "MethodName": "AsField",
+      "GenericArity": 1,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "declared.inferred-field",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlFragment.AsField",
+      "ResultRuleId": "declared.closed-fragment",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.SqlFragment.AsField",
+      "AvailabilityId": "declared.inferred-field"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlFragment.AsField``1(Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.SqlFragment",
+      "MethodName": "AsField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlFragment.AsField",
+      "ResultRuleId": "declared.closed-fragment",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.SqlFragment.AsField",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "Expression",
+          "OperationId": "declared.field",
+          "AvailabilityId": "declared.field"
+        },
+        {
+          "ReceiverKind": "TypedHole",
+          "OperationId": "declared.inferred-field",
+          "AvailabilityId": "declared.inferred-field"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlFragment.AsQuery``1(Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.SqlFragment",
+      "MethodName": "AsQuery",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "declared.result-query",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlFragment.AsQuery",
+      "ResultRuleId": "declared.closed-fragment",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.SqlFragment.AsQuery",
+      "AvailabilityId": "declared.result-query"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlFragment.AsTable(System.String,Korda.Orm.ResultShape)",
+      "DeclaringType": "Korda.Orm.SqlFragment",
+      "MethodName": "AsTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.ResultShape"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFragmentTable",
+      "OperationId": "declared.table",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "identifier.alias"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlFragment.AsTable",
+      "ResultRuleId": "declared.closed-fragment",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.SqlFragment.AsTable",
+      "AvailabilityId": "declared.table"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTemplatePart.List(Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.SqlTemplatePart",
+      "MethodName": "List",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTemplatePart",
+      "OperationId": "declared.list",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTemplatePart.List",
+      "ResultRuleId": "declared.closed-fragment",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.SqlTemplatePart.List",
+      "AvailabilityId": "declared.list"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTemplatePart.List(System.Collections.Generic.IEnumerable{Korda.Orm.SqlTemplatePart})",
+      "DeclaringType": "Korda.Orm.SqlTemplatePart",
+      "MethodName": "List",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTemplatePart>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTemplatePart",
+      "OperationId": "declared.list",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTemplatePart.List",
+      "ResultRuleId": "declared.closed-fragment",
+      "EvaluationRecipeId": "structural.declared-fragment",
+      "ReplayRecipeId": "Korda.Orm.SqlTemplatePart.List",
+      "AvailabilityId": "declared.list"
     }
   ]
 }

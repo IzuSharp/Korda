@@ -135,6 +135,9 @@ internal sealed partial record StructuralDdlBuilder(object Receiver, Func<DdlCom
     internal StructuralDdlBuilder? Apply(string operation, object?[] args) =>
         (operation, Receiver, args) switch
         {
+            ("declared.storage", DdlBuilder<D.Create, D.Table> source, [SqlFragment fragment]) => Bind(source.Storage(fragment)),
+            ("declared.storage", DdlBuilder<D.Create, D.Table> source, [SqlProfile profile, string sql, SqlTemplatePart[] parts]) => Bind(source.Storage(profile, sql, parts)),
+            ("declared.storage", DdlBuilder<D.Create, D.Table> source, [SqlProfile profile, string sql, IField first, IField[] remaining]) => Bind(source.Storage(profile, sql, first, remaining)),
             (_, _, [SequenceParameter parameter]) => parameter.Apply(operation, Receiver),
             ("d03.alter-type.add-value", DdlBuilder<D.Alter, D.Type> parent, [string name]) => Bind(parent.AddValue(name)),
             ("public.d02.schema.authorization", DdlBuilder<D.Create, D.Schema> parent, [SqlName name]) => Bind(parent.Authorization(name)),

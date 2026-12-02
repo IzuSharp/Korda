@@ -184,6 +184,15 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     any((name, name) not in cells for cells in profile_cells.values() for name in source_names)):
                 raise ValueError("ORMPC026 invalid qualified record source aliases")
             continue
+        if row["DocumentationId"] == "M:Korda.Orm.SqlFragment.AsField``1(Korda.Orm.SqlType{``0})":
+            routes = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op}
+                      for kind, op in (("Expression", "declared.field"), ("TypedHole", "declared.inferred-field"))]
+            if (row.get("ReceiverOperations") != routes or row["ResultRuleId"] != "declared.closed-fragment" or
+                    row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    operations.get(key) != {r["OperationId"] for r in routes} or
+                    any((r["OperationId"], r["AvailabilityId"]) not in cells for cells in profile_cells.values() for r in routes)):
+                raise ValueError("ORMPC026 invalid declared field source routes")
+            continue
         if row["ResultRuleId"] == "query.closed-lock":
             operation = row["OperationId"]
             lock_variants = {"ForKeyShare": "key-share", "ForNoKeyUpdate": "no-key-update", "ForUpdate": "update",
