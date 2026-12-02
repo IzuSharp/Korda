@@ -38,6 +38,9 @@ var source = $$"""
         System.Collections.Generic.List<int> BoundList(OrmSession s, BoundCommand<int> command) => command.ToList(s);
         System.Threading.Tasks.Task<System.Collections.Generic.List<int>> BoundListAsync(OrmSession s, BoundCommand<int> command) => command.ToListAsync(s);
         int Mapped(OrmSession session, BoundCommand<int> command, CompiledMapping<int> mapping) => command.Single(session, mapping);
+        int ExecuteDdl(OrmSession session, DdlCommand ddl) => ddl.Execute(session);
+        int ExecuteMutation(OrmSession session, Mutation mutation) => mutation.Execute(session);
+        int ExecuteStatement(OrmSession session, SqlStatement statement) => statement.Execute(session);
         int Foreign() => One();
         int One() => 2;
     }
@@ -113,6 +116,16 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
             seen.Add(binding?.OperationId ?? throw new Exception("Unbound public operation " + symbol));
             if (method.Identifier.ValueText.StartsWith("Bound", StringComparison.Ordinal))
                 Check(binding.EvaluationRecipeId == "terminal.bound-command", "A bound receiver selected the query ABI");
+            var commandReceiver = method.Identifier.ValueText switch
+            {
+                "ExecuteDdl" => "DdlCommand",
+                "ExecuteMutation" => "Mutation",
+                "ExecuteStatement" => "Statement",
+                _ => null
+            };
+            if (commandReceiver is not null)
+                Check(binding.OperationId == "execution.execute" && binding.ReceiverRole.ToString() == commandReceiver,
+                    $"The original Execute receiver {symbol} selected {binding.ReceiverRole} instead of {commandReceiver}.");
             if (binding.OperationId == "atom.a02.value")
             {
                 var operation = (Microsoft.CodeAnalysis.Operations.IInvocationOperation)model.GetOperation(call)!;
