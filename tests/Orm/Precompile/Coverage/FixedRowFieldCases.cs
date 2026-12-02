@@ -1,7 +1,13 @@
+using System.Collections.Immutable;
+using System.Text;
+using Korda.Orm;
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
 
 internal static class FixedRowFieldCases
 {
@@ -10,13 +16,35 @@ internal static class FixedRowFieldCases
         var identities = new HashSet<string>(StringComparer.Ordinal);
         var rows = catalog.Bindings.Where(row => row.OperationId is "row.components" or "model.n01.record.read-field")
             .ToDictionary(row => row.DocumentationId, StringComparer.Ordinal);
+        ImmutableArray<ProfileCandidate> profiles = [new("pg", PostgreSqlProfile.Create(), "corpus"),
+            new("sqlite", SqliteProfile.Create(), "corpus"), new("mysql", MySqlProfile.Create(0), "corpus"),
+            new("maria", MariaDbProfile.Create(0), "corpus")];
+        var expected = profiles.ToDictionary(profile => profile.Name,
+            profile => SqlRenderer.Render(Sql.Select(Sql.Value((int?)47, SqlTypes.NullableInt32)), profile.Profile));
         for (int degree = 1; degree <= 22; degree++)
         {
             string path = Path.Combine(directory, $"RowFields{degree:D2}.cs");
-            var tree = CSharpSyntaxTree.ParseText(File.ReadAllText(path), path: path);
+            var text = SourceText.From(File.ReadAllText(path), Encoding.UTF8, SourceHashAlgorithm.Sha256);
+            var tree = CSharpSyntaxTree.ParseText(text, path: path);
             var compilation = basis.AddSyntaxTrees(tree);
             var errors = compilation.GetDiagnostics().Where(item => item.Severity == DiagnosticSeverity.Error);
             if (errors.FirstOrDefault() is { } error) throw new InvalidDataException(error.ToString());
+            var sites = FluentFrontend.Analyze(compilation, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+            if (sites.Length != 4 * degree) throw new InvalidDataException($"Lost field calls in degree {degree}.");
+            foreach (var site in sites.Where(site => site.Site.Policy != SqlPrecompilePolicy.Off))
+            {
+                var plan = site.Plan ?? throw new InvalidDataException($"Degree {degree}, line {site.Site.SourceSpan.Start}: {site.Diagnostic}");
+                foreach (var (name, template) in plan.Variants.Single().Templates)
+                {
+                    var reference = expected[name];
+                    if (template.Sql != reference.Sql || template.Parameters.Length != 1 ||
+                        template.Parameters[0].Type != SqlTypes.NullableInt32.Descriptor ||
+                        template.Result?.Columns.Single().Type != SqlTypes.NullableInt32.Descriptor)
+                        throw new InvalidDataException($"Unexpected {name} SQL, selected parameter or nullable result: {template.Sql}");
+                }
+                if (plan.Variants.Single().Templates.Count != profiles.Length) throw new InvalidDataException("Lost a field profile.");
+            }
             var model = compilation.GetSemanticModel(tree);
             var owner = tree.GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>()
                 .Single(type => type.Identifier.ValueText == "CompiledRowFields" + degree);
