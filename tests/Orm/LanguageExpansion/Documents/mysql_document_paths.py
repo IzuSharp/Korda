@@ -88,6 +88,24 @@ def verify(client, family, directory, env=None):
             current = execute("text-captured-missing", document, fallbacks=("from parameter", None))
             assert current.returncode == 0 and current.stdout.rstrip("\n") == expected, (document, current.stderr, current.stdout)
 
+    for shape, rows in {
+        "nested": [("{}", "-91"), ('{"n":{"k":null}}', "NULL"), ('{"n":{"k":3}}', "3"),
+                   ('[{"n":{"k":3}},{"n":{"k":5}}]', "-97"), ('{"n":[{"k":8}]}', "8"),
+                   ('{"n":{"k":"x"}}', "-97"), ('{"n":{"k":2147483648}}', "-97")],
+        "strict": [("{}", "-97"), ('{"n":{}}', "-97"), ('{"n":{"k":42}}', "42"),
+                   ('[{"n":{"k":3}}]', "-97")],
+        "three": [('{"n":[{"k":{"z":3}},{"k":{"z":7}}]}', "-97"), ('{"n":{"k":{"z":9}}}', "9")],
+        "quoted": [('{"a.b":{"é":35}}', "35")],
+    }.items():
+        for raw, wanted in rows:
+            result = execute("chain-int32-" + shape, raw, raw=True)
+            assert result.returncode == 0 and result.stdout.strip() == wanted, (shape, raw, result)
+            hard = execute("chain-int32-error-" + shape, raw, raw=True)
+            if wanted in {"-91", "-97"}:
+                assert hard.returncode != 0, (shape, raw, hard)
+            else:
+                assert hard.returncode == 0 and hard.stdout.strip() == wanted, (shape, raw, hard)
+
     if not mysql:
         items = [{"n": "a" * 80}, {"n": "b" * 80}]
         large = execute("member-query-auto", items, group_limit=32)

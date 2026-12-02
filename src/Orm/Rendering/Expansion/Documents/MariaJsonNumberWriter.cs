@@ -5,7 +5,7 @@ namespace Korda.Orm;
 internal static class MariaJsonNumberWriter
 {
     internal static void Write(JsonConstructionNode node, SqlNode document, string sqlPath,
-        JsonNumberTarget target, ISqlWriter writer)
+        JsonNumberTarget target, ISqlWriter writer, MySqlJsonMemberChain? chain = null)
     {
         // The enclosing SELECT has already bound each outer column. Keep the three private
         // JSON_TABLE aliases disjoint even when an outer table uses one of the same names.
@@ -39,12 +39,22 @@ internal static class MariaJsonNumberWriter
         // A FLOAT sent directly as text loses low bits. The existing checked Single reader accepts its exact widening.
         writer.Write(floating ? $" ELSE {prefix}j.w" : $" ELSE {prefix}k.n");
         writer.Write(single ? " END AS FLOAT) AS DOUBLE)" : $" END AS {target.Store})");
-        writer.Write(" FROM JSON_TABLE(");
-        writer.Visit(document, 0);
-        writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + sqlPath + "', v JSON PATH '" + sqlPath +
-            "' NULL ON EMPTY NULL ON ERROR, t LONGTEXT PATH '" + sqlPath + "' NULL ON EMPTY NULL ON ERROR");
-        if (floating) writer.Write(", w DOUBLE PATH '" + sqlPath + "' NULL ON EMPTY NULL ON ERROR");
-        writer.Write($")) AS {prefix}j");
+        if (chain is not null)
+        {
+            writer.Write(" FROM (SELECT picked.present, decoded.v, decoded.t FROM ");
+            chain.WriteScalarInput(document, writer);
+            writer.Write(" AS picked CROSS JOIN JSON_TABLE(COALESCE(picked.v,'null'),'$' COLUMNS(" +
+                "v JSON PATH '$', t LONGTEXT PATH '$' NULL ON ERROR)) AS decoded) AS " + prefix + "j");
+        }
+        else
+        {
+            writer.Write(" FROM JSON_TABLE(");
+            writer.Visit(document, 0);
+            writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + sqlPath + "', v JSON PATH '" + sqlPath +
+                "' NULL ON EMPTY NULL ON ERROR, t LONGTEXT PATH '" + sqlPath + "' NULL ON EMPTY NULL ON ERROR");
+            if (floating) writer.Write(", w DOUBLE PATH '" + sqlPath + "' NULL ON EMPTY NULL ON ERROR");
+            writer.Write($")) AS {prefix}j");
+        }
         if (!floating) WriteNumber(target, prefix, writer);
         else if (!single) JsonNumberDigits.Write(prefix, 309, writer, $"ABS({prefix}j.w)={target.Maximum}");
         writer.Write(")");

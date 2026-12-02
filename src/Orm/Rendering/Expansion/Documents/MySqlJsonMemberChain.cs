@@ -5,6 +5,9 @@ namespace Korda.Orm;
 
 internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberWriter.Selection> Steps)
 {
+    internal static MySqlJsonMemberChain? SignedInput(SqlTypeDescriptor? type, SqlNode document, string path) =>
+        type?.Id.Value is "int16" or "int32" or "int64" && document is ParameterNode or LiteralNode ? Parse(path) : null;
+
     internal static MySqlJsonMemberChain? Parse(string input)
     {
         var path = input.AsSpan().Trim(" \t\r\n".AsSpan());
@@ -17,6 +20,16 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         List<MySqlJsonMemberWriter.Selection> steps = [];
         while (MySqlJsonMemberWriter.TakeMember(ref path, strict, out var member)) steps.Add(member!);
         return path.IsEmpty && steps.Count > 1 ? new(strict, steps) : null;
+    }
+
+    // A non-scalar JSON item enters the existing checked numeric conversion's ON ERROR
+    // arm. A missing item and a present JSON null keep their distinct presence flags.
+    internal void WriteScalarInput(SqlNode document, ISqlWriter writer)
+    {
+        writer.Write("(SELECT CASE WHEN matched.present=0 THEN 0 ELSE 1 END AS present, " +
+            "CASE WHEN matched.present IN (0,1) THEN matched.v ELSE JSON_ARRAY() END AS v FROM ");
+        Write(document, false, writer);
+        writer.Write(" AS matched)");
     }
 
     internal void Write(SqlNode document, bool wrapped, ISqlWriter writer)
