@@ -219,6 +219,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                               for wire in ("daterange", "numrange", "tsrange", "tstzrange"))
     declared_receivers.append({"ReceiverKind": "ReferenceDomain", "OperationId": "pg-type.domain", "AvailabilityId": "default"})
     declared_receivers.append({"ReceiverKind": "TextEnum", "OperationId": "pg-type.enum", "AvailabilityId": "default"})
+    declared_receivers.append({"ReceiverKind": "RegisteredRange", "OperationId": "pg-type.range", "AvailabilityId": "default"})
     partial = {}
     builder = "Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table}"
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"

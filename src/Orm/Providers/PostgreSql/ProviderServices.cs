@@ -13,6 +13,8 @@ public sealed class PostgreSqlServices : ProviderServices
     private readonly ProviderCodecCatalog codecs;
     internal override bool HasProviderScalar<T>() => typeof(T) == typeof(SqlRange<int>) || typeof(T) == typeof(SqlRange<int>?) ||
         typeof(T) == typeof(SqlRange<long>) || typeof(T) == typeof(SqlRange<long>?) ||
+        typeof(T) == typeof(NpgsqlRange<int>) || typeof(T) == typeof(NpgsqlRange<int>?) ||
+        typeof(T) == typeof(NpgsqlRange<long>) || typeof(T) == typeof(NpgsqlRange<long>?) ||
         typeof(T) == typeof(NpgsqlRange<DateOnly>) || typeof(T) == typeof(NpgsqlRange<DateOnly>?) ||
         typeof(T) == typeof(NpgsqlRange<decimal>) || typeof(T) == typeof(NpgsqlRange<decimal>?) ||
         typeof(T) == typeof(NpgsqlRange<DateTime>) || typeof(T) == typeof(NpgsqlRange<DateTime>?) ||
@@ -165,20 +167,26 @@ public sealed class PostgreSqlServices : ProviderServices
             _ => throw ProviderCodecCatalog.MissingRead()
         });
     }
-    private static SqlTypeDescriptor? RangeType(Npgsql.PostgresTypes.PostgresType wire, bool nullable) =>
-        wire is Npgsql.PostgresTypes.PostgresRangeType { Namespace: "pg_catalog" } ? wire.InternalName switch
+    private static SqlTypeDescriptor? RangeType(Npgsql.PostgresTypes.PostgresType wire, bool nullable)
+    {
+        if (wire is not Npgsql.PostgresTypes.PostgresRangeType { Subtype: { Namespace: "pg_catalog" } subtype }) return null;
+        if (wire.Namespace == "pg_catalog")
         {
-            "int4range" => nullable ? AdvancedTypeCatalog.Int4Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int4Range.Type.Descriptor,
-            "int8range" => nullable ? AdvancedTypeCatalog.Int8Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int8Range.Type.Descriptor,
-            "daterange" => DriverRange(SqlTypes.Date, wire.InternalName, nullable),
-            "numrange" => DriverRange(SqlTypes.Decimal, wire.InternalName, nullable),
-            "tsrange" => DriverRange(SqlTypes.Timestamp, wire.InternalName, nullable),
-            "tstzrange" => DriverRange(SqlTypes.TimestampTz, wire.InternalName, nullable),
+            if (wire.InternalName == "int4range") return nullable ? AdvancedTypeCatalog.Int4Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int4Range.Type.Descriptor;
+            if (wire.InternalName == "int8range") return nullable ? AdvancedTypeCatalog.Int8Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int8Range.Type.Descriptor;
+        }
+        var name = Sql.Name(wire.Namespace, wire.InternalName);
+        return subtype.InternalName switch
+        {
+            "int4" => DriverRange(SqlTypes.Int32, name, nullable), "int8" => DriverRange(SqlTypes.Int64, name, nullable),
+            "date" => DriverRange(SqlTypes.Date, name, nullable), "numeric" => DriverRange(SqlTypes.Decimal, name, nullable),
+            "timestamp" => DriverRange(SqlTypes.Timestamp, name, nullable), "timestamptz" => DriverRange(SqlTypes.TimestampTz, name, nullable),
             _ => null
-        } : null;
+        };
+    }
 
-    private static SqlTypeDescriptor DriverRange<T>(SqlType<T> element, string wire, bool nullable) where T : struct =>
-        new(SqlSemanticBuilder.QualifiedTypeId("pg.range", Sql.Name("pg_catalog", wire)),
+    private static SqlTypeDescriptor DriverRange<T>(SqlType<T> element, SqlName name, bool nullable) where T : struct =>
+        new(SqlSemanticBuilder.QualifiedTypeId("pg.range", name),
             nullable ? typeof(NpgsqlRange<T>?) : typeof(NpgsqlRange<T>), nullable ? SqlNullability.Nullable : SqlNullability.NonNull,
             new(ElementType: element.Descriptor.Id));
 
