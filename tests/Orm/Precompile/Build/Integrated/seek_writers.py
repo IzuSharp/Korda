@@ -23,6 +23,8 @@ def verify(root, config, version, env, run):
             check = "ordered.Check"
         elif filename.startswith("PhysicalOrder"):
             check = "ordered.CheckOrder"
+        elif filename.startswith("Page"):
+            check = "page.Check"
         calls.append(f"{controls}.Run({check});")
     degree_calls = "\n".join(calls)
     project = app / "Seek.csproj"
@@ -39,6 +41,7 @@ foreach (int limit in new[] { 32766, 41 }) {
     CteCaptureConsumer.Verify(cteSession);
     var ordered = new SeekDeclarationConsumer(connection, cteSession, profile);
     ordered.Prepare();
+    var page = new PageDeclarationConsumer(cteSession);
     var navigationValues = RelationalMetadataConsumer.Prepare(connection, cteSession);
     void Check(string id, int expected, bool hint, System.Func<Korda.Orm.Execution.OrmSession, int> compiled,
         System.Func<Korda.Orm.Execution.OrmSession, int> ordinary) =>

@@ -12,6 +12,7 @@ def prepare(app, root):
     shutil.copyfile(corpus / "CteDegreeConsumer.cs.txt", app / "CteDegreeConsumer.cs")
     shutil.copyfile(corpus / "RelationalMetadataConsumer.cs.txt", app / "RelationalMetadataConsumer.cs")
     shutil.copyfile(corpus / "SeekDeclarationConsumer.cs.txt", app / "SeekDeclarationConsumer.cs")
+    shutil.copyfile(corpus / "PageDeclarationConsumer.cs.txt", app / "PageDeclarationConsumer.cs")
     selected = {}
     for generator, manifest, groups in (
         ("field_metadata", "field-metadata", ("FieldMetadata00", "FieldMetadata10")),
@@ -20,6 +21,7 @@ def prepare(app, root):
         ("cte_queries", "cte-prefix-queries", ("CteQuery01", "CteQuery22")),
         ("seek_declaration_sources", "seek-declarations", ("SeekDegree2", "SeekDegree22", "SeekVariable")),
         ("order_declaration_sources", "order-declarations", ("PhysicalOrderFixed", "PhysicalOrderVariable")),
+        ("page_declaration_sources", "page-declarations", ("PageLimits", "PageOffsets", "PagePercent", "PageTies")),
         ("select_degrees", "select-degrees", ("SelectDegree01", "SelectDegree03", "SelectDegree22")),
     ):
         subprocess.run([sys.executable, corpus / f"{generator}.py", cases], check=True)

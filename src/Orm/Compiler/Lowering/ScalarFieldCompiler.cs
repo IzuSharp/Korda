@@ -330,15 +330,20 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         };
     }
 
-    internal Query<object> Query(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, IField> field) => expression.Binding.OperationId switch
+    internal Query<object> Query(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, IField> field)
     {
-        "query.order" when expression.ConstantValue is RetainedOrderedQuery ordered => ordered.Query,
-        var id when ScalarExpressionPlan.IsQueryLayer(id) => ApplyQueryLayer(expression, input => Query(input, field)),
-        "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
-        "select.projection" => Sql.Select(Sql.Project<object>(field(expression.Operands[0]))),
-        "select.distinct-projection" => Sql.Select(Sql.Project<object>(field(expression.Operands[0]))).Distinct(),
-        _ => Sql.Select(Sql.Project<object>(field(expression)))
-    };
+        IField Projection() => expression.Operands[0].Binding.OperationId == "metadata.a01.field.as"
+            ? Field(expression.Operands[0]) : field(expression.Operands[0]);
+        return expression.Binding.OperationId switch
+        {
+            "query.order" when expression.ConstantValue is RetainedOrderedQuery ordered => ordered.Query,
+            var id when ScalarExpressionPlan.IsQueryLayer(id) => ApplyQueryLayer(expression, input => Query(input, field)),
+            "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
+            "select.projection" => Sql.Select(Sql.Project<object>(Projection())),
+            "select.distinct-projection" => Sql.Select(Sql.Project<object>(Projection())).Distinct(),
+            _ => Sql.Select(Sql.Project<object>(field(expression)))
+        };
+    }
 
     internal Field<bool> Boolean(ScalarExpressionPlan expression) => expression.Binding.OperationId == "atom.a04.not"
         ? Sql.Not(Boolean(expression.Operands[0])) : Leaf(expression, SqlTypes.Boolean);
