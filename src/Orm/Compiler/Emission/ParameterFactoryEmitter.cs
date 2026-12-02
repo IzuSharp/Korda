@@ -26,6 +26,9 @@ internal static class ParameterFactoryEmitter
         if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || layout.ListShapeInputIds.Any(id =>
                 explicitInputs.IsDefault || (uint)id >= (uint)explicitInputs.Length || explicitInputs[id].SourceKind != ExplicitInputKind.ListShape))
             throw new ProtocolException("ORMPC022", "The generated factory has an inconsistent capture layout.");
+        // An explicit empty binding still has a shape obligation even though it has no writer tokens.
+        if (!layout.ListShapeInputIds.IsEmpty && explicitInputs.All(input => input.SourceKind == ExplicitInputKind.ListShape))
+            pure.AppendLine("        args.ValidateBinding();");
         foreach (var occurrence in plan.Parameters)
         {
             var token = layout.OccurrenceTokenMap[occurrence.Ordinal];

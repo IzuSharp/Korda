@@ -67,14 +67,25 @@ internal static class ExplicitListEmitter
                 members.AppendLine($"{Orm}ParameterCapture.Validate(in cell{element}, Template{n}.Parameters[{occurrence.Ordinal}]);");
             }
             string cells = string.Join(", ", Enumerable.Range(0, list.Count).Select(i => seen.Contains(i) ? "cell" + i : "default"));
-            members.AppendLine($"return new Args({cells}); }}");
+            members.AppendLine(list.Count == 0 ? "return Args.FromValidatedBinding(); }" : $"return new Args({cells}); }}");
             renderCases.AppendLine(binding.Combined ? $"if (profile == Profile{n}) return new(Plan{n}, Read{n}(source, values ?? {Orm}ParameterValues.Empty), null);" :
                 $"if (profile == Profile{n}) return new(source, {n}, null);");
             bindCases.AppendLine($"case {n}: return new(Plan{n}, Read{n}(source, values), null);");
             n++;
         }
         string item = $"{Orm}CapturedParameter<{carrier}>";
-        string args = list.Count == 0 ? "internal readonly struct Args { }" : "internal readonly struct Args(" +
+        string args = list.Count == 0 ? $$"""
+            internal readonly struct Args
+            {
+                private readonly bool BindingValidated;
+                private Args(bool validated) { BindingValidated = validated; }
+                internal static Args FromValidatedBinding() => new(true);
+                internal void ValidateBinding()
+                {
+                    if (!BindingValidated) throw new {{Orm}}KordaOrmException("KORM-BIND-001", "Bind", "A required parameter is missing.");
+                }
+            }
+            """ : "internal readonly struct Args(" +
             string.Join(", ", Enumerable.Range(0, list.Count).Select(i => $"{item} value{i}")) + ") {" +
             string.Join(" ", Enumerable.Range(0, list.Count).Select(i => $" internal readonly {item} C{i} = value{i};")) + " }";
         var endpoint = ((IInvocationOperation)plan.Site.Root).TargetMethod;

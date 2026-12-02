@@ -1,6 +1,7 @@
 using System;
 using System.Data.Common;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using Korda.Orm;
 using Korda.Orm.Execution;
 using Korda.Orm.Sqlite;
@@ -21,6 +22,54 @@ internal static partial class Program
         }
     }
 
+    private static void CheckExplicitValidation(OrmSession session, int limit)
+    {
+        foreach (bool original in new[] { true, false })
+        {
+            for (int mode = 0; mode < 3; mode++)
+            {
+                Events.Clear();
+                ParameterValues Bind(ListParam<int> list) => Read(mode switch {
+                    0 => ParameterValues.Empty.WithList(list, Array.Empty<int>()),
+                    1 => ParameterValues.Empty, _ => ParameterValues.Empty.WithList(list, new[] { 1 }) }, "bind");
+                try
+                {
+                    bool? result = original ? OriginalEmptyMembership(session, limit, Bind) : EmptyMembership(session, limit, Bind);
+                    if (mode != 0 || result != true) throw new InvalidOperationException("An invalid or unmatched empty binding succeeded.");
+                }
+                catch (KordaOrmException e) when (mode != 0 && e.Operation == "Bind" && e.Code == (mode == 1 ? "KORM-BIND-001" : "KORM-BIND-003")) { }
+                if (string.Join(",", Events) != (mode == 0 ? "bind,session" : "bind"))
+                    throw new InvalidOperationException("A zero-list validation moved across the session getter.");
+            }
+        }
+        using var tracked = new TrackedConnection();
+        tracked.Open();
+        var profile = SqliteProfile.Create(limit);
+        var emptyCodecs = new ProviderCodecCatalogBuilder().Build();
+        var faulty = OrmSession.Borrow(tracked, profile, new SqliteServices(profile, emptyCodecs));
+        var canceled = new CancellationToken(canceled: true);
+        int before = tracked.Created;
+        foreach (bool original in new[] { true, false })
+        foreach (bool missing in new[] { false, true })
+        foreach (var token in new[] { CancellationToken.None, canceled })
+        {
+            Events.Clear();
+            ParameterValues Values(Param<int> p) => Read(missing ? ParameterValues.Empty : ParameterValues.Empty.With(p, 17), "bind");
+            try
+            {
+                var pending = original ? OriginalExplicitPrecedence(faulty, limit, Values, token) : ExplicitPrecedence(faulty, limit, Values, token);
+                pending.GetAwaiter().GetResult();
+                throw new InvalidOperationException("Invalid binding, cancellation or codec admission disappeared.");
+            }
+            catch (KordaOrmException e) when (missing && e.Code == "KORM-BIND-001" && e.Operation == "Bind") { }
+            catch (OperationCanceledException e) when (!missing && token.IsCancellationRequested && e.CancellationToken == token) { }
+            catch (KordaOrmException e) when (!missing && !token.IsCancellationRequested && e.Code == "KORM-BIND-005" && e.Operation == "Bind") { }
+            if (string.Join(",", Events) != (missing ? "bind" : "bind,session,token") || before != tracked.Created)
+                throw new InvalidOperationException("Explicit binding precedence changed caller effects or reached the driver.");
+        }
+        faulty.DisposeAsync().GetAwaiter().GetResult();
+    }
+
     private static void CheckFactoryFaults()
     {
         using var connection = new TrackedConnection();
@@ -37,6 +86,11 @@ internal static partial class Program
             if (connection.Created != before || string.Join(",", Events) != "value,session")
                 throw new InvalidOperationException("The pure validator changed caller effects or created a command.");
         }
+        Events.Clear();
+        try { InvalidEmptyMembership(session); throw new InvalidOperationException("An unvalidated empty binding reached the provider."); }
+        catch (KordaOrmException error) when (error.Code == "KORM-BIND-001" && error.Operation == "Bind") { }
+        if (connection.Created != before || string.Join(",", Events) != "session")
+            throw new InvalidOperationException("Default empty args did not fail before driver admission.");
         var primary = new FormatException("injected write");
         var cleanup = new ApplicationException("injected release");
         var writer = new FaultWriter(primary);

@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow" or "StreamRows" or "BoundStreamRows" or "AwaitCapture" or "CustomCapture" or "RequiredPolicy" or "MissingTimePolicy" or "OwnedBinary")
+    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow" or "StreamRows" or "BoundStreamRows" or "AwaitCapture" or "CustomCapture" or "RequiredPolicy" or "MissingTimePolicy" or "OwnedBinary" or "EmptyMembership" or "ExplicitPrecedence")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
@@ -64,6 +64,7 @@ if (terminalSpans.Count == 0 || sites.Length != terminalSpans.Count ||
     throw new Exception("The compiler did not locate exactly the bound execution terminals in the original consumer.");
 var replacements = new List<SiteReplacement>();
 var corruptTargets = new HashSet<string>(StringComparer.Ordinal);
+string? invalidEmptyBinding = null;
 var invalidTokens = new Dictionary<string, string>(StringComparer.Ordinal);
 foreach (var site in sites)
 {
@@ -83,6 +84,8 @@ foreach (var site in sites)
         corruptTargets.Add(replacement.GeneratedPath);
     if (originalModel.GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name is { } method && method is "DefaultToken" or "CrossedToken")
         invalidTokens.Add(replacement.GeneratedPath, method);
+    if (originalModel.GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name == "InvalidEmptyMembership")
+        invalidEmptyBinding = replacement.GeneratedPath;
     replacements.Add(replacement);
     Reject(() => CompiledSiteEmitter.TryEmit(compilation, plan with { Site = site.Site with { SourceChecksum = "" } }, out _, out _));
 }
@@ -112,6 +115,13 @@ foreach (var replacement in replacements)
     if (site.Plan!.ExplicitScalar is { } explicitBinding)
     {
         var layout = site.Plan.BindingBoundaries.Single().Layouts[new(0, "sqlite")];
+        if (explicitBinding.Membership is { Count: 0 })
+        {
+            if (!layout.OccurrenceTokenMap.IsEmpty || layout.ListShapeInputIds.Length != 1 ||
+                methods.Count(method => method.Name == "ValidateCapturedList") != 1)
+                throw new Exception("The generated empty binding lost its shape validation.");
+            continue;
+        }
         int expectedOccurrences = explicitBinding.Handles.Length == 2 ? 4 : 1;
         if (layout.OccurrenceTokenMap.Length != expectedOccurrences || layout.OccurrenceTokenMap.Any(t =>
             t.SourceKind != Korda.Orm.Compiler.Model.TokenSourceKind.ExplicitParameterInput || t.SourceId != 0) ||
@@ -128,6 +138,7 @@ foreach (var replacement in replacements)
         throw new Exception($"The {expected.Name} site lost a compiled dispatch or replayed {replay.Name}.");
 }
 if (corruptTargets.Count != 2) throw new InvalidDataException("Both fault-injection sites must have a generated helper.");
+if (invalidEmptyBinding is null) throw new InvalidDataException("The default empty binding needs a generated helper.");
 if (invalidTokens.Count != 2) throw new InvalidDataException("The faulty tokens need both generated validators.");
 foreach (var document in output.SyntaxTrees)
 {
@@ -141,6 +152,13 @@ foreach (var document in output.SyntaxTrees)
         var originalId = ((LiteralExpressionSyntax)id).Token.ValueText;
         string alteredId = (originalId[0] == '0' ? "1" : "0") + originalId[1..];
         root = root.ReplaceNode(id, SyntaxFactory.LiteralExpression(SyntaxKind.StringLiteralExpression, SyntaxFactory.Literal(alteredId)));
+    }
+    if (document.FilePath == invalidEmptyBinding)
+    {
+        // Simulate a default carrier reaching the real endpoint after its explicit bind succeeded.
+        var factory = root.DescendantNodes().OfType<InvocationExpressionSyntax>()
+            .Single(call => call.Expression.ToString() == "Args.FromValidatedBinding");
+        root = root.ReplaceNode(factory, SyntaxFactory.ParseExpression("default(Args)").WithTriviaFrom(factory));
     }
     if (invalidTokens.TryGetValue(document.FilePath, out var fault))
     {
