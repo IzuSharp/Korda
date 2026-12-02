@@ -1098,6 +1098,17 @@ internal static partial class Program
     private static int? EmptyChoices(OrmSession session, long index) =>
         Sql.Select(Sql.Choose<int, int?>(Sql.Value(checked((int)Read(index, "index"))), SqlTypes.NullableInt32)).First(Read(session, "session"));
 
+    private static IAsyncEnumerable<int> StreamRows(OrmSession session, int value, CancellationToken token) =>
+        Sql.Select(Sql.Value(Read(value, "value"), SqlTypes.Int32))
+            .StreamAsync(Read(session, "session"), Read(token, "token"));
+
+    private static IAsyncEnumerable<int> BoundStreamRows(OrmSession session, int limit, int value, CancellationToken token)
+    {
+        var n = Sql.Param("input", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(n)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(EntryValues(n, value, false)).StreamAsync(Read(session, "session"), Read(token, "token"));
+    }
+
     private static ExecutionCommand BoundEntryRow(int limit, int value, bool missing, CommandOptions options, CompiledMapping<int> mapping)
     {
         var n = Sql.Param("input", SqlTypes.Int32);
@@ -1155,6 +1166,7 @@ internal static partial class Program
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
+        CheckStreamLifetime();
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
         foreach (int limit in new[] { 32766, 41 })
