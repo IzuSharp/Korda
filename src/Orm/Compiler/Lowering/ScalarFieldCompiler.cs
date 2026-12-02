@@ -266,6 +266,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         }
         return type.Member switch
         {
+            nameof(SqlXml.Type) when operand.Binding.OperationId is "atom.a02.literal" or "atom.a02.value" =>
+                Project<SqlXml?>(e => Leaf(e, SqlTypes.NullableReference(SqlXml.Type))),
             nameof(Sql.JsonType) => Project<JsonText>(e => Leaf(e, Sql.JsonType)),
             nameof(Sql.NullableJsonType) => Project<JsonText?>(e => Leaf(e, Sql.NullableJsonType)),
             nameof(Sql.JsonbType) => Project<JsonbText>(e => Leaf(e, Sql.JsonbType)),
