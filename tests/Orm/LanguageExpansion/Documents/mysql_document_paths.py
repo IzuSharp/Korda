@@ -564,6 +564,30 @@ def verify_packet(client, family, directory, env=None):
             assert result.returncode == 0 and result.stdout.strip() == "invalid", (family, role, result.stderr)
         else:
             assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (family, role, result.stderr)
+    selected = (directory / (prefix + "-path-object-members-lax.sql")).read_text()
+    for doc, expected in (
+        ("JSON_OBJECT('zz',REPEAT('x',80),'a',REPEAT('y',80))", ["y" * 80, "x" * 80]),
+        ("""CONCAT('{"a":0,"a":"',REPEAT('x',80),'","b":323}')""", ["x" * 80, 323]),
+        ("""CONCAT('{"n":[',REPEAT('1000,',681),'1000]}')""", [1000] * 682),
+        ("""CONCAT('{"n":[',REPEAT('1000,',682),'1000]}')""", [1000] * 683),
+    ):
+        # MariaDB can return a JSON array larger than the session's aggregate limit.
+        # MySQL's spaced form for the final input exceeds the packet by two bytes.
+        original = selected + " AS result"
+        for form in forms:
+            statement = (original if form == "direct" else "SELECT result FROM (" + original + ") AS d"
+                         if form == "derived" else "CREATE TEMPORARY TABLE path_check AS " + original)
+            script = ("SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
+                      "SET SESSION group_concat_max_len=32; SET @doc=" + doc + "; SET @s='" +
+                      statement.replace("'", "''") + "'; PREPARE p FROM @s; EXECUTE p USING @doc;")
+            if form == "ctas":
+                script += " SELECT result FROM path_check;"
+            result = run(script)
+            checked += 1
+            if family == "mysql" and len(expected) == 683:
+                assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (form, result)
+            else:
+                assert result.returncode == 0 and json.loads(result.stdout) == expected, (family, form, result)
     if family == "mariadb":
         # The coefficient fits one packet. Its shortened scientific form must stay bounded too.
         for case in ("integer-default-int64", "single", "double"):
