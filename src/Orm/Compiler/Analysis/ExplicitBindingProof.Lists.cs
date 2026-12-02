@@ -29,7 +29,7 @@ internal static partial class ExplicitBindingProof
             membership.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value is not ILocalReferenceOperation handle ||
             handle.Local.RefKind != RefKind.None || handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
             variable.Initializer?.Value is not { } initializer || model.GetOperation(initializer, token) is not IInvocationOperation factory ||
-            factory.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != "M:Korda.Orm.Sql.ListParam``1(System.String,Korda.Orm.SqlType{``0})" ||
+            matcher.Match(factory.TargetMethod).Binding is not { OperationId: "atom.list-parameter", EvaluationRecipeId: "parameter.handle" } ||
             !SymbolEqualityComparer.Default.Equals(factory.TargetMethod.ContainingType, model.Compilation.GetTypeByMetadataName("Korda.Orm.Sql")) ||
             factory.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray() is not [{ Value.ConstantValue.Value: string }, var type] ||
             factory.TargetMethod.TypeArguments is not [var carrier] || ScalarValueType.Find(carrier) is not { } scalar ||

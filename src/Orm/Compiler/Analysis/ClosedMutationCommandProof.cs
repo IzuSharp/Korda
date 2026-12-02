@@ -13,11 +13,21 @@ internal static partial class NameInspectionLiteral
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
         try
         {
+            var assignments = new AssignmentWriteInputs(call);
+            matcher = new KnownMethodMatcher(matcher, assignments);
             IOperation retained = call;
             Mutation? command;
             FrozenMutationValues? values = null;
-            if (matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "mutation.typed-values" } binding)
+            if (matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "mutation.typed-values" or "mutation.captured-limit" } binding)
                 (command, values, retained) = FrozenWrite(call, binding, matcher, bindings);
+            else if (call.TargetMethod.Name == nameof(InsertRowsN.AsInsert) && call.Instance is IInvocationOperation input &&
+                matcher.Match(input.TargetMethod).Binding is { ResultRuleId: "mutation.typed-values" } rowBinding &&
+                matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "insert.closed-rows" } complete)
+            {
+                (command, values, retained) = FrozenWrite(input, rowBinding, matcher, bindings);
+                values = values with { InputCall = input };
+                bindings.Add(complete);
+            }
             else
                 command = Declaration(call, matcher, bindings) switch
                 {
@@ -32,6 +42,7 @@ internal static partial class NameInspectionLiteral
             var reads = ImmutableArray.CreateBuilder<ILocalReferenceOperation>();
             foreach (var part in retained.DescendantsAndSelf())
             {
+                if (assignments.Groups.Any(group => group.Cells.Any(cell => cell.Expression.Syntax.Span.Contains(part.Syntax.Span)))) continue;
                 if (part is ILocalReferenceOperation local)
                 {
                     // Only pre-existing immutable declarations may move into the frozen replay arguments.
@@ -41,11 +52,12 @@ internal static partial class NameInspectionLiteral
                     reads.Add(local);
                 }
                 else if (part is IPropertyReferenceOperation prop &&
-                    prop.Property.ContainingType.ToDisplayString() != "Korda.Orm.SqlTypes") return null;
+                    prop.Property.ContainingType.ToDisplayString() != "Korda.Orm.SqlTypes" &&
+                    !assignments.MapSetters.Contains(prop)) return null;
                 else if (part is IAnonymousFunctionOperation or IDelegateCreationOperation or IParameterReferenceOperation ||
                     part is IConversionOperation { OperatorMethod: not null }) return null;
             }
-            return new(call, command, reads.ToImmutable(), [.. bindings.Select(b => b.ReplayRecipeId ?? throw new UnprovenOperand())]) { Values = values };
+            return new(call, command, reads.ToImmutable(), [.. bindings.Select(b => b.ReplayRecipeId ?? throw new UnprovenOperand())]) { Values = values, AssignmentGroups = [.. assignments.Groups] };
         }
         catch (UnprovenOperand) { return null; }
         catch (Exception error) when (error is KordaOrmException or ArgumentException)

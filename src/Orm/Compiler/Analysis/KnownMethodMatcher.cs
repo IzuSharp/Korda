@@ -5,10 +5,24 @@ using Microsoft.CodeAnalysis;
 namespace Korda.Orm.Compiler.Analysis;
 
 // The catalogue supplies identities. Overload resolution and generic construction belong to Roslyn.
-internal sealed class KnownMethodMatcher(IEnumerable<MethodBinding> bindings, Func<IMethodSymbol, MethodBinding, bool> signatureMatches)
+internal sealed class KnownMethodMatcher
 {
-    private readonly ILookup<(AssemblyIdentity, string), MethodBinding> declarations =
-        bindings.ToLookup(binding => (binding.DeclaringAssembly, binding.DocumentationId));
+    private readonly ILookup<(AssemblyIdentity, string), MethodBinding> declarations;
+    private readonly Func<IMethodSymbol, MethodBinding, bool> signatureMatches;
+    internal AssignmentWriteInputs? WriteInputs { get; }
+
+    internal KnownMethodMatcher(IEnumerable<MethodBinding> bindings, Func<IMethodSymbol, MethodBinding, bool> signatureMatches)
+    {
+        declarations = bindings.ToLookup(binding => (binding.DeclaringAssembly, binding.DocumentationId));
+        this.signatureMatches = signatureMatches;
+    }
+
+    internal KnownMethodMatcher(KnownMethodMatcher original, AssignmentWriteInputs writeInputs)
+    {
+        declarations = original.declarations;
+        signatureMatches = original.signatureMatches;
+        WriteInputs = writeInputs;
+    }
 
     internal static IMethodSymbol Definition(IMethodSymbol method) =>
         (method.ReducedFrom ?? method).OriginalDefinition;

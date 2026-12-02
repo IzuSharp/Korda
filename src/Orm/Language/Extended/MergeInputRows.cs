@@ -8,8 +8,7 @@ internal static class MergeInputRows
 
     internal static IField[] Capture(IReadOnlyList<IField> columns, DynamicRecord record)
     {
-        ArgumentNullException.ThrowIfNull(record);
-        SqlSemanticBuilder.RequireFlat(record.Shape, columns.Count);
+        Compilation.CompiledSqlReplay.RequireMutationRecord(record, columns.Count);
         var fields = new IField[columns.Count];
         for (int i = 0; i < columns.Count; i++)
             fields[i] = DeclaredFieldInputs.Capture(columns[i], record, i);

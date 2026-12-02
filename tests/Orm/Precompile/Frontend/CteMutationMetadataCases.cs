@@ -48,7 +48,7 @@ internal static class CteMutationMetadataCases
         }
         catch (KordaOrmException error) when (error.Code == "KORM-QUERY-002" && error.Operation == "KeyedMerge") { }
         ClosedMetadataCases.Verify(basis, profiles, "RetainedCteMutations", positive,
-            ($"static int InvalidDegreeOne(OrmSession s) {{ {one} return Sql.Select(Sql.Literal(clause.MergeInto(target,id).Key(id).Select(Sql.Select(Sql.Literal(1))){count})).Single(s); }}", "ORMPC004"),
+            ($"static int InvalidDegreeOne(OrmSession s) {{ {one} return Sql.Select(Sql.Literal(clause.MergeInto(target,id).Key(id).Select(Sql.Select(Sql.Literal(1))){count})).Single(s); }}", "ORMPC008"),
             ($"static int Swapped(OrmSession s) {{ {mixed} return Sql.Select(Sql.Literal(clause.MergeInto(target,new IField[]{{id,tag}}).Key(id).Select(Sql.Select(Sql.Literal(\"wrong\",SqlTypes.Text),Sql.Literal(1))){count})).Single(s); }}","ORMPC008"),
             ($"static int Wrong(OrmSession s) {{ {one} var other = Table.Define(Sql.Name(\"items\")); var wrong = other.Column(\"id\",SqlTypes.Int32); return Sql.Select(Sql.Literal(clause.InsertInto(target,wrong){count})).Single(s); }}","ORMPC008"),
             ($"static int Dynamic(OrmSession s, IField[] fields) {{ {one} return Sql.Select(Sql.Literal(clause.InsertInto(target,fields){count})).Single(s); }}", "ORMPC004"),

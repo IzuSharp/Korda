@@ -69,7 +69,10 @@ def verify():
         bindings, _ = source_catalog.read(BINDINGS)
         original = inspect(root)[3]
         value = next(row for row in bindings["Bindings"] if row["OperationId"] == "atom.a02.value")
+        returning = next(row for row in bindings["Bindings"] if row["GenericArity"] == 2 and
+                         any(arm["OperationId"] == "returning.insert.fixed" for arm in row.get("ReceiverOperations", [])))
         bindings["Bindings"].remove(value)
+        bindings["Bindings"].remove(returning)
         selected = Path(folder) / "bindings.json"
         selected.write_bytes(source_catalog.canonical(bindings))
         report_file = Path(folder) / "missing" / "bindings.json"
@@ -96,7 +99,10 @@ def verify():
         cell["AvailabilityId"] = declared
         removed = rows[keys.index(binding_key(value))]
         assert {"OperationId": "atom.a02.value", "Families": ["A02"]} in removed["Operations"]
-        assert any(len(row["Operations"]) > 1 for row in rows), "Lost shared operation ownership"
+        removed_returning = rows[keys.index(binding_key(returning))]
+        assert removed_returning["Operations"] == [
+            {"OperationId": "returning." + kind + ".fixed", "Families": ["M05"]} for kind in ("delete", "insert", "update")
+        ], "Lost shared RETURNING operation ownership"
         missing_fixed = {row["GenericArity"] for row in rows
                          if row["DeclaringType"] == "Korda.Orm.DmlOperations" and
                          any(op["OperationId"] == "returning.insert.fixed" for op in row["Operations"])}
@@ -104,8 +110,8 @@ def verify():
                        any(arm["OperationId"] == "returning.insert.fixed" for arm in row["ReceiverOperations"])}
         if not missing_fixed.isdisjoint(bound_fixed) or missing_fixed | bound_fixed != set(range(1, 23)):
             raise ValueError("The fixed RETURNING gap report lost a degree or marked one as both bound and missing")
-        if summary["MissingBindings"] != original["MissingBindings"] + 1:
-            raise ValueError("Removing an available method did not reduce binding coverage")
+        if summary["MissingBindings"] != original["MissingBindings"] + 2:
+            raise ValueError("Removing two available methods did not reduce binding coverage by two")
         bindings["Bindings"].append({**value, "ReturnType": "System.Void"})
         selected.write_bytes(source_catalog.canonical(bindings))
         try:

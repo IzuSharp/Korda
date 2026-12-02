@@ -31,6 +31,12 @@ def rendering_abi(row):
         "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
             ("Rendering", "Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.SqlStatement", "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
              "Korda.Orm.RenderedMutationTemplate", "execution.render"),
+        "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.Mutation,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
+            ("Rendering", "Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.Mutation", "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
+             "Korda.Orm.RenderedMutationTemplate", "execution.render"),
+        "M:Korda.Orm.SqlRenderer.RenderAndBind(Korda.Orm.Mutation,Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)":
+            ("Rendering", "Korda.Orm.SqlRenderer", "RenderAndBind", ["Korda.Orm.Mutation", "Korda.Orm.SqlProfile", "Korda.Orm.ParameterValues"],
+             "Korda.Orm.BoundMutation", "execution.render-and-bind"),
         "M:Korda.Orm.RenderedMutationTemplate.Bind(Korda.Orm.ParameterValues)":
             ("Contracts", "Korda.Orm.RenderedMutationTemplate", "Bind", ["Korda.Orm.ParameterValues"], "Korda.Orm.BoundMutation", "execution.bind"),
     }
@@ -183,6 +189,15 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     row.get("SourceAliases") != [source_names[1]] or operations.get(key) != set(source_names) or
                     any((name, name) not in cells for cells in profile_cells.values() for name in source_names)):
                 raise ValueError("ORMPC026 invalid qualified record source aliases")
+            continue
+        if row["DocumentationId"] == "M:Korda.Orm.SqlFragment.AsField``1(Korda.Orm.SqlType{``0})":
+            routes = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op}
+                      for kind, op in (("Expression", "declared.field"), ("TypedHole", "declared.inferred-field"))]
+            if (row.get("ReceiverOperations") != routes or row["ResultRuleId"] != "declared.closed-fragment" or
+                    row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    operations.get(key) != {r["OperationId"] for r in routes} or
+                    any((r["OperationId"], r["AvailabilityId"]) not in cells for cells in profile_cells.values() for r in routes)):
+                raise ValueError("ORMPC026 invalid declared field source routes")
             continue
         if row["ResultRuleId"] == "query.closed-lock":
             operation = row["OperationId"]

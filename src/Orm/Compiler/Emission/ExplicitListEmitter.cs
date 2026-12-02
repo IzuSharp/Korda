@@ -55,7 +55,7 @@ internal static class ExplicitListEmitter
                 throw RewriteVerifier.Invalid("The explicit list template has a different shape.");
             members.AppendLine($"private static readonly {Orm}SqlProfile Profile{n} = {StaticTemplateEmitter.Profile(candidate.Profile, false)};");
             members.AppendLine($"private static readonly {template} Template{n} = {StaticTemplateEmitter.Flat(physical, "Profile" + n, row, row)};");
-            members.AppendLine($"private static readonly {compiled} Plan{n} = new(Template{n}, Validate{n}, static s => new Factory{n}(s));");
+            members.AppendLine($"private static readonly {compiled} Plan{n} = {ParameterFactoryEmitter.IdentityGuard(n, physical, layout)}new(Template{n}, Validate{n}, static s => new Factory{n}(s));");
             members.AppendLine(ParameterFactoryEmitter.Write(n, physical, layout, [], plan.ExplicitInputs));
             members.AppendLine($"private static Args Read{n}(Source source, {Orm}ParameterValues values) {{");
             members.AppendLine($"values.ValidateCapturedList(source.List, Template{n}.ListParameters[0]);");

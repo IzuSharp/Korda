@@ -33,6 +33,7 @@ public sealed partial class SqlFragment
     private readonly SqlFragmentNode node;
     private readonly ParameterValues captured;
     private readonly IField? scalarWitness;
+    internal SqlTypeDescriptor? WitnessType => scalarWitness?.TypeDescriptor;
     internal SqlFragment(SqlFragmentNode node, ParameterValues captured, IField? scalarWitness = null) =>
         (this.node, this.captured, this.scalarWitness) = (node, captured, scalarWitness);
 

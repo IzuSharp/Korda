@@ -61,9 +61,7 @@ internal static partial class ExplicitBindingProof
 
         if (handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
             variable.Initializer?.Value is not { } initializer || model.GetOperation(initializer, token) is not IInvocationOperation factory ||
-            matcher.Match(factory.TargetMethod).Binding is not { OperationId: "atom.a02.param" } ||
-            factory.Arguments is not [{ Value.ConstantValue: { HasValue: true, Value: string } }, { Value: { } type }] ||
-            !ScalarExpressionPlanner.KnownDescriptor(model, type, valueType.Member) ||
+            !ParameterFactoryProof.UsesType(factory, valueType, null, model, matcher) ||
             variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
             handle.Local.RefKind != RefKind.None || HasWrite(block, handle.Local, model, token)) return null;
         argumentRecipes.Add(binding.ReplayRecipeId!);

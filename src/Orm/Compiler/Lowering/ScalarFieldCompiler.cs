@@ -34,6 +34,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
         if (expression.AtomWitness is { } atomWitness) type = SqlTypes.Define(atomWitness.Descriptor, type);
+        if (expression.NamedParameter is { } named) type = SqlTypes.Define(named.Type, type);
         if (DocumentScalar.ModelReplace(expression.Binding.OperationId)) return ReplaceDocumentModel<T>(expression);
         if (expression.ConstantValue is DocumentOption option) return ApplyDocumentOption(expression, type, option);
         if (DocumentScalar.Function(expression.Binding.OperationId) is { } document)
@@ -141,6 +142,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal static SqlType<string> TextType(ScalarExpressionPlan expression) =>
         expression.AtomWitness is { } witness ? SqlTypes.Define(witness.Descriptor, SqlTypes.Text) :
+        expression.NamedParameter is { } named ? SqlTypes.Define(named.Type, SqlTypes.Text) :
         expression.ConditionalResult is { } conditional ? new(conditional) :
         expression.ConstantValue is ScalarFieldModel or DocumentOption { TargetMember: null } || DocumentScalar.ModelReplace(expression.Binding.OperationId) || ScalarModelSlot.Replacement(expression.Binding) is not null ? TextType(expression.Operands[0]) :
         expression.ConstantValue is DocumentOption { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConditional { ResultMember: nameof(SqlTypes.NullableText) } or ScalarCaseStage { Result.Nullability: SqlNullability.Nullable } ||

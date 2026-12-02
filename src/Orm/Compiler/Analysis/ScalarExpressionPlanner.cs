@@ -300,6 +300,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, scalarType: declaration.ValueType.Descriptor).Single().CaptureOrdinal;
             return new ScalarExpressionPlan(binding, call, null, captured, [], []) { Declaration = declaration, ConstantBindings = factory };
         }
+        if (binding.ResultRuleId == "parameter.named-capture" && ScalarValueType.Find(carrier) is { } named)
+            return NamedParameter(call, binding, parentGroup, named);
         if (id is "atom.a02.value" or "atom.a02.literal" && (call.TargetMethod.Parameters.Length == 1 || binding.ResultRuleId == "atom.field-witness") && ScalarValueType.DocumentAtom(carrier) is { } documentType)
             return Leaf(call, binding, parentGroup, documentType);
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
@@ -831,6 +833,17 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 return Reject(value.Value, "ORMPC010", $"The structural literal exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
             if (!constant.HasValue && type.Carrier is SpecialType.System_Int32 or SpecialType.System_Boolean or SpecialType.System_String)
             {
+                var inspected = ParameterInspectionLiteral.Read(value.Value, matcher, out var inspectionFailure);
+                if (inspectionFailure is not null) return Reject(value.Value, inspectionFailure, "The parameter inspection needs a proved source.");
+                if (inspected is not null)
+                {
+                    if (inspected.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
+                        !ScalarValueType.UsesInferredReference(binding, call.TargetMethod))
+                        return Reject(value.Value, "ORMPC008", "A required structural literal cannot contain a null parameter name.");
+                    if (inspected.Value is string name && System.Text.Encoding.UTF8.GetByteCount(name) > site.MaxSqlBytes)
+                        return Reject(value.Value, "ORMPC010", "The parameter name exceeds the SQL literal budget.");
+                    return new ScalarExpressionPlan(binding, call, inspected.Value, null, [], []) { ParameterInspection = inspected };
+                }
                 var metadata = StructuralMetadataLiteral.Read(value.Value, matcher, out string? diagnostic);
                 if (diagnostic is not null) return Reject(value.Value, diagnostic, "The structural literal requires valid, closed SQL metadata.");
                 if (metadata?.Value is string text && System.Text.Encoding.UTF8.GetByteCount(text) > site.MaxSqlBytes)
@@ -1330,13 +1343,16 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             bool dynamicRecord = dynamicRows || FixedRowComparison.IsDynamicRecord(value.ParameterType);
             ImmutableArray<ITypeSymbol> components = dynamicRecord
                 ? [.. receiverTypes.Select(type => ScalarValueType.Of(type).Symbol(model.Compilation))]
+                : FixedRowComparison.CollectionElement(value.ParameterType) is not null && binding.ResultRuleId == "mutation.typed-values"
+                    ? FixedRowComparison.ObjectCarriers(FixedRowComparison.CollectionArray(value.Expression))!.Value
                 : FixedRowComparison.ObjectSequence(value.ParameterType) ? FixedRowComparison.ObjectCarriers(value.Expression)!.Value
                 : valueArray is not null ? [valueArray.ElementType] : record?.TypeArguments ?? [value.ParameterType];
             int count = sequence is null && !dynamicRows && valueArray is null ? 1 : FixedRowComparison.RecordSequenceLength(value.Expression)!.Value;
             for (int offset = 0; offset < count * components.Length; offset++)
             {
                 int index = offset % components.Length;
-                var component = components[index];
+                var component = binding.ResultRuleId == "mutation.captured-limit" && value.ParameterType is INamedTypeSymbol { Name: nameof(CapturedParameter<int>), TypeArguments: [var number] }
+                    ? number : components[index];
                 int ordinal = Captures.Count, step = Steps.Count;
                 var parameter = call.TargetMethod.Parameters[value.ParameterOrdinal];
                 var capture = QueryOrderProof.RawCount(call.TargetMethod, parameter) && parameter.Type.SpecialType == SpecialType.System_Int32

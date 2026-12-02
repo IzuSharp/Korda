@@ -19,13 +19,14 @@ internal static partial class ExplicitScalarEmitter
     {
         if (binding.Membership is { } membership) return ExplicitListEmitter.Write(compilation, plan, binding, membership);
         bool setting = binding.Setting.HasValue;
+        bool command = binding.IsCommand;
         bool combined = binding.Combined;
         if (plan.Site.Root.Syntax is not InvocationExpressionSyntax original || !compilation.ContainsSyntaxTree(original.SyntaxTree) ||
             original.ContainsDirectives || plan.Site.Policy == SqlPrecompilePolicy.Off ||
             plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiHexDigitLower(c)) ||
             plan.Site.SourceSpan != original.Span || plan.ExplicitInputs.IsEmpty ||
             plan.ExplicitInputs.Where((input, ordinal) => input.SourceKind != ExplicitInputKind.Scalar || input.InputId != ordinal).Any() ||
-            plan.ExplicitInputs.Length != (binding.Window?.Parameters.Length ?? 1) ||
+            plan.ExplicitInputs.Length != (binding.ParameterGroup?.Parameters.Length ?? 1) ||
             plan.BindingBoundaries is not [{ OwnershipProof: OwnershipProof.SingleUseRegion } boundary] ||
             boundary.Kind != (combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind) ||
             boundary.RegionSpan != original.Span || plan.Variants is not [var variant] || plan.Captures.Length != (binding.Window?.Raw is null ? 0 : 1) ||
@@ -33,11 +34,11 @@ internal static partial class ExplicitScalarEmitter
             !Convert.ToHexStringLower(original.SyntaxTree.GetText().GetChecksum().AsSpan()).Equals(plan.Site.SourceChecksum, StringComparison.Ordinal))
             throw RewriteVerifier.Invalid("Invalid explicit scalar binding or stale source.");
 
-        string row = !setting && binding.Query.Type is INamedTypeSymbol { TypeArguments: [var resultCarrier] }
+        string row = !command && binding.Query.Type is INamedTypeSymbol { TypeArguments: [var resultCarrier] }
             ? binding.ValueType.SourceKeyword(resultCarrier) : binding.ValueType.Keyword;
-        string templateType = setting ? Orm + "RenderedMutationTemplate" : $"{Orm}RenderedTemplate<{row}>";
-        string planType = setting ? Exec + "CompiledCommand<Args>" : $"{Exec}CompiledQuery<Args,{row}>";
-        string boundType = setting ? Orm + "BoundMutation" : $"{Orm}BoundCommand<{row}>";
+        string templateType = command ? Orm + "RenderedMutationTemplate" : $"{Orm}RenderedTemplate<{row}>";
+        string planType = command ? Exec + "CompiledCommand<Args>" : $"{Exec}CompiledQuery<Args,{row}>";
+        string boundType = command ? Orm + "BoundMutation" : $"{Orm}BoundCommand<{row}>";
         var endpoint = ((IInvocationOperation)plan.Site.Root).TargetMethod;
         string terminal = endpoint.Name;
         string returnType = endpoint.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
@@ -71,7 +72,7 @@ internal static partial class ExplicitScalarEmitter
             var source = query.ReplaceNode(originalHandle, SyntaxFactory.IdentifierName(arg).WithTriviaFrom(originalHandle));
             handles += $", static {arg} => {source}";
         }
-        else if (binding.Window is { } captured)
+        else if (binding.ParameterGroup is { } captured)
         {
             if (captured.Raw is { } raw)
             {
@@ -79,6 +80,8 @@ internal static partial class ExplicitScalarEmitter
                     .Append((raw.Argument.Value.Syntax.SpanStart, Text: RuntimeValuePlanner.SourceExpression(raw.Argument).ToString()));
                 handles = string.Join(", ", args.OrderBy(a => a.SpanStart).Select(a => a.Text));
             }
+            else if (captured is BoundMutationHandles mutation)
+                handles = string.Join(", ", binding.Handles.Concat(mutation.Declarations).OrderBy(r => r.Syntax.SpanStart).Select(r => r.Syntax.ToString()));
             handles += ", " + WindowReplay(compilation, query, binding, captured);
         }
         var changes = new[] { Edit(render.Expression.Span, owner + (combined ? ".RenderAndBind" : ".Render")), Edit(query.Span, owner + ".Handles(" + handles + ")") };
@@ -93,7 +96,7 @@ internal static partial class ExplicitScalarEmitter
         string snapshots = "internal readonly struct Args(" + Orm + "CapturedParameter<" + row + "> token) { internal readonly " +
             Orm + "CapturedParameter<" + row + "> C0 = token; }";
         string windowSource = "";
-        if (binding.Window is { } definition)
+        if (binding.ParameterGroup is { } definition)
         {
             origin = "WindowSource";
             fetchArguments = "";
@@ -110,15 +113,15 @@ internal static partial class ExplicitScalarEmitter
                 profile.Profile != template.Profile || template.ListParameters.Length != 0 || template.Parameters.IsEmpty)
                 throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
-            string construction = setting ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, binding.ValueType.Keyword,
+            string construction = command ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, binding.ValueType.Keyword,
                 binding.Declaration is { EnumName: not null } declared ? declared : null);
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
-            fields.AppendLine($"    private static readonly {planType} Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
+            fields.AppendLine($"    private static readonly {planType} Plan{i} = {ParameterFactoryEmitter.IdentityGuard(i, template, layout)}new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));
             profiles.AppendLine(combined
                 ? $"        if (profile == Profile{i}) return new(Plan{i}, BindWindow{i}(query, values ?? {Orm}ParameterValues.Empty), null);"
                 : $"        if (profile == Profile{i}) return new({sourceHandle}, {i}, null);");
-            if (binding.Window is not null)
+            if (binding.ParameterGroup is not null)
             {
                 fields.AppendLine(BindWindow(i, template, layout, plan.ExplicitInputs.Length + plan.Captures.Length));
                 bind.AppendLine($"            case {i}: return new(Plan{i}, BindWindow{i}(handle, values), null);");
@@ -137,15 +140,15 @@ internal static partial class ExplicitScalarEmitter
         string replayQuery = $"{Orm}Sql.Select({replay})";
         if (binding.Page is { } page) replayQuery = $"global::{page.ReplayRecipeId}({replayQuery}, query)";
         string extra = string.Concat(Enumerable.Range(1, binding.Handles.Length - 1).Select(index => $", {Orm}Param<{row}> arg{index}"));
-        string makeOrigin = binding.Window is null ? $"internal static {queryType} Handles({receiverParameter}{queryType} first{extra}) => first;" : windowSource;
-        if (binding.Window is not null) replayQuery = "query.Replay(query.Handles)";
+        string makeOrigin = binding.ParameterGroup is null ? $"internal static {queryType} Handles({receiverParameter}{queryType} first{extra}) => first;" : windowSource;
+        if (binding.ParameterGroup is not null) replayQuery = "query.Replay(query.Handles)";
         if (setting)
         {
             makeOrigin = $"internal readonly record struct StatementSource({queryType} Handle, global::System.Func<{queryType},{Orm}SqlStatement> Replay); internal static StatementSource Handles({queryType} handle, global::System.Func<{queryType},{Orm}SqlStatement> replay) => new(handle, replay);";
             replayQuery = "query.Replay(query.Handle)";
         }
-        string fallbackBind = setting ? "fallback.Bind(values)" : Orm + "TemplateBindingExtensions.Bind(fallback, values)";
-        string fallbackExecution = Exec + (setting ? "MutationExecutionExtensions" : "QueryExecutionExtensions");
+        string fallbackBind = command ? "fallback.Bind(values)" : Orm + "TemplateBindingExtensions.Bind(fallback, values)";
+        string fallbackExecution = Exec + (command ? "MutationExecutionExtensions" : "QueryExecutionExtensions");
         string renderBody = combined ? $$"""
                 internal static Invocation RenderAndBind({{origin}} query, {{Orm}}SqlProfile profile, {{Orm}}ParameterValues? values)
                 {

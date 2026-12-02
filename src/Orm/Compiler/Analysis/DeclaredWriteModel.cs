@@ -8,10 +8,10 @@ namespace Korda.Orm.Compiler.Analysis;
 internal static partial class NameInspectionLiteral
 {
     private static object GuardedModel(IInvocationOperation call, MethodBinding binding, KnownMethodMatcher matcher,
-        ImmutableArray<MethodBinding>.Builder bindings)
+        ImmutableArray<MethodBinding>.Builder bindings, Func<IOperation, object?>? resolve = null)
     {
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
-        var state = Declaration(args[0], matcher, bindings);
+        var state = resolve is null ? Declaration(args[0], matcher, bindings) : resolve(args[0]);
         string name = call.TargetMethod.Name;
         object? value = state switch
         {

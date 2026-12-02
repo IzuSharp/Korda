@@ -79,6 +79,7 @@ void Check(bool value, string reason)
 }
 var suite = args.SingleOrDefault() ?? "all";
 var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
+if (suite == "schema-contract") SchemaCases.Run(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "ddl-declarations") StructuralDdlCases.VerifyDeclarations(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "ddl-model") StructuralDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "binding")
@@ -158,11 +159,21 @@ if (suite is "all" or "semantics" or "select-models")
     StructuralJoinCases.VerifySelections(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "routines")
     RoutineMetadataCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "record-values")
+    RelationColumnCases.VerifyRecords(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "relation-columns")
+    RelationColumnCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "declared-fragments") DeclaredFragmentCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "function-outputs")
     TableFunctionOutputCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "typed-atoms") StructuralDdlCases.VerifyTypedAtoms(compilation.RemoveAllSyntaxTrees(), profiles);
-if (suite is "all" or "semantics" or "extended-literals" or "typed-atoms") ExtendedLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "extended-literals" or "typed-atoms" or "parameter-atoms") ExtendedLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "insert-text") ScalarFunctionCases.VerifyInsertText(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "array-values") ArrayQueryCases.VerifyArrayValues(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "parameter-atoms") ParameterHandleCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite == "parameter-atoms") ExplicitListCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "frozen-atoms") ArrayQueryCases.VerifyCheckedAtoms(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "converted-atoms") ArrayQueryCases.VerifyConvertedAtoms(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "bit-positions") ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles, bitPositionsOnly: true);
 if (suite is "all" or "semantics" or "series")
     GenerateSeriesCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
@@ -180,6 +191,16 @@ if (suite is "all" or "semantics" or "write-sources")
     WriteSourceCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "returning-models")
     ReturningModelCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "mutation-collections")
+    MutationCollectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "assignment-inputs")
+    MutationAssignmentInputCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "explicit-mutations")
+    ExplicitMutationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "mutation-limits")
+    MutationLimitCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "mutation-identity")
+    MutationIdentityCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "locators")
     PhysicalLocatorCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "percentiles")
