@@ -552667,6 +552667,228 @@
       "EvaluationRecipeId": "structural.query-field",
       "ReplayRecipeId": "Korda.Orm.QueryFieldMetadata.AsReferenceField",
       "AvailabilityId": "metadata.fieldlike.asfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CastNull``1",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CastNull",
+      "GenericArity": 1,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "atom.a02.castNull",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.Sql.CastNull",
+      "ResultRuleId": "atom.typed-field",
+      "EvaluationRecipeId": "constant",
+      "ReplayRecipeId": "Korda.Orm.Sql.CastNull",
+      "AvailabilityId": "atom.a02.castNull"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CastNull``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CastNull",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.castNull",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CastNull",
+      "ResultRuleId": "atom.typed-field",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CastNull",
+      "AvailabilityId": "atom.a02.castNull"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CastNull``1(Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CastNull",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.castNull",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CastNull",
+      "ResultRuleId": "atom.typed-field",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.CastNull",
+      "AvailabilityId": "atom.a02.castNull"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CastNullReference``1",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CastNullReference",
+      "GenericArity": 1,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.castNull",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.Sql.CastNullReference",
+      "ResultRuleId": "atom.typed-field",
+      "EvaluationRecipeId": "constant",
+      "ReplayRecipeId": "Korda.Orm.Sql.CastNullReference",
+      "AvailabilityId": "atom.a02.castNull"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DefaultValue``1",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DefaultValue",
+      "GenericArity": 1,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.defaultValue",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.Sql.DefaultValue",
+      "ResultRuleId": "atom.typed-field",
+      "EvaluationRecipeId": "constant",
+      "ReplayRecipeId": "Korda.Orm.Sql.DefaultValue",
+      "AvailabilityId": "atom.a02.defaultValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DefaultValue``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DefaultValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.defaultValue",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DefaultValue",
+      "ResultRuleId": "atom.typed-field",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DefaultValue",
+      "AvailabilityId": "atom.a02.defaultValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DefaultValue``1(Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DefaultValue",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.defaultValue",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DefaultValue",
+      "ResultRuleId": "atom.typed-field",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.DefaultValue",
+      "AvailabilityId": "atom.a02.defaultValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Value``1",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Value",
+      "GenericArity": 1,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.domainValue",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.Sql.Value",
+      "ResultRuleId": "atom.typed-field",
+      "EvaluationRecipeId": "constant",
+      "ReplayRecipeId": "Korda.Orm.Sql.Value",
+      "AvailabilityId": "atom.a02.domainValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Value``1(Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Value",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.domainValue",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Value",
+      "ResultRuleId": "atom.typed-field",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Value",
+      "AvailabilityId": "atom.a02.domainValue"
     }
   ]
 }

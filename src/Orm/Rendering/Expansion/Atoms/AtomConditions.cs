@@ -55,6 +55,8 @@ internal static partial class AtomSqlWriter
         string? sql = SqlTypeSpellings.Cast(type, writer.Profile.Family);
         if (sql is null && type.Id.Value is ("int16" or "int32" or "int64" or "uint64" or "float32" or "float64" or "decimal"))
             throw Unsupported(writer, "cast.numeric-target");
+        if (sql is null && writer.Profile.Family == DatabaseFamily.Sqlite)
+            throw Unsupported(writer, "sqlite.cast");
         if (sql is null) return false;
         writer.Write("CAST("); writer.Visit(cast.Value, 0); writer.Write(" AS " + sql + ")");
         return true;

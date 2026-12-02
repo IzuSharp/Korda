@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
@@ -54,6 +55,17 @@ internal static partial class NameInspectionLiteral
             return (IField)OrderMetadata(source, read, matcher, bindings);
         if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding)
             throw new UnprovenOperand();
+        if (binding.ResultRuleId == "atom.typed-field")
+        {
+            try
+            {
+                var atom = StructuralSqlOperand.TypedAtomField(call, binding, arg =>
+                    arg.Parameter!.Type.Name == "Field" ? ClosedField(arg.Value, matcher, bindings) : ClosedDescriptor(arg.Value, matcher, bindings));
+                bindings.Add(binding);
+                return atom;
+            }
+            catch (StructuralSqlOperand.Unproved) { throw new UnprovenOperand(); }
+        }
         if (binding.OperationId == "order.key.get-field") return (IField)OrderMetadata(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "mutation.field-operand") return MutationOperandField(call, binding, matcher, bindings);
         if (binding.ResultRuleId is "field.alias" or "metadata.closed-field")

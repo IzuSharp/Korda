@@ -85,6 +85,11 @@ internal static class ScalarTests
         if (await ordered.SingleAsync(session) != 1)
             throw new InvalidOperationException("A bound integer sort key changed the selected column.");
 
+        if (await Sql.Select(Sql.CastNull<short>()).SingleAsync(session) is not null ||
+            await Sql.Select(Sql.CastNull<int>()).SingleAsync(session) is not null ||
+            await Sql.Select(Sql.CastNull<long>()).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A signed CAST of SQL NULL must keep its logical width and null value.");
+
         foreach (long value in new long[] { -53, 53, (long)int.MaxValue + 1, long.MinValue, long.MaxValue })
         {
             var query = Sql.Select(Sql.Value(value, SqlTypes.Int64));

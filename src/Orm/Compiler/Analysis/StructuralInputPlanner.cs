@@ -62,7 +62,7 @@ internal static class StructuralInputPlanner
             foreach (var slot in reader.CapturedSlots)
                 if (ClrIdentityBuilder.FromSymbol(slot.Carrier, model.Compilation) != slot.Descriptor.ClrIdentity)
                     return null;
-            if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
+            if (reader.IncludesArrayLambda || reader.IncludesTypedAtom) QueryValidator.Validate(query.Node);
             problem = null;
             return new(root, call, binding, [.. call.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue)],
                 reader.CapturedSlots, query, recipes.ToImmutable()) { ReceiverOperations = reader.ReceiverOperations.ToImmutable(), RelationCount = sampling ? 0 : ids.Used, MembershipList = reader.MembershipList, SamplingPair = sample,
