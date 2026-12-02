@@ -570,7 +570,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "accepted"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL resolves the class to its SQL data type and forwards the same routine name and ordered arguments to org.jooq.impl.DSL.aggregate.1677f7bc1881f66e6c5cd314. The closed C# declaration supplies the result type and identity."
     },
     {
       "Id": "org.jooq.impl.DSL.aggregate.bffc0ecefd0e879f64cfe5cb",
@@ -610,7 +611,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "accepted"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL resolves the class to its SQL data type and forwards the same routine name and ordered arguments to org.jooq.impl.DSL.aggregate.6c80559fc57b3ef410ab73e7. The closed C# declaration supplies the result type and identity."
     },
     {
       "Id": "org.jooq.impl.DSL.aggregateDistinct.483ca3412cdf2bb4bf7b05c1",
@@ -690,7 +692,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "accepted"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL resolves the class to its SQL data type and forwards the same routine name and ordered arguments to org.jooq.impl.DSL.aggregateDistinct.f8160322ccd94be56aecb3e0. The closed C# declaration supplies the result type and identity."
     },
     {
       "Id": "org.jooq.impl.DSL.aggregateDistinct.c53a50076b4e2694091759d6",
@@ -730,7 +733,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "accepted"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL resolves the class to its SQL data type and forwards the same routine name and ordered arguments to org.jooq.impl.DSL.aggregateDistinct.483ca3412cdf2bb4bf7b05c1. The closed C# declaration supplies the result type and identity."
     },
     {
       "Id": "org.jooq.impl.DSL.aggregateDistinct.f8160322ccd94be56aecb3e0",
@@ -890,7 +894,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "accepted"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL resolves the class to its SQL data type and forwards the same routine name and ordered arguments to org.jooq.impl.DSL.function.57d68c7685bc598727ae180e. The closed C# declaration supplies the result type and identity."
     },
     {
       "Id": "org.jooq.impl.DSL.function.620c57c61420932f8c4591f9",
@@ -930,7 +935,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "accepted"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL resolves the class to its SQL data type and forwards the same routine name and ordered arguments to org.jooq.impl.DSL.function.ade0552c4c3f500e78a9004c. The closed C# declaration supplies the result type and identity."
     },
     {
       "Id": "org.jooq.impl.DSL.function.752c0c8506f96b4b73ea8664",
@@ -1010,7 +1016,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "accepted"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL resolves the class to its SQL data type and forwards the same routine name and ordered arguments to org.jooq.impl.DSL.function.752c0c8506f96b4b73ea8664. The closed C# declaration supplies the result type and identity."
     },
     {
       "Id": "org.jooq.impl.DSL.function.ade0552c4c3f500e78a9004c",
@@ -1090,7 +1097,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "accepted"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL resolves the class to its SQL data type and forwards the same routine name and ordered arguments to org.jooq.impl.DSL.function.2df7e91d252c8ccc25441424. The closed C# declaration supplies the result type and identity."
     },
     {
       "Id": "org.jooq.impl.QOM.Function.$args.0e7c25e86a6b8b0d13455677",

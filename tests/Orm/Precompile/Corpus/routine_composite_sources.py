@@ -141,7 +141,7 @@ def write(directory, only=None):
                     body, scenario = routine(method)
                 else:
                     body, scenario = composite(source, method)
-                group = "Declared" + family
+                group = "Declared" + family + ("Record" if scenario == "Record" else "")
                 member = "Read" + source["DeclaringType"].split(".")[-1] + source["Id"].rsplit(".",1)[-1] + str(index)
                 groups[group].append((member, body, 1, False))
                 records.append(dict(group=group, method=member, source=source["Id"], symbol=documentation_id(method),
