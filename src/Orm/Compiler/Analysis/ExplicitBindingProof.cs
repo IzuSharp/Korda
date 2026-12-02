@@ -54,7 +54,7 @@ internal static partial class ExplicitBindingProof
             if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
                 query.Arguments is not [{ Value: IInvocationOperation field }]) return null;
 
-            var valueType = endpoint.ValueType ?? PostgresDeclarationFactory.EnumProjection(field, endpoint.RowType, matcher, model.Compilation);
+            var valueType = endpoint.ValueType ?? PostgresDeclarationFactory.PortableProjection(field, endpoint.RowType, matcher, model.Compilation);
             if (valueType is null) return null;
             if (page is null && query.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.parameter"))
                 return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, valueType, model, matcher, token);

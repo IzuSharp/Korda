@@ -64,9 +64,9 @@ internal static partial class StaticTemplateEmitter
             ? "string?" : descriptor.Id.Value == "xml" && descriptor.Nullability == SqlNullability.Nullable
                 ? RuntimeType(descriptor) + "?" : RuntimeType(descriptor);
 
-    internal static string Descriptor(SqlTypeDescriptor descriptor, string? type, PostgresDeclarationRecipe? declaredEnum = null)
+    internal static string Descriptor(SqlTypeDescriptor descriptor, string? type, PostgresDeclarationRecipe? portable = null)
     {
-        string expected = declaredEnum?.ValueType.Descriptor == descriptor ? declaredEnum.ValueType.Keyword : RuntimeType(descriptor);
+        string expected = portable?.ValueType.Descriptor == descriptor ? portable.ValueType.Keyword : RuntimeType(descriptor);
         if (type is not null && expected != type)
             throw RewriteVerifier.Invalid("The scalar template requires a different CLR carrier.");
         return WriteDescriptor(descriptor, expected);
@@ -83,8 +83,8 @@ internal static partial class StaticTemplateEmitter
             $"{Number(facets.Scale)}, {element}, {Literal(facets.Domain)})";
     }
 
-    private static string Parameters(RenderedPlan template, PostgresDeclarationRecipe? declaredEnum = null) => string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
-            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, null, declaredEnum)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
+    private static string Parameters(RenderedPlan template, PostgresDeclarationRecipe? portable = null) => string.Join(", ", template.Parameters.Select(p => FormattableString.Invariant(
+            $"new {Orm}ParameterOccurrence(new {Orm}SlotId({p.Slot.Value}L), {p.ElementIndex}, {p.Ordinal}, {Literal(p.Name)}, {Descriptor(p.Type, null, portable)}) {{ Constraint = {Orm}ParameterValueConstraint.{p.Constraint} }}")));
 
     internal static string Command(RenderedPlan template, string profileField)
     {
@@ -96,16 +96,16 @@ internal static partial class StaticTemplateEmitter
             $"{profileField}, [{Parameters(template)}], [], \"0.4.0\", {Orm}StatementSessionRequirement.{template.SessionRequirement}, [{rules}], {zeroRowsets})";
     }
 
-    internal static string Flat(RenderedPlan template, string profileField, string resultType, string? singleColumnType, PostgresDeclarationRecipe? declaredEnum = null)
+    internal static string Flat(RenderedPlan template, string profileField, string resultType, string? singleColumnType, PostgresDeclarationRecipe? portable = null)
     {
         if (template.Result is not { } result || result.Columns.IsEmpty || result.Columns.Length != result.Members.Length ||
             singleColumnType is not null && result.Columns.Length != 1 ||
             template.TemplateId.Value is not { Length: 64 } id || id.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')))
             throw RewriteVerifier.Invalid("Inconsistent flat template metadata.");
 
-        if (declaredEnum is not null && (declaredEnum.EnumName is null || result.Columns is not [var only] ||
-            only.Type != declaredEnum.ValueType.Descriptor || only.ConversionId != declaredEnum.CodecId || singleColumnType != declaredEnum.ValueType.Keyword ||
-            template.Parameters.Any(p => p.Type != declaredEnum.ValueType.Descriptor))) throw RewriteVerifier.Invalid("Invalid declared enum projection.");
+        if (portable is not null && (!portable.UsesPortableCarrier || result.Columns is not [var only] ||
+            only.Type != portable.ValueType.Descriptor || only.ConversionId != portable.CodecId || singleColumnType != portable.ValueType.Keyword ||
+            template.Parameters.Any(p => p.Type != portable.ValueType.Descriptor))) throw RewriteVerifier.Invalid("Invalid declared PostgreSQL scalar projection.");
         var columns = new List<string>();
         var members = new List<string>();
         for (int i = 0; i < result.Columns.Length; i++)
@@ -117,19 +117,19 @@ internal static partial class StaticTemplateEmitter
                 throw RewriteVerifier.Invalid("The SQL result does not have contiguous scalar columns.");
             var type = singleColumnType is { } carrier && carrier.EndsWith('?') && column.Type.RuntimeClrType is { IsValueType: false }
                 ? carrier[..^1] : singleColumnType ?? RuntimeType(column.Type);
-            columns.Add($"new {Orm}ResultColumn({i}, {Literal(column.Alias)}, {Descriptor(column.Type, type, declaredEnum)}, {Literal(column.ConversionId)})");
-            members.Add($"new {Orm}ResultMember({Literal(member.Name)}, {i}, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, type, declaredEnum)})");
+            columns.Add($"new {Orm}ResultColumn({i}, {Literal(column.Alias)}, {Descriptor(column.Type, type, portable)}, {Literal(column.ConversionId)})");
+            members.Add($"new {Orm}ResultMember({Literal(member.Name)}, {i}, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, type, portable)})");
         }
         string shape = $"new {Orm}ResultShape([{string.Join(", ", columns)}], [{string.Join(", ", members)}])";
-        return QueryTemplate(template, profileField, resultType, shape, declaredEnum);
+        return QueryTemplate(template, profileField, resultType, shape, portable);
     }
 
-    private static string QueryTemplate(RenderedPlan template, string profileField, string resultType, string shape, PostgresDeclarationRecipe? declaredEnum = null)
+    private static string QueryTemplate(RenderedPlan template, string profileField, string resultType, string shape, PostgresDeclarationRecipe? portable = null)
     {
         string rules = string.Join(", ", template.AppliedRuleIds.Select(Literal));
         string lists = string.Join(", ", template.ListParameters.Select(s => FormattableString.Invariant(
-            $"new {Orm}ListParameterShape(new {Orm}SlotId({s.Slot.Value}L), {Descriptor(s.ElementType, null, declaredEnum)}, {s.Count})")));
+            $"new {Orm}ListParameterShape(new {Orm}SlotId({s.Slot.Value}L), {Descriptor(s.ElementType, null, portable)}, {s.Count})")));
         return $"{Orm}SqlTemplates.FromCompiled<{resultType}>(new {Orm}TemplateId({Literal(template.TemplateId.Value)}), {Literal(template.Sql)}, " +
-            $"{profileField}, [{Parameters(template, declaredEnum)}], [{lists}], {shape}, \"0.4.0\", [{rules}])";
+            $"{profileField}, [{Parameters(template, portable)}], [{lists}], {shape}, \"0.4.0\", [{rules}])";
     }
 }

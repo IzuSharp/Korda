@@ -1,0 +1,72 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.PostgreSql;
+using Npgsql;
+using NpgsqlTypes;
+
+namespace Ledger;
+
+internal static class CarrierConsumer
+{
+    // The SQL domain uses a real PostgreSQL integer store with an application-defined CLR carrier.
+    private sealed class RankCodec : IProviderReadCodec<Rank>, IProviderWriteCodec<Rank>
+    {
+        public void ValidateType(SqlTypeDescriptor type)
+        {
+            if (type.Id.Value != "int32" || type.ClrType != typeof(Rank)) throw new InvalidDataException("Unexpected rank store.");
+        }
+        public void ValidateValue(SqlType<Rank> type, Rank value, ParameterOccurrence occurrence) => ValidateType(type.Descriptor);
+        public DbParameter Create(in ParameterTarget target, SqlType<Rank> type, Rank value, ParameterOccurrence occurrence)
+        {
+            ValidateType(type.Descriptor);
+            var parameter = (NpgsqlParameter)target.CreateParameter();
+            parameter.ParameterName = occurrence.Name;
+            parameter.NpgsqlDbType = NpgsqlDbType.Integer;
+            parameter.Value = (int)value;
+            return parameter;
+        }
+        public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member)
+        {
+            ValidateType(expected.Type);
+            if (reader.GetFieldType(ordinal) != typeof(int)) throw new InvalidDataException("Unexpected PostgreSQL domain wire type.");
+        }
+        public Func<DbDataReader, int, Rank> Bind(SqlTypeDescriptor sourceType)
+        {
+            ValidateType(sourceType);
+            return (reader, index) => (Rank)reader.GetInt32(index);
+        }
+    }
+
+    internal static void Verify(string connectionString)
+    {
+        var source = new NpgsqlSlimDataSourceBuilder(connectionString);
+        using var data = source.Build();
+        using var db = data.OpenConnection();
+        using (var ddl = db.CreateCommand())
+        {
+            ddl.CommandText = "CREATE SCHEMA ledger; CREATE TYPE ledger.state AS ENUM ('open','closed'); CREATE DOMAIN ledger.rank AS int CHECK (VALUE >= 0)";
+            ddl.ExecuteNonQuery();
+        }
+        db.ReloadTypes();
+        var states = EnumMap<State>.Create(Sql.Name("ledger", "state"), [(State.Closed, "closed"), (State.Open, "open")]);
+        var type = SqlTypes.Define<Rank>(new SqlTypeDescriptor(SqlTypes.Int32.Descriptor.Id, typeof(Rank), SqlNullability.NonNull, new()));
+        var domain = DomainType<Rank>.Create(Sql.Name("ledger", "rank"), type, x => x is Rank.Low or Rank.High);
+        var rank = new RankCodec();
+        var stores = new ProviderCodecCatalogBuilder().AddWrite<Rank>(type.Descriptor.Id, rank).AddRead<Rank>(type.Descriptor.Id, null, rank).Build();
+        var registry = new ProviderCodecCatalogBuilder(PostgreSqlServices.DefaultCodecs).AddPostgreSqlEnum(states).AddPostgreSqlDomain(domain, stores).Build();
+        var pg = PostgreSqlProfile.Create();
+        using var session = OrmSession.Borrow(db, pg, new PostgreSqlServices(pg, registry));
+        foreach (bool ordinary in new[] { false, true })
+        {
+            int snapshots = 0, values = 0;
+            Rank Copy(Rank value) { snapshots++; return value == Rank.Low ? Rank.High : throw new InvalidDataException("Unexpected domain input."); }
+            int Read() { values++; return 37; }
+            var actual = ordinary ? OriginalCarrierQueries.Level(Rank.Low, Copy, session) : CarrierQueries.Level(Rank.Low, Copy, session);
+            var status = ordinary ? OriginalCarrierQueries.Status(State.Closed, session) : CarrierQueries.Status(State.Closed, session);
+            var summary = ordinary ? OriginalCarrierQueries.Row(Read, session) : CarrierQueries.Row(Read, session);
+            if (actual != Rank.High || status != State.Closed || summary.Count != 37 || snapshots != 1 || values != 1)
+                throw new InvalidDataException("The application carrier, copy callback, enum label or DTO mapping changed.");
+        }
+    }
+}

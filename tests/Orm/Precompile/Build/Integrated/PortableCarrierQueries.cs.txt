@@ -1,0 +1,20 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+namespace Ledger;
+
+public enum State { Open = 3, Closed = 7 }
+public enum Rank { Low = 13, High = 89 }
+public sealed record Summary(int Count);
+
+internal static class CarrierQueries
+{
+    internal static State Status(State value, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<State>(PostgresTypeFamily.Enum, Sql.Name("ledger", "state"), "enum.labels", x => x).Value(value)).Single(session);
+
+    internal static Rank Level(Rank value, Func<Rank, Rank> copy, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<Rank>(PostgresTypeFamily.Domain, Sql.Name("ledger", "rank"), "domain.base", copy).Value(value)).Single(session);
+
+    internal static Summary Row(Func<int> read, OrmSession session) =>
+        Sql.Select(Sql.Project<Summary>(Sql.Value(read()).As("Count"))).Single(session);
+}

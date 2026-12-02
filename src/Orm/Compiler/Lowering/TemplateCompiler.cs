@@ -24,7 +24,7 @@ internal static class TemplateCompiler
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
         IStatementPart part;
         if (expression.ConstantValue is ScopedTableRowQuery scoped) part = scoped.Query;
-        else if (expression.Declaration is { EnumName: not null } declared && expression.CaptureOrdinal is int ordinal)
+        else if (expression.Declaration is { UsesPortableCarrier: true } declared && expression.CaptureOrdinal is int ordinal)
         {
             var descriptor = declared.ValueType.Descriptor;
             var parameter = SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), descriptor) with { ConversionId = declared.CodecId };
