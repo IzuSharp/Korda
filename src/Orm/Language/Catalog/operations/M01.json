@@ -68,7 +68,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/write_sets.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -7237,7 +7240,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/write_sets.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -7459,7 +7465,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/write_sets.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -8555,7 +8564,8 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Frontend/ScalarFunctionCases.cs#VerifyInsertText"
       ]
     },
     {
@@ -9044,7 +9054,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert"
+        "Insert",
+        "tests/Orm/Precompile/Corpus/write_sets.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -20419,7 +20432,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateSetStep.set.19f301b3bebe3f4f9e70ef26",
@@ -20519,7 +20532,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateSetStep.set.469bbdb137c0e83dd36bad84",
@@ -20559,7 +20572,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateSetStep.set.6131b44e5097c4e3233cf8ec",
@@ -20585,7 +20598,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateSetStep.set.802f10b14b3b9f0bb1fb1be8",
@@ -20618,7 +20631,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateSetStep.setAllToExcluded.8381f5c1b18929cecce1389c",
@@ -20723,7 +20736,7 @@
           "ReturnType": "Korda.Orm.InsertConflictUpdate"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertOnDuplicateStep.onConflict.3d71ac70916b600b11582f12",
@@ -21347,7 +21360,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.addValueForUpdate.9852d5d6c9962a33283d9ab9",
@@ -21380,7 +21393,7 @@
           "ReturnType": "Korda.Orm.InsertConflictOptions"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.addValueForUpdate.f2b7d2e720d59d97e9b2f706",
@@ -21413,7 +21426,7 @@
           "ReturnType": "Korda.Orm.InsertConflictOptions"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.addValuesForUpdate.028fd8eccefe3ab3a9126b98",
@@ -21439,7 +21452,7 @@
           "ReturnType": "Korda.Orm.InsertConflictOptions"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.getReturnedRecord.3ca4cdec6d8fc92d8db73570",
@@ -21491,7 +21504,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.onConflict.7662694d79f0bab80e88aa96",
@@ -21793,7 +21806,7 @@
           "ReturnType": "Korda.Orm.InsertConflictOptions"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertQuery.setSelect.70c03e37111bdd649ab68fbe",
@@ -21907,7 +21920,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetMoreStep.set.07cf9e48b8167e7bf018b779",
@@ -21947,7 +21960,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetMoreStep.set.12366dcf04db8f1eeeebe5ee",
@@ -21973,7 +21986,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetMoreStep.set.2261f50ea8dc4364c72c4eb4",
@@ -22013,7 +22026,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetMoreStep.set.af9eadaf63c44b953d61326e",
@@ -22113,7 +22126,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetMoreStep.set.b616bcfbe9a3e051f9efae49",
@@ -22139,7 +22152,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetMoreStep.set.d89f97f59f2597d1adad5248",
@@ -22165,7 +22178,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetMoreStep.set.dce7615b7009d3d42de01c64",
@@ -22198,7 +22211,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetMoreStep.setNull.601bea06d31658838fdcc13e",
@@ -22231,7 +22244,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetStep.columns.0329fee2240439c6587093df",
@@ -24732,7 +24745,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetStep.set.12366dcf04db8f1eeeebe5ee",
@@ -24765,7 +24778,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetStep.set.2261f50ea8dc4364c72c4eb4",
@@ -24805,7 +24818,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetStep.set.af9eadaf63c44b953d61326e",
@@ -24905,7 +24918,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetStep.set.b616bcfbe9a3e051f9efae49",
@@ -24938,7 +24951,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetStep.set.d89f97f59f2597d1adad5248",
@@ -24971,7 +24984,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetStep.set.dce7615b7009d3d42de01c64",
@@ -25004,7 +25017,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetStep.setNull.601bea06d31658838fdcc13e",
@@ -25037,7 +25050,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InsertSetStep.values.6c3b4f8fd4663321a66b009e",
@@ -36515,7 +36528,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered store assignments; actual target selects INSERT or UPDATE semantics."
     },
     {
@@ -36556,7 +36569,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered store assignments; actual target selects INSERT or UPDATE semantics."
     },
     {
@@ -36590,7 +36603,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered store assignments; actual target selects INSERT or UPDATE semantics."
     },
     {
@@ -36624,7 +36637,7 @@
           "ReturnType": "Korda.Orm.InsertSetRows"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered store assignments; actual target selects INSERT or UPDATE semantics."
     },
     {
@@ -36735,7 +36748,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.insert.e6faae1af6a8cec72ff4f9d9",
@@ -36819,7 +36832,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.insertInto.034e3a4249d87500c2b44335",
