@@ -420,5 +420,159 @@
       "ReturnType": "Korda.Orm.CapturedParameter`1<System.Int32>"
     },
     "Reason": "Validates the frozen limit or offset at its original C# clause and returns the original parameter token for generated replay."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledTemporalValues",
+      "MethodName": "Date",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<System.Nullable`1<System.DateOnly>>"
+    },
+    "Reason": "Generated C# runs the ordinary date parser and freezes its nullable result at the caller's original evaluation boundary."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledTemporalValues",
+      "MethodName": "NullableOffsetTime",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>"
+    },
+    "Reason": "Generated C# preserves a null or freezes the parsed offset clock before later arguments are evaluated."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledTemporalValues",
+      "MethodName": "OffsetTime",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<Korda.Orm.SqlOffsetTime>"
+    },
+    "Reason": "Generated C# validates a required offset clock and freezes its parsed value before the session argument."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledTemporalValues",
+      "MethodName": "Precision",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<System.Int32>"
+    },
+    "Reason": "Generated C# validates and freezes the requested server-clock precision before the session is evaluated."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledTemporalValues",
+      "MethodName": "Time",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "legacy",
+          "Type": "System.Boolean",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<System.Nullable`1<System.TimeOnly>>"
+    },
+    "Reason": "Generated C# selects the ordinary legacy or local-time parser and freezes its nullable result."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledTemporalValues",
+      "MethodName": "Timestamp",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "legacy",
+          "Type": "System.Boolean",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<System.Nullable`1<System.DateTime>>"
+    },
+    "Reason": "Generated C# selects the ordinary legacy or local timestamp parser and freezes its nullable result."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledTemporalValues",
+      "MethodName": "Zoned",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "value",
+          "Type": "System.String",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "instant",
+          "Type": "System.Boolean",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<System.Nullable`1<System.DateTimeOffset>>"
+    },
+    "Reason": "Generated C# selects the ordinary instant or offset timestamp parser and freezes its nullable result."
   }
 ]
