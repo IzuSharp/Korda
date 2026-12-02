@@ -104,8 +104,17 @@ internal sealed partial class ScalarExpressionPlanner
     {
         if (!source.RoutineValues.IsEmpty)
         {
-            foreach (var value in source.RoutineValues)
-                if (Build(value) is null) throw new InvalidOperationException("A previously proved routine input lost its capture.");
+            foreach (var slot in source.Slots)
+            {
+                var value = source.RoutineValues[slot.Ordinal];
+                if (slot.TypeSource == StructuralInputType.RoutineColumnComparison)
+                {
+                    // The structural reader already proved the immutable relation, physical column and canonical descriptor.
+                    FreezeStructuralInputs(source with { Call = value, Method = matcher.Match(value.TargetMethod).Binding!,
+                        RoutineValues = [], Arguments = value.Arguments, Slots = [slot] });
+                }
+                else if (Build(value) is null) throw new InvalidOperationException("A previously proved routine input lost its capture.");
+            }
             return;
         }
         int? previousCapture = null, sizeGroup = null;

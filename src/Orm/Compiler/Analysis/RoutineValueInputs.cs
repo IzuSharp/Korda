@@ -25,7 +25,14 @@ internal static class RoutineValueInputs
             nameof(FieldOperations.Ge) or nameof(FieldOperations.Lt) or nameof(FieldOperations.Le) &&
         binding.SemanticRecipeId == $"Korda.Orm.FieldOperations.{call.TargetMethod.Name}" && binding.ReplayRecipeId == binding.SemanticRecipeId &&
         call.Arguments.Single(argument => argument.Parameter!.Ordinal == 0).Value is IInvocationOperation field &&
-        matcher.Match(field.TargetMethod).Binding?.OperationId is "atom.a02.literal" or "atom.a02.zero" or "atom.a02.one" or "atom.a02.two";
+        (matcher.Match(field.TargetMethod).Binding?.OperationId is "atom.a02.literal" or "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" ||
+         RetainedColumn(field));
+
+    private static bool RetainedColumn(IInvocationOperation field) =>
+        field.Instance is ILocalReferenceOperation && field.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(Table).Assembly.FullName &&
+        field.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ==
+            "M:Korda.Orm.Table.Column``1(System.String,Korda.Orm.SqlType{``0})" &&
+        field.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value.ConstantValue is { HasValue: true, Value: string };
 
     internal static StructuralInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> values, KnownMethodMatcher matcher,
         SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null, ScopedMultisetQuery? multiset = null)
@@ -55,33 +62,47 @@ internal static class RoutineValueInputs
                     problem = new(call, "ORMPC004", "The routine value requires a scalar value and its exact SQL descriptor.");
                     return null;
                 }
-                var built = planner.Build(call);
-                // Only an already validated, side-effect-free field literal may be replayed after the
-                // snapshot. A field supplied by application code may own a different copy policy.
-                if (built is null || planner.Captures.Count != slots.Count + 1 ||
-                    comparison && (built.Operands is not [var left] || left.Binding.OperationId is not
-                        ("atom.a02.literal" or "atom.a02.zero" or "atom.a02.one" or "atom.a02.two")))
-                {
-                    problem = planner.Problem ?? new(call, "ORMPC004", "The SQL value requires one typed snapshot.");
-                    return null;
-                }
                 end = call.Syntax.Span.End;
-                var capture = planner.Captures[^1];
-                var raw = call.Arguments.Single(a => a.Parameter!.Ordinal == capture.ParameterOrdinal);
-                var scalar = ScalarValueType.Find(raw.Parameter!.Type) ?? DocumentScalar.Find(raw.Parameter.Type);
-                if (scalar is null ||
-                    capture.Descriptor != scalar.Descriptor && !(scalar.Member == nameof(SqlTypes.Text) && capture.Descriptor == SqlTypes.NullableText.Descriptor))
+                IArgumentOperation raw;
+                SqlTypeDescriptor? descriptor;
+                var inputType = comparison ? StructuralInputType.RoutineComparison : StructuralInputType.RoutineValue;
+                if (comparison && call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is IInvocationOperation column && RetainedColumn(column))
                 {
-                    problem = new(call, "ORMPC004", "The declared routine value needs a supported scalar descriptor.");
+                    raw = call.Arguments.Single(a => a.Parameter!.Ordinal == 1);
+                    var scalar = ScalarValueType.Find(raw.Parameter!.Type);
+                    var witness = column.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value;
+                    descriptor = scalar is null ? null : ScalarExpressionPlanner.UsesFixedDescriptor(model, witness, scalar.Member)
+                        ? scalar.Descriptor : scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.UsesFixedDescriptor(model, witness, nameof(SqlTypes.NullableText))
+                            ? SqlTypes.NullableText.Descriptor : null;
+                    inputType = StructuralInputType.RoutineColumnComparison;
+                }
+                else
+                {
+                    int prior = planner.Captures.Count;
+                    var built = planner.Build(call);
+                    if (built is null || planner.Captures.Count != prior + 1 ||
+                        comparison && (built.Operands is not [var left] || left.Binding.OperationId is not
+                            ("atom.a02.literal" or "atom.a02.zero" or "atom.a02.one" or "atom.a02.two")))
+                    {
+                        problem = planner.Problem ?? new(call, "ORMPC004", "The SQL value requires one typed snapshot.");
+                        return null;
+                    }
+                    var capture = planner.Captures[^1];
+                    raw = call.Arguments.Single(a => a.Parameter!.Ordinal == capture.ParameterOrdinal);
+                    var scalar = ScalarValueType.Find(raw.Parameter!.Type) ?? DocumentScalar.Find(raw.Parameter.Type);
+                    // Compare portable descriptor identity, then use the ordinary compiler-host SQL type.
+                    descriptor = scalar is null ? null : capture.Descriptor == scalar.Descriptor ? scalar.Descriptor :
+                        scalar.Member == nameof(SqlTypes.Text) && capture.Descriptor == SqlTypes.NullableText.Descriptor ? SqlTypes.NullableText.Descriptor : null;
+                }
+                if (descriptor is null)
+                {
+                    problem = new(call, "ORMPC004", "The comparison or value needs a known SQL type with the original snapshot policy.");
                     return null;
                 }
-                // A Roslyn descriptor has no runtime Type. Only the exact portable identity proved above
-                // may select the ordinary SQL field factory in this compiler process.
-                var descriptor = capture.Descriptor == SqlTypes.NullableText.Descriptor ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                 var parameter = SqlSemanticBuilder.Parameter(new SlotId(slots.Count + 1L), descriptor);
                 reader.AddRoutineValue(call, StructuralArrayModel.RecoverField(new SqlFieldOperand(parameter, ParameterValues.Empty, descriptor),
                     descriptor, call), comparison);
-                slots.Add(new(slots.Count, raw, descriptor, comparison ? StructuralInputType.RoutineComparison : StructuralInputType.RoutineValue));
+                slots.Add(new(slots.Count, raw, descriptor, inputType));
             }
             IStatementPart? body = multiset is null ? reader.Read(root, root.Type!) as Query<object> : multiset.Read(reader, matcher, recipes);
             if (body?.StatementNode is not QueryNode query || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)

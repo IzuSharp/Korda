@@ -40,7 +40,7 @@ internal static class RoutineValueEmitter
             parameters.Add($"{Orm}CapturedParameter<{carrier}> {parameter}");
             assignments.Add($"{field} = {parameter};");
             var sourceArguments = operation.Arguments;
-            bool comparison = slot.TypeSource == StructuralInputType.RoutineComparison;
+            bool comparison = slot.TypeSource is StructuralInputType.RoutineComparison or StructuralInputType.RoutineColumnComparison;
             string snapshot = comparison || sourceArguments.Length == 1
                 ? $"{Orm}ParameterCapture.Capture({declaration}, {raw})"
                 : $"{Orm}ParameterCapture.Capture<{carrier}>({string.Join(", ", sourceArguments.Select(argument =>
@@ -48,8 +48,8 @@ internal static class RoutineValueEmitter
                     RuntimeValuePlanner.SourceExpression(argument).ToString()))})";
             arguments.Add((operation.Syntax.SpanStart, $"{parameter}: {snapshot}"));
             var frozen = SyntaxFactory.ParseExpression($"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.{field})");
-            var original = (ExpressionSyntax)operation.Syntax;
-            replacements.Add(original, comparison ? original.ReplaceNode(RuntimeValuePlanner.SourceExpression(slot.Argument), frozen) : frozen);
+            var target = comparison ? RuntimeValuePlanner.SourceExpression(slot.Argument) : (ExpressionSyntax)operation.Syntax;
+            replacements.Add(target, frozen);
         }
         foreach (var group in input.SurroundingTables.GroupBy(read => read.Local, SymbolEqualityComparer.Default))
         {
