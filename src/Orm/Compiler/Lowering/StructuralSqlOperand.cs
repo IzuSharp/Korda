@@ -93,6 +93,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 if (type.Name == nameof(JoinKind) && Enum.IsDefined((JoinKind)flag)) return (JoinKind)flag;
                 if (type.Name == nameof(SampleMethod) && Enum.IsDefined((SampleMethod)flag)) return (SampleMethod)flag;
                 if (type.Name == nameof(SampleSizeType) && Enum.IsDefined((SampleSizeType)flag)) return (SampleSizeType)flag;
+                if (type.Name == nameof(SortDirection) && Enum.IsDefined((SortDirection)flag)) return (SortDirection)flag;
                 if (type.Name == nameof(NullOrder) && Enum.IsDefined((NullOrder)flag)) return (NullOrder)flag;
                 if (type.Name == nameof(JoinHint) && Enum.IsDefined((JoinHint)flag)) return (JoinHint)flag;
             }
@@ -154,6 +155,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadPercentile(input, out var percentile)) return percentile;
         if (TryReadAggregate(input, out var aggregate)) return aggregate;
         if (TryReadXml(input, out var xml)) return xml;
+        if (TryReadQueryWitness(input, out var witnessed)) return witnessed;
         if (TryReadComparison(input, out var comparison)) return comparison;
         if (TryReadDocumentTable(input, out var rowSource)) return rowSource;
         if (TryReadDocument(input, out var document)) return document;

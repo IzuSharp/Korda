@@ -582,6 +582,35 @@ internal static class RowComparisonConsumer
                     (sqliteSet && binary && error.Operation == "binary-concat" ||
                      !sqliteSet && !postgresSet && error.Operation == "group-concat.nonliteral-separator")) { }
             }
+            try
+            {
+                string? referenceMode = original ? OriginalRows.OrderedReferenceMode(session) : CompiledRows.OrderedReferenceMode(session);
+                if (!postgresSet || referenceMode != "a") throw new Exception("The ordered reference mode did not retain its SQL collation.");
+            }
+            catch (KordaOrmException error) when (!postgresSet && error.Code == "KORM-DIALECT-001" &&
+                error.Operation == (sqliteSet ? "ordered-set.sqlite-coordinate-transport" : "ordered-set.lossless-integer-cell")) { }
+            int? emptyMode = original ? OriginalRows.EmptyFilteredMode(session) : CompiledRows.EmptyFilteredMode(session);
+            int? sequenceMinimum = original ? OriginalRows.FilteredMinimumSequence(session) : CompiledRows.FilteredMinimumSequence(session);
+            if (emptyMode is not null || sequenceMinimum != 2)
+                throw new Exception($"MODE or aggregate FILTER lost SQL NULL or its predicate sequence: {emptyMode}, {sequenceMinimum}.");
+            foreach (bool declaredPostgres in new[] { false, true })
+            {
+                bool matching = hit && (declaredPostgres ? postgresSet : sqliteSet);
+                try
+                {
+                    int? result = declaredPostgres
+                        ? (original ? OriginalRows.BoundProfileMinimum(session) : CompiledRows.BoundProfileMinimum(session))
+                        : (original ? OriginalRows.LiteralFragmentMinimum(session) : CompiledRows.LiteralFragmentMinimum(session));
+                    if (!matching || result != (declaredPostgres ? (int?)null : 23))
+                        throw new Exception("The aggregate filter changed its declared profile, child or SQL NULL result.");
+                }
+                catch (KordaOrmException error) when (!matching && error.Code == "KORM-DIALECT-001" && error.Operation == "Sql.Fragment") { }
+            }
+            short recoveredQuery = original ? OriginalRows.RecoveredQuery(session) : CompiledRows.RecoveredQuery(session);
+            int recoveredProjection = original ? OriginalRows.RecoveredProjection(session) : CompiledRows.RecoveredProjection(session);
+            bool? recoveredPair = original ? OriginalRows.ExistsRecoveredPair(session) : CompiledRows.ExistsRecoveredPair(session);
+            if (recoveredQuery != -17 || recoveredProjection != 71 || recoveredPair != true)
+                throw new Exception("A witnessed scalar or two-column relation lost its SQL projection.");
 #endif
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }

@@ -67,6 +67,27 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(binding.ReplayRecipeId);
             return true;
         }
+        if (binding.ResultRuleId is "aggregate.filter" or "aggregate.deferred-mode" &&
+            binding.ReplayRecipeId == binding.SemanticRecipeId && binding.ReplayRecipeId == $"Korda.Orm.{method.ContainingType.Name}.{method.Name}")
+        {
+            if (binding.ResultRuleId == "aggregate.filter")
+            {
+                var filterOperands = Arguments();
+                result = StructuralFieldDispatch.Visit(filterOperands[0], new StructuralSetAggregate.Filter(filterOperands, call), call);
+            }
+            else if (method.ContainingType.Name == nameof(Sql) && method.Name == nameof(Sql.Mode) && call.Arguments.IsEmpty)
+                result = Sql.Mode();
+            else if (call.Instance is { } receiver && Read(receiver, receiver.Type!) is OrderedAggregateFunctionOfDeferredType &&
+                Arguments() is [IField key, SortDirection direction, NullOrder nulls])
+            {
+                object mode = StructuralSetAggregate.Scalar(nameof(Sql.Mode), [key], call);
+                result = StructuralFieldDispatch.Visit(mode, new StructuralSetAggregate.OrderMode(key, direction, nulls), call);
+            }
+            else throw StructuralSetAggregate.Unknown(call);
+            recipes.Add(binding.ReplayRecipeId);
+            IncludesStructuralQuery = true;
+            return true;
+        }
         if (binding.ResultRuleId is not ("aggregate.row-count" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "aggregate.table-count" or "aggregate.closed-model") ||
             binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{method.ContainingType.Name}.{method.Name}") return false;
         var operands = Arguments();

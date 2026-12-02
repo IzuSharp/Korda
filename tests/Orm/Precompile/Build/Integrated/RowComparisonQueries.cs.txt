@@ -610,6 +610,41 @@ internal static class CompiledRows
             .GetAggregateSeparator()!.AsField(SqlTypes.Text)), SqliteProfile.Create())
             .Bind(ParameterValues.Empty.With(token, delimiter)).Single(session);
     }
+
+    internal static string? OrderedReferenceMode(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Mode().WithinGroupOrderByReference(table.Column("s", SqlTypes.NullableText), SortDirection.Descending, NullOrder.Last))
+            .From(table).Single(session);
+    }
+
+    internal static int? EmptyFilteredMode(OrmSession session) =>
+        Sql.Select(Sql.Mode().WithinGroupOrderBy(Sql.One()).FilterWhere(Sql.Literal((bool?)null))).Single(session);
+
+    internal static int? FilteredMinimumSequence(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Min(table.Column("n", SqlTypes.Int32)).FilterWhere((IEnumerable<Condition>)[Sql.True(), table.Column("n", SqlTypes.Int32).Gt(Sql.One())]))
+            .From(table).Single(session);
+    }
+
+    internal static int? LiteralFragmentMinimum(OrmSession session) =>
+        Sql.Select(Sql.Min(Sql.Literal(23)).FilterWhere(Sql.Fragment(SqliteProfile.Create(), "{0} < 3",
+            new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Two()) }))).Single(session);
+
+    internal static int? BoundProfileMinimum(OrmSession session) =>
+        Sql.Select(Sql.Min(Sql.Literal(47)).FilterWhere(PostgreSqlProfile.Create(), "{0} > 3",
+            new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Two()) })).Single(session);
+
+    internal static short RecoveredQuery(OrmSession session) =>
+        Sql.Exists(Sql.Select(Sql.Literal((short)-17))).GetExistsQuery().AsScalarQuery(SqlTypes.Int16).Single(session);
+
+    internal static int RecoveredProjection(OrmSession session) =>
+        Sql.Exists(Sql.Select(Sql.Literal(71))).GetExistsQuery().AsQuery(Sql.Select(Sql.Literal(71)).Projection).Single(session);
+
+    internal static bool? ExistsRecoveredPair(OrmSession session) =>
+        Sql.Select(Sql.Field(Sql.Exists(Sql.Exists(Sql.Select(Sql.One(), Sql.Two())).GetExistsQuery()
+            .AsQuery(Sql.Select(Sql.One(), Sql.Two()).Projection)))).Single(session);
 #endif
 
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
