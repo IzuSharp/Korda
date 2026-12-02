@@ -7,7 +7,12 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Lowering;
 
-internal sealed record FiniteDefinition(IInvocationOperation Select, ScalarExpressionPlan Field, bool PreservePath, int PathIncrement);
+internal sealed record FiniteDefinition(IInvocationOperation Select, ScalarExpressionPlan Field, bool PreservePath, int PathIncrement,
+    FiniteFilter? Filter = null)
+{
+    internal int? CaptureOrdinal => Filter?.CaptureOrdinal ?? Field.CaptureOrdinal;
+}
+internal sealed record FiniteFilter(ScalarExpressionPlan Predicate, ScalarExpressionPlan Left, IArgumentOperation Input, int CaptureOrdinal);
 internal sealed record FiniteQueryPlan(FiniteQueryRegion Region, ImmutableArray<FiniteDefinition> Definitions, ImmutableArray<int> SelectedDefinition);
 
 internal static class FiniteQueryCompiler
@@ -37,8 +42,13 @@ internal static class FiniteQueryCompiler
         foreach (var argument in terminal.Arguments)
             if (argument.ArgumentKind != ArgumentKind.DefaultValue && argument.Parameter?.Ordinal != 0) planner.TerminalArgument(argument);
         var captures = planner.Captures.ToImmutable();
-        var compiler = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor).For(ScalarValueType.Find(result.RowType)!);
-        var bodies = definitions.Select(d => compiler.Query(d.Field)).ToArray();
+        var compiler = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
+        var builders = compiler.For(ScalarValueType.Find(result.RowType)!);
+        var bodies = definitions.Select(definition =>
+        {
+            var query = compiler.Query(definition.Field, builders.Field);
+            return (IStatementPart)(definition.Filter is { } filter ? query.Where(compiler.Predicate(filter.Predicate)) : query);
+        }).ToArray();
         var templates = bodies.Select(_ => ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal)).ToArray();
         var known = SessionProfileFacts.ExactProfile(terminal, model, token);
         var accepted = ProfileLowering.Render(profiles, known, profile => bodies.Select(body => SqlRenderer.Compile(body, profile, null)).ToArray(), rejected, token);
@@ -65,7 +75,7 @@ internal static class FiniteQueryCompiler
             }
             if (final < 0) throw new InvalidOperationException("A finite query path lacks a reaching definition.");
             selected.Add(final);
-            int? slot = definitions[final].Field.CaptureOrdinal;
+            int? slot = definitions[final].CaptureOrdinal;
             var subset = templates[final].ToImmutable();
             foreach (var (name, template) in subset)
             {
@@ -86,15 +96,55 @@ internal static class FiniteQueryCompiler
         var boundary = new BindingBoundaryPlan(0, BindingBoundaryKind.TerminalInternalBind, RuntimeValuePlanner.Describe(terminal, endpoint, model, token),
             terminal.Syntax.Span, evaluated, bind, null, -1, [], layouts.ToImmutable(), 0, region.Local.Span, site.SiteId, OwnershipProof.SingleUseRegion,false);
         string row = ClrIdentityBuilder.FromSymbol(result.RowType, model.Compilation).CanonicalName;
-        var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. definitions.SelectMany(d => d.Field.ReplayRecipes().Append("Korda.Orm.Sql.Select"))],
+        var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. definitions.SelectMany(d => d.Field.ReplayRecipes().Append("Korda.Orm.Sql.Select").Concat(
+                d.Filter is { } filter ? filter.Predicate.ReplayRecipes().Append("Korda.Orm.QueryOperations.Where") : []))],
             [.. captures.Select(c => new ReplayBinding(c.Ordinal,c.Ordinal,null,null))], [], [], [boundary], [.. evaluated,bind], [], row);
         problem = null;
         return new(site,captures,planner.Steps.ToImmutable(),planner.Groups,[],[boundary],variants.ToImmutable(),"Args_" + site.SiteId,bodies[0].DeclaredResult,
             row,[],[.. accepted.Select(item => item.Candidate)],replay,"Entry_" + site.SiteId)
         { FiniteQuery = new(region, definitions.ToImmutable(), selected.ToImmutable()) };
 
+        static bool NamedInt(ScalarExpressionPlan value) => value.Binding.OperationId switch
+        {
+            "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" => value.Invocation.Arguments.IsEmpty,
+            "atom.a02.literal" => value.Invocation.Arguments is [{ Value.ConstantValue: { HasValue: true, Value: int } }],
+            _ => false
+        };
+
         ScalarProblem? Read(IInvocationOperation select, bool previous, int increment, (int Step, int Arm)? choice)
         {
+            if (matcher.Match(select.TargetMethod).Binding?.DocumentationId ==
+                "M:Korda.Orm.QueryOperations.Where``1(Korda.Orm.Query{``0},Korda.Orm.Condition)")
+            {
+                if (region.Branches.Length != 1 || region.Initial is not { } seed ||
+                    !origins.TryGetValue(seed, out var first) || definitions[first].CaptureOrdinal is not null ||
+                    select.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is not ILocalReferenceOperation local ||
+                    !SymbolEqualityComparer.Default.Equals(local.Local, region.Local.Local) ||
+                    select.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 1)?.Value is not IInvocationOperation condition ||
+                    matcher.Match(condition.TargetMethod).Binding?.DocumentationId is not
+                        ("M:Korda.Orm.FieldOperations.Eq``1(Korda.Orm.Field{``0},Korda.Orm.Field{``0})" or
+                         "M:Korda.Orm.FieldOperations.Eq``1(Korda.Orm.Field{``0},``0)") ||
+                    choice is not { } arm)
+                    return new(select, "ORMPC004", "The filtered branch needs a constant scalar seed and a known equality.");
+                int before = planner.Captures.Count;
+                var predicate = planner.Build(condition);
+                if (predicate is null) return planner.Problem;
+                if (planner.Captures.Count != before + 1 || predicate.Operands.IsEmpty || !NamedInt(predicate.Operands[0]) ||
+                    planner.Captures[before].Descriptor != SqlTypes.Int32.Descriptor)
+                    return new(condition, "ORMPC004", "The optional filter requires one Int32 value and a closed left operand.");
+                IInvocationOperation captureCall;
+                if (predicate.RawOperands is [{ ParameterOrdinal: 1, CaptureOrdinal: var raw }] && raw == before) captureCall = condition;
+                else if (predicate.Operands is [_, { Binding.OperationId: "atom.a02.value", CaptureOrdinal: var captured } value] && captured == before)
+                    captureCall = value.Invocation;
+                else return new(condition, "ORMPC004", "The optional filter requires an original scalar snapshot.");
+                var slot = planner.Captures[before];
+                var input = captureCall.Arguments.Single(a => a.Parameter?.Ordinal == slot.ParameterOrdinal);
+                if (!ReferenceEquals(input.Value, slot.Expression)) return new(condition, "ORMPC004", "The filter argument has no exact capture origin.");
+                planner.Captures[before] = slot with { CaptureGuard = $"selector[{arm.Step}]={arm.Arm}" };
+                origins.Add(select, definitions.Count);
+                definitions.Add(new(select, definitions[first].Field, previous, increment, new(predicate, predicate.Operands[0], input, before)));
+                return null;
+            }
             if (matcher.Match(select.TargetMethod).Binding is not { DocumentationId: "M:Korda.Orm.Sql.Select``1(Korda.Orm.Field{``0})", OperationId: "select.projection" } ||
                 select.Arguments is not [{ Value: IInvocationOperation field }] || matcher.Match(field.TargetMethod).Binding is not { } binding ||
                 binding.OperationId is not ("atom.a02.value" or "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" or "atom.a02.literal"))
