@@ -144,6 +144,16 @@ internal sealed partial class ScalarExpressionPlanner
                 }
                 continue;
             }
+            if (source.Slots.FirstOrDefault(s => ReferenceEquals(s.Argument, argument) && s.DocumentValue is not null)?.DocumentValue is { } nestedDocument)
+            {
+                // Sql.Value freezes the document while this argument is evaluated, before later named arguments.
+                int index = Steps.Count;
+                Steps.Add(new(index, EvaluationStepKind.Capture, nestedDocument.Value.Syntax.Span, [], nestedDocument.Parameter!.Type));
+                inputs.Add(new(inputs.Count, index, EvaluationInputKind.ExistingCapture, nestedDocument.Parameter.Type,
+                    nestedDocument.Value, nestedDocument.Value.Syntax.Span, model.GetConversion(RuntimeValuePlanner.SourceExpression(nestedDocument), token),
+                    argument.Parameter.Ordinal, null, null, null));
+                continue;
+            }
             inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
         }
         // Each fresh sequence is a single C# operand. Its elements are snapshotted
@@ -172,7 +182,7 @@ internal sealed partial class ScalarExpressionPlanner
             var closedCapture = source.NavigationCells.IsDefault ? captureMethod.Construct(carrier) :
                 captureMethod.Construct(((INamedTypeSymbol)source.NavigationCells[index].Record.Local.Type).TypeArguments[0], carrier);
             int ordinal = slot.Argument.Parameter!.Ordinal;
-            IOperation capturedExpression = slot.Argument.Value;
+            IOperation capturedExpression = slot.DocumentValue?.Value ?? slot.Argument.Value;
             if (source.RetainedValuesTable is { } retained)
             {
                 capturedExpression = retained;

@@ -4,18 +4,23 @@ from pathlib import Path
 import shutil
 
 
-def prepare(corpus, app, groups):
-    records = [item for item in json.loads((corpus / "document-operands.json").read_bytes()) if item["group"] in groups]
+def prepare(corpus, app, groups, manifest="document-operands.json", consumer="DocumentOperandChecks"):
+    records = [item for item in json.loads((corpus / manifest).read_bytes()) if item["group"] in groups]
     for group in groups:
         shutil.copyfile(corpus / (group + ".cs"), app / (group + ".cs"))
+    evaluation = consumer == "DocumentFunctionChecks"
+    if evaluation:
+        shutil.copyfile(Path(__file__).with_name("DocumentFunctionEvaluation.cs.txt"), app / "DocumentFunctionEvaluation.cs")
     cases = "\n".join(f'                ("{r["method"]}", DatabaseFamily.{profile}) => "{diagnostic}",'
                       for r in records for profile, diagnostic in r["refusals"].items())
     calls = "\n".join(f"        {group}Controls.Run(Check);" for group in groups)
-    (app / "DocumentOperandChecks.cs").write_text("""using System;
+    if evaluation:
+        calls += "\n        DocumentFunctionEvaluation.Verify(session);"
+    (app / (consumer + ".cs")).write_text("""using System;
 using System.Collections.Generic;
 using Korda.Orm;
 using Korda.Orm.Execution;
-internal static class DocumentOperandChecks
+internal static class CONSUMER
 {
     internal static void Verify(OrmSession session, DatabaseFamily family)
     {
@@ -40,5 +45,5 @@ CALLS
         if (failures.Count != 0) throw new InvalidOperationException(string.Join(Environment.NewLine, failures));
     }
 }
-""".replace("CASES", cases).replace("CALLS", calls))
+""".replace("CONSUMER", consumer).replace("CASES", cases).replace("CALLS", calls))
     return records

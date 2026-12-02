@@ -72,6 +72,16 @@ internal static class StructuralInputEmitter
                 var elements = original.ArgumentList.Arguments.Skip(ordinal).Select(a => a.Expression.ToString());
                 source = $"new {array.ElementType.ToDisplayString(TypeName)}[] {{ {string.Join(", ", elements)} }}";
             }
+            if (input.Slots.FirstOrDefault(s => ReferenceEquals(s.Argument, argument) && s.DocumentValue is not null) is { DocumentValue: { } nested } document)
+            {
+                string carrier = ScalarValueType.CaptureKeyword(site.Captures[document.Ordinal]);
+                string name = "document" + ordinal;
+                string raw = RuntimeValuePlanner.SourceExpression(nested).ToString();
+                declarations.Add($"{Orm}CapturedParameter<{carrier}> {name}");
+                callArguments.Add($"{name}: {Orm}ParameterCapture.Capture({Orm}Sql.GetDataType<{carrier}>(), {raw})");
+                names[ordinal] = $"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.C{document.Ordinal})";
+                continue;
+            }
             if (input.ClosedComparisonType is not null && ReferenceEquals(argument, declaration))
             {
                 // The pure, closed receiver contributes only its canonical type on a template hit.
@@ -174,6 +184,11 @@ internal static class StructuralInputEmitter
                 throw RewriteVerifier.Invalid("The replay operand differs from the original capture.");
             string carrier = ScalarValueType.CaptureKeyword(capture);
             fields.Add($"internal readonly {Orm}CapturedParameter<{carrier}> C{slot.Ordinal};");
+            if (slot.DocumentValue is not null)
+            {
+                assignments.Add($"C{slot.Ordinal} = document{slot.Argument.Parameter.Ordinal};");
+                continue;
+            }
             string raw = "raw" + slot.Argument.Parameter!.Ordinal;
             if (slot.TypeSource == StructuralInputType.Characters)
                 raw = $"new string({raw} ?? throw new global::System.ArgumentNullException(\"characters\"))";
