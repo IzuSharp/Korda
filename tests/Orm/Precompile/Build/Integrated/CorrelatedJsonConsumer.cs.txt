@@ -77,6 +77,8 @@ internal static class CorrelatedJsonConsumer
         VerifyWrapped(session, CorrelatedJsonQueries.Wrapped);
         VerifyWrapped(session, OriginalCorrelatedJsonQueries.RawWrapped);
         VerifyWrapped(session, CorrelatedJsonQueries.RawWrapped);
+        VerifyCoalesced(session, OriginalCorrelatedJsonQueries.Coalesced);
+        VerifyCoalesced(session, CorrelatedJsonQueries.Coalesced);
     }
 
     private enum QueryKind { Conditional, Scalar, Unbounded, ErrorConditional, ErrorScalar, RawConditional, RawScalar }
@@ -128,6 +130,31 @@ internal static class CorrelatedJsonConsumer
             command.CommandText = "DELETE FROM outcome_child WHERE v = 'duplicate'";
             command.ExecuteNonQuery();
         }
+    }
+
+    private static void VerifyCoalesced(OrmSession session, Func<Func<JsonText?>, Func<int>, Func<string?>, Func<OrmSession>, List<string?>> query)
+    {
+        foreach (int minimum in new[] { 2, 3 })
+        foreach (bool present in new[] { false, true })
+        {
+            var trace = new List<string>();
+            var rows = query(() => { trace.Add("document"); return JsonText.Parse(present ? """{"items":"present"}""" : "{}"); },
+                () => { trace.Add("minimum"); return minimum; }, () => { trace.Add("last"); return "other"; },
+                () => { trace.Add("session"); return session; });
+            string?[] expected = present ? ["present", "present", "present"] : ["parent-first", minimum == 2 ? "child-next" : "other", "parent-last"];
+            if (!rows.SequenceEqual(expected) || !trace.SequenceEqual(["document", "minimum", "last", "session"]))
+                throw new InvalidDataException("A nested correlated scalar changed a COALESCE choice or source argument order.");
+        }
+        var calls = new List<string>();
+        var failure = new FormatException("unused final alternative");
+        try
+        {
+            query(() => { calls.Add("document"); return JsonText.Parse("""{"items":"present"}"""); },
+                () => { calls.Add("minimum"); return 2; }, () => { calls.Add("last"); throw failure; },
+                () => { calls.Add("session"); return session; });
+            throw new InvalidOperationException("The original SQL argument getter was skipped.");
+        }
+        catch (FormatException error) when (ReferenceEquals(error, failure) && calls.SequenceEqual(["document", "minimum", "last"])) { }
     }
 
     private delegate List<JsonText?> WrappedQuery(Func<JsonText?> document, Func<int> key, Func<JsonText?> left,
