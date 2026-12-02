@@ -63,6 +63,10 @@ internal static class TableFunctionOutputCases
         var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error);
         if (errors.Any()) throw new InvalidDataException(string.Join("\n", errors));
         var catalog = MethodBindingCatalog.Core;
+        var bindings = catalog.Bindings.Where(b => b.ResultRuleId == "relation.function-output" ||
+            b.OperationId is "sqlite.json_each" or "sqlite.json_tree").ToArray();
+        if (bindings.Length != 4 || bindings.Any(b => b.AvailabilityId != "default"))
+            throw new InvalidDataException("A table function output or SQLite row source has no declared default availability.");
         foreach (var profile in profiles)
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
