@@ -18,6 +18,7 @@ import missing_binding_modes
 import schema_projection
 import schema_diagnostic_sites
 import schema_profile_selection
+import physical_parameters
 import seek_writers
 import query_work
 import reference_inputs
@@ -211,6 +212,7 @@ def verify(root):
     schema_diagnostic_sites.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
+    physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
     textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
