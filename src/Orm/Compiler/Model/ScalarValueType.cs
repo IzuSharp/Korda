@@ -83,9 +83,13 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
         method.TypeArguments is [{ SpecialType: SpecialType.System_String }] && UsesInferredReference(binding, method);
 
-    internal static bool IsNamedCarrier(ITypeSymbol type, SqlTypeDescriptor descriptor) =>
-        type.TypeKind == TypeKind.Enum && descriptor.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal) ||
-        type is INamedTypeSymbol { TypeKind: TypeKind.Struct or TypeKind.Enum } && descriptor.Id.Value.StartsWith("pg.domain|", StringComparison.Ordinal);
+    internal static bool IsNamedCarrier(ITypeSymbol type, SqlTypeDescriptor descriptor)
+    {
+        if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var value] })
+            type = value;
+        return type.TypeKind == TypeKind.Enum && descriptor.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal) ||
+            type is INamedTypeSymbol { TypeKind: TypeKind.Struct or TypeKind.Enum } && descriptor.Id.Value.StartsWith("pg.domain|", StringComparison.Ordinal);
+    }
 
     internal static string CaptureKeyword(CaptureSlot slot) => ArrayCaptureCarrier.Keyword(slot.Descriptor) is not null || IsNamedCarrier(slot.ValueType, slot.Descriptor)
         ? slot.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
