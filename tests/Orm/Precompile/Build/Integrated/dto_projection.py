@@ -380,7 +380,7 @@ def verify_published(app, env):
     sites = [s for s in sites if s is not integers and s not in raw_pages + page_metadata + sort_metadata + direct_sets + nested + overlaps + rows + ranges + nulls + memberships + components + record_fields + subqueries]
     assert len(sites) == 8 and len({s["replay"]["resultMappingId"] for s in sites}) == 8
     reading, = (s for s in sites if s["replay"]["resultMappingId"] == row_identity)
-    assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])
+    assert {"select.projection", "select.projection-shape", "metadata.a01.field.as", "atom.a01.as", "atom.a02.value", "execution.first"} == set(reading["bindingIds"])
     template, = reading["templates"]
     assert template["templateId"] == runtime_id
     helpers = [(obj / f["ownedRelativePath"]).read_text(encoding="utf-8-sig")
