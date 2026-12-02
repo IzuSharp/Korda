@@ -114,6 +114,9 @@ def expression(row, clr, family):
         if "fields" in args:
             return TABLE, ordered(q + parts(args["fields"], "ISelectFieldOrAsterisk", FIELD) + ")", "r.Get(0,SqlTypes.Int32)"), SET, ""
         return TABLE, ordered(q + "Sql.Select(" + FIELD + ").Projection)"), SET, ""
+    if name == "GetSelectParts":
+        q = "Sql.Select(t.Asterisk(" + FIELD + "," + LABEL + ")).From(t)"
+        return TABLE, "Sql.Select(Sql.Literal(" + q + ".GetSelectParts().Length)).Single(session)", 1, ""
     if op == "select.read-fields":
         q = "Sql.Select(t.Asterisk(" + FIELD + "," + LABEL + ")).From(t)"
         return TABLE, "Sql.Select(Sql.Literal(" + q + ".GetSelect().Length)).Single(session)", 2, ""
@@ -155,13 +158,23 @@ def write(directory, family):
         name = row["Id"].split(".")[-2]
         if name not in OWNERS.get(owner, set()):
             continue
-        if row["Signature"].endswith(" $select()"):
-            continue
         for i, clr in enumerate(row["CSharpMethods"]):
             setup, command, expected, policy = expression(row, clr, family)
             key = "SelectModel" + sha256(row["Id"].encode()).hexdigest()[:16] + "_" + str(i)
             records.append((key, setup, command, expected, policy, row["Id"], documentation_id(clr), row["OperationId"]))
-    assert len({r[5] for r in records}) == 61
+            if clr["MethodName"] == "GetSelectParts":
+                implicit = "Sql.SelectFrom(t.WithColumns(" + FIELD + "," + LABEL + "))"
+                explicit = "Sql.Select(t.Asterisk(" + FIELD + "," + LABEL + ")).From(t)"
+                extra = "new ISelectFieldOrAsterisk[] { Sql.Literal(37).As(\"added\") }"
+                for suffix, scope, expected in (
+                    ("Implicit", "Sql.Select(Sql.Literal(" + implicit + ".GetSelectParts().Length)).Single(session)", 0),
+                    ("AppendEmpty", ordered(implicit + ".AddSelect(new ISelectFieldOrAsterisk[] { })", "r.Get(1,SqlTypes.Text)"), "a,b,c"),
+                    ("AppendImplicit", ordered(implicit + ".AddSelect(" + extra + ")", "r.Get(0,SqlTypes.Int32)"), "37,37,37"),
+                    ("AppendExplicit", ordered(explicit + ".AddSelect(" + extra + ")", 'r.Get(1,SqlTypes.Text) + r.Get(2,SqlTypes.Int32)'), "a37,b37,c37"),
+                ):
+                    op = "select.append-fields" if suffix.startswith("Append") else row["OperationId"]
+                    records.append((key + suffix, TABLE, scope, expected, "", row["Id"], documentation_id(clr), op))
+    assert len({r[5] for r in records}) == 62
     groups = defaultdict(list)
     for r in records:
         groups["SelectModelFixed" if r[4] in ("hint","option","fragment") else "SelectModelCommon"].append(r)

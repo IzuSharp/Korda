@@ -13,6 +13,17 @@ internal sealed class SelectModelSourceConsumer(DbConnection db, OrmSession sess
 
     internal void Prepare()
     {
+        var table = Table.Define(Korda.Orm.Sql.Name("model_rows"));
+        var key = table.Column("k", SqlTypes.Int32);
+        var label = table.Column("label", SqlTypes.Text);
+        var star = table.Asterisk(key, label);
+        ISelectFieldOrAsterisk[] declared = [star, Korda.Orm.Sql.One().As("one")];
+        var query = Korda.Orm.Sql.Select(declared).From(table);
+        var original = query.GetSelectParts();
+        declared[0] = label;
+        if (original.Length != 2 || !ReferenceEquals(original[0], star) || query.GetSelect().Length != 3 ||
+            query.WithSelect(new ISelectFieldOrAsterisk[] { key }).GetSelectParts() is not [var field] || !ReferenceEquals(field, key))
+            throw new InvalidDataException("SELECT declaration order, star identity or immutable replacement changed.");
         Sql("DROP VIEW IF EXISTS model_view");
         Sql("DROP TABLE IF EXISTS model_rows");
         Sql("DROP TABLE IF EXISTS model_witness");

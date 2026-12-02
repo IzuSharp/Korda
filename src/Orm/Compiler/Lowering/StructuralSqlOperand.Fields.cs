@@ -9,7 +9,7 @@ internal sealed partial class StructuralSqlOperand
 {
     // View and table bodies retain the original projection fields, result shape and captures.
     internal static Query<object> PreserveShape<T>(Query<T> source) =>
-        new(new(source.Projection.Shape, source.Projection.Fields), source.Node, source.Captured);
+        new(source.Projection.WithCarrier<object>(), source.Node, source.Captured);
 
     private sealed class ArrayProjection : IStructuralFieldOperation
     {

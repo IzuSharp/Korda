@@ -27,10 +27,16 @@ public static partial class Sql
     public static Query<long> SelectCountLarge() => Select(Count());
 
     /// <summary>Projects a runtime list of fields and statically declared asterisks.</summary>
-    public static Query<DynamicRecord> Select(params ISelectFieldOrAsterisk[] fields) => SelectDynamic(SqlSemanticBuilder.ExpandSelectFields(fields));
+    public static Query<DynamicRecord> Select(params ISelectFieldOrAsterisk[] fields) => Select((IEnumerable<ISelectFieldOrAsterisk>)fields);
 
     /// <summary>Projects a collection of fields and statically declared asterisks.</summary>
-    public static Query<DynamicRecord> Select(IEnumerable<ISelectFieldOrAsterisk> fields) => SelectDynamic(SqlSemanticBuilder.ExpandSelectFields(fields));
+    public static Query<DynamicRecord> Select(IEnumerable<ISelectFieldOrAsterisk> fields)
+    {
+        ArgumentNullException.ThrowIfNull(fields);
+        var parts = ImmutableArray.CreateRange(fields);
+        var output = DynamicProjection(SqlSemanticBuilder.ExpandSelectFields(parts));
+        return Select(output.WithDeclaredParts(parts));
+    }
 
     /// <summary>Eliminates duplicates from an ordered runtime list of output fields.</summary>
     public static Query<DynamicRecord> SelectDistinct(params ISelectFieldOrAsterisk[] fields) => Select(fields).Distinct();
@@ -39,11 +45,11 @@ public static partial class Sql
     public static Query<DynamicRecord> SelectDistinct(IEnumerable<ISelectFieldOrAsterisk> fields) => Select(fields).Distinct();
 
     /// <summary>Projects the complete schema declaration attached to a physical table.</summary>
-    public static Query<DynamicRecord> SelectFrom(Table table) => Select(ReturningFields.All(table.Node)).From(table);
+    public static Query<DynamicRecord> SelectFrom(Table table) => Select(ReturningFields.All(table.Node).WithDeclaredParts([])).From(table);
 
     /// <summary>Projects a table's statically declared columns in order.</summary>
     public static Query<DynamicRecord> SelectFrom(TableLike table, params IField[] columns) =>
-        Select(table.Asterisk(columns)).From(table);
+        Select(DynamicProjection([.. table.Asterisk(columns).Fields]).WithDeclaredParts([])).From(table);
 
     /// <summary>Projects explicitly declared output columns from a qualified table name.</summary>
     public static Query<T> SelectFrom<T>(SqlName name, Projection<T> output) => SelectFromDeclared(Table.Define(name), output);
@@ -66,7 +72,7 @@ public static partial class Sql
         SelectFrom(Fragment(profile, text, DeclaredSql.FieldParts(firstBinding, remainingBindings)), alias, output);
 
     private static Query<T> SelectFromDeclared<T>(TableLike table, Projection<T> output) =>
-        Select(SqlSemanticBuilder.RebindProjection(output, table.Id)).From(table);
+        Select(SqlSemanticBuilder.RebindProjection(output, table.Id).WithDeclaredParts([])).From(table);
 }
 
 /// <summary>A SELECT whose result columns have yet to be declared.</summary>
@@ -93,6 +99,9 @@ public static class SelectListOperations
     /// <summary>Gets the ordered projection fields of a query without running it.</summary>
     public static ImmutableArray<IField> GetSelect<T>(this Query<T> query) => query.Projection.Fields;
 
+    /// <summary>Gets the original ordered SELECT list, including declared asterisks. An implicit projection has no declared items.</summary>
+    public static ImmutableArray<ISelectFieldOrAsterisk> GetSelectParts<T>(this Query<T> query) => query.Projection.DeclaredParts;
+
     /// <summary>Returns the immutable query represented by this completed selection.</summary>
     public static Query<T> GetQuery<T>(this Query<T> query) => query;
 
@@ -112,8 +121,15 @@ public static class SelectListOperations
         query.WithSelect(Sql.Select(fields).Projection);
 
     /// <summary>Appends result fields in declaration order.</summary>
-    public static Query<DynamicRecord> AddSelect<T>(this Query<T> query, IEnumerable<ISelectFieldOrAsterisk> fields) =>
-        query.WithSelect(query.GetSelect().Cast<ISelectFieldOrAsterisk>().Concat(fields));
+    public static Query<DynamicRecord> AddSelect<T>(this Query<T> query, IEnumerable<ISelectFieldOrAsterisk> fields)
+    {
+        ArgumentNullException.ThrowIfNull(fields);
+        var parts = query.GetSelectParts();
+        var additional = ImmutableArray.CreateRange(fields);
+        if (parts.IsEmpty && additional.IsEmpty)
+            return query.WithSelect(Sql.SelectDynamic([.. query.GetSelect()]).Projection.WithDeclaredParts([]));
+        return query.WithSelect(parts.AddRange(additional));
+    }
 
     /// <summary>Appends result fields and known asterisks in declaration order.</summary>
     public static Query<DynamicRecord> AddSelect<T>(this Query<T> query, params ISelectFieldOrAsterisk[] fields) =>

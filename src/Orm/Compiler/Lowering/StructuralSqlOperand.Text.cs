@@ -142,7 +142,7 @@ internal sealed partial class StructuralSqlOperand
     private static QuantifiedQuery<T> QuantifiedAs<T>(QuantifiedQuery<object> pattern)
     {
         var source = pattern.GetQuery();
-        var typed = new Query<T>(new(source.Projection.Shape, source.Projection.Fields), source.Node, source.Captured);
+        var typed = new Query<T>(source.Projection.WithCarrier<T>(), source.Node, source.Captured);
         return pattern.GetQuantifier() == Quantifier.Any ? Sql.Any(typed) : Sql.All(typed);
     }
 
