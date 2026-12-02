@@ -253,12 +253,12 @@ internal static class SqliteJsonPathCases
             Sql.JsonEntry(Sql.Literal("v"), Sql.Literal("unverified")));
         foreach (var (label, lookup) in new[] { ("index", "$.\"v.key\"[1]"), ("last", "strict $.\"v.key\"[last]") })
         {
-            var selected = Sql.JsonValue(nested, Sql.Literal(lookup)).Returning(SqlTypes.NullableTimestamp.Precision(3));
+            var selectedValue = Sql.JsonValue(nested, Sql.Literal(lookup)).Returning(SqlTypes.NullableTimestamp.Precision(3));
             var selectedQuery = Sql.JsonQuery(nested, Sql.Literal(lookup)).Returning(SqlTypes.NullableTimestamp.Precision(3))
                 .WithConditionalWrapper();
             var slots = new List<ParameterNode>();
             var nestedWriter = new TestWriter(profile, slots.Add);
-            File.WriteAllText(Path.Combine(directory, "sqlite-path-temporal-" + label + ".sql"), "SELECT " + nestedWriter.Render(selected.Node));
+            File.WriteAllText(Path.Combine(directory, "sqlite-path-temporal-" + label + ".sql"), "SELECT " + nestedWriter.Render(selectedValue.Node));
             File.WriteAllText(Path.Combine(directory, "sqlite-path-temporal-query-" + label + ".sql"), "SELECT " + nestedWriter.Render(selectedQuery.Node));
             if (slots.Count != 2 || slots.Any(slot => slot != stamp.Node))
                 throw new InvalidOperationException("Each temporal expression must bind the selected parameter once.");
