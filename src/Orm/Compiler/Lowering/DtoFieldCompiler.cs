@@ -18,9 +18,10 @@ internal sealed partial class ScalarFieldCompiler
         {
             var alias = output[index];
             var member = dto.OutputFields[index];
-            if (alias.Binding.OperationId != "metadata.a01.field.as" || !Equals(alias.ConstantValue, member.Alias))
+            bool directBag = member.AliasBinding.OperationId == "nested.multiset" && alias.Binding.OperationId == "nested.multiset";
+            if (!directBag && (alias.Binding.OperationId != "metadata.a01.field.as" || !Equals(alias.ConstantValue, member.Alias)))
                 throw new InvalidOperationException("The mapped field changed its bound alias.");
-            var source = alias.Operands.Single();
+            var source = directBag ? alias : alias.Operands.Single();
             SqlNode field;
             SqlTypeDescriptor descriptor;
             if (member.Member.Nested is not null)

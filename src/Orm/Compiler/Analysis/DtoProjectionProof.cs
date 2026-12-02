@@ -37,12 +37,25 @@ internal static class DtoProjectionProof
             if (FixedRowComparison.UnwrapField(item) is not IInvocationOperation alias) return null;
             var (aliasBinding, aliasError) = matcher.Match(alias.TargetMethod);
             if (aliasError is not null) { reason = aliasError; return null; }
-            if (aliasBinding!.OperationId != "metadata.a01.field.as" ||
-                alias.Arguments.SingleOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is not IInvocationOperation field ||
-                alias.TargetMethod.TypeArguments is not [var carrier])
-                return null;
-            if (alias.Arguments.Single(a => a.Parameter?.Ordinal == 1).Value.ConstantValue is not { HasValue: true, Value: string name })
-            { reason = "ORMPC004"; return null; }
+            if (alias.Type is not INamedTypeSymbol { TypeArguments: [var carrier] }) return null;
+            IInvocationOperation field;
+            string name;
+            if (aliasBinding!.OperationId == "metadata.a01.field.as")
+            {
+                if (alias.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation inner) return null;
+                if (alias.Arguments.Single(a => a.Parameter?.Ordinal == 1).Value.ConstantValue is not { HasValue: true, Value: string label })
+                { reason = "ORMPC004"; return null; }
+                field = inner;
+                name = label;
+            }
+            else if (aliasBinding.OperationId == "nested.multiset" && alias.TargetMethod.Name == nameof(Sql.AsMultiset) &&
+                alias.Arguments.SingleOrDefault(a => a.Parameter?.Name == "alias") is { } argument)
+            {
+                if (NameInspectionLiteral.DeclaredBagAlias(argument, matcher, out reason) is not { } label) return null;
+                field = alias;
+                name = label;
+            }
+            else return null;
             var member = mapping.Members.SingleOrDefault(candidate => candidate.Alias == name);
             if (member is null || !names.Add(name) || member.ClrIdentity != PortableTypeIdentity.FromSymbol(carrier))
             { reason = "ORMPC014"; return null; }
