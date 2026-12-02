@@ -58,6 +58,16 @@ internal static partial class NameInspectionLiteral
             return (IField)OrderMetadata(source, read, matcher, bindings);
         if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding)
             throw new UnprovenOperand();
+        if (call.Arguments.IsEmpty && binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two")
+        {
+            bindings.Add(binding);
+            return binding.OperationId switch
+            {
+                "atom.a02.zero" => Sql.Zero(),
+                "atom.a02.one" => Sql.One(),
+                _ => Sql.Two()
+            };
+        }
         if (binding.ResultRuleId == "atom.typed-field")
         {
             try
