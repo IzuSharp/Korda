@@ -1,0 +1,60 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class MergeDegreeConsumer
+{
+    private static readonly string Columns = string.Join(", ", Enumerable.Range(1, 22).Select(i => "c" + i));
+
+    internal static void Prepare(DbConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        string columns = string.Join(", ", Enumerable.Range(2, 21).Select(i => "c" + i + " INTEGER"));
+        void Execute(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        Execute("CREATE TEMPORARY TABLE IF NOT EXISTS merge_degree (c1 INTEGER PRIMARY KEY, " + columns + ")");
+        Execute("CREATE TEMPORARY TABLE IF NOT EXISTS merge_input (id INTEGER PRIMARY KEY)");
+        Execute("DELETE FROM merge_input");
+        Execute("INSERT INTO merge_input(id) VALUES (201)");
+    }
+
+    internal static void Verify(DbConnection connection, OrmSession session, DatabaseFamily family, string source, int width, bool keyed,
+        Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        using var command = connection.CreateCommand();
+        foreach (var apply in new[] { ordinary, compiled })
+        {
+            command.CommandText = "DELETE FROM merge_degree";
+            command.ExecuteNonQuery();
+            if (family != DatabaseFamily.PostgreSql)
+            {
+                bool noArbiter = keyed && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+                try { apply(session); throw new InvalidDataException(source + " wrote with an unsupported provider."); }
+                catch (KordaOrmException error) when (error.Code == (noArbiter ? "KORM-DIALECT-004" : "KORM-DIALECT-001") &&
+                    error.Operation == (noArbiter ? "KeyedMerge" : "Merge")) { }
+                command.CommandText = "SELECT COUNT(*) FROM merge_degree";
+                if (Convert.ToInt64(command.ExecuteScalar()) != 0) throw new InvalidDataException(source + " wrote before failing.");
+                continue;
+            }
+            if (apply(session) != 1) throw new InvalidDataException(source + " failed to insert one row.");
+            CheckRow(false);
+            command.CommandText = "UPDATE merge_degree SET c2 = 901 WHERE c1 = 201";
+            if (command.ExecuteNonQuery() != 1) throw new InvalidDataException(source + " lost the target key.");
+            if (apply(session) != (keyed ? 1 : 0)) throw new InvalidDataException(source + " changed the matched-row action.");
+            CheckRow(!keyed || width == 1);
+        }
+
+        void CheckRow(bool preservedSecond)
+        {
+            command.CommandText = "SELECT " + Columns + " FROM merge_degree ORDER BY c1";
+            using var reader = command.ExecuteReader();
+            if (!reader.Read()) throw new InvalidDataException(source + " lost its row.");
+            for (int i = 0; i < 22; i++)
+            {
+                int? expected = i == 1 && preservedSecond ? 901 : i < width ? 201 + i : null;
+                if (expected is int value ? reader.IsDBNull(i) || reader.GetInt32(i) != value : !reader.IsDBNull(i))
+                    throw new InvalidDataException($"{source} changed the value of c{i + 1}.");
+            }
+            if (reader.Read()) throw new InvalidDataException(source + " produced an extra target.");
+        }
+    }
+}
