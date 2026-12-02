@@ -28,6 +28,14 @@ internal sealed partial class StructuralSqlOperand
         var method = call.TargetMethod;
         var owner = method.ContainingType.Name;
         if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
+        if (binding.DocumentationId == "M:Korda.Orm.Sql.CharLength(Korda.Orm.Field{System.String})" &&
+            call.Arguments is [var inputText])
+        {
+            var text = Read(inputText.Value, inputText.Parameter!.Type) as Field<string> ?? throw UnknownText(inputText.Value);
+            result = Sql.CharLength(text);
+            recipes.Add(binding.ReplayRecipeId);
+            return true;
+        }
         if (TryCaptureText(call, binding, out result)) return true;
         bool patternProducer = owner == nameof(PatternPredicates) && method.Name is nameof(PatternPredicates.Like) or nameof(PatternPredicates.NotLike) &&
             method.Parameters[1].Type is INamedTypeSymbol { Name: nameof(Field<int>) or "QuantifiedQuery" };
