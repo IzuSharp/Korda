@@ -78,6 +78,16 @@ internal static class MySqlDocumentPathCases
                 Reject(Sql.JsonQuery(input, Sql.Literal(invalidIndex, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
             foreach (var invalidPath in new[] { "$.\"bad\\q\"", "$.\"\\ud800\"", "$.\"a\\\"b\"[*].nested" })
                 Reject(Sql.JsonQuery(input, Sql.Literal(invalidPath, SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-cardinality");
+            foreach (string route in new[] { "json-query.root-subscripts.bound-or-literal.nullable-text", "json-value.root-subscripts.bound-or-literal.nullable-text",
+                "json-path.root-subscripts.bound-or-literal.nullable-json" })
+            {
+                var roles = route.StartsWith("json-path.", StringComparison.Ordinal)
+                    ? new[] { "json-value", "json-query", "returning", "null-on-empty", "null-on-error", "error-on-empty", "error-on-error" }
+                    : new[] { route.StartsWith("json-value.", StringComparison.Ordinal) ? "json-value" : "json-query", "returning", "default-on-empty", "default-on-error" };
+                foreach (string role in roles)
+                    if (caps.Require("document." + role, route).State != SqlCapabilityState.Emulated)
+                        throw new InvalidOperationException("Missing SQL/JSON range capability " + route);
+            }
             foreach (var (label, target) in new[] {
                 ("first", "$[0 to 2]"), ("tail", "$[1 to last]"), ("last-two", "$[last-1 to last]"),
                 ("clipped", "$[last-7 to 2]"), ("before", "$[0 to last-7]"), ("descending", "$[1 to 0]"),
