@@ -184,6 +184,22 @@ def verify(db, directory):
     check("lax-wildcard-members", (grouped,), json.dumps(many, separators=(",", ":")))
     check("lax-scalar-wildcard-members", (grouped,), 19)
 
+    for label, document, sequence, value in (
+        ("first", "[9,8,7,6]", "[9,8,7]", -17),
+        ("tail", "[9,8,7,6]", "[7,6]", -17),
+        ("tail", "9", "9", 9),
+        ("clipped", "[3,1]", "[3,1]", -17),
+        ("reversed", "[3,1]", None, -19),
+        ("duplicates", "7", "[7,7]", -17),
+        ("list", "[3,2,1,0]", "[1,3,2,1]", -17),
+        ("negative", "[null,4,7]", "[null,4]", -17),
+        ("overflow-edge", "[3,1]", None, -19),
+        ("member", '{"n":[[1],2]}', "[[1],2]", -17),
+        ("nested", '{"n":[{"v":3},{"v":1}]}', "[3,1]", -17),
+    ):
+        check("range-" + label, (document,), sequence)
+        check("range-scalar-" + label, (document,), value)
+
     for label, results in (
         ("plain", ("\"hi\"", "null", "[1,2]", "error")),
         ("conditional", ("\"hi\"", "null", "[1,2]", "[null,12,\"λ\",{}]")),
