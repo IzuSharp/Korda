@@ -36,7 +36,14 @@ internal sealed partial class StructuralSqlOperand
             Read(subject.Value, subject.Parameter!.Type) is not IField field)
             throw ComparisonFailure(call);
         bool frozen = binding.ResultRuleId == "comparison.fixed-tokens";
-        var count = frozen ? FrozenArity(sequence.Value) : FixedArrayLength(sequence);
+        var count = frozen ? FrozenArity(sequence.Value) : TryFixedArrayLength(sequence);
+        if (!frozen && count is null)
+        {
+            var input = Unwrap(sequence.Value);
+            var spread = (input as ICollectionExpressionOperation)?.Elements.OfType<ISpreadOperation>().FirstOrDefault();
+            throw new Unproved(spread?.Operand ?? input, "ORMPC011",
+                "Textual membership requires a finite list arity. This source can produce a variable number of SQL placeholders.");
+        }
         if (count is null) throw new Unproved(sequence.Value, "ORMPC004", "The SQL membership list needs an initialized sequence of fixed arity.");
         var list = new ListParameterShape(new SlotId(1), field.TypeDescriptor, count.Value);
         var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>();

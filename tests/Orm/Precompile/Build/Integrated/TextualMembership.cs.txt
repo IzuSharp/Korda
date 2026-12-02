@@ -1,0 +1,95 @@
+using System.Collections;
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[CollectionBuilder(typeof(ObservedBag), nameof(ObservedBag.Create))]
+internal sealed class ObservedBag : IEnumerable<int>
+{
+    internal static List<string> Trace { get; } = [];
+    private readonly int[] items;
+    internal ObservedBag(params int[] items) { Trace.Add("construct"); this.items = items; }
+    public static ObservedBag Create(ReadOnlySpan<int> items)
+    {
+        Trace.Add("builder");
+        // A builder may change both the number and the values of the elements.
+        return new([.. items, 5]);
+    }
+    public IEnumerator<int> GetEnumerator()
+    {
+        Trace.Add("enumerate");
+        foreach (int value in items) { Trace.Add("yield" + value); yield return value; }
+    }
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+}
+
+internal static class TextualMembership
+{
+    internal static int Variable(Func<IEnumerable<int>> items, Func<int, int> copy, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(5, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy))
+            .In(items())).FirstOrDefault(open());
+    internal static int Built(Func<int> first, Func<int> second, Func<int, int> copy, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(5, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy))
+            .In((ObservedBag)([first(), second()]))).FirstOrDefault(open());
+    internal static int Spread(Func<int> first, Func<IEnumerable<int>> rest, Func<int, int> copy, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(5, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy))
+            .In((IEnumerable<int>)[first(), ..rest()])).FirstOrDefault(open());
+    internal static int Explicit(Func<int> first, Func<int> second, Func<int, int> copy, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(5, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy))
+            .In(new int[] {first(), second()})).FirstOrDefault(open());
+}
+
+internal static class TextualMembershipConsumer
+{
+    internal static void Verify(OrmSession session)
+    {
+        var trace = ObservedBag.Trace;
+        var error = new InvalidOperationException("input failed");
+        int First() { trace.Add("first"); return 3; }
+        int Second() { trace.Add("second"); return 6; }
+        int Copy(int n) { trace.Add("copy" + n); return n; }
+        OrmSession Open() { trace.Add("session"); return session; }
+        foreach (bool ordinary in new[] { true, false })
+        {
+            foreach (int[] values in new int[][] { [], [5], [5, 7, 9] })
+            {
+                trace.Clear();
+                IEnumerable<int> Items() { trace.Add("read"); return new ObservedBag(values); }
+                int row = ordinary ? OrdinaryTextualMembership.Variable(Items, Copy, Open) : TextualMembership.Variable(Items, Copy, Open);
+                var expected = new List<string> { "read", "construct", "enumerate" };
+                foreach (int value in values) { expected.Add("yield" + value); expected.Add("copy" + value); }
+                expected.Add("session");
+                Assert(row, values.Length == 0 ? 0 : 1, expected);
+            }
+            trace.Clear();
+            int built = ordinary ? OrdinaryTextualMembership.Built(First, Second, Copy, Open) : TextualMembership.Built(First, Second, Copy, Open);
+            Assert(built, 1, ["first", "second", "builder", "construct", "enumerate", "yield3", "copy3", "yield6", "copy6", "yield5", "copy5", "session"]);
+            foreach (bool fail in new[] { true, false })
+            {
+                trace.Clear();
+                IEnumerable<int> Rest()
+                {
+                    trace.Add("spread"); yield return 5;
+                    trace.Add("resume");
+                    if (fail) throw error;
+                    yield return 7;
+                }
+                try
+                {
+                    int row = ordinary ? OrdinaryTextualMembership.Spread(First, Rest, Copy, Open) : TextualMembership.Spread(First, Rest, Copy, Open);
+                    if (fail) throw new InvalidDataException("The spread lost its exception.");
+                    Assert(row, 1, ["first", "spread", "resume", "copy3", "copy5", "copy7", "session"]);
+                }
+                catch (InvalidOperationException e) when (fail && ReferenceEquals(error, e))
+                { Assert(0, 0, ["first", "spread", "resume"]); }
+            }
+            trace.Clear();
+            int explicitArray = ordinary ? OrdinaryTextualMembership.Explicit(First, Second, Copy, Open) : TextualMembership.Explicit(First, Second, Copy, Open);
+            Assert(explicitArray, 0, ["first", "second", "copy3", "copy6", "session"]);
+        }
+        void Assert(int actual, int required, IEnumerable<string> expected)
+        {
+            if (actual != required || !trace.SequenceEqual(expected)) throw new InvalidDataException("Unexpected textual membership trace: " + string.Join(", ", trace));
+        }
+    }
+}
