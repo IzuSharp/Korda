@@ -9,6 +9,12 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     internal static readonly ScalarValueType TupleId = new(SpecialType.None, "global::Korda.Orm.SqlTupleId", nameof(SqlTypes.TupleId), SqlTypes.TupleId.Descriptor);
     internal static readonly ScalarValueType Xml = new(SpecialType.None, "global::Korda.Orm.SqlXml", nameof(SqlXml.Type), SqlXml.Type.Descriptor);
 
+    internal static readonly ScalarValueType NullableXml = new(SpecialType.None, "global::Korda.Orm.SqlXml?", nameof(SqlTypes.NullableReference), SqlTypes.NullableReference(SqlXml.Type).Descriptor);
+
+    internal static ScalarValueType? DocumentAtom(ITypeSymbol type) => DocumentScalar.Find(type) ??
+        (type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) == "global::Korda.Orm.SqlXml" &&
+            type.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlXml).Assembly.FullName ? NullableXml : null);
+
     private static readonly ScalarValueType Binary = new(SpecialType.System_Array, "byte[]", nameof(SqlTypes.Binary), SqlTypes.Binary.Descriptor);
     private static readonly ScalarValueType[] Types =
     [
@@ -117,7 +123,7 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     }
 
     internal string SourceKeyword(ITypeSymbol type) =>
-        type.IsReferenceType && type.NullableAnnotation == NullableAnnotation.Annotated ? Keyword + "?" : Keyword;
+        type.IsReferenceType && type.NullableAnnotation == NullableAnnotation.Annotated && !Keyword.EndsWith('?') ? Keyword + "?" : Keyword;
     internal ITypeSymbol Symbol(Microsoft.CodeAnalysis.Compilation compilation)
     {
         ITypeSymbol carrier = Carrier == SpecialType.None

@@ -118,7 +118,23 @@ internal static class ScalarTests
         if (await derived.SingleAsync(session) != 1)
             throw new InvalidOperationException("An aliased derived literal lost its result reader.");
 
+        var guid = new Guid("967518a5-cf74-431b-a2df-1b7296bd8e74");
+        var elapsed = TimeSpan.FromTicks(-12345670L);
+        if (await Sql.Select(Sql.Literal(guid)).SingleAsync(session) != guid ||
+            await Sql.Select(Sql.Literal(elapsed)).SingleAsync(session) != elapsed ||
+            await Sql.Select(Sql.Literal((TimeSpan?)null)).SingleAsync(session) is not null ||
+            await Sql.Select(Sql.Literal((JsonText?)null)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A typed literal lost its value or SQL nullability on the wire.");
+
+        var unsigned = Sql.Select(Sql.Literal((ulong?)17));
+        if (await unsigned.SingleAsync(session) != 17UL ||
+            await Sql.Select(Sql.Value(ulong.MaxValue)).SingleAsync(session) != ulong.MaxValue ||
+            await Sql.Select(Sql.Literal((ulong?)null)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A projected UInt64 lost its width or SQL nullability.");
+
         var table = Table.Define(new(["physical_column"]));
+        if (SqlRenderer.Render(Sql.Select(table.Column("number", SqlTypes.UInt64)).From(table), profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("A physical BIGINT UNSIGNED column acquired an expression conversion.");
         var ordinary = Sql.Select(table.Column("number", SqlTypes.Int32)).From(table);
         if (SqlRenderer.Render(ordinary, profile).Result.Columns[0].ConversionId is not null)
             throw new InvalidOperationException("An ordinary Int32 column acquired a literal conversion.");

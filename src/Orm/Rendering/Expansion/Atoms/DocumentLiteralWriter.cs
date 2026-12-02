@@ -21,7 +21,12 @@ internal static class DocumentLiteralWriter
             _ => throw new KordaOrmException("KORM-DIALECT-001", "document.literal.profile", "Unknown document transport.") { Profile = writer.Profile }
         };
         writer.Write(prefix);
-        if (literal.Value is TypedLiteral.NullValue) writer.Write("NULL");
+        if (literal.Value is TypedLiteral.NullValue)
+        {
+            // MariaDB derives JSON_EXTRACT's output collation from the input. Keep a
+            // SQL NULL distinguishable from a binary VAR_STRING with zero length.
+            writer.Write(writer.Profile.Family == DatabaseFamily.MariaDb ? "CAST(NULL AS CHAR CHARACTER SET utf8mb4)" : "NULL");
+        }
         else writer.Visit(new LiteralNode(literal.Value, SqlTypes.Text.Descriptor), 0);
         writer.Write(suffix);
         return true;

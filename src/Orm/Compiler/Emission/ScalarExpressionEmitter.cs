@@ -143,6 +143,17 @@ internal sealed partial class ScalarExpressionEmitter
         byte integer => "(byte)" + integer.ToString(CultureInfo.InvariantCulture),
         short integer => "(short)" + integer.ToString(CultureInfo.InvariantCulture),
         ushort integer => "(ushort)" + integer.ToString(CultureInfo.InvariantCulture),
+        ulong integer => integer.ToString(CultureInfo.InvariantCulture) + "UL",
+        JsonText json => Orm + "JsonText.Parse(" + LiteralOperand(json.ToString()) + ")",
+        JsonbText json => Orm + "JsonbText.Parse(" + LiteralOperand(json.ToString()) + ")",
+        SqlXml xml => Orm + "SqlXml.ValueOf(" + LiteralOperand(xml.Data) + ")",
+        Guid guid => "new global::System.Guid(\"" + guid.ToString("D") + "\")",
+        DateOnly date => FormattableString.Invariant($"global::System.DateOnly.FromDayNumber({date.DayNumber})"),
+        TimeOnly time => FormattableString.Invariant($"new global::System.TimeOnly({time.Ticks}L)"),
+        DateTime date => FormattableString.Invariant($"new global::System.DateTime({date.Ticks}L, (global::System.DateTimeKind){(int)date.Kind})"),
+        DateTimeOffset stamp => FormattableString.Invariant($"new global::System.DateTimeOffset({stamp.Ticks}L, new global::System.TimeSpan({stamp.Offset.Ticks}L))"),
+        TimeSpan span => FormattableString.Invariant($"new global::System.TimeSpan({span.Ticks}L)"),
+        SqlOffsetTime clock => FormattableString.Invariant($"new global::Korda.Orm.SqlOffsetTime({clock.NanosecondsOfDay}L, {clock.OffsetSeconds})"),
         uint integer => "(uint)" + integer.ToString(CultureInfo.InvariantCulture),
         int integer => integer.ToString(CultureInfo.InvariantCulture),
         long wide => wide.ToString(CultureInfo.InvariantCulture) + "L",
@@ -416,8 +427,11 @@ internal sealed partial class ScalarExpressionEmitter
                 parameters.Add("string " + name);
                 replayOperands.Add(Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(alias, true));
             }
+            else if (node.Binding.ResultRuleId == "literal.char-text" && parameter.Type.SpecialType == SpecialType.System_Char)
+                parameters.Add("char " + name);
             else if ((declaration?.ValueType ?? ScalarValueType.Find(parameter.Type) ??
-                (node.Binding.OperationId == "atom.a02.value" || DocumentScalar.Function(node.Binding.OperationId).HasValue ? DocumentScalar.Find(parameter.Type) : null)) is { } scalar)
+                (node.Binding.OperationId is "atom.a02.literal" or "atom.a02.value" ? ScalarValueType.DocumentAtom(parameter.Type) :
+                    DocumentScalar.Function(node.Binding.OperationId).HasValue ? DocumentScalar.Find(parameter.Type) : null)) is { } scalar)
             {
                 string keyword = scalar.SourceKeyword(parameter.Type);
                 string value = name;
@@ -447,7 +461,7 @@ internal sealed partial class ScalarExpressionEmitter
                         (inferredText ? SqlTypes.NullableText.Descriptor : null);
                     var expectedDescriptor = referenceType ?? scalar.Descriptor;
                     if (slot.CaptureGuard is not null ||
-                        slot.ParameterOrdinal != i || (declaration is null ? (ScalarValueType.Find(slot.ValueType) ?? DocumentScalar.Find(slot.ValueType)) != scalar :
+                        slot.ParameterOrdinal != i || (declaration is null ? (ScalarValueType.Find(slot.ValueType) ?? ScalarValueType.DocumentAtom(slot.ValueType)) != scalar :
                             !SymbolEqualityComparer.Default.Equals(slot.ValueType, parameter.Type)) ||
                         slot.Descriptor != expectedDescriptor || slot.Operation.SourceSpan != syntax.Span || slot.Ordinal != ordinal ||
                         !site.EvaluationGroups.Any(g => g.SourceSpan == syntax.Span && g.Result.Slots.Any(s =>
@@ -456,6 +470,7 @@ internal sealed partial class ScalarExpressionEmitter
                     string descriptor = declaration is not null ? "declaration.Type" :
                         node.ConstantValue is ScalarConversion { RawMember: { } sourceMember } ? Orm + "SqlTypes." + sourceMember :
                         method.Parameters.Any(p => p.Name == "type") ? "@type" :
+                        scalar == ScalarValueType.NullableXml ? Orm + "SqlTypes.NullableReference(" + Orm + "SqlXml.Type)" :
                         referenceType is not null || DocumentScalar.IsDocument(scalar) ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
                     if (node.ConstantValue is ScalarCaseStage)
                         descriptor = referenceType is not null || DocumentScalar.IsDocument(scalar) ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
@@ -612,7 +627,18 @@ internal sealed partial class ScalarExpressionEmitter
         }
 
         string? keywordLiteral = null;
-        if (witness && node.ConstantBindings is [var documentType])
+        if (node.Binding.OperationId == "atom.a02.literal" && method.Parameters is [var valueParameter] &&
+            ScalarValueType.DocumentAtom(valueParameter.Type) is { } documentCarrier)
+        {
+            var matcher = new KnownMethodMatcher(node.ConstantBindings, MethodBindingCatalog.Core.Matches);
+            var verified = DocumentLiteralConstant.Read(call.Arguments.Single().Value, matcher, site.Site.MaxSqlBytes, out var used, out var diagnostic);
+            if (!verified.HasValue || diagnostic is not null || !DocumentLiteralConstant.Same(verified.Value, node.ConstantValue) ||
+                (used is null ? !node.ConstantBindings.IsEmpty : node.ConstantBindings is not [var input] || input != used))
+                throw RewriteVerifier.Invalid("The structural document literal changed.");
+            if (used is not null) recipes.Add(used.ReplayRecipeId!);
+            keywordLiteral = ReplayLiteral(verified.Value, documentCarrier);
+        }
+        else if (witness && node.ConstantBindings is [var documentType])
         {
             var descriptor = call.Arguments.Single().Value as IInvocationOperation;
             if (descriptor?.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != documentType.DocumentationId ||
@@ -659,6 +685,10 @@ internal sealed partial class ScalarExpressionEmitter
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
                 Orm + "Sql.Literal<" + ScalarValueType.Find(method.TypeArguments[0])!.Keyword + ">(" +
                 (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",
+            "atom.a02.literal" when node.Binding.ResultRuleId == "literal.char-text" &&
+                call.Arguments is [var argument] && argument.Value.ConstantValue is { HasValue: true, Value: char character } &&
+                Equals(character.ToString(), node.ConstantValue) =>
+                Orm + "Sql.Literal(" + Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(character, quote: true) + ")",
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" &&
                 ScalarLiteralConstant.Read(call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value, site.Site.MaxSqlBytes, out _) is { HasValue: true } constant &&
                 Equals(constant.Value, node.ConstantValue) =>
