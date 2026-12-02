@@ -33,7 +33,8 @@
       ],
       "Fixtures": [
         "LANGX-14",
-        "Returning"
+        "Returning",
+        "tests/Orm/Precompile/Frontend/StaticBlockCases.cs#Verify"
       ]
     },
     {
@@ -77,7 +78,8 @@
       ],
       "Fixtures": [
         "LANGX-14",
-        "Returning"
+        "Returning",
+        "tests/Orm/Precompile/Frontend/StaticBlockCases.cs#Verify"
       ]
     },
     {
@@ -170,7 +172,8 @@
       ],
       "Fixtures": [
         "LANGX-14",
-        "Returning"
+        "Returning",
+        "tests/Orm/Precompile/Frontend/StaticBlockCases.cs#Verify"
       ]
     },
     {
@@ -279,7 +282,8 @@
       ],
       "Fixtures": [
         "LANGX-14",
-        "Returning"
+        "Returning",
+        "tests/Orm/Precompile/Frontend/StaticBlockCases.cs#Verify"
       ]
     },
     {
@@ -313,7 +317,8 @@
       ],
       "Fixtures": [
         "LANGX-14",
-        "Returning"
+        "Returning",
+        "tests/Orm/Precompile/Frontend/StaticBlockCases.cs#Verify"
       ]
     },
     {
@@ -347,7 +352,8 @@
       ],
       "Fixtures": [
         "LANGX-14",
-        "Returning"
+        "Returning",
+        "tests/Orm/Precompile/Frontend/StaticBlockCases.cs#Verify"
       ]
     }
   ],
@@ -376,7 +382,7 @@
           "ReturnType": "Korda.Orm.SqlQueries"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.queries.c64bb28f2eb5f43cbbe01e7f",
@@ -402,7 +408,7 @@
           "ReturnType": "Korda.Orm.SqlQueries"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Queries.$queries.924fc6a8b8e4b9c873fef5d6",
@@ -420,7 +426,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IStatementPart>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Queries.batch.3e1dc943bd5f6643febbc321",
@@ -448,7 +454,7 @@
           "ReturnType": "Korda.Orm.SqlBlock"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Queries.concat.551c8c2ea34c24cf6dea0a52",
@@ -474,7 +480,7 @@
           "ReturnType": "Korda.Orm.SqlQueries"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Queries.executeBatch.d23cd86b3f9057fb7dd31f4f",
@@ -512,7 +518,7 @@
           "ReturnType": "Korda.Orm.IStatementPart[]"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Queries.queryStream.80cc1113f17c5324f30ea9f2",
@@ -530,7 +536,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IStatementPart>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.queries.7d49560d5ec4bfe6791db43b",
@@ -556,7 +562,8 @@
           "ReturnType": "Korda.Orm.SqlQueries"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL collection factory delegates to DSL.using(new DefaultConfiguration()).queries(queries). The ordered statement and capture layout matches org.jooq.DSLContext.queries.7d49560d5ec4bfe6791db43b."
     },
     {
       "Id": "org.jooq.impl.DSL.queries.c64bb28f2eb5f43cbbe01e7f",
@@ -582,7 +589,8 @@
           "ReturnType": "Korda.Orm.SqlQueries"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL variadic factory forwards its array through Arrays.asList to the collection factory. The context variadic factory follows the same conversion before constructing QueriesImpl. The ordered statement and capture layout matches org.jooq.DSLContext.queries.c64bb28f2eb5f43cbbe01e7f."
     }
   ],
   "SourceEntries": [
