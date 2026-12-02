@@ -58,15 +58,15 @@ internal static class RoutineValueInputs
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
                 return null;
             }
-            if (reader.IncludesArrayLambda || reader.TableReads.Count != 0 || ids.Used != 0 ||
+            if (reader.IncludesArrayLambda || ids.Used != 0 ||
                 !ReferenceEquals(body.Captured, ParameterValues.Empty))
             {
-                problem = new(root, "ORMPC004", "The routine capture path requires a scalar query without retained relations or other captures.");
+                problem = new(root, "ORMPC004", "The routine capture path requires a scalar query without inline relation allocation or other captures.");
                 return null;
             }
             problem = null;
             return new(root, ordered[0], matcher.Match(ordered[0].TargetMethod).Binding!, [], slots.ToImmutable(), body, recipes.ToImmutable())
-                { RoutineValues = ordered, ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
+                { RoutineValues = ordered, SurroundingTables = [.. reader.TableReads], ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
         }
         catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }
         catch (Exception error) when (error is KordaOrmException or ArgumentException) { problem = new(root, "ORMPC008", error.Message); }

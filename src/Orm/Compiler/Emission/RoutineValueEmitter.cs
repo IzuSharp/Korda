@@ -41,6 +41,18 @@ internal static class RoutineValueEmitter
             replacements.Add((ExpressionSyntax)operation.Syntax,
                 SyntaxFactory.ParseExpression($"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.{field})"));
         }
+        int tableIndex = 0;
+        foreach (var table in input.SurroundingTables.GroupBy(read => read.Local, SymbolEqualityComparer.Default))
+        {
+            // These locals were proved unchanged throughout their enclosing block.
+            string field = "R" + tableIndex++;
+            fields.Add($"internal readonly {Orm}Table {field};");
+            parameters.Add($"{Orm}Table table{field}");
+            arguments.Add(table.First().Syntax.ToString());
+            assignments.Add($"{field} = table{field};");
+            foreach (var read in table)
+                replacements[(ExpressionSyntax)read.Syntax] = SyntaxFactory.ParseExpression($"{state}.{field}");
+        }
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
         var replay = query.ReplaceNodes(replacements.Keys, (original, _) => replacements[original]);
         parameters.Add(callback + " replay");

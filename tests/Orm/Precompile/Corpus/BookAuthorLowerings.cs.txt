@@ -1,0 +1,73 @@
+using System.Collections.Generic;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class BookAuthorLowerings
+{
+    internal static List<Row<int, int>> Distinguished(OrmSession session)
+    {
+        var book = Table.Define(Sql.Name("pcov_book"));
+        return Sql.Select(book.Column("id", SqlTypes.Int32), book.Column("author_id", SqlTypes.Int32))
+            .From(book).DistinctOn(book.Column("author_id", SqlTypes.Int32))
+            .OrderBy(book.Column("author_id", SqlTypes.Int32).Asc(), book.Column("price", SqlTypes.Int32).Desc(),
+                book.Column("id", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> Qualified(OrmSession session, long top)
+    {
+        var book = Table.Define(Sql.Name("pcov_book"));
+        return Sql.Select(book.Column("id", SqlTypes.Int32)).From(book)
+            .Qualify(Sql.RowNumber().Over(Sql.Window().PartitionBy(book.Column("author_id", SqlTypes.Int32))
+                .OrderBy(book.Column("price", SqlTypes.Int32).Desc(), book.Column("id", SqlTypes.Int32).Asc()))
+                .Le(Sql.Value(top))).OrderBy(book.Column("id", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> QualifiedTail(OrmSession session)
+    {
+        var book = Table.Define(Sql.Name("pcov_book"));
+        return Sql.SelectDistinct(book.Column("author_id", SqlTypes.Int32)).From(book)
+            .Qualify(Sql.RowNumber().Over(Sql.Window().PartitionBy(book.Column("author_id", SqlTypes.Int32))
+                .OrderBy(book.Column("price", SqlTypes.Int32).Desc(), book.Column("id", SqlTypes.Int32).Asc()))
+                .Eq(Sql.Literal(1L))).OrderBy(book.Column("author_id", SqlTypes.Int32).Desc()).LimitLiteral(1).ToList(session);
+    }
+
+    internal static long FilteredCount(OrmSession session, int floor)
+    {
+        var book = Table.Define(Sql.Name("pcov_book"));
+        return Sql.Select(Sql.Count().FilterWhere(book.Column("price", SqlTypes.Int32).Ge(Sql.Value(floor))))
+            .From(book).Single(session);
+    }
+
+    internal static decimal? FilteredSum(OrmSession session, int floor)
+    {
+        var book = Table.Define(Sql.Name("pcov_book"));
+        return Sql.Select(Sql.Sum(book.Column("price", SqlTypes.Int32))
+            .FilterWhere(book.Column("price", SqlTypes.Int32).Ge(Sql.Value(floor)))).From(book).Single(session);
+    }
+
+    internal static List<int> SemiJoined(OrmSession session)
+    {
+        var author = Table.Define(Sql.Name("pcov_author"));
+        var book = Table.Define(Sql.Name("pcov_book"));
+        return Sql.Select(author.Column("id", SqlTypes.Int32)).From(author.LeftSemiJoin(book)
+            .On(author.Column("id", SqlTypes.Int32).Eq(book.Column("author_id", SqlTypes.Int32))))
+            .OrderBy(author.Column("id", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> AntiJoined(OrmSession session)
+    {
+        var author = Table.Define(Sql.Name("pcov_author"));
+        var book = Table.Define(Sql.Name("pcov_book"));
+        return Sql.Select(author.Column("id", SqlTypes.Int32)).From(author.LeftAntiJoin(book)
+            .On(author.Column("id", SqlTypes.Int32).Eq(book.Column("author_id", SqlTypes.Int32))))
+            .OrderBy(author.Column("id", SqlTypes.Int32).Asc()).ToList(session);
+    }
+
+    internal static List<int> VolatileSort(OrmSession session)
+    {
+        var book = Table.Define(Sql.Name("pcov_book"));
+        return Sql.Select(book.Column("id", SqlTypes.Int32)).From(book)
+            .DistinctOn(book.Column("author_id", SqlTypes.Int32))
+            .OrderBy(book.Column("author_id", SqlTypes.Int32).Asc(), Sql.Rand().Asc()).ToList(session);
+    }
+}

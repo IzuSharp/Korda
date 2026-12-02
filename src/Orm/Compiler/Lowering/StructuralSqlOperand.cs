@@ -266,7 +266,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 recipes.Add(operation.ReplayRecipeId);
                 return PreserveShape(Sql.SelectDynamic(dynamicFields));
             }
-            if (sql.TargetMethod.Name == nameof(Sql.Select) && sql.Arguments.Length is 1 or 2)
+            if (sql.TargetMethod.Name is nameof(Sql.Select) or nameof(Sql.SelectDistinct) && sql.Arguments.Length is 1 or 2)
             {
                 var fields = sql.Arguments.OrderBy(a => a.Parameter!.Ordinal)
                     .Select(a => Read(a.Value, a.Parameter!.Type)).ToArray();
@@ -279,7 +279,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 if (query is not null)
                 {
                     recipes.Add(operation.ReplayRecipeId);
-                    return query;
+                    return sql.TargetMethod.Name == nameof(Sql.SelectDistinct) ? query.Distinct() : query;
                 }
             }
         }
