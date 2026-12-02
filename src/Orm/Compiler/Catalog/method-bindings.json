@@ -542809,6 +542809,114 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.Value",
       "AvailabilityId": "atom.a02.domainValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ValueAs``1(System.Object,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ValueAs",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.Object",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.value",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ValueAs",
+      "ResultRuleId": "atom.erased-value",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured",
+      "AvailabilityId": "atom.a02.value"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.LiteralAs``1(System.Object,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "LiteralAs",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.Object",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.literal",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "literal.scalar"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.LiteralAs",
+      "ResultRuleId": "atom.erased-literal",
+      "EvaluationRecipeId": "literal.structural",
+      "ReplayRecipeId": "Korda.Orm.Sql.LiteralAs",
+      "AvailabilityId": "atom.a02.literal"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Compilation.CompiledSqlValues.FromCaptured``1(Korda.Orm.CapturedParameter{``0}@)",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlValues",
+      "MethodName": "FromCaptured",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.CapturedParameter`1<!!0>"
+      ],
+      "RefKinds": [
+        "in"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a02.value",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured",
+      "ResultRuleId": "atom.frozen-value",
+      "EvaluationRecipeId": "use-frozen-token",
+      "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured",
+      "AvailabilityId": "atom.a02.value"
     }
   ]
 }

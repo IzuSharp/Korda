@@ -175,7 +175,7 @@ internal static class FluentFrontend
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The query with captured operands needs a proved scalar result.");
-            var inputs = capturedCalls.All(c => matcher.Match(c.TargetMethod).Binding?.OperationId == "atom.a02.value")
+            var inputs = capturedCalls.All(c => matcher.Match(c.TargetMethod).Binding is { OperationId: "atom.a02.value", SemanticRecipeId: "Korda.Orm.Sql.Value" })
                 ? RoutineValueInputs.Prove(select, capturedCalls, matcher, model, site, token, out var problem)
                 : StructuralInputPlanner.Prove(select, capturedCalls, matcher, model, out problem);
             if (inputs is null) return Reject(site, problem!.Origin, problem.Code, problem.Reason);

@@ -17,6 +17,7 @@ internal static class StructuralInputEmitter
 
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery input, CompiledSitePlan site, string owner, string row)
     {
+        if (input.Method.ResultRuleId is "atom.frozen-value" or "atom.erased-value") return CheckedAtomEmitter.Build(input, owner, row);
         if (!input.RoutineValues.IsEmpty) return RoutineValueEmitter.Build(input, site, owner, row);
         if (input.MembershipList is not null || input.Method.ResultRuleId == "comparison.fixed-records") return FixedMembershipEmitter.Build(input, site, owner, row);
         if (input.Call.Syntax is not InvocationExpressionSyntax original || input.Root.Syntax is not ExpressionSyntax query ||
