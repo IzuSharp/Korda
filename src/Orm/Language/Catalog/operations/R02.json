@@ -305,7 +305,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/explicit_setting_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/explicit_settings.py#verify"
       ]
     },
     {
@@ -467,7 +470,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/explicit_setting_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/explicit_settings.py#verify"
       ]
     },
     {
@@ -1305,7 +1311,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/explicit_setting_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/explicit_settings.py#verify"
       ]
     },
     {
@@ -1653,7 +1662,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed render, bind and execute path checks the named slot, setting scope and exact profile refusals, including real prepared settings through both MySQL-family drivers."
     },
     {
       "Id": "org.jooq.DSLContext.set.d023c0f10646c008a6db8c7d",
@@ -1686,7 +1696,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed render, bind and execute path checks the named slot, setting scope and exact profile refusals, including real prepared settings through both MySQL-family drivers."
     },
     {
       "Id": "org.jooq.DSLContext.setCatalog.9c001295d1fca290631cb9f4",
@@ -1800,7 +1811,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed render, bind and execute path checks the named slot, setting scope and exact profile refusals, including real prepared settings through both MySQL-family drivers."
     },
     {
       "Id": "org.jooq.DSLContext.setLocal.ea783d3f1a5b62bbd4098221",
@@ -1833,7 +1845,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed render, bind and execute path checks the named slot, setting scope and exact profile refusals, including real prepared settings through both MySQL-family drivers."
     },
     {
       "Id": "org.jooq.DSLContext.setSchema.028fc83ba695c2597cb4caba",
@@ -2166,7 +2179,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards the name and parameter unchanged to org.jooq.DSLContext.set.b0413a78f713a83f0aed17e7. The source-specific installed controls exercise both declarations."
     },
     {
       "Id": "org.jooq.impl.DSL.set.fbb3e3764795261e7386068b",
@@ -2199,7 +2213,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards the name and parameter unchanged to org.jooq.DSLContext.set.d023c0f10646c008a6db8c7d. The source-specific installed controls exercise both declarations."
     },
     {
       "Id": "org.jooq.impl.DSL.setCatalog.a5062cd8f71a5a2fa4de8cf2",
@@ -2313,7 +2328,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards the name and parameter unchanged to org.jooq.DSLContext.setLocal.ea783d3f1a5b62bbd4098221. The source-specific installed controls exercise both declarations."
     },
     {
       "Id": "org.jooq.impl.DSL.setLocal.e658967db5665d8b45ff7ac2",
@@ -2346,7 +2362,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL forwards the name and parameter unchanged to org.jooq.DSLContext.setLocal.5ee7c5d26f0ec0e488f79b70. The source-specific installed controls exercise both declarations."
     },
     {
       "Id": "org.jooq.impl.DSL.setSchema.068698450d9450c6c67b9ef6",
@@ -2868,8 +2885,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed render, bind and execute path checks the named slot, setting scope and exact profile refusals, including real prepared settings through both MySQL-family drivers."
     },
     {
       "Id": "org.jooq.impl.QOM.SetCommand.$value.a6a90c32f71f5476de325a2a",
