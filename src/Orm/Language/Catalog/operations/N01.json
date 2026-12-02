@@ -5028,7 +5028,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/fixed_row_fields.py#cases",
+        "tests/Orm/Precompile/Coverage/FixedRowFieldCases.cs#Verify"
       ]
     },
     {
@@ -68033,7 +68035,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/fixed_row_fields.py#cases",
+        "tests/Orm/Precompile/Coverage/FixedRowFieldCases.cs#Verify"
       ]
     },
     {
@@ -127456,7 +127460,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127521,7 +127525,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127548,7 +127552,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127575,7 +127579,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127602,7 +127606,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127629,7 +127633,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127656,7 +127660,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127683,7 +127687,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127710,7 +127714,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127737,7 +127741,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127764,7 +127768,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127829,7 +127833,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127856,7 +127860,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127883,7 +127887,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127910,7 +127914,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127937,7 +127941,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127964,7 +127968,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127991,7 +127995,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128018,7 +128022,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128045,7 +128049,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128072,7 +128076,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128099,7 +128103,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128164,7 +128168,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128191,7 +128195,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128218,7 +128222,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128245,7 +128249,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128272,7 +128276,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128299,7 +128303,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128326,7 +128330,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128353,7 +128357,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128380,7 +128384,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128407,7 +128411,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128434,7 +128438,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128461,7 +128465,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128526,7 +128530,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128553,7 +128557,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128580,7 +128584,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128607,7 +128611,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128634,7 +128638,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128661,7 +128665,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128688,7 +128692,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128715,7 +128719,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128742,7 +128746,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128769,7 +128773,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128796,7 +128800,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128823,7 +128827,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128850,7 +128854,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128915,7 +128919,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128942,7 +128946,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128969,7 +128973,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128996,7 +129000,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129023,7 +129027,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129050,7 +129054,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129077,7 +129081,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129104,7 +129108,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129131,7 +129135,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129158,7 +129162,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129185,7 +129189,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129212,7 +129216,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129239,7 +129243,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129266,7 +129270,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129331,7 +129335,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129358,7 +129362,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129385,7 +129389,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129412,7 +129416,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129439,7 +129443,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129466,7 +129470,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129493,7 +129497,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129520,7 +129524,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129547,7 +129551,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129574,7 +129578,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129601,7 +129605,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129628,7 +129632,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129655,7 +129659,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129682,7 +129686,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129709,7 +129713,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129774,7 +129778,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129801,7 +129805,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129828,7 +129832,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129855,7 +129859,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129882,7 +129886,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129909,7 +129913,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129936,7 +129940,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129963,7 +129967,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129990,7 +129994,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130017,7 +130021,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130044,7 +130048,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130071,7 +130075,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130098,7 +130102,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130125,7 +130129,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130152,7 +130156,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130179,7 +130183,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130244,7 +130248,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130271,7 +130275,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130298,7 +130302,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130325,7 +130329,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130352,7 +130356,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130379,7 +130383,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130406,7 +130410,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130433,7 +130437,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130460,7 +130464,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130487,7 +130491,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130514,7 +130518,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130541,7 +130545,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130568,7 +130572,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130595,7 +130599,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130622,7 +130626,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130649,7 +130653,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130676,7 +130680,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130741,7 +130745,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130768,7 +130772,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130795,7 +130799,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130822,7 +130826,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130849,7 +130853,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130876,7 +130880,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130903,7 +130907,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130930,7 +130934,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130957,7 +130961,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130984,7 +130988,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131011,7 +131015,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131038,7 +131042,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131065,7 +131069,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131092,7 +131096,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131119,7 +131123,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131146,7 +131150,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131173,7 +131177,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131200,7 +131204,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131265,7 +131269,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131292,7 +131296,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131319,7 +131323,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131346,7 +131350,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131373,7 +131377,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131400,7 +131404,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131427,7 +131431,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131454,7 +131458,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131481,7 +131485,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131508,7 +131512,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131535,7 +131539,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131562,7 +131566,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131589,7 +131593,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131616,7 +131620,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131643,7 +131647,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131670,7 +131674,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131697,7 +131701,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131724,7 +131728,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131751,7 +131755,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131816,7 +131820,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131843,7 +131847,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131908,7 +131912,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131935,7 +131939,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131962,7 +131966,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131989,7 +131993,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132016,7 +132020,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132043,7 +132047,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132070,7 +132074,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132097,7 +132101,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132124,7 +132128,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132151,7 +132155,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132178,7 +132182,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132205,7 +132209,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132232,7 +132236,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!19>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132259,7 +132263,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132286,7 +132290,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132313,7 +132317,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132340,7 +132344,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132367,7 +132371,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132394,7 +132398,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132421,7 +132425,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132486,7 +132490,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132513,7 +132517,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132540,7 +132544,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132567,7 +132571,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132594,7 +132598,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132621,7 +132625,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132648,7 +132652,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132675,7 +132679,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132702,7 +132706,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132729,7 +132733,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132756,7 +132760,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132783,7 +132787,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132810,7 +132814,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!19>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132837,7 +132841,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!20>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132864,7 +132868,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132891,7 +132895,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132918,7 +132922,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132945,7 +132949,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132972,7 +132976,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132999,7 +133003,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133026,7 +133030,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133091,7 +133095,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133118,7 +133122,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133145,7 +133149,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133172,7 +133176,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133199,7 +133203,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133226,7 +133230,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133253,7 +133257,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133280,7 +133284,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133307,7 +133311,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133334,7 +133338,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133361,7 +133365,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133388,7 +133392,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133415,7 +133419,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!19>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133442,7 +133446,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!20>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133469,7 +133473,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!21>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133496,7 +133500,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133523,7 +133527,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133550,7 +133554,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133577,7 +133581,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133604,7 +133608,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133631,7 +133635,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133658,7 +133662,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133723,7 +133727,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133750,7 +133754,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133777,7 +133781,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133842,7 +133846,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133869,7 +133873,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133896,7 +133900,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133923,7 +133927,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133988,7 +133992,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134015,7 +134019,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134042,7 +134046,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134069,7 +134073,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134096,7 +134100,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134161,7 +134165,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134188,7 +134192,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134215,7 +134219,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134242,7 +134246,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134269,7 +134273,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134296,7 +134300,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134361,7 +134365,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134388,7 +134392,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134415,7 +134419,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134442,7 +134446,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134469,7 +134473,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134496,7 +134500,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134523,7 +134527,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134588,7 +134592,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134615,7 +134619,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134642,7 +134646,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134669,7 +134673,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134696,7 +134700,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134723,7 +134727,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134750,7 +134754,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134777,7 +134781,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134842,7 +134846,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134869,7 +134873,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134896,7 +134900,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134923,7 +134927,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134950,7 +134954,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134977,7 +134981,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -135004,7 +135008,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -135031,7 +135035,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -135058,7 +135062,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -138074,7 +138078,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row1.ge.357a6319599ecd8cb660c0fc",
@@ -142954,7 +142958,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row10.field10.fcb2739f0593967cf48c6fde",
@@ -142980,7 +142984,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row10.field2.38221cf4769a4f8342fd46c5",
@@ -143006,7 +143010,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row10.field3.f1d8a235cf043c0a6c47a58d",
@@ -143032,7 +143036,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row10.field4.11970a75224a6d858b820e42",
@@ -143058,7 +143062,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row10.field5.456dea59dc1cede5de591144",
@@ -143084,7 +143088,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row10.field6.d96cd388049d128e581f2bce",
@@ -143110,7 +143114,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row10.field7.b3fa5fbc729d42fc19b148ab",
@@ -143136,7 +143140,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row10.field8.4ef72d402967088afa3d810f",
@@ -143162,7 +143166,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row10.field9.6b12503b501caf2bdeb38c1f",
@@ -143188,7 +143192,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row10.ge.12c854d773376f268261903c",
@@ -149902,7 +149906,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.field10.fcb2739f0593967cf48c6fde",
@@ -149928,7 +149932,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.field11.a088ec23fa6a88fb15264be6",
@@ -149954,7 +149958,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.field2.38221cf4769a4f8342fd46c5",
@@ -149980,7 +149984,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.field3.f1d8a235cf043c0a6c47a58d",
@@ -150006,7 +150010,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.field4.11970a75224a6d858b820e42",
@@ -150032,7 +150036,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.field5.456dea59dc1cede5de591144",
@@ -150058,7 +150062,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.field6.d96cd388049d128e581f2bce",
@@ -150084,7 +150088,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.field7.b3fa5fbc729d42fc19b148ab",
@@ -150110,7 +150114,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.field8.4ef72d402967088afa3d810f",
@@ -150136,7 +150140,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.field9.6b12503b501caf2bdeb38c1f",
@@ -150162,7 +150166,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row11.ge.33eca57a7a7ce51a72f8bc9b",
@@ -157142,7 +157146,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field10.fcb2739f0593967cf48c6fde",
@@ -157168,7 +157172,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field11.a088ec23fa6a88fb15264be6",
@@ -157194,7 +157198,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field12.a6df34731991042755b4e43e",
@@ -157220,7 +157224,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field2.38221cf4769a4f8342fd46c5",
@@ -157246,7 +157250,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field3.f1d8a235cf043c0a6c47a58d",
@@ -157272,7 +157276,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field4.11970a75224a6d858b820e42",
@@ -157298,7 +157302,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field5.456dea59dc1cede5de591144",
@@ -157324,7 +157328,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field6.d96cd388049d128e581f2bce",
@@ -157350,7 +157354,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field7.b3fa5fbc729d42fc19b148ab",
@@ -157376,7 +157380,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field8.4ef72d402967088afa3d810f",
@@ -157402,7 +157406,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.field9.6b12503b501caf2bdeb38c1f",
@@ -157428,7 +157432,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row12.ge.029071a562b12f724e599e97",
@@ -164674,7 +164678,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field10.fcb2739f0593967cf48c6fde",
@@ -164700,7 +164704,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field11.a088ec23fa6a88fb15264be6",
@@ -164726,7 +164730,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field12.a6df34731991042755b4e43e",
@@ -164752,7 +164756,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field13.0a4544d94bd775717321a275",
@@ -164778,7 +164782,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field2.38221cf4769a4f8342fd46c5",
@@ -164804,7 +164808,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field3.f1d8a235cf043c0a6c47a58d",
@@ -164830,7 +164834,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field4.11970a75224a6d858b820e42",
@@ -164856,7 +164860,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field5.456dea59dc1cede5de591144",
@@ -164882,7 +164886,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field6.d96cd388049d128e581f2bce",
@@ -164908,7 +164912,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field7.b3fa5fbc729d42fc19b148ab",
@@ -164934,7 +164938,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field8.4ef72d402967088afa3d810f",
@@ -164960,7 +164964,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.field9.6b12503b501caf2bdeb38c1f",
@@ -164986,7 +164990,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row13.ge.2756b3a0667390ae48b0bd4f",
@@ -172498,7 +172502,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field10.fcb2739f0593967cf48c6fde",
@@ -172524,7 +172528,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field11.a088ec23fa6a88fb15264be6",
@@ -172550,7 +172554,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field12.a6df34731991042755b4e43e",
@@ -172576,7 +172580,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field13.0a4544d94bd775717321a275",
@@ -172602,7 +172606,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field14.c3324c3f80bd21e6b61dcf7a",
@@ -172628,7 +172632,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field2.38221cf4769a4f8342fd46c5",
@@ -172654,7 +172658,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field3.f1d8a235cf043c0a6c47a58d",
@@ -172680,7 +172684,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field4.11970a75224a6d858b820e42",
@@ -172706,7 +172710,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field5.456dea59dc1cede5de591144",
@@ -172732,7 +172736,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field6.d96cd388049d128e581f2bce",
@@ -172758,7 +172762,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field7.b3fa5fbc729d42fc19b148ab",
@@ -172784,7 +172788,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field8.4ef72d402967088afa3d810f",
@@ -172810,7 +172814,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.field9.6b12503b501caf2bdeb38c1f",
@@ -172836,7 +172840,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row14.ge.0062ae9dcc8e9b3558eb8c07",
@@ -180614,7 +180618,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field10.fcb2739f0593967cf48c6fde",
@@ -180640,7 +180644,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field11.a088ec23fa6a88fb15264be6",
@@ -180666,7 +180670,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field12.a6df34731991042755b4e43e",
@@ -180692,7 +180696,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field13.0a4544d94bd775717321a275",
@@ -180718,7 +180722,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field14.c3324c3f80bd21e6b61dcf7a",
@@ -180744,7 +180748,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field15.cd2ae27b4f78e1fbaa95f81f",
@@ -180770,7 +180774,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field2.38221cf4769a4f8342fd46c5",
@@ -180796,7 +180800,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field3.f1d8a235cf043c0a6c47a58d",
@@ -180822,7 +180826,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field4.11970a75224a6d858b820e42",
@@ -180848,7 +180852,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field5.456dea59dc1cede5de591144",
@@ -180874,7 +180878,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field6.d96cd388049d128e581f2bce",
@@ -180900,7 +180904,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field7.b3fa5fbc729d42fc19b148ab",
@@ -180926,7 +180930,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field8.4ef72d402967088afa3d810f",
@@ -180952,7 +180956,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.field9.6b12503b501caf2bdeb38c1f",
@@ -180978,7 +180982,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row15.ge.3a1c3feca3760195f344c358",
@@ -189022,7 +189026,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field10.fcb2739f0593967cf48c6fde",
@@ -189048,7 +189052,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field11.a088ec23fa6a88fb15264be6",
@@ -189074,7 +189078,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field12.a6df34731991042755b4e43e",
@@ -189100,7 +189104,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field13.0a4544d94bd775717321a275",
@@ -189126,7 +189130,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field14.c3324c3f80bd21e6b61dcf7a",
@@ -189152,7 +189156,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field15.cd2ae27b4f78e1fbaa95f81f",
@@ -189178,7 +189182,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field16.4e9f0746a49158e162c4f10b",
@@ -189204,7 +189208,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field2.38221cf4769a4f8342fd46c5",
@@ -189230,7 +189234,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field3.f1d8a235cf043c0a6c47a58d",
@@ -189256,7 +189260,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field4.11970a75224a6d858b820e42",
@@ -189282,7 +189286,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field5.456dea59dc1cede5de591144",
@@ -189308,7 +189312,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field6.d96cd388049d128e581f2bce",
@@ -189334,7 +189338,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field7.b3fa5fbc729d42fc19b148ab",
@@ -189360,7 +189364,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field8.4ef72d402967088afa3d810f",
@@ -189386,7 +189390,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.field9.6b12503b501caf2bdeb38c1f",
@@ -189412,7 +189416,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row16.ge.442100cbd760a005fa9c7e0e",
@@ -197722,7 +197726,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field10.fcb2739f0593967cf48c6fde",
@@ -197748,7 +197752,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field11.a088ec23fa6a88fb15264be6",
@@ -197774,7 +197778,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field12.a6df34731991042755b4e43e",
@@ -197800,7 +197804,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field13.0a4544d94bd775717321a275",
@@ -197826,7 +197830,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field14.c3324c3f80bd21e6b61dcf7a",
@@ -197852,7 +197856,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field15.cd2ae27b4f78e1fbaa95f81f",
@@ -197878,7 +197882,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field16.4e9f0746a49158e162c4f10b",
@@ -197904,7 +197908,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field17.16cc272f077e77bba1a09789",
@@ -197930,7 +197934,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field2.38221cf4769a4f8342fd46c5",
@@ -197956,7 +197960,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field3.f1d8a235cf043c0a6c47a58d",
@@ -197982,7 +197986,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field4.11970a75224a6d858b820e42",
@@ -198008,7 +198012,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field5.456dea59dc1cede5de591144",
@@ -198034,7 +198038,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field6.d96cd388049d128e581f2bce",
@@ -198060,7 +198064,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field7.b3fa5fbc729d42fc19b148ab",
@@ -198086,7 +198090,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field8.4ef72d402967088afa3d810f",
@@ -198112,7 +198116,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.field9.6b12503b501caf2bdeb38c1f",
@@ -198138,7 +198142,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row17.ge.079079b5d6a9d18e639e1342",
@@ -206714,7 +206718,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field10.fcb2739f0593967cf48c6fde",
@@ -206740,7 +206744,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field11.a088ec23fa6a88fb15264be6",
@@ -206766,7 +206770,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field12.a6df34731991042755b4e43e",
@@ -206792,7 +206796,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field13.0a4544d94bd775717321a275",
@@ -206818,7 +206822,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field14.c3324c3f80bd21e6b61dcf7a",
@@ -206844,7 +206848,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field15.cd2ae27b4f78e1fbaa95f81f",
@@ -206870,7 +206874,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field16.4e9f0746a49158e162c4f10b",
@@ -206896,7 +206900,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field17.16cc272f077e77bba1a09789",
@@ -206922,7 +206926,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field18.3cc3f2a8cf5fdb77d9a2996d",
@@ -206948,7 +206952,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field2.38221cf4769a4f8342fd46c5",
@@ -206974,7 +206978,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field3.f1d8a235cf043c0a6c47a58d",
@@ -207000,7 +207004,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field4.11970a75224a6d858b820e42",
@@ -207026,7 +207030,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field5.456dea59dc1cede5de591144",
@@ -207052,7 +207056,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field6.d96cd388049d128e581f2bce",
@@ -207078,7 +207082,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field7.b3fa5fbc729d42fc19b148ab",
@@ -207104,7 +207108,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field8.4ef72d402967088afa3d810f",
@@ -207130,7 +207134,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.field9.6b12503b501caf2bdeb38c1f",
@@ -207156,7 +207160,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row18.ge.0622377aebfbaf6bf1df833c",
@@ -215998,7 +216002,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field10.fcb2739f0593967cf48c6fde",
@@ -216024,7 +216028,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field11.a088ec23fa6a88fb15264be6",
@@ -216050,7 +216054,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field12.a6df34731991042755b4e43e",
@@ -216076,7 +216080,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field13.0a4544d94bd775717321a275",
@@ -216102,7 +216106,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field14.c3324c3f80bd21e6b61dcf7a",
@@ -216128,7 +216132,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field15.cd2ae27b4f78e1fbaa95f81f",
@@ -216154,7 +216158,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field16.4e9f0746a49158e162c4f10b",
@@ -216180,7 +216184,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field17.16cc272f077e77bba1a09789",
@@ -216206,7 +216210,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field18.3cc3f2a8cf5fdb77d9a2996d",
@@ -216232,7 +216236,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field19.251e5962a7f4720ef48d50ab",
@@ -216258,7 +216262,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field2.38221cf4769a4f8342fd46c5",
@@ -216284,7 +216288,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field3.f1d8a235cf043c0a6c47a58d",
@@ -216310,7 +216314,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field4.11970a75224a6d858b820e42",
@@ -216336,7 +216340,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field5.456dea59dc1cede5de591144",
@@ -216362,7 +216366,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field6.d96cd388049d128e581f2bce",
@@ -216388,7 +216392,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field7.b3fa5fbc729d42fc19b148ab",
@@ -216414,7 +216418,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field8.4ef72d402967088afa3d810f",
@@ -216440,7 +216444,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.field9.6b12503b501caf2bdeb38c1f",
@@ -216466,7 +216470,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row19.ge.0f409202e47483f03ec450cd",
@@ -224314,7 +224318,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row2.field2.38221cf4769a4f8342fd46c5",
@@ -224340,7 +224344,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row2.ge.155e0122a5cce6befd60e8e3",
@@ -230229,7 +230233,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field10.fcb2739f0593967cf48c6fde",
@@ -230255,7 +230259,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field11.a088ec23fa6a88fb15264be6",
@@ -230281,7 +230285,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field12.a6df34731991042755b4e43e",
@@ -230307,7 +230311,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field13.0a4544d94bd775717321a275",
@@ -230333,7 +230337,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field14.c3324c3f80bd21e6b61dcf7a",
@@ -230359,7 +230363,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field15.cd2ae27b4f78e1fbaa95f81f",
@@ -230385,7 +230389,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field16.4e9f0746a49158e162c4f10b",
@@ -230411,7 +230415,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field17.16cc272f077e77bba1a09789",
@@ -230437,7 +230441,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field18.3cc3f2a8cf5fdb77d9a2996d",
@@ -230463,7 +230467,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field19.251e5962a7f4720ef48d50ab",
@@ -230489,7 +230493,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field2.38221cf4769a4f8342fd46c5",
@@ -230515,7 +230519,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field20.961e543e6126efb443a91748",
@@ -230541,7 +230545,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!19>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field3.f1d8a235cf043c0a6c47a58d",
@@ -230567,7 +230571,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field4.11970a75224a6d858b820e42",
@@ -230593,7 +230597,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field5.456dea59dc1cede5de591144",
@@ -230619,7 +230623,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field6.d96cd388049d128e581f2bce",
@@ -230645,7 +230649,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field7.b3fa5fbc729d42fc19b148ab",
@@ -230671,7 +230675,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field8.4ef72d402967088afa3d810f",
@@ -230697,7 +230701,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.field9.6b12503b501caf2bdeb38c1f",
@@ -230723,7 +230727,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row20.ge.08900b672b2630e961474e4d",
@@ -240097,7 +240101,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field10.fcb2739f0593967cf48c6fde",
@@ -240123,7 +240127,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field11.a088ec23fa6a88fb15264be6",
@@ -240149,7 +240153,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field12.a6df34731991042755b4e43e",
@@ -240175,7 +240179,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field13.0a4544d94bd775717321a275",
@@ -240201,7 +240205,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field14.c3324c3f80bd21e6b61dcf7a",
@@ -240227,7 +240231,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field15.cd2ae27b4f78e1fbaa95f81f",
@@ -240253,7 +240257,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field16.4e9f0746a49158e162c4f10b",
@@ -240279,7 +240283,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field17.16cc272f077e77bba1a09789",
@@ -240305,7 +240309,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field18.3cc3f2a8cf5fdb77d9a2996d",
@@ -240331,7 +240335,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field19.251e5962a7f4720ef48d50ab",
@@ -240357,7 +240361,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field2.38221cf4769a4f8342fd46c5",
@@ -240383,7 +240387,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field20.961e543e6126efb443a91748",
@@ -240409,7 +240413,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!19>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field21.5b752976ddb7cb661a935837",
@@ -240435,7 +240439,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!20>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field3.f1d8a235cf043c0a6c47a58d",
@@ -240461,7 +240465,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field4.11970a75224a6d858b820e42",
@@ -240487,7 +240491,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field5.456dea59dc1cede5de591144",
@@ -240513,7 +240517,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field6.d96cd388049d128e581f2bce",
@@ -240539,7 +240543,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field7.b3fa5fbc729d42fc19b148ab",
@@ -240565,7 +240569,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field8.4ef72d402967088afa3d810f",
@@ -240591,7 +240595,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.field9.6b12503b501caf2bdeb38c1f",
@@ -240617,7 +240621,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row21.ge.272888822ef87a097de13253",
@@ -250257,7 +250261,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field10.fcb2739f0593967cf48c6fde",
@@ -250283,7 +250287,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field11.a088ec23fa6a88fb15264be6",
@@ -250309,7 +250313,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field12.a6df34731991042755b4e43e",
@@ -250335,7 +250339,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field13.0a4544d94bd775717321a275",
@@ -250361,7 +250365,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field14.c3324c3f80bd21e6b61dcf7a",
@@ -250387,7 +250391,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field15.cd2ae27b4f78e1fbaa95f81f",
@@ -250413,7 +250417,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field16.4e9f0746a49158e162c4f10b",
@@ -250439,7 +250443,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field17.16cc272f077e77bba1a09789",
@@ -250465,7 +250469,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field18.3cc3f2a8cf5fdb77d9a2996d",
@@ -250491,7 +250495,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field19.251e5962a7f4720ef48d50ab",
@@ -250517,7 +250521,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field2.38221cf4769a4f8342fd46c5",
@@ -250543,7 +250547,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field20.961e543e6126efb443a91748",
@@ -250569,7 +250573,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!19>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field21.5b752976ddb7cb661a935837",
@@ -250595,7 +250599,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!20>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field22.dba5acfb60a3bfac806dc263",
@@ -250621,7 +250625,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!21>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field3.f1d8a235cf043c0a6c47a58d",
@@ -250647,7 +250651,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field4.11970a75224a6d858b820e42",
@@ -250673,7 +250677,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field5.456dea59dc1cede5de591144",
@@ -250699,7 +250703,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field6.d96cd388049d128e581f2bce",
@@ -250725,7 +250729,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field7.b3fa5fbc729d42fc19b148ab",
@@ -250751,7 +250755,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field8.4ef72d402967088afa3d810f",
@@ -250777,7 +250781,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.field9.6b12503b501caf2bdeb38c1f",
@@ -250803,7 +250807,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row22.ge.35cd5522b46d0d9c4247aaff",
@@ -259309,7 +259313,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row3.field2.38221cf4769a4f8342fd46c5",
@@ -259335,7 +259339,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row3.field3.f1d8a235cf043c0a6c47a58d",
@@ -259361,7 +259365,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row3.ge.02e31f822385ce1db4958e68",
@@ -264213,7 +264217,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row4.field2.38221cf4769a4f8342fd46c5",
@@ -264239,7 +264243,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row4.field3.f1d8a235cf043c0a6c47a58d",
@@ -264265,7 +264269,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row4.field4.11970a75224a6d858b820e42",
@@ -264291,7 +264295,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row4.ge.321b4fbcfb7703c5d794e11c",
@@ -269409,7 +269413,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row5.field2.38221cf4769a4f8342fd46c5",
@@ -269435,7 +269439,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row5.field3.f1d8a235cf043c0a6c47a58d",
@@ -269461,7 +269465,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row5.field4.11970a75224a6d858b820e42",
@@ -269487,7 +269491,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row5.field5.456dea59dc1cede5de591144",
@@ -269513,7 +269517,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row5.ge.12e7b23049bd7dc84fcb63ae",
@@ -274897,7 +274901,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row6.field2.38221cf4769a4f8342fd46c5",
@@ -274923,7 +274927,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row6.field3.f1d8a235cf043c0a6c47a58d",
@@ -274949,7 +274953,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row6.field4.11970a75224a6d858b820e42",
@@ -274975,7 +274979,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row6.field5.456dea59dc1cede5de591144",
@@ -275001,7 +275005,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row6.field6.d96cd388049d128e581f2bce",
@@ -275027,7 +275031,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row6.ge.011b02e15bbed4bc4d0eceba",
@@ -280677,7 +280681,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row7.field2.38221cf4769a4f8342fd46c5",
@@ -280703,7 +280707,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row7.field3.f1d8a235cf043c0a6c47a58d",
@@ -280729,7 +280733,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row7.field4.11970a75224a6d858b820e42",
@@ -280755,7 +280759,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row7.field5.456dea59dc1cede5de591144",
@@ -280781,7 +280785,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row7.field6.d96cd388049d128e581f2bce",
@@ -280807,7 +280811,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row7.field7.b3fa5fbc729d42fc19b148ab",
@@ -280833,7 +280837,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row7.ge.1b43bbd7b85a72d3ce97791e",
@@ -286749,7 +286753,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row8.field2.38221cf4769a4f8342fd46c5",
@@ -286775,7 +286779,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row8.field3.f1d8a235cf043c0a6c47a58d",
@@ -286801,7 +286805,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row8.field4.11970a75224a6d858b820e42",
@@ -286827,7 +286831,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row8.field5.456dea59dc1cede5de591144",
@@ -286853,7 +286857,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row8.field6.d96cd388049d128e581f2bce",
@@ -286879,7 +286883,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row8.field7.b3fa5fbc729d42fc19b148ab",
@@ -286905,7 +286909,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row8.field8.4ef72d402967088afa3d810f",
@@ -286931,7 +286935,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row8.ge.347147fe873fce76beaf737c",
@@ -293113,7 +293117,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row9.field2.38221cf4769a4f8342fd46c5",
@@ -293139,7 +293143,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row9.field3.f1d8a235cf043c0a6c47a58d",
@@ -293165,7 +293169,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row9.field4.11970a75224a6d858b820e42",
@@ -293191,7 +293195,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row9.field5.456dea59dc1cede5de591144",
@@ -293217,7 +293221,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row9.field6.d96cd388049d128e581f2bce",
@@ -293243,7 +293247,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row9.field7.b3fa5fbc729d42fc19b148ab",
@@ -293269,7 +293273,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row9.field8.4ef72d402967088afa3d810f",
@@ -293295,7 +293299,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row9.field9.6b12503b501caf2bdeb38c1f",
@@ -293321,7 +293325,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row9.ge.0240a8df0ad4b4f139579d5f",
