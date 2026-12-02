@@ -91,9 +91,18 @@ internal sealed partial class StructuralSqlOperand
         else if (binding.OperationId == "comparison.quantified" && owner == nameof(Sql) &&
             call.Arguments is [var queryArgument] && Read(queryArgument.Value, queryArgument.Parameter!.Type) is Query<object> source)
             result = method.Name == nameof(Sql.Any) ? Sql.Any(source) : Sql.All(source);
-        else if (owner == nameof(Sql) && binding.OperationId is "atom.a05.exists" or "atom.a05.unique" &&
+        else if (owner == nameof(Sql) && binding.OperationId is "atom.a05.exists" or "atom.a05.notExists" or "atom.a05.unique" &&
             call.Arguments is [var sourceArgument] && Read(sourceArgument.Value, sourceArgument.Parameter!.Type) is Query<object> predicateQuery)
-            result = method.Name == nameof(Sql.Exists) ? Sql.Exists(predicateQuery) : Sql.Unique(predicateQuery);
+        {
+            result = method.Name switch
+            {
+                nameof(Sql.Exists) => Sql.Exists(predicateQuery),
+                nameof(Sql.NotExists) => Sql.NotExists(predicateQuery),
+                nameof(Sql.Unique) => Sql.Unique(predicateQuery),
+                _ => throw ComparisonFailure(call)
+            };
+            IncludesStructuralQuery = true;
+        }
         else if (binding.ResultRuleId == "comparison.closed" || AreClosedFields() || windowHandles is not null && binding.ResultRuleId == "comparison.parameter" ||
             windowInput is not null && binding.ResultRuleId == "comparison.mixed")
         {

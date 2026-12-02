@@ -37,7 +37,8 @@ internal static class StructuralQueryCompiler
         {
             var nested = InputBinding(call, matcher);
             var rule = nested?.ResultRuleId;
-            if (nested?.OperationId == "row.quantified" && call.Descendants().OfType<ILocalReferenceOperation>()
+            if (nested?.OperationId is "row.quantified" or "atom.a05.exists" or "atom.a05.notExists" &&
+                call.Descendants().OfType<ILocalReferenceOperation>()
                 .Any(read => read.Type?.ToDisplayString() == "Korda.Orm.Table"))
                 structuralField = true;
             if (rule is "query.select-model" or "query.table-coercion") structuralField = true;
