@@ -1,0 +1,52 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class WriteSetConsumer
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS write_set_rows(id INTEGER NOT NULL DEFAULT 201 PRIMARY KEY,v INTEGER DEFAULT 7,tag VARCHAR(64) DEFAULT 'base')";
+        command.ExecuteNonQuery();
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, DatabaseFamily family, string declaration,
+        string action, string outcome, string mode, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        bool mysql = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+        string? refusal = mode == "Any" && !mysql ? "ConflictTarget" : mode == "Explicit" && mysql ? "AnyUniqueKeyUpdate" : null;
+        using var command = db.CreateCommand();
+        void Run(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        foreach (var apply in new[] {ordinary, compiled})
+        {
+            Run("DELETE FROM write_set_rows");
+            Run("INSERT INTO write_set_rows VALUES(999,811,'sentinel')");
+            bool existing = action != "Insert";
+            if (existing) Run("INSERT INTO write_set_rows VALUES(201,41,'keep')");
+            if (refusal is null)
+            {
+                int expected = outcome == "Pair" || action == "Conflict" && mysql ? 2 : 1;
+                if (apply(session) != expected) throw new InvalidDataException(declaration + " returned the wrong affected count.");
+            }
+            else
+            {
+                try { apply(session); throw new InvalidDataException(declaration + " accepted an unavailable conflict strategy."); }
+                catch (KordaOrmException e) when (e.Operation == refusal && e.Code == "KORM-DIALECT-004") { }
+            }
+            command.CommandText = "SELECT id,v,tag FROM write_set_rows ORDER BY id";
+            using var rows = command.ExecuteReader();
+            int? value = refusal is not null ? 41 : outcome == "Null" ? null : outcome == "Text" ? (existing ? 41 : 7) : 707;
+            string tag = refusal is null && outcome == "Text" ? "selected" : refusal is null && outcome == "Map" ? "mapped" : existing ? "keep" : "base";
+            Check(201, value, tag);
+            if (outcome == "Pair") Check(202, 708, "base");
+            Check(999, 811, "sentinel");
+            if (rows.Read()) throw new InvalidDataException(declaration + " inserted an unexpected row.");
+            void Check(int key, int? expectedValue, string expectedTag)
+            {
+                if (!rows.Read() || rows.GetInt32(0) != key || (rows.IsDBNull(1) ? (int?)null : rows.GetInt32(1)) != expectedValue || rows.GetString(2) != expectedTag)
+                    throw new InvalidDataException(declaration + " changed an untouched cell or assigned an incorrect value at " + key);
+            }
+        }
+    }
+}

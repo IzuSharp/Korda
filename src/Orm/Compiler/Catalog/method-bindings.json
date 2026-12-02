@@ -17557,7 +17557,7 @@
         }
       ],
       "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
-      "ResultRuleId": "mutation.no-result",
+      "ResultRuleId": "mutation.captured-set",
       "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
       "AvailabilityId": "update.structure"
@@ -354982,7 +354982,7 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.WithClause",
-      "OperationId": "merge.model-merge-get-with",
+      "OperationId": null,
       "ReceiverRole": "None",
       "ParameterRoles": [
         {
@@ -354997,7 +354997,29 @@
       "ResultRuleId": "metadata.cte-mutation",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.MutationModel.GetWith",
-      "AvailabilityId": "merge.model-merge-get-with"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "delete",
+          "OperationId": "delete.model-delete-get-with",
+          "AvailabilityId": "delete.model-delete-get-with"
+        },
+        {
+          "ReceiverKind": "insert",
+          "OperationId": "insert.model-insert-get-with",
+          "AvailabilityId": "insert.model-insert-get-with"
+        },
+        {
+          "ReceiverKind": "merge",
+          "OperationId": "merge.model-merge-get-with",
+          "AvailabilityId": "merge.model-merge-get-with"
+        },
+        {
+          "ReceiverKind": "update",
+          "OperationId": "update.model-update-get-with",
+          "AvailabilityId": "update.model-update-get-with"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
