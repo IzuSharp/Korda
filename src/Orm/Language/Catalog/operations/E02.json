@@ -44,7 +44,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitCount-value-read"
+        "SCALAR-QOM-BitCount-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -89,7 +91,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitGet-bit-read"
+        "SCALAR-QOM-BitGet-bit-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -134,7 +138,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitGet-value-read"
+        "SCALAR-QOM-BitGet-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -179,7 +185,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitSet-bit-read"
+        "SCALAR-QOM-BitSet-bit-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -224,7 +232,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitSet-newValue-read"
+        "SCALAR-QOM-BitSet-newValue-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -269,7 +279,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitSet-value-read"
+        "SCALAR-QOM-BitSet-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -314,7 +326,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Shl-count-read"
+        "SCALAR-QOM-Shl-count-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -359,7 +373,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Shl-value-read"
+        "SCALAR-QOM-Shl-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -404,7 +420,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Shr-count-read"
+        "SCALAR-QOM-Shr-count-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -449,7 +467,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Shr-value-read"
+        "SCALAR-QOM-Shr-value-read",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -502,7 +522,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitCount-value-replace"
+        "SCALAR-QOM-BitCount-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -555,7 +577,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitGet-bit-replace"
+        "SCALAR-QOM-BitGet-bit-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -608,7 +632,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitGet-value-replace"
+        "SCALAR-QOM-BitGet-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -661,7 +687,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitSet-bit-replace"
+        "SCALAR-QOM-BitSet-bit-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -714,7 +742,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitSet-newValue-replace"
+        "SCALAR-QOM-BitSet-newValue-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -767,7 +797,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-BitSet-value-replace"
+        "SCALAR-QOM-BitSet-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -820,7 +852,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Shl-count-replace"
+        "SCALAR-QOM-Shl-count-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -873,7 +907,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Shl-value-replace"
+        "SCALAR-QOM-Shl-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -926,7 +962,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Shr-count-replace"
+        "SCALAR-QOM-Shr-count-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -979,7 +1017,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-QOM-Shr-value-replace"
+        "SCALAR-QOM-Shr-value-replace",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1194,7 +1234,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1288,7 +1330,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1503,7 +1547,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1718,7 +1764,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -1933,7 +1981,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -2027,7 +2077,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -2242,7 +2294,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -2938,7 +2992,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -3153,7 +3209,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -3368,7 +3426,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -3583,7 +3643,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -3798,7 +3860,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E02"
+        "SCALAR-E02",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     }
   ],
@@ -3857,7 +3921,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitAnd.b69f2bf125bd3d0c37b4c9a7",
@@ -3913,7 +3977,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitNand.a2b2eb055a80e8e36a376e4b",
@@ -3969,7 +4033,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitNand.b5b6df37fa3be3b54fe19d3f",
@@ -4025,7 +4089,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitNor.3139fd644af41c0af7e275df",
@@ -4081,7 +4145,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitNor.9b0754c86d1632ed041c8a0f",
@@ -4137,7 +4201,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitNot.7e98a9fcd3c62930077b0a70",
@@ -4179,7 +4243,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitOr.870970cdee34f3028ef19098",
@@ -4235,7 +4299,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitOr.fe569b8bbbcd96e3230b5788",
@@ -4291,7 +4355,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitXNor.5e23b007c89de11a4df7c558",
@@ -4347,7 +4411,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitXNor.8554023ec633eaad0562cae9",
@@ -4403,7 +4467,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitXor.8fec2d9b9d61e6bdc2081306",
@@ -4459,7 +4523,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.bitXor.f34e12f2b5a95959f409938f",
@@ -4515,7 +4579,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.shl.404af7913f42c5d218413f44",
@@ -4571,7 +4635,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.shl.93fb24016e8eed1ca1b39e68",
@@ -4627,7 +4691,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.shr.a7a047f6ae3fc75ab09496ce",
@@ -4683,7 +4747,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.shr.d1c6b43f8fa0b4aa7ee22e2d",
@@ -4739,7 +4803,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitAnd.6c67d5eba9a4aaa859518507",
@@ -4795,7 +4859,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitAnd.ad3306ef6af957e9c45c9d5b",
@@ -4851,7 +4915,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitAnd.b6c42c0baf56b8e7e68b1af3",
@@ -4907,7 +4971,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitAnd.d1d9002c20f3357636fa075e",
@@ -4963,7 +5027,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitCount.46ec37dbfabbdd3cc7f4ad2b",
@@ -5005,7 +5069,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitCount.d7bec08ef828e46d99ecd6c6",
@@ -5047,7 +5111,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitGet.4773a06b133beb74ef89fa68",
@@ -5103,7 +5167,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitGet.5c4f07d022163e9c7fd6ce41",
@@ -5159,7 +5223,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitNand.2920fc6d4a56eed66fe92ff8",
@@ -5215,7 +5279,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitNand.85e8b1302ce869bbdee1a29f",
@@ -5271,7 +5335,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitNand.9176080444a7edec3104dabb",
@@ -5327,7 +5391,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitNand.ebab9b8496ed4f1b49d87d30",
@@ -5383,7 +5447,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitNor.0ccd561a66ad19cecaad9d5a",
@@ -5439,7 +5503,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitNor.458df3f92c032fde1b39385e",
@@ -5495,7 +5559,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitNor.ab0de45c4d68d3cef379ceec",
@@ -5551,7 +5615,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitNor.c25280b3987ef1ba7ede2b0a",
@@ -5607,7 +5671,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitNot.74ab942b10083920d19b8ed2",
@@ -5649,7 +5713,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitNot.c22672924a46f0bacb72f8b2",
@@ -5691,7 +5755,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitOr.4785e283d8d0beb9032b3309",
@@ -5747,7 +5811,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitOr.63535418dd97c5de4af0a01e",
@@ -5803,7 +5867,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitOr.b1ec83e9437d5223ff3dcc47",
@@ -5859,7 +5923,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitOr.c42bbb124b10a984a21866a1",
@@ -5915,7 +5979,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitSet.4764d549cc5035d60cdbab4f",
@@ -5985,7 +6049,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitSet.5676348c188c85d208729d4d",
@@ -6055,7 +6119,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitSet.57e548f6525de2ae0a0b39b7",
@@ -6125,7 +6189,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitSet.5ace7852f76ca1a238e023a2",
@@ -6195,7 +6259,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitSet.c2c666387f801252a33f7351",
@@ -6251,7 +6315,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitSet.f366aad13483f9cfad41d251",
@@ -6307,7 +6371,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitXNor.009735bfe268b36cbb46e871",
@@ -6363,7 +6427,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitXNor.43f2a6ed0d1dee2704047ccf",
@@ -6419,7 +6483,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitXNor.8842f01885f1b6a4da09670b",
@@ -6475,7 +6539,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitXNor.db4ebb0c1ac2458b71c3dec0",
@@ -6531,7 +6595,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitXor.268d370bd7a3cf6151ae0671",
@@ -6587,7 +6651,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitXor.94cd2a5487bb3c26cd075365",
@@ -6643,7 +6707,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitXor.cf62646bf7aa820893490ee0",
@@ -6699,7 +6763,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.bitXor.d6c3ff4b9e0c04489b6d2f77",
@@ -6755,7 +6819,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.shl.412dc5a652e4e2beffb8e583",
@@ -6811,7 +6875,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.shl.4340fe72f03628566f2783ab",
@@ -6867,7 +6931,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.shl.84e0eb7a40d5748d06fb01ab",
@@ -6923,7 +6987,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.shl.d470d503a5ce57ed7b19e24d",
@@ -6979,7 +7043,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.shr.3e0282888fb0d47469604db9",
@@ -7035,7 +7099,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.shr.548c7b47989712845dbd33d4",
@@ -7091,7 +7155,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.shr.62d5dd489f0c6526005c264e",
@@ -7147,7 +7211,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.shr.6cc2500e6c50d48024a33476",
@@ -7203,7 +7267,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.BitCount.$value.472c51f18a2207cba37c09d4",
@@ -7236,7 +7300,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitCount value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7263,7 +7327,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitCount value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7290,7 +7354,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitGet bit accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7324,7 +7388,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitGet bit replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7358,7 +7422,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitGet value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7385,7 +7449,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitGet value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7419,7 +7483,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitSet bit replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7446,7 +7510,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitSet bit accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7473,7 +7537,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitSet newValue accessor, QOM ordinal 3. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7507,7 +7571,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitSet newValue replacement, QOM ordinal 3. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7541,7 +7605,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitSet value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7568,7 +7632,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named BitSet value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7595,7 +7659,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Shl count accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7629,7 +7693,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Shl count replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7663,7 +7727,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Shl value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7690,7 +7754,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Shl value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7724,7 +7788,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Shr count replacement, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7751,7 +7815,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Shr count accessor, QOM ordinal 2. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7785,7 +7849,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Shr value replacement, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     },
     {
@@ -7812,7 +7876,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Named Shr value accessor, QOM ordinal 1. Per-operation C# model surface; strict frontend evidence remains pending."
     }
   ],

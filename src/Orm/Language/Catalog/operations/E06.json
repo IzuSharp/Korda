@@ -289,7 +289,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E06"
+        "SCALAR-E06",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -572,7 +574,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.binToUuid.3ad9f822bf933f7e09341390",
@@ -614,7 +616,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Guid>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentCatalog.88f1f8d3bfcae9d1be61026d",
