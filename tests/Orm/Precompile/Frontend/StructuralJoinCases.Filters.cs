@@ -3,6 +3,8 @@ using Korda.Orm;
 internal static partial class StructuralJoinCases
 {
     private static Fixture[] FilterCases() => [
+        Case((left, right) => SelectFilters.Where(Sql.Select(left.Column("id", SqlTypes.Int32)).From(left),
+            Sql.Fragment(SqliteProfile.Create(), "{0} > 0 AND {1}", SqlTemplatePart.From(Sql.Name("id")), SqlTemplatePart.From(Sql.Keyword("TRUE"))))),
         Case((left, right) => QueryOperations.Distinct(Sql.Select(left.Column("id", SqlTypes.Int32)).From(left))),
         Case((left, right) => QueryOperations.DistinctOn(Sql.Select(left.Column("id", SqlTypes.Int32)).From(left), new IField[] { left.Column("id", SqlTypes.Int32) }).OrderBy(left.Column("id", SqlTypes.Int32).Asc())),
         Case((left, right) => QueryOperations.Having(QueryOperations.GroupBy(Sql.Select(left.Column("id", SqlTypes.Int32)).From(left), new IField[] { left.Column("id", SqlTypes.Int32) }), Sql.True())),

@@ -23,6 +23,7 @@ internal static partial class StructuralJoinCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         Refusals(basis, profiles);
+        VerifySchemaFields(basis, profiles);
         VerifyCases(basis, profiles, Cases(), "relation.closed-join");
     }
 

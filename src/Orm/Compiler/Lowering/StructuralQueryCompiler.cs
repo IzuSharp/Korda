@@ -19,6 +19,9 @@ internal static class StructuralQueryCompiler
         {
             var nested = matcher.Match(call.TargetMethod).Binding;
             var rule = nested?.ResultRuleId;
+            if (rule is "metadata.scope-field" or "metadata.star-projection" &&
+                !InsideMetadataLiteral(call, matcher))
+                structuralField = true;
 
             if (rule == "operator.closed") operatorModel = true;
             if (rule == "routine.closed") routine = true;
@@ -44,7 +47,7 @@ internal static class StructuralQueryCompiler
              matcher.Match(window.TargetMethod).Binding?.OperationId == "atom.a02.literal" &&
              window.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.closed")))
             return true;
-        if (binding.ResultRuleId is "cte.row-body" or "cte.query-model" or "relation.closed-join" or "query.closed-filter" or "query.closed-lock" or "relation.closed-source") return true;
+        if (binding.ResultRuleId is "metadata.star-projection" or "cte.row-body" or "cte.query-model" or "relation.closed-join" or "query.closed-filter" or "query.closed-lock" or "relation.closed-source") return true;
         if (binding.OperationId is "query.order" or "select.from" && source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
             is IInvocationOperation before && matcher.Match(before.TargetMethod).Binding is { } prior && IsStructural(before, prior, matcher, out _))
             return true;
@@ -55,6 +58,14 @@ internal static class StructuralQueryCompiler
                 IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId is "relation.closed-join" or "relation.closed-source" or "document.table",
                 _ => false
             });
+    }
+
+    private static bool InsideMetadataLiteral(IOperation operation, KnownMethodMatcher matcher)
+    {
+        for (var parent = operation.Parent; parent is not null; parent = parent.Parent)
+            if (parent is IInvocationOperation call && matcher.Match(call.TargetMethod).Binding?.OperationId == "atom.a02.literal")
+                return true;
+        return false;
     }
 
     private static bool IsCapturedScalar(IOperation operation, KnownMethodMatcher matcher)

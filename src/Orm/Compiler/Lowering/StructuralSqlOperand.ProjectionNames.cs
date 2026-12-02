@@ -8,7 +8,7 @@ internal sealed partial class StructuralSqlOperand
 {
     // A view applies its callback to the projected fields when AS is supplied. Only build
     // functions from the projection argument, the ordinal and closed naming expressions.
-    private object ReadProjectionName(IDelegateCreationOperation creation)
+    internal object ReadProjectionName(IDelegateCreationOperation creation)
     {
         if (creation.Target is not IAnonymousFunctionOperation lambda || lambda.Symbol.IsAsync ||
             lambda.Syntax is not LambdaExpressionSyntax { Body: ExpressionSyntax } ||

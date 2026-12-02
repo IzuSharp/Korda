@@ -37,6 +37,7 @@ internal static partial class ArrayQueryCases
             Case(() => Sql.Select(Sql.DecodeReference(RuntimeElement, 2, RuntimeText))),
             Case(() => Sql.Select(Sql.One().Decode(1, RuntimeElement))),
             Case(() => Sql.Select(Sql.One().DecodeReference(1, RuntimeText))),
+            Case(() => Sql.Select(Sql.Field(Sql.One(), new int[] { 4, RuntimeElement, 1 }))),
             Case(() => Sql.Select(Sql.Decode(RuntimeElement, 1, 30, new object?[] { 2, 40, 50 }))),
             Case(() => Sql.Select(Sql.DecodeReference(RuntimeElement, 1, RuntimeText, new object?[] { 2, "yes" }))),
             Case(() => Sql.Select(Sql.One().Decode(2, 30, new object?[] { 1, RuntimeElement, 50 }))),

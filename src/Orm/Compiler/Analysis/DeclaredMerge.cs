@@ -85,7 +85,7 @@ internal static partial class NameInspectionLiteral
         }
         if (value is not IInvocationOperation test || matcher.Match(test.TargetMethod).Binding is not { } recipe)
             throw new UnprovenOperand();
-        if (recipe.ResultRuleId is "ddl.constraint-model" or "merge.action-model" or "insert.closed-model" or "mutation.write-model")
+        if (recipe.OperationId == "metadata.check.condition" || recipe.ResultRuleId is "ddl.constraint-model" or "merge.action-model" or "insert.closed-model" or "mutation.write-model")
             return Declaration(test, matcher, bindings) as Condition ?? throw new UnprovenOperand();
         var children = test.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
         var result = recipe.OperationId switch

@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -138,12 +139,16 @@ internal static partial class NameInspectionLiteral
                 }
             }
         }
+        else if (method.ContainingType.Name == nameof(DmlOperations) && method.Name == nameof(DmlOperations.Identity))
+            result = StructuralFieldDispatch.Visit(ClosedField(args[1], matcher, bindings),
+                new DeclareTableIdentity(Known<Table>(args[0])), operand);
         else if (method.Name == nameof(SchemaMetadata.Describe))
         {
             var row = Known<SqlTableRow<DynamicRecord>>(args[0]);
             var constraints = IsNull(args[1]) ? [] : Elements(args[1], "Korda.Orm.SqlConstraint").Select(Known<SqlConstraint>).ToArray();
-            if (!IsNull(args[2])) throw new UnprovenOperand();
-            result = row.Describe(constraints, identity: OptionalField(args[3]), recordVersion: OptionalField(args[4]),
+            var indexes = IsNull(args[2]) ? [] : Elements(args[2], "Korda.Orm.DdlBuilder<Korda.Orm.Ddl.Create, Korda.Orm.Ddl.Index>")
+                .Select(Known<DdlBuilder<Ddl.Create, Ddl.Index>>).ToArray();
+            result = row.Describe(constraints, indexes, identity: OptionalField(args[3]), recordVersion: OptionalField(args[4]),
                 recordTimestamp: OptionalField(args[5]), options: IsNull(args[6]) ? null : Known<SqlTableOptions>(args[6]), comment: Text(args[7]));
         }
         else if (method.Name == nameof(SchemaMetadata.GetTable) && method.ContainingType.Name == nameof(SchemaMetadata))
@@ -162,10 +167,15 @@ internal static partial class NameInspectionLiteral
                 (SqlTableMetadata t, "get_RecordTimestamp") => t.RecordTimestamp,
                 (SqlTableMetadata t, "get_RecordType") => t.RecordType,
                 (SqlTableMetadata t, "get_RecordVersion") => t.RecordVersion,
+                (SqlTableMetadata t, nameof(SqlTableMetadata.GetChecks)) => t.GetChecks(),
+                (SqlTableMetadata t, nameof(SqlTableMetadata.GetIndexes)) => t.GetIndexes(),
+                (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.Condition)) => key.Condition(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetTableType)) => t.GetTableType(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetPrimaryKey)) => t.GetPrimaryKey(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetUniqueKeys)) => t.GetUniqueKeys(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetKeys)) => t.GetKeys(),
+                (ITableIdentity identity, "get_Table") => identity.Table,
+                (ITableIdentity identity, "get_Field") => identity.Field,
                 (SqlIdentity identity, "get_Field") => identity.Field,
                 (SqlIdentity identity, "get_Table") => identity.Table,
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetReferences)) => t.GetReferences(),
