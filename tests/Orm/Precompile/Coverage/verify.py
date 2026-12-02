@@ -68,6 +68,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/sort_key_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/with_mutation_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/grouping_sources.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/locator_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/with_query_sources.py", row_fields, "Sqlite"], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/series_declarations.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/routine_control_sources.py", row_fields], check=True)

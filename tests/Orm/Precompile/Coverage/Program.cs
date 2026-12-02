@@ -167,6 +167,11 @@ if (args is [_, _, "seek-declarations", var seekDeclarations])
     DegreeSourceCases.Verify(seekDeclarations, "seek-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "locator-sources", var locatorSources])
+{
+    DegreeSourceCases.Verify(locatorSources, "locator-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "filtered-table-sources", var tableFilters])
 {
     DegreeSourceCases.Verify(tableFilters, "filtered-table-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -434,6 +439,7 @@ DegreeSourceCases.Verify(args[3], "value-relation-sources.json", compilation.Rem
 DegreeSourceCases.Verify(args[3], "table-alias-hint-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "sample-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "filtered-table-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "locator-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "insert-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "merge-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "merge-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
