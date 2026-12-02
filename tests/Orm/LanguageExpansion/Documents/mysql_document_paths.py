@@ -85,6 +85,29 @@ def verify(client, family, directory, env=None):
             else:
                 assert actual == expected, (label, document, expected, actual)
 
+    for mode in ("lax", "strict"):
+        for doc, value, query in [
+            ('{"n":1,"n":3}', '3', '3'), ('{"n":null}', 'NULL', 'null'),
+            ('{"n":[4]}', 'NULL', '[4]'), ('{}', 'NULL', 'NULL'),
+            ('[{"n":1},{"n":2}]', 'NULL', '[1,2]' if mode == "lax" else 'NULL'),
+            (None, 'NULL', 'NULL')
+        ]:
+            for role, expected in (("value", value), ("query", query)):
+                got = execute(f"member-json-{role}-{mode}", doc, raw=True)
+                assert got.returncode == 0, (mode, role, doc, got.stderr)
+                raw = got.stdout.rstrip("\n")
+                if expected == "NULL": assert raw == "NULL", (mode, role, doc, raw)
+                else: assert json.loads(raw) == json.loads(expected), (mode, role, doc, raw)
+                hard = execute(f"member-json-{role}-error-{mode}", doc, raw=True)
+                empty = doc == '{}' and mode == 'lax'
+                invalid = (doc == '{}' and mode == 'strict' or doc == '[{"n":1},{"n":2}]' or
+                           role == "value" and doc == '{"n":[4]}')
+                if empty or invalid:
+                    code = ("3665" if empty else "3666") if mysql else ("4176" if empty else "4178")
+                    assert hard.returncode and code in hard.stderr, (mode, role, doc, hard.stderr)
+                else:
+                    assert hard.returncode == 0 and hard.stdout == got.stdout, (mode, role, doc, hard)
+
     for case in ("query", "conditional", "wrapped", "serialized", "serialized-wrapped"):
         for document in (None, {}, {"n": None}, {"n": True}, {"n": "é"}, {"n": [1, 2]}, {"n": {"nested": 5}}):
             result = execute(case, document)

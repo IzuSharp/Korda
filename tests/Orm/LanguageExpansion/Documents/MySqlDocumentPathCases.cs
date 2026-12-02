@@ -85,9 +85,12 @@ internal static class MySqlDocumentPathCases
                     ? new[] { "json-value", "json-query", "returning", "null-on-empty", "null-on-error", "error-on-empty", "error-on-error" }
                     : new[] { route.StartsWith("json-value.", StringComparison.Ordinal) ? "json-value" : "json-query", "returning", "default-on-empty", "default-on-error" };
                 foreach (string role in roles)
-                    foreach (string variant in new[] { route, route.Replace(".root-subscripts.", ".strict-root-subscripts.", StringComparison.Ordinal) })
+                    foreach (string shape in new[] { "root-subscripts", "strict-root-subscripts", "root-ascii-member", "strict-root-ascii-member" })
+                    {
+                        string variant = route.Replace(".root-subscripts.", "." + shape + ".", StringComparison.Ordinal);
                         if (caps.Require("document." + role, variant).State != SqlCapabilityState.Emulated)
-                            throw new InvalidOperationException("Missing SQL/JSON range capability " + variant);
+                            throw new InvalidOperationException("Missing SQL/JSON path capability " + variant);
+                    }
             }
             foreach (var (label, target) in new[] {
                 ("first", "$[0 to 2]"), ("tail", "$[1 to last]"), ("last-two", "$[last-1 to last]"),
@@ -122,6 +125,12 @@ internal static class MySqlDocumentPathCases
                     .DefaultOnEmpty(missing).DefaultOnError(invalid));
                 Emit("member-query-" + label, Sql.JsonQuery(input, field).Returning(SqlTypes.NullableText).WithConditionalWrapper()
                     .DefaultOnEmpty(missing).DefaultOnError(invalid));
+                var jsonValue = Sql.JsonValue(input, field).Returning(Sql.NullableJsonType);
+                var jsonQuery = Sql.JsonQuery(input, field).Returning(Sql.NullableJsonType);
+                Emit("member-json-value-" + label, jsonValue.NullOnEmpty().NullOnError());
+                Emit("member-json-query-" + label, jsonQuery.WithConditionalWrapper().NullOnEmpty().NullOnError());
+                Emit("member-json-value-error-" + label, jsonValue.ErrorOnEmpty().ErrorOnError());
+                Emit("member-json-query-error-" + label, jsonQuery.WithoutWrapper().ErrorOnEmpty().ErrorOnError());
             }
             Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
             Emit("nested", Sql.JsonArray(Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty())));
