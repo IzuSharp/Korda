@@ -135,6 +135,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
         if (TryReadRoutine(input, out var routineValue)) return routineValue;
+        if (TryReadSample(input, out var sampled)) return sampled;
         if (TryReadLocator(input, out var physical)) return physical;
         if (TryReadTemporal(input, out var dateValue)) return dateValue;
         if (TryReadEnumIndex(input, out var enumValue)) return enumValue;
