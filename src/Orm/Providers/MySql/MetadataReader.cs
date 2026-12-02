@@ -56,8 +56,12 @@ public sealed class MySqlCatalogReader : ISchemaCatalogReader
         var definitions = new List<string>();
         await Rows(CatalogQueries.Tables,r =>
         {
+            var tableType = r.GetString(3);
+            // MariaDB exposes session-local tables here, but COLUMNS and the key
+            // views describe persistent schema objects only.
+            if (tableType == "TEMPORARY") return;
             var name = Name(r,0,1,2);
-            var kind = r.GetString(3) switch
+            var kind = tableType switch
             {
                 "VIEW" => SchemaRelationKind.View, "BASE TABLE" => SchemaRelationKind.Table, _ => throw DdlScanner.Invalid()
             };
@@ -73,6 +77,11 @@ public sealed class MySqlCatalogReader : ISchemaCatalogReader
             await Rows("SHOW CREATE " + (view ? "VIEW " : "TABLE ") + path, r =>
             {
                 var ddl = r.GetString(1);
+                // Qualified SHOW CREATE still resolves a session temporary table
+                // ahead of a persistent table with the same schema and name.
+                if (ddl.StartsWith("CREATE TEMPORARY TABLE ", StringComparison.OrdinalIgnoreCase))
+                    throw new SchemaValidationException([new("ORMSCHEMA007", SchemaDiagnosticSeverity.Error,
+                        "A temporary table shadows a persistent relation during catalog acquisition.", "/relations")]);
                 if (view) definitions.Add(ddl);
                 else
                 {
