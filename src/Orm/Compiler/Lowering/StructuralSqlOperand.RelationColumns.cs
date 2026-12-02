@@ -35,8 +35,8 @@ internal sealed partial class StructuralSqlOperand
                 return true;
             }
         }
-        if (source is IInvocationOperation { Instance: { } fragment, Arguments.Length: 2 } tableCall &&
-            IsFragmentTableFactory(tableCall) && Read(fragment, fragment.Type!) is SqlFragment body)
+        if (source is IInvocationOperation { Instance: { } fragmentSource, Arguments.Length: 2 } tableCall &&
+            IsFragmentTableFactory(tableCall) && Read(fragmentSource, fragmentSource.Type!) is SqlFragment body)
         {
             string? name = null;
             ResultShape? shape = null;
