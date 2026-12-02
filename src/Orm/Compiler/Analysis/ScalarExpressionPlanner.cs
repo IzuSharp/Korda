@@ -218,6 +218,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             if (!supported) return Reject(call, "ORMPC012", "This row-model source has no frozen field proof.");
             return Composite(call, binding, null, 1, false, parentGroup);
         }
+        if (id == "model.e07.withAggregateFields" && DtoProjectionProof.CollectionFields(call, matcher))
+            return Composite(call, binding, null, 2, false, parentGroup);
         if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && ScalarFieldCompiler.VariableAggregate(call.TargetMethod))
             return Composite(call, binding, null, 1, false, parentGroup);
         if (id == "metadata.a01.field.as" && call.TargetMethod.Parameters is [_, { Type.SpecialType: SpecialType.System_String }] &&

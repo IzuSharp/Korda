@@ -60,19 +60,9 @@ public static partial class AggregateModel
         var node = SqlSemanticBuilder.AsAggregate(value.Node);
         if (node.Operation is AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct)
         {
-            var original = SqlSemanticBuilder.RequireCollectionShape(node);
-            bool dynamic = value.Type.Descriptor.ClrIdentity == ClrTypeIdentity.FromRuntime(typeof(ImmutableArray<DynamicRecord>));
-            var replacements = fields.ToArray();
-            var projection = dynamic ? Sql.SelectDynamic(replacements).Projection :
-                QueryProjection.Create<DynamicRecord>(replacements, ordinalAliases: true);
-            var items = QueryProjection.Items(projection);
-            var shape = SqlSemanticBuilder.CollectionShape(items, original.MappingId, original.Budget);
-            if (!dynamic && !shape.JsonMembers.Select(member => (member.Kind, member.LogicalType, member.Nested?.Id))
-                    .SequenceEqual(original.JsonMembers.Select(member => (member.Kind, member.LogicalType, member.Nested?.Id))))
-                throw new KordaOrmException("KORM-TYPE-003", "MultisetAgg.Fields", "Replacement fields must preserve the typed collection element layout.");
-            var freshCollection = node with { Arguments = [.. items.Select(item => item.Expression)], CollectionShape = shape };
+            var (updated, replacements) = ReplaceCollectionFields(node, fields.ToArray());
             var retained = ModelCaptures.From(value.Captured, Extras(node));
-            return new(value.Type, freshCollection, ParameterValues.MergeCaptured(retained, projection.Captured));
+            return new(value.Type, updated, ParameterValues.MergeCaptured(retained, replacements));
         }
         if (node.Operation is not (AggregateId.Count or AggregateId.CountLarge) && !SqlSemanticBuilder.Hypothetical(node.Operation))
             throw SqlSemanticBuilder.InvalidAggregate("This aggregate has no variable-degree argument list.");
@@ -84,6 +74,20 @@ public static partial class AggregateModel
         var captured = ModelCaptures.From(value.Captured, Extras(node));
         foreach (var input in inputs) captured = ParameterValues.MergeCaptured(captured,input.Captured);
         return new(value.Type,fresh,captured);
+    }
+
+    internal static (AggregateCallNode Node, ParameterValues Captured) ReplaceCollectionFields(AggregateCallNode node, IField[] fields)
+    {
+        var original = SqlSemanticBuilder.RequireCollectionShape(node);
+        bool dynamic = node.ResultType.ClrIdentity == ClrTypeIdentity.FromRuntime(typeof(ImmutableArray<DynamicRecord>));
+        var projection = dynamic ? Sql.SelectDynamic(fields).Projection :
+            QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: true);
+        var items = QueryProjection.Items(projection);
+        var shape = SqlSemanticBuilder.CollectionShape(items, original.MappingId, original.Budget);
+        if (!dynamic && !shape.JsonMembers.Select(member => (member.Kind, member.LogicalType, member.Nested?.Id))
+                .SequenceEqual(original.JsonMembers.Select(member => (member.Kind, member.LogicalType, member.Nested?.Id))))
+            throw new KordaOrmException("KORM-TYPE-003", "MultisetAgg.Fields", "Replacement fields must preserve the typed collection element layout.");
+        return (node with { Arguments = [.. items.Select(item => item.Expression)], CollectionShape = shape }, projection.Captured);
     }
 
     internal static IEnumerable<SqlNode> Extras(AggregateCallNode node)
