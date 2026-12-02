@@ -317,9 +317,7 @@ def verify_packet(client, family, directory, env=None):
             for form in forms:
                 selected = (original if form == "direct" else "SELECT result FROM (" + original + ") AS d"
                             if form == "derived" else "CREATE TEMPORARY TABLE path_check AS " + original)
-                if case == "serialized-default":
-            arguments = "@e,@doc"
-        script = ("SET NAMES utf8mb4; SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
+                script = ("SET NAMES utf8mb4; SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
                           "SET @p=CONCAT('{\"n\":[', REPEAT('1000,'," + str(n-1) + "),'1000]}'); "
                           "SET @s=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4); PREPARE p FROM @s; EXECUTE p USING @p;")
                 if form == "ctas":
