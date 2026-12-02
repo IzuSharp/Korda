@@ -29,11 +29,38 @@ internal sealed partial class StructuralSqlOperand
         var method = call.TargetMethod;
         var owner = method.ContainingType.Name;
         if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
-        if (binding.DocumentationId == "M:Korda.Orm.Sql.CharLength(Korda.Orm.Field{System.String})" &&
-            call.Arguments is [var inputText])
+        if (call.Arguments is [var inputText] && binding.DocumentationId is
+            "M:Korda.Orm.Sql.CharLength(Korda.Orm.Field{System.String})" or
+            "M:Korda.Orm.Sql.UpperNullable(Korda.Orm.Field{System.String})" or
+            "M:Korda.Orm.Sql.LowerNullable(Korda.Orm.Field{System.String})")
         {
-            var text = Read(inputText.Value, inputText.Parameter!.Type) as Field<string> ?? throw UnknownText(inputText.Value);
-            result = Sql.CharLength(text);
+            var text = Read(inputText.Value, inputText.Parameter!.Type) as Field<string?> ?? throw UnknownText(inputText.Value);
+            result = method.Name switch
+            {
+                nameof(Sql.UpperNullable) => Sql.UpperNullable(text),
+                nameof(Sql.LowerNullable) => Sql.LowerNullable(text),
+                _ => Sql.CharLength(text!)
+            };
+            recipes.Add(binding.ReplayRecipeId);
+            return true;
+        }
+        if (binding.OperationId == "atom.a07.coalesce" && binding.ResultRuleId == "scalar.field-list" &&
+            method.TypeArguments is [{ SpecialType: SpecialType.System_String }])
+        {
+            var argsByPosition = new object?[method.Parameters.Length];
+            foreach (var argument in call.Arguments)
+            {
+                var parameter = argument.Parameter!;
+                argsByPosition[parameter.Ordinal] = parameter.Type is IArrayTypeSymbol
+                    ? ReadTextFields(argument.Value) : Read(argument.Value, parameter.Type);
+            }
+            result = (owner, argsByPosition) switch
+            {
+                (nameof(Sql), [Field<string?>[] fields]) => Sql.Coalesce(fields),
+                (nameof(Sql), [Field<string?> first, Field<string?> second, Field<string?>[] rest]) => Sql.Coalesce(first, second, rest),
+                (nameof(FieldOperations), [Field<string?> first, Field<string?> second, Field<string?>[] rest]) => first.Coalesce(second, rest),
+                _ => throw UnknownText(input)
+            };
             recipes.Add(binding.ReplayRecipeId);
             return true;
         }
