@@ -26,7 +26,13 @@ internal sealed partial class ScalarExpressionEmitter
 
     private Group EmitRetainedQuery(ScalarExpressionPlan root, ImmutableArray<ILocalReferenceOperation> reads, string resultName)
     {
-        if (!site.Captures.IsEmpty || root.Invocation.Syntax is not InvocationExpressionSyntax query || reads.IsDefaultOrEmpty)
+        if (!site.Captures.IsEmpty) throw RewriteVerifier.Invalid("The retained table query has unexpected parameter captures.");
+        return EmitRetainedOperand(root, reads, Orm + "Query<" + resultName + ">", "Args", "field.Replay()");
+    }
+
+    private Group EmitRetainedOperand(ScalarExpressionPlan root, ImmutableArray<ILocalReferenceOperation> reads, string result, string typeName, string replay)
+    {
+        if (root.Invocation.Syntax is not InvocationExpressionSyntax query || reads.IsDefaultOrEmpty)
             throw RewriteVerifier.Invalid("The table query lost its retained source declaration.");
         var identifiers = query.DescendantTokens().Where(t => t.IsKind(SyntaxKind.IdentifierToken)).Select(t => t.ValueText).ToHashSet(StringComparer.Ordinal);
         var replacements = new Dictionary<Microsoft.CodeAnalysis.Text.TextSpan, string>();
@@ -48,15 +54,14 @@ internal sealed partial class ScalarExpressionEmitter
         var nodes = query.DescendantNodes().OfType<IdentifierNameSyntax>().Where(node => replacements.ContainsKey(node.Span)).ToArray();
         if (nodes.Length != reads.Length) throw RewriteVerifier.Invalid("The source table references do not match the proved query.");
         var body = query.ReplaceNodes(nodes, (node, _) => SyntaxFactory.IdentifierName(replacements[node.Span]).WithTriviaFrom(node));
-        string result = Orm + "Query<" + resultName + ">";
         string args = string.Join(", ", parameters);
         string operands = string.Join(", ", handles);
         string declarations = string.Join(", ", types.Zip(parameters, (type, parameter) => type + " " + parameter));
         string function = "global::System.Func<" + string.Join(", ", types.Append(result)) + ">";
         // A fallback uses the caller's exact relation objects. Their initializers stay in the original block.
-        helpers.AppendLine($"    internal readonly struct Args({declarations}, {function} factory) {{ internal {result} Replay() => factory({args}); }}");
-        edits.Add(new(query.Span, $"new {owner}.Args({operands}, static ({args}) => {body})"));
+        helpers.AppendLine($"    internal readonly struct {typeName}({declarations}, {function} factory) {{ internal {result} Replay() => factory({args}); }}");
+        edits.Add(new(query.Span, $"new {owner}.{typeName}({operands}, static ({args}) => {body})"));
         recipes.AddRange(root.ReplayRecipes());
-        return new("Args", [], "field.Replay()");
+        return new(typeName, [], replay);
     }
 }

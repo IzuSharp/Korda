@@ -18,7 +18,8 @@ def verify(root, config, version, env, run):
         controls = Path(filename).stem + "Controls"
         if "internal static DynamicRecord[] NavigationValues" in (app / filename).read_text():
             calls.append(f"{controls}.NavigationValues = navigationValues;")
-        calls.append(f"{controls}.Run(Check);")
+        check = "ordered.Check" if filename.startswith("Seek") else "Check"
+        calls.append(f"{controls}.Run({check});")
     degree_calls = "\n".join(calls)
     project = app / "Seek.csproj"
     project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework>
@@ -32,6 +33,8 @@ foreach (int limit in new[] { 32766, 41 }) {
     var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
     var cteSession = Korda.Orm.Execution.OrmSession.Borrow(connection, profile, services);
     CteCaptureConsumer.Verify(cteSession);
+    var ordered = new SeekDeclarationConsumer(connection, cteSession, profile);
+    ordered.Prepare();
     var navigationValues = RelationalMetadataConsumer.Prepare(connection, cteSession);
     void Check(string id, int expected, bool hint, System.Func<Korda.Orm.Execution.OrmSession, int> compiled,
         System.Func<Korda.Orm.Execution.OrmSession, int> ordinary) =>
