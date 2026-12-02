@@ -15,6 +15,7 @@ import routine_profiles
 import failed_host
 import generated_input
 import schema_projection
+import profile_dispositions
 import query_work
 import rejected_outputs
 import reference_inputs
@@ -208,6 +209,7 @@ def verify(root):
     generated_input.verify(root, env)
     failed_host.verify(root, env)
     rejected_outputs.verify(root, env)
+    profile_dispositions.verify(root, env)
     runtime_closure.provider_only(root, ORM, env)
     build_folder, build_files = generation()
     assert all(path.is_file() for path in build_files)
