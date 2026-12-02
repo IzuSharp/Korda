@@ -1,0 +1,104 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class RoutineControlConsumer
+{
+    internal static void Prepare(DbConnection db, DatabaseFamily family)
+    {
+        Execute(db, null, "CREATE TEMPORARY TABLE routine_block_rows (id integer NOT NULL)");
+        if (family == DatabaseFamily.PostgreSql) Execute(db, null, "CREATE SCHEMA routine_scope");
+        else if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) Execute(db, null, "CREATE DATABASE routine_scope");
+    }
+
+    internal static void Verify(DbConnection db, SqlProfile profile, ProviderServices services)
+    {
+        var family = profile.Family;
+        var originalDatabase = db.Database;
+        RoutineControlR01Controls.Run(Check);
+        RoutineControlR02Controls.Run(Check);
+        RoutineControlR03Controls.Run(Check);
+
+        void Check(string member, string scenario, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+        {
+            foreach (var invoke in new[] { compiled, ordinary })
+            {
+                using var tx = db.BeginTransaction();
+                var session = OrmSession.Borrow(db, profile, services, tx);
+                try
+                {
+                    if (scenario is "undo" or "release")
+                    {
+                        tx.Save("source_point");
+                        Execute(db, tx, "INSERT INTO routine_block_rows VALUES (43)");
+                    }
+                    var expected = (family, scenario) switch
+                    {
+                        (_, "driver-only") => ("KORM-EXEC-001", "Execute"),
+                        (DatabaseFamily.Sqlite, "scope") => ("KORM-DIALECT-004", "sqlite.set-schema"),
+                        (DatabaseFamily.Sqlite, "set" or "set-local") => ("KORM-DIALECT-004", "session.set"),
+                        (DatabaseFamily.MySql or DatabaseFamily.MariaDb, "set-local") => ("KORM-DIALECT-004", "session.set"),
+                        (DatabaseFamily.MySql or DatabaseFamily.MariaDb, "set") => ("KORM-EXEC-001", "Execute"),
+                        (DatabaseFamily.Sqlite, "block") => ("KORM-DIALECT-004", "sqlite.anonymous-block"),
+                        (DatabaseFamily.MySql, "block") => ("KORM-DIALECT-004", "mysql.anonymous-block.requires-stored-program"),
+                        (DatabaseFamily.MariaDb, "block") => ("KORM-EXEC-001", "Execute"),
+                        _ => ("", "")
+                    };
+                    try
+                    {
+                        if (invoke(session) != 1 || expected.Item1.Length != 0)
+                            throw new InvalidDataException($"{member}/{family} expected {expected}.");
+                    }
+                    catch (KordaOrmException failure) when (failure.Code == expected.Item1 && failure.Operation == expected.Item2) { }
+                    if (expected.Item1.Length == 0)
+                    {
+                        if (scenario == "save")
+                        {
+                            Execute(db, tx, "INSERT INTO routine_block_rows VALUES (47)");
+                            tx.Rollback("source_point");
+                        }
+                        if (scenario == "scope")
+                        {
+                            string sql = family == DatabaseFamily.PostgreSql ? "SELECT current_schema()" : "SELECT DATABASE()";
+                            if (Convert.ToString(Read(db, tx, sql)) != "routine_scope")
+                                throw new InvalidDataException($"{member}: unchanged session namespace.");
+                        }
+                        if (scenario is "set" or "set-local" && Convert.ToString(Read(db, tx, "SELECT current_setting('application_name')")) != "applied")
+                            throw new InvalidDataException($"{member}: unchanged session setting.");
+                    }
+                    if (scenario != "scope" && Convert.ToInt64(Read(db, tx, "SELECT COALESCE(SUM(id),0) FROM routine_block_rows")) !=
+                        (scenario == "block" && expected.Item1.Length == 0 ? 17 : scenario == "release" ? 43 : 0))
+                        throw new InvalidDataException($"{member}/{family}: unexpected transaction contents.");
+                    if (scenario == "release")
+                    {
+                        try { tx.Rollback("source_point"); throw new InvalidDataException("Released savepoint survived."); }
+                        catch (DbException) { }
+                    }
+                }
+                finally
+                {
+                    session.DisposeAsync().AsTask().GetAwaiter().GetResult();
+                    tx.Rollback();
+                    if (scenario == "scope" && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+                        Execute(db, null, "USE `" + originalDatabase.Replace("`", "``") + "`");
+                }
+            }
+        }
+    }
+
+    private static void Execute(DbConnection db, DbTransaction? transaction, string sql)
+    {
+        using var command = db.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = sql;
+        command.ExecuteNonQuery();
+    }
+
+    private static object? Read(DbConnection db, DbTransaction transaction, string sql)
+    {
+        using var command = db.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = sql;
+        return command.ExecuteScalar();
+    }
+}
