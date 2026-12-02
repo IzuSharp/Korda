@@ -1,4 +1,4 @@
-"""Compare each lowered keyset occurrence with a real SQLite driver's parameter value."""
+"""Compare source captures with the physical keyset and CTE parameter order."""
 from pathlib import Path
 import json
 import shutil
@@ -29,7 +29,7 @@ foreach (int limit in new[] { 32766, 41 }) {
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     manifest = json.loads((generation / "manifest.json").read_bytes())
-    require_cte(manifest)
+    require_cte(manifest, generation)
     site, = (s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] == "SeekWriterConsumer.cs")
     assert {"query.seek", "query.order", "atom.a02.value"} <= set(site["bindingIds"])
     helper, = (p for p in generation.glob("Site_*.g.cs") if site["siteId"] in p.name)
@@ -45,9 +45,14 @@ def prepare_cte(app):
     shutil.copyfile(Path(__file__).with_name("CteCaptureConsumer.cs.txt"), app / "CteCaptureConsumer.cs")
 
 
-def require_cte(manifest):
+def require_cte(manifest, generation):
     for source, classification in (("CteCaptureOrder.cs", "Compiled"), ("OrdinaryCteCaptureOrder.cs", "RuntimeExplicit")):
         site, = (s for s in manifest["sites"] if s["source"]["logicalPath"] == source)
         assert site["classification"] == classification, site
         if classification == "Compiled":
-            assert site["templates"] and "execution.first-or-default" in site["bindingIds"], site
+            assert {"cte.append", "cte.as", "atom.a02.value", "execution.first-or-default"} <= set(site["bindingIds"]), site
+            assert site["templates"], site
+            helper = (generation / f'Site_{site["siteId"]}.g.cs').read_text(encoding="utf-8-sig")
+            for index in range(len(site["templates"])):
+                assert f"Writer0.Add(in target, in args.C1, Template{index}.Parameters[0]);" in helper
+                assert f"Writer1.Add(in target, in args.C0, Template{index}.Parameters[1]);" in helper
