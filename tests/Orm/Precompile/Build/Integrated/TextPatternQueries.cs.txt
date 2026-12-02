@@ -23,7 +23,7 @@ internal static class CompiledTextPatterns
     internal static bool? Binary(Func<byte[]> bytes, Func<OrmSession> session) =>
         Sql.Select(Sql.Field(Sql.Literal(new byte[] { 97, 98 }).BinaryLike(bytes()))).First(session());
     internal static bool? QuantifiedBinary(OrmSession session) =>
-        Sql.Select(Sql.Field(Sql.Literal(new byte[] { 97, 98 }).NotBinaryLike(Sql.Any(Sql.Select(Sql.Literal(new byte[] { 120, 37 }))))))).First(session);
+        Sql.Select(Sql.Field(Sql.Literal(new byte[] { 97, 98 }).NotBinaryLike(Sql.Any(Sql.Select(Sql.Literal(new byte[] { 120, 37 })))))).First(session);
     internal static bool? ReplaceQuantifier(OrmSession session) =>
         Sql.Select(Sql.Field(Sql.Literal("ab").Like(Sql.Any(Sql.Select(Sql.Literal("z%"))))
             .WithQuantifiedPattern(Sql.All(Sql.Select(Sql.Literal("a%")))))).First(session);
