@@ -83,6 +83,9 @@ def verify_source_boundaries(family):
             raise ValueError(f"Incorrect absent-in-pin sources: {sorted(classified_absent ^ absent)}")
 
 
+DISTINCT_ON_FIELDS = "M:Korda.Orm.QueryOperations.DistinctOn``1(Korda.Orm.Query{``0},Korda.Orm.IField[])"
+
+
 # The same six field comparators consume a quantified SELECT or a quantified array.
 # The array recipe chooses the availability cell from the original array producer.
 QUANTIFIED_FIELD_ALIASES = {
@@ -120,9 +123,18 @@ def admission_gaps(signature, registered, profile_states):
                 yield f"incorrect APPLY availability for {right} on {binding['DocumentationId']}"
             if right == "Korda.Orm.TableLike":
                 cells.update(("independent", "correlated-derived", "correlated-transparent-group", "table-function"))
+        if binding["OperationId"] == operation and operation in {"join.model-hint", "join.model-partition"}:
+            default, supplied = (("default", "requested-algorithm") if operation == "join.model-hint"
+                                 else ("structural", "nonempty-render"))
+            if binding["AvailabilityId"] != default:
+                yield f"incorrect join model availability on {binding['DocumentationId']}"
+            cells.add(supplied)
         if operation in binding.get("SourceAliases", []):
             route = QUANTIFIED_FIELD_ALIASES.get(binding["DocumentationId"])
-            cells.update(route[1] if route and operation == "comparison.quantified" else (operation,))
+            if binding["DocumentationId"] == DISTINCT_ON_FIELDS and operation == "join.distinct-on-keys":
+                cells.add("default")
+            else:
+                cells.update(route[1] if route and operation == "comparison.quantified" else (operation,))
         if not cells:
             yield f"no route to {operation} on {binding['DocumentationId']}"
         for profile, states in profile_states.items():
@@ -344,6 +356,13 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     row["SemanticRecipeId"] != recipe or row["ReplayRecipeId"] != recipe or row["ResultRuleId"] != "metadata.table-shape" or
                     operations.get(key) != set(ids.values()) or any((op, op) not in cells for cells in profile_cells.values() for op in ids.values())):
                 raise ValueError("ORMPC026 invalid CHECK or key metadata receiver routes")
+            continue
+        if row["DocumentationId"] == DISTINCT_ON_FIELDS:
+            primary, alias = "query.distinct-on", "join.distinct-on-keys"
+            if (row["OperationId"] != primary or row["AvailabilityId"] != "default" or row["ResultRuleId"] != "query.closed-filter" or
+                    row.get("SourceAliases") != [alias] or operations.get(key) != {primary, alias} or
+                    any((name, "default") not in cells for cells in profile_cells.values() for name in (primary, alias))):
+                raise ValueError("ORMPC026 invalid DISTINCT ON field-array source alias")
             continue
         if row["DocumentationId"] in QUANTIFIED_FIELD_ALIASES:
             primary, alias_cells = QUANTIFIED_FIELD_ALIASES[row["DocumentationId"]]

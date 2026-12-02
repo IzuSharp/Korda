@@ -425882,7 +425882,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinModel.WithHint",
-      "AvailabilityId": "join.model-hint"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -425960,7 +425960,7 @@
       "ResultRuleId": "relation.closed-join",
       "EvaluationRecipeId": "structural.join-operands",
       "ReplayRecipeId": "Korda.Orm.JoinModel.WithPartitionBy1",
-      "AvailabilityId": "join.model-partition"
+      "AvailabilityId": "structural"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -439452,7 +439452,10 @@
       "ResultRuleId": "query.closed-filter",
       "EvaluationRecipeId": "structural.select-operands",
       "ReplayRecipeId": "Korda.Orm.QueryOperations.DistinctOn",
-      "AvailabilityId": "default"
+      "AvailabilityId": "default",
+      "SourceAliases": [
+        "join.distinct-on-keys"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
