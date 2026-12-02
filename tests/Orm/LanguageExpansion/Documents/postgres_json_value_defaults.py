@@ -3,9 +3,11 @@ import json
 
 
 def verify(directory, run):
-    paths = ["$.n", "strict $.n", "$.n[*]", "strict $.n[*]", "$[*].n", "$ ? (@.x == 1)", "$.*"]
+    paths = ["$.n", "strict $.n", "$.n[*]", "strict $.n[*]", "$[*].n", "$ ? (@.x == 1)", "$.*",
+             "$.n.date()", "$.n.datetime()", "$.n.double()", "$.n.string()", "$.n.boolean()", "$.n.integer()", "$.n.timestamp_tz()", "$.n.type()"]
     documents = [None, 'null', '{}', '{"n":null}', '{"n":"empty"}', '{"n":""}', '{"n":true}', '{"n":1.2300}',
-                 '{"n":{"x":1}}', '{"n":[2,4]}', '[{"n":3},{"n":null}]', '[{}]']
+                 '{"n":{"x":1}}', '{"n":[2,4]}', '[{"n":3},{"n":null}]', '[{}]', '{"n":"2001-04-02"}', '{"n":"2024-12-31T01:02:03+02:00"}',
+                 '{"n":"TRUE"}', '{"n":123456789012345678909876543210.0050}', '{"n":"a\\nb"}']
     def literal(value):
         return "NULL" if value is None else "'" + value.replace("'", "''") + "'"
 
@@ -16,7 +18,8 @@ def verify(directory, run):
                 rows = ",".join(f"({literal(d)}::{storage},{literal(empty)}::text,{literal(error)}::text)" for d in documents)
                 reference = (f"JSON_VALUE(d,{literal(path)} RETURNING text DEFAULT {literal(empty)}::text ON EMPTY "
                              f"DEFAULT {literal(error)}::text ON ERROR)")
-                comparison = f"SELECT count(*) FROM (VALUES {rows}) input(d,e,r) WHERE ({expression}) IS DISTINCT FROM {reference}"
+                comparison = ("SET DateStyle='SQL, DMY'; SET timezone='Europe/Paris'; "
+                              f"SELECT count(*) FROM (VALUES {rows}) input(d,e,r) WHERE ({expression}) IS DISTINCT FROM {reference}")
                 assert run(comparison) == "0", (storage, path, empty, error)
 
     expression = (directory / "postgres-correlated-calls.sql").read_text()

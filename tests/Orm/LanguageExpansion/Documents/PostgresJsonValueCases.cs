@@ -8,7 +8,8 @@ internal static class PostgresJsonValueCases
         var rows = Table.Define(Sql.Name("source_rows"));
         var empty = rows.Column("e", SqlTypes.NullableText);
         var error = rows.Column("r", SqlTypes.NullableText);
-        string[] paths = ["$.n", "strict $.n", "$.n[*]", "strict $.n[*]", "$[*].n", "$ ? (@.x == 1)", "$.*"];
+        string[] paths = ["$.n", "strict $.n", "$.n[*]", "strict $.n[*]", "$[*].n", "$ ? (@.x == 1)", "$.*",
+            "$.n.date()", "$.n.datetime()", "$.n.double()", "$.n.string()", "$.n.boolean()", "$.n.integer()", "$.n.timestamp_tz()", "$.n.type()"];
         for (int i = 0; i < paths.Length; i++)
         {
             var path = Sql.Literal(paths[i]);

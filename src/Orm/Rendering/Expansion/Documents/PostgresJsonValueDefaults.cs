@@ -17,16 +17,19 @@ internal static class PostgresJsonValueDefaults
 
         // A singleton text array can carry every result including SQL NULL. A missing
         // path yields SQL NULL, while a failed match or nonscalar yields an empty array.
-        // Neither default is in the FROM scope of the extracted document.
+        // Neither default is in the FROM scope of the extracted document. Use the
+        // original SQL/JSON item on success so DateStyle and the session time zone
+        // still affect a datetime item converted to text. Visit each operand once.
         writer.Write("(coalesce(nullif(coalesce((SELECT CASE WHEN j IS NULL THEN ARRAY[NULL::text] " +
             "WHEN jsonb_typeof(j)<>'array' THEN ARRAY[]::text[] WHEN jsonb_array_length(j)=0 THEN NULL::text[] " +
             "WHEN jsonb_array_length(j)=1 AND jsonb_typeof(j->0) NOT IN ('object','array') " +
-            "THEN ARRAY[JSON_VALUE(j, 'strict $[0]' RETURNING text)] ELSE ARRAY[]::text[] END " +
-            "FROM (SELECT JSON_QUERY(");
+            "THEN ARRAY[JSON_VALUE(d,p RETURNING text)] ELSE ARRAY[]::text[] END " +
+            "FROM (SELECT d,p,JSON_QUERY(d,p RETURNING jsonb WITH UNCONDITIONAL WRAPPER EMPTY ARRAY ON EMPTY " +
+            "EMPTY OBJECT ON ERROR) AS j FROM (SELECT ");
         writer.Visit(document, 0);
-        writer.Write(", ");
+        writer.Write(" AS d, CAST(");
         writer.Visit(path, 0);
-        writer.Write(" RETURNING jsonb WITH UNCONDITIONAL WRAPPER EMPTY ARRAY ON EMPTY EMPTY OBJECT ON ERROR) AS j OFFSET 0) collected), ARRAY[");
+        writer.Write(" AS jsonpath) AS p OFFSET 0) inputs OFFSET 0) collected), ARRAY[");
         WriteDefault(node.OnEmpty);
         writer.Write("]::text[]), ARRAY[]::text[]), ARRAY[");
         WriteDefault(node.OnError);
