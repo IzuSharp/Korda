@@ -95,6 +95,18 @@ def admission_gaps(signature, registered, profile_states):
         cells = {arm["AvailabilityId"] for arm in binding.get("ReceiverOperations", []) if arm["OperationId"] == operation}
         if binding["OperationId"] == operation:
             cells.add(binding["AvailabilityId"])
+        if operation in {"join.cross-apply", "join.outer-apply"} and binding["OperationId"] == operation:
+            # LATERAL rendering depends on the right relation. A TableLike can carry
+            # every shape, whereas a name is independent and opaque SQL is not.
+            right = binding["ParameterTypes"][1]
+            if right in {"Korda.Orm.TableLike", "Korda.Orm.SqlName"}:
+                expected = "independent"
+            else:
+                expected = "correlated-derived"
+            if binding["AvailabilityId"] != expected:
+                yield f"incorrect APPLY availability for {right} on {binding['DocumentationId']}"
+            if right == "Korda.Orm.TableLike":
+                cells.update(("independent", "correlated-derived", "correlated-transparent-group", "table-function"))
         if operation in binding.get("SourceAliases", []):
             cells.add(operation)
         if not cells:
