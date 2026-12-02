@@ -18,7 +18,8 @@ internal static class SqliteJsonPathWriter
         bool integral = boolean || bounds.HasValue;
         bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor;
         var temporal = SqliteJsonTemporalReturning.Target(node.ResultType);
-        bool floating = node.ResultType == SqlTypes.NullableFloat64.Descriptor;
+        bool single = query && node.ResultType == SqlTypes.NullableFloat32.Descriptor;
+        bool floating = single || node.ResultType == SqlTypes.NullableFloat64.Descriptor;
         bool typedScalar = integral || uuid || temporal is not null || floating;
         if (!text && !typedScalar && !scalarWire && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
@@ -84,8 +85,12 @@ internal static class SqliteJsonPathWriter
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
         else if (floating)
+        {
+            string number = single ? SqliteJsonFloatingNumber.Single :
+                storedFloat ? SqliteJsonFloatingNumber.Double : "CAST((j ->> '$') AS REAL)";
             writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? failure : jsonNull)} " +
-                $"WHEN json_type(j) IN ('integer','real') THEN {(storedFloat ? SqliteJsonBinary64.QueryNumber : "CAST((j ->> '$') AS REAL)")} ELSE {failure} END");
+                $"WHEN json_type(j) IN ('integer','real') THEN {number} ELSE {failure} END");
+        }
         else if (typedScalar)
         {
             // JSON_QUERY coerces the serialized JSON item. Quoted strings and the JSON

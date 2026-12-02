@@ -77,6 +77,16 @@ def verify(db, directory):
     check("float-stored", ('{}', -19.5), None)
     check("float-stored", (None, -19.5), None)
 
+    single_half = "1.000000059604644775390625"
+    for word, bits in [(single_half, "3f800000"), (single_half+"0"*64+"1", "3f800001"),
+                       ("4611686293305294849", "5e800001"), ("-1.401298464324817e-45", "80000001"),
+                       ("3.40282346638528859811704183484516925440e38", "7f7fffff"), ("-0", "00000000")]:
+        want = struct.unpack(">f", bytes.fromhex(bits))[0]
+        check("float-single-stored", ('{"n":'+word+'}', -19.5), want)
+        check("independent-float-single-root", (word, -19.5), want, ())
+    for word in ('3.4028236e38', '1e-46', '"NaN"', 'true'):
+        check("float-single-stored", ('{"n":'+word+'}', -19.5), -19.5)
+
     for shape in ("index", "last", "query-index", "query-last"):
         for raw, expected in ((None, None), ("2024-02-29T23:59:59.999999", "2024-03-01T00:00:00.000000"),
                               ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000")):

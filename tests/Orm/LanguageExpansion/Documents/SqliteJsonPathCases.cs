@@ -256,7 +256,6 @@ internal static class SqliteJsonPathCases
         var aggregatePath = Sql.Aggregate(new SqlFunctionSignature<string>(Sql.Name("group_path"), SqlTypes.Text,
             "fixture.tick", RoutineVolatility.Volatile, SqlTypes.Text.Descriptor), pathColumn);
         Reject(Sql.JsonValue(input, aggregatePath).Returning(type), "path");
-        Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
         Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Value("not a timestamp")), Sql.Literal("$[0]"))
@@ -317,6 +316,11 @@ internal static class SqliteJsonPathCases
         var half = Sql.JsonValue(Sql.JsonArray(Sql.Literal(0.5)), Sql.Literal("$[0]")).Returning(SqlTypes.NullableFloat64);
         Emit("independent-float-literal", half);
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        var singleFallback = Sql.Value(Sql.Param("single_default", SqlTypes.NullableFloat32));
+        Emit("float-single-stored", Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32)
+            .DefaultOnError(singleFallback), doc, singleFallback);
+        Emit("independent-float-single-root", Sql.JsonQuery(doc, Sql.Literal("$")).Returning(SqlTypes.NullableFloat32)
+            .DefaultOnError(singleFallback), doc, singleFallback);
         var stored = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat64);
         Emit("float-stored", stored.DefaultOnError(fallbackReal), doc, fallbackReal);
         Emit("float-stored-wrapped", stored.WithUnconditionalWrapper().DefaultOnError(fallbackReal), doc, fallbackReal);
@@ -346,7 +350,8 @@ internal static class SqliteJsonPathCases
                 id != "document.json-query" && caps.Require(id, "sqlite.json-value.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated)
                 throw new InvalidOperationException("Missing bound SQLite JSON path capability for " + id);
             if (id != "document.json-value" && new[] { "stored-single-target", "stored-bound-member-index" }.Any(scope =>
-                caps.Require(id, "sqlite.json-query." + scope + ".nullable-float64").State != SqlCapabilityState.Emulated))
+                caps.Require(id, "sqlite.json-query." + scope + ".nullable-float64").State != SqlCapabilityState.Emulated ||
+                caps.Require(id, "sqlite.json-query." + scope + ".nullable-float32").State != SqlCapabilityState.Emulated))
                 throw new InvalidOperationException("Missing SQLite stored JSON floating result capability for " + id);
             foreach (string pathScope in new[] { "single-target", "terminal-array", "array-steps", "array-subscripts", "strict-steps" })
             {
@@ -371,6 +376,7 @@ internal static class SqliteJsonPathCases
                 : "SELECT " + writer.Render(field.Node);
             var expectedType = typeof(T) == typeof(string) ? SqlTypes.NullableText.Descriptor :
                 typeof(T) == typeof(bool?) ? SqlTypes.NullableBoolean.Descriptor :
+                typeof(T) == typeof(float?) ? SqlTypes.NullableFloat32.Descriptor :
                 typeof(T) == typeof(double?) ? SqlTypes.NullableFloat64.Descriptor :
                 typeof(T) == typeof(short?) ? SqlTypes.NullableInt16.Descriptor :
                 typeof(T) == typeof(int?) ? SqlTypes.NullableInt32.Descriptor :
