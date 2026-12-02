@@ -10,7 +10,8 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class DegreeSourceCases
 {
-    private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended, bool? Distinct);
+    private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended,
+        bool? Distinct, bool NoSupportedProfile);
 
     internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog)
     {
@@ -49,6 +50,12 @@ internal static class DegreeSourceCases
                     .Distinct<IMethodSymbol>(SymbolEqualityComparer.Default).ToArray();
                 bool bound = candidates.Any(method => method.GetDocumentationCommentId() == row.Symbol && catalog.Matches(method, symbols[row.Symbol]));
                 var site = sites.Single(s => declaration.Span.Contains(s.Site.SourceSpan));
+                if (row.NoSupportedProfile)
+                {
+                    if (!bound || site.Plan is not null || site.Diagnostic?.Code != "ORMPC027")
+                        failures.Add($"{row.Source} must bind {row.Symbol} and report ORMPC027 for the unavailable join.");
+                    continue;
+                }
                 if (!bound || site.Plan is null || site.Plan.Variants.Single().Templates.Count == 0)
                 {
                     failures.Add($"{row.Source} ({row.Method}) requires {row.Symbol} and a compiled site: {site.Diagnostic}; " +

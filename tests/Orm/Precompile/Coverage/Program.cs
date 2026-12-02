@@ -57,6 +57,11 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
     new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
+if (args is [_, _, "qualified-joins", var joins])
+{
+    DegreeSourceCases.Verify(joins, "qualified-joins.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "select-degrees", var selectDegrees])
 {
     DegreeSourceCases.Verify(selectDegrees, "select-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);

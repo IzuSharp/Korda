@@ -37,6 +37,7 @@ internal static class StructuralQueryCompiler
                 !a.Value.ConstantValue.HasValue)) structuralField = true;
             if (rule == "operator.closed") operatorModel = true;
             if (rule is "routine.closed" or "aggregate.filter" || nested?.OperationId == "query.qualify") valueInputs = true;
+            if (nested?.OperationId == "atom.a02.value" && WithinJoinTemplate(call, matcher)) valueInputs = true;
             if (nested?.OperationId == "atom.a05.in.fields") valueInputs = true;
             if (binding.ResultRuleId == "cte.closed-select" && nested?.SemanticRecipeId == "Korda.Orm.Sql.Cte")
                 valueInputs = true;
@@ -77,6 +78,16 @@ internal static class StructuralQueryCompiler
                 IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId is "composite.record-origin" or "relation.closed-join" or "relation.closed-source" or "document.table",
                 _ => false
             });
+    }
+
+    internal static bool WithinJoinTemplate(IInvocationOperation value, KnownMethodMatcher matcher)
+    {
+        for (var parent = value.Parent; parent is not null; parent = parent.Parent)
+            if (parent is IArgumentOperation { Parameter.Type: IArrayTypeSymbol array, Parent: IInvocationOperation join } &&
+                array.ElementType.ToDisplayString() == typeof(SqlTemplatePart).FullName &&
+                matcher.Match(join.TargetMethod).Binding?.ResultRuleId == "relation.closed-join")
+                return true;
+        return false;
     }
 
     private static bool InsideMetadataLiteral(IOperation operation, KnownMethodMatcher matcher)

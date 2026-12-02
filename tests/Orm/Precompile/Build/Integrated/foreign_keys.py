@@ -5,6 +5,8 @@ import shutil
 import subprocess
 import sys
 
+import qualified_joins
+
 
 def verify(root, config, version, env, run):
     app = root / "foreign-key-degrees"
@@ -12,6 +14,7 @@ def verify(root, config, version, env, run):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     subprocess.run([sys.executable, corpus / "foreign_key_degrees.py", cases], check=True)
     app.mkdir()
+    joins = qualified_joins.prepare(app, root)
     shutil.copyfile(config, app / "NuGet.Config")
     shutil.copyfile(corpus / "ForeignKeyDegreeConsumer.cs.txt", app / "ForeignKeyDegreeConsumer.cs")
     groups = ("ForeignKeys2", "ForeignKeys22", "ForeignKeysN")
@@ -38,11 +41,23 @@ void Check(string id, int width, bool implicitTarget, Func<OrmSession, int> comp
     try { ForeignKeyDegreeConsumer.Verify(connection, session, profile.Family, width, implicitTarget, compiled, ordinary); }
     catch (Exception error) { throw new InvalidOperationException(id, error); }
 }
-''' + calls)
+''' + calls + '''
+var joins = new QualifiedJoinConsumer(connection, session, profile.Family, true);
+joins.Prepare();
+foreach (bool left in new[] { false, true })
+foreach (bool right in new[] { false, true })
+{
+    joins.Populate(left, right);
+    QualifiedJoinInnerControls.Run(joins.Check);
+}
+JoinCaptureOrder.Verify(session);
+''')
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
-    sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
+    manifest = json.loads((generation / "manifest.json").read_bytes())
+    qualified_joins.check_manifest(manifest, joins)
+    sites = manifest["sites"]
     cases_by_group = json.loads((cases / "foreign-key-degrees.json").read_bytes())
     for group in groups:
         expected = sum(case["group"] == group for case in cases_by_group)
