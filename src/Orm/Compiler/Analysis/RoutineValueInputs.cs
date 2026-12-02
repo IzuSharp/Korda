@@ -9,6 +9,24 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static class RoutineValueInputs
 {
+    internal static bool IsInput(IInvocationOperation call, KnownMethodMatcher matcher)
+    {
+        var binding = matcher.Match(call.TargetMethod).Binding;
+        return binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs",
+            SemanticRecipeId: "Korda.Orm.Sql.Value", ReplayRecipeId: "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured" } ||
+            IsRawComparison(call, binding, matcher);
+    }
+
+    private static bool IsRawComparison(IInvocationOperation call, MethodBinding? binding, KnownMethodMatcher matcher) =>
+        binding is { ResultRuleId: "condition.three-valued", EvaluationRecipeId: "capture.after-inputs",
+            ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.RuntimeValue }] } &&
+        call.TargetMethod.ContainingType.Name == nameof(FieldOperations) &&
+        call.TargetMethod.Name is nameof(FieldOperations.Eq) or nameof(FieldOperations.Ne) or nameof(FieldOperations.Gt) or
+            nameof(FieldOperations.Ge) or nameof(FieldOperations.Lt) or nameof(FieldOperations.Le) &&
+        binding.SemanticRecipeId == $"Korda.Orm.FieldOperations.{call.TargetMethod.Name}" && binding.ReplayRecipeId == binding.SemanticRecipeId &&
+        call.Arguments.Single(argument => argument.Parameter!.Ordinal == 0).Value is IInvocationOperation field &&
+        matcher.Match(field.TargetMethod).Binding?.OperationId is "atom.a02.literal" or "atom.a02.zero" or "atom.a02.one" or "atom.a02.two";
+
     internal static StructuralInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> values, KnownMethodMatcher matcher,
         SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null, ScopedMultisetQuery? multiset = null)
     {
@@ -29,14 +47,20 @@ internal static class RoutineValueInputs
             foreach (var call in ordered)
             {
                 var method = matcher.Match(call.TargetMethod).Binding;
-                if (method is not { OperationId: "atom.a02.value", SemanticRecipeId: "Korda.Orm.Sql.Value", ReplayRecipeId: "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured", EvaluationRecipeId: "capture.after-inputs" } ||
-                    call.Syntax.SpanStart < end || call.Arguments.Any(a => method.ParameterRoles[a.Parameter!.Ordinal].Role is not
+                bool comparison = IsRawComparison(call, method, matcher);
+                if (method is null || !IsInput(call, matcher) || call.Syntax.SpanStart < end ||
+                    !comparison && call.Arguments.Any(a => method.ParameterRoles[a.Parameter!.Ordinal].Role is not
                         (ArgumentRole.RuntimeValue or ArgumentRole.SqlTypeReference)))
                 {
                     problem = new(call, "ORMPC004", "The routine value requires a scalar value and its exact SQL descriptor.");
                     return null;
                 }
-                if (planner.Build(call) is null || planner.Captures.Count != slots.Count + 1)
+                var built = planner.Build(call);
+                // Only an already validated, side-effect-free field literal may be replayed after the
+                // snapshot. A field supplied by application code may own a different copy policy.
+                if (built is null || planner.Captures.Count != slots.Count + 1 ||
+                    comparison && (built.Operands is not [var left] || left.Binding.OperationId is not
+                        ("atom.a02.literal" or "atom.a02.zero" or "atom.a02.one" or "atom.a02.two")))
                 {
                     problem = planner.Problem ?? new(call, "ORMPC004", "The SQL value requires one typed snapshot.");
                     return null;
@@ -56,8 +80,8 @@ internal static class RoutineValueInputs
                 var descriptor = capture.Descriptor == SqlTypes.NullableText.Descriptor ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
                 var parameter = SqlSemanticBuilder.Parameter(new SlotId(slots.Count + 1L), descriptor);
                 reader.AddRoutineValue(call, StructuralArrayModel.RecoverField(new SqlFieldOperand(parameter, ParameterValues.Empty, descriptor),
-                    descriptor, call));
-                slots.Add(new(slots.Count, raw, descriptor, StructuralInputType.RoutineValue));
+                    descriptor, call), comparison);
+                slots.Add(new(slots.Count, raw, descriptor, comparison ? StructuralInputType.RoutineComparison : StructuralInputType.RoutineValue));
             }
             IStatementPart? body = multiset is null ? reader.Read(root, root.Type!) as Query<object> : multiset.Read(reader, matcher, recipes);
             if (body?.StatementNode is not QueryNode query || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)

@@ -103,7 +103,7 @@ internal static class StructuralQueryCompiler
         }
         capturedCalls = values?.ToImmutable() ?? (valueInputs
             ? [.. source.Descendants().OfType<IInvocationOperation>().Where(call =>
-                matcher.Match(call.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" })]
+                RoutineValueInputs.IsInput(call, matcher))]
             : []);
         if (capturedWindow) return false;
         if (binding.ResultRuleId == "projection.dynamic-record" && source.TargetMethod.Name == nameof(Sql.SelectDynamic))
