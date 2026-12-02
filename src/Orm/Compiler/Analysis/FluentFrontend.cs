@@ -28,6 +28,7 @@ internal static class FluentFrontend
         var matcher = new KnownMethodMatcher(bindings, signatureMatches);
         var result = ImmutableArray.CreateBuilder<FrontendSite>();
         var owned = new HashSet<SyntaxNode>();
+        var templateOwners = new Dictionary<SyntaxNode, int>();
         foreach (var terminal in QueryLocator.Find(model, token))
         {
             if (owned.Contains(terminal.Syntax)) continue;
@@ -57,11 +58,15 @@ internal static class FluentFrontend
             {
                 owned.Add(binding.Bind.Syntax);
                 owned.Add(binding.Render.Syntax);
+                if (binding.Retained?.FirstUse == true) templateOwners[binding.Render.Syntax] = result.Count - 1;
             }
         }
         // A local initializer can precede another candidate's terminal. Check the
         // entire ownership region in start order, including partially overlapping locals.
-        var regions = result.Select((candidate, index) => (Index: index, Span: candidate.Plan?.FixedCte?.Region ?? candidate.Site.QueryLocal?.Span ?? candidate.Site.SourceSpan))
+        var regions = result.Select((candidate, index) => (Index: index, Span: candidate.Plan?.ExplicitScalar?.Retained is { FirstUse: true } local
+                ? Microsoft.CodeAnalysis.Text.TextSpan.FromBounds(local.DeclaredType.SpanStart, candidate.Site.SourceSpan.End)
+                : candidate.Plan?.FixedCte?.Region ?? candidate.Site.QueryLocal?.Span ?? candidate.Site.SourceSpan))
+            .Where(item => !templateOwners.ContainsKey(result[item.Index].Site.Root.Syntax))
             .OrderBy(item => item.Span.Start).ThenByDescending(item => item.Span.End);
         int latest = -1, end = -1;
         foreach (var item in regions.ToArray())
@@ -73,7 +78,8 @@ internal static class FluentFrontend
             }
             if (item.Span.End > end) (latest, end) = (item.Index, item.Span.End);
         }
-        return result.ToImmutable();
+        var absorbed = templateOwners.Where(pair => result[pair.Value].Plan is not null).Select(pair => pair.Key).ToHashSet();
+        return [.. result.Where(candidate => !absorbed.Contains(candidate.Site.Root.Syntax))];
 
         void RetainOriginal(int index)
         {

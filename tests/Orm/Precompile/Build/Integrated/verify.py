@@ -11,6 +11,7 @@ import tempfile
 import xml.etree.ElementTree as XML
 
 import dto_projection
+import reusable_templates
 import routine_profiles
 import failed_host
 import generated_input
@@ -219,6 +220,7 @@ def verify(root):
     finite_queries.verify_budgets(root, app / "NuGet.Config", VERSION, env, run)
     nested_domain_site.verify(root, app / "NuGet.Config", VERSION, env, run)
     dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)
+    reusable_templates.verify(root, app / "NuGet.Config", VERSION, env, run)
     routine_profiles.verify(root, app / "NuGet.Config", VERSION, env, run)
     query_work.verify(root, app / "NuGet.Config", VERSION, env, run)
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)

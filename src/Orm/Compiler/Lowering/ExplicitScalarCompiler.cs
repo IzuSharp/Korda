@@ -101,11 +101,16 @@ internal static class ExplicitScalarCompiler
         var readSteps = reads.ToDictionary(r => r.Syntax.Span, r => raw is null ? Step(EvaluationStepKind.Value, r, receiverSteps) :
             groups.Single().Inputs.Single(input => input.SourceSpan.Contains(r.Syntax.Span)).EvaluationStepOrdinal);
         var handleSteps = source.Handles.Select(h => readSteps[h.Syntax.Span]).ToArray();
-        int profileStep = Step(EvaluationStepKind.Value, source.Profile, [.. frozen.Select(c => c.EvaluationStepOrdinal)]);
+        // A later Bind reads the immutable template. Its factory and profile already ran
+        // at the declaration, even if previous bindings failed or never ran.
+        bool initializes = source.Retained is not { FirstUse: false };
+        int profileStep = initializes ? Step(EvaluationStepKind.Value, source.Profile, [.. frozen.Select(c => c.EvaluationStepOrdinal)]) :
+            Step(EvaluationStepKind.Value, source.Retained!.Read);
         int renderStep, valuesStep;
         if (!source.Combined)
         {
-            renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. readSteps.Values, profileStep]);
+            renderStep = initializes ? Step(EvaluationStepKind.Guard, source.Render, [.. readSteps.Values, profileStep]) : profileStep;
+            if (source.Retained is { FirstUse: true } retained) renderStep = Step(EvaluationStepKind.Value, retained.Read, renderStep);
             valuesStep = Step(EvaluationStepKind.Value, source.Values, renderStep);
         }
         else

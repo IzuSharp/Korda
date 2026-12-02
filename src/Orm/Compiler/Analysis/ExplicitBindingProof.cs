@@ -7,8 +7,8 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Analysis;
 
-// A direct Render(...).Bind(...).First(...) has one origin and one consumer. An
-// intermediate local, alias, member access, or unknown constructor cannot enter this proof.
+// Each bound invocation has one terminal consumer. A retained, reusable template can
+// supply separate Bind calls if its original declaration and live handle remain provable.
 internal static partial class ExplicitBindingProof
 {
     internal static ExplicitScalarBinding? Recognize(IInvocationOperation terminal, SemanticModel model, KnownMethodMatcher matcher,
@@ -30,8 +30,13 @@ internal static partial class ExplicitBindingProof
             bool combined = Match(bind, "execution.render-and-bind", out var bindMethod);
             var render = bind;
             var renderMethod = bindMethod;
-            if (!combined && (!Match(bind, "execution.bind", out bindMethod) ||
-                !Receiver(bind, out render) || !Match(render, "execution.render", out renderMethod))) return null;
+            RetainedTemplate? retained = null;
+            if (!combined)
+            {
+                if (!Match(bind, "execution.bind", out bindMethod)) return null;
+                if (!Receiver(bind, out render) && (retained = ReadTemplate(bind, model, matcher, token, out render)) is null) return null;
+                if (!Match(render, "execution.render", out renderMethod)) return null;
+            }
             if (render.Arguments is not [{ Value: IInvocationOperation query }, { Value: IInvocationOperation profile }, var third] ||
                 (!combined && third.ArgumentKind != ArgumentKind.DefaultValue) ||
                 !ProviderProfileFactory.IsTrusted(profile) || !Positional(render) || !Positional(query)) return null;
@@ -48,7 +53,7 @@ internal static partial class ExplicitBindingProof
                 pageHandle = count;
                 query = select;
             }
-            if (page is null && endpoint.ValueType is { } expressionType && query.Descendants().OfType<IInvocationOperation>().Any(call =>
+            if (retained is null && page is null && endpoint.ValueType is { } expressionType && query.Descendants().OfType<IInvocationOperation>().Any(call =>
                 matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "window.parameter" or "text.parameter" or "conditional.parameter" or "conditional.mixed" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter" or "array.parameter"))
                 return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, expressionType, model, matcher, token);
             if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
@@ -56,7 +61,7 @@ internal static partial class ExplicitBindingProof
 
             var valueType = endpoint.ValueType ?? PostgresDeclarationFactory.EnumProjection(field, endpoint.RowType, matcher, model.Compilation);
             if (valueType is null) return null;
-            if (page is null && query.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.parameter"))
+            if (retained is null && page is null && query.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.parameter"))
                 return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, valueType, model, matcher, token);
 
             var recipes = ImmutableArray.CreateBuilder<string>();
@@ -109,8 +114,13 @@ internal static partial class ExplicitBindingProof
             }
             if (!combined) recipes.Add(renderMethod!.ReplayRecipeId!);
             recipes.Add(bindMethod!.ReplayRecipeId!);
+            if (retained is not null && (declaration is not null || page is not null || handles.Count != 1)) return null;
             return new(render, bind, completeQuery, handles.ToImmutable(), profile, (combined ? third : bind.Arguments[1]).Value,
-                bindMethod, valueType, recipes.ToImmutable()) { Declaration = declaration, Receiver = declaration is null ? null : field.Instance, Page = page, Window = distinct };
+                bindMethod, valueType, recipes.ToImmutable())
+            {
+                Declaration = declaration, Receiver = declaration is null ? null : field.Instance,
+                Page = page, Window = distinct, Retained = retained
+            };
         }
 
         bool Match(IInvocationOperation call, string id, out MethodBinding? binding)
