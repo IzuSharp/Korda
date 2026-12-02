@@ -113,6 +113,12 @@ internal static class MySqlResultConversions
                     return choice.Branches.Any(b => Carries(b.Result)) || choice.Else is { } fallback && Carries(fallback);
                 case FunctionNode { Function: FunctionId.Greatest or FunctionId.Least } extremum when typeId is "int16" or "int32" or "int64":
                     return extremum.Arguments.Any(arg => Carries(arg) || arg is LiteralNode { Value: TypedLiteral.NullValue });
+                case FunctionNode { Function: FunctionId.Decode } decode
+                    when family == DatabaseFamily.MySql && typeId is "int16" or "int32":
+                    // DECODE writes a CASE. Only branch results and the final fallback determine its reader.
+                    for (int i = 2; i < decode.Arguments.Length - 1; i += 2)
+                        if (Carries(decode.Arguments[i])) return true;
+                    return Carries(decode.Arguments[^1]);
                 case FunctionNode { Function: FunctionId.Coalesce } coalesce:
                     return coalesce.Arguments.Any(Carries);
                 case FunctionNode { Function: FunctionId.NullIf } nullIf:

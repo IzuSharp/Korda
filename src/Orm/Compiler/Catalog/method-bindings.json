@@ -549829,6 +549829,1500 @@
       "EvaluationRecipeId": "capture.after-inputs",
       "ReplayRecipeId": "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured",
       "AvailabilityId": "atom.a02.value"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseModel.GetSearchedBranches``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.CaseModel",
+      "MethodName": "GetSearchedBranches",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlModelPair`2<Korda.Orm.Condition,Korda.Orm.SqlFieldOperand>>",
+      "OperationId": "model.a07.casemodel.getsearchedbranches",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseModel.GetSearchedBranches",
+      "ResultRuleId": "conditional.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.CaseModel.GetSearchedBranches",
+      "AvailabilityId": "model.a07.casemodel.getsearchedbranches"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseModel.GetValueBranches``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.CaseModel",
+      "MethodName": "GetValueBranches",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlModelPair`2<Korda.Orm.SqlFieldOperand,Korda.Orm.SqlFieldOperand>>",
+      "OperationId": "model.a07.casemodel.getvaluebranches",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseModel.GetValueBranches",
+      "ResultRuleId": "conditional.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.CaseModel.GetValueBranches",
+      "AvailabilityId": "model.a07.casemodel.getvaluebranches"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseModel.WithSearchedBranches``1(Korda.Orm.Field{``0},System.Collections.Generic.IEnumerable{Korda.Orm.SqlModelPair{Korda.Orm.Condition,Korda.Orm.SqlFieldOperand}})",
+      "DeclaringType": "Korda.Orm.CaseModel",
+      "MethodName": "WithSearchedBranches",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlModelPair`2<Korda.Orm.Condition,Korda.Orm.SqlFieldOperand>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.a07.casemodel.withsearchedbranches",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseModel.WithSearchedBranches",
+      "ResultRuleId": "conditional.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.CaseModel.WithSearchedBranches",
+      "AvailabilityId": "model.a07.casemodel.withsearchedbranches"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseModel.WithValueBranches``1(Korda.Orm.Field{``0},System.Collections.Generic.IEnumerable{Korda.Orm.SqlModelPair{Korda.Orm.SqlFieldOperand,Korda.Orm.SqlFieldOperand}})",
+      "DeclaringType": "Korda.Orm.CaseModel",
+      "MethodName": "WithValueBranches",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlModelPair`2<Korda.Orm.SqlFieldOperand,Korda.Orm.SqlFieldOperand>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.a07.casemodel.withvaluebranches",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseModel.WithValueBranches",
+      "ResultRuleId": "conditional.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.CaseModel.WithValueBranches",
+      "AvailabilityId": "model.a07.casemodel.withvaluebranches"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseOperations.Else``1(Korda.Orm.CaseBuilder{``0},Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.CaseOperations",
+      "MethodName": "Else",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.CaseBuilder`1<!!0>",
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a07.else.searched",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseOperations.Else",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.CaseOperations.Else",
+      "AvailabilityId": "atom.a07.else.searched"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseOperations.Else``2(Korda.Orm.SimpleCaseBuilder{``0,``1},Korda.Orm.Param{``1})",
+      "DeclaringType": "Korda.Orm.CaseOperations",
+      "MethodName": "Else",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+        "Korda.Orm.Param`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a07.else.simple",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseOperations.Else",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.CaseOperations.Else",
+      "AvailabilityId": "atom.a07.else.simple"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseOperations.MapFields``2(Korda.Orm.SimpleCaseBuilder{``0,``1},System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{Korda.Orm.Field{``0},Korda.Orm.Field{``1}}})",
+      "DeclaringType": "Korda.Orm.CaseOperations",
+      "MethodName": "MapFields",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+        "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<Korda.Orm.Field`1<!!0>,Korda.Orm.Field`1<!!1>>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+      "OperationId": "atom.a07.mapFields.simple",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseOperations.MapFields",
+      "ResultRuleId": "conditional.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.CaseOperations.MapFields",
+      "AvailabilityId": "atom.a07.mapFields.simple"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseOperations.When``1(Korda.Orm.CaseBuilder{``0},Korda.Orm.Condition,Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.CaseOperations",
+      "MethodName": "When",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.CaseBuilder`1<!!0>",
+        "Korda.Orm.Condition",
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.CaseBuilder`1<!!0>",
+      "OperationId": "atom.a07.when.searched",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseOperations.When",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.CaseOperations.When",
+      "AvailabilityId": "atom.a07.when.searched"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseOperations.When``2(Korda.Orm.SimpleCaseBuilder{``0,``1},``0,Korda.Orm.Param{``1})",
+      "DeclaringType": "Korda.Orm.CaseOperations",
+      "MethodName": "When",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+        "!!0",
+        "Korda.Orm.Param`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+      "OperationId": "atom.a07.when.simple",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseOperations.When",
+      "ResultRuleId": "conditional.mixed",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.CaseOperations.When",
+      "AvailabilityId": "atom.a07.when.simple"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseOperations.When``2(Korda.Orm.SimpleCaseBuilder{``0,``1},Korda.Orm.Field{``0},Korda.Orm.Param{``1})",
+      "DeclaringType": "Korda.Orm.CaseOperations",
+      "MethodName": "When",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Param`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+      "OperationId": "atom.a07.when.simple",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseOperations.When",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.CaseOperations.When",
+      "AvailabilityId": "atom.a07.when.simple"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseOperations.When``2(Korda.Orm.SimpleCaseBuilder{``0,``1},Korda.Orm.Param{``0},``1)",
+      "DeclaringType": "Korda.Orm.CaseOperations",
+      "MethodName": "When",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+        "Korda.Orm.Param`1<!!0>",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+      "OperationId": "atom.a07.when.simple",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseOperations.When",
+      "ResultRuleId": "conditional.mixed",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.CaseOperations.When",
+      "AvailabilityId": "atom.a07.when.simple"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseOperations.When``2(Korda.Orm.SimpleCaseBuilder{``0,``1},Korda.Orm.Param{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.CaseOperations",
+      "MethodName": "When",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+        "Korda.Orm.Param`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+      "OperationId": "atom.a07.when.simple",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseOperations.When",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.CaseOperations.When",
+      "AvailabilityId": "atom.a07.when.simple"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseOperations.When``2(Korda.Orm.SimpleCaseBuilder{``0,``1},Korda.Orm.Param{``0},Korda.Orm.Param{``1})",
+      "DeclaringType": "Korda.Orm.CaseOperations",
+      "MethodName": "When",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+        "Korda.Orm.Param`1<!!0>",
+        "Korda.Orm.Param`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+      "OperationId": "atom.a07.when.simple",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseOperations.When",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.CaseOperations.When",
+      "AvailabilityId": "atom.a07.when.simple"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseValueStep`1.MapFields``1(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{Korda.Orm.Field{`0},Korda.Orm.Field{``0}}})",
+      "DeclaringType": "Korda.Orm.CaseValueStep`1",
+      "MethodName": "MapFields",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<Korda.Orm.Field`1<!0>,Korda.Orm.Field`1<!!0>>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>",
+      "OperationId": "atom.a07.mapFields.first",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseValueStep`1.MapFields",
+      "ResultRuleId": "conditional.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.CaseValueStep`1.MapFields",
+      "AvailabilityId": "atom.a07.mapFields.first"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.Coalesce``1(Korda.Orm.Field{System.Nullable{``0}},Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "Coalesce",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a07.coalesce",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.Coalesce",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.Coalesce",
+      "AvailabilityId": "atom.a07.coalesce"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.CoalesceReference``1(Korda.Orm.Field{``0},Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "CoalesceReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a07.coalesce",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.CoalesceReference",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.CoalesceReference",
+      "AvailabilityId": "atom.a07.coalesce"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.NullIf``1(Korda.Orm.Field{``0},Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "NullIf",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "atom.a07.nullIf",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.NullIf",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.NullIf",
+      "AvailabilityId": "atom.a07.nullIf"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.NullIf``1(Korda.Orm.Field{System.Nullable{``0}},Korda.Orm.Param{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "NullIf",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "Korda.Orm.Param`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "atom.a07.nullIf",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.NullIf",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.NullIf",
+      "AvailabilityId": "atom.a07.nullIf"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.NullIfReference``1(Korda.Orm.Field{``0},Korda.Orm.Param{``0})",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "NullIfReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Param`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "atom.a07.nullIf",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.NullIfReference",
+      "ResultRuleId": "conditional.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.NullIfReference",
+      "AvailabilityId": "atom.a07.nullIf"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Decode``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1},System.ValueTuple{Korda.Orm.Field{``0},Korda.Orm.Field{``1}}[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Decode",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>",
+        "System.ValueTuple`2<Korda.Orm.Field`1<!!0>,Korda.Orm.Field`1<!!1>>[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a07.decode",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Decode",
+      "ResultRuleId": "conditional.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Decode",
+      "AvailabilityId": "atom.a07.decode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseOperations.MapValues``2(Korda.Orm.SimpleCaseBuilder{``0,``1},System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{``0,``1}})",
+      "DeclaringType": "Korda.Orm.CaseOperations",
+      "MethodName": "MapValues",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+        "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<!!0,!!1>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!!0,!!1>",
+      "OperationId": "atom.a07.mapValues.simple",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseOperations.MapValues",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.CaseOperations.MapValues",
+      "AvailabilityId": "atom.a07.mapValues.simple"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CaseValueStep`1.MapValues``1(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{`0,``0}},Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.CaseValueStep`1",
+      "MethodName": "MapValues",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<System.Collections.Generic.KeyValuePair`2<!0,!!0>>",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SimpleCaseBuilder`2<!0,!!0>",
+      "OperationId": "atom.a07.mapValues.first",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CaseValueStep`1.MapValues",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.CaseValueStep`1.MapValues",
+      "AvailabilityId": "atom.a07.mapValues.first"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.Decode``2(Korda.Orm.Field{``0},``0,``1)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "Decode",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+      "OperationId": "atom.a07.decode",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.Decode",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.Decode",
+      "AvailabilityId": "atom.a07.decode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.Decode``2(Korda.Orm.Field{``0},``0,``1,System.Object[])",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "Decode",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0",
+        "!!1",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+      "OperationId": "model.a07.fieldoperations.decode.raw",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.Decode",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.Decode",
+      "AvailabilityId": "model.a07.fieldoperations.decode.raw"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.DecodeReference``2(Korda.Orm.Field{``0},``0,``1)",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "DecodeReference",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a07.decode",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.DecodeReference",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.DecodeReference",
+      "AvailabilityId": "atom.a07.decode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.FieldOperations.DecodeReference``2(Korda.Orm.Field{``0},``0,``1,System.Object[])",
+      "DeclaringType": "Korda.Orm.FieldOperations",
+      "MethodName": "DecodeReference",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0",
+        "!!1",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "model.a07.fieldoperations.decode.raw",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.FieldOperations.DecodeReference",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.FieldOperations.DecodeReference",
+      "AvailabilityId": "model.a07.fieldoperations.decode.raw"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Choose``2(Korda.Orm.Field{System.Int32},Korda.Orm.SqlType{``0},Korda.Orm.SqlType{``1},``0[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Choose",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Int32>",
+        "Korda.Orm.SqlType`1<!!0>",
+        "Korda.Orm.SqlType`1<!!1>",
+        "!!0[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a07.choose",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Choose",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Choose",
+      "AvailabilityId": "atom.a07.choose"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Choose``2(System.Int32,Korda.Orm.SqlType{``0},Korda.Orm.SqlType{``1},``0[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Choose",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "System.Int32",
+        "Korda.Orm.SqlType`1<!!0>",
+        "Korda.Orm.SqlType`1<!!1>",
+        "!!0[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a07.choose",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Choose",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Choose",
+      "AvailabilityId": "atom.a07.choose"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Decode``2(``0,``0,``1)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Decode",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "!!0",
+        "!!0",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+      "OperationId": "atom.a07.decode",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Decode",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Decode",
+      "AvailabilityId": "atom.a07.decode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Decode``2(``0,``0,``1,System.Object[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Decode",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "!!0",
+        "!!0",
+        "!!1",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!1>>",
+      "OperationId": "model.a07.sql.decode.raw",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Decode",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Decode",
+      "AvailabilityId": "model.a07.sql.decode.raw"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Decode``2(``0,Korda.Orm.SqlType{``0},``1,Korda.Orm.SqlType{``1},System.ValueTuple{``0,``1}[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Decode",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "!!0",
+        "Korda.Orm.SqlType`1<!!0>",
+        "!!1",
+        "Korda.Orm.SqlType`1<!!1>",
+        "System.ValueTuple`2<!!0,!!1>[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a07.decode",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Decode",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Decode",
+      "AvailabilityId": "atom.a07.decode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DecodeReference``2(``0,``0,``1)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DecodeReference",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "!!0",
+        "!!0",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "atom.a07.decode",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DecodeReference",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.DecodeReference",
+      "AvailabilityId": "atom.a07.decode"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.DecodeReference``2(``0,``0,``1,System.Object[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "DecodeReference",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "!!0",
+        "!!0",
+        "!!1",
+        "System.Object[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!1>",
+      "OperationId": "model.a07.sql.decode.raw",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.DecodeReference",
+      "ResultRuleId": "conditional.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.DecodeReference",
+      "AvailabilityId": "model.a07.sql.decode.raw"
     }
   ]
 }
