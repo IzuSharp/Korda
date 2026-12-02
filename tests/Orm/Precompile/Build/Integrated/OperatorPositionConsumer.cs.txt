@@ -6,7 +6,7 @@ internal static class OperatorPositionConsumer
     [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "The ordinary control must throw at construction; Auto and Require reject the source with ORMPC008.")]
     private static bool? InvalidSwap(OrmSession s) => Sql.Select(Sql.Field(Sql.One().Gt(Sql.Two()).Swap())).First(s);
 
-    internal static void Verify(OrmSession session)
+    internal static void Verify(OrmSession session, DatabaseFamily family)
     {
         foreach (bool compiled in new[] { false, true })
         {
@@ -23,7 +23,11 @@ internal static class OperatorPositionConsumer
             double pi = compiled ? CompiledOperatorQueries.Pi(session) : OrdinaryOperatorQueries.Pi(session);
             double tau = compiled ? CompiledOperatorQueries.Tau(session) : OrdinaryOperatorQueries.Tau(session);
             double random = compiled ? CompiledOperatorQueries.RandomValue(session) : OrdinaryOperatorQueries.RandomValue(session);
-            if (Math.Abs(pi - Math.PI) > 0.000001 || Math.Abs(tau - Math.Tau) > 0.000001 || !(random >= 0 && random <= 1))
+            // The pinned SQLite RANDOM() has a signed integer domain, represented by the declared Float64 result.
+            bool domain = family == DatabaseFamily.Sqlite
+                ? double.IsFinite(random) && Math.Truncate(random) == random && Math.Abs(random) <= 9223372036854775808D
+                : random >= 0 && random <= 1;
+            if (Math.Abs(pi - Math.PI) > 0.000001 || Math.Abs(tau - Math.Tau) > 0.000001 || !domain)
                 throw new Exception("A zero-argument numeric function returned the wrong value or range.");
             if (count != 0 || unary != "A" || power != 9 || delimiter != "," || bucket != 2 || seed != 2 ||
                 path != "$.other" || outcome != (int)JsonPathOutcome.Null || mask != 0 || swapped != false)
