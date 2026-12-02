@@ -89,6 +89,9 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/select_record_bounds.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/scalar_select_predicates.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/field_predicate_sources.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/window_frame_sources.py", row_fields], check=True)
+        for family in ("E00", "E10"):
+            subprocess.run([sys.executable, HERE.parent / "Corpus/analytic_sources.py", row_fields, family], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/aggregate_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/unique_constraint_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/nested_row_results.py", row_fields / "multisets"], check=True)

@@ -152,6 +152,17 @@ if (args is [_, _, "qualified-joins", var joins])
     DegreeSourceCases.Verify(joins, "qualified-joins.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "analytic-sources", var analyticDirectory])
+{
+    foreach (string family in new[] { "e00", "e10" })
+        DegreeSourceCases.Verify(analyticDirectory, family + "-analytic-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "window-frame-sources", var windows])
+{
+    DegreeSourceCases.Verify(windows, "window-frame-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "aggregate-sources", var aggregates])
 {
     DegreeSourceCases.Verify(aggregates, "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -297,6 +308,9 @@ DegreeSourceCases.Verify(args[3], "cte-prefix-queries.json", compilation.RemoveA
 DegreeSourceCases.Verify(args[3], "relational-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "pattern-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "condition-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+foreach (string family in new[] { "e00", "e10" })
+    DegreeSourceCases.Verify(args[3], family + "-analytic-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "window-frame-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "array-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "xml-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "table-ddl-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);

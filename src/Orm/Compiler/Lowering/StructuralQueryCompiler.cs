@@ -31,6 +31,7 @@ internal static class StructuralQueryCompiler
     {
         bool structuralField = source.Descendants().OfType<IPropertyReferenceOperation>().Any(p =>
             p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId is "declared.closed-fragment" or "relation.named-columns" or "model.collection" or "mutation.delta-table" or "composite.record-origin");
+        bool? retainsWindowTable = null;
         bool capturedWindow = false, valueInputs = false, operatorModel = false, joinInspection = false;
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
@@ -68,7 +69,14 @@ internal static class StructuralQueryCompiler
                 valueInputs = true;
             if (rule == "window.closed" && nested?.ReplayRecipeId is "Korda.Orm.WindowBound.Preceding" or "Korda.Orm.WindowBound.Following" &&
                 call.Arguments is [{ Parameter.Type: INamedTypeSymbol { Name: "Field" } }]) valueInputs = true;
-            if (rule == "window.captured") capturedWindow = true;
+            if (nested?.OperationId?.StartsWith("model.e10.", StringComparison.Ordinal) == true) structuralField = true;
+            if (rule == "window.captured")
+            {
+                retainsWindowTable ??= source.Descendants().OfType<ILocalReferenceOperation>().Any(local =>
+                    local.Type?.ToDisplayString() == typeof(Table).FullName);
+                if (retainsWindowTable.Value) (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
+                else capturedWindow = true;
+            }
             if (!StructuralSqlOperand.IsLiteralReplacement(call, nested, matcher) && rule is "relation.record-column" or "relation.record-values" or "relation.array-values" or "reference.records" or "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured-value" or "array.captured" or "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
             if (nested?.ReplayRecipeId == "Korda.Orm.Sql.Sequence" && call.Parent is IPropertyReferenceOperation { Property.GetMethod: { } getter } &&
                 matcher.Match(getter).Binding?.ResultRuleId == "sequence.closed") structuralField = true;
