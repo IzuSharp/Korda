@@ -72,6 +72,27 @@ internal sealed partial class StructuralSqlOperand
                 _ => throw new Unproved(call, "ORMPC004", "A table row requires explicit, ordered SQL fields.")
             };
         }
+        else if (binding.ResultRuleId == "relation.captured-series" && id == "Korda.Orm.Sql.GenerateSeries" &&
+            binding.SemanticRecipeId == id && ReferenceEquals(call, CapturedCall))
+        {
+            var fields = new Field<int>[call.Arguments.Length];
+            var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>();
+            // The method body wraps raw values in parameter order after C# has evaluated every argument.
+            foreach (var argument in call.Arguments.OrderBy(a => a.Parameter!.Ordinal))
+            {
+                int ordinal = argument.Parameter!.Ordinal;
+                if (binding.ParameterRoles[ordinal].Role == ArgumentRole.RuntimeValue)
+                {
+                    fields[ordinal] = ParameterField(SqlTypes.Int32, slots.Count);
+                    slots.Add(new(slots.Count, argument, SqlTypes.Int32.Descriptor, StructuralInputType.Int32));
+                }
+                else if (Read(argument.Value, argument.Parameter.Type) is Field<int> field) fields[ordinal] = field;
+                else throw new Unproved(argument, "ORMPC004", "The series bound requires a closed integer field.");
+            }
+            CapturedSlots = slots.ToImmutable();
+            result = fields.Length == 2 ? Sql.GenerateSeries(fields[0], fields[1]) : Sql.GenerateSeries(fields[0], fields[1], fields[2]);
+            IncludesStructuralQuery = true;
+        }
         else if (binding.ResultRuleId == "relation.closed-source" && id == binding.SemanticRecipeId &&
             id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
         {
