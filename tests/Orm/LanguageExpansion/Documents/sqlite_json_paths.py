@@ -217,6 +217,13 @@ def verify(db, directory):
         ("list", "[8]", "{}", -17),
         ("nested", '{"n":[{},{"v":3}]}', "{}", -17),
         ("nested", '{"n":[]}', "[]", -19),
+        ("item-types", '[22,true,false,null,"x",[],{}]', '["number","boolean","boolean","null","string","array","object"]', -17),
+        ("strict-item-sizes", "[[],[0,1]]", "[0,2]", -17),
+        ("strict-item-sizes", "[[],1]", "{}", -17),
+        ("item-size", "null", "[1]", 1),
+        ("item-size", "[1,2]", "[2]", 2),
+        ("item-size-type", "[2,3]", '["number"]', -17),
+        ("item-type-key", '{"type()":32}', "[32]", 32),
     ):
         check("strict-" + label, (document,), wrapped)
         check("strict-scalar-" + label, (document,), value)

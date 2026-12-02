@@ -154,7 +154,10 @@ internal static class SqliteJsonPathCases
         foreach (var (label, expression) in new[] {
             ("member", " StRiCt $.n "), ("mixed", "strict $[*].n"), ("element", "strict $[0]"),
             ("array", "strict $[*]"), ("range", "strict $[0 to last]"), ("invalid-range", "strict $[1 to 0]"),
-            ("list", "strict $[0,2,0]"), ("nested", "strict $.n[*].v") })
+            ("list", "strict $[0,2,0]"), ("nested", "strict $.n[*].v"),
+            ("item-types", "$[*].TyPe()"), ("strict-item-sizes", "strict $[*].size()"),
+            ("item-size", "$.size()"), ("item-size-type", "$.size().type()"),
+            ("item-type-key", "$.\"type()\"") })
         {
             var source = Sql.Literal(expression, SqlTypes.Text);
             Emit("strict-" + label, Sql.JsonQuery(input, source).WithUnconditionalWrapper().Returning(type)
@@ -163,7 +166,7 @@ internal static class SqliteJsonPathCases
                 .DefaultOnEmpty(Sql.Literal((int?)-19, SqlTypes.NullableInt32))
                 .DefaultOnError(Sql.Literal((int?)-17, SqlTypes.NullableInt32)), doc);
         }
-        foreach (var invalid in new[] { "$.*", "$[*].*", "$[**]", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
+        foreach (var invalid in new[] { "$.*", "$[*].*", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");

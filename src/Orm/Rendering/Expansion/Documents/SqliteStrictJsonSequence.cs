@@ -22,9 +22,11 @@ internal static class SqliteStrictJsonSequence
                   UNION ALL SELECT json_remove(doc,s.p),n+1 FROM member WHERE json_remove(doc,s.p) -> s.p IS NOT NULL
                 ) SELECT doc -> s.p FROM member ORDER BY n DESC LIMIT 1)
                 WHEN s.op='[' AND json_type(w.item)='array' THEN w.item -> s.p
+                WHEN s.op='t' THEN {{SqliteJsonSequenceWriter.ItemType}}
+                WHEN s.op='s' AND json_type(w.item)='array' THEN CAST(json_array_length(w.item) AS TEXT)
               END, w.ord
               FROM walk w JOIN steps s ON s.i=w.i
-              WHERE w.item IS NOT NULL AND s.op IN ('.','[')
+              WHERE w.item IS NOT NULL AND s.op IN ('.','[','s','t')
               UNION ALL
               SELECT w.i+1, w.item -> CAST(a.key AS INTEGER), w.ord || printf('%010d%010d',s.part,a.key)
               FROM walk w JOIN steps s ON s.i=w.i JOIN json_each(w.item) a
