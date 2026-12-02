@@ -60,9 +60,10 @@ foreach (int limit in new[] { 32766, 41 }) {
     outcomes = sorted((s for s in sites if s["source"]["logicalPath"] == "CorrelatedJsonQueries.cs"),
                       key=lambda s: s["source"]["startLine"])
     controls = [s for s in sites if s["source"]["logicalPath"] == "OriginalCorrelatedJsonQueries.cs"]
-    assert len(outcomes) == len(controls) == 3 and all(s["classification"] == "RuntimeExplicit" for s in controls)
-    for site in outcomes[:2]:
+    assert len(outcomes) == len(controls) == 6 and all(s["classification"] == "RuntimeExplicit" for s in controls)
+    for site in [*outcomes[:2], *outcomes[3:5]]:
         assert site["classification"] == "Compiled" and site["templates"], site
         assert {"document.json-value", "atom.a02.value"} <= set(site["bindingIds"])
-    assert "subquery.scalar" in outcomes[1]["bindingIds"]
+    assert all("subquery.scalar" in outcomes[i]["bindingIds"] for i in (1, 4))
+    assert outcomes[5]["classification"] == "Compiled" and "document.json-query" in outcomes[5]["bindingIds"]
     assert outcomes[2]["classification"] == "RuntimeOptimizationMiss" and outcomes[2]["missReasons"] == ["ORMPC027"], outcomes[2]
