@@ -1,0 +1,100 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CardinalityMappingConsumer
+{
+    internal delegate int Sync(int bucket, int limit, Func<OrmSession> session, Func<CompiledMapping<int>> mapping);
+    internal delegate Task<int> Async(int bucket, int limit, Func<OrmSession> session, Func<CompiledMapping<int>> mapping, Func<CancellationToken> token);
+    internal sealed record Routes(Sync[] SyncCalls, Async[] AsyncCalls);
+
+    private sealed class MappingWitness : CompiledMapping<int>
+    {
+        internal int Binds;
+        internal Exception? BindingFailure;
+        internal MappingWitness() : base(Mapping<int>.Get().Members) { }
+        public override Dapper.RowFactory<int> Bind(ResultShape shape, ProviderServices services)
+        {
+            Binds++;
+            if (BindingFailure is { } failure) throw failure;
+            return Mapping<int>.Get().Bind(shape, services);
+        }
+        public override Dapper.RowFactory<int> BindRaw(ProviderServices services) =>
+            throw new Exception("The resolved scalar lost its typed result shape.");
+    }
+
+    internal static void CreateRows(DbConnection db)
+    {
+        using var cmd = db.CreateCommand();
+        foreach (string sql in new[] {
+            "CREATE TEMPORARY TABLE emit_cardinality(k INTEGER NOT NULL, n INTEGER NULL)",
+            "INSERT INTO emit_cardinality VALUES (1,37),(2,41),(2,41),(3,NULL)" })
+        {
+            cmd.CommandText = sql;
+            cmd.ExecuteNonQuery();
+        }
+    }
+
+    internal static void Verify(OrmSession session, int limit, Routes compiled, Routes original)
+    {
+        var witness = new MappingWitness();
+        foreach (bool asynchronous in new[] { false, true })
+        for (int kind = 0; kind < 4; kind++)
+        {
+            foreach (int bucket in new[] { 0, 1, 2, 3 })
+            {
+                var off = Call(original, bucket, "rows");
+                var on = Call(compiled, bucket, "rows");
+                if (off != on) throw new Exception($"Cardinality differed: {kind}, {bucket}, {asynchronous}: {off}, {on}");
+                if (bucket == 3 && off.Code != "KORM-MAP-003" ||
+                    bucket == 0 && kind is 0 or 2 && off.Error != typeof(InvalidOperationException) ||
+                    bucket == 2 && kind >= 2 && off.Error != typeof(InvalidOperationException) ||
+                    (bucket == 1 || bucket == 2 && kind < 2 || bucket == 0 && kind is 1 or 3) &&
+                        (off.Error != null || off.Value != (bucket == 1 ? 37 : bucket == 2 ? 41 : 0)))
+                    throw new Exception($"Incorrect cardinality or required NULL: {kind}, {bucket}, {off}.");
+            }
+            foreach (string fault in asynchronous ? new[] {"null", "mapping", "cancel"} : new[] {"null", "mapping"})
+            {
+                var off = Call(original, 1, fault);
+                var on = Call(compiled, 1, fault);
+                if (off != on || off.ReturnedTask || fault == "null" && off.Code != "KORM-MAP-001" ||
+                    fault == "mapping" && off.Error != typeof(FormatException) ||
+                    fault == "cancel" && off.Error != typeof(OperationCanceledException))
+                    throw new Exception($"Wrong synchronous admission: {kind}, {asynchronous}, {fault}, {off}, {on}.");
+            }
+
+            (int? Value, Type? Error, string? Code, bool ReturnedTask) Call(Routes route, int bucket, string mode)
+            {
+                var marker = new FormatException("mapping witness");
+                var events = new List<string>();
+                var token = new CancellationToken(mode == "cancel");
+                witness.BindingFailure = mode == "mapping" ? marker : null;
+                int before = witness.Binds;
+                bool returned = false;
+                int? value = null;
+                Exception? error = null;
+                CompiledMapping<int> Mapping() { events.Add("mapping"); return mode == "null" ? null! : witness; }
+                OrmSession Session() { events.Add("session"); return session; }
+                CancellationToken Token() { events.Add("token"); return token; }
+                try
+                {
+                    if (asynchronous)
+                    {
+                        var pending = route.AsyncCalls[kind](bucket, limit, Session, Mapping, Token);
+                        returned = true;
+                        value = pending.GetAwaiter().GetResult();
+                    }
+                    else value = route.SyncCalls[kind](bucket, limit, Session, Mapping);
+                }
+                catch (Exception observed) { error = observed; }
+                string trace = string.Join(",", events);
+                if (trace != (asynchronous ? "mapping,session,token" : "mapping,session") ||
+                    witness.Binds - before != (mode is "null" or "cancel" ? 0 : 1) ||
+                    mode == "mapping" && !ReferenceEquals(error, marker) ||
+                    mode == "cancel" && (error is not OperationCanceledException cancelled || cancelled.CancellationToken != token))
+                    throw new Exception($"Mapping/preflight changed: {kind}, {asynchronous}, {mode}, {trace}, binds={witness.Binds-before}", error);
+                return (value, error?.GetType(), error is KordaOrmException orm ? orm.Code : error?.Data["KordaCode"] as string, returned);
+            }
+        }
+    }
+}

@@ -12,6 +12,7 @@ import xml.etree.ElementTree as XML
 
 import dynamic_structures
 import portable_carriers
+import cardinality_mappings
 import dto_projection
 import reusable_templates
 import routine_profiles
@@ -225,6 +226,7 @@ def verify(root):
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
     physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
+    cardinality_mappings.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     correlated_grouping.verify(root, app / "NuGet.Config", VERSION, env, run)
     repeat_emission.verify(root, app / "NuGet.Config", VERSION, env, run)
