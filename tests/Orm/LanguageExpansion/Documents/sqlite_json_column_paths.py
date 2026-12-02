@@ -33,6 +33,15 @@ def verify(directory):
             assert db.execute(sql).fetchone() == (None,), case
             db.execute("UPDATE path_rows SET p='$.items[0]', doc=? WHERE id=1",(doc,))
 
+        # Both rows use the same template and document. The result descriptor is fixed
+        # while the SQL path, result storage class and selected fallback change by row.
+        for id, path in [(1, "$.short"), (2, "$.long")]:
+            db.execute("UPDATE path_rows SET doc=?, p=? WHERE id=?",
+                       (json.dumps({"short": "🚀", "long": r"\x0041"}), path, id))
+        for suffix, expected in [("width", ["🚀", "no"]), ("binary", ["🚀".encode(), bytes.fromhex("0041")])]:
+            expression = (directory / f"sqlite-path-column-{suffix}.sql").read_text()
+            assert [v for v, in db.execute("SELECT " + expression + " FROM path_rows ORDER BY id")] == expected
+
 
 def verify_oracle(directory, run):
     docs = [None, 'null', '42', '[]', '{}', '"hello"', '{"items":[1,2,null]}',

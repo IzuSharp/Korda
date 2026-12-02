@@ -8,6 +8,11 @@ internal static class SqliteJsonColumnPathCases
         var table = Table.Define(Sql.Name("path_rows"));
         var document = table.Column("doc", Sql.NullableJsonType);
         var path = table.Column("p", SqlTypes.Text);
+        var value = Sql.JsonValue(document, path);
+        File.WriteAllText(Path.Combine(directory, "sqlite-path-column-width.sql"),
+            writer.Render(value.Returning(SqlTypes.NullableText.Length(2)).DefaultOnError(Sql.Literal("no", SqlTypes.NullableText.Length(2))).Node));
+        File.WriteAllText(Path.Combine(directory, "sqlite-path-column-binary.sql"),
+            writer.Render(value.Returning(SqlTypes.NullableBinary).Node));
         foreach (bool query in new[] { false, true })
         {
             var receiver = query ? Sql.JsonQuery(document, path) : Sql.JsonValue(document, path);

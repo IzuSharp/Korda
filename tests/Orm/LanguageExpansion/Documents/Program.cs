@@ -92,6 +92,7 @@ MySqlJsonValueCases.Run(args[0]);
 SqliteJsonPathCases.Run(args[0]);
 SqliteJsonRegexCases.Run(args[0]);
 SqliteJsonColumnPathCases.Run(args[0]);
+SqliteJsonScalarWireCases.Run(args[0]);
 PostgresJsonValueCases.Run(args[0]);
 MySqlDocumentPathCases.Run(args[0], DatabaseFamily.MySql, DatabaseFamily.MariaDb);
 MySqlTemporalPrecisionCases.Run(args[0], DatabaseFamily.MySql);
