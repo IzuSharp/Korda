@@ -295,8 +295,8 @@ internal static class SqliteJsonPathCases
             integerInput, fallbackReal);
         Emit("independent-float-absent", Sql.JsonValue(Sql.JsonArray(), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableFloat64).Default(fallbackReal).OnEmpty(), fallbackReal);
-        Emit("independent-float-literal", Sql.JsonValue(Sql.JsonArray(Sql.Literal(0.5)), Sql.Literal("$[0]"))
-            .Returning(SqlTypes.NullableFloat64));
+        var half = Sql.JsonValue(Sql.JsonArray(Sql.Literal(0.5)), Sql.Literal("$[0]")).Returning(SqlTypes.NullableFloat64);
+        File.WriteAllText(Path.Combine(directory, "sqlite-path-independent-float-literal.sql"), SqlRenderer.Render(Sql.Select(half), profile).Sql);
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
         Reject(Sql.JsonValue(Sql.JsonArray(Sql.Literal(1.0000000000000002)), Sql.Literal("$[0]"))
