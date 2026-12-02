@@ -61,8 +61,8 @@ internal static class DocumentPathPolicyFixture
                         : name.Contains("ErrorOnEmpty", StringComparison.Ordinal) ? field.ErrorOnEmpty()
                         : name.Contains("NullOnError", StringComparison.Ordinal) ? field.NullOnError()
                         : name.Contains("ErrorOnError", StringComparison.Ordinal) ? field.ErrorOnError()
-                        : name.Contains("DefaultOnEmpty", StringComparison.Ordinal) ? field.Default(fallback).OnEmpty()
-                        : name.Contains("DefaultOnError", StringComparison.Ordinal) ? field.Default(fallback).OnError()
+                        : name.Contains("DefaultOnEmpty", StringComparison.Ordinal) ? (name.StartsWith("Value", StringComparison.Ordinal) ? field.Default(fallback).OnEmpty() : field.DefaultOnEmpty(fallback))
+                        : name.Contains("DefaultOnError", StringComparison.Ordinal) ? (name.StartsWith("Value", StringComparison.Ordinal) ? field.Default(fallback).OnError() : field.DefaultOnError(fallback))
                         : name.Contains("Returning", StringComparison.Ordinal) ? field
                         : throw new InvalidOperationException(name);
                     return SqlRenderer.Render(Sql.Select(selected), profile.Profile).Sql;

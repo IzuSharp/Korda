@@ -40,7 +40,8 @@ def write(app, paths=PATHS):
                     sentinel = "empty" if policy == "DefaultOnEmpty" else "error"
                     fallback = (f'Sql.Value("{sentinel}", SqlTypes.NullableText)' if receiver == "Value" else
                                 f'Sql.Value(Sql.JsonOrNull({json.dumps(json.dumps(sentinel))}))')
-                    sql += f".Default({fallback}).{policy.removeprefix('Default')}()"
+                    sql += (f".Default({fallback}).{policy.removeprefix('Default')}()" if receiver == "Value"
+                            else f".{policy}({fallback})")
                 elif policy != "Returning":
                     sql += f".{policy}()"
                 methods.append(f"    internal static string? {name}(Func<JsonText?> doc, Func<string> path, Func<OrmSession> session)"
@@ -79,7 +80,7 @@ def operations(catalog):
         assert key not in originals
         originals[key] = row["Id"], row["OperationId"]
     assert len(originals) == 12 and len({op for _, op in originals.values()}) == 7
-    # A staged DEFAULT on a query uses the same bound CLR member as JSON_VALUE.
+    # JSON_QUERY uses its direct outcome setter. Only the staged JSON_VALUE spelling owns the two pinned default-step declarations.
     for name in ("DefaultOnEmpty", "DefaultOnError"):
         originals["Query", name] = originals["Value", name]
     return originals
