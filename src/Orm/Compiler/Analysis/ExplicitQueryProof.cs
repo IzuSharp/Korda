@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Lowering;
+using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -39,27 +40,48 @@ internal static class ExplicitQueryProof
                     factory.Arguments is not [{ Value.ConstantValue.Value: string name }, { Value: var descriptor }] ||
                     read.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
                     !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Param`1")) ||
-                    (carrier.SpecialType == SpecialType.System_UInt64 ? ScalarValueType.UInt64 : ScalarValueType.Find(carrier)) is not { } scalar || read.Local.RefKind != RefKind.None ||
+                    read.Local.RefKind != RefKind.None ||
                     variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                     ExplicitBindingProof.HasWrite(block, read.Local, model, token)) return null;
-                bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.KnownDescriptor(model, descriptor, nameof(SqlTypes.NullableText));
-                if (!optionalText && !ScalarExpressionPlanner.KnownDescriptor(model, descriptor, scalar.Member)) return null;
                 var id = new SlotId(parameters.Count + (mixed ? 2L : 1L));
-                IField? field = scalar.Member switch
+                string sourceType;
+                IField? field;
+                if ((carrier.SpecialType == SpecialType.System_UInt64 ? ScalarValueType.UInt64 : ScalarValueType.Find(carrier)) is { } scalar)
                 {
-                    nameof(SqlTypes.UInt64) => Field(SqlTypes.UInt64),
-                    nameof(SqlTypes.Int16) => Field(SqlTypes.Int16), nameof(SqlTypes.NullableInt16) => Field(SqlTypes.NullableInt16),
-                    nameof(SqlTypes.Float32) => Field(SqlTypes.Float32), nameof(SqlTypes.NullableFloat32) => Field(SqlTypes.NullableFloat32),
-                    nameof(SqlTypes.Float64) => Field(SqlTypes.Float64), nameof(SqlTypes.NullableFloat64) => Field(SqlTypes.NullableFloat64),
-                    nameof(SqlTypes.Decimal) => Field(SqlTypes.Decimal), nameof(SqlTypes.NullableDecimal) => Field(SqlTypes.NullableDecimal),
-                    nameof(SqlTypes.Boolean) => Field(SqlTypes.Boolean), nameof(SqlTypes.NullableBoolean) => Field(SqlTypes.NullableBoolean),
-                    nameof(SqlTypes.Int32) => Field(SqlTypes.Int32), nameof(SqlTypes.NullableInt32) => Field(SqlTypes.NullableInt32),
-                    nameof(SqlTypes.Int64) => Field(SqlTypes.Int64), nameof(SqlTypes.NullableInt64) => Field(SqlTypes.NullableInt64),
-                    nameof(SqlTypes.Text) when optionalText => Field(SqlTypes.NullableText),
-                    nameof(SqlTypes.Text) => Field(SqlTypes.Text), _ => null
-                };
+                    bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.KnownDescriptor(model, descriptor, nameof(SqlTypes.NullableText));
+                    if (!optionalText && !ScalarExpressionPlanner.KnownDescriptor(model, descriptor, scalar.Member)) return null;
+                    sourceType = scalar.SourceKeyword(carrier);
+                    field = scalar.Member switch
+                    {
+                        nameof(SqlTypes.UInt64) => Field(SqlTypes.UInt64),
+                        nameof(SqlTypes.Int16) => Field(SqlTypes.Int16), nameof(SqlTypes.NullableInt16) => Field(SqlTypes.NullableInt16),
+                        nameof(SqlTypes.Float32) => Field(SqlTypes.Float32), nameof(SqlTypes.NullableFloat32) => Field(SqlTypes.NullableFloat32),
+                        nameof(SqlTypes.Float64) => Field(SqlTypes.Float64), nameof(SqlTypes.NullableFloat64) => Field(SqlTypes.NullableFloat64),
+                        nameof(SqlTypes.Decimal) => Field(SqlTypes.Decimal), nameof(SqlTypes.NullableDecimal) => Field(SqlTypes.NullableDecimal),
+                        nameof(SqlTypes.Boolean) => Field(SqlTypes.Boolean), nameof(SqlTypes.NullableBoolean) => Field(SqlTypes.NullableBoolean),
+                        nameof(SqlTypes.Int32) => Field(SqlTypes.Int32), nameof(SqlTypes.NullableInt32) => Field(SqlTypes.NullableInt32),
+                        nameof(SqlTypes.Int64) => Field(SqlTypes.Int64), nameof(SqlTypes.NullableInt64) => Field(SqlTypes.NullableInt64),
+                        nameof(SqlTypes.Text) when optionalText => Field(SqlTypes.NullableText),
+                        nameof(SqlTypes.Text) => Field(SqlTypes.Text), _ => null
+                    };
+                }
+                else
+                {
+                    if (descriptor is not IPropertyReferenceOperation { Property.Name: "Type", Instance: { } owner } property ||
+                        !SymbolEqualityComparer.Default.Equals(property.Property.ContainingType.OriginalDefinition,
+                            model.Compilation.GetTypeByMetadataName("Korda.Orm.SqlArrayType`2"))) return null;
+                    try
+                    {
+                        var declarationReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>());
+                        if (declarationReader.Read(owner, owner.Type!) is not StructuralArrayType array || ArrayCaptureCarrier.Keyword(array.Descriptor) is not { } keyword ||
+                            ClrIdentityBuilder.FromSymbol(carrier, model.Compilation) != array.Descriptor.ClrIdentity) return null;
+                        field = array.NamedParameter(id, name);
+                        sourceType = keyword;
+                    }
+                    catch (StructuralSqlOperand.Unproved) { return null; }
+                }
                 if (field is null) return null;
-                handle = new(read.Local, carrier, scalar, field.TypeDescriptor, field);
+                handle = new(read.Local, carrier, sourceType, field.TypeDescriptor, field);
                 parameters.Add(handle);
                 known.Add(read.Local, handle);
                 IField Field<T>(SqlType<T> sql) => new Field<T>(sql, SqlSemanticBuilder.Parameter(id, sql.Descriptor) with { DeclaredName = name }, ParameterValues.Empty);

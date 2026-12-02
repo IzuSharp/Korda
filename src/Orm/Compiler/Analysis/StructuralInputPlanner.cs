@@ -26,7 +26,7 @@ internal static class StructuralInputPlanner
             sample = new(size, sizeMethod);
         }
         if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
-            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
+            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "array.captured-value" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
         var reader = new StructuralSqlOperand(matcher, recipes) { CapturedCall = call, RecordSourceModel = model, CapturedSampleSize = sample?.Size };
@@ -99,7 +99,7 @@ internal sealed partial class ScalarExpressionPlanner
         var operation = RuntimeValuePlanner.Describe(source.Call, source.Method, model, token);
         var raw = source.Method.ParameterRoles.Where(r => StructuralInputQuery.IsRaw(r.Role)).Select(r => r.ParameterOrdinal).ToHashSet();
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        if (source.Method.ResultRuleId == "relation.captured-seed" && source.Call.Instance is { Type: { } receiverType } receiver &&
+        if (source.Method.ResultRuleId is "relation.captured-seed" or "array.captured-value" && source.Call.Instance is { Type: { } receiverType } receiver &&
             receiver.Syntax is ExpressionSyntax expression)
         {
             int index = Steps.Count;

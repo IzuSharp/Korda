@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -26,6 +27,27 @@ internal sealed partial class StructuralSqlOperand
         {
             result = StructuralArrayType.Create(element, call);
             if (binding?.ReplayRecipeId is { } recipe) recipes.Add(recipe);
+            return true;
+        }
+        if (binding?.ResultRuleId is "array.captured-value" or "array.parameter")
+        {
+            if (call.Instance is not { } declaration || call.Arguments is not [var inputValue] ||
+                Read(declaration, declaration.Type!) is not StructuralArrayType shape) throw UnprovedInput(call);
+            if (binding.ResultRuleId == "array.parameter")
+            {
+                if (windowHandles is null || Read(inputValue.Value, inputValue.Parameter!.Type) is not IField field ||
+                    shape.Descriptor != field.TypeDescriptor) throw UnprovedInput(inputValue);
+                result = field;
+            }
+            else
+            {
+                if (!ReferenceEquals(CapturedCall, call) || ArrayCaptureCarrier.Keyword(shape.Descriptor) is null ||
+                    !IsWireElement(shape.Element)) throw UnprovedInput(inputValue);
+                result = shape.Parameter(true, 0);
+                CapturedSlots = [new(0, inputValue, shape.Descriptor, StructuralInputType.ArrayType)];
+            }
+            IncludesStructuralQuery = true;
+            recipes.Add(binding.ReplayRecipeId!);
             return true;
         }
         if (binding?.ReplayRecipeId == "Korda.Orm.SqlFieldOperand.AsField" && call.Instance is { } receiver &&

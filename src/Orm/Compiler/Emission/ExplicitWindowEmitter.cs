@@ -35,7 +35,7 @@ internal static partial class ExplicitScalarEmitter
 
     private static (string Snapshots, string Origin) WindowTypes(ExplicitScalarBinding binding, BoundWindow window, string row)
     {
-        var types = window.Parameters.Select(p => p.Type.SourceKeyword(p.Carrier)).ToArray();
+        var types = window.Parameters.Select(p => p.SourceType).ToArray();
         var raw = window.Raw;
         var rawKeyword = raw?.Carrier.SourceKeyword(raw.Argument.Parameter!.Type);
         string[] tokens = raw is null ? types : [rawKeyword!, .. types];
