@@ -1,4 +1,4 @@
-"""Exercise the four original JSON_VALUE and JSON_QUERY policies on literal and runtime paths."""
+"""Exercise the twelve original JSON_VALUE and JSON_QUERY policy and RETURNING declarations on literal and runtime paths."""
 from collections import Counter
 import hashlib
 import json
@@ -16,7 +16,7 @@ PATHS = {
     "TerminalSequence": "$.items[*]",
 }
 RECEIVERS = ("Value", "Query", "WrappedQuery")
-POLICIES = ("NullOnEmpty", "ErrorOnEmpty", "NullOnError", "ErrorOnError")
+POLICIES = ("NullOnEmpty", "ErrorOnEmpty", "NullOnError", "ErrorOnError", "DefaultOnEmpty", "DefaultOnError", "Returning")
 
 
 def write(app, paths=PATHS):
@@ -35,8 +35,15 @@ def write(app, paths=PATHS):
                     wrapper = "WithoutWrapper" if receiver == "Query" else "WithUnconditionalWrapper"
                     sql = f"Sql.JsonQuery({document}, {operand}).Returning(Sql.GetDataType<JsonText?>()).{wrapper}()"
                     result = "result?.JsonData()"
+                if policy.startswith("Default"):
+                    sentinel = "empty" if policy == "DefaultOnEmpty" else "error"
+                    fallback = (f'Sql.Value((string?)"{sentinel}")' if receiver == "Value" else
+                                f'Sql.Value(Sql.JsonOrNull({json.dumps(json.dumps(sentinel))}))')
+                    sql += f".Default({fallback}).{policy.removeprefix('Default')}()"
+                elif policy != "Returning":
+                    sql += f".{policy}()"
                 methods.append(f"    internal static string? {name}(Func<JsonText?> doc, Func<string> path, Func<OrmSession> session)"
-                               f" {{ var result = Sql.Select({sql}.{policy}()).Single(session()); return {result}; }}")
+                               f" {{ var result = Sql.Select({sql}).Single(session()); return {result}; }}")
                 cases.append(f"        new({json.dumps(receiver)}, {json.dumps(policy)}, {json.dumps(path)}, {json.dumps(literal or '$.items[0].v')}, "
                              f"CompiledPathPolicies.{name}, OriginalPathPolicies.{name}),")
     for original in (False, True):
@@ -54,18 +61,26 @@ def write(app, paths=PATHS):
 
 def operations(catalog):
     records = json.loads((catalog / "operations/E13.json").read_bytes())["Signatures"]
-    originals, signatures = {}, set()
+    originals = {}
     for row in records:
-        if row["DeclaringType"] not in ("org.jooq.JSONQueryOnStep", "org.jooq.JSONValueOnStep"):
+        declaring = row["DeclaringType"].removeprefix("org.jooq.")
+        if declaring not in ("JSONQueryOnStep", "JSONValueOnStep", "JSONQueryReturningStep",
+                             "JSONValueReturningStep", "JSONValueDefaultStep"):
             continue
         method, = row["CSharpMethods"]
-        if method["MethodName"] in POLICIES:
-            receiver = "Value" if row["DeclaringType"].endswith("ValueOnStep") else "Query"
-            key = receiver, method["MethodName"]
-            assert key not in originals
-            originals[key] = (row["Id"], row["OperationId"])
-            signatures.add(json.dumps(method, sort_keys=True))
-    assert len(originals) == 8 and len(signatures) == len({op for _, op in originals.values()}) == 4
+        name = method["MethodName"]
+        if declaring == "JSONValueDefaultStep":
+            name = "Default" + name
+        if name not in POLICIES:
+            continue
+        receiver = "Query" if declaring.startswith("JSONQuery") else "Value"
+        key = receiver, name
+        assert key not in originals
+        originals[key] = row["Id"], row["OperationId"]
+    assert len(originals) == 12 and len({op for _, op in originals.values()}) == 7
+    # A staged DEFAULT on a query uses the same bound CLR member as JSON_VALUE.
+    for name in ("DefaultOnEmpty", "DefaultOnError"):
+        originals["Query", name] = originals["Value", name]
     return originals
 
 

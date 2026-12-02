@@ -66,8 +66,15 @@ internal static partial class PathPolicyChecks
         foreach (var path in Cases)
         for (int i = 0; i < Documents.Length; i++)
         {
-            string policy = path.Policy.StartsWith("Error", StringComparison.Ordinal) ? "ERROR" : "NULL";
-            policy += path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? " ON EMPTY" : " ON ERROR";
+            string policy = "";
+            if (path.Policy != "Returning")
+            {
+                string sentinel = path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? "empty" : "error";
+                string fallback = path.Receiver == "Value" ? sentinel : JsonSerializer.Serialize(sentinel);
+                policy = path.Policy.StartsWith("Default", StringComparison.Ordinal) ? "DEFAULT '" + fallback + "'"
+                    : path.Policy.StartsWith("Error", StringComparison.Ordinal) ? "ERROR" : "NULL";
+                policy += path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? " ON EMPTY" : " ON ERROR";
+            }
             string operation = path.Receiver == "Value" ? "JSON_VALUE" : "JSON_QUERY";
             string target = path.Receiver switch { "Value" => "text", "Query" => "json WITHOUT WRAPPER", _ => "json WITH UNCONDITIONAL WRAPPER" };
             using var command = db.CreateCommand();
