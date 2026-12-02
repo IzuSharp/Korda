@@ -93,6 +93,8 @@ internal static class StructuralQueryCompiler
                 matcher.Match(call.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" })]
             : []);
         if (capturedWindow) return false;
+        if (binding.ResultRuleId == "projection.dynamic-record" && source.TargetMethod.Name == nameof(Sql.SelectDynamic))
+            return true;
         if (joinInspection && binding.OperationId is "select.from" or "select.projection" or "select.where") return true;
         if (binding.ResultRuleId is "query.select-model" or "query.table-coercion" or "query.grouping" or "aggregate.deferred-mode" or "aggregate.filter" or "query.operand-witness" or "aggregate.captured-separator" or "aggregate.separator-parameter" or "document.table" or "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "comparison.closed" or "xml.closed" or "aggregate.percentile" or "aggregate.percentile-parameter" or "aggregate.captured-percentile" or "aggregate.closed-order" or "aggregate.row-count" or "aggregate.table-count" or "aggregate.closed-model" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size" or "sequence.closed-options" ||
             (operatorModel || retainedAggregate) && binding.OperationId == "select.from" || structuralField && binding.OperationId is "select.projection" or "select.where")

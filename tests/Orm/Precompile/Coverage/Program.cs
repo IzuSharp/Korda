@@ -72,6 +72,11 @@ if (args is [_, _, "write-sets", var writeSets])
     DegreeSourceCases.Verify(writeSets, "write-sets.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "declared-values", var declaredValues])
+{
+    DegreeSourceCases.VerifyDeclaredValues(declaredValues, compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "write-limits", var writeLimits])
 {
     DegreeSourceCases.Verify(writeLimits, "write-limits.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -390,6 +395,7 @@ DegreeSourceCases.Verify(args[3], "condition-sources.json", compilation.RemoveAl
 foreach (string family in new[] { "e00", "e10" })
     DegreeSourceCases.Verify(args[3], family + "-analytic-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "window-frame-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.VerifyDeclaredValues(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "array-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "xml-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "table-ddl-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
