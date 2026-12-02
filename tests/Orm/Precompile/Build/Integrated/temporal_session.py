@@ -38,7 +38,13 @@ foreach (var profile in new[] {SqliteProfile.Create(),SqliteProfile.Create(41)})
         line = (app / pos["logicalPath"]).read_text().splitlines()[pos["startLine"] - 1]
         method, = (m for m in pending if m + "(" in line)
         row = pending.pop(method)
-        if site["classification"] == "RuntimeProfileUnknown":
+        refused = row["check"] in {
+            "ExtractDateTimeOffset", "ExtractSqlOffsetTime", "OffsetTime", "CurrentOffsetTime",
+            "Timezone", "TimezoneHour", "TimezoneMinute", "ToCharMask", "ToDate", "ToLocalDate",
+            "ToTimestamp", "ToLocalDateTime", "Millisecond", "Microsecond",
+        }
+        if refused:
+            assert site["classification"] == "RuntimeProfileUnknown", (row["symbol"], site)
             assert "ORMPC027" in str(site["diagnostics"]) and not site["templates"], site
         else:
             assert site["classification"] == "Compiled" and len(site["templates"]) == 1, site

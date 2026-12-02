@@ -1,9 +1,7 @@
 """Bind the remaining upstream clock, format, extract and session sources to installed consumers."""
-from collections import defaultdict
 from hashlib import sha256
 import json
 from pathlib import Path
-import sys
 from scalar_operators import documentation_id
 from scalar_temporal_cases import temporal_case
 
@@ -82,7 +80,18 @@ def call(method):
     return f'Sql.{name}({", ".join(args)})', label, nullable
 
 
-def write(directory):
+def profile_names(shape):
+    if shape == "ExtractDateTimeOffset":
+        return ("postgresql-utc",)
+    if shape in {"ExtractSqlOffsetTime", "OffsetTime", "CurrentOffsetTime", "Timezone", "TimezoneHour",
+                 "TimezoneMinute", "ToCharMask", "ToDate", "ToLocalDate", "ToLocalDateTime", "ToTimestamp", "Millisecond"}:
+        return ("postgresql-18",)
+    if shape == "Microsecond":
+        return ("postgresql-18", "mysql-8.4", "mariadb-11.8")
+    return ("postgresql-18", "sqlite-3.45", "mysql-8.4", "mariadb-11.8")
+
+
+def write(directory, require_profiles=False):
     directory.mkdir(parents=True, exist_ok=True)
     catalog = Path(__file__).resolve().parents[4] / "src/Orm/Language/Catalog/operations"
     symbols = {}
@@ -104,13 +113,20 @@ def write(directory):
                 symbols[symbol]["sources"].append(row["Id"])
     assert len(symbols) == 166 and len({s for row in symbols.values() for s in row["sources"]}) == 80
     live = [r for r in symbols.values() if not r["existing"]]
-    def bodies():
-        return "\n".join('    internal static object? ' + r["method"] +
-            '(TemporalSessionInputs v, OrmSession session) => Sql.Select(' + r["expression"] + ').Single(session);' for r in live)
+    def bodies(compiled):
+        lines = []
+        for row in live:
+            if compiled and require_profiles:
+                names = ", ".join(json.dumps(name) for name in profile_names(row["check"]))
+                lines.append(f"    [SqlPrecompile(SqlPrecompilePolicy.Require, ProfileNames=[{names}])]")
+            lines.append("    internal static object? " + row["method"] +
+                         "(TemporalSessionInputs v, OrmSession session) => Sql.Select(" +
+                         row["expression"] + ").Single(session);")
+        return "\n".join(lines)
     header = 'using Korda.Orm; using Korda.Orm.Execution;\n'
     for implementation in ("CompiledTemporalSession", "OrdinaryTemporalSession"):
         policy = '' if implementation.startswith('Compiled') else '[SqlPrecompile(SqlPrecompilePolicy.Off,Reason="Compare SQL temporal and session operations on the same physical connection.")]\n'
-        (directory / (implementation + '.cs')).write_text(header + policy + 'internal static class ' + implementation + '\n{\n' + bodies() + '\n}\n')
+        (directory / (implementation + '.cs')).write_text(header + policy + 'internal static class ' + implementation + '\n{\n' + bodies(implementation.startswith('Compiled')) + '\n}\n')
     checks = '\n'.join('        check(' + json.dumps(r["method"]) + ', ' + json.dumps(r["check"]) + ', ' +
         str(r["nullable"]).lower() + ', CompiledTemporalSession.' + r["method"] + ', OrdinaryTemporalSession.' + r["method"] + ');' for r in live)
     (directory / 'TemporalSessionCases.cs').write_text(header + 'internal static class TemporalSessionCases {\n' +
@@ -120,4 +136,9 @@ def write(directory):
 
 
 if __name__ == "__main__":
-    write(Path(sys.argv[1]))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--require-profiles", action="store_true")
+    args = parser.parse_args()
+    write(args.directory, args.require_profiles)

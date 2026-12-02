@@ -95,8 +95,10 @@ def main():
             "uuid-bytes": bytes.fromhex("00112233445566778899aabbccddeeff"),
             "uuid-roundtrip": "00112233-4455-6677-8899-aabbccddeeff", "uuid-null": None,
         }
-        clocks = {"server-instant": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000Z','now')", "server-clock-precision": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000','now')", "server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
-                  "server-timestamp": "CURRENT_TIMESTAMP", "server-local-timestamp": "CURRENT_TIMESTAMP", "server-now": "CURRENT_TIMESTAMP"}
+        local_time = "(CURRENT_TIME || '.000000')"
+        local_timestamp = "(REPLACE(CURRENT_TIMESTAMP,' ','T') || '.000000')"
+        clocks = {"server-instant": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000Z','now')", "server-clock-precision": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000','now')", "server-date": "CURRENT_DATE", "server-time": local_time, "server-local-time": local_time,
+                  "server-timestamp": local_timestamp, "server-local-timestamp": local_timestamp, "server-now": local_timestamp}
         expected.update(dict.fromkeys(clocks, True))
         encoded_cases = [case for case in json.loads(cases.read_text())
                          if case["case"].startswith(("portable-reverse", "portable-translate", "portable-split", "portable-index"))]

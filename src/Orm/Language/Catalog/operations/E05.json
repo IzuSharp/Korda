@@ -59,7 +59,10 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-CLOCK-PRECISION"
+        "SCALAR-CLOCK-PRECISION",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -119,7 +122,10 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-CLOCK-PRECISION"
+        "SCALAR-CLOCK-PRECISION",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -163,7 +169,10 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-CLOCK-PRECISION"
+        "SCALAR-CLOCK-PRECISION",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -822,7 +831,10 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-DATEPART-VOCABULARY"
+        "SCALAR-DATEPART-VOCABULARY",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -865,7 +877,10 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-DATEPART-VOCABULARY"
+        "SCALAR-DATEPART-VOCABULARY",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -908,7 +923,10 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-DATEPART-VOCABULARY"
+        "SCALAR-DATEPART-VOCABULARY",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -2146,7 +2164,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -2182,7 +2203,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -2218,7 +2242,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -2254,7 +2281,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -2290,7 +2320,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -2327,7 +2360,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -2363,7 +2399,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -2399,7 +2438,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -2435,7 +2477,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -4066,7 +4111,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -5243,7 +5291,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -5433,7 +5484,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -5661,7 +5715,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -5772,7 +5829,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -5898,7 +5958,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -6409,7 +6472,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -6504,7 +6570,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -6599,7 +6668,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -6878,7 +6950,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -7093,7 +7168,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -7308,7 +7386,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -7523,7 +7604,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -7738,7 +7822,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E05"
+        "SCALAR-E05",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -9836,7 +9923,10 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-EXTRACT"
+        "SCALAR-TEMPORAL-EXTRACT",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -10326,7 +10416,10 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-TEMPORAL-EXTRACT"
+        "SCALAR-TEMPORAL-EXTRACT",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -13539,7 +13632,7 @@
           "ReturnType": "Korda.Orm.SqlDatePartKeyword"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Finite date-part source spelling, keyword or explicitly unquoted name. General arbitrary identifier handling is separate."
     },
     {
@@ -13566,7 +13659,7 @@
           "ReturnType": "Korda.Orm.SqlDatePartName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Finite date-part source spelling, keyword or explicitly unquoted name. General arbitrary identifier handling is separate."
     },
     {
@@ -13593,7 +13686,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Finite date-part source spelling, keyword or explicitly unquoted name. General arbitrary identifier handling is separate."
     },
     {
@@ -13834,7 +13927,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to DSL.extract(date(), datePart). Target: org.jooq.impl.DSL.extract.770169ef31713c55dacf8df6."
     },
     {
       "Id": "org.jooq.impl.DSL.century.54a0a8f82afef55e885300a9",
@@ -13978,7 +14072,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentInstant.ba7fe48bfd6b2b53ff082dfe",
@@ -13996,7 +14090,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateTimeOffset>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentLocalDate.4606d9955c3ca62b84694ab8",
@@ -14014,7 +14108,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentLocalDateTime.2b992e37f8685d4931639780",
@@ -14040,7 +14134,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentLocalDateTime.68b4051b02f15d7ba4e8eea8",
@@ -14058,7 +14152,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentLocalDateTime.f4c6e91655c48e04b1502171",
@@ -14084,7 +14178,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to currentLocalDateTime(Tools.field(precision)). Target: org.jooq.impl.DSL.currentLocalDateTime.2b992e37f8685d4931639780."
     },
     {
       "Id": "org.jooq.impl.DSL.currentLocalTime.7c4cfca0b04029005751dac6",
@@ -14102,7 +14197,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.TimeOnly>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentOffsetDateTime.6a6972c04ffc8602ba7c583f",
@@ -14120,7 +14215,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateTimeOffset>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentOffsetTime.9086fc5f609790191558139f",
@@ -14138,7 +14233,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.SqlOffsetTime>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentTime.540bf165b40e114d61709ed2",
@@ -14156,7 +14251,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.TimeOnly>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentTimestamp.580e78b548e5b776ee303abf",
@@ -14174,7 +14269,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentTimestamp.bbd6127cfb63b573c0b01e96",
@@ -14200,7 +14295,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to currentTimestamp(Tools.field(precision)). Target: org.jooq.impl.DSL.currentTimestamp.c14c5aa0069c8feb463597ed."
     },
     {
       "Id": "org.jooq.impl.DSL.currentTimestamp.c14c5aa0069c8feb463597ed",
@@ -14226,7 +14322,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.date.016adf5dc2090eff711ef749",
@@ -16798,7 +16894,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, datePart, INTEGER). Target: org.jooq.impl.DSL.extract.a2ef40c48a435cf3a9c4e652."
     },
     {
       "Id": "org.jooq.impl.DSL.extract.770169ef31713c55dacf8df6",
@@ -17038,7 +17135,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(field, datePart, INTEGER). Target: org.jooq.impl.DSL.extract.a206a5326b54f3b6ee1c25e5."
     },
     {
       "Id": "org.jooq.impl.DSL.extract.a206a5326b54f3b6ee1c25e5",
@@ -17348,7 +17446,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.extract.a2ef40c48a435cf3a9c4e652",
@@ -17598,7 +17696,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(Tools.field(Convert.convert(value, Timestamp.class)), datePart, type). Target: org.jooq.impl.DSL.extract.a206a5326b54f3b6ee1c25e5."
     },
     {
       "Id": "org.jooq.impl.DSL.extract.d3e1fb4e42ab72a6768f4b08",
@@ -17908,7 +18007,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(Tools.field(value), datePart, type). Target: org.jooq.impl.DSL.extract.a206a5326b54f3b6ee1c25e5."
     },
     {
       "Id": "org.jooq.impl.DSL.extract.e0474bef6182b81593c3c740",
@@ -18148,7 +18248,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, datePart, INTEGER). Target: org.jooq.impl.DSL.extract.d3e1fb4e42ab72a6768f4b08."
     },
     {
       "Id": "org.jooq.impl.DSL.extractLarge.acacb90abe00c96c4cd2f69a",
@@ -18342,7 +18443,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, datePart, BIGINT). Target: org.jooq.impl.DSL.extract.a2ef40c48a435cf3a9c4e652."
     },
     {
       "Id": "org.jooq.impl.DSL.extractLarge.b0b41828e43492907a9d84b5",
@@ -18582,7 +18684,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, datePart, BIGINT). Target: org.jooq.impl.DSL.extract.d3e1fb4e42ab72a6768f4b08."
     },
     {
       "Id": "org.jooq.impl.DSL.extractLarge.b1814c8a483d1417f1d41022",
@@ -18822,7 +18925,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(field, datePart, BIGINT). Target: org.jooq.impl.DSL.extract.a206a5326b54f3b6ee1c25e5."
     },
     {
       "Id": "org.jooq.impl.DSL.hour.a8fbf5364b8906f3a9239dd1",
@@ -18990,7 +19094,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.instant.95428fbd02eba5dc4a8f7aba",
@@ -19016,7 +19120,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.instant.b98ed955b8aca74bb9072a94",
@@ -19058,7 +19162,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.isoDayOfWeek.36760aa50784b855b5caa7b4",
@@ -22448,7 +22552,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, DatePart.MICROSECOND). Target: org.jooq.impl.DSL.extract.506907e47451ecb0acc11223."
     },
     {
       "Id": "org.jooq.impl.DSL.microsecond.361600fec9dfd21fc3bef25e",
@@ -22490,7 +22595,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(field, DatePart.MICROSECOND). Target: org.jooq.impl.DSL.extract.770169ef31713c55dacf8df6."
     },
     {
       "Id": "org.jooq.impl.DSL.microsecond.52bee7ae132b28eb7fa8105f",
@@ -22532,7 +22638,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, DatePart.MICROSECOND). Target: org.jooq.impl.DSL.extract.e0474bef6182b81593c3c740."
     },
     {
       "Id": "org.jooq.impl.DSL.millennium.a02f9b9b0b391eca71f55ffb",
@@ -22700,7 +22807,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(field, DatePart.MILLISECOND). Target: org.jooq.impl.DSL.extract.770169ef31713c55dacf8df6."
     },
     {
       "Id": "org.jooq.impl.DSL.millisecond.6e73e97c5e3df9f08695c725",
@@ -22742,7 +22850,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, DatePart.MILLISECOND). Target: org.jooq.impl.DSL.extract.506907e47451ecb0acc11223."
     },
     {
       "Id": "org.jooq.impl.DSL.millisecond.bec42af53b6f5b63260aa256",
@@ -22784,7 +22893,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, DatePart.MILLISECOND). Target: org.jooq.impl.DSL.extract.e0474bef6182b81593c3c740."
     },
     {
       "Id": "org.jooq.impl.DSL.minute.0ec86f84b27d8272fac2e613",
@@ -23054,7 +23164,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to currentTimestamp(). Target: org.jooq.impl.DSL.currentTimestamp.580e78b548e5b776ee303abf."
     },
     {
       "Id": "org.jooq.impl.DSL.now.fe24d09cb69577c9b3a2dc0a",
@@ -23080,7 +23191,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to currentTimestamp(precision). Target: org.jooq.impl.DSL.currentTimestamp.c14c5aa0069c8feb463597ed."
     },
     {
       "Id": "org.jooq.impl.DSL.offsetDateTime.6478924231b8624ea3d05b15",
@@ -23122,7 +23234,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.offsetDateTime.f0179dfaf76bc49770eefd98",
@@ -23164,7 +23276,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.offsetDateTime.fbfb6485e4969c699050b43a",
@@ -23190,7 +23302,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTimeOffset>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.offsetTime.5d03f8cc9e07546a6f6e67c0",
@@ -23232,7 +23344,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.offsetTime.abfb9b50ef2f165a480c0a49",
@@ -23274,7 +23386,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.offsetTime.f2eda1bdee81892334819387",
@@ -23316,7 +23428,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlOffsetTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.quarter.0bb759739b2bbf540e113a07",
@@ -25322,7 +25434,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(field, DatePart.TIMEZONE). Target: org.jooq.impl.DSL.extract.770169ef31713c55dacf8df6."
     },
     {
       "Id": "org.jooq.impl.DSL.timezone.287ec3113908f15a73953a1a",
@@ -25364,7 +25477,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, DatePart.TIMEZONE). Target: org.jooq.impl.DSL.extract.506907e47451ecb0acc11223."
     },
     {
       "Id": "org.jooq.impl.DSL.timezone.75445682f57f8e57d778982c",
@@ -25406,7 +25520,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, DatePart.TIMEZONE). Target: org.jooq.impl.DSL.extract.e0474bef6182b81593c3c740."
     },
     {
       "Id": "org.jooq.impl.DSL.timezoneHour.a6cd4fbbd57908383e3e724e",
@@ -25448,7 +25563,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(field, DatePart.TIMEZONE_HOUR). Target: org.jooq.impl.DSL.extract.770169ef31713c55dacf8df6."
     },
     {
       "Id": "org.jooq.impl.DSL.timezoneHour.a82fe2182e6ccd8dadc85c5d",
@@ -25490,7 +25606,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, DatePart.TIMEZONE_HOUR). Target: org.jooq.impl.DSL.extract.e0474bef6182b81593c3c740."
     },
     {
       "Id": "org.jooq.impl.DSL.timezoneHour.fdb515d002728fdec0ac0f15",
@@ -25532,7 +25649,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, DatePart.TIMEZONE_HOUR). Target: org.jooq.impl.DSL.extract.506907e47451ecb0acc11223."
     },
     {
       "Id": "org.jooq.impl.DSL.timezoneMinute.09f391096887b1faaa9b91d0",
@@ -25574,7 +25692,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(field, DatePart.TIMEZONE_MINUTE). Target: org.jooq.impl.DSL.extract.770169ef31713c55dacf8df6."
     },
     {
       "Id": "org.jooq.impl.DSL.timezoneMinute.40e3faad9a6b21ca617b3fe5",
@@ -25616,7 +25735,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, DatePart.TIMEZONE_MINUTE). Target: org.jooq.impl.DSL.extract.e0474bef6182b81593c3c740."
     },
     {
       "Id": "org.jooq.impl.DSL.timezoneMinute.97f34bc8923b03fb2063a68f",
@@ -25658,7 +25778,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The locked implementation forwards to extract(value, DatePart.TIMEZONE_MINUTE). Target: org.jooq.impl.DSL.extract.506907e47451ecb0acc11223."
     },
     {
       "Id": "org.jooq.impl.DSL.toChar.282b54bd09134f3de40c7372",
@@ -25714,7 +25835,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toChar.40df4a4196f59f2c27587218",
@@ -25770,7 +25891,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toChar.5d8484496c03759b1242906e",
@@ -25826,7 +25947,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toChar.68ac3617b5232c22f8b5a0e0",
@@ -25868,7 +25989,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toChar.a9df8cde1e979beafc00459d",
@@ -25924,7 +26045,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toChar.d8f12803d3e6e42c8a3a4b6e",
@@ -25966,7 +26087,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toDate.4a068748abe2b45bf69cc882",
@@ -26022,7 +26143,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toDate.75154b1a6ab64f1ad5c36683",
@@ -26078,7 +26199,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toDate.a80e62069d02c7a699f92ca0",
@@ -26134,7 +26255,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toDate.e11da315c78e0a848fce0db3",
@@ -26190,7 +26311,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toLocalDate.063add6467b76b5b0f558e46",
@@ -26246,7 +26367,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toLocalDate.71aafef23228927fdff1b933",
@@ -26302,7 +26423,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toLocalDate.7885ba5915bb44a2cfb0eb28",
@@ -26358,7 +26479,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toLocalDate.bfcf2b40552949edda3b6fca",
@@ -26414,7 +26535,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toLocalDateTime.408307417655609f387be014",
@@ -26470,7 +26591,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toLocalDateTime.5dff5e944093f5a41b45879e",
@@ -26526,7 +26647,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toLocalDateTime.7383b7c923cba7f82fc0fe95",
@@ -26582,7 +26703,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toLocalDateTime.e1450e8307e8dd081866f9f2",
@@ -26638,7 +26759,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toTimestamp.421f7215c22f01855b4ced31",
@@ -26694,7 +26815,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toTimestamp.979ef9a72ff8b7f8829702af",
@@ -26750,7 +26871,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toTimestamp.b0f8b55261cb176ee66457c2",
@@ -26806,7 +26927,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.toTimestamp.b56218c4619052eb18551087",
@@ -26862,7 +26983,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.week.398f5f6065c960512c79606e",

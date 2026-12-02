@@ -1,3 +1,4 @@
+using System.Diagnostics.Metrics;
 using System.Data.Common;
 using System.Globalization;
 using Korda.Orm;
@@ -29,6 +30,7 @@ internal sealed class TemporalSessionConsumer(DbConnection db, OrmSession sessio
     private DatabaseFamily Family => profile.Family;
     private bool VerifiedUtc => Family == DatabaseFamily.PostgreSql && profile.Settings.GetValueOrDefault("TimeZone") == "UTC";
     private bool checkedChangedTimeZone;
+    private long compiledHits, profileMisses;
     private readonly List<string> failures = [];
     private readonly Dictionary<string,string> identity = [];
     private readonly HashSet<Guid> identifiers = [];
@@ -40,6 +42,21 @@ internal sealed class TemporalSessionConsumer(DbConnection db, OrmSession sessio
         identity["CurrentCatalog"] = Family == DatabaseFamily.Sqlite ? "" : Read(pg ? "SELECT current_database()" : "SELECT database()");
         identity["CurrentSchema"] = Family == DatabaseFamily.Sqlite ? "" : Read(pg ? "SELECT current_schema" : "SELECT database()");
         identity["CurrentUser"] = Family == DatabaseFamily.Sqlite ? "" : Read(pg ? "SELECT current_user" : "SELECT current_user()");
+        using var listener = new MeterListener();
+        listener.InstrumentPublished = (instrument, meter) =>
+        {
+            if (instrument.Meter.Name == "Korda.Orm" && instrument.Name == "korda.orm.precompile.dispatches")
+                meter.EnableMeasurementEvents(instrument);
+        };
+        listener.SetMeasurementEventCallback<long>((_, count, tags, _) =>
+        {
+            foreach (var tag in tags)
+            {
+                if (tag.Value is "CompiledHit") compiledHits += count;
+                else if (tag.Value is "RuntimeProfileMiss") profileMisses += count;
+            }
+        });
+        listener.Start();
         TemporalSessionCases.Run(Check);
         if (failures.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, failures));
     }
@@ -93,7 +110,12 @@ internal sealed class TemporalSessionConsumer(DbConnection db, OrmSession sessio
                 try
                 {
                     var before = DateTime.UtcNow.AddSeconds(-2);
+                    long previousHits = compiledHits, previousMisses = profileMisses;
                     object? value = run(v, session);
+                    bool changed = Family == DatabaseFamily.Sqlite && profile.Settings["max_parameters"] == "41";
+                    if (refusal is null && (compiledHits - previousHits != (route == "Auto" && !changed ? 1 : 0) ||
+                        profileMisses - previousMisses != (route == "Auto" && changed ? 1 : 0)))
+                        throw new InvalidDataException($"Unexpected template dispatch for {route}: {compiledHits - previousHits} hits, {profileMisses - previousMisses} misses.");
                     var after = DateTime.UtcNow.AddSeconds(2);
                     if (refusal is not null || (missing ? value is not null : !Expected(shape, value, v, before, after)))
                         throw new InvalidDataException($"Expected {refusal ?? (missing ? "SQL NULL" : shape)}, observed {value} ({value?.GetType().Name}).");
