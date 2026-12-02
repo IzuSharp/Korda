@@ -37,6 +37,23 @@ internal sealed partial class StructuralSqlOperand
     private bool TryReadOperatorPosition(IOperation input, out object? result)
     {
         result = null;
+        if (input is IConversionOperation { OperatorMethod: null, Conversion.IsReference: true, Type: { } target,
+                Operand: IPropertyReferenceOperation { Property.IsIndexer: true, Instance: IInvocationOperation source,
+                    Arguments: [{ Value.ConstantValue: { HasValue: true, Value: int position } }] } item } &&
+            matcher.Match(source.TargetMethod).Binding?.OperationId == "model.operator-arguments" &&
+            source.TargetMethod.ContainingType.TypeArguments is [INamedTypeSymbol argsType, _] &&
+            item.Property.ContainingAssembly.Name == "System.Collections.Immutable" &&
+            item.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>")
+        {
+            // The original generic tuple supplies the CLR identity that GetArguments boxes at this position.
+            var declared = argsType.IsTupleType && (uint)position < (uint)argsType.TupleElements.Length
+                ? argsType.TupleElements[position].Type
+                : position == 0 && argsType.TypeArguments is [var single] ? single : null;
+            if (declared is null || !SymbolEqualityComparer.Default.Equals(declared, target))
+                throw StructuralOperatorView.Unproved(input);
+            result = Read(item, item.Type!);
+            return true;
+        }
         if (input is IPropertyReferenceOperation { Instance: IInvocationOperation getter } property &&
             property.Property.ContainingAssembly.Name == "System.Collections.Immutable" &&
             property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
