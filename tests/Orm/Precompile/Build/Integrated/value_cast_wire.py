@@ -12,6 +12,9 @@ def verify(root, config, version, env, run):
         from value_cast_consumer import prepare
         from value_cast_sources import write
         from pattern_sources import write as write_patterns
+        from array_declarations import write as write_arrays
+        from xml_declarations import write as write_xml
+        from array_xml_consumer import prepare as prepare_documents
         from condition_sources import write as write_conditions
         from condition_consumer import prepare as prepare_conditions
         from case_sources import write as write_cases
@@ -51,6 +54,12 @@ def verify(root, config, version, env, run):
     booleans = json.loads((sources / "condition-sources.json").read_bytes())
     assert len(booleans) == 6
     prepare_conditions(sources, app, sorted({r["group"] for r in booleans}))
+    write_arrays(sources, only={"org.jooq.impl.QOM.ArrayGet.$index.9fc32c4204c487259eed7a8b"})
+    write_xml(sources, only={"org.jooq.impl.QOM.XMLComment.$comment.7981755075d63f1e07c8af14"})
+    documents = [r for name in ("array-declarations.json","xml-declarations.json")
+                 for r in json.loads((sources/name).read_bytes())]
+    assert len(documents) == 2
+    prepare_documents(sources, app, sorted({r["group"] for r in documents}))
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
@@ -69,6 +78,7 @@ foreach (int limit in new[] {32766, 41})
     ValueCastCases.Run(connection, session, profile.Family, limit == 41);
     PatternCaseConsumer.Run(session, profile.Family, limit == 41);
     ConditionConsumer.Run(connection, session, profile.Family, limit == 41);
+    ArrayXmlConsumer.Run(session, profile.Family);
 }
 """)
     run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Require", env=env)
@@ -78,6 +88,6 @@ foreach (int limit in new[] {32766, 41})
     seed, = [site for site in sites if Path(site["source"]["logicalPath"]).name == "ConditionConsumer.cs"]
     assert seed["classification"] == "RuntimeExplicit"
     declarations = [site for site in sites if site is not seed]
-    expected = len(rows) + len(controls) + len(booleans)
+    expected = len(rows) + len(controls) + len(booleans) + len(documents)
     assert sum(site["classification"] == "Compiled" for site in declarations) == expected
     assert sum(site["classification"] == "RuntimeExplicit" for site in declarations) == expected

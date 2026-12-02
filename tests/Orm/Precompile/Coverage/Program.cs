@@ -77,6 +77,12 @@ if (args is [_, _, "relational-metadata", var relationalMetadata])
     DegreeSourceCases.Verify(relationalMetadata, "relational-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "array-xml-declarations", var arrayXml])
+{
+    DegreeSourceCases.Verify(arrayXml, "array-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    DegreeSourceCases.Verify(arrayXml, "xml-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "condition-sources", var conditionSources])
 {
     DegreeSourceCases.Verify(conditionSources, "condition-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -141,6 +147,8 @@ DegreeSourceCases.Verify(args[3], "cte-prefix-queries.json", compilation.RemoveA
 DegreeSourceCases.Verify(args[3], "relational-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "pattern-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "condition-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "array-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "xml-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "case-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "value-cast-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "field-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
