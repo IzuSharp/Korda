@@ -6,6 +6,7 @@ namespace Korda.Orm;
 internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberChain.Step> Steps)
 {
     internal abstract record Step;
+    internal sealed record ArrayElements : Step;
     internal sealed record ItemMethod(bool Size) : Step
     {
         internal string Result(string item)
@@ -54,6 +55,12 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             }
             else if (MySqlJsonMemberWriter.TakeMember(ref path, strict, out var member))
                 steps.Add(new Member(member!));
+            else if (path[0] == '[' && path.IndexOf(']') is > 1 and var close &&
+                path[1..close].Trim(" \t\r\n".AsSpan()).SequenceEqual("*"))
+            {
+                steps.Add(new ArrayElements());
+                path = path[(close + 1)..];
+            }
             else if (path[0] == '[' && path.IndexOf(']') is > 1 and var end &&
                 SqlJsonSubscripts.Parse(path[1..end]) is [{ First: var first, Last: var last }] && first == last)
             {
@@ -62,6 +69,9 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             }
             else return null;
         }
+        // The existing direct member-array renderer preserves the native error
+        // for a second item under ERROR ON ERROR.
+        if (steps is [Member, ArrayElements] && input.StartsWith('$')) return null;
         return steps.Count > 1 || steps is [ItemMethod] ? new(strict, steps) : null;
     }
 
@@ -102,6 +112,17 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         for (int index = 0; index < Steps.Count; index++)
         {
             string i = (index + 1).ToString(CultureInfo.InvariantCulture);
+            if (Steps[index] is ArrayElements)
+            {
+                string expand = "s.bad=0 AND COALESCE(JSON_TYPE(s.v),'NULL')='ARRAY'";
+                writer.Write(", s" + i + " AS (SELECT ROW_NUMBER() OVER(ORDER BY s.pos,e.n) AS pos," +
+                    "CASE WHEN " + expand + " THEN e.v ELSE s.v END AS v," +
+                    (Strict ? "s.bad<>0 OR COALESCE(JSON_TYPE(s.v),'NULL')<>'ARRAY'" : "0") +
+                    " AS bad FROM " + previous + " AS s JOIN JSON_TABLE(CASE WHEN " + expand +
+                    " THEN s.v ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,v JSON PATH '$')) AS e)");
+                previous = "s" + i;
+                continue;
+            }
             if (Steps[index] is ItemMethod method)
             {
                 writer.Write(", s" + i + " AS (SELECT pos," + method.Result("v") + " AS v," +
