@@ -6,6 +6,19 @@ namespace Korda.Orm;
 internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberChain.Step> Steps)
 {
     internal abstract record Step;
+    internal sealed record ItemMethod(bool Size) : Step
+    {
+        internal string Result(string item)
+        {
+            string type = "COALESCE(JSON_TYPE(" + item + "),'NULL')";
+            if (Size) return "CASE WHEN " + type + "='ARRAY' THEN JSON_LENGTH(" + item + ") ELSE 1 END";
+            // Native JSON stores date, time and opaque values as strings when serialized.
+            return "JSON_QUOTE(CASE " + type + " WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' " +
+                "WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN 'boolean' WHEN 'INTEGER' THEN 'number' " +
+                "WHEN 'UNSIGNED INTEGER' THEN 'number' WHEN 'DOUBLE' THEN 'number' WHEN 'DECIMAL' THEN 'number' ELSE 'string' END)";
+        }
+    }
+
     internal sealed record Member(MySqlJsonMemberWriter.Selection Selection) : Step;
     internal sealed record Subscript(SqlJsonSubscripts.Bound Bound) : Step
     {
@@ -34,7 +47,12 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         List<Step> steps = [];
         while (!path.IsEmpty)
         {
-            if (MySqlJsonMemberWriter.TakeMember(ref path, strict, out var member))
+            if (path.StartsWith(".type()", StringComparison.OrdinalIgnoreCase) || path.StartsWith(".size()", StringComparison.OrdinalIgnoreCase))
+            {
+                steps.Add(new ItemMethod(path[1] is 's' or 'S'));
+                path = path[7..];
+            }
+            else if (MySqlJsonMemberWriter.TakeMember(ref path, strict, out var member))
                 steps.Add(new Member(member!));
             else if (path[0] == '[' && path.IndexOf(']') is > 1 and var end &&
                 SqlJsonSubscripts.Parse(path[1..end]) is [{ First: var first, Last: var last }] && first == last)
@@ -44,7 +62,7 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             }
             else return null;
         }
-        return path.IsEmpty && steps.Count > 1 ? new(strict, steps) : null;
+        return steps.Count > 1 || steps is [ItemMethod] ? new(strict, steps) : null;
     }
 
     // A non-scalar JSON item enters the existing checked numeric conversion's ON ERROR
@@ -84,6 +102,14 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         for (int index = 0; index < Steps.Count; index++)
         {
             string i = (index + 1).ToString(CultureInfo.InvariantCulture);
+            if (Steps[index] is ItemMethod method)
+            {
+                writer.Write(", s" + i + " AS (SELECT pos," + method.Result("v") + " AS v," +
+                    (Strict && method.Size ? "bad<>0 OR COALESCE(JSON_TYPE(v),'NULL')<>'ARRAY'" : "bad") +
+                    " AS bad FROM " + previous + ")");
+                previous = "s" + i;
+                continue;
+            }
             if (Steps[index] is Subscript indexStep)
             {
                 WriteIndex(previous, i, indexStep, writer);

@@ -95,6 +95,22 @@ def verify(client, family, directory, env=None):
         assert not caught.returncode and caught.stdout.strip() == expected, (family, caught)
 
     for name, document, value, query in (
+        ("type", "null", "null", '"null"'),
+        ("upper-type", "true", "boolean", '"boolean"'),
+        ("mixed-size-method", "[1,2,3]", "3", "3"),
+        ("type", "true", "boolean", '"boolean"'),
+        ("type", "false", "boolean", '"boolean"'),
+        ("type", "9223372036854775808", "number", '"number"'),
+        ("type", '["x"]', "array", '"array"'),
+        ("type", '"x"', "string", '"string"'),
+        ("type", '{}', "object", '"object"'),
+        ("size", '[]', "0", "0"),
+        ("size", 'null', "1", "1"),
+        ("size-strict", 'null', "invalid", "invalid"),
+        ("size-strict", '[1,2,3]', "3", "3"),
+        ("mixed-type", '{"items":[[{"v":null},{"v":"s"},{"v":true}]]}', "invalid", '["null","string","boolean"]'),
+        ("mixed-size", '{"items":[{"v":[4,5]}]}', "2", "2"),
+        ("mixed-size", '{"items":[{"v":4}]}', "invalid", "invalid"),
         ("subscript", '{"items":[[{"v":"nested"}]]}', "nested", '"nested"'),
         ("subscript", '{"items":[[{"v":"left"},{"v":"right"}]]}', "invalid", '["left","right"]'),
         ("subscript", '{"items":[[{"v":"first","v":"last"}]]}', "last", '"last"'),

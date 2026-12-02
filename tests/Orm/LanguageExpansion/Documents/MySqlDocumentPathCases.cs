@@ -189,7 +189,9 @@ internal static class MySqlDocumentPathCases
             }
             foreach (var (name, pathText) in new[] { ("nested", "$.n.k"), ("strict", "strict $.n.k"),
                 ("three", "$.n.k.z"), ("subscript", "$.items[0].v"), ("strict-subscript", "strict $.items[0].v"),
-                ("last-member", "lax $.items[last - 1].v"), ("last-index", "strict $.items[last]"), ("quoted", "lax $.\"a.b\".\"é\"") })
+                ("last-member", "lax $.items[last - 1].v"), ("last-index", "strict $.items[last]"),
+                ("type", "$.type()"), ("upper-type", "$.TYPE()"), ("mixed-size-method", "$.SiZe()"), ("size", "$.size()"), ("size-strict", "strict $.size()"),
+                ("mixed-type", "$.items[0].v.type()"), ("mixed-size", "strict $.items[0].v.size()"), ("quoted", "lax $.\"a.b\".\"é\"") })
             {
                 var field = Sql.Literal(pathText);
                 var missing = Sql.Literal("missing", SqlTypes.NullableText);

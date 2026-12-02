@@ -21,7 +21,7 @@ internal static class MariaJsonColumnMembers
     private static void WriteSelection(ColumnNode column, MySqlJsonMemberChain chain, bool cardinality, ISqlWriter writer)
     {
         string final = chain.Steps.Count.ToString(CultureInfo.InvariantCulture);
-        bool lastIndex = chain.Steps[^1] is MySqlJsonMemberChain.Subscript;
+        bool lastIndex = chain.Steps[^1] is not MySqlJsonMemberChain.Member;
         string lastFound = Found(final, lastIndex);
         string lastValue = Item(final, lastIndex);
         string count = "COUNT(CASE WHEN " + lastFound + " THEN 1 END)";
@@ -36,6 +36,15 @@ internal static class MariaJsonColumnMembers
         for (int index = 0; index < chain.Steps.Count; index++)
         {
             string i = (index + 1).ToString(CultureInfo.InvariantCulture);
+            if (chain.Steps[index] is MySqlJsonMemberChain.ItemMethod method)
+            {
+                writer.Write(" LEFT JOIN JSON_TABLE(" + method.Result(previous) +
+                    ",'$' COLUMNS(n FOR ORDINALITY,v JSON PATH '$')) AS a" + i + " ON (" + found + ")" +
+                    (chain.Strict && method.Size ? " AND COALESCE(JSON_TYPE(" + previous + "),'NULL')='ARRAY'" : ""));
+                previous = Item(i, true);
+                found = Found(i, true);
+                continue;
+            }
             if (chain.Steps[index] is MySqlJsonMemberChain.Subscript subscript)
             {
                 string array = "COALESCE(JSON_TYPE(ix" + i + ".v)='ARRAY',FALSE)";
