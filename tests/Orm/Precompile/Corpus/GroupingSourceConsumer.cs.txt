@@ -1,0 +1,41 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class GroupingSourceConsumer(OrmSession session, DatabaseFamily family)
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        foreach (string sql in new[] {
+            "DROP TABLE IF EXISTS group_input",
+            "CREATE TABLE group_input (grp INTEGER NOT NULL, item INTEGER NOT NULL)",
+            "INSERT INTO group_input VALUES (1,10),(1,10),(1,20),(2,10),(2,30)"
+        })
+        {
+            command.CommandText = sql;
+            command.ExecuteNonQuery();
+        }
+    }
+
+    internal void Check(string source, string mode, string expected, Func<OrmSession,string> compiled, Func<OrmSession,string> ordinary)
+    {
+        bool supported = mode == "" || family == DatabaseFamily.PostgreSql ||
+            mode == "Rollup" && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb ||
+            mode == "Grouping" && family == DatabaseFamily.MySql;
+        string operation = mode switch { "CubeRow" => "Cube", "RollupRow" => "Rollup", _ => mode };
+        foreach (var read in new[] { ordinary, compiled })
+        {
+            if (supported)
+            {
+                string actual = read(session);
+                if (actual != expected)
+                    throw new InvalidDataException($"{source} returned [{actual}], expected [{expected}] on {family}.");
+                continue;
+            }
+            try { read(session); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == operation) { continue; }
+            throw new InvalidDataException($"{source} unexpectedly accepted grouping operation {operation} on {family}.");
+        }
+    }
+}
