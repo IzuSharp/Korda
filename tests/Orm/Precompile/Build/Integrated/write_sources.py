@@ -14,6 +14,7 @@ FAMILIES = {
     "write_relations": "WriteRelation",
     "insert_arbiters": "InsertArbiter",
     "write_limits": "WriteTail",
+    "write_sets": "WriteSet",
 }
 
 
@@ -35,7 +36,7 @@ def verify(root, config, version, env, run, generators=FAMILIES):
         (app / "Consumer.csproj").write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>
 <TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>''')
-        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer", "InsertArbiter": "InsertArbiterConsumer", "WriteTail": "WriteLimitConsumer"}.get(family, "WritePredicateConsumer")
+        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer", "InsertArbiter": "InsertArbiterConsumer", "WriteTail": "WriteLimitConsumer", "WriteSet": "WriteSetConsumer"}.get(family, "WritePredicateConsumer")
         shutil.copyfile(corpus / (consumer + ".cs.txt"), app / (consumer + ".cs"))
         calls = []
         for group in sorted(counts):
@@ -67,7 +68,7 @@ void Check(string id,string initial,string outcome,string form,Func<OrmSession,i
             lines = (app / (group + ".cs")).read_text().splitlines()
             for site in compiled:
                 unsupported_delete = group.startswith("WriteRelationDelete") and not group.endswith("Target")
-                unavailable_arbiter = group in {"InsertArbiterConstraint", "InsertArbiterAnyUpdate"}
+                unavailable_arbiter = group in {"InsertArbiterConstraint", "InsertArbiterAnyUpdate", "WriteSetConflictAny"}
                 if unsupported_delete or unavailable_arbiter or "SqliteProfile.Create(41)" in lines[site["source"]["startLine"]-1]:
                     assert site["classification"] == "RuntimeProfileUnknown" and not site["templates"]
                     assert site["missReasons"] == ["ORMPC027"]

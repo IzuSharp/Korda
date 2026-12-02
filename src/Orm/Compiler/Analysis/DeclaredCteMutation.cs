@@ -47,7 +47,19 @@ internal static partial class NameInspectionLiteral
             };
         }
         else if (method.Name == nameof(MutationModel.GetWith) && Declaration(args[0], matcher, bindings) is Mutation mutation)
+        {
+            string kind = mutation.Node switch
+            {
+                DeleteNode => "delete",
+                InsertNode => "insert",
+                MergeNode or KeyedMergeNode => "merge",
+                UpdateNode => "update",
+                _ => throw new UnprovenOperand()
+            };
+            var route = binding.ReceiverOperations.SingleOrDefault(entry => entry.ReceiverKind == kind) ?? throw new UnprovenOperand();
+            binding = binding with { OperationId = route.OperationId, AvailabilityId = route.AvailabilityId };
             result = (object?)mutation.GetWith() ?? MissingMetadataMember.Value;
+        }
         else throw new UnprovenOperand();
         bindings.Add(binding);
         return result;

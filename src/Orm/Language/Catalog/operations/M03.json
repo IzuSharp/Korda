@@ -77,7 +77,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationTailCases"
+        "MutationTailCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1022,7 +1025,11 @@
       "Fixtures": [
         "LANGX-10",
         "MutationTailCases",
-        "tests/Orm/LanguageExpansion/UpdateRows/Program.cs"
+        "tests/Orm/LanguageExpansion/UpdateRows/Program.cs",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify",
+        "tests/Orm/Precompile/Frontend/ExplicitMutationCases.cs#Verify"
       ]
     },
     {
@@ -1117,7 +1124,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1163,7 +1173,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1307,7 +1320,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1353,7 +1369,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1399,7 +1418,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1452,7 +1474,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1505,7 +1530,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1614,7 +1642,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1667,7 +1698,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2323,7 +2357,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationTailCases"
+        "MutationTailCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2378,7 +2415,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationTailCases"
+        "MutationTailCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -4211,7 +4251,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteLimitStep.limit.ad8c2139abf0acfd54397e56",
@@ -4267,7 +4307,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteOrderByStep.orderBy.1f0202ba20e05f72857af496",
@@ -4300,7 +4340,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteOrderByStep.orderBy.f19a150ff8460bd0d3c7e453",
@@ -4333,7 +4373,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteOrderByStep.orderBy.f68133d0d13efefdce72b865",
@@ -4366,7 +4406,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addConditions.260b26a6173db86fe1b25628",
@@ -4641,7 +4681,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addLimit.faca757bbc0ad853d072f377",
@@ -4697,7 +4737,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addOrderBy.3d27a6fa064a5efc9243b364",
@@ -4730,7 +4770,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addOrderBy.e0ae2e508c8f3555101ff31d",
@@ -4763,7 +4803,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addUsing.187d30ffc6152e567b4655e6",
@@ -5838,7 +5878,7 @@
           "ReturnType": "Korda.Orm.MutationField"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5872,7 +5912,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5899,7 +5939,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationSort>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5933,7 +5973,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -6082,7 +6122,7 @@
           "ReturnType": "Korda.Orm.WithClause"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -6109,7 +6149,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -6143,7 +6183,7 @@
           "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -6177,7 +6217,7 @@
           "ReturnType": "Korda.Orm.ReturningMutation`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -6204,7 +6244,7 @@
           "ReturnType": "Korda.Orm.Projection`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

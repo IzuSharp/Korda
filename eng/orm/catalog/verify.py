@@ -318,6 +318,15 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
              ["model.a05.extendedrowoperations.converse", *[f"model.n01.row{op}.read-converse" for op in ("ge", "gt", "le", "lt")]]),
     }
     for key, row in registered.items():
+        if row["DocumentationId"] == "M:Korda.Orm.MutationModel.GetWith(Korda.Orm.Mutation)":
+            kinds = ("delete", "insert", "merge", "update")
+            routes = [{"ReceiverKind": kind, "OperationId": f"{kind}.model-{kind}-get-with", "AvailabilityId": f"{kind}.model-{kind}-get-with"} for kind in kinds]
+            expected = {route["OperationId"] for route in routes}
+            if (row.get("ReceiverOperations") != routes or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ResultRuleId"] != "metadata.cte-mutation" or operations.get(key) != expected or
+                    any((operation, operation) not in cells for cells in profile_cells.values() for operation in expected)):
+                raise ValueError("ORMPC026 invalid mutation WITH inspection receiver routes")
+            continue
         row_route = row_model_routes.get(row["DocumentationId"])
         if row_route is not None:
             primary, rule, aliases = row_route
