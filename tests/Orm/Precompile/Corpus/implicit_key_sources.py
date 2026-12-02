@@ -71,7 +71,7 @@ def write(directory, only=None):
                     )
                     pre += f'var parent=Table.Define(Sql.Name("ddl_d07_implicit_parent"){arg}); '
                 statement = f'Sql.CreateTable("ddl_d07_implicit_child").Columns(new[]{{{columns}}}).Constraint({fk}.References({operand})).ToCommand().Execute(session);'
-                method = "Verify" + r["Id"].rsplit(".", 1)[-1] + f"m{n}" + variant
+                method = "Verify" + owner + r["Id"].rsplit(".", 1)[-1] + f"m{n}" + variant
                 prefix = "ImplicitKeys"
                 group = f"{prefix}{len(rows) // 12:02}"
                 groups[group].append(
