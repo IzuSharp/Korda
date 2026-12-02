@@ -95,6 +95,7 @@ DivisionCaptureOrder.Verify(session);
     manifest = json.loads((generation / "manifest.json").read_bytes())
     query_degrees.verify(inserts, manifest)
     qualified_joins.check_manifest(manifest, joins)
+    qualified_joins.verify_sqlite_straight(root, config, project, env, run)
     query_degrees.verify({group + ".cs": sum(row["group"] == group for row in filter_rows)
                           for group in filter_groups}, manifest)
     sites = manifest["sites"]
