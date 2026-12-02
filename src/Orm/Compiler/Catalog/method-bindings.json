@@ -509811,7 +509811,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Eq",
-      "AvailabilityId": "atom.a05.eq.quantified"
+      "AvailabilityId": "atom.a05.eq.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -509850,7 +509853,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Ge",
-      "AvailabilityId": "atom.a05.ge.quantified"
+      "AvailabilityId": "atom.a05.ge.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -509889,7 +509895,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Gt",
-      "AvailabilityId": "atom.a05.gt.quantified"
+      "AvailabilityId": "atom.a05.gt.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -509928,7 +509937,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Le",
-      "AvailabilityId": "atom.a05.le.quantified"
+      "AvailabilityId": "atom.a05.le.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -509967,7 +509979,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Lt",
-      "AvailabilityId": "atom.a05.lt.quantified"
+      "AvailabilityId": "atom.a05.lt.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -510006,7 +510021,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Ne",
-      "AvailabilityId": "atom.a05.ne.quantified"
+      "AvailabilityId": "atom.a05.ne.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -511491,7 +511509,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Eq",
-      "AvailabilityId": "atom.a05.eq.quantified"
+      "AvailabilityId": "atom.a05.eq.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -511530,7 +511551,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Ge",
-      "AvailabilityId": "atom.a05.ge.quantified"
+      "AvailabilityId": "atom.a05.ge.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -511569,7 +511593,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Gt",
-      "AvailabilityId": "atom.a05.gt.quantified"
+      "AvailabilityId": "atom.a05.gt.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -511608,7 +511635,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Le",
-      "AvailabilityId": "atom.a05.le.quantified"
+      "AvailabilityId": "atom.a05.le.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -511647,7 +511677,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Lt",
-      "AvailabilityId": "atom.a05.lt.quantified"
+      "AvailabilityId": "atom.a05.lt.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -511686,7 +511719,10 @@
       "ResultRuleId": "comparison.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRowOperations.Ne",
-      "AvailabilityId": "atom.a05.ne.quantified"
+      "AvailabilityId": "atom.a05.ne.quantified",
+      "SourceAliases": [
+        "comparison.quantified"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
