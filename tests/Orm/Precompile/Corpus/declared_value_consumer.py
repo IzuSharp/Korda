@@ -1,14 +1,26 @@
 """Check the declared routine, sequence, composite and lambda methods in their native consumers."""
 
 import json
-import shutil
 
 
-def prepare(corpus, app):
+def prepare(corpus, app, registered_profiles=None):
     rows = json.loads((corpus / "routine-composite-sources.json").read_bytes())
     groups = sorted({r["group"] for r in rows})
     for group in groups:
-        shutil.copyfile(corpus / (group + ".cs"), app / (group + ".cs"))
+        program = (corpus / (group + ".cs")).read_text()
+        supported = {
+            "DeclaredN04Composite": ("PostgreSql",),
+            "DeclaredN04Sequence": ("PostgreSql", "MariaDb"),
+        }.get(group)
+        if registered_profiles is not None and supported is not None:
+            names = [name for name in registered_profiles if name in supported]
+            if not names:
+                raise ValueError("The declared native profiles cannot run " + group)
+            selection = ", ".join(json.dumps(name) for name in names)
+            attribute = "[SqlPrecompile(SqlPrecompilePolicy.Require, ProfileNames = new[] {" + selection + "})]"
+            program = program.replace("internal static class " + group + "\n",
+                                      attribute + "\ninternal static class " + group + "\n", 1)
+        (app / (group + ".cs")).write_text(program)
     lookup = "\n".join(f'                "{r["method"]}" => "{r["scenario"]}",' for r in rows if r["scenario"] != "Portable")
     calls = "\n".join(f"        {group}Controls.Run(Check);" for group in groups)
     code = """using System;
@@ -22,10 +34,11 @@ internal static class RegisteredValueChecks
 {
     internal static void Prepare(DbConnection db, DatabaseFamily family)
     {
-        if (family != DatabaseFamily.PostgreSql) return;
         using var command = db.CreateCommand();
-        command.CommandText = "CREATE TYPE pg_temp.orm_pair AS (key INTEGER)";
-        command.ExecuteNonQuery();
+        void Execute(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        Execute("CREATE TEMPORARY TABLE routine_record_input (n INTEGER NOT NULL)");
+        Execute("INSERT INTO routine_record_input VALUES (2)");
+        if (family == DatabaseFamily.PostgreSql) Execute("CREATE TYPE pg_temp.orm_pair AS (key INTEGER)");
     }
 
     internal static void Run(DbConnection db, OrmSession session, DatabaseFamily family, bool declared)

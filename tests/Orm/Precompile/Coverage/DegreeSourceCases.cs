@@ -59,8 +59,9 @@ internal static class DegreeSourceCases
                     site.Site.Root.Syntax.Ancestors().OfType<LocalDeclarationStatementSyntax>().Any()).ToArray();
                 if (producers.Count(site => site.Site.Policy == Korda.Orm.SqlPrecompilePolicy.Off) != expectedProducers ||
                     producers.Length != 2 * expectedProducers || producers.Any(site => site.Site.Policy != Korda.Orm.SqlPrecompilePolicy.Off &&
-                        site.Plan is null && site.Diagnostic?.Code != "ORMPC012"))
-                    throw new InvalidDataException("The expected physical record producers changed.");
+                        site.Plan is null && (manifest == "routine-composite-sources.json" || site.Diagnostic?.Code != "ORMPC012")))
+                    throw new InvalidDataException("The expected physical record producers changed: " +
+                        string.Join(", ", producers.Select(p => p.Diagnostic?.ToString() ?? p.Site.Policy.ToString())));
                 sites = [.. sites.Except(producers)];
             }
             int boundQueries = group.Count(row => row.Scenario is "PostgreSql" or "Sqlite" or "MySql" or "MariaDb");

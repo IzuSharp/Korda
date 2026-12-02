@@ -79,7 +79,8 @@ def composite(source, method):
 
     if name in ("get_Table", "Key"):
         prelude = ('var t=Table.Define(Sql.Name("routine_input"),[new TableKeyDefinition(["n"],true,true)]); '
-                   'var input=Sql.SelectDynamic(t.Column("n",SqlTypes.Int32)).From(t).OrderBy(t.Column("n",SqlTypes.Int32).Asc()).First(session); '
+                   'var physical=Table.Define(Sql.Name("routine_record_input")); '
+                   'var input=Sql.SelectDynamic(physical.Column("n",SqlTypes.Int32)).From(physical).First(session); '
                    'var row=Sql.TableRow(t,Sql.Select(t.Column("n",SqlTypes.Int32)).Projection); ')
         if name == "get_Table":
             return ('{ '+prelude+'var record=row.Record(input); return Sql.Select(Sql.One()).From(record.Table).ToList(session).Count==3 ? 1 : 0; }', 'Record')
@@ -141,7 +142,11 @@ def write(directory, only=None):
                     body, scenario = routine(method)
                 else:
                     body, scenario = composite(source, method)
-                group = "Declared" + family + ("Record" if scenario == "Record" else "")
+                group = "Declared" + family
+                if scenario in ("Record", "Composite"):
+                    group += scenario
+                elif scenario in ("NextVal", "NextVals", "CurrVal"):
+                    group += "Sequence"
                 member = "Read" + source["DeclaringType"].split(".")[-1] + source["Id"].rsplit(".",1)[-1] + str(index)
                 groups[group].append((member, body, 1, False))
                 records.append(dict(group=group, method=member, source=source["Id"], symbol=documentation_id(method),
