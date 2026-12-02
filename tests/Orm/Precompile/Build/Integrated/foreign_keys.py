@@ -1,0 +1,50 @@
+"""Exercise fixed and variable-degree foreign keys with an installed SQLite consumer."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+
+def verify(root, config, version, env, run):
+    app = root / "foreign-key-degrees"
+    cases = root / "foreign-key-sources"
+    corpus = Path(__file__).resolve().parents[2] / "Corpus"
+    subprocess.run([sys.executable, corpus / "foreign_key_degrees.py", cases], check=True)
+    app.mkdir()
+    shutil.copyfile(config, app / "NuGet.Config")
+    shutil.copyfile(corpus / "ForeignKeyDegreeConsumer.cs.txt", app / "ForeignKeyDegreeConsumer.cs")
+    groups = ("ForeignKeys2", "ForeignKeys22", "ForeignKeysN")
+    for group in groups:
+        shutil.copyfile(cases / f"{group}.cs", app / f"{group}.cs")
+    project = app / "Consumer.csproj"
+    project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup>
+</Project>''')
+    calls = "\n".join(f"{group}Controls.Run(Check);" for group in groups)
+    (app / "Program.cs").write_text('''using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+using var connection = new SqliteConnection("Data Source=:memory:");
+connection.Open();
+var profile = SqliteProfile.Create();
+await using var session = OrmSession.Borrow(connection, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+void Check(string id, int width, bool implicitTarget, Func<OrmSession, int> compiled, Func<OrmSession, int> ordinary)
+{
+    try { ForeignKeyDegreeConsumer.Verify(connection, session, profile.Family, width, implicitTarget, compiled, ordinary); }
+    catch (Exception error) { throw new InvalidOperationException(id, error); }
+}
+''' + calls)
+    run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env)
+    pointer, = (app / "obj").rglob("KordaOrm/current.json")
+    generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
+    sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
+    cases_by_group = json.loads((cases / "foreign-key-degrees.json").read_bytes())
+    for group in groups:
+        expected = sum(case["group"] == group for case in cases_by_group)
+        actual = [site["classification"] for site in sites if site["source"]["logicalPath"] == f"{group}.cs"]
+        assert actual.count("Compiled") == actual.count("RuntimeExplicit") == expected

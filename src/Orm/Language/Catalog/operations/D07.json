@@ -931,7 +931,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -1076,7 +1076,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -1284,7 +1284,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -1499,7 +1499,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -1721,7 +1721,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -1950,7 +1950,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -2186,7 +2186,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -2429,7 +2429,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -2679,7 +2679,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -2936,7 +2936,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -3200,7 +3200,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -3471,7 +3471,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -3623,7 +3623,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -3901,7 +3901,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -4186,7 +4186,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -4478,7 +4478,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -4637,7 +4637,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -4803,7 +4803,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -4976,7 +4976,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -5156,7 +5156,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -5343,7 +5343,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -5537,7 +5537,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -5738,7 +5738,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -8024,7 +8024,7 @@
         "Ddl/ConstraintProfileCases.cs#WriteConstraintProfileFixtures",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
@@ -10433,7 +10433,7 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/ForeignKeyDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
       ]
     },
     {
