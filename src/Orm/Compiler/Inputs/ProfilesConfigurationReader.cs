@@ -74,7 +74,7 @@ internal static class ProfilesConfigurationReader
         };
         if (entry.Placeholders != baseline.Placeholders.ToString() ||
             baseline.Settings.Keys.Any(key => !entry.Settings.ContainsKey(key)) ||
-            entry.Settings.Any(pair => !baseline.Settings.ContainsKey(pair.Key) && !RoutineProfileSettings.IsSetting(pair.Key, pair.Value)) ||
+            entry.Settings.Any(pair => !baseline.Settings.ContainsKey(pair.Key) && !baseline.AcceptsAdditionalSetting(pair.Key, pair.Value)) ||
             entry.Settings.Values.Any(string.IsNullOrEmpty))
             throw Invalid();
         var profile = baseline with { MinimumVersion = minimum, MaximumExclusive = maximum, Settings = entry.Settings };
