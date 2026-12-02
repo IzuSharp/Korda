@@ -62,7 +62,10 @@ internal static class ScalarOperatorCases
             }
             RewriteVerifier.Apply(compilation, edits);
         }
-        if (cases.Select(item => item.Symbol).Distinct().Count() != 910)
-            throw new InvalidDataException("The portable scalar method inventory changed.");
+        const string modelOwner = "M:Korda.Orm.ScalarModelOperations.";
+        var exercised = cases.Select(item => item.Symbol).ToHashSet(StringComparer.Ordinal);
+        var models = symbols.Keys.Where(id => id.StartsWith(modelOwner, StringComparison.Ordinal));
+        if (exercised.Count != 1180 || models.Any(id => !exercised.Contains(id)))
+            throw new InvalidDataException("The portable scalar or named QOM operand inventory changed.");
     }
 }
