@@ -1,0 +1,37 @@
+using System.Data.Common;
+using Korda.Orm.Execution;
+
+public sealed record OrderedPerson(int Age);
+
+internal static class OrderedDtoConsumer
+{
+    internal static void Prepare(DbConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE pcf_ordered_people (age INTEGER NOT NULL)";
+        command.ExecuteNonQuery();
+        command.CommandText = "INSERT INTO pcf_ordered_people(age) VALUES (42), (17), (-5), (30)";
+        command.ExecuteNonQuery();
+    }
+
+    internal static void Verify(OrmSession session)
+    {
+        foreach (Func<Func<int>, Func<OrmSession>, OrderedPerson> run in new[] {
+            (Func<Func<int>, Func<OrmSession>, OrderedPerson>)OrderedDtoQueries.Row, OrdinaryOrderedDtoQueries.Row })
+        {
+            foreach (var (age, expected) in new[] { (-7, -5), (17, 17), (18, 30), (40, 42) })
+            {
+                var events = new List<string>();
+                int threshold = age;
+                int Read() { events.Add("threshold"); return threshold; }
+                OrmSession Open() { events.Add("session"); threshold = 100; return session; }
+                if (run(Read, Open) != new OrderedPerson(expected) || !events.SequenceEqual(["threshold", "session"]))
+                    throw new InvalidOperationException("The ordered DTO lost its predicate, sort, capture or physical mapper.");
+            }
+            var error = new FormatException("threshold");
+            try { _ = run(() => throw error, () => throw new Exception("Session ran after a failed capture.")); }
+            catch (FormatException actual) when (ReferenceEquals(actual, error)) { continue; }
+            throw new InvalidOperationException("The original threshold exception was lost.");
+        }
+    }
+}

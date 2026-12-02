@@ -9,6 +9,7 @@ namespace Korda.Orm.Compiler.Lowering;
 internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, ImmutableArray<string>.Builder recipes,
     IReadOnlyDictionary<ILocalSymbol, WindowHandle>? windowHandles = null, (IOperation Source, IField Field)? windowInput = null)
 {
+    internal bool ReadProjectedColumns { get; init; }
     internal bool CaptureDdlParameters { get; init; }
     internal List<IInvocationOperation> InlineParameters { get; } = [];
     internal IInvocationOperation? CapturedCall { get; init; }
@@ -241,6 +242,15 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 ?? throw new Unproved(input, diagnostic ?? "ORMPC004", "The DDL SQL type requires a known descriptor.");
             recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
             return descriptor;
+        }
+        if (ReadProjectedColumns && input is ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "Field" } } column)
+        {
+            var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
+            var projectedField = NameInspectionLiteral.ReadRetainedPhysicalColumn(column, matcher, bindings)
+                ?? throw new Unproved(column, "ORMPC004", "The projected field requires an unchanged physical column declaration.");
+            recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
+            TableReads.Add(column);
+            return projectedField;
         }
         if (input is ILocalReferenceOperation { Type: { } localType } local && localType.ToDisplayString() == "Korda.Orm.Table")
         {

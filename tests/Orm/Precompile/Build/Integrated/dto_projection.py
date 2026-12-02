@@ -27,6 +27,20 @@ def prepare_frontend_captures(app):
     shutil.copy2(Path(__file__).with_name("FrontendCaptureConsumer.cs.txt"), app / "FrontendCaptureConsumer.cs")
 
 
+def prepare_ordered_dto(app):
+    queries = Path(__file__).with_name("OrderedDtoQueries.cs.txt").read_text()
+    (app / "OrderedDtoQueries.cs").write_text(queries)
+    (app / "OrdinaryOrderedDtoQueries.cs").write_text(queries.replace("internal static class OrderedDtoQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Ordinary ordered DTO control.")] internal static class OrdinaryOrderedDtoQueries'))
+    shutil.copy2(Path(__file__).with_name("OrderedDtoConsumer.cs.txt"), app / "OrderedDtoConsumer.cs")
+
+
+def verify_ordered_dto(manifest):
+    for filename, classification in (("OrderedDtoQueries.cs", "Compiled"), ("OrdinaryOrderedDtoQueries.cs", "RuntimeExplicit")):
+        site, = [s for s in manifest["sites"] if s["source"]["logicalPath"] == filename]
+        assert site["classification"] == classification and site["bindingIds"][0] == "execution.first", site
+
+
 def verify_frontend_captures(manifest):
     for source, classification in (("CompiledFrontendCaptures.cs", "Compiled"), ("OrdinaryFrontendCaptures.cs", "RuntimeExplicit")):
         sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == source]
@@ -45,6 +59,7 @@ def verify(root, config, version, env, run):
     shutil.copy2(Path(__file__).with_name("MixedIntegerProjection.cs.txt"), app / "MixedIntegerProjection.cs")
     shutil.copy2(Path(__file__).with_name("RowComparisonConsumer.cs.txt"), app / "RowComparisonConsumer.cs")
     prepare_frontend_captures(app)
+    prepare_ordered_dto(app)
     queries = Path(__file__).with_name("RowComparisonQueries.cs.txt").read_text()
     # SQLite has no document-table routes. Auto preserves the ordinary diagnostics
     # and evaluation order for those six sites in this otherwise Require-only fixture.
@@ -123,6 +138,7 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     verify_frontend_captures(manifest)
+    verify_ordered_dto(manifest)
     operator_positions.verify_manifest(app, manifest, 1)
     conditionals.verify_manifest(app, manifest)
     schema_members.verify_manifest(app, manifest)
@@ -136,7 +152,7 @@ def verify_published(app, env):
                for s in fallbacks}
     assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
-    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] not in ("CompiledOperatorQueries.cs", "CompiledTextPatterns.cs")]
+    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] not in ("CompiledOperatorQueries.cs", "CompiledTextPatterns.cs", "CompiledFrontendCaptures.cs", "OrderedDtoQueries.cs")]
     membership = [s for s in sites if s["source"]["logicalPath"] == "CompiledMembershipQueries.cs"]
     verify_membership(app, membership, 1)
     sites = [s for s in sites if s not in membership]
