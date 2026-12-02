@@ -191,21 +191,7 @@ internal static class StructuralInputEmitter
         }
         if (input.Method.ResultRuleId == "relation.captured-seed" && original.Expression is MemberAccessExpressionSyntax seed)
             replayCall = replayCall.WithExpression(seed.WithExpression(SyntaxFactory.ParseExpression(state + ".Sample")));
-        var retained = new Dictionary<TextSpan, ExpressionSyntax>();
-        foreach (var group in input.SurroundingTables.GroupBy(t => t.Local, SymbolEqualityComparer.Default))
-        {
-            var table = group.First();
-            string member = "R" + retained.Count;
-            string type = table.Local.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(TypeName);
-            declarations.Add(type + " " + member);
-            callArguments.Add(member + ": " + table.Syntax);
-            fields.Add("internal readonly " + type + " " + member + ";");
-            assignments.Add("this." + member + " = " + member + ";");
-            foreach (var reference in group) retained[reference.Syntax.Span] = SyntaxFactory.ParseExpression(state + "." + member);
-        }
-        var operands = query.DescendantNodesAndSelf().OfType<ExpressionSyntax>().Where(node => node == original || retained.ContainsKey(node.Span));
-        var body = retained.Count == 0 ? query.ReplaceNode(original, replayCall) : query.ReplaceNodes(operands, (node, updated) =>
-            node == original ? replayCall : retained[node.Span].WithTriviaFrom(updated));
+        var body = ReplayBody(input, original, query, replayCall, state, callArguments, declarations, fields, assignments);
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
         declarations.Add(callback + " replay");
         callArguments.Add($"replay: static {state} => {body}");
@@ -223,6 +209,28 @@ internal static class StructuralInputEmitter
             string.Join(", ", declarations) + ") {\n" + string.Join("\n", assignments) + "\n}\n}";
         return ([new(query.Span, $"new {owner}.Args({string.Join(", ", callArguments)})")], helpers, "field.Replay()");
     }
+
+    internal static ExpressionSyntax ReplayBody(StructuralInputQuery input, InvocationExpressionSyntax original, ExpressionSyntax query,
+        ExpressionSyntax replayCall, string state, List<string> callArguments, List<string> declarations, List<string> fields, List<string> assignments)
+    {
+        var retained = new Dictionary<TextSpan, ExpressionSyntax>();
+        int relations = 0;
+        foreach (var group in input.SurroundingTables.GroupBy(t => t.Local, SymbolEqualityComparer.Default))
+        {
+            var table = group.First();
+            string member = "R" + relations++;
+            string type = table.Local.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(TypeName);
+            declarations.Add(type + " " + member);
+            callArguments.Add(member + ": " + table.Syntax);
+            fields.Add("internal readonly " + type + " " + member + ";");
+            assignments.Add("this." + member + " = " + member + ";");
+            foreach (var reference in group) retained[reference.Syntax.Span] = SyntaxFactory.ParseExpression(state + "." + member);
+        }
+        var operands = query.DescendantNodesAndSelf().OfType<ExpressionSyntax>().Where(node => node == original || retained.ContainsKey(node.Span));
+        return retained.Count == 0 ? query.ReplaceNode(original, replayCall) : query.ReplaceNodes(operands, (node, updated) =>
+            node == original ? replayCall : retained[node.Span].WithTriviaFrom(updated));
+    }
+
     private static string TemporalSnapshot(string method, string value)
     {
         string freeze = method switch

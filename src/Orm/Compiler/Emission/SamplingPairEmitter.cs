@@ -31,24 +31,11 @@ internal static class SamplingPairEmitter
         var parameters = new List<string> { "Sample source", "int seed" };
         var fields = new List<string>();
         var assignments = new List<string>();
-        var replacements = new Dictionary<TextSpan, string>();
-        foreach (var group in input.SurroundingTables.GroupBy(t => t.Local, SymbolEqualityComparer.Default))
-        {
-            var table = group.First();
-            string member = "R" + fields.Count;
-            string localType = table.Local.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
-            arguments.Add(table.Syntax.ToString());
-            parameters.Add(localType + " " + member);
-            fields.Add("internal readonly " + localType + " " + member + ";");
-            assignments.Add("this." + member + " = " + member + ";");
-            foreach (var read in group) replacements[read.Syntax.Span] = state + "." + member;
-        }
         string ReplayField(int i) => $"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.C{i})";
-        replacements[repeat.Span] = $"{Orm}TableSampling.{pair.Size.TargetMethod.Name}({state}.Table, {ReplayField(0)}).Repeatable({ReplayField(1)})";
-        var nodes = query.DescendantNodesAndSelf().OfType<ExpressionSyntax>().Where(node => replacements.ContainsKey(node.Span));
-        var body = query.ReplaceNodes(nodes, (node, _) => SyntaxFactory.ParseExpression(replacements[node.Span]).WithTriviaFrom(node));
+        var replacement = SyntaxFactory.ParseExpression($"{Orm}TableSampling.{pair.Size.TargetMethod.Name}({state}.Table, {ReplayField(0)}).Repeatable({ReplayField(1)})");
+        var body = StructuralInputEmitter.ReplayBody(input, repeat, query, replacement, state, arguments, parameters, fields, assignments);
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
-        arguments.Add($"static {state} => {body}");
+        arguments.Add($"replay: static {state} => {body}");
         parameters.Add(callback + " replay");
         string helpers = $$"""
             internal readonly struct Sample
