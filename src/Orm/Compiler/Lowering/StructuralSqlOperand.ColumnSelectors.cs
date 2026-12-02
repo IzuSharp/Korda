@@ -33,6 +33,8 @@ internal sealed partial class StructuralSqlOperand
 
             Func<ResultColumn,int,T> Choice(IOperation node)
             {
+                while (node is IConversionOperation { IsImplicit: true, Conversion.IsReference: true, OperatorMethod: null } upcast)
+                    node = upcast.Operand;
                 if (node is not IConditionalOperation { WhenFalse: { } otherwise } condition) return leaf(node);
                 if (condition.Condition is not IBinaryOperation { OperatorKind: BinaryOperatorKind.Equals, OperatorMethod: null,
                         LeftOperand: IParameterReferenceOperation index, RightOperand.ConstantValue: { HasValue: true, Value: int value } } ||

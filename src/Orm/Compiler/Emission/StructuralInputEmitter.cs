@@ -17,6 +17,7 @@ internal static class StructuralInputEmitter
 
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery input, CompiledSitePlan site, string owner, string row)
     {
+        if (input.Method.ResultRuleId is "relation.record-column" or "relation.record-values") return RecordTableEmitter.Build(input, site, owner, row);
         if (input.Method.ResultRuleId == "conditional.captured") return ConditionalInputEmitter.Build(input, site, owner, row);
         if (input.Method.ResultRuleId == "subquery.record-comparison") return SubqueryRecordEmitter.Build(input, site, owner, row);
         if (!input.RoutineValues.IsEmpty) return RoutineValueEmitter.Build(input, site, owner, row);

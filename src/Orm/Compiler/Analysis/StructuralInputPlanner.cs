@@ -26,7 +26,7 @@ internal static class StructuralInputPlanner
             sample = new(size, sizeMethod);
         }
         if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
-            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "relation.array-values" or "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
+            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "relation.record-column" or "relation.record-values" or "relation.array-values" or "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
         var reader = new StructuralSqlOperand(matcher, recipes) { CapturedCall = call, RecordSourceModel = model, CapturedSampleSize = sample?.Size };
@@ -46,7 +46,7 @@ internal static class StructuralInputPlanner
                 var receiverReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>());
                 if (receiverReader.Read(subject, subject.Type!) is not TableLike || receiverIds.Used != ids.Used) return null;
             }
-            else if (binding.ResultRuleId is "relation.captured-series" or "relation.array-values")
+            else if (binding.ResultRuleId is "relation.captured-series" or "relation.array-values" or "relation.record-values")
             {
                 // Each relation is allocated once, after all raw operands have been frozen.
                 if (ids.Used != 1) return null;
@@ -99,7 +99,7 @@ internal sealed partial class ScalarExpressionPlanner
         var operation = RuntimeValuePlanner.Describe(source.Call, source.Method, model, token);
         var raw = source.Method.ParameterRoles.Where(r => StructuralInputQuery.IsRaw(r.Role)).Select(r => r.ParameterOrdinal).ToHashSet();
         var inputs = ImmutableArray.CreateBuilder<EvaluationGroupInput>();
-        if (source.Method.ResultRuleId == "relation.captured-seed" && source.Call.Instance is { Type: { } receiverType } receiver &&
+        if (source.Method.ResultRuleId is "relation.record-column" or "relation.captured-seed" && source.Call.Instance is { Type: { } receiverType } receiver &&
             receiver.Syntax is ExpressionSyntax expression)
         {
             int index = Steps.Count;
@@ -110,7 +110,7 @@ internal sealed partial class ScalarExpressionPlanner
         foreach (var argument in source.Arguments)
         {
             var kind = !raw.Contains(argument.Parameter!.Ordinal) ? EvaluationInputKind.Barrier :
-                source.Method.ResultRuleId == "comparison.fixed-tokens" ? EvaluationInputKind.ExistingCapture : EvaluationInputKind.RawValue;
+                source.Method.ResultRuleId is "relation.record-values" or "comparison.fixed-tokens" ? EvaluationInputKind.ExistingCapture : EvaluationInputKind.RawValue;
             inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
         }
         // Each fresh sequence is a single C# operand. Its elements are snapshotted
@@ -126,8 +126,12 @@ internal sealed partial class ScalarExpressionPlanner
             int index = Captures.Count, step = Steps.Count;
             Steps.Add(new(step, EvaluationStepKind.Capture, source.Call.Syntax.Span, [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], carrier));
             var descriptor = Metadata(carrier, model.Compilation, slot.Descriptor);
-            Captures.Add(new(index, carrier, descriptor, slot.Argument.Value, operation, slot.Argument.Parameter!.Ordinal,
-                capture.Construct(carrier), null, step, result.Count));
+            var captureMethod = source.Method.ResultRuleId is "relation.record-column" or "relation.record-values"
+                ? model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlReplay")!.GetMembers(source.Method.ResultRuleId == "relation.record-column" ? "ReadRetainedRecordInput" : "ReadRecordTableCell").OfType<IMethodSymbol>().Single()
+                : capture;
+            Captures.Add(new(index, carrier, descriptor, source.Method.ResultRuleId == "relation.record-column" ? source.Call.Instance! : slot.Argument.Value, operation,
+                source.Method.ResultRuleId == "relation.record-column" ? -1 : slot.Argument.Parameter!.Ordinal,
+                captureMethod.Construct(carrier), null, step, result.Count));
             result.Add(new(result.Count, index, carrier, descriptor));
             steps.Add(step);
         }

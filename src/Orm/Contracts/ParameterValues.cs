@@ -53,7 +53,15 @@ public sealed class ParameterValues
     public CapturedParameter<T> GetCaptured<T>(Param<T> slot)
     {
         ArgumentNullException.ThrowIfNull(slot);
-        if (Lookup(slot.Id) is not BoundValue<T> cell || cell.Type != slot.Type.Descriptor)
+        return GetCaptured<T>(slot.Id, slot.Type.Descriptor);
+    }
+
+    internal CapturedParameter<T> GetCapturedAt<T>(int ordinal) =>
+        (uint)ordinal < (uint)cells.Length && cells[ordinal] is BoundValue<T> value ? value.Token : throw Diagnostics.Conflict();
+
+    internal CapturedParameter<T> GetCaptured<T>(SlotId slot, SqlTypeDescriptor type)
+    {
+        if (Lookup(slot) is not BoundValue<T> cell || cell.Type != type)
             throw Diagnostics.Conflict();
         return cell.Token;
     }

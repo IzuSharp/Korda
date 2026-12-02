@@ -718,5 +718,57 @@
       "ReturnType": "Korda.Orm.CapturedParameter`1<System.Nullable`1<System.DateTimeOffset>>"
     },
     "Reason": "Generated C# selects the ordinary instant or offset timestamp parser and freezes its nullable result."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "ReadRecordTableCell",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "values",
+          "Type": "Korda.Orm.RowExpressionN",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "ordinal",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<!!0>"
+    },
+    "Reason": "Reads an existing immutable table-record cell at its known physical ordinal."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "ReadRetainedRecordInput",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "table",
+          "Type": "Korda.Orm.RecordTable",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "ordinal",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<!!0>"
+    },
+    "Reason": "Generated C# consumes the existing tokens of a retained record table in their original row order."
   }
 ]
