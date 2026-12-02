@@ -524,7 +524,7 @@ internal static class RowComparisonConsumer
                 throw new Exception($"MODE or aggregate FILTER lost SQL NULL or its predicate sequence: {emptyMode}, {sequenceMinimum}.");
             foreach (bool declaredPostgres in new[] { false, true })
             {
-                bool matching = declaredPostgres ? postgresSet : sqliteSet;
+                bool matching = hit && (declaredPostgres ? postgresSet : sqliteSet);
                 try
                 {
                     int? result = declaredPostgres
