@@ -28,6 +28,7 @@ import seek_writers
 import foreign_keys
 import write_sources
 import with_mutations
+import value_relations
 import profile_dispositions
 import query_work
 import rejected_outputs
@@ -241,6 +242,7 @@ def verify(root):
     foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
     write_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     with_mutations.verify(root, app / "NuGet.Config", VERSION, env, run)
+    value_relations.verify(root, app / "NuGet.Config", VERSION, env, run)
     physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
     table_ddl_wire.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_cast_wire.verify(root, app / "NuGet.Config", VERSION, env, run)
