@@ -1,0 +1,72 @@
+using System.Data.Common;
+using System.Globalization;
+using Korda.Orm.Execution;
+
+internal sealed class SeekDeclarationConsumer(DbConnection connection, OrmSession session)
+{
+    private const int MaximumDegree = 22;
+    private readonly Dictionary<int, int[]> rows = [];
+
+    internal void Prepare()
+    {
+        var columns = Enumerable.Range(1, MaximumDegree).Select(i => $"k{i} INTEGER NOT NULL");
+        Execute("DROP TABLE IF EXISTS cursor_rows");
+        Execute("CREATE TABLE cursor_rows (row_id INTEGER NOT NULL, " + string.Join(", ", columns) + ")");
+        var pivot = Enumerable.Range(1, MaximumDegree).Select(i => 10 * i).ToArray();
+        int id = 1;
+        Add(id++, pivot);
+        Add(id++, (int[])pivot.Clone());
+        for (int i = 0; i < MaximumDegree; i++)
+        foreach (int delta in new[] { -1, 1 })
+        {
+            var row = (int[])pivot.Clone();
+            row[i] += delta;
+            Add(id++, row);
+        }
+    }
+
+    internal void Check(string source, int width, bool before, bool idKey,
+        Func<OrmSession, int, List<int>> compiled, Func<OrmSession, int, List<int>> ordinary)
+    {
+        foreach (int shift in new[] { 0, 1 })
+        {
+            var pivot = Enumerable.Range(1, MaximumDegree).Select(i => 10 * i).ToArray();
+            pivot[0] += shift;
+            int FromPivot(KeyValuePair<int, int[]> row) => idKey ? row.Key.CompareTo(pivot[0]) : Compare(row.Value, pivot, width);
+            var expected = rows.Where(pair => before ? FromPivot(pair) < 0 : FromPivot(pair) > 0)
+                .Select(pair => pair.Key).Order().ToArray();
+            foreach (var execute in new[] { ordinary, compiled })
+            {
+                var result = execute(session, shift);
+                if (!result.Order().SequenceEqual(expected))
+                    throw new InvalidDataException($"{source} at degree {width} and shift {shift} returned [{string.Join(", ", result)}], expected [{string.Join(", ", expected)}].");
+                for (int j = 1; j < result.Count; j++)
+                    if (idKey ? result[j - 1] > result[j] : Compare(rows[result[j - 1]], rows[result[j]], width) > 0)
+                        throw new InvalidDataException($"{source} reversed the requested sort at position {j}.");
+            }
+        }
+    }
+
+    private static int Compare(int[] left, int[] right, int width)
+    {
+        for (int i = 0; i < width; i++)
+        {
+            int order = left[i].CompareTo(right[i]);
+            if (order != 0) return i % 2 == 0 ? order : -order;
+        }
+        return 0;
+    }
+
+    private void Add(int id, int[] values)
+    {
+        rows.Add(id, values);
+        Execute("INSERT INTO cursor_rows VALUES (" + string.Join(", ", values.Prepend(id).Select(value => value.ToString(CultureInfo.InvariantCulture))) + ")");
+    }
+
+    private void Execute(string sql)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        command.ExecuteNonQuery();
+    }
+}
