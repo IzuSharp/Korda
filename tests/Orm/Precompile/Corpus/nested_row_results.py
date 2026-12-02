@@ -37,9 +37,31 @@ def declarations():
                 degree,
             ):
                 raise ValueError("Unexpected multiset arguments for " + row["Id"])
+            if degree == 0:
+                signature = row["Signature"]
+                sequence = "Collection<? extends SelectField<?>> fields" in signature
+                if not sequence and not re.search(r"(?:SelectField|Field)<\?>\.\.\. fields\)", signature):
+                    raise ValueError("Unexpected variable-degree source fields for " + row["Id"])
+                (parameter,) = method["Parameters"]
+                expected = "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>" if sequence else "Korda.Orm.IField[]"
+                if parameter["Type"] != expected or parameter["Params"] == sequence:
+                    raise ValueError("Variable field sequence changed CLR overload for " + row["Id"])
         else:
             continue
         yield row, degree
+
+
+def verify_variable_sources(upstream):
+    java = (upstream / "jOOQ/src/main/java/org/jooq/impl/DSL.java").read_text()
+    rows = [row for row, degree in declarations() if degree == 0 and row["OperationId"].startswith("nested.multiset-agg")]
+    if len(rows) != 6 or len({documentation_id(row["CSharpMethods"][0]) for row in rows}) != 4:
+        raise ValueError("Expected six variable multiset declarations and four distinct CLR overloads")
+    for row in rows:
+        distinct = row["OperationId"].endswith("-distinct")
+        declaration = "public static " + row["Signature"]
+        body = "return new MultisetAgg<>(" + ("true" if distinct else "false") + ", row(fields));"
+        if not re.search(re.escape(declaration) + r"\s*\{\s*" + re.escape(body) + r"\s*\}", java):
+            raise ValueError("Variable multiset construction changed for " + row["Id"])
 
 
 def write(directory, *, mapping_only=False):
@@ -128,5 +150,8 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("directory", type=Path)
     cli.add_argument("--mapping-only", action="store_true", help="Exercise the generated row constructor independently of SQL aggregation.")
+    cli.add_argument("--upstream", type=Path, help="Verify the six source constructor bodies in the pinned jOOQ checkout.")
     args = cli.parse_args()
+    if args.upstream:
+        verify_variable_sources(args.upstream)
     write(args.directory, mapping_only=args.mapping_only)
