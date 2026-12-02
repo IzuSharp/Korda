@@ -36,7 +36,7 @@ internal static class StructuralInputPlanner
             else return null;
         }
         if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
-            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "relation.record-column" or "relation.record-values" or "relation.array-values" or "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured-value" or "array.captured" or "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
+            StructuralQueryCompiler.InputBinding(call, matcher) is not { ResultRuleId: "relation.record-column" or "relation.record-values" or "relation.array-values" or "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured-value" or "array.captured" or "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
         if (binding.ResultRuleId is "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" &&
             (matcher.Match(root.TargetMethod).Binding?.OperationId != "select.projection" ||
                 root.Arguments is not [var projection] || !ReferenceEquals(projection.Value, call))) return null;
@@ -48,10 +48,11 @@ internal static class StructuralInputPlanner
             if (reader.Read(root, root.Type!) is not Query<object> query || !reader.IncludesStructuralQuery ||
                 reader.CapturedSlots.IsDefault || !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
             bool sampling = binding.ResultRuleId is "relation.captured-sample" or "relation.captured-seed";
+            bool predicateSubject = binding is { ResultRuleId: "comparison.captured", EvaluationRecipeId: "capture.after-inputs" };
             if (!sampling && reader.TableReads.Count != 0 &&
                 (binding.ResultRuleId != "relation.record-column" || call.Instance is not ILocalReferenceOperation retained ||
                  reader.TableReads.Any(read => !SymbolEqualityComparer.Default.Equals(read.Local, retained.Local)))) return null;
-            if (sampling)
+            if (sampling || predicateSubject && ids.Used != 0)
             {
                 // The receiver runs in its original source position on a hit. It owns any relation IDs
                 // it allocates. Any other allocation in this query needs a separately ordered barrier.
@@ -59,7 +60,8 @@ internal static class StructuralInputPlanner
                 var subject = first.Instance ?? first.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
                 using var receiverIds = new RelationId.AllocationScope();
                 var receiverReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>());
-                if (receiverReader.Read(subject, subject.Type!) is not TableLike || receiverIds.Used != ids.Used) return null;
+                var receiver = receiverReader.Read(subject, subject.Type!);
+                if ((sampling ? receiver is not TableLike : receiver is not IField) || receiverIds.Used != ids.Used) return null;
             }
             else if (binding.ResultRuleId is "relation.captured-series" or "relation.array-values" or "relation.record-values")
             {
@@ -80,7 +82,9 @@ internal static class StructuralInputPlanner
             if (reader.IncludesArrayLambda || reader.IncludesTypedAtom) QueryValidator.Validate(query.Node);
             problem = null;
             return new(root, call, binding, [.. call.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue)],
-                reader.CapturedSlots, query, recipes.ToImmutable()) { ReceiverOperations = reader.ReceiverOperations.ToImmutable(), RelationCount = sampling ? 0 : ids.Used, MembershipList = reader.MembershipList, SamplingPair = sample, RecordLower = recordLower,
+                reader.CapturedSlots, query, recipes.ToImmutable()) { ReceiverOperations = reader.ReceiverOperations.ToImmutable(), ClosedComparisonType = predicateSubject && ids.Used == 0 && reader.CapturedSlots is [var onlySlot] &&
+                    ScalarValueType.Find(onlySlot.Carrier) is { } scalar && onlySlot.Descriptor == scalar.Descriptor ? scalar.Member : null,
+                RelationCount = sampling || predicateSubject ? 0 : ids.Used, MembershipList = reader.MembershipList, SamplingPair = sample, RecordLower = recordLower,
                 SurroundingTables = [.. reader.TableReads.Where(local => !call.Syntax.Span.Contains(local.Syntax.Span))] };
         }
         catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }

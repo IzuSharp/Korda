@@ -47,7 +47,7 @@ internal sealed partial class StructuralSqlOperand
             return true;
         }
         if (source is not IInvocationOperation call || !ReferenceEquals(call, CapturedCall) ||
-            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "comparison.captured", ReplayRecipeId: { } recipe } binding)
+            StructuralQueryCompiler.InputBinding(call, matcher) is not { ResultRuleId: "comparison.captured", ReplayRecipeId: { } recipe } binding)
             return false;
         var method = call.TargetMethod;
         if (recipe != binding.SemanticRecipeId || recipe != $"Korda.Orm.{method.ContainingType.Name}.{method.Name}")

@@ -72,6 +72,12 @@ internal static class StructuralInputEmitter
                 var elements = original.ArgumentList.Arguments.Skip(ordinal).Select(a => a.Expression.ToString());
                 source = $"new {array.ElementType.ToDisplayString(TypeName)}[] {{ {string.Join(", ", elements)} }}";
             }
+            if (input.ClosedComparisonType is not null && ReferenceEquals(argument, declaration))
+            {
+                // The pure, closed receiver contributes only its canonical type on a template hit.
+                names[ordinal] = source;
+                continue;
+            }
             if (ReferenceEquals(argument, declaration))
             {
                 declarations.Add(declaredType + " declaration");
@@ -132,7 +138,7 @@ internal static class StructuralInputEmitter
             }
             else names[ordinal] = source;
         }
-        if (declaredType is not null && input.Method.ResultRuleId is "relation.array-values" or "array.captured" or "comparison.captured" or "comparison.captured-array" or "subquery.captured-comparison")
+        if (input.ClosedComparisonType is null && declaredType is not null && input.Method.ResultRuleId is "relation.array-values" or "array.captured" or "comparison.captured" or "comparison.captured-array" or "subquery.captured-comparison")
         {
             fields.Add($"internal readonly {declaredType} Declaration;");
             assignments.Add("Declaration = declaration;");
@@ -153,7 +159,7 @@ internal static class StructuralInputEmitter
                 StructuralInputType.Characters => Orm + "SqlTypes.Text",
                 StructuralInputType.QuantifiedArray => Orm + "Sql.ArrayType(declaration).Type",
                 StructuralInputType.QueryColumn => $"(({Orm}Field<{slot.Carrier.ToDisplayString(TypeName)}>){Orm}ProjectionMetadata.Fields(declaration.Projection)[0]).Type",
-                StructuralInputType.FieldType => "declaration.Type",
+                StructuralInputType.FieldType => input.ClosedComparisonType is { } member ? Orm + "SqlTypes." + member : "declaration.Type",
                 StructuralInputType.Numeric => Orm + "SqlTypes." + ScalarValueType.Of(slot.Descriptor).Member,
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
                 StructuralInputType.Text => Orm + "SqlTypes.Text",

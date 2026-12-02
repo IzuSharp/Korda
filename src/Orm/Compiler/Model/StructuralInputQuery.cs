@@ -42,6 +42,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
     internal ListParameterShape? MembershipList { get; init; }
     internal SamplingInputPair? SamplingPair { get; init; }
     internal SubqueryRecordLower? RecordLower { get; init; }
+    internal string? ClosedComparisonType { get; init; }
     internal int RelationCount { get; init; }
     internal ImmutableArray<ILocalReferenceOperation> SurroundingTables { get; init; } = [];
     internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;

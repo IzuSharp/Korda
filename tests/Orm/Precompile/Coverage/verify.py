@@ -64,6 +64,8 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/tablelike_multisets.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/select_record_bounds.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/scalar_select_predicates.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/field_predicate_sources.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/unique_constraint_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/nested_row_results.py", row_fields / "multisets"], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/scalar_operators.py", row_fields / "math", "--math-only"], check=True)
         subprocess.run([sys.executable, ROOT / "eng/orm/catalog/verify.py", "--package-output", catalog], check=True)
