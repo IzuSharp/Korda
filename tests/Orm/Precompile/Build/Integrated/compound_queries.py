@@ -54,7 +54,7 @@ foreach (int limit in new[] { 32766, 41 })
         if row["operation"] in {"ExceptAll", "IntersectAll"}:
             assert site["classification"] == "RuntimeProfileUnknown" and site["missReasons"] == ["ORMPC027"] and not site["templates"]
             candidate, = site["candidates"]
-            assert candidate["rejectionReason"] == "set." + row["operation"], candidate
+            assert candidate["rejectionReason"] == row["operation"], candidate
             errors.add(f'{path}({site["source"]["startLine"]},')
         else:
             assert site["classification"] == "Compiled" and site["templates"], site
