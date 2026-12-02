@@ -41,7 +41,8 @@ public sealed record SqlProfile(DatabaseFamily Family, Version MinimumVersion,
 
     internal bool AcceptsAdditionalSetting(string key, string value) =>
         Family == DatabaseFamily.Sqlite && key == SqliteMathFunctions && value is "0" or "1" ||
-        RoutineProfileSettings.IsSetting(key, value);
+        RoutineProfileSettings.IsSetting(key, value) ||
+        Family == DatabaseFamily.PostgreSql && RoutineProfileSettings.IsTableSetting(key, value);
 
     /// <summary>Compares the complete immutable metadata, including every setting.</summary>
     public bool Equals(SqlProfile? other)

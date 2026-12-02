@@ -11,10 +11,13 @@ def verify(root, config, version, env, run):
     sys.path.insert(0, str(corpus))
     try:
         from table_function_sources import write
+        from result_function_sources import write as write_result_functions
     finally:
         sys.path.remove(str(corpus))
     app = root / "table-function-sources"
     write(app, sqlite_only=True)
+    result_functions = write_result_functions(app, sqlite_only=True)
+    shutil.copyfile(Path(__file__).with_name("ResultFunctionConsumer.cs.txt"), app / "ResultFunctionConsumer.cs")
     shutil.copyfile(corpus / "TableFunctionSourceConsumer.cs.txt", app / "TableFunctionSourceConsumer.cs")
     shutil.copyfile(config, app / "NuGet.Config")
     project = app / "Consumer.csproj"
@@ -31,6 +34,7 @@ foreach (int limit in new[] {32766,41})
     await using var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     var checks = new TableFunctionSourceConsumer(session, profile.Family);
     Q03TableFunctionsControls.Run(checks.Check);
+    ResultFunctionConsumer.Verify(session, profile);
 }
 ''')
     run("dotnet", "run", "--project", project, "-c", "Release", env=env)
@@ -39,6 +43,7 @@ foreach (int limit in new[] {32766,41})
     generation = pointer.parent / "generations" / json.loads(accepted)["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     rows = {r["method"]: r for r in json.loads((app / "table-function-sources.json").read_bytes())}
+    rows.update({case["method"]: dict(case, operation="relation.unnest", refusal="relation.function-table") for case in result_functions})
     assert len(sites) == 2 * len(rows) and sum(s["classification"] == "RuntimeExplicit" for s in sites) == len(rows)
     rejected = set()
     for site in sites:
@@ -60,7 +65,7 @@ foreach (int limit in new[] {32766,41})
             rejected.add(f'{path}({source["startLine"]},')
         else:
             assert site["classification"] == "Compiled" and len(site["templates"]) == 1, site
-    assert not rows and len(rejected) == 7
+    assert not rows and len(rejected) == 7 + len(result_functions)
     strict = subprocess.run(["dotnet", "build", project, "-c", "Release", "--no-restore", "-m:1",
                              "-p:KordaOrmPrecompileMode=Require"], env=env, capture_output=True, text=True)
     errors = [line for line in strict.stdout.splitlines() if ": error " in line]

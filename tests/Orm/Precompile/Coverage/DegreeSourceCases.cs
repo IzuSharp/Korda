@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 using System.Text.Json;
+using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
 using Korda.Orm.Compiler.Emission;
@@ -16,12 +17,26 @@ internal static class DegreeSourceCases
         bool? Distinct, string? SelectedOperation, bool NoSupportedProfile, int MaterializedRecordProducers,
         string? Scenario, bool RenderAndBind, string? ExpectedDiagnostic);
 
-    internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog)
+    internal static void VerifyResultFunctions(string directory, CSharpCompilation basis, MethodBindingCatalog catalog)
+    {
+        var function = new SqlTableFunctionSignature<DynamicRecord>(Sql.Name("set routines", "numbers"),
+            Sql.RecordType(new IField[] { Sql.Zero().As("reading"), Sql.Literal<string?>(null, SqlTypes.NullableText).As("label") }),
+            "fixture.result-function", RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor);
+        var baseline = MathProfileCases.Profiles(false).Single(candidate => candidate.Profile.Family == DatabaseFamily.PostgreSql).Profile;
+        var declaration = baseline.WithTableRoutine(function).Settings.Single(setting => setting.Value == "table");
+        if (declaration.Key != "korda.routine.v1.be82c7226016ec94dc444254098d30d2d91872ddc6c2390245ca654218a4b931")
+            throw new InvalidDataException($"The set-returning declaration changed its profile identity: {declaration.Key}");
+        Verify(directory, "result-function-sources.json", basis, catalog,
+            profile => profile.Family == DatabaseFamily.PostgreSql ? profile.WithTableRoutine(function) : profile);
+    }
+
+    internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog,
+        Func<SqlProfile, SqlProfile>? configure = null)
     {
         var cases = JsonSerializer.Deserialize<Case[]>(File.ReadAllBytes(Path.Combine(directory, manifest)),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
         var symbols = catalog.Bindings.ToDictionary(binding => binding.DocumentationId);
-        var profiles = MathProfileCases.Profiles(false).Select(p => p with { Opportunistic = true }).ToImmutableArray();
+        var profiles = MathProfileCases.Profiles(false).Select(p => p with { Opportunistic = true, Profile = configure?.Invoke(p.Profile) ?? p.Profile }).ToImmutableArray();
         var failures = new List<string>();
         foreach (var group in cases.GroupBy(row => row.Group))
         {
