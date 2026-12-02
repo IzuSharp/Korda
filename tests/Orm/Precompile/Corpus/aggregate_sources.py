@@ -115,6 +115,9 @@ def write(output):
                 if not prefix:
                     records.append({"group": group, "method": member, "source": row["Id"],
                                     "symbol": documentation_id(method), "expected": expected})
+                    if method["MethodName"] in {"GetAggregateDistinct", "GetAggregateField", "WithAggregateField",
+                                                 "GetAggregateValue", "WithAggregateValue"}:
+                        records[-1]["selectedOperation"] = row["OperationId"]
             lines.append("}")
         lines.extend([f"internal static class {group}Controls", "{",
                       "    internal static void Run(OrmSession session, Action<string,int,string?,Func<OrmSession,int>,Func<OrmSession,int>> check)",
