@@ -332,6 +332,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Query<object> Query(ScalarExpressionPlan expression, Func<ScalarExpressionPlan, IField> field) => expression.Binding.OperationId switch
     {
+        "query.order" when expression.ConstantValue is RetainedOrderedQuery ordered => ordered.Query,
         var id when ScalarExpressionPlan.IsQueryLayer(id) => ApplyQueryLayer(expression, input => Query(input, field)),
         "select.where" => Query(expression.Operands[0], field).Where(Predicate(expression.Operands[1])),
         "select.projection" => Sql.Select(Sql.Project<object>(field(expression.Operands[0]))),

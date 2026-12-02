@@ -203,6 +203,8 @@ internal sealed partial class ScalarExpressionEmitter
         int number = nextGroup++;
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
+        if (node.ConstantValue is RetainedOrderedQuery ordered)
+            return EmitRetainedOperand(node, ordered.Reads, method.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), type, "field.OrderedSource.Replay()");
         if (node.ConstantValue is RetainedRecordSource tableRecord) return EmitTableRecord(node, tableRecord, syntax, function, type);
         if (node.Collector is { } collector) return EmitCollector(node, collector, syntax, function, type);
         var declaration = node.Declaration;
@@ -263,9 +265,16 @@ internal sealed partial class ScalarExpressionEmitter
         var fragment = node.ConstantValue as DeclaredPredicate;
         bool fold = BooleanRecipe.IsFold(node.Binding) || fragment is not null;
         int child = 0;
+        (string Type, string Argument)? orderedSource = null;
         void AddChild(string name)
         {
             var nested = children[child++];
+            if (node.Operands[child - 1].ConstantValue is RetainedOrderedQuery)
+            {
+                if (!root || !QueryOrderProof.Cursor(method) || orderedSource.HasValue || method.Parameters[0].Name != name.TrimStart('@'))
+                    throw RewriteVerifier.Invalid("The retained ordered query must be the cursor source.");
+                orderedSource = (nested.Type, name);
+            }
             parameters.Add(nested.Type + " " + name);
             foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
             replayOperands.Add(nested.Replay);
@@ -835,7 +844,7 @@ internal sealed partial class ScalarExpressionEmitter
             recipes.Add(recordProperty.ReplayRecipeId);
         }
         var ordinals = sources.Keys.ToImmutableArray();
-        AppendGroup(type, function, ordinals, parameters, sources.Values);
+        AppendGroup(type, function, ordinals, parameters, sources.Values, orderedSource);
         return new(type, ordinals, replay);
     }
 
@@ -981,11 +990,18 @@ internal sealed partial class ScalarExpressionEmitter
     }
 
     private void AppendGroup(string type, string function, ImmutableArray<int> ordinals,
-        IEnumerable<string> parameters, IEnumerable<string> values)
+        IEnumerable<string> parameters, IEnumerable<string> values, (string Type, string Argument)? orderedSource = null)
     {
         string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.CaptureKeyword(site.Captures[i]) + ">";
         string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {Token(i)} C{i} = c{i};"));
-        string constructor = ordinals.IsEmpty ? "" : "(" + string.Join(", ", ordinals.Select(i => $"{Token(i)} c{i}")) + ")";
+        var constructorParameters = ordinals.Select(i => $"{Token(i)} c{i}").ToList();
+        if (orderedSource is { } source)
+        {
+            constructorParameters.Add(source.Type + " orderedSource");
+            fields += $" internal readonly {source.Type} OrderedSource = orderedSource;";
+            values = values.Append(source.Argument);
+        }
+        string constructor = constructorParameters.Count == 0 ? "" : "(" + string.Join(", ", constructorParameters) + ")";
         helpers.AppendLine($"    internal readonly struct {type}{constructor} {{ {fields} }}");
         // The node's capture runs in the helper body, after C# evaluated every source operand.
         // This also applies when a static extension call puts a named raw right operand first.
