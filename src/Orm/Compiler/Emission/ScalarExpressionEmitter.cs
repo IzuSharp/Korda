@@ -63,7 +63,7 @@ internal sealed partial class ScalarExpressionEmitter
         emitter.Replay = result.Replay;
         var used = site.BindingBoundaries.Single().Layouts.Values.SelectMany(l => l.OccurrenceTokenMap)
             .Select(o => o.SourceId).Distinct().Order();
-        var ordinals = Enumerable.Range(0, site.Captures.Length);
+        var ordinals = Enumerable.Range(0, site.Captures.Length).Skip(site.Site.QueryLocal?.DiscardedDefinitions.Length ?? 0);
         if (!result.Ordinals.SequenceEqual(ordinals) || !variant.UsedCaptureOrdinals.Order().SequenceEqual(used) ||
             !replay.ReplayRecipeIds.SequenceEqual(emitter.recipes) || !replay.FrozenCaptures.SequenceEqual(
                 ordinals.Select(i => new ReplayBinding(i, i, null, null))))

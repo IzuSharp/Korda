@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Collections.Immutable;
 using System.Text;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Lowering;
@@ -231,6 +232,24 @@ internal static class CompiledSiteEmitter
         else
             (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, edits,
                 operand.Rewrite, staticCall, wholeQuery);
+        if (local is { DiscardedDefinitions.IsEmpty: false } rebound)
+        {
+            var discarded = ImmutableArray.CreateBuilder<(InvocationExpressionSyntax, ExpressionSyntax)>();
+            for (int i = 0; i < rebound.DiscardedDefinitions.Length; i++)
+            {
+                var definition = rebound.DiscardedDefinitions[i];
+                var capture = plan.Captures[i];
+                if (definition.Arguments is not [{ Value: IInvocationOperation value }] || value.Syntax.Span != capture.Operation.SourceSpan ||
+                    value.Arguments.Single(a => a.Parameter?.Ordinal == capture.ParameterOrdinal) is not { } raw ||
+                    !ReferenceEquals(raw.Value, capture.Expression) || ScalarValueType.Find(capture.ValueType) is not { } type)
+                    throw RewriteVerifier.Invalid("The discarded definition lost its original value capture.");
+                string construction = $"{qualified}.Discard({Orm}ParameterCapture.Capture({Orm}SqlTypes.{type.DescriptorMember(capture.Descriptor)}, {RuntimeValuePlanner.SourceExpression(raw)}))";
+                var originalDefinition = (InvocationExpressionSyntax)definition.Syntax;
+                discarded.Add((originalDefinition, QueryExpressionRewriter.ReplaceWhole(originalDefinition, construction)));
+            }
+            localReplacement = localReplacement! with { DiscardedDefinitions = discarded.ToImmutable() };
+            helpers += $"\n    internal static Args Discard<T>({Orm}CapturedParameter<T> value) => default;\n";
+        }
         var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync");
         output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, PureDeclarations = plan.FixedCte is { } prefix ? [prefix.Definition,prefix.Reference] : [] };
         missReason = null;

@@ -64,7 +64,7 @@ internal static class TemplateCompiler
             recipes = recipes.Append(dto.AliasBinding.ReplayRecipeId!).Append(dto.ProjectBinding.ReplayRecipeId!);
         if (!expression.IsQuery) recipes = recipes.Append(projection.ReplayRecipeId!);
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, [.. recipes],
-            [.. captures.Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. inputs, bind], [],
+            [.. captures.Skip(site.QueryLocal?.DiscardedDefinitions.Length ?? 0).Select(c => new ReplayBinding(c.Ordinal, c.Ordinal, null, null))], [], [], [boundary], [.. inputs, bind], [],
             identity.CanonicalName);
         var usedCaptures = layouts.Values.SelectMany(l => l.OccurrenceTokenMap).Select(o => o.SourceId).Distinct().Order();
         return new(site, captures, steps.ToImmutable(), planner.Groups, [], [boundary],

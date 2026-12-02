@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -44,12 +45,18 @@ internal static class LocalQueryProof
                     n is AwaitExpressionSyntax awaited && awaited != terminalAwait))
                 return null;
         }
-        // Inspect the complete declaring block. An address, nameof, closure, alias,
-        // second terminal or later read/write all make the original local observable.
+        // Only simple, unconditional writes in this block may replace the initializer. Reads,
+        // address taking and nested assignments would make the original query observable.
+        var definitions = ImmutableArray.CreateBuilder<IInvocationOperation>();
+        definitions.Add(constructor);
         foreach (var identifier in block.DescendantNodes().OfType<IdentifierNameSyntax>())
         {
             if (identifier == use || identifier.Identifier.ValueText != read.Local.Name) continue;
-            if (SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(identifier, token).Symbol, read.Local)) return null;
+            if (!SymbolEqualityComparer.Default.Equals(model.GetSymbolInfo(identifier, token).Symbol, read.Local)) continue;
+            if (identifier.Parent is not AssignmentExpressionSyntax { Parent: ExpressionStatementSyntax write } assignment ||
+                assignment.Left != identifier || write.Parent != block || write.SpanStart < definition.Span.End || write.Span.End > consume.SpanStart ||
+                model.GetOperation(assignment, token) is not ISimpleAssignmentOperation { IsRef: false, Value: IInvocationOperation next }) return null;
+            definitions.Add(next);
         }
         if (model.AnalyzeControlFlow(definition, consume) is not { Succeeded: true, EntryPoints.IsEmpty: true } ||
             ControlFlowGraph.Create(method, model, token) is not { } graph) return null;
@@ -59,14 +66,16 @@ internal static class LocalQueryProof
         {
             var operations = basic.Operations.SelectMany(o => o.DescendantsAndSelf());
             if (basic.BranchValue is { } branch) operations = operations.Concat(branch.DescendantsAndSelf());
-            bool creates = false, consumes = false;
+            var created = new HashSet<SyntaxNode>();
+            bool consumes = false;
             foreach (var op in operations.OfType<IInvocationOperation>())
             {
-                creates |= op.Syntax == initializer;
+                created.Add(op.Syntax);
                 consumes |= op.Syntax == terminal.Syntax;
             }
-            if (creates && consumes && !Reenters(basic))
-                return new(read.Local, declaration.Type, constructor, use, TextSpan.FromBounds(definition.SpanStart, terminal.Syntax.Span.End));
+            if (consumes && definitions.All(d => created.Contains(d.Syntax)) && !Reenters(basic))
+                return new(read.Local, declaration.Type, definitions[^1], use, TextSpan.FromBounds(definition.SpanStart, terminal.Syntax.Span.End))
+                { DiscardedDefinitions = [.. definitions.Take(definitions.Count - 1)] };
         }
         return null;
     }
