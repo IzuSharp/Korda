@@ -16,7 +16,7 @@ internal static class TableSamplingCases
     {
         string[] methods = [nameof(TableSampling.TableSample), nameof(TableSampling.TableSampleBernoulli), nameof(TableSampling.TableSampleSystem)];
         string[] types = ["long", "double", "decimal"];
-        var source = new StringBuilder("using Korda.Orm; using Korda.Orm.Execution; class App {\n");
+        var source = new StringBuilder("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class App {\n");
         foreach (var method in methods)
             foreach (var type in types)
                 source.AppendLine($$"""
@@ -49,7 +49,8 @@ internal static class TableSamplingCases
             """);
         var text = SourceText.From(source.ToString(), Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("TableSampling.cs"));
-        var compilation = basis.AddSyntaxTrees(tree);
+        var compilation = basis.WithOptions(basis.Options.WithSpecificDiagnosticOptions(
+            basis.Options.SpecificDiagnosticOptions.SetItem("CS8602", ReportDiagnostic.Error))).AddSyntaxTrees(tree);
         var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error);
         if (errors.Any()) throw new InvalidDataException(string.Join("\n", errors));
         var catalog = MethodBindingCatalog.Core;

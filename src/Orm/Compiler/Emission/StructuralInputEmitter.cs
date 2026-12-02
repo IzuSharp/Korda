@@ -193,7 +193,7 @@ internal static class StructuralInputEmitter
         {
             var table = group.First();
             string member = "R" + retained.Count;
-            string type = table.Local.Type.ToDisplayString(TypeName);
+            string type = table.Local.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(TypeName);
             declarations.Add(type + " " + member);
             callArguments.Add(member + ": " + table.Syntax);
             fields.Add("internal readonly " + type + " " + member + ";");
