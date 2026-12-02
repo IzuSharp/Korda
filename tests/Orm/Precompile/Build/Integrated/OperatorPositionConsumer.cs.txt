@@ -45,7 +45,7 @@ internal static class OperatorPositionConsumer
             bool noConversion = compiled ? CompiledOperatorQueries.OperandConversion(session) : OrdinaryOperatorQueries.OperandConversion(session);
             double euler = compiled ? CompiledOperatorQueries.NaturalConstant(session) : OrdinaryOperatorQueries.NaturalConstant(session);
             string text = compiled ? CompiledOperatorQueries.StringUnaryPlus(session) : OrdinaryOperatorQueries.StringUnaryPlus(session);
-            int modulo = compiled ? CompiledOperatorQueries.Remainder(session) : OrdinaryOperatorQueries.Remainder(session);
+            long? modulo = compiled ? CompiledOperatorQueries.Remainder(session) : OrdinaryOperatorQueries.Remainder(session);
             int dividend = compiled ? CompiledOperatorQueries.Dividend(session) : OrdinaryOperatorQueries.Dividend(session);
             int divisor = compiled ? CompiledOperatorQueries.Divisor(session) : OrdinaryOperatorQueries.Divisor(session);
             if (countAfterConcat != 2 || valueAfterRemove != 7 || hasFirst || mapValue != 9 || key != "first" ||

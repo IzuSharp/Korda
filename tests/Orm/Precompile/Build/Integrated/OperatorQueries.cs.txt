@@ -81,7 +81,7 @@ internal static class CompiledOperatorQueries
     internal static double NaturalConstant(OrmSession s) => Sql.Select(Sql.E()).First(s);
     internal static string StringUnaryPlus(OrmSession s) => Sql.Select(Sql.UnaryPlus(Sql.Literal("same"))).First(s);
 
-    internal static int Remainder(OrmSession s) =>
+    internal static long? Remainder(OrmSession s) =>
         Sql.Select(Sql.Literal(9).Modulo(Sql.Two()).WithModDividend(Sql.Literal(8)).WithModDivisor(Sql.Literal(3))).First(s);
 
     internal static int Dividend(OrmSession s) =>
