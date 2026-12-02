@@ -1,0 +1,24 @@
+using System;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class DynamicStructureQueries
+{
+    internal static int Identifier(OrmSession session, Func<string> name, Func<SqlComparator> comparator, Func<Query<int>> fragment) =>
+        Sql.Select(Sql.One().As(name())).Where(Sql.One().CompareWith(comparator(), fragment())).Single(session);
+
+    internal static int Operator(OrmSession session, Func<SqlComparator> comparator, Func<Query<int>> fragment) =>
+        Sql.Select(Sql.One().As("n")).Where(Sql.One().CompareWith(comparator(), fragment())).Single(session);
+
+    internal static int Fragment(OrmSession session, Func<Query<int>> fragment) =>
+        Sql.Select(Sql.One().As("n")).Where(Sql.One().CompareWith(SqlComparator.Equal, fragment())).Single(session);
+
+    internal static int Named(OrmSession session, Func<Field<int>> value, Func<string> name) =>
+        Sql.Select(FieldOperations.As(alias: name(), value: value())).Where(Sql.True()).Single(session);
+
+    internal static object Pair(OrmSession session, Func<string> first, Func<string> second) =>
+        Sql.Select(second: Sql.Two().As(second()), first: Sql.One().As(first())).Where(Sql.True()).Single(session);
+
+    internal static int Closed(OrmSession session) =>
+        Sql.Select(Sql.One().As("n")).Where(Sql.One().CompareWith(SqlComparator.Equal, Sql.Select(Sql.One()))).Single(session);
+}
