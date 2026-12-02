@@ -36,7 +36,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -97,7 +100,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -134,7 +140,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -195,7 +204,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -354,7 +366,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ControlProfileCases.cs#WriteControlProfileFixtures"
+        "Ddl/ControlProfileCases.cs#WriteControlProfileFixtures",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -513,7 +528,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ControlProfileCases.cs#WriteControlProfileFixtures"
+        "Ddl/ControlProfileCases.cs#WriteControlProfileFixtures",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -550,7 +568,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -594,7 +615,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -646,7 +670,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -690,7 +717,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -742,7 +772,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -786,7 +819,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -838,7 +874,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -882,7 +921,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -934,7 +976,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -978,7 +1023,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -1030,7 +1078,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -1074,7 +1125,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -1126,7 +1180,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -1170,7 +1227,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -1289,7 +1349,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -1341,7 +1404,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths"
+        "Ddl/ConstructorProfileCases.cs#ControlConstructionPaths",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -1402,7 +1468,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     }
   ],
@@ -1423,7 +1492,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.releaseSavepoint.4699fd5491bf1e565d155214",
@@ -1449,7 +1519,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.releaseSavepoint.edfb194789a51be942f85c77",
@@ -1475,7 +1546,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.rollback.e79fe43bf39e6b665b20f29f",
@@ -1493,7 +1565,8 @@
           "ReturnType": "Korda.Orm.RollbackStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.savepoint.76d8c5fb0750af1b4e6cbaee",
@@ -1519,7 +1592,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.savepoint.93f745a1034005c6ddf4f67c",
@@ -1545,7 +1619,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.set.b0413a78f713a83f0aed17e7",
@@ -1637,7 +1712,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.setCatalog.ae22a62916013aa5ca54c523",
@@ -1663,7 +1739,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.setCatalog.d0a3d4b33d81286560f49c31",
@@ -1689,7 +1766,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.setLocal.5ee7c5d26f0ec0e488f79b70",
@@ -1781,7 +1859,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.setSchema.0c1349b92531ab4e7d526810",
@@ -1807,7 +1886,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.setSchema.a5a5e508ab61ea75cfd6eab0",
@@ -1833,7 +1913,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.DSLContext.startTransaction.67c447ee330b7b7ec3c7ee5a",
@@ -1851,7 +1932,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.RollbackToSavepointStep.toSavepoint.1827c868dc6d3ea396d7fc92",
@@ -1877,7 +1959,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.RollbackToSavepointStep.toSavepoint.a2d41302d9f505367ac9a09a. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.RollbackToSavepointStep.toSavepoint.a2d41302d9f505367ac9a09a",
@@ -1903,7 +1986,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.DSL.commit.057d406fdc613fe456df5eb3",
@@ -1921,7 +2005,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.commit.652ce6b7320affa744d9aa12. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.releaseSavepoint.154937aea1c9d7ab948dd8a8",
@@ -1947,7 +2032,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.releaseSavepoint.4699fd5491bf1e565d155214. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.releaseSavepoint.5ed9ab2de3eec75922f2a27f",
@@ -1973,7 +2059,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.releaseSavepoint.edfb194789a51be942f85c77. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.rollback.ce973f3a5eed85a8249dbad3",
@@ -1991,7 +2078,8 @@
           "ReturnType": "Korda.Orm.RollbackStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.rollback.e79fe43bf39e6b665b20f29f. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.savepoint.1602212edcb5a59eb9883e0f",
@@ -2017,7 +2105,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.savepoint.76d8c5fb0750af1b4e6cbaee. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.savepoint.daa387168c3a57a8d66a53d0",
@@ -2043,7 +2132,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.savepoint.93f745a1034005c6ddf4f67c. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.set.762a42053111b33e763f80c7",
@@ -2135,7 +2225,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.setCatalog.d0a3d4b33d81286560f49c31. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.setCatalog.d61b41739c98f9ba8272b8d2",
@@ -2161,7 +2252,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.setCatalog.ae22a62916013aa5ca54c523. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.setCatalog.dc0cee779bf5944f47174914",
@@ -2187,7 +2279,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.setCatalog.9c001295d1fca290631cb9f4. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.setLocal.ddf49650f10091a0bf9c9485",
@@ -2279,7 +2372,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.setSchema.a5a5e508ab61ea75cfd6eab0. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.setSchema.63f7af617525208458d2e35b",
@@ -2305,7 +2399,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.setSchema.0c1349b92531ab4e7d526810. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.setSchema.89654ff23fb04eb54f1b0b4d",
@@ -2331,7 +2426,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.setSchema.028fc83ba695c2597cb4caba. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.startTransaction.8dd0d06174fefc7dc3b40d6f",
@@ -2349,7 +2445,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.DSLContext.startTransaction.67c447ee330b7b7ec3c7ee5a. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.QOM.ReleaseSavepoint.$name.6e30b0924d2517490e1e3182",
@@ -2375,8 +2472,8 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.ReleaseSavepoint.$name.7cc621973088d7c98e6bd04d",
@@ -2409,8 +2506,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.Rollback.$toSavepoint.8634914ecf3420a1d9c4c6bf",
@@ -2436,8 +2533,8 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.Rollback.$toSavepoint.9c9cb42530f6d3801f5d5547",
@@ -2470,8 +2567,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.Savepoint.$name.126aabf203eebe56595d5c38",
@@ -2504,8 +2601,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.Savepoint.$name.6e30b0924d2517490e1e3182",
@@ -2531,8 +2628,8 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.SetCatalog.$catalog.76e17bc69a78d95b0abb4d48",
@@ -2558,8 +2655,8 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.SetCatalog.$catalog.c11d02f05f25bf3a90c8d6ad",
@@ -2592,8 +2689,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.SetCommand.$local.39da18a392a0346df1632cf1",
@@ -2619,8 +2716,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.SetCommand.$local.d30bc2f652d49e37d030ee31",
@@ -2653,8 +2750,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.SetCommand.$name.62132470a5af24e4137dd219",
@@ -2687,8 +2784,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.SetCommand.$name.6e30b0924d2517490e1e3182",
@@ -2714,8 +2811,8 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.SetCommand.$value.10872a1d142280e7084c5d1a",
@@ -2798,8 +2895,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.SetSchema.$schema.a1f625a3e5a98c84dfd587e2",
@@ -2832,8 +2929,8 @@
           "ReturnType": "Korda.Orm.SqlStatement"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.QOM.SetSchema.$schema.abc621cd4b6775f872592e48",
@@ -2859,8 +2956,8 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     }
   ],
   "SourceEntries": [
