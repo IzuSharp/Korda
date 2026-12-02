@@ -132,7 +132,24 @@ internal static class MySqlDocumentPathCases
                 Emit("member-json-value-error-" + label, jsonValue.ErrorOnEmpty().ErrorOnError());
                 Emit("member-json-query-error-" + label, jsonQuery.WithoutWrapper().ErrorOnEmpty().ErrorOnError());
             }
-            foreach (string shape in new[] { "root-quoted-member", "strict-root-quoted-member", "root-object-wildcard", "strict-root-object-wildcard" })
+            foreach (var (name, pathText) in new[] { ("nested", "$.n.k"), ("strict", "strict $.n.k"),
+                ("three", "$.n.k.z"), ("quoted", "lax $.\"a.b\".\"é\"") })
+            {
+                var field = Sql.Literal(pathText);
+                var missing = Sql.Literal("missing", SqlTypes.NullableText);
+                var invalid = Sql.Literal("invalid", SqlTypes.NullableText);
+                Emit("chain-value-" + name, Sql.JsonValue(input, field).Returning(SqlTypes.NullableText)
+                    .DefaultOnEmpty(missing).DefaultOnError(invalid));
+                Emit("chain-query-" + name, Sql.JsonQuery(input, field).Returning(SqlTypes.NullableText)
+                    .WithConditionalWrapper().DefaultOnEmpty(missing).DefaultOnError(invalid));
+                var value = Sql.JsonValue(input, field).Returning(Sql.NullableJsonType);
+                var selected = Sql.JsonQuery(input, field).Returning(Sql.NullableJsonType).WithConditionalWrapper();
+                Emit("chain-value-null-" + name, value.NullOnEmpty().NullOnError());
+                Emit("chain-value-error-" + name, value.ErrorOnEmpty().ErrorOnError());
+                Emit("chain-query-null-" + name, selected.NullOnEmpty().NullOnError());
+                Emit("chain-query-error-" + name, selected.ErrorOnEmpty().ErrorOnError());
+            }
+            foreach (string shape in new[] { "root-quoted-member", "strict-root-quoted-member", "root-object-wildcard", "strict-root-object-wildcard", "member-chain", "strict-member-chain" })
                 foreach (string operation in new[] { "json-query", "json-value" })
                     foreach (string role in new[] { operation, "returning", "default-on-empty", "default-on-error" })
                         if (caps.Require("document." + role, operation + "." + shape + ".bound-or-literal.nullable-text").State != SqlCapabilityState.Emulated)
@@ -253,7 +270,13 @@ internal static class MySqlDocumentPathCases
                     throw new Exception("The text fallback and document must each be bound once in SQL order.");
                 File.WriteAllText(Path.Combine(directory, family + "-path-text-captured-missing.sql"), "SELECT " + captured);
                 var nestedText = Sql.JsonValue(input, Sql.Literal("$.nested.n")).Returning(SqlTypes.NullableText);
-                Reject(nestedText.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
+                slots.Clear();
+                var nestedDefault = new TestWriter(profile, p => slots.Add(p.Slot)).Render(nestedText.DefaultOnEmpty(Sql.Value(fallback)).Node);
+                if (!slots.SequenceEqual(new[] { fallback.Id, document.Id }))
+                    throw new Exception("Nested member fallback must bind the fallback and document once in SQL order.");
+                File.WriteAllText(Path.Combine(directory, family + "-path-chain-captured-empty.sql"), "SELECT " + nestedDefault);
+                var indexed = Sql.JsonValue(input, Sql.Literal("$.nested[0].n")).Returning(SqlTypes.NullableText);
+                Reject(indexed.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
                 if (family == DatabaseFamily.MariaDb)
                     Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Float64), "document.maria.json-value.conversion-warning");
             }

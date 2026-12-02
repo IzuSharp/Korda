@@ -55,6 +55,14 @@ internal static class MySqlDocumentPathWriter
             MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, objectWildcardStrict: strict);
             return;
         }
+        if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
+            document is ParameterNode or LiteralNode && MySqlJsonMemberChain.Parse(path.Value) is { } chain)
+        {
+            if (chain.Steps.Any(step => step.PathToken.Contains('\\')) && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+                throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
+            MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, memberChain: chain);
+            return;
+        }
         bool sequence = path.Value.EndsWith("[*]", StringComparison.Ordinal);
         if (SingleTargetJsonPath.Normalize(sequence ? path.Value[..^3] : path.Value, writer.Profile.Family) is not { } normalized)
             throw Guard("path-cardinality", "An array wildcard, range or unverified path may select a sequence.");

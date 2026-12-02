@@ -4,7 +4,7 @@ namespace Korda.Orm;
 internal static class MySqlJsonPathDefaults
 {
     internal static void Write(JsonConstructionNode node, SqlNode document, string path, bool sequence, ISqlWriter writer, int enclosingBytes,
-        MySqlJsonSubscriptWriter.Selection? ranges = null, MySqlJsonMemberWriter.Selection? member = null, bool? objectWildcardStrict = null)
+        MySqlJsonSubscriptWriter.Selection? ranges = null, MySqlJsonMemberWriter.Selection? member = null, bool? objectWildcardStrict = null, MySqlJsonMemberChain? memberChain = null)
     {
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = (node.Returning ?? node.ResultType) == SqlTypes.NullableText.Descriptor;
@@ -17,7 +17,7 @@ internal static class MySqlJsonPathDefaults
             Reject("default-scope", "The document fallback column must have a visible qualifier and its declared value type."));
         string alias = prefix + "j";
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
-        bool counted = !mysql && member is not null || objectWildcardStrict.HasValue;
+        bool counted = !mysql && member is not null || objectWildcardStrict.HasValue || memberChain is not null;
         string parent = alias + ".v";
         string isArray = $"JSON_TYPE({parent})='ARRAY'";
         string multiple = counted ? alias + ".present>1" : $"({isArray} AND JSON_LENGTH({parent})>1)";
@@ -30,7 +30,7 @@ internal static class MySqlJsonPathDefaults
         writer.Write("(SELECT ");
         if (text) writer.Write("CAST(");
         writer.Write("CASE");
-        if (ranges?.Strict == true || member?.Strict == true || objectWildcardStrict == true)
+        if (ranges?.Strict == true || member?.Strict == true || objectWildcardStrict == true || memberChain?.Strict == true)
         {
             writer.Write(counted ? " WHEN " + alias + ".present<0 THEN " : " WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
             Fallback(node.OnError);
@@ -73,7 +73,7 @@ internal static class MySqlJsonPathDefaults
         }
         writer.Write(" END");
         if (text) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
-        if (ranges is null && member is null && !objectWildcardStrict.HasValue)
+        if (ranges is null && member is null && !objectWildcardStrict.HasValue && memberChain is null)
         {
             writer.Write(" FROM JSON_TABLE(");
             if (mysql) writer.Write("CAST(");
@@ -86,6 +86,7 @@ internal static class MySqlJsonPathDefaults
         {
             writer.Write(" FROM ");
             if (objectWildcardStrict is bool strict) MySqlJsonObjectWildcard.Write(document, strict, wrapped, writer);
+            else if (memberChain is not null) memberChain.Write(document, wrapped, writer);
             else MySqlJsonMemberWriter.WriteMariaRows(document, member!, wrapped, writer);
             writer.Write(" AS " + alias + ")");
         }
@@ -122,7 +123,7 @@ internal static class MySqlJsonPathDefaults
             switch (outcome.Policy)
             {
                 case DocumentOnOutcome.Default or DocumentOnOutcome.Null: writer.Write("NULL"); break;
-                case DocumentOnOutcome.Error when member is not null || objectWildcardStrict.HasValue:
+                case DocumentOnOutcome.Error when member is not null || objectWildcardStrict.HasValue || memberChain is not null:
                     // Ask the engine to raise its native missing-member or non-scalar
                     // JSON_TABLE error. Correlation keeps evaluation in the selected arm.
                     string pathClause = empty ? "PATH '$.missing' ERROR ON EMPTY" : "PATH '$' ERROR ON ERROR";
