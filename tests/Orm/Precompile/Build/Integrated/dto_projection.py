@@ -41,6 +41,21 @@ def verify_ordered_dto(manifest):
         assert site["classification"] == classification and site["bindingIds"][0] == "execution.first", site
 
 
+def prepare_rebound_queries(app):
+    text = Path(__file__).with_name("ReboundQueries.cs.txt").read_text()
+    (app / "ReboundQueries.cs").write_text(text)
+    (app / "OrdinaryReboundQueries.cs").write_text(text.replace("internal static class ReboundQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Ordinary query replacement control.")] internal static class OrdinaryReboundQueries'))
+    shutil.copy2(Path(__file__).with_name("ReboundConsumer.cs.txt"), app / "ReboundConsumer.cs")
+
+
+def verify_rebound_queries(manifest):
+    for filename, classification in (("ReboundQueries.cs", "Compiled"), ("OrdinaryReboundQueries.cs", "RuntimeExplicit")):
+        entries = [site for site in manifest["sites"] if site["source"]["logicalPath"] == filename]
+        assert len(entries) == 2 and all(site["classification"] == classification and
+            site["bindingIds"] == (["select.projection", "atom.a02.value", "execution.single"] if classification == "Compiled" else ["execution.single"]) for site in entries), entries
+
+
 def verify_frontend_captures(manifest):
     for source, classification in (("CompiledFrontendCaptures.cs", "Compiled"), ("OrdinaryFrontendCaptures.cs", "RuntimeExplicit")):
         sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == source]
@@ -60,6 +75,7 @@ def verify(root, config, version, env, run):
     shutil.copy2(Path(__file__).with_name("RowComparisonConsumer.cs.txt"), app / "RowComparisonConsumer.cs")
     prepare_frontend_captures(app)
     prepare_ordered_dto(app)
+    prepare_rebound_queries(app)
     queries = Path(__file__).with_name("RowComparisonQueries.cs.txt").read_text()
     # SQLite has no document-table routes. Auto preserves the ordinary diagnostics
     # and evaluation order for those six sites in this otherwise Require-only fixture.
@@ -139,6 +155,7 @@ def verify_published(app, env):
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     verify_frontend_captures(manifest)
     verify_ordered_dto(manifest)
+    verify_rebound_queries(manifest)
     operator_positions.verify_manifest(app, manifest, 1)
     conditionals.verify_manifest(app, manifest)
     schema_members.verify_manifest(app, manifest)
@@ -152,7 +169,7 @@ def verify_published(app, env):
                for s in fallbacks}
     assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
-    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] not in ("CompiledOperatorQueries.cs", "CompiledTextPatterns.cs", "CompiledFrontendCaptures.cs", "OrderedDtoQueries.cs")]
+    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] not in ("CompiledOperatorQueries.cs", "CompiledTextPatterns.cs", "CompiledFrontendCaptures.cs", "OrderedDtoQueries.cs", "ReboundQueries.cs")]
     membership = [s for s in sites if s["source"]["logicalPath"] == "CompiledMembershipQueries.cs"]
     verify_membership(app, membership, 1)
     sites = [s for s in sites if s not in membership]

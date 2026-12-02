@@ -15,7 +15,10 @@ internal sealed record SiteReplacement(InvocationExpressionSyntax Original, Invo
 }
 
 internal sealed record LocalQueryReplacement(InvocationExpressionSyntax OriginalInitializer, ExpressionSyntax Initializer,
-    TypeSyntax DeclaredType, TypeSyntax ArgumentType, TextSpan Region);
+    TypeSyntax DeclaredType, TypeSyntax ArgumentType, TextSpan Region)
+{
+    internal ImmutableArray<(InvocationExpressionSyntax Original, ExpressionSyntax Replacement)> DiscardedDefinitions { get; init; } = [];
+}
 
 internal sealed class RebindException(Diagnostic diagnostic) : InvalidOperationException("ORMPC017: " + diagnostic.Id)
 {
@@ -58,6 +61,11 @@ internal static class RewriteVerifier
                     !replacements.TryAdd(local.OriginalInitializer, local.Initializer) ||
                     !replacements.TryAdd(local.DeclaredType, local.ArgumentType.WithTriviaFrom(local.DeclaredType))))
                     throw Invalid("Duplicate or stale query-local definition.");
+                if (site.Local is { } reassigned)
+                    foreach (var (originalDefinition, discarded) in reassigned.DiscardedDefinitions)
+                        if (originalDefinition.SyntaxTree != tree || !site.Region.Contains(originalDefinition.Span) ||
+                            !replacements.TryAdd(originalDefinition, discarded))
+                            throw Invalid("Duplicate or stale discarded query definition.");
                 foreach (var statement in site.PureDeclarations)
                 {
                     if (statement.SyntaxTree != tree || !site.Region.Contains(statement.Span) || statement.ContainsDirectives)

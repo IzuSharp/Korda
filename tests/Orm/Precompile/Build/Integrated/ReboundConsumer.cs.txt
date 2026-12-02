@@ -1,0 +1,43 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class ReboundConsumer
+{
+    internal static void Verify(OrmSession session)
+    {
+        foreach (bool ordinary in new[] { false, true })
+        {
+            var events = new List<string>();
+            int first() { events.Add("first"); return 81; }
+            int second() { events.Add("second"); return -37; }
+            int third() { events.Add("third"); return 901; }
+            OrmSession open() { events.Add("session"); return session; }
+            int result = ordinary ? OrdinaryReboundQueries.Last(first, second, third, open) : ReboundQueries.Last(first, second, third, open);
+            if (result != 901 || !events.SequenceEqual(["first", "second", "third", "session"]))
+                throw new InvalidOperationException("Overwriting a query changed value order or the selected binder.");
+            events.Clear();
+            var sentinel = new OverflowException("second definition");
+            int failing() { events.Add("throw"); throw sentinel; }
+            try
+            {
+                _ = ordinary ? OrdinaryReboundQueries.Last(first, failing, third, open) : ReboundQueries.Last(first, failing, third, open);
+                throw new InvalidOperationException("The discarded getter's original exception was lost.");
+            }
+            catch (OverflowException error) when (ReferenceEquals(error, sentinel) && events.SequenceEqual(["first", "throw"])) { }
+            events.Clear();
+            string invalid() { events.Add("null"); return null!; }
+            string next() { events.Add("next"); return "later"; }
+            try
+            {
+                _ = ordinary ? OrdinaryReboundQueries.Required(invalid, next, open) : ReboundQueries.Required(invalid, next, open);
+                throw new InvalidOperationException("The overwritten non-null value did not snapshot before reassignment.");
+            }
+            catch (KordaOrmException error) when (error.Code == "KORM-BIND-004" && events.SequenceEqual(["null"])) { }
+            events.Clear();
+            string before() { events.Add("before"); return "discarded"; }
+            string value = ordinary ? OrdinaryReboundQueries.Required(before, next, open) : ReboundQueries.Required(before, next, open);
+            if (value != "later" || !events.SequenceEqual(["before", "next", "session"]))
+                throw new InvalidOperationException("The final text binder used the discarded input.");
+        }
+    }
+}

@@ -165,9 +165,15 @@ internal static class FluentFrontend
         var query = terminal.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value ?? terminal.Instance;
         if (query is ILocalReferenceOperation read && LocalQueryProof.Resolve(model, read, terminal, token) is { } region)
         {
+            if (!region.DiscardedDefinitions.IsEmpty && region.DiscardedDefinitions.Append(region.Initializer).Any(d =>
+                d.TargetMethod.OriginalDefinition.GetDocumentationCommentId() != "M:Korda.Orm.Sql.Select``1(Korda.Orm.Field{``0})" ||
+                matcher.Match(d.TargetMethod).Binding?.OperationId != "select.projection" || d.Arguments is not [{ Value: IInvocationOperation value }] ||
+                matcher.Match(value.TargetMethod).Binding is not { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" }))
+                return Reject(site, read, "ORMPC003", "A reassigned query requires independent scalar value definitions.");
             site = site with { QueryLocal = region };
             query = region.Initializer;
-            var missing = missingInputs.FirstOrDefault(d => region.Initializer.Syntax.Span.Contains(d.Location.SourceSpan));
+            var missing = missingInputs.FirstOrDefault(d => region.Initializer.Syntax.Span.Contains(d.Location.SourceSpan) ||
+                region.DiscardedDefinitions.Any(old => old.Syntax.Span.Contains(d.Location.SourceSpan)));
             if (missing is not null) return Reject(site, query, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan);
         }
         if (query is IPropertyReferenceOperation { Property.GetMethod: { } getter } &&
@@ -285,6 +291,21 @@ internal static class FluentFrontend
             arm.Binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two" && arm.Invocation.Arguments.IsEmpty;
 
         var planner = new ScalarExpressionPlanner(model, site, matcher, token, dto);
+        if (site.QueryLocal is { DiscardedDefinitions.IsEmpty: false } rebinding)
+        {
+            foreach (var discarded in rebinding.DiscardedDefinitions)
+            {
+                var value = (IInvocationOperation)discarded.Arguments[0].Value;
+                int index = planner.Captures.Count;
+                var previous = planner.Build(value);
+                if (previous is null) return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);
+                if (previous.CaptureOrdinal != index || planner.Captures.Count != index + 1 || previous.Declaration is not null ||
+                    ScalarValueType.Find(planner.Captures[index].ValueType) is not { } carrier ||
+                    planner.Captures[index].Descriptor != carrier.Descriptor && !(carrier.Member == nameof(SqlTypes.Text) &&
+                        planner.Captures[index].Descriptor == SqlTypes.NullableText.Descriptor))
+                    return Reject(site, value, "ORMPC004", "The discarded query requires one scalar snapshot with a known descriptor.");
+            }
+        }
         ScalarExpressionPlan? expression = null;
         if (site.QueryLocal is not null && (expression = PlanProjection()) is null)
             return Reject(site, planner.Problem!.Origin, planner.Problem.Code, planner.Problem.Reason);

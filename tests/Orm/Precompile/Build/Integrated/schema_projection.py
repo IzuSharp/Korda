@@ -107,9 +107,13 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
 </PropertyGroup><ItemGroup>{dependency}</ItemGroup></Project>''')
         shutil.copyfile(here / "SchemaProjectionConsumer.cs.txt", app / "Program.cs")
         shutil.copyfile(here / "SchemaCommandConsumer.cs.txt", app / "Commands.cs")
+        shutil.copyfile(here / "SchemaGetterConsumer.cs.txt", app / "Getters.cs")
         shutil.copyfile(here / "NullableSchemaColumns.cs.txt", app / "NullableColumns.cs")
         run("dotnet", "build", project, "-c", "Release", "-m:1")
         manifest = evidence(app / "obj/Release/net11.0/linux-x64/KordaOrm")
+        getters = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "Getters.cs"]
+        assert len(getters) == 2 and all(s["classification"] == "RuntimeDynamic" and
+            s["missReasons"] == ["ORMPC003"] and not s["templates"] for s in getters), getters
         nullable_sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "NullableColumns.cs"]
         assert len(nullable_sites) == 5 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in nullable_sites), nullable_sites
         assembled, = manifest["analyzedSchemas"]
@@ -138,6 +142,12 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
             package_cache = folder / "cache/fixture.schemaprojection/1.0.0"
             assert json.loads((package_cache / ".nupkg.metadata").read_bytes())["source"] == str(feed)
             assert (package_cache / "ref/net11.0/Model.dll").read_bytes() == ref
+            # The project-wide Require setting also applies to the two explicitly Auto methods.
+            # After checking the refusal, retain their ordinary controls for the required native app.
+            runner("dotnet", "build", project, "-c", "Release", "-m:1", "-p:KordaOrmPrecompileMode=Require", env=env, failure="error ORMPC003")
+            getters_file = app / "Getters.cs"
+            getters_file.write_text(getters_file.read_text().replace("[SqlPrecompile(SqlPrecompilePolicy.Auto)]",
+                '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Execute both user getter controls.")]'))
             run("dotnet", "publish", project, "-c", "Release", "-m:1", "-p:PublishAot=true", "-p:KordaOrmPrecompileMode=Require")
             binary = dll.parent / "publish/Reader"
             run(binary, "read", row_id, "native")

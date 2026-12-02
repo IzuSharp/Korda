@@ -69,6 +69,7 @@ internal static class Consumer
         if (string.Join(",", Barrier.Events) != "session,schema,session,session,session")
             throw new Exception("The generated schema should initialize exactly once: " + string.Join(",", Barrier.Events));
         var defaults = new SqliteServices(SqliteProfile.Create(), SqliteServices.DefaultCodecs);
+        SchemaGetterConsumer.Verify(OrmSession.Borrow(db, SqliteProfile.Create(), defaults));
         if (ModelReader.Custom(db, defaults) != 117) throw new Exception("The custom descriptor's ordinary fallback returned the wrong row.");
         create.CommandText = "INSERT INTO Archive(Id) VALUES(4294967307)";
         create.ExecuteNonQuery();

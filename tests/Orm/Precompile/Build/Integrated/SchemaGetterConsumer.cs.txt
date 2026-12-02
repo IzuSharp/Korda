@@ -1,0 +1,25 @@
+using Example.Archive;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[SqlPrecompile(SqlPrecompilePolicy.Auto)]
+internal static class SchemaGetterConsumer
+{
+    private static readonly List<string> Events = [];
+    private static Field<long> Id { get { Events.Add("field"); return Tables.Archive.Id; } }
+    private static Table Archive { get { Events.Add("table"); return Tables.Archive.Table; } }
+
+    private static long ReadField(Func<OrmSession> session) => Sql.Select(Id).From(Tables.Archive.Table).First(session());
+    private static long ReadTable(Func<OrmSession> session) => Sql.Select(Tables.Archive.Id).From(Archive).First(session());
+
+    internal static void Verify(OrmSession session)
+    {
+        foreach (var (run, source) in new[] { ((Func<Func<OrmSession>, long>)ReadField, "field"), (ReadTable, "table") })
+        {
+            Events.Clear();
+            OrmSession Open() { Events.Add("session"); return session; }
+            if (run(Open) != 4294967307L || !Events.SequenceEqual([source, "session"]))
+                throw new InvalidOperationException("The user getter did not run once at its original source position.");
+        }
+    }
+}
