@@ -84,6 +84,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 return constant.Value;
             if (constant.Value is int flag && type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Contracts")
             {
+                if (type.Name == nameof(CteMaterialization) && Enum.IsDefined((CteMaterialization)flag)) return (CteMaterialization)flag;
                 if (type.Name == nameof(ComparisonKind)) return (ComparisonKind)flag;
                 if (type.Name == nameof(Quantifier)) return (Quantifier)flag;
                 if (type.Name == nameof(WindowExclusion)) return (WindowExclusion)flag;
@@ -158,8 +159,9 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadControl(input, out var control)) return control;
         if (input is IDelegateCreationOperation naming && type is INamedTypeSymbol { DelegateInvokeMethod: not null } &&
             naming.Parent is IArgumentOperation { Parameter.Ordinal: 1, Parent: IInvocationOperation view } &&
-            matcher.Match(view.TargetMethod).Binding is { ResultRuleId: "ddl.mapped-view" })
+            matcher.Match(view.TargetMethod).Binding is { ResultRuleId: "ddl.mapped-view" or "cte.query-model" })
             return ReadProjectionName(naming);
+        if (TryReadCteQuery(input, out var withQuery)) return withQuery;
         if (TryReadDomainChecks(input, out var domainValue)) return domainValue;
         if (TryReadDdlDeclaration(input, out var declarationValue)) return declarationValue;
         if (TryInspect(input, out var inspected)) return inspected;
@@ -316,6 +318,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),
             "Korda.Orm.SqlStatement" => Materialize<SqlStatement>(),
+            "Korda.Orm.Cte" => Materialize<Cte>(),
             "Korda.Orm.Table" => Materialize<Table>(),
             "Korda.Orm.TableFunction" => Materialize<TableFunction>(),
             "Korda.Orm.TableLike" => Materialize<TableLike>(),
