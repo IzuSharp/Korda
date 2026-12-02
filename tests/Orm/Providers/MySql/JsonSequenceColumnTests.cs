@@ -28,6 +28,26 @@ internal static class JsonSequenceColumnTests
         Check("""{"items":[2,3]}""", "error-row", """["from-error"]""", "[2,3]");
         Check("""{"items":[{}]}""", "error-row", """["from-error"]""", "[{}]");
 
+        CheckSingular(null, null, null, null);
+        CheckSingular("{}", "empty-row", """{"from":"empty"}""", """{"from":"empty"}""");
+        CheckSingular("""{"items":null}""", null, null, "[null]");
+        CheckSingular("""{"items":"x"}""", "x", "\"x\"", "[\"x\"]");
+        CheckSingular("""{"items":[]}""", "error-row", """["from-error"]""", "[[]]");
+        CheckSingular("""{"items":[2,3]}""", "error-row", """["from-error"]""", "[[2,3]]");
+        CheckSingular("""{"items":{}}""", "error-row", """["from-error"]""", "[{}]");
+
+        void CheckSingular(string? text, string? expectedText, string? expectedJson, string? expectedArray)
+        {
+            JsonText? input = text is null ? null : JsonText.Parse(text);
+            int reads = 0;
+            JsonText? Read() { reads++; return input; }
+            if (SingularText(session, Read) != expectedText)
+                throw new InvalidDataException($"Wrong correlated text for the single JSON path at {text}.");
+            Equal(SingularJson(session, Read), expectedJson);
+            Equal(SingularWrapped(session, Read), expectedArray);
+            if (reads != 3) throw new InvalidDataException($"The singular input was read {reads} times.");
+        }
+
         void Check(string? text, string? expectedText, string? expectedJson, string? expectedArray)
         {
             JsonText? input = text is null ? null : JsonText.Parse(text);
@@ -53,7 +73,8 @@ internal static class JsonSequenceColumnTests
             throw expected;
         }
         foreach (Action query in new Action[] {
-            () => ScalarText(session, Fail), () => ScalarJson(session, Fail), () => WrappedJson(session, Fail) })
+            () => ScalarText(session, Fail), () => ScalarJson(session, Fail), () => WrappedJson(session, Fail),
+            () => SingularText(session, Fail), () => SingularJson(session, Fail), () => SingularWrapped(session, Fail) })
         {
             try
             {
@@ -62,7 +83,7 @@ internal static class JsonSequenceColumnTests
             }
             catch (InvalidOperationException caught) when (ReferenceEquals(caught, expected)) { }
         }
-        if (failures != 3) throw new Exception($"The three failing inputs were read {failures} times.");
+        if (failures != 6) throw new Exception($"The six failing inputs were read {failures} times.");
 
         static void Equal(JsonText? result, string? expected)
         {
@@ -101,6 +122,39 @@ internal static class JsonSequenceColumnTests
         var errors = Table.Define(Sql.Name("json_sequence_errors"));
         var error = errors.As("f");
         return Sql.Select(Sql.JsonQuery(Sql.Value(input()), Sql.Literal("$.items[*]")).Returning(Sql.GetDataType<JsonText?>())
+            .WithUnconditionalWrapper().DefaultOnEmpty(empty.Column("empty_json", Sql.GetDataType<JsonText?>()))
+            .DefaultOnError(error.Column("error_json", Sql.GetDataType<JsonText?>()))).From(empty).CrossJoin(error).Single(session);
+    }
+
+    private static string? SingularText(OrmSession session, Func<JsonText?> input)
+    {
+        var source = Table.Define(Sql.Name("json_sequence_columns"));
+        var empty = source.As("j");
+        var errors = Table.Define(Sql.Name("json_sequence_errors"));
+        var error = errors.As("q0f");
+        return Sql.Select(Sql.JsonValue(Sql.Value(input()), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(empty.Column("empty_text", SqlTypes.NullableText))
+            .DefaultOnError(error.Column("error_text", SqlTypes.NullableText))).From(empty).CrossJoin(error).Single(session);
+    }
+
+    private static JsonText? SingularJson(OrmSession session, Func<JsonText?> input)
+    {
+        var source = Table.Define(Sql.Name("json_sequence_columns"));
+        var empty = source.As("f");
+        var errors = Table.Define(Sql.Name("json_sequence_errors"));
+        var error = errors.As("q0j");
+        return Sql.Select(Sql.JsonValue(Sql.Value(input()), Sql.Literal("$.items")).Returning(Sql.GetDataType<JsonText?>())
+            .DefaultOnEmpty(empty.Column("empty_json", Sql.GetDataType<JsonText?>()))
+            .DefaultOnError(error.Column("error_json", Sql.GetDataType<JsonText?>()))).From(empty).CrossJoin(error).Single(session);
+    }
+
+    private static JsonText? SingularWrapped(OrmSession session, Func<JsonText?> input)
+    {
+        var source = Table.Define(Sql.Name("json_sequence_columns"));
+        var empty = source.As("j");
+        var errors = Table.Define(Sql.Name("json_sequence_errors"));
+        var error = errors.As("f");
+        return Sql.Select(Sql.JsonQuery(Sql.Value(input()), Sql.Literal("$.items")).Returning(Sql.GetDataType<JsonText?>())
             .WithUnconditionalWrapper().DefaultOnEmpty(empty.Column("empty_json", Sql.GetDataType<JsonText?>()))
             .DefaultOnError(error.Column("error_json", Sql.GetDataType<JsonText?>()))).From(empty).CrossJoin(error).Single(session);
     }

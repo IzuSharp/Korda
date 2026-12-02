@@ -1,41 +1,46 @@
 namespace Korda.Orm;
 
-// A terminal lax [*] on a fixed path either exposes its array elements or yields
-// the one non-array item. JSON_TABLE materializes the parent and its presence once.
-internal static class MySqlJsonArrayPath
+// JSON_TABLE reads a fixed path once. A terminal lax [*] additionally exposes array elements.
+internal static class MySqlJsonPathDefaults
 {
-    internal static void Write(JsonConstructionNode node, SqlNode document, string path, ISqlWriter writer, int enclosingBytes)
+    internal static void Write(JsonConstructionNode node, SqlNode document, string path, bool sequence, ISqlWriter writer, int enclosingBytes)
     {
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = (node.Returning ?? node.ResultType) == SqlTypes.NullableText.Descriptor;
         if (!text && (node.Returning ?? node.ResultType) != Sql.NullableJsonType.Descriptor)
             throw Reject("path-cardinality", "A typed JSON_VALUE conversion is only verified on a single-target path.");
         if (!Allowed(node.OnEmpty) || !Allowed(node.OnError))
-            throw Reject("default-scope", "The array sequence fallback requires a literal, parameter or qualified outer column.");
+            throw Reject("default-scope", "The document fallback requires a literal, parameter or qualified outer column.");
 
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, () =>
-            Reject("default-scope", "The sequence fallback column must have a visible qualifier and its declared value type."));
+            Reject("default-scope", "The document fallback column must have a visible qualifier and its declared value type."));
         string alias = prefix + "j";
         string parent = alias + ".v";
         string isArray = $"JSON_TYPE({parent})='ARRAY'";
         string multiple = $"({isArray} AND JSON_LENGTH({parent})>1)";
-        string item = $"(CASE WHEN {isArray} THEN JSON_EXTRACT({parent},'$[0]') ELSE COALESCE({parent},'null') END)";
+        string item = sequence
+            ? $"(CASE WHEN {isArray} THEN JSON_EXTRACT({parent},'$[0]') ELSE COALESCE({parent},'null') END)"
+            : $"COALESCE({parent},'null')";
 
         bool wrapped = query && node.Wrapper is JsonWrapper.Conditional or JsonWrapper.Unconditional;
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         if (!text) writer.Write("JSON_EXTRACT(");
         writer.Write("(SELECT ");
         if (text) writer.Write("CAST(");
-        writer.Write($"CASE WHEN {alias}.present=0 OR ({isArray} AND JSON_LENGTH({parent})=0) THEN ");
+        writer.Write($"CASE WHEN {alias}.present=0");
+        if (sequence) writer.Write($" OR ({isArray} AND JSON_LENGTH({parent})=0)");
+        writer.Write(" THEN ");
         Fallback(node.OnEmpty);
-        if (!wrapped)
+        if (!wrapped && (sequence || !query))
         {
-            writer.Write(" WHEN " + multiple);
-            if (!query) writer.Write(" OR JSON_TYPE(" + item + ") IN ('OBJECT','ARRAY')");
+            writer.Write(" WHEN ");
+            if (sequence) writer.Write(multiple);
+            if (sequence && !query) writer.Write(" OR ");
+            if (!query) writer.Write("JSON_TYPE(" + item + ") IN ('OBJECT','ARRAY')");
             writer.Write(" THEN ");
             Fallback(node.OnError);
         }
-        if (wrapped)
+        if (wrapped && sequence)
         {
             writer.Write(" WHEN " + multiple + " THEN ");
             Checked(parent, false, true);
