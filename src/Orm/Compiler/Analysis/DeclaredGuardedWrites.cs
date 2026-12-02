@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Analysis;
@@ -7,10 +8,11 @@ namespace Korda.Orm.Compiler.Analysis;
 internal static partial class NameInspectionLiteral
 {
     private static object GuardedWrite(IInvocationOperation call, MethodBinding binding, KnownMethodMatcher matcher,
-        ImmutableArray<MethodBinding>.Builder bindings)
+        ImmutableArray<MethodBinding>.Builder bindings, Func<IOperation, object?>? resolve = null)
     {
+        resolve ??= value => Declaration(value, matcher, bindings);
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
-        var receiver = Declaration(args[0], matcher, bindings);
+        var receiver = resolve(args[0]);
         object result = (receiver, call.TargetMethod.Name) switch
         {
             (Table target, nameof(Sql.Update)) => Sql.Update(target),
@@ -25,7 +27,7 @@ internal static partial class NameInspectionLiteral
             (UpdateBuilder update, nameof(DmlOperations.Set)) when args.Length == 3 => update.Set(Sql.AssignField(
                 ClosedField(args[1], matcher, bindings), ClosedField(args[2], matcher, bindings))),
             (UpdateBuilder update, nameof(DmlOperations.Set)) => update.Set(Elements(args[1], "Korda.Orm.Assignment")
-                .Select(a => Declaration(a, matcher, bindings) as Assignment ?? throw new UnprovenOperand()).ToArray()),
+                .Select(a => resolve(a) as Assignment ?? throw new UnprovenOperand()).ToArray()),
             _ => throw new UnprovenOperand()
         };
         bindings.Add(binding);

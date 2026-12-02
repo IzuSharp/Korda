@@ -18,7 +18,7 @@ internal static partial class ExplicitBindingProof
         if (membership is not null || listProblem is not null) { problem = listProblem; return membership; }
         ScalarProblem? missing = null;
         var binding = terminal.TargetMethod.ContainingType.Name == "MutationExecutionExtensions"
-            ? RecognizeSetting(terminal, model, matcher, token, out missing) : Find();
+            ? RecognizeMutation(terminal, model, matcher, token) ?? RecognizeSetting(terminal, model, matcher, token, out missing) : Find();
         problem = binding is null ? missing : null;
         return binding;
 
