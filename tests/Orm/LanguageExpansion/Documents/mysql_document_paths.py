@@ -13,7 +13,7 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = 0
 
-    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None):
+    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None, group_limit=None):
         nonlocal executed
         selected = (directory / (prefix + "-path-" + case + ".sql")).read_text()
         representation = document if raw else json.dumps(document, ensure_ascii=False)
@@ -40,6 +40,8 @@ def verify(client, family, directory, env=None):
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
                   values + "PREPARE j FROM @stmt; EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
+        if group_limit is not None:
+            script = f"SET SESSION group_concat_max_len={int(group_limit)}; " + script
         if metadata:
             script += " SHOW COLUMNS FROM korda_document_path_type;"
         executed += 1
@@ -51,6 +53,16 @@ def verify(client, family, directory, env=None):
         for document, expected in (({}, "from parameter"), ({"n": 12}, "12"), (None, "NULL")):
             current = execute("text-captured-missing", document, fallbacks=("from parameter", None))
             assert current.returncode == 0 and current.stdout.rstrip("\n") == expected, (document, current.stderr, current.stdout)
+
+    if not mysql:
+        items = [{"n": "a" * 80}, {"n": "b" * 80}]
+        large = execute("member-query-auto", items, group_limit=32)
+        assert large.returncode == 0 and json.loads(large.stdout) == [item["n"] for item in items], large
+        duplicates = '[{"n":1,"n":"' + "a" * 80 + '"},{"n":2,"n":"' + "b" * 80 + '"}]'
+        no_array = execute("member-value-auto", duplicates, raw=True, group_limit=32)
+        assert no_array.returncode == 0 and no_array.stdout.strip() == "invalid", no_array
+        oversized = execute("member-query-auto", duplicates, raw=True, group_limit=32)
+        assert oversized.returncode and "1242" in oversized.stderr, oversized
 
     for label, document, value, query in (
         ("auto", '[{"n":3},{"n":5}]', "invalid", "[3,5]"),
