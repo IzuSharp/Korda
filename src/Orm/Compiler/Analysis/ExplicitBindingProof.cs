@@ -77,13 +77,22 @@ internal static partial class ExplicitBindingProof
                     operand.Type is not INamedTypeSymbol { TypeArguments: [var declaredRow] } ||
                     !SymbolEqualityComparer.Default.Equals(endpoint.RowType, declaredRow) || !value.ReceiverOperations.Contains(new(declaration.Member, declaration.OperationId, declaration.AvailabilityId)))) return null;
                 if (declaration is not null) valueType = declaration.ValueType;
-                if (operand.Arguments is not [{ Value: ILocalReferenceOperation local }] || !Positional(operand) ||
-                    handles.Count > 0 && !SymbolEqualityComparer.Default.Equals(handles[0].Local, local.Local)) return null;
+                if (operand.Arguments is not [{ Value: ILocalReferenceOperation local }] || !Positional(operand)) return null;
                 handles.Add(local);
                 recipes.AddRange(factoryBindings.Select(method => method.ReplayRecipeId!));
                 recipes.Add(value!.ReplayRecipeId!);
             }
             if (operands.Length == 2) recipes.Add(xor!.ReplayRecipeId!);
+
+            BoundWindow? distinct = null;
+            if (handles.Count == 2 && !SymbolEqualityComparer.Default.Equals(handles[0].Local, handles[1].Local))
+            {
+                if (page is not null || ExplicitQueryProof.ReadParameters(handles.ToImmutable(), 1, terminal, model, matcher, token) is not
+                    { Parameters: [{ Field: Field<int> leftInput }, { Field: Field<int> rightInput }] parameters, Inputs: [0, 1] inputs })
+                    return null;
+                var body = Lowering.StructuralSqlOperand.PreserveShape(Sql.Select(Sql.BitXor(leftInput, rightInput)));
+                distinct = new(body, parameters, inputs);
+            }
 
             var handle = handles[0];
             if (handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
@@ -101,7 +110,7 @@ internal static partial class ExplicitBindingProof
             if (!combined) recipes.Add(renderMethod!.ReplayRecipeId!);
             recipes.Add(bindMethod!.ReplayRecipeId!);
             return new(render, bind, completeQuery, handles.ToImmutable(), profile, (combined ? third : bind.Arguments[1]).Value,
-                bindMethod, valueType, recipes.ToImmutable()) { Declaration = declaration, Receiver = declaration is null ? null : field.Instance, Page = page };
+                bindMethod, valueType, recipes.ToImmutable()) { Declaration = declaration, Receiver = declaration is null ? null : field.Instance, Page = page, Window = distinct };
         }
 
         bool Match(IInvocationOperation call, string id, out MethodBinding? binding)

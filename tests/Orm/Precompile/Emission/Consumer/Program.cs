@@ -1514,6 +1514,15 @@ internal static partial class Program
         Check(() => ExplicitFloat64(session, limit, -19.625d), -19.625d);
     }
 
+    private static int DistinctExplicitScalars(OrmSession session, int limit, Func<int,int> copyLeft, Func<int,int> copyRight,
+        Func<Param<int>, Param<int>, ParameterValues> values)
+    {
+        var left = Sql.Param("same", SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copyLeft));
+        var right = Sql.Param("same", SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copyRight));
+        return SqlRenderer.Render(Sql.Select(Sql.BitXor(Sql.Value(left), Sql.Value(right))), SqliteProfile.Create(limit))
+            .Bind(values(left, right)).First(Read(session, "session"));
+    }
+
     private static int FrozenExplicitScalar(OrmSession session, int limit, Func<int, int> copy, Func<Param<int>, ParameterValues> values)
     {
         var slot = Sql.Param("explicit_scalar", SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy));

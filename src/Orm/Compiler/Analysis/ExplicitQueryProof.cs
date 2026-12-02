@@ -97,7 +97,7 @@ internal static class ExplicitQueryProof
                 if ((carrier.SpecialType == SpecialType.System_UInt64 ? ScalarValueType.UInt64 : ScalarValueType.Find(carrier)) is { } scalar)
                 {
                     bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.KnownDescriptor(model, descriptor, nameof(SqlTypes.NullableText));
-                    if (!optionalText && !ScalarExpressionPlanner.KnownDescriptor(model, descriptor, scalar.Member)) return null;
+                    if (!optionalText && !ParameterFactoryProof.UsesType(factory, scalar, null, model, matcher)) return null;
                     sourceType = scalar.SourceKeyword(carrier);
                     field = scalar.Member switch
                     {

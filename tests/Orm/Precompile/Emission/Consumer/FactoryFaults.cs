@@ -67,6 +67,40 @@ internal static partial class Program
         using var tracked = new TrackedConnection();
         tracked.Open();
         var profile = SqliteProfile.Create(limit);
+        var trackedSession = OrmSession.Borrow(tracked, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+        foreach (bool original in new[] { true, false })
+        {
+            Events.Clear();
+            int[] physical = [];
+            tracked.ObserveParameters = collection => physical = System.Linq.Enumerable.ToArray(
+                System.Linq.Enumerable.Select(System.Linq.Enumerable.Cast<DbParameter>(collection), p => Convert.ToInt32(p.Value)));
+            int Left(int value) => Read(value + 3, "left");
+            int Right(int value) => Read(value * 2, "right");
+            ParameterValues Inputs(Param<int> left, Param<int> right)
+            {
+                if (left.Id == right.Id) throw new InvalidOperationException("Same labels collapsed distinct handles.");
+                return Read(ParameterValues.Empty.With(right, 6).With(left, 31), "bound");
+            }
+            int observed = original ? OriginalDistinctExplicitScalars(trackedSession, limit, Left, Right, Inputs)
+                : DistinctExplicitScalars(trackedSession, limit, Left, Right, Inputs);
+            if (observed != (34 ^ 12) || string.Join(",", Events) != "right,left,bound,session" ||
+                !System.Linq.Enumerable.SequenceEqual(physical, new[] { 34, 12, 34, 12 }))
+                throw new InvalidOperationException("Same-label handle traces or physical parameters changed: " +
+                    string.Join(",", Events) + " / " + string.Join(",", physical));
+            Events.Clear();
+            int commands = tracked.Created;
+            ParameterValues Missing(Param<int> left, Param<int> right) => Read(ParameterValues.Empty.With(left, 31), "missing");
+            try
+            {
+                _ = original ? OriginalDistinctExplicitScalars(trackedSession, limit, Left, Right, Missing)
+                    : DistinctExplicitScalars(trackedSession, limit, Left, Right, Missing);
+                throw new InvalidOperationException("The other same-label parameter satisfied a missing handle.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-BIND-001") { }
+            if (string.Join(",", Events) != "left,missing" || commands != tracked.Created)
+                throw new InvalidOperationException("A missing handle reached the session or command factory.");
+        }
+        tracked.ObserveParameters = null;
         var emptyCodecs = new ProviderCodecCatalogBuilder().Build();
         var faulty = OrmSession.Borrow(tracked, profile, new SqliteServices(profile, emptyCodecs));
         var canceled = new CancellationToken(canceled: true);
