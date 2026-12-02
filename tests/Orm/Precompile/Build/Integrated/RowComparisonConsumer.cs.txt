@@ -516,6 +516,19 @@ internal static class RowComparisonConsumer
             int? sequenceMinimum = original ? OriginalRows.FilteredMinimumSequence(session) : CompiledRows.FilteredMinimumSequence(session);
             if (referenceMode != "a" || emptyMode is not null || sequenceMinimum != 2)
                 throw new Exception($"MODE or aggregate FILTER lost its reference input, SQL NULL or predicate sequence: {referenceMode}, {emptyMode}, {sequenceMinimum}.");
+            foreach (bool declaredPostgres in new[] { false, true })
+            {
+                bool matching = declaredPostgres ? postgresSet : sqliteSet;
+                try
+                {
+                    int? result = declaredPostgres
+                        ? (original ? OriginalRows.BoundProfileMinimum(session) : CompiledRows.BoundProfileMinimum(session))
+                        : (original ? OriginalRows.LiteralFragmentMinimum(session) : CompiledRows.LiteralFragmentMinimum(session));
+                    if (!matching || result != (declaredPostgres ? (int?)null : 23))
+                        throw new Exception("The aggregate filter changed its declared profile, child or SQL NULL result.");
+                }
+                catch (KordaOrmException error) when (!matching && error.Code == "KORM-DIALECT-001" && error.Operation == "Sql.Fragment") { }
+            }
 #endif
             var memberTrace = new List<string>();
             int MemberValue() { memberTrace.Add("value"); return 21; }

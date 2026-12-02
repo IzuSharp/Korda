@@ -42,8 +42,11 @@ internal sealed partial class StructuralSqlOperand
         if (binding.ResultRuleId is "aggregate.filter" or "aggregate.deferred-mode" &&
             binding.ReplayRecipeId == binding.SemanticRecipeId && binding.ReplayRecipeId == $"Korda.Orm.{method.ContainingType.Name}.{method.Name}")
         {
-            if (binding.ResultRuleId == "aggregate.filter" && Arguments() is [IField aggregate, var predicate])
-                result = StructuralFieldDispatch.Visit(aggregate, new StructuralSetAggregate.Filter(predicate, call), call);
+            if (binding.ResultRuleId == "aggregate.filter")
+            {
+                var operands = Arguments();
+                result = StructuralFieldDispatch.Visit(operands[0], new StructuralSetAggregate.Filter(operands, call), call);
+            }
             else if (method.ContainingType.Name == nameof(Sql) && method.Name == nameof(Sql.Mode) && call.Arguments.IsEmpty)
                 result = Sql.Mode();
             else if (call.Instance is { } receiver && Read(receiver, receiver.Type!) is OrderedAggregateFunctionOfDeferredType &&

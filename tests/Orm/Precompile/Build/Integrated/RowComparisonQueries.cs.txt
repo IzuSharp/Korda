@@ -573,6 +573,14 @@ internal static class CompiledRows
         return Sql.Select(Sql.Min(table.Column("n", SqlTypes.Int32)).FilterWhere((IEnumerable<Condition>)[Sql.True(), table.Column("n", SqlTypes.Int32).Gt(Sql.One())]))
             .From(table).Single(session);
     }
+
+    internal static int? LiteralFragmentMinimum(OrmSession session) =>
+        Sql.Select(Sql.Min(Sql.Literal(23)).FilterWhere(Sql.Fragment(SqliteProfile.Create(), "{0} < 3",
+            new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Two()) }))).Single(session);
+
+    internal static int? BoundProfileMinimum(OrmSession session) =>
+        Sql.Select(Sql.Min(Sql.Literal(47)).FilterWhere(PostgreSqlProfile.Create(), "{0} > 3",
+            new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Two()) })).Single(session);
 #endif
 
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>

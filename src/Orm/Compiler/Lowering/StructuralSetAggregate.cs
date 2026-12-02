@@ -99,15 +99,17 @@ internal static class StructuralSetAggregate
         _ => throw Unknown(at)
     };
 
-    internal sealed class Filter(object? predicate, IOperation at) : IStructuralFieldOperation
+    internal sealed class Filter(object?[] operands, IOperation at) : IStructuralFieldOperation
     {
-        public object Run<T>(Field<T> field) => predicate switch
+        public object Run<T>(Field<T> field) => operands switch
         {
-            Condition condition => field.FilterWhere(condition),
-            Condition[] conditions => field.FilterWhere(conditions),
-            IEnumerable<Condition> conditions => field.FilterWhere(conditions),
-            Field<bool> flag => field.FilterWhere(flag),
-            Field<bool?> flag => field.FilterWhere(flag),
+            [_, Condition condition] => field.FilterWhere(condition),
+            [_, Condition[] conditions] => field.FilterWhere(conditions),
+            [_, IEnumerable<Condition> conditions] => field.FilterWhere(conditions),
+            [_, Field<bool> flag] => field.FilterWhere(flag),
+            [_, Field<bool?> flag] => field.FilterWhere(flag),
+            [_, SqlFragment fragment] => field.FilterWhere(fragment),
+            [_, SqlProfile profile, string sql, SqlTemplatePart[] children] => field.FilterWhere(profile, sql, children),
             _ => throw Unknown(at)
         };
     }
