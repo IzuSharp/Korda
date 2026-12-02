@@ -184,7 +184,10 @@ def write(directory):
             for index, case in enumerate(group):
                 forms = [(f"Value{index}", case.expression, case.expected)]
                 if case.nullable_expression:
-                    forms.append((f"Null{index}", case.nullable_expression, None))
+                    # The pinned Chr uses CHAR on SQLite and the MySQL family. Their SQL NULL
+                    # argument produces U+0000 or empty text respectively. PostgreSQL CHR returns NULL.
+                    null_result = {"PostgreSql": None, "Sqlite": "\0", "MySql": "", "MariaDb": ""} if case.operation == "scalar.chr" else None
+                    forms.append((f"Null{index}", case.nullable_expression, null_result))
                 for label, expr, expected in forms:
                     source.append(f"    internal static object? {label}(OrmSession session) => Sql.Select({expr}).Single(session);")
                     if not control:
@@ -197,7 +200,11 @@ def write(directory):
             expected = item["expected"]
             for suffix in ["Compiled", "Off"]:
                 call = f"{class_name}{suffix}.{label}(session)"
-                if expected is None:
+                if isinstance(expected, dict) and "PostgreSql" in expected:
+                    families = ", ".join(f"DatabaseFamily.{family} => {json.dumps(value) if value is not None else '(string?)null'}"
+                                         for family, value in expected.items())
+                    guard = f"!Equals({call}, session.Profile.Family switch {{ {families}, _ => throw new InvalidOperationException() }})"
+                elif expected is None:
                     guard = f"{call} is not null"
                 elif item["operation"] == "scalar.binToUuid":
                     guard = f'!Equals({call}, new Guid("{expected}"))'
