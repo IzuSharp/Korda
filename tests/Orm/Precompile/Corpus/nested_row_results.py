@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from fixed_row_comparisons import FAMILY
+from scalar_operators import documentation_id
 
 
 def declarations():
@@ -63,6 +64,7 @@ def write(directory, *, mapping_only=False):
             "using Korda.Orm;",
             "using Korda.Orm.Execution;",
             "using System.Collections.Immutable;",
+            "using System.Linq;",
             f"public sealed record Closed{degree}([property: DbNested(ResultMemberKind.RequiredRow)] {row} Item);",
             f"public sealed record Bag{degree}([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<{stored}> Items);",
         ]
@@ -116,6 +118,9 @@ def write(directory, *, mapping_only=False):
             )
             output.extend(line.replace("{side}", side) for line in checks)
         output += ["    }", "}"]
+        ids = {documentation_id(row["CSharpMethods"][0]) for row, width in rows
+               if width == degree and row["OperationId"].startswith("nested.multiset-agg")}
+        (directory / f"NestedSources{degree:02}.ids").write_text("\n".join(sorted(ids)) + "\n")
         (directory / f"NestedSources{degree:02}.cs").write_text("\n".join(output) + "\n")
 
 

@@ -47,6 +47,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/variable_row_comparisons.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/row_construction.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/nested_row_mappings.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/nested_row_results.py", row_fields / "multisets"], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/scalar_operators.py", row_fields / "math", "--math-only"], check=True)
         subprocess.run([sys.executable, ROOT / "eng/orm/catalog/verify.py", "--package-output", catalog], check=True)
         # Build the normal Language project with one additional public overload.
