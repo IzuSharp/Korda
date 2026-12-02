@@ -18,6 +18,12 @@ internal static class DirectSourceAliases
 
     private static (string Operation, string Alias, string Rule)? FindMetadata(string id) => id switch
     {
+        "M:Korda.Orm.Sql.InsertInto(Korda.Orm.Table,Korda.Orm.IField[])" =>
+            ("insert.target", "insert.target-columns", "mutation.no-result"),
+        "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyIgnore(System.Boolean)" =>
+            ("insert.model-insert-with-on-duplicate-key-ignore", "insert.option-flags", "insert.closed-model"),
+        "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyUpdate(System.Boolean)" =>
+            ("insert.model-insert-with-on-duplicate-key-update", "insert.option-flags", "insert.closed-model"),
         "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)" =>
             ("metadata.a01.field.as", "atom.a01.as", "field.alias"),
         "M:Korda.Orm.Sql.Name(Korda.Orm.SqlName,Korda.Orm.SqlName[])" =>

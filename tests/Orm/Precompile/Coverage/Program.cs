@@ -433,6 +433,17 @@ foreach (var carrier in new[] { "QuantifiedQuery", "QuantifiedArray" })
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(mutated.ToJsonString())), "a quantified comparison cannot claim the quantifier factory");
 }
 
+foreach (string sourceMethod in new[] {
+    "M:Korda.Orm.Sql.InsertInto(Korda.Orm.Table,Korda.Orm.IField[])",
+    "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyIgnore(System.Boolean)",
+    "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyUpdate(System.Boolean)" })
+{
+    var declaration = rows.Single(row => (string?)row!["DocumentationId"] == sourceMethod)!.DeepClone();
+    var invalid = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(declaration) };
+    declaration["SourceAliases"]![0] = "insert.defaults";
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(invalid.ToJsonString())), "an INSERT target or conflict action cannot authorize a default row source");
+}
+
 var converse = rows.Single(row => (string?)row!["DocumentationId"] ==
     "M:Korda.Orm.ExtendedRowOperations.Converse(Korda.Orm.Condition)")!.DeepClone();
 var converseRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(converse) };
