@@ -11,7 +11,7 @@ internal static class SqliteJsonNumericStep
         "(WITH item_input(j) AS (SELECT " + item + "), " + RoundedValue + " SELECT j FROM rounded)";
 
     // Keep related CTEs at one level so a composed path also fits SQLite 3.45's parser.
-    internal static readonly string RoundedValue = $$"""
+    internal static readonly string SplitDecimal = $$"""
          {{SqliteJsonIntegerWriter.DecimalInput("item_input")}},
          decimal_magnitude(negative,digits,scale,point) AS (
            SELECT negative,coefficient,max(fraction-exponent,0),length(coefficient)+exponent-fraction
@@ -23,7 +23,11 @@ internal static class SqliteJsonNumericStep
              CASE WHEN scale=0 THEN '' WHEN digits='' THEN replace(hex(zeroblob(scale)),'00','0')
                   WHEN point<0 THEN replace(hex(zeroblob(-point)),'00','0')||digits ELSE substr(digits,point+1) END
            FROM decimal_magnitude
-         ), rounding(negative,whole,tail,prefix,increment) AS (
+         )
+        """;
+
+    internal static readonly string RoundedValue = SplitDecimal + """
+         , rounding(negative,whole,tail,prefix,increment) AS (
            SELECT negative,whole,tail,rtrim(whole,'9'),CASE WHEN s.op IN ('i','l') THEN substr(tail,1,1)>='5' ELSE rtrim(tail,'0')<>'' AND ((s.op='f')=negative) END FROM split
          ), rounded(j) AS (
          SELECT CASE WHEN s.op='b' AND tail<>'' THEN NULL

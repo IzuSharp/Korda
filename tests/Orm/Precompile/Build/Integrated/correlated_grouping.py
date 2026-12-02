@@ -61,22 +61,26 @@ foreach (int limit in new[] { 32766, 41 }) {
     manifest = json.loads((folder / "manifest.json").read_bytes())
     check_manifest(manifest)
     stable = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "StableSqliteDefaultQueries.cs"]
-    assert len(stable) == 3 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
+    assert len(stable) == 7 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
     prepare_json(app)
+    custom = Path(__file__).with_name("CorrelatedColumnCopy.cs.txt").read_text()
+    (app / "CorrelatedColumnCopy.cs").write_text(custom)
+    (app / "OrdinaryCorrelatedColumnCopy.cs").write_text(custom.replace("internal static class CorrelatedColumnCopy",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare the original custom snapshot.")] internal static class OrdinaryCorrelatedColumnCopy'))
     program = app / "Program.cs"
     program.write_text(program.read_text().replace("connection.Open();", "connection.Open(); CorrelatedJsonConsumer.Prepare(connection);")
-        .replace("CorrelatedGroupConsumer.Verify(connection, session);", "CorrelatedJsonConsumer.Verify(connection, session, profile.Family);"))
+        .replace("CorrelatedGroupConsumer.Verify(connection, session);", "CorrelatedJsonConsumer.Verify(connection, session, profile.Family); CorrelatedColumnCopy.Verify(session); OrdinaryCorrelatedColumnCopy.Verify(session);"))
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", env=env)
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     outcomes = sorted((s for s in sites if s["source"]["logicalPath"] == "CorrelatedJsonQueries.cs"),
                       key=lambda s: s["source"]["startLine"])
     controls = [s for s in sites if s["source"]["logicalPath"] == "OriginalCorrelatedJsonQueries.cs"]
-    assert len(outcomes) == len(controls) == 9 and all(s["classification"] == "RuntimeExplicit" for s in controls)
-    for site in [*outcomes[:2], *outcomes[3:5], *outcomes[6:8]]:
+    assert len(outcomes) == len(controls) == 10 and all(s["classification"] == "RuntimeExplicit" for s in controls)
+    for site in [*outcomes[:2], *outcomes[3:5], *outcomes[6:8], outcomes[9]]:
         assert site["classification"] == "Compiled" and site["templates"], site
         assert {"document.json-value", "atom.a02.value"} <= set(site["bindingIds"])
-    assert all("subquery.scalar" in outcomes[i]["bindingIds"] for i in (1, 4, 7))
+    assert all("subquery.scalar" in outcomes[i]["bindingIds"] for i in (1, 4, 7, 9))
     for site in (outcomes[5], outcomes[8]):
         assert site["classification"] == "Compiled" and "document.json-query" in site["bindingIds"], site
     refused = outcomes[2]
@@ -84,3 +88,11 @@ foreach (int limit in new[] { 32766, 41 }) {
     assert len(refused["candidates"]) == 1 and refused["candidates"][0]["rejectionReason"] == "Scalar", refused
     diagnostic, = refused["diagnostics"]
     assert diagnostic["code"] == "ORMPC027" and diagnostic["source"] == refused["source"], diagnostic
+
+    dynamic, = (site for site in sites if site["source"]["logicalPath"] == "CorrelatedColumnCopy.cs")
+    ordinary, = (site for site in sites if site["source"]["logicalPath"] == "OrdinaryCorrelatedColumnCopy.cs")
+    assert dynamic["classification"] == "RuntimeOptimizationMiss" and dynamic["missReasons"] == ["ORMPC004"] and not dynamic["templates"], dynamic
+    diagnostic, = dynamic["diagnostics"]
+    start, size = diagnostic["source"]["start"], diagnostic["source"]["length"]
+    assert custom[start:start + size] == 'row.Column("id", type()).Eq(key())'
+    assert ordinary["classification"] == "RuntimeExplicit", ordinary

@@ -12,8 +12,10 @@ internal static class JsonFunctionWriter
         _ => throw new KordaOrmException("KORM-DIALECT-001", "json.returning.type", "The SQL/JSON RETURNING type has no implemented profile spelling.")
     };
 
-    internal static string ValueReturningType(SqlTypeDescriptor type)
+    internal static string PathReturningType(SqlTypeDescriptor type)
     {
+        if (JsonConstructorResult.Binary(type)) return "bytea";
+        if (JsonConstructorResult.CharacterLimit(type) is { } length) return FormattableString.Invariant($"varchar({length})");
         if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor) return "real";
         if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "date";
         if (type == SqlTypes.Uuid.Descriptor || type == SqlTypes.NullableUuid.Descriptor) return "uuid";
@@ -269,6 +271,7 @@ internal static class JsonFunctionWriter
                         "timestamp" or "timestamptz" => ("((", ") OPERATOR(pg_catalog.+) INTERVAL '0')"),
                         "boolean" => ("((", ") = TRUE)"),
                         "text" => ("((", ") || ''::text)"),
+                        "binary" => ("((", ") || ''::bytea)"),
                         "json" => ("pg_catalog.json_in(pg_catalog.json_out(", "))"),
                         "pg.jsonb" => ("pg_catalog.jsonb_in(pg_catalog.jsonb_out(", "))"),
                         _ => throw Unsupported("json.returning.type")
@@ -284,9 +287,7 @@ internal static class JsonFunctionWriter
         }
         void ReturnType(SqlTypeDescriptor type)
         {
-            bool temporal = type.Id.Value is "date" or "time" or "timestamp";
-            string name = temporal || op is FunctionId.JsonValue or FunctionId.JsonbValue ? ValueReturningType(type) : ReturningType(type);
-            writer.Write(" RETURNING " + name);
+            writer.Write(" RETURNING " + PathReturningType(type));
         }
         KordaOrmException Unsupported(string reason) => new("KORM-DIALECT-001", reason,
             "This profile has no implemented SQL/JSON form for the requested operation and options.") { Profile = writer.Profile };

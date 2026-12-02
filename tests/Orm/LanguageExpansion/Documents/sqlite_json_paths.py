@@ -11,6 +11,8 @@ def verify(db, directory):
     for name in ("doc", "empty", "error", "first", "next", "inner"):
         def tick(value, label=name):
             calls.append(label)
+            if label in ("empty", "error") and value == "raise in selected fallback":
+                raise ValueError("The selected SQL function raised")
             return value
         db.create_function("tick_" + name, 1, tick)
 
@@ -23,10 +25,53 @@ def verify(db, directory):
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
 
+    for shape in ("index", "last", "query-index", "query-last"):
+        for raw, expected in ((None, None), ("2024-02-29T23:59:59.999999", "2024-03-01T00:00:00.000000"),
+                              ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000")):
+            check("temporal-" + shape, (raw,), expected, ())
+
+    for path, document, value, wrapped in (
+        ("$.items[0]", '{"items":["abc"]}', "abc", '"abc"'),
+        ("$", 'null', None, 'null'),
+        ("$.items[0]", '{"items":9}', "9", "9"),
+        ("$.items[1]", '{"items":9}', "empty", None),
+        ("STRict\t$.items[0]", '{"items":9}', "error", None),
+        ("lax $.items[0].v", '[{"items":[{"v":3}]},{"items":{"v":7}}]', "error", '[3,7]'),
+        ("strict $.items[0].v", '{"items":[{}]}', "error", None),
+        ("$.items[0]", '{"items":[1],"i\\u0074ems":[9007199254740993123456789]}',
+         "9007199254740993123456789", "9007199254740993123456789"),
+        ("$[0].n", '[{"n":null}]', None, "null"),
+        ("$[2147483647]", '[]', "empty", None),
+        ("$.n", '[[],{}]', "empty", None),
+        ("$.n", None, None, None),
+    ):
+        check("parameter-value", (document, path), value)
+        check("parameter-query", (document, path), wrapped)
+
     check("word-fallbacks", ('{}', "  empty ", "xx!"), "empty", ("doc", "empty"))
     check("word-fallbacks", ('{"n":[]}', "  empty ", "xx!"), "!", ("doc", "error"))
     check("word-fallbacks", ('{"n":"actual"}', "  empty ", "xx!"), "actual")
     check("word-fallbacks", ('{"n":null}', "  empty ", "xx!"), None)
+    for document, left, right, expected, visited in (
+        ('{}', "é😀a", "other", "😀a", ("doc", "empty")),
+        ('{}', None, "other", None, ("doc", "empty")),
+        ('invalid', "other", "é😀a", "😀", ("doc", "error")),
+        ('{"n":[]}', "other", "", "", ("doc", "error")),
+        ('{"n":"actual"}', "unused", "unused", "actual", ("doc",)),
+        ('{"n":null}', "unused", "unused", None, ("doc",)),
+        (None, "unused", "unused", None, ("doc",)),
+    ):
+        check("slice-fallbacks", (document, left, right), expected, visited)
+    failing_word = "raise in selected fallback"
+    check("slice-fallbacks", ('{"n":"actual"}', failing_word, failing_word), "actual")
+    for document, label in (('{}', 'empty'), ('invalid', 'error')):
+        calls.clear()
+        try:
+            db.execute(sql("slice-fallbacks"), (document, failing_word, failing_word)).fetchone()
+        except sqlite3.OperationalError as error:
+            assert "user-defined function raised exception" in str(error) and calls == ["doc", label], (error, calls)
+        else:
+            raise AssertionError((document, "expected the selected SQL function to raise"))
     check("length-fallbacks", ('{}', "é😀", None), 2, ("doc", "empty"))
     check("length-fallbacks", ('{}', "", None), 0, ("doc", "empty"))
     check("length-fallbacks", ('{"n":[]}', "é😀", None), None, ("doc", "error"))

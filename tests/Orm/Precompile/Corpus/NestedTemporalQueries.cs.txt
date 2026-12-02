@@ -1,0 +1,17 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class NestedTemporalQueries
+{
+    internal static DateTime? LastTimestamp(OrmSession session, DateTime? stamp) => Sql.Select(
+        Sql.JsonValue(Sql.JsonObject(
+            Sql.JsonEntry(Sql.Literal("v.key"), Sql.JsonArray(Sql.Literal("other"), Sql.Value(stamp, SqlTypes.NullableTimestamp))),
+            Sql.JsonEntry(Sql.Literal("unused"), Sql.Literal(10))), Sql.Literal("strict $.\"v.key\"[last]"))
+        .Returning(SqlTypes.NullableTimestamp.Precision(3)).NullOnEmpty().ErrorOnError()).Single(session);
+
+    internal static TimeOnly? FirstTime(OrmSession session, TimeOnly? value) => Sql.Select(
+        Sql.JsonQuery(Sql.JsonArray(Sql.JsonObject(Sql.Literal("t"), Sql.Value(value, SqlTypes.NullableTime)),
+            Sql.Literal("other")), Sql.Literal("$[0].t"))
+        .Returning(SqlTypes.NullableTime.Precision(2)).WithConditionalWrapper().NullOnEmpty().NullOnError()).Single(session);
+}

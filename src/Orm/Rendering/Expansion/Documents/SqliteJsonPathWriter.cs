@@ -11,20 +11,30 @@ internal static class SqliteJsonPathWriter
             throw Reject("profile", "This lowering requires the SQLite 3.45 JSON1 profile.");
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = node.ResultType == SqlTypes.NullableText.Descriptor;
+        int? width = !query && node.ResultType.Nullability == SqlNullability.Nullable ? JsonConstructorResult.CharacterLimit(node.ResultType) : null;
+        bool scalarWire = width.HasValue || !query && node.ResultType == SqlTypes.NullableBinary.Descriptor;
         bool boolean = node.ResultType == SqlTypes.NullableBoolean.Descriptor;
         var bounds = SqliteJsonIntegerWriter.Bounds(node.ResultType);
         bool integral = boolean || bounds.HasValue;
         bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor;
         var temporal = SqliteJsonTemporalReturning.Target(node.ResultType);
         bool typedScalar = integral || uuid || temporal is not null;
-        if (!text && !typedScalar && node.ResultType != Sql.NullableJsonType.Descriptor)
+        if (!text && !typedScalar && !scalarWire && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
-        if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
-            || pathNode.Type != SqlTypes.Text.Descriptor)
-            throw Reject("path", "A literal SQL/JSON path is required.");
-        if (SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps)
-            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null, Boolean, numeric and text filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
-        if (temporal is not null && !temporal.Proves(document, steps))
+        if (node.Arguments is not [var document, var path] || SqlSemanticBuilder.RelationalFieldType(path) != SqlTypes.Text.Descriptor)
+            throw Reject("path", "The SQL/JSON path requires a non-null text operand.");
+        var pathNode = path as LiteralNode;
+        var boundPath = path as ParameterNode;
+        bool rowPath = pathNode is null && boundPath is null && CanEvaluatePath(path);
+        bool dynamicPath = boundPath is not null || rowPath;
+        bool strict = false;
+        IReadOnlyList<SqliteJsonSequenceWriter.Step> steps = [];
+        if (pathNode?.Value is TypedLiteral.TextValue literal)
+            steps = SqliteJsonSequenceWriter.Parse(literal.Value, out strict) ??
+                throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null, Boolean, numeric and text filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
+        else if (!dynamicPath)
+            throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a scalar text expression with proven row evaluation.");
+        if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time or local timestamp.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
@@ -34,7 +44,7 @@ internal static class SqliteJsonPathWriter
         // Other inputs require a proof that reuse is unobservable.
         bool column = false;
         bool correlatedRoutine = document is NamedFunctionNode && RoutineInput(document, ref column) && column;
-        // The temporal proof admits a single literal or parameter in a fixed constructor.
+        // The temporal proof also verifies every sibling in the fixed constructor tree.
         if (temporal is null && !correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
@@ -48,14 +58,27 @@ internal static class SqliteJsonPathWriter
         // cannot collide with text such as '0', '1' or ''. Apply fallbacks outside the
         // derived tables to retain their outer scope and evaluate only the selected branch.
         if (integral) writer.Write("CAST(");
-        writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN 0 " +
-            "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN 1 ELSE (SELECT ");
+        const string invalidDocument = "typeof(d)<>'text' OR instr(d,char(0))<>0 OR NOT json_valid(d)";
+        writer.Write("nullif(coalesce(nullif(coalesce((SELECT ");
+        if (!rowPath)
+            writer.Write("CASE WHEN d IS NULL THEN 0 WHEN " + invalidDocument + " THEN 1 ELSE (SELECT CASE ");
+        else
+            // A column path has no Bind phase. Validate its grammar before a SQL NULL
+            // document or its outcome policies can hide an unsupported row value.
+            writer.Write("CASE WHEN bound_path IS NULL THEN 0 ELSE (SELECT CASE WHEN failed=2 THEN " +
+                "json_extract('[]','KORDA-SQLITE-JSON-COLUMN-PATH') WHEN d IS NULL THEN 0 WHEN " + invalidDocument + " THEN 1 ");
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
         var methods = SqliteJsonItemMethods.For(steps);
-        writer.Write(strict || methods.NeedsErrors ? "CASE WHEN failed THEN 1 " : "CASE ");
+        if (dynamicPath || strict || methods.NeedsErrors) writer.Write("WHEN failed THEN 1 ");
         writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : "WHEN many IS NOT NULL THEN 1 ELSE ");
         if (query && !typedScalar)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
+        else if (scalarWire)
+        {
+            writer.Write("CASE WHEN j IS NULL THEN NULL ELSE ");
+            SqliteJsonScalarWire.Write(width, writer);
+            writer.Write(" END");
+        }
         else if (temporal is not null) temporal.WriteValue(query, writer);
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write("CASE WHEN j IS NULL THEN NULL ELSE 1 END");
@@ -78,10 +101,19 @@ internal static class SqliteJsonPathWriter
         // OFFSET prevents flattening: the document and extracted item each evaluate once.
         // The derived-table aliases aren't in scope inside their input SELECTs.
         writer.Write(" END FROM (");
-        SqliteJsonSequenceWriter.Write(steps, pathNode, strict, methods, wrapsMany, writer);
+        if (!dynamicPath) SqliteJsonSequenceWriter.Write(steps, pathNode!, strict, methods, wrapsMany, writer);
+        else SqliteJsonBoundSequence.Write(wrapsMany, rowPath, writer);
         writer.Write(")) END FROM (SELECT ");
         writer.Visit(document, 0);
-        writer.Write(" AS d LIMIT 1 OFFSET 0)), coalesce(");
+        writer.Write(" AS d");
+        if (dynamicPath)
+        {
+            writer.Write(", ");
+            writer.Visit(boundPath is null ? path :
+                boundPath with { Constraint = ParameterValueConstraint.SqliteJsonMemberIndexPath }, 0);
+            writer.Write(" AS bound_path");
+        }
+        writer.Write(" LIMIT 1 OFFSET 0)), coalesce(");
         Outcome(node.OnEmpty, "empty");
         writer.Write(", 0)), 1), ");
         Outcome(node.OnError, "error");
@@ -159,6 +191,28 @@ internal static class SqliteJsonPathWriter
         END
         """;
 
+    private static bool CanEvaluatePath(SqlNode path)
+    {
+        bool outerColumn = false;
+        // The derived SELECT evaluates a correlated path once per outer row. A
+        // shareable scalar can also be evaluated once when it has no outer columns.
+        return ScalarInput(path) && (outerColumn || SqlSemanticBuilder.Effects(path).CanDuplicate);
+
+        bool ScalarInput(SqlNode operand)
+        {
+            if (operand is ColumnNode) { outerColumn = true; return true; }
+            return operand switch
+            {
+                LiteralNode or ParameterNode => true,
+                CastNode cast => ScalarInput(cast.Value),
+                FunctionNode call => SqlSemanticBuilder.TryBuiltInContext(call.Function) == FunctionCategory.Scalar &&
+                    call.Arguments.All(ScalarInput),
+                NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(ScalarInput),
+                _ => false
+            };
+        }
+    }
+
     // A scalar routine consumes all of its arguments. An outer column anywhere in that
     // routine chain keeps the scalar subquery correlated even if the outer values repeat.
     private static bool RoutineInput(SqlNode value, ref bool column)
@@ -181,9 +235,7 @@ internal static class SqliteJsonPathWriter
         LiteralNode or ParameterNode or ColumnNode or TruthNode => true,
         AliasNode or NullabilityNode or CastNode or CaseNode or CompareNode or NullTestNode or
             NotNode or JunctionNode or ArithmeticNode or BetweenNode => QueryExpressions.Children(node).All(Scalar),
-        FunctionNode { Function: FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length or
-            FunctionId.Trim or FunctionId.Replace or FunctionId.CharLength } call =>
-            call.Arguments.All(Scalar),
+        FunctionNode call => SqlSemanticBuilder.TryBuiltInContext(call.Function) == FunctionCategory.Scalar && call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
         ScalarSubqueryNode { Query: SelectNode { From: null or TableNode, Projection.Length: 1,
             Joins.IsEmpty: true, GroupBy.IsEmpty: true, Having: null, Qualify: null, Windows.IsEmpty: true,
