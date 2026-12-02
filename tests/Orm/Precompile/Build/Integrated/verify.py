@@ -15,6 +15,7 @@ import portable_carriers
 import dto_projection
 import reusable_templates
 import routine_profiles
+import repeat_emission
 import failed_host
 import generated_input
 import missing_binding_modes
@@ -222,6 +223,7 @@ def verify(root):
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     correlated_grouping.verify(root, app / "NuGet.Config", VERSION, env, run)
+    repeat_emission.verify(root, app / "NuGet.Config", VERSION, env, run)
     variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
     textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
     stream_constraints.verify(root, app / "NuGet.Config", VERSION, env, run)

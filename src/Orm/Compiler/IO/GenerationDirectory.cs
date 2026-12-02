@@ -87,7 +87,9 @@ internal static class GenerationDirectory
             token.ThrowIfCancellationRequested();
             if (!Directory.Exists(final))
             {
-                CompilerProtocol.WriteResult(Path.Combine(temp, "manifest.json"), result);
+                // The immutable generation has a content-derived identity. The host returns the caller's own invocation ID.
+                var manifest = result with { InvocationId = result.InputHash[..32] };
+                CompilerProtocol.WriteResult(Path.Combine(temp, "manifest.json"), manifest);
                 Directory.Move(temp, final);
             }
             else
