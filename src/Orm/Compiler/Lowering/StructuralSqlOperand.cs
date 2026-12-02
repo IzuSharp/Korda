@@ -254,6 +254,13 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             recipes.AddRange(result.Bindings.Select(binding => binding.ReplayRecipeId!));
             return result.Value;
         }
+        if (input is IInvocationOperation retainedColumn && RetainedColumnOwner(retainedColumn, matcher) is { } retainedOwner)
+        {
+            var retainedField = ReadRetainedColumn(retainedColumn, retainedOwner);
+            TableReads.Add(retainedOwner);
+            IncludesStructuralQuery = true;
+            return retainedField;
+        }
         if (input is ILocalReferenceOperation retainedLocal && TryReadValuesLocal(retainedLocal, out var retainedValues)) return retainedValues;
         if (ReadProjectedColumns && input is ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "Field" } } column)
         {

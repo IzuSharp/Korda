@@ -35,6 +35,7 @@ def verify(root, config, version, env, run):
 </Project>''')
     calls = "\n".join(f"{group}Controls.Run(Check);" for group in groups)
     key_calls = "\n".join(f"    {Path(name).stem}Controls.Run(joins.Check);" for name in joins if name.startswith("RelationshipJoin"))
+    division_calls = "\n".join(f"        {Path(name).stem}Controls.Run(joins.CheckDivision);" for name in joins if name.startswith("Divide"))
     (app / "Program.cs").write_text('''using Korda.Orm;
 using Korda.Orm.Execution;
 using Korda.Orm.Sqlite;
@@ -65,9 +66,12 @@ foreach (bool right in new[] { false, true })
     {
         joins.SetWitness(witness);
         PredicateExtendPredicateControls.Run(joins.CheckPredicate);
+''' + division_calls + '''
     }
 }
 JoinCaptureOrder.Verify(session);
+joins.Populate(true, true);
+DivisionCaptureOrder.Verify(session);
 ''')
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")

@@ -1230,7 +1230,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -1369,7 +1372,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -1492,7 +1498,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -1553,7 +1562,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -1630,7 +1642,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -1691,7 +1706,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -1814,7 +1832,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -1875,7 +1896,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -1952,7 +1976,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -2013,7 +2040,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -2065,7 +2095,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_division_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -10695,7 +10728,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.and.261b1abf0ba1ae0dfd5c78b8",
@@ -10735,7 +10768,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.and.3e986b70284d55786cc76fb8",
@@ -10761,7 +10794,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.and.6c68dde6978c3732afa9cfb3",
@@ -10803,7 +10836,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.and.b3c6bffa13a599ff4d30e307",
@@ -10829,7 +10862,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.and.db173d2954069626e07ddf41",
@@ -10869,7 +10902,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.andExists.33b19ec316daff982097b649",
@@ -10911,7 +10944,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.andNot.6253aee6574dbcf708ecdcc9",
@@ -10937,7 +10970,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.andNot.7f6adc06a3e6578167aeef52",
@@ -10979,7 +11012,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.andNotExists.e1a488cc37c1ab5ffcc91665",
@@ -11021,7 +11054,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.or.03279823e7f45dda8d9e2e44",
@@ -11061,7 +11094,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.or.3cdc9f717efe79ae193775bd",
@@ -11087,7 +11120,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.or.7cb16b1b4d4076c5d130fe6e",
@@ -11113,7 +11146,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.or.ae169535d4b0097438432e25",
@@ -11153,7 +11186,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.or.fb91e082428d70a79076602d",
@@ -11193,7 +11226,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.or.ff5405a4d71cb9a493346f01",
@@ -11235,7 +11268,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.orExists.fbf0f208b0f576940067d16b",
@@ -11277,7 +11310,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.orNot.2633728f0f285986e97e6720",
@@ -11303,7 +11336,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.orNot.dad63f98ddfca9e855fc6752",
@@ -11345,7 +11378,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnConditionStep.orNotExists.4708c8bc901906e285accb2b",
@@ -11387,7 +11420,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnStep.on.1f2ec50cdce9550eb89f4ea1",
@@ -11413,7 +11446,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnStep.on.99787837e4f43a01a7eb5ac4",
@@ -11453,7 +11486,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnStep.on.a9626fcc0ef84cc54061c642",
@@ -11493,7 +11526,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnStep.on.d4ce02c36d2e2397bbe81195",
@@ -11519,7 +11552,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnStep.on.e559074527da493b18301cd9",
@@ -11559,7 +11592,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnStep.on.e83ca4b3bf5dd0e45fdb0764",
@@ -11585,7 +11618,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByOnStep.on.ff5e656df87bae4ceedd2c57",
@@ -11627,7 +11660,7 @@
           "ReturnType": "Korda.Orm.DivideByCondition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByReturningStep.returning.79a72df14e03d52dc2eba39d",
@@ -11660,7 +11693,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.DynamicRecord>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DivideByReturningStep.returning.887deda6331adda4938e42ed",
@@ -11693,7 +11726,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<Korda.Orm.DynamicRecord>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.InverseForeignKey.getForeignKey.a72961ed6c87027b2724dbfe",
@@ -19990,7 +20023,7 @@
           "ReturnType": "Korda.Orm.DivideByOnStep"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.forceIndexForJoin.c8285d96fb3ea3a75abdaf15",

@@ -55,36 +55,44 @@ internal sealed partial class StructuralSqlOperand
         }
     }
 
-    internal static bool IsValuesLocal(ILocalReferenceOperation local, KnownMethodMatcher matcher) =>
+    internal static bool IsRetainedRelation(ILocalReferenceOperation local, KnownMethodMatcher matcher) =>
         local.Type is INamedTypeSymbol { Name: nameof(DerivedTable<object>), Arity: 1, ContainingAssembly.Name: "Korda.Orm.Contracts" } &&
         NameInspectionLiteral.UnchangedLocalInitializer(local) is IInvocationOperation factory &&
-        matcher.Match(factory.TargetMethod).Binding?.OperationId == "relation.values";
+        (matcher.Match(factory.TargetMethod).Binding?.OperationId == "relation.values" ||
+         (!factory.TargetMethod.IsGenericMethod && matcher.Match(factory.TargetMethod).Binding?.OperationId == "join.divide-by"));
+
+    internal static ILocalReferenceOperation? RetainedColumnOwner(IInvocationOperation column, KnownMethodMatcher matcher) =>
+        column.Instance is ILocalReferenceOperation owner && IsRetainedRelation(owner, matcher) &&
+        column.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ==
+            "M:Korda.Orm.DerivedTable`1.Column``1(System.String,Korda.Orm.SqlType{``0})" &&
+        column.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Contracts" ? owner : null;
+
+    private object ReadRetainedColumn(IInvocationOperation column, ILocalReferenceOperation owner)
+    {
+        var name = column.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+        var type = column.Arguments.Single(a => a.Parameter!.Ordinal == 1);
+        if (name.Value.ConstantValue is not { HasValue: true, Value: string alias } ||
+            Read(type.Value, type.Parameter!.Type) is not SqlTypeDescriptor descriptor)
+            throw UnprovedInput(column);
+        return StructuralDocumentConstructor.WithType(descriptor, new ValuesColumn(RetainedTable(owner), alias), column);
+    }
 
     private bool TryReadValuesLocal(ILocalReferenceOperation local, out object? value)
     {
         value = null;
-        if (IsValuesLocal(local, matcher))
-            value = ValuesTable(local);
+        if (IsRetainedRelation(local, matcher))
+            value = RetainedTable(local);
         else if (local.Type is INamedTypeSymbol { Name: nameof(Field<int>), ContainingAssembly.Name: "Korda.Orm.Contracts" } &&
-            NameInspectionLiteral.UnchangedLocalInitializer(local) is IInvocationOperation { Instance: ILocalReferenceOperation owner } column &&
-            column.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ==
-                "M:Korda.Orm.DerivedTable`1.Column``1(System.String,Korda.Orm.SqlType{``0})" &&
-            column.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Contracts" && IsValuesLocal(owner, matcher))
-        {
-            var name = column.Arguments.Single(a => a.Parameter!.Ordinal == 0);
-            var type = column.Arguments.Single(a => a.Parameter!.Ordinal == 1);
-            if (name.Value.ConstantValue is not { HasValue: true, Value: string alias } ||
-                Read(type.Value, type.Parameter!.Type) is not SqlTypeDescriptor descriptor)
-                throw UnprovedInput(column);
-            value = StructuralDocumentConstructor.WithType(descriptor, new ValuesColumn(ValuesTable(owner), alias), column);
-        }
+            NameInspectionLiteral.UnchangedLocalInitializer(local) is IInvocationOperation column &&
+            RetainedColumnOwner(column, matcher) is { } owner)
+            value = ReadRetainedColumn(column, owner);
         else return false;
         TableReads.Add(local);
         IncludesStructuralQuery = true;
         return true;
     }
 
-    private DerivedTable<DynamicRecord> ValuesTable(ILocalReferenceOperation owner)
+    private DerivedTable<DynamicRecord> RetainedTable(ILocalReferenceOperation owner)
     {
         if (valuesTables.TryGetValue(owner.Local, out var existing)) return existing;
         var factory = (IInvocationOperation)NameInspectionLiteral.UnchangedLocalInitializer(owner)!;
@@ -92,6 +100,30 @@ internal sealed partial class StructuralSqlOperand
         if (FrozenValuesOwner is { } retained && !SymbolEqualityComparer.Default.Equals(owner.Local, retained.Local))
             throw UnprovedInput(owner);
         readingFrozenValues = FrozenValuesOwner is not null;
+        DerivedTable<DynamicRecord> table;
+        if (matcher.Match(factory.TargetMethod).Binding?.OperationId == "join.divide-by")
+        {
+            // The original initializer already read its tables and allocated the quotient.
+            // Only accesses within the current terminal should be replayed there.
+            int earlierReads = TableReads.Count;
+            table = Read(factory, factory.Type!) as DerivedTable<DynamicRecord> ?? throw UnprovedInput(factory);
+            TableReads.RemoveRange(earlierReads, TableReads.Count - earlierReads);
+        }
+        else table = ReadValuesRows(factory);
+        readingFrozenValues = false;
+        if (table.Captured.CapturedCount != FrozenValueSlots.Count) throw UnprovedInput(factory);
+        foreach (var input in FrozenValueSlots)
+        {
+            if (!table.Captured.TryGetCapturedOrdinal(new SlotId(input.Ordinal + 1L), out int ordinal)) throw UnprovedInput(factory);
+            FrozenValueOrdinals.Add(ordinal);
+        }
+        recipes.Add(matcher.Match(factory.TargetMethod).Binding!.ReplayRecipeId!);
+        valuesTables.Add(owner.Local, table);
+        return table;
+    }
+
+    private DerivedTable<DynamicRecord> ReadValuesRows(IInvocationOperation factory)
+    {
         var rows = Elements(factory.Arguments.Single().Value) ?? throw UnprovedInput(factory);
         var modeled = new List<RowExpressionN>(rows.Length);
         foreach (var source in rows)
@@ -113,17 +145,7 @@ internal sealed partial class StructuralSqlOperand
             modeled.Add(Sql.Row(fields));
             recipes.Add(factoryBinding.ReplayRecipeId!);
         }
-        var table = Sql.Values(modeled.ToArray());
-        readingFrozenValues = false;
-        if (table.Captured.CapturedCount != FrozenValueSlots.Count) throw UnprovedInput(factory);
-        foreach (var input in FrozenValueSlots)
-        {
-            if (!table.Captured.TryGetCapturedOrdinal(new SlotId(input.Ordinal + 1L), out int ordinal)) throw UnprovedInput(factory);
-            FrozenValueOrdinals.Add(ordinal);
-        }
-        recipes.Add(matcher.Match(factory.TargetMethod).Binding!.ReplayRecipeId!);
-        valuesTables.Add(owner.Local, table);
-        return table;
+        return Sql.Values(modeled.ToArray());
     }
 
     private sealed record ValuesColumn(DerivedTable<DynamicRecord> Source, string Name) : StructuralDocumentConstructor.ITypeOperation
