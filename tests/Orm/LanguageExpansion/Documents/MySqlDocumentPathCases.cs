@@ -91,6 +91,12 @@ internal static class MySqlDocumentPathCases
                 var rangeQuery = Sql.JsonQuery(input, rangePath).Returning(SqlTypes.NullableText);
                 Emit("range-value-" + label, rangeValue.DefaultOnEmpty(missing).DefaultOnError(invalid));
                 Emit("range-query-" + label, rangeQuery.WithConditionalWrapper().DefaultOnEmpty(missing).DefaultOnError(invalid));
+                var jsonValue = Sql.JsonValue(input, rangePath).Returning(Sql.NullableJsonType);
+                var jsonQuery = Sql.JsonQuery(input, rangePath).Returning(Sql.NullableJsonType);
+                Emit("range-json-value-" + label, jsonValue.NullOnEmpty().NullOnError());
+                Emit("range-json-query-" + label, jsonQuery.WithConditionalWrapper().NullOnEmpty().NullOnError());
+                Emit("range-json-value-error-" + label, jsonValue.ErrorOnEmpty().ErrorOnError());
+                Emit("range-json-query-error-" + label, jsonQuery.WithoutWrapper().ErrorOnEmpty().ErrorOnError());
             }
             Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
             Emit("nested", Sql.JsonArray(Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty())));

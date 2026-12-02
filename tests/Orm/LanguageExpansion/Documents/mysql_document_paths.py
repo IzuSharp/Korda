@@ -351,6 +351,20 @@ def verify_root_subscripts(execute):
                     assert actual == "NULL", (name, document, actual)
                 else:
                     assert actual == json.dumps(matches[0]), (name, document, actual)
+            for role in ("value", "query"):
+                result = execute(f"range-json-{role}-{name}", document, raw=document == "null")
+                assert result.returncode == 0, (name, role, document, result.stderr)
+                text = result.stdout.rstrip("\n")
+                if not matches or role == "value" and (len(matches) != 1 or matches[0] is None or isinstance(matches[0], (dict, list))):
+                    assert text == "NULL", (name, role, document, text)
+                else:
+                    expected = matches[0] if len(matches) == 1 else matches
+                    assert json.loads(text) == expected, (name, role, document, text, expected)
+                strict = execute(f"range-json-{role}-error-{name}", document, raw=document == "null")
+                if len(matches) != 1 or role == "value" and isinstance(matches[0], (dict, list)):
+                    assert strict.returncode and "1242" in strict.stderr, (name, role, document, strict.stderr)
+                else:
+                    assert strict.returncode == 0 and strict.stdout == result.stdout, (name, role, document, strict.stderr)
         assert execute("range-query-" + name, None).stdout.strip() == "NULL", name
 
 
