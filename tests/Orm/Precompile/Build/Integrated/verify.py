@@ -16,6 +16,7 @@ import failed_host
 import generated_input
 import missing_binding_modes
 import schema_projection
+import schema_diagnostic_sites
 import schema_profile_selection
 import query_work
 import reference_inputs
@@ -204,6 +205,7 @@ def verify(root):
     check_pdb()
     missing_binding_modes.verify(root, app / "NuGet.Config", VERSION, run)
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
+    schema_diagnostic_sites.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     finite_queries.verify_budgets(root, app / "NuGet.Config", VERSION, env, run)

@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Security.Cryptography;
 using Korda.Orm;
+using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Generation.Emission;
@@ -40,6 +41,45 @@ internal static class SchemaCases
             fromReference.Evidence.ReferenceHash != first.Input.File.Sha256)
             throw new InvalidOperationException("Member map differs between source and metadata.");
 
+        const string query = """
+            using Korda.Orm; using Korda.Orm.Execution; using Example.Archive;
+            class ReadModel {
+                object Read(OrmSession s) => Sql.Select(Tables.Archive.Id).From(Tables.Archive.Table).First(s);
+            }
+            """;
+        var queryTree = CSharpSyntaxTree.ParseText(query, path: "src/ReadModel.cs");
+        void At((PortableExecutableReference Reference, ReferenceInput Input) model, bool hasFingerprint, string fragment)
+        {
+            var checkedCompilation = basis.AddReferences(model.Reference).AddSyntaxTrees(queryTree);
+            try { CompiledSchemaReader.Read(checkedCompilation, hasFingerprint ? [model.Input] : [], [], default); }
+            catch (InvalidDataException error) when (error.Message.StartsWith("ORMPC007", StringComparison.Ordinal))
+            {
+                var diagnostic = SchemaDiagnosticSource.Describe(error, checkedCompilation, [("src/ReadModel.cs", queryTree)], default);
+                if (diagnostic.Source is { LogicalPath: "src/ReadModel.cs", StartLine: 3 } range &&
+                    query.Substring(range.Start, range.Length) == fragment) return;
+                throw new Exception("The rejected schema was not located at its original reader: " + diagnostic);
+            }
+            throw new Exception("A mismatched generated schema reached query rendering.");
+        }
+        At(first, false, "Tables.Archive");
+        At(Replaced(hash, new string('0', 64)), true, "Tables.Archive");
+        var wrapper = producer.SyntaxTrees.Single(t => t.GetText().ToString().Contains(
+            "public global::Korda.Orm.Field<global::System.Int64> Id { get; }", StringComparison.Ordinal));
+        var changedCarrier = wrapper.GetText().ToString().Replace("global::System.Int64", "global::System.Int32", StringComparison.Ordinal)
+            .Replace("global::Korda.Orm.SqlTypes.Int64", "global::Korda.Orm.SqlTypes.Int32", StringComparison.Ordinal);
+        At(Reference(producer.ReplaceSyntaxTree(wrapper, CSharpSyntaxTree.ParseText(changedCarrier))), true, "Tables.Archive.Id");
+        var missingProperty = wrapper.GetText().ToString().Replace(" Id { get; }", " Renamed { get; }", StringComparison.Ordinal)
+            .Replace("this.Id", "this.Renamed", StringComparison.Ordinal);
+        At(Reference(producer.ReplaceSyntaxTree(wrapper, CSharpSyntaxTree.ParseText(missingProperty))), true, "Tables.Archive.Id");
+        string unknown = query.Replace("Tables.Archive.Id", "Tables.Archive.Unknown", StringComparison.Ordinal);
+        var unknownTree = CSharpSyntaxTree.ParseText(unknown, path: "src/ReadModel.cs");
+        var unknownCompilation = basis.AddReferences(first.Reference).AddSyntaxTrees(unknownTree);
+        var actualModel = CompiledSchemaReader.Read(unknownCompilation, [first.Input], [], default);
+        var semantic = unknownCompilation.GetSemanticModel(unknownTree);
+        var problem = SchemaDiagnosticSource.UnknownMember(semantic, "src/ReadModel.cs", FluentFrontend.MissingSymbols(semantic, default), actualModel, default);
+        if (problem?.Source is not { LogicalPath: "src/ReadModel.cs", StartLine: 3 } unknownSpan ||
+            unknown.Substring(unknownSpan.Start, unknownSpan.Length) != "Tables.Archive.Unknown")
+            throw new Exception("A missing generated schema column was assigned to an unrelated generator or source position.");
         VerifyChunkGroups(basis, producer, original, snapshot, source);
         ProfileCases.Verify(source, fromReference);
         SchemaProjectionCases.Verify(producer, [], [original], profiles);
