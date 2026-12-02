@@ -39,7 +39,7 @@ def verify(root, config, version, env, run):
     (app / "RequireByDefault.cs").write_text("[assembly: Korda.Orm.SqlPrecompile(Korda.Orm.SqlPrecompilePolicy.Require)]")
     shutil.copyfile(Path(__file__).with_name("MembershipConsumer.cs.txt"), app / "MembershipConsumer.cs")
     membership = Path(__file__).with_name("MembershipQueries.cs.txt").read_text()
-    (app / "CompiledMembershipQueries.cs").write_text(membership)
+    (app / "CompiledMembershipQueries.cs").write_text(materialized_sources(membership))
     (app / "OrdinaryMembershipQueries.cs").write_text(membership.replace("internal static class CompiledMembershipQueries",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary membership control.")]\ninternal static class OrdinaryMembershipQueries'))
     project = app / "App.csproj"
@@ -50,6 +50,16 @@ def verify(root, config, version, env, run):
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>""")
     run("dotnet", "publish", project, "-c", "Release", "-m:1", env=env)
     verify_published(app, env)
+
+
+def materialized_sources(source):
+    # The materialized rows come from ordinary dynamic projections. Their consumers
+    # still must produce compiled templates and are counted individually below.
+    for name in ("PhysicalRecord", "LiteralRecord"):
+        declaration = "    internal static bool? " + name + "("
+        assert source.count(declaration) == 1
+        source = source.replace(declaration, "    [SqlPrecompile(SqlPrecompilePolicy.Auto)]\n" + declaration)
+    return source
 
 
 def verify_membership(app, sites, profiles):
