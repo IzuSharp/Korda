@@ -41,7 +41,8 @@ internal static partial class ArrayQueryCases
         var sites=FluentFrontend.Analyze(compilation,tree,tree.FilePath,Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require,profiles,catalog.Bindings,catalog.Matches,default);
         if (sites.Length != 3 || sites[2].Plan is not null || sites[2].Diagnostic?.Code != "ORMPC004")
-            throw new InvalidDataException("A table-record parameter has no closed relation.");
+            throw new InvalidDataException("Expected two closed origins and a rejected table-record parameter: " +
+                string.Join(" | ", sites.Select(site => site.Diagnostic?.Code + " " + site.Diagnostic?.Message)));
         var edits=new List<SiteReplacement>();
         foreach(var site in sites.Take(2))
         {
