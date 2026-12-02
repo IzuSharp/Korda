@@ -49,7 +49,8 @@ internal static class CompiledSchemaReader
             if (assembly.GetAttributes().Any(a => SymbolEqualityComparer.Default.Equals(a.AttributeClass, attr)))
             {
                 if (!hashes.TryGetValue(assembly.Identity.GetDisplayName(), out var hash))
-                    throw Invalid("Missing schema reference fingerprint.");
+                    throw SchemaDiagnosticSource.Invalid("Missing schema reference fingerprint.", Tables(assembly,
+                        assembly.GetAttributes().First(a => SymbolEqualityComparer.Default.Equals(a.AttributeClass, attr)).ConstructorArguments.FirstOrDefault().Value as string));
                 ReadAssembly(assembly, hash, isSource: false);
             }
         }
@@ -72,7 +73,8 @@ internal static class CompiledSchemaReader
             foreach (var group in chunks.GroupBy(c => c.SchemaId, StringComparer.Ordinal))
             {
                 var read = global::Korda.Orm.Schema.SchemaMetadata.Read([.. group]);
-                if (read.Snapshot is not { } schema || !read.Diagnostics.IsEmpty) throw Invalid("Stale or invalid compiled schema chunks.");
+                if (read.Snapshot is not { } schema || !read.Diagnostics.IsEmpty)
+                    throw SchemaDiagnosticSource.Invalid("Stale or invalid compiled schema chunks.", Tables(owner, group.Key));
                 string? origin = null;
                 if (isSource)
                 {
@@ -84,6 +86,13 @@ internal static class CompiledSchemaReader
                     group.First().CanonicalHash, fingerprint, origin), schema, symbols, tables));
             }
         }
+    }
+
+    private static INamedTypeSymbol? Tables(IAssemblySymbol owner, string? id)
+    {
+        const string prefix = "korda-schema-v1:";
+        return id?.StartsWith(prefix, StringComparison.Ordinal) == true
+            ? owner.GetTypeByMetadataName(id[prefix.Length..].Replace("@", "", StringComparison.Ordinal) + ".Tables") : null;
     }
 
     internal static InvalidDataException Invalid(string reason) => new("ORMPC007: " + reason);

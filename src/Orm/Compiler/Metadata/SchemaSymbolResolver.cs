@@ -48,7 +48,7 @@ internal static class SchemaSymbolResolver
                 var property = Property(wrapper, column.Name.TrimStart('@'), fieldType.Construct(carrier), false, column.Column.Id);
                 var actual = ((INamedTypeSymbol)property.Type).TypeArguments[0];
                 if (!SymbolEqualityComparer.IncludeNullability.Equals(actual, carrier))
-                    throw CompiledSchemaReader.Invalid("Invalid generated column nullability on " + property.Name);
+                    throw SchemaDiagnosticSource.Invalid("Invalid generated column nullability on " + property.Name, wrapper, property.Name);
             }
         }
 
@@ -83,7 +83,7 @@ internal static class SchemaSymbolResolver
             if (properties is not [var property] || property.IsStatic != isStatic || property.RefKind != RefKind.None ||
                 property.DeclaredAccessibility != Accessibility.Public || property.GetMethod?.DeclaredAccessibility != Accessibility.Public ||
                 property.SetMethod is not null || !property.Parameters.IsEmpty || !SymbolEqualityComparer.Default.Equals(type, property.Type))
-                throw CompiledSchemaReader.Invalid("Invalid generated property " + declaring.MetadataName + "." + name);
+                throw SchemaDiagnosticSource.Invalid("Invalid generated property " + declaring.MetadataName + "." + name, declaring, name);
             Add(property, type, id);
             return property;
         }
