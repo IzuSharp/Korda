@@ -27,6 +27,17 @@ internal sealed class TableFunctionSourceConsumer(OrmSession session, DatabaseFa
         if (!items.SequenceEqual(new int?[] { 7, null, 7, 19 }) || !ordinals.SequenceEqual(new long[] { 1, 2, 3, 4 }))
             throw new InvalidDataException("The finite array lost a frozen value, duplicate, NULL or ordinal.");
 
+        var arrayType = Sql.ArrayType(SqlTypes.NullableInt64);
+        IEnumerable<Field<long?>> expressions = new Field<long?>[]
+        {
+            Sql.Value((int?)-8).Abs(), Sql.Value((int?)null).Abs(), Sql.Value((int?)-5).Abs()
+        };
+        var computed = Sql.Unnest(arrayType, Sql.Array(arrayType, expressions)).WithOrdinality();
+        var result = Sql.Select(computed.Column("unnest", SqlTypes.NullableInt64)).From(computed)
+            .OrderBy(computed.Column("ordinality", SqlTypes.Int64).Asc()).ToList(session);
+        if (!result.SequenceEqual(new long?[] { 8, null, 5 }))
+            throw new InvalidDataException("UNNEST lost a computed field or changed its ordinal.");
+
         var empty = Sql.Unnest(SqlTypes.Int32, Array.Empty<int>());
         if (Sql.Select(Sql.Count()).From(empty).Single(session) != 0)
             throw new InvalidDataException("The empty array yielded a row.");

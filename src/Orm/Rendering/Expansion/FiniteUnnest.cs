@@ -23,13 +23,14 @@ internal static class FiniteUnnest
         for (int i = 0; i < rows.Length; i++)
         {
             var value = values.IsEmpty ? new LiteralNode(new TypedLiteral.NullValue(), column.Type) : values[i];
-            var cast = new CastNode(value, column.Type, column.ConversionId) { ValuesParameterType = true };
+            var cast = Sql.ValuesCell(value, column);
             var cells = ImmutableArray.CreateBuilder<ProjectionItem>(table.Columns.Length);
             cells.Add(new(cast, column.Alias, column.Type));
             if (table.WithOrdinality)
             {
                 var ordinal = table.Columns[1];
-                cells.Add(new(new LiteralNode(new TypedLiteral.IntegerValue(i + 1L), ordinal.Type), ordinal.Alias, ordinal.Type));
+                var position = new LiteralNode(new TypedLiteral.IntegerValue(i + 1L), ordinal.Type);
+                cells.Add(new(Sql.ValuesCell(position, ordinal), ordinal.Alias, ordinal.Type));
             }
             rows[i] = ExpansionSelect.From(null, cells.MoveToImmutable(), values.IsEmpty ? SqlSemanticBuilder.Truth(false) : null);
         }

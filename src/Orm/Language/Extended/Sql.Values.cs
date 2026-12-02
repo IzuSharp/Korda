@@ -140,7 +140,7 @@ public static partial class Sql
             ? SqlSemanticBuilder.CheckedIntegerConversion(type) : null;
 
     // The dialect sees every cell's declared reader, including computed expressions in a UNION.
-    private static CastNode ValuesCell(SqlNode expression, ResultColumn column) =>
+    internal static CastNode ValuesCell(SqlNode expression, ResultColumn column) =>
         new(expression, column.Type, column.ConversionId) { ValuesParameterType = true };
 
 }

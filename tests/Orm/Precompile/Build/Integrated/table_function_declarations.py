@@ -41,7 +41,7 @@ foreach (int limit in new[] {32766,41})
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     rows = {r["method"]: r for r in json.loads((app / "table-function-sources.json").read_bytes())}
     controls = [s for s in sites if s["source"]["logicalPath"] == "TableFunctionSourceConsumer.cs"]
-    assert len(controls) == 3 and all(s["classification"] == "RuntimeExplicit" for s in controls)
+    assert len(controls) == 4 and all(s["classification"] == "RuntimeExplicit" for s in controls)
     sites = [s for s in sites if s not in controls]
     assert len(sites) == 2 * len(rows) and sum(s["classification"] == "RuntimeExplicit" for s in sites) == len(rows)
     rejected = set()
