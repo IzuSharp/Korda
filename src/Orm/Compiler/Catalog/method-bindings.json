@@ -532461,7 +532461,7 @@
       "ResultRuleId": "aggregate.filter",
       "EvaluationRecipeId": "evaluate-children",
       "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
-      "AvailabilityId": "aggregate.filter"
+      "AvailabilityId": "dialect-emitted"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532500,7 +532500,7 @@
       "ResultRuleId": "aggregate.filter",
       "EvaluationRecipeId": "evaluate-children",
       "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
-      "AvailabilityId": "aggregate.filter"
+      "AvailabilityId": "dialect-emitted"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532539,7 +532539,7 @@
       "ResultRuleId": "aggregate.filter",
       "EvaluationRecipeId": "evaluate-children",
       "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
-      "AvailabilityId": "aggregate.filter"
+      "AvailabilityId": "dialect-emitted"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532578,7 +532578,7 @@
       "ResultRuleId": "aggregate.filter",
       "EvaluationRecipeId": "evaluate-children",
       "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
-      "AvailabilityId": "aggregate.filter"
+      "AvailabilityId": "dialect-emitted"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532617,7 +532617,7 @@
       "ResultRuleId": "aggregate.filter",
       "EvaluationRecipeId": "evaluate-children",
       "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.FilterWhere",
-      "AvailabilityId": "aggregate.filter"
+      "AvailabilityId": "dialect-emitted"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532665,7 +532665,7 @@
       "ResultRuleId": "aggregate.deferred-mode",
       "EvaluationRecipeId": "evaluate-children",
       "ReplayRecipeId": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy",
-      "AvailabilityId": "aggregate.withinGroupOrderBy.deferred"
+      "AvailabilityId": "combined-aggregate"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532713,7 +532713,7 @@
       "ResultRuleId": "aggregate.deferred-mode",
       "EvaluationRecipeId": "evaluate-children",
       "ReplayRecipeId": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderBy",
-      "AvailabilityId": "aggregate.withinGroupOrderBy.deferred"
+      "AvailabilityId": "combined-aggregate"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -532761,7 +532761,7 @@
       "ResultRuleId": "aggregate.deferred-mode",
       "EvaluationRecipeId": "evaluate-children",
       "ReplayRecipeId": "Korda.Orm.OrderedAggregateFunctionOfDeferredType.WithinGroupOrderByReference",
-      "AvailabilityId": "aggregate.withinGroupOrderBy.deferred"
+      "AvailabilityId": "combined-aggregate"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
