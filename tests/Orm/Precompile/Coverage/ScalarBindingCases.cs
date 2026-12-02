@@ -7,7 +7,10 @@ using Microsoft.CodeAnalysis.Operations;
 
 internal static class ScalarBindingCases
 {
-    private sealed record Case(string Call, string? Operation, string? Replay, params ArgumentRole[] Roles);
+    private sealed record Case(string Call, string? Operation, string? Replay, params ArgumentRole[] Roles)
+    {
+        internal string? LiteralDomain { get; init; }
+    }
 
     internal static void Verify(CSharpCompilation compilation, MethodBindingCatalog catalog)
     {
@@ -110,8 +113,8 @@ internal static class ScalarBindingCases
             new("NumericFields.Add(right: p, left: f)", "arithmetic.add", "Korda.Orm.NumericFields.Add", child, child),
             new("f.Subtract((int?)i)", "arithmetic.subtract", "Korda.Orm.NumericFields.Subtract", child, value),
             new("Sql.Literal((short)i)", "atom.a02.literal", literal, constant),
-            new("Sql.Literal(i, f)", null, null),
-            new("Sql.Value(SqlTypes.Int32)", null, null),
+            new("Sql.Literal(i, f)", "atom.a02.literal", literal, constant, child) { LiteralDomain = "literal.descriptor" },
+            new("Sql.Value(SqlTypes.Int32)", "atom.a02.domainValue", "Korda.Orm.Sql.Value", ArgumentRole.SqlTypeReference),
         ];
         var methods = cases.Select((c, index) => $"object Case{index}(int i, Field<int> f, Param<int> p, Field<string> textField) => {c.Call};");
         var tree = CSharpSyntaxTree.ParseText("using Korda.Orm; class Scalars {\n" + string.Join("\n", methods) + "\n}");
@@ -129,7 +132,7 @@ internal static class ScalarBindingCases
             if (row is null) continue;
             var roles = call.Arguments.Select(a => row.ParameterRoles[a.Parameter!.Ordinal]);
             if (!roles.Select(r => r.Role).SequenceEqual(sample.Roles) ||
-                roles.Any(r => r.Role == constant && r.StaticDomain?.Value != row.ResultRuleId))
+                roles.Any(r => r.Role == constant && r.StaticDomain?.Value != (sample.LiteralDomain ?? row.ResultRuleId)))
                 throw new Exception($"Wrong operand roles in C# evaluation order for {sample.Call}");
         }
     }
