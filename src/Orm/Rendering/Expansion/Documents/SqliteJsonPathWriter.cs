@@ -15,14 +15,17 @@ internal static class SqliteJsonPathWriter
         var bounds = SqliteJsonIntegerWriter.Bounds(node.ResultType);
         bool integral = boolean || bounds.HasValue;
         bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor;
-        bool typedScalar = integral || uuid;
+        var temporal = SqliteJsonTemporalReturning.Target(node.ResultType);
+        bool typedScalar = integral || uuid || temporal is not null;
         if (!text && !typedScalar && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
             || pathNode.Type != SqlTypes.Text.Descriptor)
             throw Reject("path", "A literal SQL/JSON path is required.");
         if (SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps)
-            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null and Boolean filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
+            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null, Boolean, numeric and text filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
+        if (temporal is not null && !temporal.Proves(document, steps))
+            throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time or local timestamp.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
@@ -31,7 +34,8 @@ internal static class SqliteJsonPathWriter
         // Other inputs require a proof that reuse is unobservable.
         bool column = false;
         bool correlatedRoutine = document is NamedFunctionNode && RoutineInput(document, ref column) && column;
-        if (!correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
+        // The temporal proof admits a single literal or parameter in a fixed constructor.
+        if (temporal is null && !correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
             throw Reject("default", "This fallback requires an unverified SQL evaluation phase.");
@@ -52,6 +56,7 @@ internal static class SqliteJsonPathWriter
         writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : "WHEN many IS NOT NULL THEN 1 ELSE ");
         if (query && !typedScalar)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
+        else if (temporal is not null) temporal.WriteValue(query, writer);
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write("CASE WHEN j IS NULL THEN NULL ELSE 1 END");
         else if (typedScalar)
@@ -90,6 +95,7 @@ internal static class SqliteJsonPathWriter
                 case DocumentOnOutcome.Default:
                 case DocumentOnOutcome.Null: writer.Write("NULL"); break;
                 case DocumentOnOutcome.Value:
+                    if (temporal is not null) { temporal.WriteFallback(outcome.DefaultValue!, writer); break; }
                     if (integral) writer.Write("CAST(");
                     writer.Visit(outcome.DefaultValue!, 0);
                     if (integral) writer.Write(" AS TEXT)");
@@ -179,8 +185,38 @@ internal static class SqliteJsonPathWriter
             FunctionId.Trim or FunctionId.Replace or FunctionId.CharLength } call =>
             call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
+        ScalarSubqueryNode { Query: SelectNode { From: null or TableNode, Projection.Length: 1,
+            Joins.IsEmpty: true, GroupBy.IsEmpty: true, Having: null, Qualify: null, Windows.IsEmpty: true,
+            Ctes.IsEmpty: true, LockClause: null } query } => ScalarDefault(query),
         JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>
             json.Arguments.All(Scalar) && json.Members.All(m => Scalar(m.Key!) && Scalar(m.Value)),
         _ => false
     };
+
+    private static bool ScalarDefault(SelectNode query)
+    {
+        if (!RelationalValidator.ProvesAtMostOne(query, requireNonNullKeyValues: true)) return false;
+        var operands = QueryExpressions.Children(query).Where(child => !ReferenceEquals(child, query.From)).ToArray();
+        if (!operands.All(Scalar)) return false;
+        var outer = QuantifiedComparisons.OuterReferences(query);
+        if (outer.Count != 0)
+            return query.Where is { } predicate && outer.Overlaps(QuantifiedComparisons.OuterReferences(predicate));
+
+        // SQLite may reuse an uncorrelated scalar result throughout one statement.
+        // Every operand must be repeatable and the selected row must be determined.
+        if (!operands.All(child => SqlSemanticBuilder.Effects(child).CanDuplicate)) return false;
+        if (query.Limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } } ||
+            RelationalValidator.ProvesAtMostOne(query with { Limit = null }, requireNonNullKeyValues: true, acceptsKeyColumn: IsIntegerKey))
+            return true;
+        if (query.From is not TableNode table) return false;
+        // A text UNIQUE index may override the column collation. Ordering by that
+        // column alone can then tie distinct keys. Integer keys compare numerically.
+        var order = query.OrderBy.Select(sort => sort.Expression).OfType<ColumnNode>()
+            .Where(column => column.Relation == table.Relation && column.Name.Segments.Length == 1 &&
+                IsIntegerKey(column))
+            .Select(column => column.Name.Segments[0]).ToHashSet(StringComparer.Ordinal);
+        return table.Keys.Any(key => !key.IsPartial && key.AllNotNull && key.Columns.All(order.Contains));
+
+        static bool IsIntegerKey(ColumnNode column) => column.Type.Id.Value is "int16" or "int32" or "int64";
+    }
 }

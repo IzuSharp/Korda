@@ -11,7 +11,7 @@ internal static class SerializedJsonWriter
          select.Having is { } having && ContainsGroup(having, family));
 
     internal static bool ContainsGroup(SqlNode node, DatabaseFamily family) =>
-        node is not QueryNode && (node is CastNode { SerializeJsonResult: true } cast &&
+        node is not QueryNode && !ProductSqlWriter.IsPhysicalPart(node) && (node is CastNode { SerializeJsonResult: true } cast &&
             (family == DatabaseFamily.Sqlite || JsonConstructorResult.CharacterLimit(cast.ResultType) is not null) &&
             (QueryExpressions.ContainsWindow(cast.Value) || QueryExpressions.ContainsAggregate(cast.Value)) ||
             QueryExpressions.Children(node).Any(child => ContainsGroup(child, family)));

@@ -130,6 +130,38 @@ internal static class SqliteJsonPathCases
         var d = outer.Column("d", type);
         var j = outer.Column("j", type);
         Emit("bound", Sql.JsonQuery(doc, path).WithUnconditionalWrapper(), doc);
+        var parent = Table.Define(Sql.Name("default_parent"));
+        var child = Table.Define(Sql.Name("default_child"));
+        var threshold = parent.Column("parent_key", SqlTypes.Int32);
+        var key = child.Column("child_key", SqlTypes.Int32);
+        var childText = child.Column("child_word", SqlTypes.NullableText);
+        var selected = Sql.Select(Tick("tick_child", childText)).From(child).Where(key.Gt(threshold))
+            .OrderBy(key.Asc()).LimitLiteral(1);
+        var parentValue = Sql.JsonValue(parent.Column("parent_doc", type), path).Returning(SqlTypes.NullableText);
+        Emit("correlated-scalar", parentValue.DefaultOnEmpty(Sql.ScalarReference(selected))
+            .DefaultOnError(Sql.Literal((string?)"invalid", SqlTypes.NullableText)));
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(Tick("tick_child", childText))
+            .From(child).OrderBy(key.Asc()).LimitLiteral(1))), "default");
+        var keyed = Table.Define(Sql.Name("default_child"), [new TableKeyDefinition(["child_key"], true, true)]);
+        var keyedId = keyed.Column("child_key", SqlTypes.Int32);
+        var keyedWord = keyed.Column("child_word", SqlTypes.NullableText);
+        var word = Sql.ScalarReference(Sql.Select(emptyText));
+        var exact = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).Where(keyedId.Eq(Sql.Literal(2))));
+        var ordered = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).OrderBy(keyedId.Asc()).LimitLiteral(1));
+        var none = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).LimitLiteral(0));
+        Emit("independent-empty", parentValue.DefaultOnEmpty(word).DefaultOnError(exact), emptyText);
+        Emit("independent-error", parentValue.DefaultOnEmpty(none).DefaultOnError(ordered));
+        Emit("independent-query", Sql.JsonQuery(parent.Column("parent_doc", type), path).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(exact).DefaultOnError(word), emptyText);
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(childText).From(child)
+            .OrderBy(key.Asc()).LimitLiteral(1))), "default");
+        var words = Table.Define(Sql.Name("default_ties"), [new TableKeyDefinition(["word"], false, true)]);
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(words.Column("result", SqlTypes.NullableText)).From(words)
+            .OrderBy(words.Column("word", SqlTypes.Text).Asc()).LimitLiteral(1))), "default");
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(words.Column("result", SqlTypes.NullableText)).From(words)
+            .Where(words.Column("word", SqlTypes.Text).Eq(Sql.Literal("a"))))), "default");
+        Reject(parentValue.DefaultOnError(Sql.ScalarReference(Sql.Select(Tick("tick_child", keyedWord)).From(keyed)
+            .Where(keyedId.Eq(Sql.Literal(1))))), "default");
         Emit("correlated", Sql.JsonValue(Tick("tick_doc", d), path).DefaultOnEmpty(Tick("tick_empty", j)));
         Emit("correlated-nested", Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", d)), path)
             .Returning(SqlTypes.NullableText).DefaultOnEmpty(Tick("tick_empty", outer.Column("j", SqlTypes.NullableText))));
@@ -180,6 +212,18 @@ internal static class SqliteJsonPathCases
             ("filter-negated", "$ ? (!(@ == true))"), ("filter-unknown", "$ ? ((@ == true) is unknown)"),
             ("strict-filter-unknown", "strict $ ? ((@ == true) IS UNKNOWN)"),
             ("known-bool", "$ ? (!((@ == true) is unknown))"),
+            ("decimal-equal", "$ ? (@ == 9007199254740993.000000004)"),
+            ("decimal-order", "$ ? (@ > -0.0300)"), ("text-before", "$ ? (@ < \"é\")"),
+            ("text-after", "$ ? (@ > \"😀\")"), ("unknown-number", "$ ? ((@ == 12) is unknown)"),
+            ("known-word", "$ ? (!((@ < \"a\") is unknown))"),
+            ("number-after-null", "$ ? (@ != null) ? (@ >= 1.2500)"),
+            ("member-number", "$ ? (@.n > 1.2500)"), ("strict-member-number", "strict $ ? (@.n > 1.2500)"),
+            ("member-text", "$ ? (@.n <= \"pear\")"), ("member-bool", "$ ? (@.n != true)"),
+            ("member-null", "$ ? (@.n == null)"), ("member-negative", "$ ? (!(@.n > 1.2500))"),
+            ("strict-member-unknown", "strict $ ? ((@.n > 1.2500) is unknown)"),
+            ("member-quoted", "$ ? (@.\"q\\\"name\" == 17)"), ("member-type-name", "$ ? (@.type == \"word\")"),
+            ("nested-member-filter", "$.n[*] ? (@.score >= 9007199254740993.000000004)"),
+            ("member-and-item", "$ ? (@.n > 0) ? (@.type() == \"object\") ? (@ != null)"),
             ("strict-known-member", "strict $ ? (!((exists (@.a)) is unknown))"),
             ("unknown-negated", "strict $ ? ((!exists (@.a)) is unknown)"),
             ("strict-unknown-member", "strict $ ? ((exists (@.a)) is unknown)"),
@@ -195,11 +239,14 @@ internal static class SqliteJsonPathCases
         }
         Emit("absolute-number-spelling", Sql.JsonValue(input, Sql.Literal("$.abs()", SqlTypes.Text))
             .Returning(SqlTypes.NullableText), doc);
-        foreach (var invalid in new[] { "$ ? (@ == TRUE)", "$ ? (!@ == true)", "$ ? (@ == true is unknown)", "$ ? ((@ == true) isunknown)", "$ ? (exists(@.1))", "$ ? (@.type() == \"a\\u0000b\")", "$ ? (exists(@.a)", "$ ? (@.type() = 0)", "$.integer(3)", "$.boolean(1)", "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
+        foreach (var invalid in new[] { "$ ? (@ == 01)", "$ ? (@ >= 1E+)", "$ ? (@ >= 1e131072)", "$ ? (@ >= true)", "$ ? (@ == TRUE)", "$ ? (!@ == true)", "$ ? (@ == true is unknown)", "$ ? ((@ == true) isunknown)", "$ ? (exists(@.1))", "$ ? (@.type() == \"a\\u0000b\")", "$ ? (exists(@.a)", "$ ? (@.type() = 0)", "$.integer(3)", "$.boolean(1)", "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
+        Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Value("not a timestamp")), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "returning");
         foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })
@@ -232,7 +279,8 @@ internal static class SqliteJsonPathCases
         {
             var slots = new List<ParameterNode>();
             var writer = new TestWriter(profile, slots.Add);
-            bool useVector = label is not ("correlated" or "correlated-nested" or "bound");
+            bool useVector = !label.StartsWith("independent-", StringComparison.Ordinal) &&
+                label is not ("correlated" or "correlated-nested" or "correlated-scalar" or "bound");
             var sql = useVector
                 ? "WITH input_rows(v) AS (SELECT " + writer.Render(doc.Node) + ") SELECT " + writer.Render(field.Node) + " FROM input_rows"
                 : "SELECT " + writer.Render(field.Node);

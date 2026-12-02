@@ -284,6 +284,27 @@ def verify(db, directory):
         ("filter-negated", '[[],[true,false],[false,null],7]', '[[],[false,null]]', -17),
         ("filter-unknown", '[true,false,7,"word",null]', '[7,"word"]', -17),
         ("known-bool", '[true,false,7,null]', '[true,false,null]', -17),
+        ("decimal-equal", '[9007199254740993.000000004,9007199254740993.000000005]', '[9007199254740993.000000004]', -17),
+        ("decimal-order", '[-0.030001,-0.0300,-0.029999]', '[-0.029999]', -17),
+        ("text-before", '["é","é","z","😀"]', '["é","z"]', -17),
+        ("text-after", '["😀","😁","🀄"]', '["😁"]', -17),
+        ("unknown-number", '[12,"x",null,{},[12,"s"]]', '["x",{}]', -17),
+        ("known-word", '[true,null,"a",{},1]', '[null,"a"]', -17),
+        ("number-after-null", '[null,1.2500,2,"z",true]', '[1.2500,2]', -17),
+        ("member-number", '[{"n":1.25},{"n":4},{"n":"pear"}]', '[{"n":4}]', -17),
+        ("member-number", '{"n":0,"n":2.500}', '[{"n":0,"n":2.500}]', -17),
+        ("strict-member-number", '{"n":[7]}', '[]', -19),
+        ("member-text", '{"n":[1,"pear"]}', '[{"n":[1,"pear"]}]', -17),
+        ("member-bool", '[{"n":null},{"n":true},{"n":"false"}]', '[{"n":null}]', -17),
+        ("member-null", '[{},{"n":null},{"n":[null,9]}]', '[{"n":null},{"n":[null,9]}]', -17),
+        ("member-negative", '[{},{"n":[0,"wrong"]},{"n":null}]', '[{},{"n":null}]', -17),
+        ("strict-member-unknown", '{}', '[{}]', -17),
+        ("strict-member-unknown", '{"n":[]}', '[{"n":[]}]', -17),
+        ("member-quoted", '{"q\\"name":17}', '[{"q\\"name":17}]', -17),
+        ("member-type-name", '{"type":"word"}', '[{"type":"word"}]', -17),
+        ("nested-member-filter", '{"n":[{"score":9007199254740993.000000004},{"score":9007199254740993.000000002}]}',
+         '[{"score":9007199254740993.000000004}]', -17),
+        ("member-and-item", '[null,3,{"n":-2},{"n":1.500}]', '[{"n":1.500}]', -17),
         ("strict-known-member", '{"a":null}', '[{"a":null}]', -17),
         ("unknown-negated", '{}', '[{}]', -17),
         ("strict-filter-unknown", '[]', '[[]]', -17),
@@ -306,6 +327,9 @@ def verify(db, directory):
             encoded.execute(f"PRAGMA encoding='{encoding}'")
             encoded.execute("CREATE TABLE storage(k TEXT)")
             encoded.create_function("tick_doc", 1, lambda value: value)
+            value = '["é","é","😁","😀","","🀄"]'
+            assert encoded.execute(sql("strict-text-before"), (value,)).fetchone()[0] == '["é"]'
+            assert encoded.execute(sql("strict-text-after"), (value,)).fetchone()[0] == '["😁"]'
             members = '{"𐀀":1,"aa":2,"α":3,"â":4,"z":5,"aa":20,"aé":6,"x\\u0000":7,"x":8}'
             assert encoded.execute(sql("strict-object-members"), (members,)).fetchone()[0] == "[8,5,20,7,4,3,6,1]"
 
@@ -424,3 +448,33 @@ def verify(db, directory):
     result = db.execute(sql("correlated-nested") + " FROM outer_rows ORDER BY rowid").fetchall()
     assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
     assert calls == ["inner", "doc", "inner", "doc", "empty", "inner", "doc", "empty", "inner", "doc"], calls
+
+    calls.clear()
+    db.create_function("tick_child", 1, lambda word: calls.append(word) or word)
+    db.execute("CREATE TABLE default_parent(parent_key INTEGER,parent_doc TEXT)")
+    db.execute("CREATE TABLE default_child(child_key INTEGER,child_word TEXT)")
+    db.executemany("INSERT INTO default_parent VALUES (?,?)", [
+        (0, '{}'), (1, '{}'), (3, '{}'), (0, '{"n":"actual"}'),
+        (0, '{"n":null}'), (0, '{"n":[]}'), (0, None)])
+    db.executemany("INSERT INTO default_child VALUES (?,?)", [(1, 'first'), (2, 'next')])
+    db.execute("CREATE UNIQUE INDEX child_key_order ON default_child(child_key)")
+    rows = db.execute(sql("correlated-scalar") + " FROM default_parent ORDER BY rowid").fetchall()
+    assert rows == [('first',), ('next',), (None,), ('actual',), (None,), ('invalid',), (None,)], rows
+    assert calls == ['first', 'next'], calls
+
+    stable = " FROM default_parent ORDER BY rowid"
+    cases = (("independent-empty", ("captured",), ["captured", "captured", "captured", "actual", None, "next", None]),
+             ("independent-empty", (None,), [None, None, None, "actual", None, "next", None]),
+             ("independent-error", (), [None, None, None, "actual", None, "first", None]),
+             ("independent-query", ("bad",), ["next", "next", "next", '"actual"', "null", "[]", None]))
+    for case, args, expected in cases:
+        assert [row[0] for row in db.execute(sql(case) + stable, args)] == expected, (case, args)
+    db.execute("UPDATE default_child SET child_word='changed' WHERE child_key=2")
+    assert db.execute(sql("independent-empty") + " FROM default_parent WHERE parent_key=0 AND parent_doc=?", ("x", '{"n":[]}')).fetchone() == ("changed",)
+
+    db.execute("CREATE TABLE default_ties(word TEXT COLLATE NOCASE NOT NULL,result TEXT)")
+    db.execute("CREATE UNIQUE INDEX default_spelling ON default_ties(word COLLATE BINARY)")
+    db.executemany("INSERT INTO default_ties VALUES (?,?)", [("a", "lower"), ("A", "upper")])
+    rows = db.execute("SELECT rank() OVER (ORDER BY word),result FROM default_ties ORDER BY result").fetchall()
+    assert rows == [(1, "lower"), (1, "upper")], rows
+    assert db.execute("SELECT count(*) FROM default_ties WHERE word='a'").fetchone() == (2,)

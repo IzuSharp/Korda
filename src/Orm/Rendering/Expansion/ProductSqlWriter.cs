@@ -14,11 +14,16 @@ internal static class ProductSqlWriter
         _ => null
     };
 
-    internal static bool Contains(SqlNode? node) => node is not (null or QueryNode or SqliteStatisticPart or ProductCollection or ProductFold or MariaProductResult or ProductGroupNumber or ProductRowFactor or SqliteProductKey) &&
+    // Physical projections may re-enter the SELECT writer. The logical tree
+    // visitor does not own these private statistics and product nodes.
+    internal static bool IsPhysicalPart(SqlNode node) =>
+        node is SqliteStatisticPart or ProductCollection or ProductFold or MariaProductResult or
+            ProductGroupNumber or ProductRowFactor or SqliteProductKey;
+
+    internal static bool Contains(SqlNode? node) => node is not (null or QueryNode) && !IsPhysicalPart(node) &&
         (Match(node) is not null || QueryExpressions.Children(node).Any(Contains));
 
-    internal static bool ContainsWindow(SqlNode node) => node is not (QueryNode or SqliteStatisticPart or ProductFold or ProductCollection or
-        MariaProductResult or ProductGroupNumber or ProductRowFactor or SqliteProductKey) &&
+    internal static bool ContainsWindow(SqlNode node) => node is not QueryNode && !IsPhysicalPart(node) &&
         (QueryExpressions.IsWindow(node) || QueryExpressions.Children(node).Any(ContainsWindow));
 
     internal static bool IsFold(SqlNode value) => value is ProductFold ||

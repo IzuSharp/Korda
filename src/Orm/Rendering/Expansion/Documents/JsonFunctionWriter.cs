@@ -12,7 +12,7 @@ internal static class JsonFunctionWriter
         _ => throw new KordaOrmException("KORM-DIALECT-001", "json.returning.type", "The SQL/JSON RETURNING type has no implemented profile spelling.")
     };
 
-    private static string ValueReturningType(SqlTypeDescriptor type)
+    internal static string ValueReturningType(SqlTypeDescriptor type)
     {
         if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor) return "real";
         if (type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor) return "date";
@@ -56,6 +56,7 @@ internal static class JsonFunctionWriter
             SqliteJsonPathWriter.Write(node, writer);
             return;
         }
+        if (pg && options && PostgresJsonPathDefaults.TryWrite(node, writer)) return;
         var pathResult = node.Returning ?? node.ResultType;
         if (options && mysql && op == FunctionId.JsonValue &&
             pathResult != Sql.NullableJsonType.Descriptor && pathResult != SqlTypes.NullableText.Descriptor)
@@ -283,7 +284,8 @@ internal static class JsonFunctionWriter
         }
         void ReturnType(SqlTypeDescriptor type)
         {
-            string name = op is FunctionId.JsonValue or FunctionId.JsonbValue ? ValueReturningType(type) : ReturningType(type);
+            bool temporal = type.Id.Value is "date" or "time" or "timestamp";
+            string name = temporal || op is FunctionId.JsonValue or FunctionId.JsonbValue ? ValueReturningType(type) : ReturningType(type);
             writer.Write(" RETURNING " + name);
         }
         KordaOrmException Unsupported(string reason) => new("KORM-DIALECT-001", reason,

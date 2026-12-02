@@ -1,0 +1,98 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CorrelatedJsonQueries
+{
+    internal static List<string?> Conditional(Func<JsonText?> doc, Func<int> key, Func<string?> fallback, Func<OrmSession> session)
+    {
+        var row = Table.Define(Sql.Name("outcome_parent"));
+        return Sql.Select(Sql.JsonValue(Sql.Value(doc()), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(Sql.Case(SqlTypes.NullableText)
+                .When(row.Column("id", SqlTypes.Int32).Eq(Sql.Value(key(), SqlTypes.Int32)), row.Column("v", SqlTypes.NullableText))
+                .Else(Sql.Value(fallback(), SqlTypes.NullableText)))
+            .DefaultOnError(row.Column("v", SqlTypes.NullableText))).From(row).OrderBy(row.Column("id", SqlTypes.Int32).Asc()).ToList(session());
+    }
+
+    internal static List<string?> Scalar(Func<JsonText?> doc, Func<int> min, Func<OrmSession> session)
+    {
+        var row = Table.Define(Sql.Name("outcome_parent"));
+        var child = Table.Define(Sql.Name("outcome_child"));
+        return Sql.Select(Sql.JsonValue(Sql.Value(doc()), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(Sql.ScalarReference(Sql.Select(child.Column("v", SqlTypes.NullableText)).From(child)
+                .Where(child.Column("id", SqlTypes.Int32).Eq(row.Column("id", SqlTypes.Int32))
+                    .And(child.Column("id", SqlTypes.Int32).Ge(Sql.Value(min(), SqlTypes.Int32)))).LimitLiteral(1)))
+            .DefaultOnError(row.Column("v", SqlTypes.NullableText))).From(row).OrderBy(row.Column("id", SqlTypes.Int32).Asc()).ToList(session());
+    }
+
+    internal static List<string?> UnboundedScalar(Func<JsonText?> doc, Func<int> min, Func<OrmSession> session)
+    {
+        var row = Table.Define(Sql.Name("outcome_parent"));
+        var child = Table.Define(Sql.Name("outcome_child"));
+        return Sql.Select(Sql.JsonValue(Sql.Value(doc()), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(Sql.ScalarReference(Sql.Select(child.Column("v", SqlTypes.NullableText)).From(child)
+                .Where(child.Column("id", SqlTypes.Int32).Eq(row.Column("id", SqlTypes.Int32))
+                    .And(child.Column("id", SqlTypes.Int32).Ge(Sql.Value(min(), SqlTypes.Int32))))))
+            .DefaultOnError(row.Column("v", SqlTypes.NullableText))).From(row).OrderBy(row.Column("id", SqlTypes.Int32).Asc()).ToList(session());
+    }
+
+    internal static List<string?> ErrorConditional(Func<JsonText?> doc, Func<int> key, Func<string?> fallback, Func<OrmSession> session)
+    {
+        var row = Table.Define(Sql.Name("outcome_parent"));
+        return Sql.Select(Sql.JsonValue(Sql.Value(doc()), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(row.Column("v", SqlTypes.NullableText))
+            .DefaultOnError(Sql.Case(SqlTypes.NullableText)
+                .When(row.Column("id", SqlTypes.Int32).Eq(Sql.Value(key(), SqlTypes.Int32)), row.Column("v", SqlTypes.NullableText))
+                .Else(Sql.Value(fallback(), SqlTypes.NullableText)))).From(row).OrderBy(row.Column("id", SqlTypes.Int32).Asc()).ToList(session());
+    }
+
+    internal static List<string?> ErrorScalar(Func<JsonText?> doc, Func<int> min, Func<OrmSession> session)
+    {
+        var row = Table.Define(Sql.Name("outcome_parent"));
+        var child = Table.Define(Sql.Name("outcome_child"));
+        return Sql.Select(Sql.JsonValue(Sql.Value(doc()), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(row.Column("v", SqlTypes.NullableText))
+            .DefaultOnError(Sql.ScalarReference(Sql.Select(child.Column("v", SqlTypes.NullableText)).From(child)
+                .Where(child.Column("id", SqlTypes.Int32).Eq(row.Column("id", SqlTypes.Int32))
+                    .And(child.Column("id", SqlTypes.Int32).Ge(Sql.Value(min(), SqlTypes.Int32)))).LimitLiteral(1)))).From(row).OrderBy(row.Column("id", SqlTypes.Int32).Asc()).ToList(session());
+    }
+
+    internal static List<JsonText?> Wrapped(Func<JsonText?> doc, Func<int> key, Func<JsonText?> left, Func<JsonText?> right, Func<OrmSession> session)
+    {
+        var row = Table.Define(Sql.Name("outcome_parent"));
+        return Sql.Select(Sql.JsonQuery(Sql.Value(doc()), Sql.Literal("$.items[*]")).Returning(Sql.GetDataType<JsonText?>())
+            .WithUnconditionalWrapper().DefaultOnEmpty(Sql.Case(Sql.GetDataType<JsonText?>())
+                .When(row.Column("id", SqlTypes.Int32).Eq(Sql.Value(key(), SqlTypes.Int32)), Sql.Value(left()))
+                .Else(Sql.Value(right())))).From(row).OrderBy(row.Column("id", SqlTypes.Int32).Asc()).ToList(session());
+    }
+
+    internal static List<string?> RawConditional(Func<JsonText?> doc, Func<int> key, Func<string?> fallback, Func<OrmSession> session)
+    {
+        var row = Table.Define(Sql.Name("outcome_parent"));
+        return Sql.Select(Sql.JsonValue(Sql.Value(doc()), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(Sql.Case(SqlTypes.NullableText)
+                .When(row.Column("id", SqlTypes.Int32).Eq(key()), row.Column("v", SqlTypes.NullableText))
+                .Else(Sql.Value(fallback(), SqlTypes.NullableText)))
+            .DefaultOnError(row.Column("v", SqlTypes.NullableText))).From(row).OrderBy(row.Column("id", SqlTypes.Int32).Asc()).ToList(session());
+    }
+
+    internal static List<string?> RawScalar(Func<JsonText?> doc, Func<int> min, Func<OrmSession> session)
+    {
+        var row = Table.Define(Sql.Name("outcome_parent"));
+        var child = Table.Define(Sql.Name("outcome_child"));
+        return Sql.Select(Sql.JsonValue(Sql.Value(doc()), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(Sql.ScalarReference(Sql.Select(child.Column("v", SqlTypes.NullableText)).From(child)
+                .Where(child.Column("id", SqlTypes.Int32).Eq(row.Column("id", SqlTypes.Int32))
+                    .And(FieldOperations.Ge(right: min(), left: child.Column("id", SqlTypes.Int32)))).LimitLiteral(1)))
+            .DefaultOnError(row.Column("v", SqlTypes.NullableText))).From(row).OrderBy(row.Column("id", SqlTypes.Int32).Asc()).ToList(session());
+    }
+
+    internal static List<JsonText?> RawWrapped(Func<JsonText?> doc, Func<int> key, Func<JsonText?> left, Func<JsonText?> right, Func<OrmSession> session)
+    {
+        var row = Table.Define(Sql.Name("outcome_parent"));
+        return Sql.Select(Sql.JsonQuery(Sql.Value(doc()), Sql.Literal("$.items[*]")).Returning(Sql.GetDataType<JsonText?>())
+            .WithUnconditionalWrapper().DefaultOnEmpty(Sql.Case(Sql.GetDataType<JsonText?>())
+                .When(row.Column("id", SqlTypes.Int32).Eq(key()), Sql.Value(left()))
+                .Else(Sql.Value(right())))).From(row).OrderBy(row.Column("id", SqlTypes.Int32).Asc()).ToList(session());
+    }
+}
