@@ -123,7 +123,7 @@ internal static partial class ExplicitBindingProof
         }
     }
 
-    private static bool TerminalOrder(IInvocationOperation call) => call.TargetMethod.Name == "AsCommand" || Positional(call);
+    private static bool TerminalOrder(IInvocationOperation call) => call.TargetMethod.Name == "AsCommand" || ScalarTerminal.HasExplicitMapping(call.TargetMethod) || Positional(call);
 
     private static bool Positional(IInvocationOperation call) => call.Syntax is InvocationExpressionSyntax invocation &&
         invocation.ArgumentList.Arguments.All(a => a.NameColon is null);

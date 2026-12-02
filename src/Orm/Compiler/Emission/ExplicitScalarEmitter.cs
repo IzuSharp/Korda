@@ -209,8 +209,10 @@ internal static partial class ExplicitScalarEmitter
         bool asynchronous = endpoint.Name.EndsWith("Async", StringComparison.Ordinal);
         string cancel = asynchronous ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
         string pass = asynchronous ? ", cancellationToken" : "";
+        string mapping = ScalarTerminal.HasExplicitMapping(endpoint) ? $", {Exec}CompiledMapping<{row}> mapping" : "";
+        if (mapping.Length != 0) pass = ", mapping" + pass;
         string ordinary = Exec + (mutation ? "MutationExecutionExtensions" : "QueryExecutionExtensions");
-        return $"internal {returns} {endpoint.Name}({Exec}OrmSession session{cancel}) => " +
+        return $"internal {returns} {endpoint.Name}({Exec}OrmSession session{mapping}{cancel}) => " +
             $"plan != null ? plan.{endpoint.Name}(session, args{pass}) : {ordinary}.{endpoint.Name}(fallback!, session{pass});";
     }
 }
