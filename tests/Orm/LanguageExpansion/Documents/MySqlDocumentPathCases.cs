@@ -115,6 +115,13 @@ internal static class MySqlDocumentPathCases
                             throw new Exception("Missing correlated document capability " + route);
                 }
             }
+            foreach (string pathShape in new[] { "singular-path", "terminal-array" })
+            {
+                string route = $"json-value.{pathShape}.outer-text-expression.nullable-text";
+                foreach (string role in new[] { "json-value", "returning", "default-on-empty", "default-on-error" })
+                    if (caps.Require("document." + role, route).State != SqlCapabilityState.Emulated)
+                        throw new InvalidOperationException("Missing computed outer text fallback " + route);
+            }
             var arrayPath = Sql.Literal("$.items[*]", SqlTypes.Text);
             var arrayQuery = Sql.JsonQuery(input, arrayPath).Returning(SqlTypes.NullableText);
             var arrayScalar = Sql.JsonValue(input, arrayPath).Returning(SqlTypes.NullableText);

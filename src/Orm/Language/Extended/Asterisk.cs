@@ -101,7 +101,7 @@ public static partial class Sql
     {
         ArgumentNullException.ThrowIfNull(fields);
         fields.RequireKnown();
-        return SelectDynamic([.. fields.Fields]);
+        return Select(new ISelectFieldOrAsterisk[] { fields });
     }
 }
 

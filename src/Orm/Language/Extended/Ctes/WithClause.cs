@@ -66,7 +66,7 @@ public partial class WithClause
 
     /// <summary>Selects a runtime sequence of fields and statically declared asterisks.</summary>
     public Query<DynamicRecord> Select(params ISelectFieldOrAsterisk[] fields) =>
-        Bind(Sql.SelectDynamic(SqlSemanticBuilder.ExpandSelectFields(fields)));
+        Bind(Sql.Select(fields));
 
     /// <summary>Selects a collection of fields and statically declared asterisks.</summary>
     public Query<DynamicRecord> Select(IEnumerable<ISelectFieldOrAsterisk> fields) => Select(fields.ToArray());
@@ -79,7 +79,7 @@ public partial class WithClause
 
     /// <summary>Selects the ordered static declaration of a table, derived table or CTE reference.</summary>
     public Query<DynamicRecord> SelectFrom(TableLike table, params IField[] columns) =>
-        Select(table.Asterisk(columns)).From(table);
+        Bind(Sql.SelectFrom(table, columns));
 
     /// <summary>Selects the SQL integer constant one.</summary>
     public Query<int> SelectOne() => Select(Sql.Literal(1));

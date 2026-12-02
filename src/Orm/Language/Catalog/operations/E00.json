@@ -151,7 +151,8 @@
       "Fixtures": [
         "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare",
+        "Aggregates/Program.cs"
       ]
     },
     {

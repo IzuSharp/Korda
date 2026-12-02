@@ -245,7 +245,7 @@ internal sealed partial class StructuralSqlOperand
         };
 
         private static Query<T> Typed<T>(Query<object> query) =>
-            new(new(query.Projection.Shape, query.Projection.Fields), query.Node, query.Captured);
+            new(query.Projection.WithCarrier<T>(), query.Node, query.Captured);
     }
 
     private static Unproved ComparisonFailure(IOperation at) =>

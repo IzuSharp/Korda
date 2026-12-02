@@ -41,7 +41,8 @@ internal static class MySqlDocumentPathWriter
         if (normalized.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
         string sqlPath = normalized.Replace("'", "''", StringComparison.Ordinal);
-        bool correlated = node.OnEmpty.DefaultValue is ColumnNode || node.OnError.DefaultValue is ColumnNode;
+        bool correlated = MySqlJsonScalarScope.IsColumnExpression(node.OnEmpty.DefaultValue) ||
+            MySqlJsonScalarScope.IsColumnExpression(node.OnError.DefaultValue);
         if (sequence || correlated && (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor))
         {
             MySqlJsonPathDefaults.Write(node, document, sqlPath, sequence, writer, enclosingBytes);

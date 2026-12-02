@@ -8248,13 +8248,13 @@
         "where, grouping, having, window and qualify",
         "distinct policy"
       ],
-      "BuilderTransition": "Inspect visible fields in result order.",
+      "BuilderTransition": "Inspect the explicitly declared parts or the expanded visible fields in result order.",
       "TypeRule": "Keep the exact scalar descriptors of projected fields and each closed predicate.",
       "NullRule": "WHERE, HAVING and QUALIFY keep only SQL TRUE; COUNT is non-null Int64 under the Korda contract.",
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
-      "SemanticConstructor": "Korda.Orm.SelectListOperations.GetSelect",
+      "SemanticConstructor": "Korda.Orm.SelectListOperations.GetSelect|Korda.Orm.SelectListOperations.GetSelectParts",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "select.read-fields",
       "ValidatorIds": [
@@ -8280,6 +8280,22 @@
             }
           ],
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SelectListOperations",
+          "MethodName": "GetSelectParts",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "query",
+              "Type": "Korda.Orm.Query`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.ISelectFieldOrAsterisk>"
         }
       ],
       "Fixtures": [
@@ -14985,7 +15001,7 @@
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
           "DeclaringType": "Korda.Orm.SelectListOperations",
-          "MethodName": "GetSelect",
+          "MethodName": "GetSelectParts",
           "GenericArity": 1,
           "Parameters": [
             {
@@ -14996,10 +15012,10 @@
               "Optional": false
             }
           ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.ISelectFieldOrAsterisk>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.$where.2f1b65cbc954bb58f8020ffa",

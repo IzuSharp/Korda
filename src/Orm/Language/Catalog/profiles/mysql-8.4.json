@@ -14394,6 +14394,20 @@
     },
     {
       "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-value.singular-path.outer-text-expression.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -14437,6 +14451,20 @@
     {
       "OperationId": "document.default-on-empty",
       "AvailabilityId": "json-value.terminal-array.outer-column.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.terminal-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-empty",
+      "AvailabilityId": "json-value.terminal-array.outer-text-expression.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
         "document.json-options",
@@ -15265,6 +15293,20 @@
     },
     {
       "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-value.singular-path.outer-text-expression.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -15308,6 +15350,20 @@
     {
       "OperationId": "document.default-on-error",
       "AvailabilityId": "json-value.terminal-array.outer-column.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.terminal-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.default-on-error",
+      "AvailabilityId": "json-value.terminal-array.outer-text-expression.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
         "document.json-options",
@@ -17719,6 +17775,20 @@
     },
     {
       "OperationId": "document.json-value",
+      "AvailabilityId": "json-value.singular-path.outer-text-expression.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -17762,6 +17832,20 @@
     {
       "OperationId": "document.json-value",
       "AvailabilityId": "json-value.terminal-array.outer-column.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.terminal-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.json-value",
+      "AvailabilityId": "json-value.terminal-array.outer-text-expression.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
         "document.json-options",
@@ -19686,6 +19770,20 @@
     },
     {
       "OperationId": "document.returning",
+      "AvailabilityId": "json-value.singular-path.outer-text-expression.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.scalar",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
       "AvailabilityId": "json-value.singular-path.scalar-json",
       "State": "Emulated",
       "ValidatorIds": [
@@ -19729,6 +19827,20 @@
     {
       "OperationId": "document.returning",
       "AvailabilityId": "json-value.terminal-array.outer-column.nullable-text",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "document.json-options",
+        "document.json-table-path.packet-width"
+      ],
+      "LoweringRuleId": "document.json-table-path.terminal-array",
+      "Phase": "Dialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "document.returning",
+      "AvailabilityId": "json-value.terminal-array.outer-text-expression.nullable-text",
       "State": "Emulated",
       "ValidatorIds": [
         "document.json-options",

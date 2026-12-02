@@ -375,7 +375,7 @@ internal sealed partial class ScalarFieldCompiler
             if (expression.ConstantValue is RetainedOrderedQuery ordered)
             {
                 var retained = ordered.Query;
-                return new(new(retained.Projection.Shape, retained.Projection.Fields), retained.Node, retained.Captured);
+                return new(retained.Projection.WithCarrier<DynamicRecord>(), retained.Node, retained.Captured);
             }
             if (ScalarExpressionPlan.IsQueryLayer(expression.Binding.OperationId))
                 return ApplyQueryLayer(expression, Subquery);
