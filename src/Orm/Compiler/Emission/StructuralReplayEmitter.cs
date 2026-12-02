@@ -57,7 +57,22 @@ internal static class StructuralReplayEmitter
         string argument = reserve ? $"new {Capture}({relationCount}), " : "";
         string invoke = reserve ? "ids.Replay(state, factory)" : "factory(state)";
         var captures = new List<string>();
-        if (recordInputs is { } input)
+        if (recordInputs is { RetainedValuesTable: { } values } retained)
+        {
+            int slot = Array.FindIndex(groups, group => group[0] is ILocalReferenceOperation read && SymbolEqualityComparer.Default.Equals(read.Local, values.Local));
+            if (slot < 0 || retained.Slots.Length != retained.RetainedValueOrdinals.Length)
+                throw new InvalidOperationException("The retained VALUES source lost its frozen input layout.");
+            string source = groups.Length == 1 ? "state" : "state." + members[slot];
+            var format = SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
+                SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
+            foreach (var item in retained.Slots)
+            {
+                string carrier = item.Carrier.ToDisplayString(format);
+                int ordinal = retained.RetainedValueOrdinals[item.Ordinal];
+                captures.Add($"internal readonly global::Korda.Orm.CapturedParameter<{carrier}> C{item.Ordinal} = global::Korda.Orm.Compilation.CompiledSqlReplay.ReadRetainedValuesInput<{carrier}>({source}, {ordinal});");
+            }
+        }
+        else if (recordInputs is { } input)
         {
             for (int i = 0; i < input.NavigationCells.Length; ++i)
             {

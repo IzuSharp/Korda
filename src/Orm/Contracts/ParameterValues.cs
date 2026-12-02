@@ -56,6 +56,10 @@ public sealed class ParameterValues
         return GetCaptured<T>(slot.Id, slot.Type.Descriptor);
     }
 
+    internal int CapturedCount => cells.Length;
+
+    internal bool TryGetCapturedOrdinal(SlotId id, out int ordinal) => indices.TryGetValue(id, out ordinal);
+
     internal CapturedParameter<T> GetCapturedAt<T>(int ordinal) =>
         (uint)ordinal < (uint)cells.Length && cells[ordinal] is BoundValue<T> value ? value.Token : throw Diagnostics.Conflict();
 

@@ -70,7 +70,7 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(random.ReplayRecipeId);
             return Sql.Rand();
         }
-        if (windowHandles is not null && method.ContainingType.Name == nameof(NumericFields) &&
+        if ((windowHandles is not null || readingFrozenValues) && method.ContainingType.Name == nameof(NumericFields) &&
             matcher.Match(method).Binding is { ReplayRecipeId: { } recipe } bindingRow &&
             (bindingRow.ResultRuleId == "arithmetic.parameter" ||
              bindingRow.ResultRuleId?.StartsWith("arithmetic.promote.", StringComparison.Ordinal) == true &&

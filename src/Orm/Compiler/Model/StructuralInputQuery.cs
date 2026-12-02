@@ -31,6 +31,8 @@ internal sealed record SamplingInputPair(IInvocationOperation Size, MethodBindin
 internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocationOperation Call, MethodBinding Method,
     ImmutableArray<IArgumentOperation> Arguments, ImmutableArray<StructuralInputSlot> Slots, IStatementPart Query, ImmutableArray<string> Recipes)
 {
+    internal ILocalReferenceOperation? RetainedValuesTable { get; init; }
+    internal ImmutableArray<int> RetainedValueOrdinals { get; init; } = [];
     internal ImmutableArray<RecordNavigationCell> NavigationCells { get; init; }
     internal string? DtoResultType { get; init; }
     internal DtoProjection? NestedMapping { get; init; }

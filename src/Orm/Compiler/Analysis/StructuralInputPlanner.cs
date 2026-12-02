@@ -148,17 +148,32 @@ internal sealed partial class ScalarExpressionPlanner
             int index = Captures.Count, step = Steps.Count;
             Steps.Add(new(step, EvaluationStepKind.Capture, source.Call.Syntax.Span, [.. inputs.Select(i => i.EvaluationStepOrdinal), .. steps], carrier));
             var descriptor = Metadata(carrier, model.Compilation, slot.Descriptor);
-            var captureMethod = source.Method.ResultRuleId is "relation.record-column" or "relation.record-values"
-                ? model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlReplay")!.GetMembers(source.Method.ResultRuleId == "relation.record-column" ? "ReadRetainedRecordInput" : "ReadRecordTableCell").OfType<IMethodSymbol>().Single()
-                : capture;
+            string? reader = source.RetainedValuesTable is not null ? nameof(Korda.Orm.Compilation.CompiledSqlReplay.ReadRetainedValuesInput) :
+                source.Method.ResultRuleId switch
+                {
+                    "relation.record-column" => nameof(Korda.Orm.Compilation.CompiledSqlReplay.ReadRetainedRecordInput),
+                    "relation.record-values" => nameof(Korda.Orm.Compilation.CompiledSqlReplay.ReadRecordTableCell),
+                    _ => null
+                };
+            var captureMethod = reader is null ? capture : model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlReplay")!
+                .GetMembers(reader).OfType<IMethodSymbol>().Single();
             var closedCapture = source.NavigationCells.IsDefault ? captureMethod.Construct(carrier) :
                 captureMethod.Construct(((INamedTypeSymbol)source.NavigationCells[index].Record.Local.Type).TypeArguments[0], carrier);
-            var capturedExpression = source.Method.ResultRuleId == "relation.record-column" ? source.Call.Instance! :
-                slot.Argument is { ArgumentKind: ArgumentKind.ParamCollection, Value: ICollectionExpressionOperation elements } && slot.ElementIndex is int elementIndex
-                    ? elements.Elements[elementIndex] : slot.Argument.Value;
-            Captures.Add(new(index, carrier, descriptor, capturedExpression, operation,
-                source.Method.ResultRuleId == "relation.record-column" ? -1 : slot.Argument.Parameter!.Ordinal,
-                closedCapture, null, step, result.Count));
+            int ordinal = slot.Argument.Parameter!.Ordinal;
+            IOperation expression = slot.Argument.Value;
+            if (source.RetainedValuesTable is { } retained)
+            {
+                expression = retained;
+                ordinal = source.Arguments.Single().Parameter!.Ordinal;
+            }
+            else if (source.Method.ResultRuleId == "relation.record-column")
+            {
+                expression = source.Call.Instance!;
+                ordinal = -1;
+            }
+            else if (slot.Argument is { ArgumentKind: ArgumentKind.ParamCollection, Value: ICollectionExpressionOperation collection } && slot.ElementIndex is int element)
+                expression = collection.Elements[element];
+            Captures.Add(new(index, carrier, descriptor, expression, operation, ordinal, closedCapture, null, step, result.Count));
             result.Add(new(result.Count, index, carrier, descriptor));
             steps.Add(step);
         }

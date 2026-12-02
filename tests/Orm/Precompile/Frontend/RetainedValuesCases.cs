@@ -29,6 +29,17 @@ internal static class RetainedValuesCases
                     var weight = table.Column("c3", SqlTypes.Int64);
                     return Sql.Select(count, label, weight).From(table).ToList(session);
                 }
+                static List<Row<long, string?, byte[]?>> Captures(OrmSession session, long number, string? label, byte[]? payload)
+                {
+                    var repeated = Sql.Row(Sql.Value(number).Add(Sql.Literal(1L)), Sql.Value(label, SqlTypes.NullableText),
+                        Sql.Value(payload, SqlTypes.NullableBinary));
+                    var table = Sql.Values(Sql.Row(Sql.Literal(0L), Sql.Value<string?>(null, SqlTypes.NullableText),
+                        Sql.Value<byte[]?>(null, SqlTypes.NullableBinary)), repeated, repeated);
+                    var count = table.Column("c1", SqlTypes.Int64);
+                    var text = table.Column("c2", SqlTypes.NullableText);
+                    var bytes = table.Column("c3", SqlTypes.NullableBinary);
+                    return Sql.Select(count, text, bytes).From(table).ToList(session);
+                }
                 static List<int> OtherOwner(OrmSession session)
                 {
                     var other = Sql.Values(Sql.Row(Sql.One()));
@@ -46,7 +57,7 @@ internal static class RetainedValuesCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 2 || sites[0].Plan is not { } plan || sites[1].Plan is not null)
+        if (sites.Length != 3 || sites[0].Plan is not { } plan || sites[1].Plan is not { } captured || sites[2].Plan is not null)
             throw new InvalidOperationException("Retained VALUES ownership: " + string.Join(", ", sites.Select(s => s.Diagnostic?.ToString() ?? "compiled")));
         var ordinaryRow = Sql.Row(Sql.Literal(2), Sql.Literal("x", SqlTypes.Text), Sql.Literal(3L));
         var table = Sql.Values(ordinaryRow, ordinaryRow);
@@ -56,6 +67,12 @@ internal static class RetainedValuesCases
                 throw new InvalidOperationException("A retained VALUES projection changed its ordered result on " + profile.Name);
         if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var reason) || replacement is null)
             throw new InvalidOperationException(reason);
-        _ = RewriteVerifier.Apply(compilation, [replacement]);
+        if (captured.StructuralInputQuery is not { } inputs || inputs.Slots.Length != 5 ||
+            !inputs.RetainedValueOrdinals.Order().SequenceEqual(Enumerable.Range(0, 5)) ||
+            captured.Variants.Single().Templates.Values.Any(t => t.Parameters.Length != 8))
+            throw new InvalidOperationException("Repeated VALUES rows must reuse the original five frozen scalars at eight SQL occurrences.");
+        if (!CompiledSiteEmitter.TryEmit(compilation, captured, out var frozen, out reason) || frozen is null)
+            throw new InvalidOperationException(reason);
+        _ = RewriteVerifier.Apply(compilation, [replacement, frozen]);
     }
 }
