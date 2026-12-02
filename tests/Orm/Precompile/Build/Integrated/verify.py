@@ -214,6 +214,7 @@ def verify(root):
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     repeat_emission.verify(root, app / "NuGet.Config", VERSION, env, run)
+    repeat_emission.verify_initialization(root, app / "NuGet.Config", VERSION, env, run)
     variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
     textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
     finite_queries.verify_budgets(root, app / "NuGet.Config", VERSION, env, run)
