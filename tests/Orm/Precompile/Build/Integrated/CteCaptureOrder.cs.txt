@@ -1,0 +1,14 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CteCaptureOrder
+{
+    internal static int Read(Func<int> outer, Func<int> inner, Func<OrmSession> session)
+    {
+        var seed = Table.Define(Sql.Name("cte_order"));
+        return Sql.Select(Sql.Value(outer())).From(seed)
+            .Where(seed.Column("n", SqlTypes.Int32).Eq(Sql.Literal(17)))
+            .With(Sql.Cte("cte_order", Sql.Select(Sql.Value(inner()).As("n"))))
+            .FirstOrDefault(session());
+    }
+}

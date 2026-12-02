@@ -9,6 +9,7 @@ def verify(root, config, version, env, run):
     app.mkdir()
     shutil.copyfile(config, app / "NuGet.Config")
     shutil.copyfile(Path(__file__).with_name("SeekWriterConsumer.cs.txt"), app / "SeekWriterConsumer.cs")
+    prepare_cte(app)
     project = app / "Seek.csproj"
     project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework>
 <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup>
@@ -18,13 +19,35 @@ using var connection = new SqliteConnection("Data Source=:memory:");
 connection.Open();
 foreach (int limit in new[] { 32766, 41 }) {
     var profile = SqliteProfile.Create(limit);
+    var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
+    var cteSession = Korda.Orm.Execution.OrmSession.Borrow(connection, profile, services);
+    CteCaptureConsumer.Verify(cteSession);
+    cteSession.DisposeAsync().GetAwaiter().GetResult();
     SeekWriterConsumer.Verify(connection, new SqliteServices(profile, SqliteServices.DefaultCodecs), codecs => new SqliteServices(profile, codecs));
 }''')
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
-    site, = (s for s in json.loads((generation / "manifest.json").read_bytes())["sites"] if s["classification"] == "Compiled")
+    manifest = json.loads((generation / "manifest.json").read_bytes())
+    require_cte(manifest)
+    site, = (s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] == "SeekWriterConsumer.cs")
     assert {"query.seek", "query.order", "atom.a02.value"} <= set(site["bindingIds"])
-    helper, = generation.glob("Site_*.g.cs")
+    helper, = (p for p in generation.glob("Site_*.g.cs") if site["siteId"] in p.name)
     generated = helper.read_text(encoding="utf-8-sig")
     assert generated.count("ParameterCapture.Capture(") == 2
+
+
+def prepare_cte(app):
+    queries = Path(__file__).with_name("CteCaptureOrder.cs.txt").read_text()
+    (app / "CteCaptureOrder.cs").write_text(queries)
+    (app / "OrdinaryCteCaptureOrder.cs").write_text(queries.replace("internal static class CteCaptureOrder",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare outer and CTE evaluation order.")] internal static class OrdinaryCteCaptureOrder'))
+    shutil.copyfile(Path(__file__).with_name("CteCaptureConsumer.cs.txt"), app / "CteCaptureConsumer.cs")
+
+
+def require_cte(manifest):
+    for source, classification in (("CteCaptureOrder.cs", "Compiled"), ("OrdinaryCteCaptureOrder.cs", "RuntimeExplicit")):
+        site, = (s for s in manifest["sites"] if s["source"]["logicalPath"] == source)
+        assert site["classification"] == classification, site
+        if classification == "Compiled":
+            assert site["templates"] and "execution.first-or-default" in site["bindingIds"], site
