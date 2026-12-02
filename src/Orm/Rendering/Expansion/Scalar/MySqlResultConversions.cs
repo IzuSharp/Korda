@@ -91,6 +91,8 @@ internal static class MySqlResultConversions
                 // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
                 case FunctionNode { Function: FunctionId.Extract or FunctionId.ExtractLarge } when typeId == "int64":
                 case ArithmeticNode { ResultType.Id.Value: "int64" } when typeId == "int64":
+                case CastNode { ValuesParameterType: false, ResultType.Id.Value: var targetId, Value: LiteralNode { Value: TypedLiteral.NullValue } }
+                    when targetId == typeId && typeId is "int16" or "int32" or "int64":
                 case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
                     Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":
                 case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
