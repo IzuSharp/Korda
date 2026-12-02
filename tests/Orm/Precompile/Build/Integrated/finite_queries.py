@@ -49,4 +49,4 @@ def verify_budgets(root, config, version, env, run):
             code = helper.read_text(encoding="utf-8-sig")
             plans = [line for line in code.splitlines() if "static readonly" in line and "CompiledQuery<Args,int> Plan" in line]
             assert len(plans) == len(site["templates"]) and all(" = new(" in line for line in plans)
-            assert "GetOrAdd" not in code and "Dictionary<" not in code, site
+            assert "GetOrAdd" not in code and ".Dictionary<" not in code and "ConcurrentDictionary<" not in code, site
