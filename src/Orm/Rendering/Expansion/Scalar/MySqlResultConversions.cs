@@ -71,6 +71,13 @@ internal static class MySqlResultConversions
                 // Direct result parameters and literals may use a wider signed protocol type.
                 case ParameterNode { Type.Id.Value: var parameterType }
                     when typeId == parameterType && typeId is "int16" or "int32" or "int64" or "uint64":
+                case ParameterNode input when typeId == "uuid" &&
+                    (input.Type == SqlTypes.Uuid.Descriptor || input.Type == SqlTypes.NullableUuid.Descriptor):
+                case ParameterNode floating when typeId == "float32" &&
+                    (floating.Type == SqlTypes.Float32.Descriptor || floating.Type == SqlTypes.NullableFloat32.Descriptor):
+                case ParameterNode instant when typeId == "timestamptz" &&
+                    (instant.Type == SqlTypes.TimestampTz.Descriptor || instant.Type == SqlTypes.NullableTimestampTz.Descriptor):
+                case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: "int64" } when typeId == "int64":
                 case FunctionNode { Function: FunctionId.BinToUuid } when typeId == "uuid":
                 case LiteralNode { Type.Id.Value: "uuid", Value: TypedLiteral.GuidValue } when typeId == "uuid" && family == DatabaseFamily.MySql:
                 case LiteralNode { Type.Id.Value: "interval-day-second", Value: TypedLiteral.IntervalValue or TypedLiteral.NullValue }

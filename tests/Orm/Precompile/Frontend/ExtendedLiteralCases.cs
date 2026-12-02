@@ -55,6 +55,8 @@ internal static class ExtendedLiteralCases
         Reject("Sql.Param(opaque, 19)", "ORMPC004");
         Add(Sql.Literal(Sql.Param<int>("score").GetParamName()!));
         Add(Sql.Literal<string?>(Sql.Param<int>().GetParamName()));
+        Add(Sql.Literal(Sql.Literal(3).GetParamName(), SqlTypes.NullableText));
+        Reject("Sql.Literal(Sql.Literal(3).GetParamName()!, SqlTypes.Text)", "ORMPC008");
         Add(Sql.Literal((int)Sql.Param(SqlTypes.Int32).GetParamMode()));
         Add(Sql.Literal((int)Sql.Param(Sql.Literal(5)).GetParamType()));
         Add(Sql.Literal((int)Sql.Param("score", Sql.Literal(5)).GetParamType()));
