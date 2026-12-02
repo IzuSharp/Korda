@@ -22,9 +22,12 @@ internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argum
     };
 }
 
+internal sealed record SamplingInputPair(IInvocationOperation Size, MethodBinding SizeMethod);
+
 internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocationOperation Call, MethodBinding Method,
     ImmutableArray<IArgumentOperation> Arguments, ImmutableArray<StructuralInputSlot> Slots, Query<object> Query, ImmutableArray<string> Recipes)
 {
+    internal SamplingInputPair? SamplingPair { get; init; }
     internal int RelationCount { get; init; }
     internal ImmutableArray<ILocalReferenceOperation> SurroundingTables { get; init; } = [];
     internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;

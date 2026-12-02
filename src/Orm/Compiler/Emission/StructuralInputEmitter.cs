@@ -21,6 +21,9 @@ internal static class StructuralInputEmitter
             !query.Span.Contains(original.Span) || input.Slots.Length != site.Captures.Length)
             throw RewriteVerifier.Invalid("The captured SQL operands do not belong to the proved query.");
 
+        if (input.SamplingPair is { } pair)
+            return SamplingPairEmitter.Build(input, pair, original, query, owner, row);
+
         var tokens = query.SyntaxTree.GetRoot().DescendantTokens().Where(t => t.IsKind(SyntaxKind.IdentifierToken))
             .Select(t => t.ValueText).ToHashSet(StringComparer.Ordinal);
         string state = "__kordaInput";

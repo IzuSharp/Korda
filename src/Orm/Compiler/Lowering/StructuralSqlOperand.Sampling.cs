@@ -6,6 +6,8 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
+    internal IInvocationOperation? CapturedSampleSize { get; init; }
+
     private bool TryReadSample(IOperation input, out object? result)
     {
         result = null;
@@ -21,14 +23,16 @@ internal sealed partial class StructuralSqlOperand
         }
         else
         {
-            if (!ReferenceEquals(CapturedCall, call)) throw UnknownSample(call);
+            bool sizeStage = ReferenceEquals(CapturedSampleSize, call);
+            if (!sizeStage && !ReferenceEquals(CapturedCall, call)) throw UnknownSample(call);
+            int ordinal = !sizeStage && CapturedSampleSize is not null ? 1 : 0;
             var size = call.Arguments.Single(a => binding.ParameterRoles[a.Parameter!.Ordinal].Role == ArgumentRole.RuntimeValue);
             IField field = size.Parameter!.Type.SpecialType switch
             {
-                SpecialType.System_Int32 => ParameterField(SqlTypes.Int32, 0),
-                SpecialType.System_Int64 => ParameterField(SqlTypes.Int64, 0),
-                SpecialType.System_Double => ParameterField(SqlTypes.Float64, 0),
-                SpecialType.System_Decimal => ParameterField(SqlTypes.Decimal, 0),
+                SpecialType.System_Int32 => ParameterField(SqlTypes.Int32, ordinal),
+                SpecialType.System_Int64 => ParameterField(SqlTypes.Int64, ordinal),
+                SpecialType.System_Double => ParameterField(SqlTypes.Float64, ordinal),
+                SpecialType.System_Decimal => ParameterField(SqlTypes.Decimal, ordinal),
                 _ => throw UnknownSample(size)
             };
             var source = call.Instance ?? call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
@@ -41,7 +45,8 @@ internal sealed partial class StructuralSqlOperand
                 nameof(TableSampling.TableSampleSystem) => table.TableSampleSystem(field),
                 _ => throw UnknownSample(call)
             };
-            CapturedSlots = [new(0, size, field.TypeDescriptor, StructuralInputType.Numeric)];
+            var slot = new StructuralInputSlot(ordinal, size, field.TypeDescriptor, StructuralInputType.Numeric);
+            CapturedSlots = ordinal == 0 ? [slot] : CapturedSlots.Add(slot);
         }
         recipes.Add(binding.ReplayRecipeId);
         IncludesStructuralQuery = true;

@@ -44,6 +44,17 @@ internal static class TableSamplingCases
                 var t = Table.Define(Sql.Name("samples"));
                 return Sql.Select(t.TableSample(Sql.Literal(83)).GetSize().AsField(SqlTypes.Int32)).Single(session);
             }
+            int Both(long size, int seed, OrmSession session) {
+                var t = Table.Define(Sql.Name("samples"));
+                return Sql.Select(t.Column("n", SqlTypes.Int32)).From(t.TableSampleSystem(size).Repeatable(seed)).Single(session);
+            }
+            int NamedBoth(decimal size, int seed, OrmSession session) =>
+                Sql.Select(Sql.One()).From(TableSampling.TableSampleBernoulli(size: size, table: Table.Define(Sql.Name("samples")))
+                    .Repeatable(seed)).Single(session);
+            int Extract(double size, int seed, OrmSession session) {
+                var t = Table.Define(Sql.Name("samples"));
+                return Sql.Select(t.TableSample(size).Repeatable(seed).GetSeed()!.AsField(SqlTypes.Int32)).Single(session);
+            }
             int Unknown(TableLike t, long value, OrmSession session) => Sql.Select(Sql.One()).From(t.TableSample(value)).Single(session);
             }
             """);
@@ -57,14 +68,14 @@ internal static class TableSamplingCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, [profile], catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 15) throw new InvalidDataException("Unexpected sampling site count " + sites.Length);
+            if (sites.Length != 18) throw new InvalidDataException("Unexpected sampling site count " + sites.Length);
             var table = Table.Define(Sql.Name("samples"));
             var field = table.Column("n", SqlTypes.Int32);
             var edits = new List<SiteReplacement>();
             for (int i = 0; i < sites.Length; i++)
             {
                 var site = sites[i];
-                if (i == 14)
+                if (i == 17)
                 {
                     if (site.Plan is not null || site.Diagnostic?.Code != "ORMPC004") throw new InvalidDataException("Opaque sample table accepted.");
                     continue;
@@ -76,6 +87,9 @@ internal static class TableSamplingCases
                     < 9 => Sql.Select(field).From(table.TableSampleSystem(Size())),
                     9 => Sql.Select(field).From(table.TableSample(Sql.Literal(100)).Repeatable(7)),
                     10 => Sql.Select(Sql.One()).From(TableSampling.TableSampleBernoulli(size: 25L, table: table)),
+                    14 => Sql.Select(field).From(table.TableSampleSystem(25L).Repeatable(7)),
+                    15 => Sql.Select(Sql.One()).From(TableSampling.TableSampleBernoulli(size: 100m, table: table).Repeatable(17)),
+                    16 => Sql.Select(table.TableSample(25d).Repeatable(19).GetSeed()!.AsField(SqlTypes.Int32)),
                     12 => Sql.Select(table.TableSample(Sql.Literal(45)).Repeatable(95).GetSeed()!.AsField(SqlTypes.Int32)),
                     _ => Sql.Select(table.TableSample(Sql.Literal(83)).GetSize().AsField(SqlTypes.Int32))
                 };
@@ -86,7 +100,7 @@ internal static class TableSamplingCases
                     var plan = site.Plan ?? throw new InvalidDataException($"Sample {i} on {profile.Name}: {site.Diagnostic}");
                     var template = plan.Variants.Single().Templates.Single().Value;
                     if (sql != template.Sql || !parameters.Select(p => p.Type).SequenceEqual(template.Parameters.Select(p => p.Type)) ||
-                        plan.Captures.Length != (i == 13 ? 0 : 1)) throw new InvalidDataException($"Lost sample input {i} on {profile.Name}.");
+                        plan.Captures.Length != (i == 13 ? 0 : i >= 14 ? 2 : 1)) throw new InvalidDataException($"Lost sample input {i} on {profile.Name}.");
                     if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var diagnostic)) throw new InvalidDataException(diagnostic);
                     edits.Add(edit);
                 }
