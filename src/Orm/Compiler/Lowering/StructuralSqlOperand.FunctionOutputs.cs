@@ -67,6 +67,11 @@ internal sealed partial class StructuralSqlOperand
         return true;
     }
 
+    private sealed record JsonRowSource(string Method, Field<string>? Path) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> document) => Method == nameof(Sql.JsonEach) ? Sql.JsonEach(document, Path) : Sql.JsonTree(document, Path);
+    }
+
     private sealed record FunctionColumn(TableFunction Table, string Name) : StructuralDocumentConstructor.ITypeOperation
     {
         public object Run<T>(SqlType<T> type) => Table.Column(Name, type);

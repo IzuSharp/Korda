@@ -31,6 +31,15 @@ internal static class TableFunctionOutputCases
                         "(SELECT {0} AS generate_series)", new SqlTemplatePart[] { SqlTemplatePart.From(Sql.One()) }),
                         "r", t.Shape).First(s);
                 }
+                string Each(OrmSession s) {
+                    var t = Sql.JsonEach(Sql.JsonArray(Sql.One(), Sql.Two()));
+                    return Sql.Select(t.Column("type", SqlTypes.Text)).From(t).First(s);
+                }
+                string Tree(OrmSession s) {
+                    var t = Sql.JsonTree(Sql.Literal("[[3,4]]"), Sql.Literal("$[0]"));
+                    return Sql.Select(t.Column("fullkey", SqlTypes.Text)).From(t).First(s);
+                }
+                int InvalidDocument(OrmSession s) => Sql.Select(Sql.One()).From(Sql.JsonEach(Sql.One())).First(s);
                 int InvalidName(OrmSession s) {
                     var t = Sql.GenerateSeries(Sql.One(), Sql.Two());
                     return Sql.Select(t.Column("lost", SqlTypes.Int32)).From(t).First(s);
@@ -58,15 +67,17 @@ internal static class TableFunctionOutputCases
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, [profile], catalog.Bindings, catalog.Matches, default);
-            if (sites.Length != 7) throw new InvalidDataException("Unexpected function-output sites: " + sites.Length);
+            if (sites.Length != 10) throw new InvalidDataException("Unexpected function-output sites: " + sites.Length);
             var series = Sql.GenerateSeries(Sql.Literal(-4), Sql.Literal(4), Sql.Literal(2));
             var named = Sql.GenerateSeries(Sql.One(), Sql.Two()).WithOrdinality().As("series", "n", "pos");
+            var each = Sql.JsonEach(Sql.JsonArray(Sql.One(), Sql.Two()));
+            var treeRows = Sql.JsonTree(Sql.Literal("[[3,4]]"), Sql.Literal("$[0]"));
             var edits = new List<SiteReplacement>();
             for (int i = 0; i < sites.Length; i++)
             {
-                if (i >= 3)
+                if (i >= 5)
                 {
-                    var expected = i < 5 ? "ORMPC008" : "ORMPC004";
+                    var expected = i < 8 ? "ORMPC008" : "ORMPC004";
                     if (sites[i].Plan is not null || sites[i].Diagnostic?.Code != expected)
                         throw new InvalidDataException($"Invalid function output {i} on {profile.Name}: {sites[i].Diagnostic}");
                     continue;
@@ -78,6 +89,8 @@ internal static class TableFunctionOutputCases
                     {
                         0 => SqlRenderer.Render(Sql.Select(series.Column("generate_series", SqlTypes.Int32)).From(series), profile.Profile).Sql,
                         1 => SqlRenderer.Render(Sql.Select(named.Column("pos", SqlTypes.Int64)).From(named), profile.Profile).Sql,
+                        3 => SqlRenderer.Render(Sql.Select(each.Column("type", SqlTypes.Text)).From(each), profile.Profile).Sql,
+                        4 => SqlRenderer.Render(Sql.Select(treeRows.Column("fullkey", SqlTypes.Text)).From(treeRows), profile.Profile).Sql,
                         _ => SqlRenderer.Render(SelectRelations.From(Sql.Select(Sql.One()), Sql.Fragment(SqliteProfile.Create(),
                             "(SELECT {0} AS generate_series)", new SqlTemplatePart[] { SqlTemplatePart.From(Sql.One()) }), "r", series.Shape), profile.Profile).Sql
                     };

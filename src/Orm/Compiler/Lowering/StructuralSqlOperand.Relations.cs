@@ -107,6 +107,8 @@ internal sealed partial class StructuralSqlOperand
                 nameof(TableFunctionOperands) or nameof(TableModifierOperands) => StructuralTableOperations.FunctionOperand(method.Name, args),
                 nameof(TableAliases) => StructuralTableOperations.TableAliasesCall(method.Name, args),
                 nameof(TableSampling) => StructuralTableOperations.TableSamplingCall(method.Name, args),
+                nameof(Sql) when method.Name is nameof(Sql.JsonEach) or nameof(Sql.JsonTree) && args is [IField document, null or Field<string>] =>
+                    StructuralFieldDispatch.Visit(document, new JsonRowSource(method.Name, (Field<string>?)args[1]), call),
                 nameof(Sql) => StructuralTableOperations.SqlCall(method.Name, args),
                 nameof(SampleTable) when receiver is SampleTable sample => StructuralTableOperations.SampleTableCall(sample, method.Name, args),
                 _ => throw new Unproved(call, "ORMPC004", "The table source requires a known receiver.")
