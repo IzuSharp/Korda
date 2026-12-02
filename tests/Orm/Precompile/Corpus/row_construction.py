@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 from fixed_row_comparisons import FAMILY
@@ -55,6 +56,8 @@ def declarations():
                 raise ValueError("Incomplete stored row components for " + row["Id"])
         else:
             continue
+        if row["Disposition"] != "accepted":
+            raise ValueError("Missing admitted declaration " + row["Id"])
         yield row, degree
 
 
@@ -145,7 +148,18 @@ def write(path):
     if len(inventory) != 142:
         raise ValueError(f"Expected 142 declaration records but found {len(inventory)}")
     path.mkdir(parents=True, exist_ok=True)
+    root = FAMILY.parents[5]
+    sys.path.insert(0, str(root))
+    from eng.orm.catalog.verify import BINDINGS, binding_key, source_catalog
+
+    registered = {binding_key(row): row["DocumentationId"] for row in json.loads(BINDINGS.read_bytes())["Bindings"]}
     for degree in range(23):
+        endpoints = set()
+        for row, owner_degree in inventory:
+            for target in row["CSharpMethods"]:
+                if owner_degree == degree or (owner_degree is None and target["GenericArity"] == degree):
+                    endpoints.add(registered[source_catalog.public_method_key(target)])
+        (path / f"RowConstruction{degree:02}.ids").write_text("\n".join(sorted(endpoints))+"\n")
         cases = source(degree)
         code = ["using Korda.Orm;", "using Korda.Orm.Execution;"]
         for side in ("Compiled", "Original"):

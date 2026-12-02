@@ -5063,7 +5063,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_construction.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowConstructionCases.cs#Verify"
       ]
     },
     {
@@ -5096,7 +5098,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_construction.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowConstructionCases.cs#Verify"
       ]
     },
     {
@@ -14346,7 +14350,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_construction.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowConstructionCases.cs#Verify"
       ]
     },
     {
@@ -68039,7 +68045,9 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Nested/verify.py",
         "tests/Orm/Precompile/Corpus/fixed_row_fields.py#cases",
-        "tests/Orm/Precompile/Coverage/FixedRowFieldCases.cs#Verify"
+        "tests/Orm/Precompile/Coverage/FixedRowFieldCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/row_construction.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowConstructionCases.cs#Verify"
       ]
     },
     {
@@ -72070,7 +72078,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_construction.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowConstructionCases.cs#Verify"
       ]
     },
     {
@@ -78888,7 +78898,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_construction.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowConstructionCases.cs#Verify"
       ]
     },
     {
@@ -127441,7 +127453,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127487,7 +127499,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127506,7 +127518,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127795,7 +127807,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -127814,7 +127826,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128130,7 +128142,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128149,7 +128161,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128492,7 +128504,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128511,7 +128523,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128881,7 +128893,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -128900,7 +128912,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129297,7 +129309,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129316,7 +129328,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129740,7 +129752,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -129759,7 +129771,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130210,7 +130222,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130229,7 +130241,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130707,7 +130719,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -130726,7 +130738,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131231,7 +131243,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131250,7 +131262,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131782,7 +131794,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131801,7 +131813,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131874,7 +131886,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -131893,7 +131905,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132452,7 +132464,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -132471,7 +132483,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133057,7 +133069,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133076,7 +133088,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133689,7 +133701,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133708,7 +133720,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133808,7 +133820,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133827,7 +133839,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133954,7 +133966,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -133973,7 +133985,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134127,7 +134139,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134146,7 +134158,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134327,7 +134339,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134346,7 +134358,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134554,7 +134566,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134573,7 +134585,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134808,7 +134820,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -134827,7 +134839,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -135089,7 +135101,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -135108,7 +135120,7 @@
           "ReturnType": "!0"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered typed SQL field or row extracted from record shape."
     },
     {
@@ -135866,7 +135878,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row.isNotNull.151ebd2e6ce7c634925a5f77",
@@ -136244,7 +136256,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row.isNull.1f248cfcc45768ffcb9b4629",
@@ -136622,7 +136634,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row.size.a87976c25e540f7c3bd7a6cf",
@@ -137000,7 +137012,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Row1.between.25ece244984c2dbe431c1742",
@@ -303212,7 +303224,7 @@
           "ReturnType": "Korda.Orm.RowExpression`15<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -303337,7 +303349,7 @@
           "ReturnType": "Korda.Orm.RowExpression`14<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -303371,7 +303383,7 @@
           "ReturnType": "Korda.Orm.RowExpressionN[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -303475,7 +303487,7 @@
           "ReturnType": "Korda.Orm.RowExpression`11<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -303537,7 +303549,7 @@
           "ReturnType": "Korda.Orm.RowExpression`5<!!1,!!2,!!3,!!4,!!5>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -303683,7 +303695,7 @@
           "ReturnType": "Korda.Orm.RowExpression`17<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -303850,7 +303862,7 @@
           "ReturnType": "Korda.Orm.RowExpression`20<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -303891,7 +303903,7 @@
           "ReturnType": "Korda.Orm.RowExpression`2<!!1,!!2>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -303925,7 +303937,7 @@
           "ReturnType": "Korda.Orm.RowExpression`1<!!1>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -304106,7 +304118,7 @@
           "ReturnType": "Korda.Orm.RowExpression`22<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21,!!22>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -304259,7 +304271,7 @@
           "ReturnType": "Korda.Orm.RowExpression`18<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -304377,7 +304389,7 @@
           "ReturnType": "Korda.Orm.RowExpression`13<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -304488,7 +304500,7 @@
           "ReturnType": "Korda.Orm.RowExpression`12<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -304543,7 +304555,7 @@
           "ReturnType": "Korda.Orm.RowExpression`4<!!1,!!2,!!3,!!4>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -304717,7 +304729,7 @@
           "ReturnType": "Korda.Orm.RowExpression`21<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -304856,7 +304868,7 @@
           "ReturnType": "Korda.Orm.RowExpression`16<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -304939,7 +304951,7 @@
           "ReturnType": "Korda.Orm.RowExpression`8<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305029,7 +305041,7 @@
           "ReturnType": "Korda.Orm.RowExpression`9<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305189,7 +305201,7 @@
           "ReturnType": "Korda.Orm.RowExpression`19<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305286,7 +305298,7 @@
           "ReturnType": "Korda.Orm.RowExpression`10<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305362,7 +305374,7 @@
           "ReturnType": "Korda.Orm.RowExpression`7<!!1,!!2,!!3,!!4,!!5,!!6,!!7>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305410,7 +305422,7 @@
           "ReturnType": "Korda.Orm.RowExpression`3<!!1,!!2,!!3>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305479,7 +305491,7 @@
           "ReturnType": "Korda.Orm.RowExpression`6<!!1,!!2,!!3,!!4,!!5,!!6>[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305513,7 +305525,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`1<!!1>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305680,7 +305692,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`20<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305756,7 +305768,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`7<!!1,!!2,!!3,!!4,!!5,!!6,!!7>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305825,7 +305837,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`6<!!1,!!2,!!3,!!4,!!5,!!6>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -305985,7 +305997,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`19<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -306096,7 +306108,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`12<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -306277,7 +306289,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`22<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21,!!22>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -306416,7 +306428,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`16<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -306534,7 +306546,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`13<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -306708,7 +306720,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`21<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -306840,7 +306852,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`15<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -306902,7 +306914,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`5<!!1,!!2,!!3,!!4,!!5>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307048,7 +307060,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`17<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307103,7 +307115,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`4<!!1,!!2,!!3,!!4>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307151,7 +307163,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`3<!!1,!!2,!!3>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307241,7 +307253,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`9<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307324,7 +307336,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`8<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307358,7 +307370,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpressionN>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307455,7 +307467,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`10<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307580,7 +307592,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`14<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307684,7 +307696,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`11<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307837,7 +307849,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`18<!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -307878,7 +307890,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RowExpression`2<!!1,!!2>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Row-producing collector needs an explicit ordered typed C# construction recipe; arbitrary client code is outside strict admission."
     },
     {
@@ -312881,7 +312893,7 @@
           "ReturnType": "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.0bc93677f433e87d9c56bfa6",
@@ -313026,7 +313038,7 @@
           "ReturnType": "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.1b55ebeaa099a4908058744c",
@@ -313185,7 +313197,7 @@
           "ReturnType": "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.20247ded420fcc59e2e746c4",
@@ -313246,7 +313258,7 @@
           "ReturnType": "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.22187992ba864829da8b45c8",
@@ -313328,7 +313340,7 @@
           "ReturnType": "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.22b295e6bd476192001baa33",
@@ -313403,7 +313415,7 @@
           "ReturnType": "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.2cdc1109ef14950e15bbc5b4",
@@ -313499,7 +313511,7 @@
           "ReturnType": "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.353726b9c8a2dcf3b19e3e43",
@@ -313546,7 +313558,7 @@
           "ReturnType": "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.3e177b642e5b9ed2db6f7795",
@@ -313649,7 +313661,7 @@
           "ReturnType": "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.3e2e2889a5107adb84922b87",
@@ -313773,7 +313785,7 @@
           "ReturnType": "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.462cbd36ba95b7a492e47600",
@@ -313862,7 +313874,7 @@
           "ReturnType": "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.490ed3aba49db5c00fc90ca0",
@@ -313993,7 +314005,7 @@
           "ReturnType": "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.4bc99a2f64bea96a5df0239d",
@@ -314033,7 +314045,7 @@
           "ReturnType": "Korda.Orm.RowExpression`3<!!0,!!1,!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.4df4979cdb96032ed1c7212d",
@@ -314199,7 +314211,7 @@
           "ReturnType": "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.4ee85ecd8cff840215e1d35e",
@@ -314309,7 +314321,7 @@
           "ReturnType": "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.5074f6ee2cb65ab8a33558c1",
@@ -314482,7 +314494,7 @@
           "ReturnType": "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.65296f333b6c3bb953e49cdb",
@@ -314508,7 +314520,7 @@
           "ReturnType": "Korda.Orm.RowExpressionN"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.660b3dfc46398f58be1ee6e1",
@@ -314653,7 +314665,7 @@
           "ReturnType": "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.686525beadb207cdb4ce1e9b",
@@ -314721,7 +314733,7 @@
           "ReturnType": "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.68f8873dd545c19f13d6dd6f",
@@ -314747,7 +314759,7 @@
           "ReturnType": "Korda.Orm.RowExpressionN"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.6c8a08a67d80c5ed35b4bc80",
@@ -314787,7 +314799,7 @@
           "ReturnType": "Korda.Orm.RowExpression`3<!!0,!!1,!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.7121dc4bd4faca6d2dd8a6ba",
@@ -314820,7 +314832,7 @@
           "ReturnType": "Korda.Orm.RowExpression`2<!!0,!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.713b267225896bda559f5433",
@@ -314958,7 +314970,7 @@
           "ReturnType": "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.76e4eb41cb74f9df9ce330f5",
@@ -315026,7 +315038,7 @@
           "ReturnType": "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.78f2e0495758805c3a101a12",
@@ -315185,7 +315197,7 @@
           "ReturnType": "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.7c4e7434553dd5114c41a2af",
@@ -315337,7 +315349,7 @@
           "ReturnType": "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.82afa26431f3357fe48296dc",
@@ -315468,7 +315480,7 @@
           "ReturnType": "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.880e3287afc0d2d92c64dada",
@@ -315585,7 +315597,7 @@
           "ReturnType": "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.96e77b6c308a72262a946a3b",
@@ -315639,7 +315651,7 @@
           "ReturnType": "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.9a6b7dade14874a375a3e049",
@@ -315721,7 +315733,7 @@
           "ReturnType": "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.9e5059e1085e8d81b07f2b43",
@@ -315747,7 +315759,7 @@
           "ReturnType": "Korda.Orm.RowExpression`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.a34e3e32575a2f99c868b842",
@@ -315773,7 +315785,7 @@
           "ReturnType": "Korda.Orm.RowExpressionN"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.a4d56bcec7d7bd280c6c558a",
@@ -315883,7 +315895,7 @@
           "ReturnType": "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.a6c519bed52ee404b9bcb67f",
@@ -316021,7 +316033,7 @@
           "ReturnType": "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.aa7784e5b666205fa6a63839",
@@ -316096,7 +316108,7 @@
           "ReturnType": "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.b641a67cbdcda8d5afc14dd8",
@@ -316269,7 +316281,7 @@
           "ReturnType": "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.b98acef9bbd140ee9a7299ce",
@@ -316393,7 +316405,7 @@
           "ReturnType": "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.bab0be822613c30eb6507d45",
@@ -316496,7 +316508,7 @@
           "ReturnType": "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.d62146f148d48bc006721cc6",
@@ -316662,7 +316674,7 @@
           "ReturnType": "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.d6c69ab401ad447dc4cd2eb9",
@@ -316751,7 +316763,7 @@
           "ReturnType": "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.d73f6baafeaaa214cee8b340",
@@ -316903,7 +316915,7 @@
           "ReturnType": "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.d7eb85bdd9c0f6cfb3390b42",
@@ -316999,7 +317011,7 @@
           "ReturnType": "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.dc45de5f048b44af1c780570",
@@ -317032,7 +317044,7 @@
           "ReturnType": "Korda.Orm.RowExpression`2<!!0,!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.e242e9b103701ba7e5a4c6dc",
@@ -317086,7 +317098,7 @@
           "ReturnType": "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.f823958e5de6c492e8298672",
@@ -317133,7 +317145,7 @@
           "ReturnType": "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.f865d84a687497890103c1ab",
@@ -317194,7 +317206,7 @@
           "ReturnType": "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.row.f96f3807e6c17f8396ed665c",
@@ -317220,7 +317232,7 @@
           "ReturnType": "Korda.Orm.RowExpression`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.Multiset.$table.eab70c04ac8fe5fc8e7e108a",
