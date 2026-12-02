@@ -300,7 +300,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             int captured = FinishGroup(call, binding, operation, inputs, nextGroup++, parentGroup, scalarType: declaration.ValueType.Descriptor).Single().CaptureOrdinal;
             return new ScalarExpressionPlan(binding, call, null, captured, [], []) { Declaration = declaration, ConstantBindings = factory };
         }
-        if (id is "atom.a02.value" or "atom.a02.literal" && call.TargetMethod.Parameters.Length == 1 && ScalarValueType.DocumentAtom(carrier) is { } documentType)
+        if (id is "atom.a02.value" or "atom.a02.literal" && (call.TargetMethod.Parameters.Length == 1 || binding.ResultRuleId == "atom.field-witness") && ScalarValueType.DocumentAtom(carrier) is { } documentType)
             return Leaf(call, binding, parentGroup, documentType);
         if (id is "atom.a02.value" or "atom.a02.literal" && ScalarValueType.Find(carrier) is { } captureType)
             return Leaf(call, binding, parentGroup, captureType);
@@ -777,12 +777,26 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
     private ScalarExpressionPlan? Leaf(IInvocationOperation call, MethodBinding binding, int? parentGroup, ScalarValueType type)
     {
+        AtomTypeWitness? witness = null;
+        if (binding.ResultRuleId == "atom.field-witness")
+        {
+            var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 1);
+            witness = NameInspectionLiteral.ReadAtomWitness(argument.Value, type, matcher);
+            if (witness is null) return Reject(argument.Value, "ORMPC004", "The field witness needs a closed SQL descriptor.");
+        }
+        var leaf = ScalarLeaf(call, binding, parentGroup, type, witness?.Descriptor);
+        return leaf is null || witness is null ? leaf : leaf with { AtomWitness = witness };
+    }
+
+    private ScalarExpressionPlan? ScalarLeaf(IInvocationOperation call, MethodBinding binding, int? parentGroup, ScalarValueType type,
+        SqlTypeDescriptor? witness)
+    {
         var arguments = call.Arguments;
         var value = arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0);
         bool character = binding.ResultRuleId == "literal.char-text" && value?.Parameter?.Type.SpecialType == SpecialType.System_Char && type.Descriptor == SqlTypes.Text.Descriptor;
         if (arguments.Length is not (1 or 2) || value?.Parameter is null || !character && (ScalarValueType.Find(value.Parameter.Type) ?? ScalarValueType.DocumentAtom(value.Parameter.Type)) != type ||
             arguments.Any(a => a.Parameter?.RefKind != RefKind.None) ||
-            arguments.Length == 2 && !KnownDescriptor(model, arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member))
+            arguments.Length == 2 && witness is null && !KnownDescriptor(model, arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member))
             return Reject(call, "ORMPC012", "The built-in scalar descriptor and capture policy must be proved.");
 
         var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
@@ -826,19 +840,19 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             }
             if (!constant.HasValue)
                 return Reject(value.Value, "ORMPC004", "A structural SQL literal requires a C# constant.");
-            if (constant.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
+            if (constant.Value is null && (witness ?? type.Descriptor).Nullability != SqlNullability.Nullable &&
                 !ScalarValueType.UsesInferredReference(binding, call.TargetMethod))
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
             var literal = character && constant.Value is char ch ? ch.ToString() : constant.Value;
             if (literal is not null)
             {
-                try { ParameterCapture.ValidateValue(type.Descriptor, literal); }
+                try { ParameterCapture.ValidateValue(witness ?? type.Descriptor, literal); }
                 catch (KordaOrmException invalid) { return Reject(value.Value, "ORMPC008", invalid.Message); }
             }
             return new(binding, call, literal, null, [], []);
         }
         int captured = FinishGroup(call, binding, operation, inputs, id, parentGroup,
-            scalarType: DocumentScalar.IsDocument(type) || type == ScalarValueType.NullableXml ? type.Descriptor : null).Single().CaptureOrdinal;
+            scalarType: witness ?? (DocumentScalar.IsDocument(type) || type == ScalarValueType.NullableXml ? type.Descriptor : null)).Single().CaptureOrdinal;
         return new(binding, call, null, captured, degree is null ? [] : [degree], []);
     }
 
