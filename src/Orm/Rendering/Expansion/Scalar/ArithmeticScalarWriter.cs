@@ -12,6 +12,16 @@ internal static class ArithmeticScalarWriter
             bool exactDecimal = node.Operation == ArithmeticKind.Abs && node.ResultType.Id == SqlTypes.Decimal.Descriptor.Id;
             if (exactDecimal && writer.Profile.Family == DatabaseFamily.Sqlite)
                 throw ExpansionSelect.Unsupported(writer.Profile, "sqlite.arithmetic.decimal-abs.no-exact-numeric");
+            if (node.Operation == ArithmeticKind.Negate && node.ResultType.Id == SqlTypes.Int64.Descriptor.Id &&
+                writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                // Unary minus can expose DECIMAL on the text protocol. Signed subtraction keeps BIGINT
+                // on both transports and still raises the database overflow for Int64.MinValue.
+                writer.Write("(CAST(0 AS SIGNED) - CAST(");
+                writer.Visit(node.Left, 0);
+                writer.Write(" AS SIGNED))");
+                return;
+            }
             writer.Write(node.Operation == ArithmeticKind.Abs ? "ABS(" : "(-");
             WriteOperand(node.Left, writer);
             writer.Write(")");
