@@ -536116,6 +536116,3207 @@
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
       "AvailabilityId": "relation.generate-series"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarOperatorModels.GetScalarOperator``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarOperatorModels",
+      "MethodName": "GetScalarOperator",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple,Korda.Orm.Field`1<!!0>>",
+      "OperationId": "scalar.operator-view",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "AvailabilityId": "scalar.operator-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarOperatorModels.GetScalarOperator``2(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1})",
+      "DeclaringType": "Korda.Orm.ScalarOperatorModels",
+      "MethodName": "GetScalarOperator",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`1<Korda.Orm.Field`1<!!1>>,Korda.Orm.Field`1<!!0>>",
+      "OperationId": "scalar.operator-view",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "AvailabilityId": "scalar.operator-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarOperatorModels.GetScalarOperator``3(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1},Korda.Orm.SqlType{``2})",
+      "DeclaringType": "Korda.Orm.ScalarOperatorModels",
+      "MethodName": "GetScalarOperator",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!1>",
+        "Korda.Orm.SqlType`1<!!2>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<Korda.Orm.Field`1<!!1>,Korda.Orm.Field`1<!!2>>,Korda.Orm.Field`1<!!0>>",
+      "OperationId": "scalar.operator-view",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "AvailabilityId": "scalar.operator-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarOperatorModels.GetScalarOperator``4(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1},Korda.Orm.SqlType{``2},Korda.Orm.SqlType{``3})",
+      "DeclaringType": "Korda.Orm.ScalarOperatorModels",
+      "MethodName": "GetScalarOperator",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!1>",
+        "Korda.Orm.SqlType`1<!!2>",
+        "Korda.Orm.SqlType`1<!!3>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<Korda.Orm.Field`1<!!1>,Korda.Orm.Field`1<!!2>,Korda.Orm.Field`1<!!3>>,Korda.Orm.Field`1<!!0>>",
+      "OperationId": "scalar.operator-view",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "AvailabilityId": "scalar.operator-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarOperatorModels.GetScalarOperator``5(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1},Korda.Orm.SqlType{``2},Korda.Orm.SqlType{``3},Korda.Orm.SqlType{``4})",
+      "DeclaringType": "Korda.Orm.ScalarOperatorModels",
+      "MethodName": "GetScalarOperator",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!1>",
+        "Korda.Orm.SqlType`1<!!2>",
+        "Korda.Orm.SqlType`1<!!3>",
+        "Korda.Orm.SqlType`1<!!4>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<Korda.Orm.Field`1<!!1>,Korda.Orm.Field`1<!!2>,Korda.Orm.Field`1<!!3>,Korda.Orm.Field`1<!!4>>,Korda.Orm.Field`1<!!0>>",
+      "OperationId": "scalar.operator-view",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarOperatorModels.GetScalarOperator",
+      "AvailabilityId": "scalar.operator-view"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorModel`2.GetArguments",
+      "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+      "MethodName": "GetArguments",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<System.Object>",
+      "OperationId": "model.operator-arguments",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorModel.GetArguments",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorModel.GetArguments",
+      "AvailabilityId": "model.operator-arguments"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorModel`2.GetConstructor",
+      "DeclaringType": "Korda.Orm.SqlOperatorModel`2",
+      "MethodName": "GetConstructor",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Func`2<!0,!1>",
+      "OperationId": "model.operator-constructor",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorModel.GetConstructor",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorModel.GetConstructor",
+      "AvailabilityId": "model.operator-constructor"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg1``2(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0},``1})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg1",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`1<!!0>,!!1>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg1``3(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1},``2})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg1",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg1``4(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2},``3})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg1",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg1``5(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3},``4})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg1",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg1``6(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4},``5})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg1",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg1``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg1",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg1``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg1",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg1",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg2``3(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1},``2})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg2",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!1",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg2``4(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2},``3})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg2",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!1",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg2``5(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3},``4})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg2",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!1",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg2``6(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4},``5})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg2",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!1",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg2``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg2",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!1",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg2``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg2",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!1",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg2",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg3``4(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2},``3})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg3",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!2",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg3",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg3",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg3``5(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3},``4})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg3",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!2",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg3",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg3",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg3``6(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4},``5})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg3",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!2",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg3",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg3",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg3``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg3",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!2",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg3",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg3",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg3``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg3",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!2",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg3",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg3",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg4``5(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3},``4})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg4",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!3",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg4",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg4",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg4``6(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4},``5})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg4",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!3",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg4",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg4",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg4``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg4",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!3",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg4",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg4",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg4``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg4",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!3",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg4",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg4",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg5``6(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4},``5})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg5",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!4",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg5",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg5",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg5``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg5",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!4",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg5",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg5",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg5``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg5",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!4",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg5",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg5",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg6``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg6",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!5",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg6",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg6",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg6``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg6",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!5",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg6",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg6",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg7``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg7",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!6",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg7",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg7",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.GetArg8``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8})",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "GetArg8",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!7",
+      "OperationId": "model.operator-get",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg8",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.GetArg8",
+      "AvailabilityId": "model.operator-get"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg1``2(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0},``1},``0)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg1",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`1<!!0>,!!1>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!1",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg1``3(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1},``2},``0)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg1",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!2",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg1``4(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2},``3},``0)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg1",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!3",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg1``5(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3},``4},``0)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg1",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!4",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg1``6(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4},``5},``0)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg1",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!5",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg1``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6},``0)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg1",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!6",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg1``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8},``0)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg1",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!8",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg1",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg2``3(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1},``2},``1)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg2",
+      "GenericArity": 3,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`2<!!0,!!1>,!!2>",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!2",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg2``4(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2},``3},``1)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg2",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!3",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg2``5(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3},``4},``1)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg2",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!4",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg2``6(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4},``5},``1)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg2",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!5",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg2``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6},``1)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg2",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!6",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg2``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8},``1)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg2",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+        "!!1"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!8",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg2",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg3``4(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2},``3},``2)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg3",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`3<!!0,!!1,!!2>,!!3>",
+        "!!2"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!3",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg3",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg3",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg3``5(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3},``4},``2)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg3",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+        "!!2"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!4",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg3",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg3",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg3``6(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4},``5},``2)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg3",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+        "!!2"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!5",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg3",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg3",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg3``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6},``2)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg3",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+        "!!2"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!6",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg3",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg3",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg3``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8},``2)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg3",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+        "!!2"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!8",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg3",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg3",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg4``5(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3},``4},``3)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg4",
+      "GenericArity": 5,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`4<!!0,!!1,!!2,!!3>,!!4>",
+        "!!3"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!4",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg4",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg4",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg4``6(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4},``5},``3)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg4",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+        "!!3"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!5",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg4",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg4",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg4``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6},``3)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg4",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+        "!!3"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!6",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg4",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg4",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg4``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8},``3)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg4",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+        "!!3"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!8",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg4",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg4",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg5``6(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4},``5},``4)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg5",
+      "GenericArity": 6,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<!!0,!!1,!!2,!!3,!!4>,!!5>",
+        "!!4"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!5",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg5",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg5",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg5``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6},``4)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg5",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+        "!!4"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!6",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg5",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg5",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg5``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8},``4)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg5",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+        "!!4"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!8",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg5",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg5",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg6``7(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5},``6},``5)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg6",
+      "GenericArity": 7,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<!!0,!!1,!!2,!!3,!!4,!!5>,!!6>",
+        "!!5"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!6",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg6",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg6",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg6``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8},``5)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg6",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+        "!!5"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!8",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg6",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg6",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg7``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8},``6)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg7",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+        "!!6"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!8",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg7",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg7",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlOperatorPositions.WithArg8``9(Korda.Orm.SqlOperatorModel{System.ValueTuple{``0,``1,``2,``3,``4,``5,``6,System.ValueTuple{``7}},``8},``7)",
+      "DeclaringType": "Korda.Orm.SqlOperatorPositions",
+      "MethodName": "WithArg8",
+      "GenericArity": 9,
+      "ParameterTypes": [
+        "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,System.ValueTuple`1<!!7>>,!!8>",
+        "!!7"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "!!8",
+      "OperationId": "model.operator-replace",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg8",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlOperatorPositions.WithArg8",
+      "AvailabilityId": "model.operator-replace"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.StructuredOperatorModels.GetJsonQueryOperator``4(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1},Korda.Orm.SqlType{``2},Korda.Orm.SqlType{``3})",
+      "DeclaringType": "Korda.Orm.StructuredOperatorModels",
+      "MethodName": "GetJsonQueryOperator",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!1>",
+        "Korda.Orm.SqlType`1<!!2>",
+        "Korda.Orm.SqlType`1<!!3>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`6<Korda.Orm.SqlType`1<!!1>,Korda.Orm.Field`1<!!2>,Korda.Orm.Field`1<!!3>,Korda.Orm.JsonPathOutcome,Korda.Orm.JsonPathOutcome,Korda.Orm.SqlType`1<!!0>>,Korda.Orm.Field`1<!!0>>",
+      "OperationId": "model.a00.inspect-json-query",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.StructuredOperatorModels.GetJsonQueryOperator",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.StructuredOperatorModels.GetJsonQueryOperator",
+      "AvailabilityId": "model.a00.inspect-json-query"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.StructuredOperatorModels.GetJsonValueOperator``4(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1},Korda.Orm.SqlType{``2},Korda.Orm.SqlType{``3})",
+      "DeclaringType": "Korda.Orm.StructuredOperatorModels",
+      "MethodName": "GetJsonValueOperator",
+      "GenericArity": 4,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.SqlType`1<!!1>",
+        "Korda.Orm.SqlType`1<!!2>",
+        "Korda.Orm.SqlType`1<!!3>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`8<Korda.Orm.SqlType`1<!!1>,Korda.Orm.Field`1<!!2>,Korda.Orm.Field`1<!!3>,Korda.Orm.JsonPathOutcome,Korda.Orm.JsonPathOutcome,Korda.Orm.Field`1<!!0>,Korda.Orm.Field`1<!!0>,System.ValueTuple`1<Korda.Orm.SqlType`1<!!0>>>,Korda.Orm.Field`1<!!0>>",
+      "OperationId": "model.a00.inspect-json-value",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.StructuredOperatorModels.GetJsonValueOperator",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.StructuredOperatorModels.GetJsonValueOperator",
+      "AvailabilityId": "model.a00.inspect-json-value"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.StructuredOperatorModels.GetSampleOperator``2(Korda.Orm.SampleTable,Korda.Orm.SqlType{``0},Korda.Orm.SqlType{``1})",
+      "DeclaringType": "Korda.Orm.StructuredOperatorModels",
+      "MethodName": "GetSampleOperator",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SampleTable",
+        "Korda.Orm.SqlType`1<!!0>",
+        "Korda.Orm.SqlType`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlOperatorModel`2<System.ValueTuple`5<Korda.Orm.TableLike,Korda.Orm.Field`1<!!0>,System.Nullable`1<Korda.Orm.SampleMethod>,System.Nullable`1<Korda.Orm.SampleSizeType>,Korda.Orm.Field`1<!!1>>,Korda.Orm.SampleTable>",
+      "OperationId": "model.a00.inspect-sample",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.StructuredOperatorModels.GetSampleOperator",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.StructuredOperatorModels.GetSampleOperator",
+      "AvailabilityId": "model.a00.inspect-sample"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CommutativeOperators.Converse``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.CommutativeOperators",
+      "MethodName": "Converse",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.operator-converse",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CommutativeOperators.Converse",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.CommutativeOperators.Converse",
+      "AvailabilityId": "model.operator-converse"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CommutativeOperators.Swap(Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.CommutativeOperators",
+      "MethodName": "Swap",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.operator-swap",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CommutativeOperators.Swap",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.CommutativeOperators.Swap",
+      "AvailabilityId": "model.operator-swap"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CommutativeOperators.Swap``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.CommutativeOperators",
+      "MethodName": "Swap",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.operator-swap",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CommutativeOperators.Swap",
+      "ResultRuleId": "operator.closed",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.CommutativeOperators.Swap",
+      "AvailabilityId": "model.operator-swap"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Pi",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Pi",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<System.Double>",
+      "OperationId": "scalar.pi",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.Sql.Pi",
+      "ResultRuleId": "scalar.zero-operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Pi",
+      "AvailabilityId": "scalar.pi"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Rand",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Rand",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<System.Double>",
+      "OperationId": "scalar.rand",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.Sql.Rand",
+      "ResultRuleId": "scalar.zero-operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Rand",
+      "AvailabilityId": "scalar.rand"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Tau",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Tau",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<System.Double>",
+      "OperationId": "scalar.tau",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.Sql.Tau",
+      "ResultRuleId": "scalar.zero-operand",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Tau",
+      "AvailabilityId": "scalar.tau"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetModDividend``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetModDividend",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getModDividend",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetModDividend",
+      "ResultRuleId": "numeric.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetModDividend",
+      "AvailabilityId": "model.scalar.getModDividend"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetModDivisor``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetModDivisor",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getModDivisor",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetModDivisor",
+      "ResultRuleId": "numeric.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetModDivisor",
+      "AvailabilityId": "model.scalar.getModDivisor"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.WithModDividend``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "WithModDividend",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.scalar.withModDividend",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.WithModDividend",
+      "ResultRuleId": "numeric.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.WithModDividend",
+      "AvailabilityId": "model.scalar.withModDividend"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.WithModDivisor``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "WithModDivisor",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.scalar.withModDivisor",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.WithModDivisor",
+      "ResultRuleId": "numeric.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.WithModDivisor",
+      "AvailabilityId": "model.scalar.withModDivisor"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CubridDecrNullable(Korda.Orm.Field{System.Nullable{System.Int32}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CubridDecrNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+      "OperationId": "scalar.cubridDecr",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CubridDecrNullable",
+      "ResultRuleId": "numeric.cubrid-column",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.CubridDecrNullable",
+      "AvailabilityId": "scalar.cubridDecr"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.CubridIncrNullable(Korda.Orm.Field{System.Nullable{System.Int32}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "CubridIncrNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>",
+      "OperationId": "scalar.cubridIncr",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.CubridIncrNullable",
+      "ResultRuleId": "numeric.cubrid-column",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.CubridIncrNullable",
+      "AvailabilityId": "scalar.cubridIncr"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.E",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "E",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<System.Double>",
+      "OperationId": "scalar.e",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.Sql.E",
+      "ResultRuleId": "numeric.constant",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.E",
+      "AvailabilityId": "scalar.e"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.UnaryPlus``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "UnaryPlus",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "arithmetic.unaryPlus",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.UnaryPlus",
+      "ResultRuleId": "numeric.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.UnaryPlus",
+      "AvailabilityId": "arithmetic.unaryPlus"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlFieldOperand.get_ConversionId",
+      "DeclaringType": "Korda.Orm.SqlFieldOperand",
+      "MethodName": "get_ConversionId",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.String",
+      "OperationId": "model.a00.field-operand.conversion",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlFieldOperand.get_ConversionId",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlFieldOperand.get_ConversionId",
+      "AvailabilityId": "model.a00.field-operand.conversion"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlFieldOperand.get_Type",
+      "DeclaringType": "Korda.Orm.SqlFieldOperand",
+      "MethodName": "get_Type",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlTypeDescriptor",
+      "OperationId": "model.a00.field-operand.type",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlFieldOperand.get_Type",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlFieldOperand.get_Type",
+      "AvailabilityId": "model.a00.field-operand.type"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelList`1.Collect``1(System.Func{System.Collections.Generic.IReadOnlyList{`0},``0})",
+      "DeclaringType": "Korda.Orm.SqlModelList`1",
+      "MethodName": "Collect",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.Func`2<System.Collections.Generic.IReadOnlyList`1<!0>,!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "!!0",
+      "OperationId": "model.a00.sqlmodellist.collect",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlModelList.Collect",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelList.Collect",
+      "AvailabilityId": "model.a00.sqlmodellist.collect"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelList`1.Concat(System.Collections.Generic.IEnumerable{`0})",
+      "DeclaringType": "Korda.Orm.SqlModelList`1",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlModelList`1<!0>",
+      "OperationId": "model.a00.sqlmodellist.concat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlModelList.Concat",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelList.Concat",
+      "AvailabilityId": "model.a00.sqlmodellist.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelList`1.GetEnumerator",
+      "DeclaringType": "Korda.Orm.SqlModelList`1",
+      "MethodName": "GetEnumerator",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Collections.Generic.IEnumerator`1<!0>",
+      "OperationId": "model.a00.sqlmodellist.enumerate",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlModelList.GetEnumerator",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelList.GetEnumerator",
+      "AvailabilityId": "model.a00.sqlmodellist.enumerate"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelList`1.Remove(System.Int32)",
+      "DeclaringType": "Korda.Orm.SqlModelList`1",
+      "MethodName": "Remove",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlModelList`1<!0>",
+      "OperationId": "model.a00.sqlmodellist.remove",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlModelList.Remove",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelList.Remove",
+      "AvailabilityId": "model.a00.sqlmodellist.remove"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelList`1.RemoveFirst",
+      "DeclaringType": "Korda.Orm.SqlModelList`1",
+      "MethodName": "RemoveFirst",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlModelList`1<!0>",
+      "OperationId": "model.a00.sqlmodellist.removefirst",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlModelList.RemoveFirst",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelList.RemoveFirst",
+      "AvailabilityId": "model.a00.sqlmodellist.removefirst"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelList`1.RemoveLast",
+      "DeclaringType": "Korda.Orm.SqlModelList`1",
+      "MethodName": "RemoveLast",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlModelList`1<!0>",
+      "OperationId": "model.a00.sqlmodellist.removelast",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlModelList.RemoveLast",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelList.RemoveLast",
+      "AvailabilityId": "model.a00.sqlmodellist.removelast"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelList`1.Set(System.Int32,`0)",
+      "DeclaringType": "Korda.Orm.SqlModelList`1",
+      "MethodName": "Set",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Int32",
+        "!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlModelList`1<!0>",
+      "OperationId": "model.a00.sqlmodellist.set",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlModelList.Set",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelList.Set",
+      "AvailabilityId": "model.a00.sqlmodellist.set"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelList`1.SetAll(System.Int32,System.Collections.Generic.IEnumerable{`0})",
+      "DeclaringType": "Korda.Orm.SqlModelList`1",
+      "MethodName": "SetAll",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Int32",
+        "System.Collections.Generic.IEnumerable`1<!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlModelList`1<!0>",
+      "OperationId": "model.a00.sqlmodellist.setall",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlModelList.SetAll",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelList.SetAll",
+      "AvailabilityId": "model.a00.sqlmodellist.setall"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelMap`2.get_Tuples",
+      "DeclaringType": "Korda.Orm.SqlModelMap`2",
+      "MethodName": "get_Tuples",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlModelPair`2<!0,!1>>",
+      "OperationId": "model.a00.sqlmodelmap.tuples",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlModelMap.get_Tuples",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelMap.get_Tuples",
+      "AvailabilityId": "model.a00.sqlmodelmap.tuples"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelPair`2.WithFirst(`0)",
+      "DeclaringType": "Korda.Orm.SqlModelPair`2",
+      "MethodName": "WithFirst",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "!0"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlModelPair`2<!0,!1>",
+      "OperationId": "model.a00.sqlmodelpair.withfirst",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlModelPair.WithFirst",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelPair.WithFirst",
+      "AvailabilityId": "model.a00.sqlmodelpair.withfirst"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelPair`2.WithSecond(`1)",
+      "DeclaringType": "Korda.Orm.SqlModelPair`2",
+      "MethodName": "WithSecond",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "!1"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlModelPair`2<!0,!1>",
+      "OperationId": "model.a00.sqlmodelpair.withsecond",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlModelPair.WithSecond",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelPair.WithSecond",
+      "AvailabilityId": "model.a00.sqlmodelpair.withsecond"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelPair`2.get_First",
+      "DeclaringType": "Korda.Orm.SqlModelPair`2",
+      "MethodName": "get_First",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "!0",
+      "OperationId": "model.a00.sqlmodelpair.first",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlModelPair.get_First",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelPair.get_First",
+      "AvailabilityId": "model.a00.sqlmodelpair.first"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlModelPair`2.get_Second",
+      "DeclaringType": "Korda.Orm.SqlModelPair`2",
+      "MethodName": "get_Second",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "!1",
+      "OperationId": "model.a00.sqlmodelpair.second",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlModelPair.get_Second",
+      "ResultRuleId": "model.collection",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.SqlModelPair.get_Second",
+      "AvailabilityId": "model.a00.sqlmodelpair.second"
     }
   ]
 }

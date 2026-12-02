@@ -1,0 +1,72 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class OperatorPositionConsumer
+{
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "The ordinary control must throw at construction; Auto and Require reject the source with ORMPC008.")]
+    private static bool? InvalidSwap(OrmSession s) => Sql.Select(Sql.Field(Sql.One().Gt(Sql.Two()).Swap())).First(s);
+
+    internal static void Verify(OrmSession session, DatabaseFamily family)
+    {
+        foreach (bool compiled in new[] { false, true })
+        {
+            int count = compiled ? CompiledOperatorQueries.EmptyModel(session) : OrdinaryOperatorQueries.EmptyModel(session);
+            string unary = compiled ? CompiledOperatorQueries.UnaryArgument(session) : OrdinaryOperatorQueries.UnaryArgument(session);
+            double? Power() => compiled ? CompiledOperatorQueries.Power(session) : OrdinaryOperatorQueries.Power(session);
+            if (family == DatabaseFamily.Sqlite)
+                Reject(() => Power(), "sqlite.compile-option.enable-math-functions");
+            else if (Power() != 9) throw new Exception("POWER reconstructed the wrong base or exponent.");
+            string repeated = compiled ? CompiledOperatorQueries.Repeated(session) : OrdinaryOperatorQueries.Repeated(session);
+            string delimiter = compiled ? CompiledOperatorQueries.SplitArgument(session) : OrdinaryOperatorQueries.SplitArgument(session);
+            int bucket = compiled ? CompiledOperatorQueries.BucketArgument(session) : OrdinaryOperatorQueries.BucketArgument(session);
+            int seed = compiled ? CompiledOperatorQueries.SampleArgument(session) : OrdinaryOperatorQueries.SampleArgument(session);
+            string path = compiled ? CompiledOperatorQueries.QueryPath(session) : OrdinaryOperatorQueries.QueryPath(session);
+            int outcome = compiled ? CompiledOperatorQueries.ValuePolicy(session) : OrdinaryOperatorQueries.ValuePolicy(session);
+            int mask = compiled ? CompiledOperatorQueries.Commutative(session) : OrdinaryOperatorQueries.Commutative(session);
+            bool? swapped = compiled ? CompiledOperatorQueries.Swapped(session) : OrdinaryOperatorQueries.Swapped(session);
+            double pi = compiled ? CompiledOperatorQueries.Pi(session) : OrdinaryOperatorQueries.Pi(session);
+            double tau = compiled ? CompiledOperatorQueries.Tau(session) : OrdinaryOperatorQueries.Tau(session);
+            double random = compiled ? CompiledOperatorQueries.RandomValue(session) : OrdinaryOperatorQueries.RandomValue(session);
+            // The pinned SQLite RANDOM() has a signed integer domain, represented by the declared Float64 result.
+            bool domain = family == DatabaseFamily.Sqlite
+                ? double.IsFinite(random) && Math.Truncate(random) == random && Math.Abs(random) <= 9223372036854775808D
+                : random >= 0 && random <= 1;
+            if (Math.Abs(pi - Math.PI) > 0.000001 || Math.Abs(tau - Math.Tau) > 0.000001 || !domain)
+                throw new Exception("A zero-argument numeric function returned the wrong value or range.");
+            if (count != 0 || unary != "A" || repeated != "xyxyxy" || delimiter != "," || bucket != 2 || seed != 2 ||
+                path != "$.other" || outcome != (int)JsonPathOutcome.Null || mask != 0 || swapped != false)
+                throw new Exception("Operator tuple position, constructor, policy or reconstructed SQL changed.");
+            int countAfterConcat = compiled ? CompiledOperatorQueries.CollectionCount(session) : OrdinaryOperatorQueries.CollectionCount(session);
+            int valueAfterRemove = compiled ? CompiledOperatorQueries.CollectionValue(session) : OrdinaryOperatorQueries.CollectionValue(session);
+            bool hasFirst = compiled ? CompiledOperatorQueries.EnumerateEmpty(session) : OrdinaryOperatorQueries.EnumerateEmpty(session);
+            int mapValue = compiled ? CompiledOperatorQueries.MapValue(session) : OrdinaryOperatorQueries.MapValue(session);
+            string key = compiled ? CompiledOperatorQueries.PairKey(session) : OrdinaryOperatorQueries.PairKey(session);
+            string type = compiled ? CompiledOperatorQueries.OperandType(session) : OrdinaryOperatorQueries.OperandType(session);
+            bool noConversion = compiled ? CompiledOperatorQueries.OperandConversion(session) : OrdinaryOperatorQueries.OperandConversion(session);
+            double euler = compiled ? CompiledOperatorQueries.NaturalConstant(session) : OrdinaryOperatorQueries.NaturalConstant(session);
+            string text = compiled ? CompiledOperatorQueries.StringUnaryPlus(session) : OrdinaryOperatorQueries.StringUnaryPlus(session);
+            long? modulo = compiled ? CompiledOperatorQueries.Remainder(session) : OrdinaryOperatorQueries.Remainder(session);
+            int dividend = compiled ? CompiledOperatorQueries.Dividend(session) : OrdinaryOperatorQueries.Dividend(session);
+            int divisor = compiled ? CompiledOperatorQueries.Divisor(session) : OrdinaryOperatorQueries.Divisor(session);
+            if (countAfterConcat != 2 || valueAfterRemove != 7 || hasFirst || mapValue != 9 || key != "first" ||
+                type != SqlTypes.Int32.Descriptor.Id.Value || !noConversion || Math.Abs(euler - Math.E) > 0.000001 ||
+                text != "same" || modulo != 2 || dividend != 7 || divisor != 2)
+                throw new Exception("Collection order, typed operand metadata or reconstructed numeric operands changed.");
+            Reject(() => compiled ? CompiledOperatorQueries.DecrementColumn(session) : OrdinaryOperatorQueries.DecrementColumn(session), "vendor.profile-unavailable");
+            Reject(() => compiled ? CompiledOperatorQueries.IncrementColumn(session) : OrdinaryOperatorQueries.IncrementColumn(session), "vendor.profile-unavailable");
+            try
+            {
+                InvalidSwap(session);
+                throw new Exception("An asymmetric comparison was accepted as commutative.");
+            }
+            catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002" && e.Operation == "Operator.Swap") { }
+        }
+    }
+
+    private static void Reject<T>(Func<T> execute, string operation)
+    {
+        try { execute(); }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == operation) { return; }
+        throw new Exception($"A dialect without {operation} accepted the query.");
+    }
+}

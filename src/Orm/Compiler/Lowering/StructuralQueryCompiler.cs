@@ -11,19 +11,23 @@ internal static class StructuralQueryCompiler
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher,
         out ImmutableArray<IInvocationOperation> capturedCalls)
     {
-        bool structuralField = false, capturedWindow = false, routine = false;
+        bool structuralField = source.Descendants().OfType<IPropertyReferenceOperation>().Any(p =>
+            p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId == "model.collection");
+        bool capturedWindow = false, routine = false, operatorModel = false;
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
         {
             var nested = matcher.Match(call.TargetMethod).Binding;
             var rule = nested?.ResultRuleId;
+
+            if (rule == "operator.closed") operatorModel = true;
             if (rule == "routine.closed") routine = true;
             if (rule == "window.captured") capturedWindow = true;
             if (rule is "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size") (values ??= ImmutableArray.CreateBuilder<IInvocationOperation>()).Add(call);
             if (nested?.ReplayRecipeId == "Korda.Orm.Sql.Sequence" && call.Parent is IPropertyReferenceOperation { Property.GetMethod: { } getter } &&
                 matcher.Match(getter).Binding?.ResultRuleId == "sequence.closed") structuralField = true;
             if (rule is "document.lexical" or "enum.closed-index" && !IsCapturedScalar(call, matcher)) structuralField = true;
-            if (rule is "literal.closed-binary" or "relation.sample-operand" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "relation.physical-locator" or "routine.closed" or "routine.arguments" or "document.table" or "temporal.captured" or "temporal.closed-unit" or "temporal.closed-model" or "temporal.closed-clock" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "comparison.closed" or "xml.closed" or "aggregate.percentile" or "aggregate.percentile-parameter" or "aggregate.captured-percentile" or "aggregate.closed-order" or "aggregate.row-count" or "aggregate.table-count" or "aggregate.closed-model" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size" or "sequence.closed-options") structuralField = true;
+            if (rule is "literal.closed-binary" or "relation.sample-operand" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "relation.physical-locator" or "routine.closed" or "routine.arguments" or "document.table" or "temporal.captured" or "temporal.closed-unit" or "temporal.closed-model" or "temporal.closed-clock" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "comparison.closed" or "xml.closed" or "aggregate.percentile" or "aggregate.percentile-parameter" or "aggregate.captured-percentile" or "aggregate.closed-order" or "aggregate.row-count" or "aggregate.table-count" or "aggregate.closed-model" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size" or "sequence.closed-options" or "model.collection" or "numeric.cubrid-column" or "numeric.closed-model" or "operator.closed") structuralField = true;
         }
         capturedCalls = values?.ToImmutable() ?? (routine
             ? [.. source.Descendants().OfType<IInvocationOperation>().Where(call =>
@@ -31,7 +35,7 @@ internal static class StructuralQueryCompiler
             : []);
         if (capturedWindow) return false;
         if (binding.ResultRuleId is "document.table" or "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "comparison.closed" or "xml.closed" or "aggregate.percentile" or "aggregate.percentile-parameter" or "aggregate.captured-percentile" or "aggregate.closed-order" or "aggregate.row-count" or "aggregate.table-count" or "aggregate.closed-model" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size" or "sequence.closed-options" ||
-            structuralField && binding.OperationId is "select.projection" or "select.where")
+            operatorModel && binding.OperationId == "select.from" || structuralField && binding.OperationId is "select.projection" or "select.where")
             return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&
             Unwrap(projection.Value) is IInvocationOperation window &&

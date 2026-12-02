@@ -1,0 +1,104 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CompiledOperatorQueries
+{
+    internal static int EmptyModel(OrmSession s) =>
+        Sql.Select(Sql.Literal(Sql.Pi().GetScalarOperator().GetArguments().Length)).First(s);
+
+    internal static string UnaryArgument(OrmSession s) =>
+        Sql.Select(Sql.Lower(Sql.Literal("A")).GetScalarOperator(SqlTypes.Text).GetArg1()).First(s);
+
+    internal static double? Power(OrmSession s) =>
+        Sql.Select(Sql.Power(Sql.Literal(2D), Sql.Literal(3D)).GetScalarOperator(SqlTypes.Float64, SqlTypes.Float64)
+            .GetConstructor()((Sql.Literal(3D), Sql.Literal(2D)))).First(s);
+
+    internal static string Repeated(OrmSession s) =>
+        Sql.Select(Sql.Repeat(Sql.Literal("a"), Sql.Two()).GetScalarOperator(SqlTypes.Text, SqlTypes.Int32)
+            .GetConstructor()((Sql.Literal("xy"), Sql.Literal(3)))).First(s);
+
+    internal static string SplitArgument(OrmSession s) =>
+        Sql.Select(Sql.SplitPart(Sql.Literal("a,b"), Sql.Literal(","), Sql.Two()).GetScalarOperator(SqlTypes.Text, SqlTypes.Text, SqlTypes.Int32)
+            .GetArg2()).First(s);
+
+    internal static int BucketArgument(OrmSession s) =>
+        Sql.Select(Sql.WidthBucket(Sql.Literal(2D), Sql.Literal(0D), Sql.Literal(9D), Sql.Two())
+            .GetScalarOperator(SqlTypes.Float64, SqlTypes.Float64, SqlTypes.Float64, SqlTypes.Int32).GetArg4()).First(s);
+
+    internal static int SampleArgument(OrmSession s) =>
+        Sql.Select(Table.Define(Sql.Name("sampling_source")).TableSample(Sql.Literal(25L)).Repeatable(Sql.Two())
+            .GetSampleOperator(SqlTypes.Int64, SqlTypes.Int32).GetArg5()!).First(s);
+
+    internal static string QueryPath(OrmSession s) =>
+        Sql.Select(Sql.JsonQuery(Sql.JsonObject(Sql.One().As("x")), Sql.Literal("$.x"))
+            .GetJsonQueryOperator(Sql.GetDataType<JsonText?>(), Sql.GetDataType<JsonText>(), SqlTypes.Text)
+            .WithArg3(Sql.Literal("$.other")).GetJsonQueryPath().AsField(SqlTypes.Text)).First(s);
+
+    internal static int ValuePolicy(OrmSession s) =>
+        Sql.Select(Sql.Literal((int)Sql.JsonValue(Sql.JsonObject(Sql.One().As("x")), Sql.Literal("$.x"))
+            .Returning(SqlTypes.Int32).DefaultOnEmpty(Sql.One())
+            .GetJsonValueOperator(Sql.GetDataType<JsonText?>(), Sql.GetDataType<JsonText>(), SqlTypes.Text)
+            .WithArg5(JsonPathOutcome.Null).GetJsonOnError())).First(s);
+
+    internal static int Commutative(OrmSession s) =>
+        Sql.Select(Sql.BitAnd(Sql.One(), Sql.Two()).Converse()).First(s);
+
+    internal static bool? Swapped(OrmSession s) => Sql.Select(Sql.Field(Sql.One().Eq(Sql.Two()).Swap())).First(s);
+
+    internal static double Pi(OrmSession s) => Sql.Select(Sql.Pi()).First(s);
+    internal static double Tau(OrmSession s) => Sql.Select(Sql.Tau()).First(s);
+    internal static double RandomValue(OrmSession s) => Sql.Select(Sql.Rand()).First(s);
+
+
+    internal static int CollectionCount(OrmSession s) =>
+        Sql.Select(Sql.Literal(new SqlModelList<SqlFieldOperand>([SqlFieldOperand.From(Sql.One())])
+            .Concat([SqlFieldOperand.From(Sql.Two())]).Collect(parts => parts.Count))).First(s);
+
+    internal static int CollectionValue(OrmSession s) =>
+        Sql.Select(new SqlModelList<SqlFieldOperand>([SqlFieldOperand.From(Sql.One()), SqlFieldOperand.From(Sql.Two())])
+            .Set(0, SqlFieldOperand.From(Sql.Literal(7))).SetAll(1, [SqlFieldOperand.From(Sql.Literal(3))])
+            .Remove(9).RemoveLast().Collect(parts => parts[0]).AsField(SqlTypes.Int32)).First(s);
+
+    internal static bool EnumerateEmpty(OrmSession s) =>
+        Sql.Select(Sql.Literal(new SqlModelList<SqlFieldOperand>([SqlFieldOperand.From(Sql.One())])
+            .RemoveFirst().GetEnumerator().MoveNext())).First(s);
+
+    internal static int MapValue(OrmSession s) =>
+        Sql.Select(new SqlModelMap<string, SqlFieldOperand>(new Dictionary<string, SqlFieldOperand>
+            { ["first"] = SqlFieldOperand.From(Sql.One()), ["second"] = SqlFieldOperand.From(Sql.Two()), ["first"] = SqlFieldOperand.From(Sql.Literal(9)) })
+            .Tuples[0].WithFirst("changed").Second.AsField(SqlTypes.Int32)).First(s);
+
+    internal static string PairKey(OrmSession s) =>
+        Sql.Select(Sql.Literal(new SqlModelPair<string, SqlFieldOperand>("first", SqlFieldOperand.From(Sql.One()))
+            .WithSecond(SqlFieldOperand.From(Sql.Two())).First)).First(s);
+
+    internal static string OperandType(OrmSession s) =>
+        Sql.Select(Sql.Literal(SqlFieldOperand.From(Sql.One()).Type.Id.Value)).First(s);
+
+    internal static bool OperandConversion(OrmSession s) =>
+        Sql.Select(Sql.Literal(SqlFieldOperand.From(Sql.One()).ConversionId is null)).First(s);
+
+    internal static double NaturalConstant(OrmSession s) => Sql.Select(Sql.E()).First(s);
+    internal static string StringUnaryPlus(OrmSession s) => Sql.Select(Sql.UnaryPlus(Sql.Literal("same"))).First(s);
+
+    internal static long? Remainder(OrmSession s) =>
+        Sql.Select(Sql.Literal(9).Modulo(Sql.Two()).WithModDividend(Sql.Literal(8)).WithModDivisor(Sql.Literal(3))).First(s);
+
+    internal static int Dividend(OrmSession s) =>
+        Sql.Select(Sql.Literal(7).Modulo(Sql.Two()).GetModDividend().AsField(SqlTypes.Int32)).First(s);
+
+    internal static int Divisor(OrmSession s) =>
+        Sql.Select(Sql.Literal(7).Modulo(Sql.Two()).GetModDivisor().AsField(SqlTypes.Int32)).First(s);
+
+    internal static int? DecrementColumn(OrmSession s)
+    {
+        var table = Table.Define(Sql.Name("cubrid_source"));
+        return Sql.Select(Sql.CubridDecrNullable(table.Column("n", SqlTypes.NullableInt32))).From(table).First(s);
+    }
+
+    internal static int? IncrementColumn(OrmSession s)
+    {
+        var table = Table.Define(Sql.Name("cubrid_source"));
+        return Sql.Select(Sql.CubridIncrNullable(table.Column("n", SqlTypes.NullableInt32))).From(table).First(s);
+    }
+}

@@ -10,7 +10,9 @@ internal sealed partial class StructuralSqlOperand
     {
         result = null;
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding ||
-            binding.ResultRuleId is not ("document.closed-query" or "document.closed-change" or "document.nullable-value") || binding.ReplayRecipeId != binding.SemanticRecipeId ||
+            binding.ResultRuleId is not ("document.closed-query" or "document.closed-change" or "document.nullable-value") &&
+            binding.OperationId is not ("model.e13.jsonvalue.read-json" or "model.e13.jsonvalue.read-path") ||
+            binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{call.TargetMethod.ContainingType.MetadataName}.{call.TargetMethod.Name}") return false;
         if (binding.ResultRuleId == "document.nullable-value" &&
             (call.TargetMethod.Name is not (nameof(Sql.JsonValue) or nameof(Sql.JsonbValue)) ||
@@ -56,6 +58,8 @@ internal sealed partial class StructuralSqlOperand
             nameof(Sql.WithoutWrapper) => model.WithoutWrapper(),
             nameof(Sql.WithConditionalWrapper) => model.WithConditionalWrapper(),
             nameof(Sql.WithUnconditionalWrapper) => model.WithUnconditionalWrapper(),
+            nameof(JsonModelOperations.GetJsonValueJson) => model.GetJsonValueJson(),
+            nameof(JsonModelOperations.GetJsonValuePath) => model.GetJsonValuePath(),
             nameof(JsonModelOperations.GetJsonQueryJson) => model.GetJsonQueryJson(),
             nameof(JsonModelOperations.GetJsonQueryPath) => model.GetJsonQueryPath(),
             nameof(JsonModelOperations.WithJsonQueryJson) or nameof(JsonModelOperations.WithJsonQueryPath) =>
