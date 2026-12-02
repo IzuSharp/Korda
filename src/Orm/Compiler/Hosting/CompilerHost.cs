@@ -137,7 +137,7 @@ internal static class CompilerHost
                     tableReads = tableReads.Append(capturedTable);
                 var retainedRelations = tableReads.DistinctBy(read => read.Local, SymbolEqualityComparer.Default)
                     .Select(read => NameInspectionLiteral.UnchangedLocalInitializer(read)).OfType<IInvocationOperation>()
-                    .Where(call => matcher.Match(call.TargetMethod).Binding?.OperationId is "relation.values" or "join.divide-by");
+                    .Where(call => matcher.Match(call.TargetMethod).Binding?.OperationId is "relation.values" or "join.divide-by" or "relation.with-ordinality");
                 sourceOperations = retainedRelations.SelectMany(call => call.DescendantsAndSelf()).Concat(sourceOperations);
                 var receiverOperations = candidate.Plan?.StructuralQuery?.ReceiverOperations ?? candidate.Plan?.StructuralInputQuery?.ReceiverOperations ??
                     candidate.Plan?.ClosedMutationCommand?.ReceiverOperations ?? candidate.Plan?.Ddl?.ReceiverOperations;

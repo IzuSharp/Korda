@@ -522,7 +522,10 @@
       ],
       "Fixtures": [
         "TABLE-FUNCTION-BOUND",
-        "TABLE-FUNCTION-SCOPE"
+        "TABLE-FUNCTION-SCOPE",
+        "tests/Orm/Precompile/Corpus/series_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/series_sources.py#verify"
       ]
     },
     {
@@ -1053,7 +1056,10 @@
       ],
       "Fixtures": [
         "TABLE-OPERANDS",
-        "TABLE-SCOPE"
+        "TABLE-SCOPE",
+        "tests/Orm/Precompile/Corpus/series_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/series_sources.py#verify"
       ]
     },
     {
@@ -1094,7 +1100,10 @@
         }
       ],
       "Fixtures": [
-        "Tables/Program.cs"
+        "Tables/Program.cs",
+        "tests/Orm/Precompile/Corpus/series_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/series_sources.py#verify"
       ]
     },
     {
@@ -2504,7 +2513,10 @@
         "TABLESAMPLE-PG",
         "TABLESAMPLE-SCOPE",
         "ROWS-FROM-PADDING",
-        "SERIES-OPERANDS"
+        "SERIES-OPERANDS",
+        "tests/Orm/Precompile/Corpus/series_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/series_sources.py#verify"
       ]
     },
     {
@@ -4455,7 +4467,10 @@
       ],
       "Fixtures": [
         "TABLE-FUNCTION-BOUND",
-        "TABLE-FUNCTION-SCOPE"
+        "TABLE-FUNCTION-SCOPE",
+        "tests/Orm/Precompile/Corpus/series_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/series_sources.py#verify"
       ]
     },
     {
@@ -6404,7 +6419,7 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableLike.asTable.03cb6a5002da3b09e444cd0a",
@@ -7000,7 +7015,7 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.0da71c5f04d51e52bfb6c24b",
@@ -7040,7 +7055,8 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "DSL normalizes the ordered bounds to fields and directly calls org.jooq.impl.DSL.generateSeries.0e48fee1b80306c0de275447."
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.0e48fee1b80306c0de275447",
@@ -7080,7 +7096,7 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.3697ff1c0e95b10b4430c2a4",
@@ -7113,7 +7129,8 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "DSL normalizes the ordered bounds to fields and directly calls org.jooq.impl.DSL.generateSeries.7954d6d6f10fa599cf8d8d5b."
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.3b08a4bd55f9badcd02fa65f",
@@ -7153,7 +7170,7 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.7954d6d6f10fa599cf8d8d5b",
@@ -7186,7 +7203,7 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.95c6aa8cd29a96bf34e0176d",
@@ -7226,7 +7243,8 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "DSL normalizes the ordered bounds to fields and directly calls org.jooq.impl.DSL.generateSeries.0e48fee1b80306c0de275447."
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.9a3620876295971796a74ccd",
@@ -7266,7 +7284,7 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.ab8f1a7ba9591ce71af77a42",
@@ -7306,7 +7324,8 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "DSL normalizes the ordered bounds to fields and directly calls org.jooq.impl.DSL.generateSeries.0e48fee1b80306c0de275447."
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.b2505435eaa5d932e2033d30",
@@ -7346,7 +7365,8 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "DSL normalizes the ordered bounds to fields and directly calls org.jooq.impl.DSL.generateSeries.0e48fee1b80306c0de275447."
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.f7db297ec7959d8497245f63",
@@ -7379,7 +7399,8 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "DSL normalizes the ordered bounds to fields and directly calls org.jooq.impl.DSL.generateSeries.7954d6d6f10fa599cf8d8d5b."
     },
     {
       "Id": "org.jooq.impl.DSL.generateSeries.f8446f44a6b335acb723f5e3",
@@ -7419,7 +7440,7 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lateral.5b968906ae9f64f0feca5127",
@@ -8488,7 +8509,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8515,7 +8536,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8542,7 +8563,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9052,7 +9073,7 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9086,7 +9107,7 @@
           "ReturnType": "Korda.Orm.TableFunction"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {

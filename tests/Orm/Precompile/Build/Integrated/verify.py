@@ -29,6 +29,7 @@ import foreign_keys
 import write_sources
 import with_mutations
 import with_queries
+import series_sources
 import value_relations
 import alias_hints
 import sample_sources
@@ -246,6 +247,7 @@ def verify(root):
     write_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     with_mutations.verify(root, app / "NuGet.Config", VERSION, env, run)
     with_queries.verify(root, app / "NuGet.Config", VERSION, env, run)
+    series_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_relations.verify(root, app / "NuGet.Config", VERSION, env, run)
     alias_hints.verify(root, app / "NuGet.Config", VERSION, env, run)
     sample_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
