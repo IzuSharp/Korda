@@ -84,6 +84,11 @@ def verify(db, directory):
         want = struct.unpack(">f", bytes.fromhex(bits))[0]
         check("float-single-stored", ('{"n":'+word+'}', -19.5), want)
         check("independent-float-single-root", (word, -19.5), want, ())
+    for integer, bits in [(4611686293305294849, "5e800001"), (16777217, "4b800000"), (-(2**63), "df000000")]:
+        check("independent-single-constructed", (integer, -19.5), struct.unpack(">f", bytes.fromhex(bits))[0], ())
+    check("independent-single-constructed", (None, -19.5), None, ())
+    check("independent-single-missing", (float("inf"),), float("inf"), ())
+
     for word in ('3.4028236e38', '1e-46', '"NaN"', 'true'):
         check("float-single-stored", ('{"n":'+word+'}', -19.5), -19.5)
 

@@ -18,7 +18,7 @@ internal static class SqliteJsonPathWriter
         bool integral = boolean || bounds.HasValue;
         bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor;
         var temporal = SqliteJsonTemporalReturning.Target(node.ResultType);
-        bool single = query && node.ResultType == SqlTypes.NullableFloat32.Descriptor;
+        bool single = node.ResultType == SqlTypes.NullableFloat32.Descriptor;
         bool floating = single || node.ResultType == SqlTypes.NullableFloat64.Descriptor;
         bool typedScalar = integral || uuid || temporal is not null || floating;
         if (!text && !typedScalar && !scalarWire && node.ResultType != Sql.NullableJsonType.Descriptor)

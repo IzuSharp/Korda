@@ -256,7 +256,7 @@ internal static class SqliteJsonPathCases
         var aggregatePath = Sql.Aggregate(new SqlFunctionSignature<string>(Sql.Name("group_path"), SqlTypes.Text,
             "fixture.tick", RoutineVolatility.Volatile, SqlTypes.Text.Descriptor), pathColumn);
         Reject(Sql.JsonValue(input, aggregatePath).Returning(type), "path");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "floating-domain");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
         Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Value("not a timestamp")), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
@@ -317,6 +317,10 @@ internal static class SqliteJsonPathCases
         Emit("independent-float-literal", half);
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
         var singleFallback = Sql.Value(Sql.Param("single_default", SqlTypes.NullableFloat32));
+        Emit("independent-single-constructed", Sql.JsonValue(numericDocument, numericPath)
+            .Returning(SqlTypes.NullableFloat32).DefaultOnError(singleFallback), integerInput, singleFallback);
+        Emit("independent-single-missing", Sql.JsonValue(Sql.JsonArray(), numericPath)
+            .Returning(SqlTypes.NullableFloat32).Default(singleFallback).OnEmpty(), singleFallback);
         Emit("float-single-stored", Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32)
             .DefaultOnError(singleFallback), doc, singleFallback);
         Emit("independent-float-single-root", Sql.JsonQuery(doc, Sql.Literal("$")).Returning(SqlTypes.NullableFloat32)
