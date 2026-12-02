@@ -31,9 +31,9 @@ internal static class RoutineValueEmitter
             if (capture.Descriptor != slot.Descriptor || capture.Operation.SourceSpan != operation.Syntax.Span ||
                 !ReferenceEquals(slot.Argument.Value, capture.Expression) || scalar is null)
                 throw RewriteVerifier.Invalid("The typed routine argument no longer matches its original value capture.");
-            string declaration = DocumentScalar.IsDocument(scalar) ? Orm + "Sql." + scalar.Member :
-                Orm + "SqlTypes." + scalar.DescriptorMember(capture.Descriptor);
             string carrier = ScalarValueType.CaptureKeyword(capture);
+            string declaration = DocumentScalar.IsDocument(scalar) ? $"{Orm}Sql.GetDataType<{carrier}>()" :
+                Orm + "SqlTypes." + scalar.DescriptorMember(capture.Descriptor);
             string parameter = "value" + slot.Ordinal, field = "C" + slot.Ordinal;
             string raw = RuntimeValuePlanner.SourceExpression(slot.Argument).ToString();
             fields.Add($"internal readonly {Orm}CapturedParameter<{carrier}> {field};");
