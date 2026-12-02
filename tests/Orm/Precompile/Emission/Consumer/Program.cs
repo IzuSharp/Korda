@@ -1135,6 +1135,22 @@ internal static partial class Program
     private static async Task<int> AwaitCapture(OrmSession session, Task<int> gate) =>
         Sql.Select(Sql.Value(await SuspendedValue(gate), SqlTypes.Int32)).Single(Read(session, "session"));
 
+    private static int CustomCapture(OrmSession session, Func<int, int> copy) =>
+        Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy)))
+            .Limit(Read(1, "limit")).Single(Read(session, "session"));
+
+    private static string RequiredPolicy(OrmSession session, string value, Func<string, string> copy) =>
+        Sql.Select(Sql.Value(Read(value, "value"), SqlTypes.Define<string>(SqlTypes.Text.Descriptor, copy)))
+            .Single(Read(session, "session"));
+
+    private static TimeSpan MissingTimePolicy(OrmSession session) =>
+        Sql.Select(Sql.Value(Read(TimeSpan.FromSeconds(1), "value"), SqlTypes.Define<TimeSpan>(SqlTypes.DayToSecond.Descriptor)))
+            .Single(Read(session, "session"));
+
+    private static byte[] OwnedBinary(OrmSession session, byte[] input, Func<byte[], byte[]> copy) =>
+        Sql.Select(Sql.Value(Read(input, "value"), SqlTypes.Define<byte[]>(SqlTypes.Binary.Descriptor, copy)))
+            .Single(AfterBinary(input, session));
+
     private static int DefaultToken(OrmSession session) =>
         Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Int32)).First(Read(session, "session"));
 
@@ -1190,6 +1206,7 @@ internal static partial class Program
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             if (limit == 32766) CheckCorruptDispatch(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
             CheckBoundEntries(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
+            CheckSnapshotPolicies(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
             CheckFrozenWrites(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), connection, limit == 32766);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckConditionalFieldList(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
