@@ -29,6 +29,8 @@ internal sealed partial class StructuralSqlOperand
             result = (binding.ReplayRecipeId, args) switch
             {
                 ("Korda.Orm.SqlFieldOperand.From", [IField field]) => SqlFieldOperand.From(field),
+                ("Korda.Orm.Sql.CubridIncr", [Field<int> field]) => Sql.CubridIncr(field),
+                ("Korda.Orm.Sql.CubridDecr", [Field<int> field]) => Sql.CubridDecr(field),
                 ("Korda.Orm.Sql.CubridIncrNullable", [Field<int?> field]) => Sql.CubridIncrNullable(field),
                 ("Korda.Orm.Sql.CubridDecrNullable", [Field<int?> field]) => Sql.CubridDecrNullable(field),
                 (_, [IField original, ..]) => StructuralFieldDispatch.Visit(original, new NumericModelOperation(call.TargetMethod.Name, args, call), call),

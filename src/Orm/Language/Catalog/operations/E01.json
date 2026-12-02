@@ -18795,7 +18795,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
@@ -18818,7 +18818,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
@@ -18841,7 +18841,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
@@ -18864,7 +18864,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
@@ -18887,7 +18887,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
@@ -18910,7 +18910,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
@@ -18933,7 +18933,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
@@ -18956,7 +18956,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
@@ -37266,7 +37266,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
@@ -37289,7 +37289,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
@@ -37312,7 +37312,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
@@ -37335,7 +37335,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
@@ -37404,7 +37404,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDate> trunc(LocalDate date)",
-      "OperationId": "scalar.trunc",
+      "OperationId": "temporal.trunc",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -37414,13 +37414,20 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "System.Double",
+              "Type": "System.DateOnly",
               "RefKind": "none",
               "Params": false,
               "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
             }
           ],
-          "ReturnType": "Korda.Orm.Field`1<System.Double>"
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -37430,13 +37437,20 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "System.Nullable`1<System.Double>",
+              "Type": "System.Nullable`1<System.DateOnly>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
             }
           ],
-          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
       "Disposition": "required-planned"
@@ -37446,7 +37460,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Timestamp> trunc(Timestamp timestamp)",
-      "OperationId": "scalar.trunc",
+      "OperationId": "temporal.trunc",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -37456,13 +37470,20 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "System.Double",
+              "Type": "System.DateTime",
               "RefKind": "none",
               "Params": false,
               "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
             }
           ],
-          "ReturnType": "Korda.Orm.Field`1<System.Double>"
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -37472,13 +37493,20 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "System.Nullable`1<System.Double>",
+              "Type": "System.Nullable`1<System.DateTime>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
             }
           ],
-          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
       "Disposition": "required-planned"
@@ -37550,7 +37578,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
@@ -37573,7 +37601,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
@@ -37754,7 +37782,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<Date> trunc(Date date)",
-      "OperationId": "scalar.trunc",
+      "OperationId": "temporal.trunc",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -37764,13 +37792,20 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "System.Double",
+              "Type": "System.DateOnly",
               "RefKind": "none",
               "Params": false,
               "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
             }
           ],
-          "ReturnType": "Korda.Orm.Field`1<System.Double>"
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -37780,13 +37815,20 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "System.Nullable`1<System.Double>",
+              "Type": "System.Nullable`1<System.DateOnly>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
             }
           ],
-          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
         }
       ],
       "Disposition": "required-planned"
@@ -37816,7 +37858,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
@@ -37839,7 +37881,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
@@ -37872,7 +37914,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
@@ -37895,7 +37937,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
@@ -37908,7 +37950,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "Field<LocalDateTime> trunc(LocalDateTime timestamp)",
-      "OperationId": "scalar.trunc",
+      "OperationId": "temporal.trunc",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -37918,13 +37960,20 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "System.Double",
+              "Type": "System.DateTime",
               "RefKind": "none",
               "Params": false,
               "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
             }
           ],
-          "ReturnType": "Korda.Orm.Field`1<System.Double>"
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -37934,13 +37983,20 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "System.Nullable`1<System.Double>",
+              "Type": "System.Nullable`1<System.DateTime>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
             }
           ],
-          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
       "Disposition": "required-planned"
@@ -37970,7 +38026,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
@@ -37993,7 +38049,7 @@
               "Type": "Korda.Orm.SqlDatePart",
               "RefKind": "none",
               "Params": false,
-              "Optional": false
+              "Optional": true
             }
           ],
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
@@ -38006,7 +38062,7 @@
       "DeclaringType": "org.jooq.impl.DSL",
       "File": "jOOQ/src/main/java/org/jooq/impl/DSL.java",
       "Signature": "<T> Field<T> trunc(Field<T> date)",
-      "OperationId": "scalar.trunc",
+      "OperationId": "temporal.trunc",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -38016,13 +38072,20 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "Korda.Orm.Field`1<System.Double>",
+              "Type": "Korda.Orm.Field`1<System.DateOnly>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
             }
           ],
-          "ReturnType": "Korda.Orm.Field`1<System.Double>"
+          "ReturnType": "Korda.Orm.Field`1<System.DateOnly>"
         },
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -38032,13 +38095,66 @@
           "Parameters": [
             {
               "Name": "value",
-              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
             }
           ],
-          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateOnly>>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Trunc",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.DateTime>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.DateTime>"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "TruncNullable",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            },
+            {
+              "Name": "part",
+              "Type": "Korda.Orm.SqlDatePart",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": true
+            }
+          ],
+          "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.DateTime>>"
         }
       ],
       "Disposition": "required-planned"

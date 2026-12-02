@@ -293,7 +293,8 @@ internal sealed partial class ScalarExpressionEmitter
             if (node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.DatePart is { } part &&
                 TemporalFieldRecipes.Function(node.Binding).HasValue)
             {
-                parameters.Add(Orm + "SqlDatePart " + name);
+                if (call.Arguments.Single(a => a.Parameter!.Ordinal == i).ArgumentKind != ArgumentKind.DefaultValue)
+                    parameters.Add(Orm + "SqlDatePart " + name);
                 replayOperands.Add("(" + Orm + "SqlDatePart)" + ((int)part).ToString(CultureInfo.InvariantCulture));
             }
             else if (node.Binding.ResultRuleId is "scalar.choose-fields" or "temporal.typed-extract" && node.Binding.ParameterRoles[i].Role == ArgumentRole.SqlTypeReference &&

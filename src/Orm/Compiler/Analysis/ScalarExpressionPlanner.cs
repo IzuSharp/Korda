@@ -1011,7 +1011,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                     argument.Value.ConstantValue is not { HasValue: true, Value: int number })
                     return Reject(argument.Value, "ORMPC004", "The temporal unit must be a compile-time SQL date part.");
                 unit = (SqlDatePart)number;
-                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                if (argument.ArgumentKind != ArgumentKind.DefaultValue)
+                    inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
             if (QueryOrderProof.ErasedCursor(call.TargetMethod) && parameter.Ordinal == 1)
