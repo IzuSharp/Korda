@@ -11,12 +11,14 @@ def verify(root, config, version, env, run):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     cases = root / "write-source-cases"
     groups = defaultdict(dict)
-    for generator in ("write_predicates", "update_row_degrees", "returning_sources", "write_relations"):
+    for generator in ("write_predicates", "update_row_degrees", "returning_sources", "write_relations", "insert_arbiters"):
         subprocess.run([sys.executable, corpus / (generator + ".py"), cases], check=True)
         rows = json.loads((cases / (generator.replace("_", "-") + ".json")).read_bytes())
         for row in rows:
             group = row["group"]
-            if generator == "write_relations":
+            if generator == "insert_arbiters":
+                family = "InsertArbiter"
+            elif generator == "write_relations":
                 family = "WriteRelation"
             elif generator == "returning_sources":
                 family = "Returning"
@@ -32,7 +34,7 @@ def verify(root, config, version, env, run):
         (app / "Consumer.csproj").write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>
 <TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>''')
-        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer"}.get(family, "WritePredicateConsumer")
+        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer", "InsertArbiter": "InsertArbiterConsumer"}.get(family, "WritePredicateConsumer")
         shutil.copyfile(corpus / (consumer + ".cs.txt"), app / (consumer + ".cs"))
         calls = []
         for group in sorted(counts):
@@ -47,7 +49,7 @@ def verify(root, config, version, env, run):
 using var db=new SqliteConnection("Data Source=:memory:"); db.Open();
 var profile=SqliteProfile.Create();
 await using var session=OrmSession.Borrow(db,profile,new SqliteServices(profile,SqliteServices.DefaultCodecs));
-{consumer}.Prepare(db);
+{consumer}.Prepare({"db,profile.Family" if family == "InsertArbiter" else "db"});
 void Check(string id,string initial,string outcome,string form,Func<OrmSession,int> compiled,Func<OrmSession,int> ordinary) =>
     {consumer}.Verify({arguments});
 ''' + "\n".join(calls))
@@ -64,9 +66,10 @@ void Check(string id,string initial,string outcome,string form,Func<OrmSession,i
             lines = (app / (group + ".cs")).read_text().splitlines()
             for site in compiled:
                 unsupported_delete = group.startswith("WriteRelationDelete") and not group.endswith("Target")
-                if unsupported_delete or "SqliteProfile.Create(41)" in lines[site["source"]["startLine"]-1]:
+                unavailable_arbiter = group in {"InsertArbiterConstraint", "InsertArbiterAnyUpdate"}
+                if unsupported_delete or unavailable_arbiter or "SqliteProfile.Create(41)" in lines[site["source"]["startLine"]-1]:
                     assert site["classification"] == "RuntimeProfileUnknown" and not site["templates"]
                     assert site["missReasons"] == ["ORMPC027"]
-                    assert site["candidates"][0]["rejectionReason"] == ("DeleteUsing" if unsupported_delete else "Sql.Fragment")
+                    assert site["candidates"][0]["rejectionReason"] == ("DeleteUsing" if unsupported_delete else "ConflictTarget" if unavailable_arbiter else "Sql.Fragment")
                 else:
                     assert site["classification"] == "Compiled" and len(site["templates"]) == 1
