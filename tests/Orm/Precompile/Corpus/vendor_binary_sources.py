@@ -21,7 +21,7 @@ def operand(argument, position, nullable):
     return "Sql.Value(" + expr + ")" if field else expr
 
 
-def write(directory, sqlite_only=False):
+def write(directory, sqlite_only=False, *, named_profiles=False):
     root = Path(__file__).resolve().parents[4]
     signatures = json.loads((root / "src/Orm/Language/Catalog/operations/E04.json").read_bytes())["Signatures"]
     groups = defaultdict(list)
@@ -38,21 +38,29 @@ def write(directory, sqlite_only=False):
             expr = f'Sql.{method["MethodName"]}({args})'
             text = "System.String" in method["Parameters"][0]["Type"]
             sql = f'    internal static object? {name}(OrmSession s, byte[] input, byte[] key, string text) => Sql.Select({expr}).Single(s);'
-            groups[group].append((name, specification, text, len(method["Parameters"]), sql))
+            groups[group].append((name, specification, text, method["MethodName"].endswith("Nullable"), len(method["Parameters"]), sql))
             manifest.append(dict(group=group, method=name, source=row["Id"], symbol=documentation_id(method), operation=op))
     assert len(manifest) == 146 and len({e["source"] for e in manifest}) == 70
     directory.mkdir(parents=True, exist_ok=True)
     for group, items in groups.items():
         methods = [x[-1] for x in items]
-        calls = [f'        check("{name}", "{operation}", {str(text).lower()}, {arity}, {group}.{name}, Ordinary{group}.{name});'
-                 for name, operation, text, arity, _ in items]
+        calls = [f'        check("{name}", "{operation}", {str(text).lower()}, {str(nullable).lower()}, {arity}, {group}.{name}, Ordinary{group}.{name});'
+                 for name, operation, text, nullable, arity, _ in items]
         body = ["using System;", "using Korda.Orm;", "using Korda.Orm.Execution;"]
         if sqlite_only:
             body.append("[SqlPrecompile(SqlPrecompilePolicy.Auto)]")
+        elif named_profiles:
+            profiles = ["my", "ma"]
+            operation = items[0][1]
+            if operation == "BinaryMd5":
+                profiles = ["pg", "my", "ma"]
+            elif operation in ("VendorDecode", "VendorEncode", "VendorDesEncrypt", "VendorDesDecrypt", "VendorPassword"):
+                profiles = ["ma"]
+            body.append(f"[SqlPrecompile(SqlPrecompilePolicy.Auto, ProfileNames={json.dumps(profiles)})]")
         body += [f"internal static class {group}", "{", *methods, "}",
                  '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Execute the original binary operation.")]',
                  f"internal static class Ordinary{group}", "{", *methods, "}", f"internal static class {group}Controls", "{",
-                 "    internal static void Run(Action<string,string,bool,int,Func<OrmSession,byte[],byte[],string,object?>,Func<OrmSession,byte[],byte[],string,object?>> check)",
+                 "    internal static void Run(Action<string,string,bool,bool,int,Func<OrmSession,byte[],byte[],string,object?>,Func<OrmSession,byte[],byte[],string,object?>> check)",
                  "    {", *calls, "    }", "}"]
         (directory / (group + ".cs")).write_text("\n".join(body) + "\n")
     (directory / "vendor-binary-sources.json").write_text(json.dumps(manifest, indent=2) + "\n")

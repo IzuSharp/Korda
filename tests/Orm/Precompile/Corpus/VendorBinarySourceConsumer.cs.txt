@@ -22,7 +22,7 @@ internal sealed class VendorBinarySourceConsumer(DbConnection db, OrmSession ses
             throw new InvalidDataException("The server configuration differs from the package fixture's declared profile.");
     }
 
-    internal void Check(string source, string operation, bool text, int arity,
+    internal void Check(string source, string operation, bool text, bool nullable, int arity,
         Func<OrmSession,byte[],byte[],string,object?> compiled, Func<OrmSession,byte[],byte[],string,object?> ordinary)
     {
         bool available = operation switch
@@ -39,6 +39,14 @@ internal sealed class VendorBinarySourceConsumer(DbConnection db, OrmSession ses
                 try { read(session, Message, Key, Text); }
                 catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == reason) { continue; }
                 throw new InvalidDataException($"{source} unexpectedly executed {operation} on {family}.");
+            }
+
+            if (operation == "VendorCompress")
+            {
+                if (nullable && read(session, null!, Key, Text) is not null)
+                    throw new InvalidDataException(source + " converted SQL NULL to binary data.");
+                if (read(session, [], Key, Text) is not byte[] { Length: 0 })
+                    throw new InvalidDataException(source + " lost the empty binary value.");
             }
 
             string desArgs = arity == 1 ? "@v" : "@v, X'010203'";
@@ -83,6 +91,19 @@ internal sealed class VendorBinarySourceConsumer(DbConnection db, OrmSession ses
             }
             throw new InvalidDataException($"{source} returned an incorrect {operation} result on {family}.");
         }
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Check the original statement's capture time.")]
+    internal void VerifyCapturedBuffers()
+    {
+        if (family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)) return;
+        var data = Message.ToArray();
+        var key = Key.ToArray();
+        var query = Sql.Select(Sql.VendorAesEncrypt(data, key));
+        Array.Fill<byte>(data, 0);
+        Array.Fill<byte>(key, 0);
+        if (!Apply("AES_DECRYPT(@v, X'010203')", query.Single(session)).SequenceEqual(Message))
+            throw new InvalidDataException("AES lost the original bytes or reversed its captured operands.");
     }
 
     private byte[] Apply(string expression, byte[] value)
