@@ -552889,6 +552889,729 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.Value",
       "AvailabilityId": "atom.a02.domainValue"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.From(Korda.Orm.UpdateBuilder,Korda.Orm.SqlFragment,System.String,Korda.Orm.ResultShape)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "From",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.SqlFragment",
+        "System.String",
+        "Korda.Orm.ResultShape"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.source",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.table-source"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.From",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.From",
+      "AvailabilityId": "update.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.From(Korda.Orm.UpdateBuilder,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "From",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.source",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.From",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.From",
+      "AvailabilityId": "update.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.From(Korda.Orm.UpdateBuilder,Korda.Orm.SqlProfile,System.String,System.String,Korda.Orm.ResultShape,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "From",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "System.String",
+        "Korda.Orm.ResultShape",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.source",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.table-source"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.table-source"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.From",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.From",
+      "AvailabilityId": "update.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.From(Korda.Orm.UpdateBuilder,Korda.Orm.SqlProfile,System.String,System.String,Korda.Orm.ResultShape,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "From",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "System.String",
+        "Korda.Orm.ResultShape",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.source",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.table-source"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.table-source"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.From",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.From",
+      "AvailabilityId": "update.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Set``1(Korda.Orm.UpdateBuilder,Korda.Orm.Field{System.Nullable{``0}},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Set",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
+      "AvailabilityId": "update.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Set``1(Korda.Orm.UpdateBuilder,Korda.Orm.Field{System.Nullable{``0}},Korda.Orm.Query{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Set",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+        "Korda.Orm.Query`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
+      "AvailabilityId": "update.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.SetReference``1(Korda.Orm.UpdateBuilder,Korda.Orm.Field{``0},Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "SetReference",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.SetReference",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.SetReference",
+      "AvailabilityId": "update.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Using(Korda.Orm.DeleteBuilder,Korda.Orm.SqlFragment,System.String,Korda.Orm.ResultShape)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Using",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder",
+        "Korda.Orm.SqlFragment",
+        "System.String",
+        "Korda.Orm.ResultShape"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DeleteBuilder",
+      "OperationId": "delete.source",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.table-source"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Using",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Using",
+      "AvailabilityId": "delete.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Using(Korda.Orm.DeleteBuilder,Korda.Orm.SqlName)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Using",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder",
+        "Korda.Orm.SqlName"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DeleteBuilder",
+      "OperationId": "delete.source",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Using",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Using",
+      "AvailabilityId": "delete.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Using(Korda.Orm.DeleteBuilder,Korda.Orm.SqlProfile,System.String,System.String,Korda.Orm.ResultShape,Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Using",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "System.String",
+        "Korda.Orm.ResultShape",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DeleteBuilder",
+      "OperationId": "delete.source",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.table-source"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.table-source"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 6,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Using",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Using",
+      "AvailabilityId": "delete.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Using(Korda.Orm.DeleteBuilder,Korda.Orm.SqlProfile,System.String,System.String,Korda.Orm.ResultShape,Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Using",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder",
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "System.String",
+        "Korda.Orm.ResultShape",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DeleteBuilder",
+      "OperationId": "delete.source",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.table-source"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "declared.table-source"
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "ResultShapeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Using",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Using",
+      "AvailabilityId": "delete.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.UsingDual(Korda.Orm.MergeTarget)",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "UsingDual",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.MergeTarget"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeSource",
+      "OperationId": "merge.using-dual",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.UsingDual",
+      "ResultRuleId": "merge.declaration",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.UsingDual",
+      "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.With(Korda.Orm.MergeBuilder,Korda.Orm.Cte[])",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.MergeBuilder",
+        "Korda.Orm.Cte[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeBuilder",
+      "OperationId": "merge.with",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.With",
+      "ResultRuleId": "mutation.closed-source",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.With",
+      "AvailabilityId": "merge.pg18"
     }
   ]
 }

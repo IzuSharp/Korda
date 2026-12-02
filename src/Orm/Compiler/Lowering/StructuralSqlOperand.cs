@@ -174,6 +174,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             return ReadProjectionName(naming);
         if (TryReadRecursiveCte(input, out var recursive)) return recursive;
         if (TryReadDeltaImage(input, out var image)) return image;
+        if (input is IInvocationOperation write && TryReadWriteSource(write, out var writeSource)) return writeSource;
         if (TryReadWritableCte(input, out var writable)) return writable;
         if (TryReadCteQuery(input, out var withQuery)) return withQuery;
         if (TryReadDomainChecks(input, out var domainValue)) return domainValue;
