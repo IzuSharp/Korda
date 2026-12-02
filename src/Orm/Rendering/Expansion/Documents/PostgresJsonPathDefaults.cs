@@ -14,18 +14,9 @@ internal static class PostgresJsonPathDefaults
             !SqlSemanticBuilder.Effects(document).CanDuplicate || !SqlSemanticBuilder.Effects(path).CanDuplicate)
             return false;
 
-        string? marker;
-        if (query)
-        {
-            if (node.ResultType != Sql.NullableJsonType.Descriptor && node.ResultType != Sql.NullableJsonbType.Descriptor) return false;
-            marker = "'{}'";
-        }
-        else
-        {
-            marker = ScalarMarker(node.ResultType);
-            if (marker is null || node.Wrapper != JsonWrapper.Default) return false;
-        }
-        string result = query ? JsonFunctionWriter.ReturningType(node.ResultType) : JsonFunctionWriter.ValueReturningType(node.ResultType);
+        string? marker = ProbeDefault(node.ResultType);
+        if (marker is null || scalar && node.Wrapper != JsonWrapper.Default) return false;
+        string result = JsonFunctionWriter.PathReturningType(node.ResultType);
         string wrapper = node.Wrapper switch
         {
             JsonWrapper.Unconditional => " WITH UNCONDITIONAL WRAPPER",
@@ -36,11 +27,10 @@ internal static class PostgresJsonPathDefaults
         string native = (query ? "JSON_QUERY" : "JSON_VALUE") + "(d,p RETURNING " + result + wrapper;
         // PostgreSQL json has no equality operator. Its text representation preserves
         // the original serialization. Keep other values typed to preserve full precision.
-        string carrier = query ? "text" : result;
+        string carrier = result is "json" or "jsonb" ? "text" : result;
         string array = carrier + "[]";
-        string error = "ARRAY[(" + native + " ERROR ON EMPTY ERROR ON ERROR))::" + carrier + "]";
-        string onError = node.OnError.Policy == DocumentOnOutcome.Error ? error : "ARRAY[]::" + array;
-        string onEmpty = node.OnEmpty.Policy == DocumentOnOutcome.Error ? error : "NULL::" + array;
+        string onError = SelectedOutcome(node.OnError, false);
+        string onEmpty = SelectedOutcome(node.OnEmpty, true);
         string probe = "DEFAULT CAST(" + marker + " AS " + result + ")";
         // Only probe when the native result is SQL NULL. A non-null probe default
         // then identifies its outcome without colliding with a legitimate result,
@@ -59,6 +49,22 @@ internal static class PostgresJsonPathDefaults
         writer.Write("]::" + array + "))[1])::" + result);
         return true;
 
+        // A selected EMPTY ARRAY or EMPTY OBJECT can itself fail conversion
+        // for this result type. Let the server return its exact error and SQLSTATE.
+        string SelectedOutcome(DocumentOutcome outcome, bool empty)
+        {
+            string? clause = outcome.Policy switch
+            {
+                DocumentOnOutcome.Error => "ERROR",
+                DocumentOnOutcome.EmptyArray when query => "EMPTY ARRAY",
+                DocumentOnOutcome.EmptyObject when query => "EMPTY OBJECT",
+                _ => null
+            };
+            if (clause is null) return empty ? "NULL::" + array : "ARRAY[]::" + array;
+            string policies = empty ? clause + " ON EMPTY NULL ON ERROR" : "NULL ON EMPTY " + clause + " ON ERROR";
+            return "ARRAY[(" + native + " " + policies + "))::" + carrier + "]";
+        }
+
         void WriteDefault(DocumentOutcome outcome)
         {
             if (outcome.DefaultValue is { } fallback)
@@ -67,18 +73,15 @@ internal static class PostgresJsonPathDefaults
                 writer.Visit(fallback, 0);
                 writer.Write(" AS " + carrier + ")");
             }
-            else writer.Write(outcome.Policy switch
-            {
-                DocumentOnOutcome.EmptyArray when query => "'[]'",
-                DocumentOnOutcome.EmptyObject when query => "'{}'",
-                _ => "NULL"
-            });
+            else writer.Write("NULL");
         }
     }
 
-    private static string? ScalarMarker(SqlTypeDescriptor type)
+    private static string? ProbeDefault(SqlTypeDescriptor type)
     {
-        if (type == SqlTypes.NullableText.Descriptor) return "''";
+        if (type == Sql.NullableJsonType.Descriptor || type == Sql.NullableJsonbType.Descriptor) return "'{}'";
+        if (type == SqlTypes.NullableBinary.Descriptor || type == SqlTypes.NullableText.Descriptor ||
+            type.Nullability == SqlNullability.Nullable && JsonConstructorResult.CharacterLimit(type) is not null) return "''";
         if (type == SqlTypes.NullableBoolean.Descriptor) return "false";
         if (type == SqlTypes.NullableInt16.Descriptor || type == SqlTypes.NullableInt32.Descriptor ||
             type == SqlTypes.NullableInt64.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
