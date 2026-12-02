@@ -178,7 +178,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadControl(input, out var control)) return control;
         if (input is IDelegateCreationOperation naming && type is INamedTypeSymbol { DelegateInvokeMethod: not null } &&
             naming.Parent is IArgumentOperation { Parameter.Ordinal: 1, Parent: IInvocationOperation view } &&
-            matcher.Match(view.TargetMethod).Binding is { ResultRuleId: "ddl.mapped-view" or "cte.query-model" })
+            matcher.Match(view.TargetMethod).Binding is { ResultRuleId: "ddl.mapped-view" or "cte.query-model" or "metadata.cte-declaration" })
             return ReadProjectionName(naming);
         if (TryReadRecursiveCte(input, out var recursive)) return recursive;
         if (TryReadDeltaImage(input, out var image)) return image;

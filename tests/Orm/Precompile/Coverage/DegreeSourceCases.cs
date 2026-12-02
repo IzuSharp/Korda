@@ -18,14 +18,19 @@ internal static class DegreeSourceCases
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
         var symbols = catalog.Bindings.ToDictionary(binding => binding.DocumentationId);
         var profiles = MathProfileCases.Profiles(false).Select(p => p with { Opportunistic = true }).ToImmutableArray();
+        var failures = new List<string>();
         foreach (var group in cases.GroupBy(row => row.Group))
         {
             var path = Path.Combine(directory, group.Key + ".cs");
             var text = SourceText.From(File.ReadAllText(path), Encoding.UTF8, SourceHashAlgorithm.Sha256);
             var tree = CSharpSyntaxTree.ParseText(text, path: path);
             var compilation = basis.AddSyntaxTrees(tree);
-            if (compilation.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error) is { } error)
-                throw new InvalidDataException(error.ToString());
+            var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
+            if (errors.Length != 0)
+            {
+                failures.AddRange(errors.Select(error => error.ToString()));
+                continue;
+            }
             var model = compilation.GetSemanticModel(tree);
             var declarations = tree.GetRoot().DescendantNodes().OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == group.Key)
                 .Members.OfType<MethodDeclarationSyntax>().ToDictionary(m => m.Identifier.ValueText);
@@ -36,15 +41,20 @@ internal static class DegreeSourceCases
             foreach (var row in group)
             {
                 var declaration = declarations[row.Method];
-                var candidates = declaration.DescendantNodes().OfType<InvocationExpressionSyntax>()
-                    .Select(call => model.GetSymbolInfo(call).Symbol).OfType<IMethodSymbol>()
+                var candidates = declaration.DescendantNodes().Where(node => node is InvocationExpressionSyntax or MemberAccessExpressionSyntax)
+                    .Select(node => model.GetSymbolInfo(node).Symbol)
+                    .Select(symbol => symbol is IPropertySymbol property ? property.GetMethod : symbol as IMethodSymbol)
+                    .OfType<IMethodSymbol>()
                     .Select(method => (method.ReducedFrom ?? method).OriginalDefinition)
-                    .ToArray();
+                    .Distinct<IMethodSymbol>(SymbolEqualityComparer.Default).ToArray();
                 bool bound = candidates.Any(method => method.GetDocumentationCommentId() == row.Symbol && catalog.Matches(method, symbols[row.Symbol]));
                 var site = sites.Single(s => declaration.Span.Contains(s.Site.SourceSpan));
                 if (!bound || site.Plan is null || site.Plan.Variants.Single().Templates.Count == 0)
-                    throw new InvalidDataException($"{row.Source} requires {row.Symbol} and a compiled site: {site.Diagnostic}; " +
+                {
+                    failures.Add($"{row.Source} ({row.Method}) requires {row.Symbol} and a compiled site: {site.Diagnostic}; " +
                         string.Join(", ", candidates.Select(m => m.GetDocumentationCommentId())));
+                    continue;
+                }
                 if (row.Distinct is bool distinct && site.Plan.Variants.Single().Templates.Values.Any(template =>
                     template.Sql.Contains("select distinct", StringComparison.OrdinalIgnoreCase) != distinct))
                     throw new InvalidDataException($"The compiled CTE query changed DISTINCT for {row.Source}.");
@@ -59,5 +69,6 @@ internal static class DegreeSourceCases
                 }
             }
         }
+        if (failures.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, failures));
     }
 }

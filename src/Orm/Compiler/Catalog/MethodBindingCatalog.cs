@@ -80,7 +80,9 @@ internal sealed class MethodBindingCatalog
                     jsonOutcome ? JsonOutcomeBinding.Read(row, signature) : ReturningModelBinding.Requires(signature) ? ReturningModelBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
                 var sourceAliases = ForeignKeyReferenceAliases.TargetKind(signature.DocumentationId) is { } targetKind
                     ? ForeignKeyReferenceAliases.Read(row, signature, aliased, targetKind)
-                    : QualifiedRecordOriginBinding.Read(row, signature, aliased);
+                    : MetadataSourceAliases.Find(signature.DocumentationId) is { } metadata
+                        ? MetadataSourceAliases.Read(row, signature, aliased, metadata)
+                        : QualifiedRecordOriginBinding.Read(row, signature, aliased);
                 entries.Add((new(contextual ? null : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
                     CatalogValidator.EnumValue<ReceiverRole>(row.GetProperty("ReceiverRole")), roles, Get("SemanticRecipeId"),
                     Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, contextual ? null : Get("AvailabilityId")) { ReceiverOperations = receivers, SourceAliases = sourceAliases }, signature));

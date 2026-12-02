@@ -1,0 +1,41 @@
+using System.Collections.Immutable;
+using System.Text.Json;
+
+namespace Korda.Orm.Compiler.Catalog;
+
+internal static class MetadataSourceAliases
+{
+    internal static (string Operation, string Alias, string Rule)? Find(string id) => id switch
+    {
+        "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)" =>
+            ("metadata.a01.field.as", "atom.a01.as", "field.alias"),
+        "M:Korda.Orm.Sql.Name(Korda.Orm.SqlName,Korda.Orm.SqlName[])" =>
+            ("atom.a01.name", "metadata.a01.name.parts", "metadata.identifier"),
+        "M:Korda.Orm.SqlNamedDeclaration.GetName" =>
+            ("metadata.characterset.getname", "metadata.named.getname", "metadata.named-declaration"),
+        "M:Korda.Orm.SqlNamedDeclaration.GetQualifiedName" =>
+            ("metadata.named.getqualifiedname", "metadata.named.model-name", "metadata.named-declaration"),
+        "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},Korda.Orm.SqlName)" =>
+            ("atom.a01.as", "metadata.a01.field.as", "metadata.closed-field"),
+        "M:Korda.Orm.FieldOperations.As``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})" =>
+            ("atom.a01.as", "metadata.a01.field.as", "metadata.closed-field"),
+        "M:Korda.Orm.TableAliases.GetAlias(Korda.Orm.TableLike)" =>
+            ("relation.table-alias-model", "metadata.a01.alias.getalias", "relation.closed-source"),
+        "M:Korda.Orm.TableAliases.GetAliased(Korda.Orm.TableLike)" =>
+            ("relation.table-alias-model", "metadata.a01.alias.getaliased", "relation.closed-source"),
+        _ => null
+    };
+
+    internal static ImmutableArray<string> Read(JsonElement row, SignatureIdentity method, bool aliased,
+        (string Operation, string Alias, string Rule) expected)
+    {
+        if (!aliased || method.Assembly != typeof(Sql).Assembly.FullName ||
+            row.GetProperty("OperationId").GetString() != expected.Operation ||
+            row.GetProperty("AvailabilityId").GetString() != expected.Operation ||
+            row.GetProperty("ResultRuleId").GetString() != expected.Rule ||
+            row.GetProperty("SourceAliases").EnumerateArray().Select(CatalogValidator.Text).ToArray() is not [var alias] ||
+            alias != expected.Alias)
+            throw CatalogValidator.Invalid("Invalid metadata source alias for " + method.DocumentationId);
+        return [alias];
+    }
+}
