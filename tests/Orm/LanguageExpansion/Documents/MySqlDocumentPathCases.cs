@@ -320,7 +320,23 @@ internal static class MySqlDocumentPathCases
             Emit("conditional", query.WithConditionalWrapper().NullOnEmpty());
             Emit("wrapped", query.WithUnconditionalWrapper().WithJsonOnEmpty(JsonPathOutcome.EmptyObject));
             Emit("query-error", query.ErrorOnEmpty().NullOnError());
-            Reject(Sql.JsonQuery(input, Sql.Value("$.n", SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-parameter");
+            var pathParameter = Sql.Param("selector", SqlTypes.Text);
+            var dynamicPath = Sql.Value(pathParameter);
+            EmitBoundPath("value", Sql.JsonValue(input, dynamicPath).Returning(SqlTypes.NullableText)
+                .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
+            EmitBoundPath("wrapped", Sql.JsonQuery(input, dynamicPath).Returning(Sql.NullableJsonType)
+                .WithUnconditionalWrapper().NullOnEmpty().NullOnError());
+            Reject(Sql.JsonQuery(input, source.Column("selector", SqlTypes.Text)).NullOnEmpty(), "document.json-table-path.path-parameter");
+            void EmitBoundPath<T>(string name, Field<T> field)
+            {
+                var slots = new List<ParameterNode>();
+                var writer = new TestWriter(profile, slots.Add);
+                string sql = writer.Render(field.Node);
+                if (!slots.SequenceEqual(new[] { new ParameterNode(document.Id, Sql.NullableJsonType.Descriptor),
+                    new ParameterNode(pathParameter.Id, SqlTypes.Text.Descriptor) { Constraint = ParameterValueConstraint.MySqlJsonMemberIndexPath } }))
+                    throw new InvalidOperationException("The document and constrained path must each occur once.");
+                File.WriteAllText(Path.Combine(directory, family + "-path-bound-" + name + ".sql"), "SELECT " + sql);
+            }
             foreach (string route in new[] { "json-path.terminal-array.nullable-json", "json-query.terminal-array.nullable-text", "json-value.terminal-array.nullable-text" })
             {
                 var supported = new List<string> { "returning", "default-on-empty", "default-on-error", "error-on-empty", "error-on-error", "null-on-empty", "null-on-error" };

@@ -35,32 +35,30 @@ def build(directory, mode):
 
 
 def verify(directory):
-    expected = {receiver + policy + path: path for receiver in RECEIVERS
-                for policy in POLICIES for path in PATHS if path not in AVAILABLE}
     write(directory)
-    rejected = {}
-    for num, line in enumerate((directory / "CompiledPathPolicies.cs").read_text().splitlines(), 1):
-        method = re.search(r"internal static string\? (\w+)\(", line)
-        if method and method[1] in expected:
-            rejected[num] = expected[method[1]]
-    assert len(rejected) == len(expected)
-    diagnostic = re.compile(r"CompiledPathPolicies\.cs\((\d+),\d+,\d+,\d+\): error (ORMPC\d+): (.*?) \[")
+    # The table row has no pre-command Bind phase. Its selector cannot use the
+    # constrained placeholder even when its current value shares the same spelling.
+    source = directory / "CompiledColumnPath.cs"
+    line = next(i for i, text in enumerate(source.read_text().splitlines(), 1) if "return Sql.Select(" in text)
+    diagnostic = re.compile(r"(\w+\.cs)\((\d+),\d+,\d+,\d+\): error (ORMPC\d+): (.*?) \[")
     for mode in ("Auto", "Require"):
         result = build(directory, mode)
         (directory / (mode + ".log")).write_text(result.stdout)
         assert result.returncode != 0 and "error CS" not in result.stdout, result.stdout
-        errors = {int(row): (code, message) for row, code, message in diagnostic.findall(result.stdout)}
-        assert set(rejected) == set(errors), errors
-        for row, path in rejected.items():
-            message = ("JSON_TABLE requires a fixed path at preparation." if path == "Runtime" else
-                       "An array wildcard, range or unverified path may select a sequence.")
-            assert errors[row] == ("ORMPC009", message), (row, path, errors[row])
+        assert set(diagnostic.findall(result.stdout)) == {
+            (source.name, str(line), "ORMPC009", "JSON_TABLE requires a fixed path at preparation.")
+        }, result.stdout
         assert not list((directory / "obj").rglob("KordaOrm/current.json"))
-        print(directory.name, mode, len(errors), "original source diagnostics")
-    write(directory, AVAILABLE)
-    result = build(directory, "Require")
-    (directory / "Accepted.log").write_text(result.stdout)
-    assert result.returncode == 0, result.stdout
+        print(directory.name, mode, "row-sourced path rejected at its original location")
+    # Keep the original-source row site available to the ordinary controls.
+    # Recompile the probe as Off while checking every genuinely prepared capture.
+    source.write_text(source.read_text().replace("internal static class CompiledColumnPath",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "The selected provider requires a captured path.")]\n'
+        'internal static class CompiledColumnPath'))
+    for mode in ("Auto", "Require"):
+        result = build(directory, mode)
+        (directory / ("Accepted-" + mode + ".log")).write_text(result.stdout)
+        assert result.returncode == 0, result.stdout
     # Every local candidate has the same fixture version. A developer's existing
     # cache can otherwise supply another archive with different path support.
     config = ET.parse(directory / "NuGet.Config")
@@ -74,8 +72,8 @@ def verify(directory):
     pointer, = (directory / "obj").rglob("KordaOrm/current.json")
     manifest = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"] / "manifest.json"
     data = json.loads(manifest.read_bytes())
-    accepted = [s for s in data["sites"] if s["classification"] == "Compiled"]
-    assert len(accepted) == sum(s["classification"] == "RuntimeExplicit" for s in data["sites"]) == len(AVAILABLE) * len(RECEIVERS) * len(POLICIES)
+    accepted = [s for s in data["sites"] if s["source"]["logicalPath"] == "CompiledPathPolicies.cs" and s["classification"] == "Compiled"]
+    assert len(accepted) == sum(s["classification"] == "RuntimeExplicit" and s["source"]["logicalPath"] == "OriginalPathPolicies.cs" for s in data["sites"]) == len(AVAILABLE) * len(RECEIVERS) * len(POLICIES)
     assert all(len(s["templates"]) == len(s["candidates"]) == 1 and
                s["candidates"][0]["rejectionReason"] is None for s in accepted)
     print(directory.name, "Require", len(accepted), "selected templates")
