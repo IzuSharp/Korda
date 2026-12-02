@@ -5,13 +5,15 @@ import shutil
 from zipfile import ZipFile
 
 
-def prepare(app, feed):
+def prepare(app, feed, *, postgres=True):
     here = Path(__file__).parent
     source = (here / "PortableCarrierQueries.cs.txt").read_text()
     (app / "PortableCarrierQueries.cs").write_text(source)
     original = source[source.index("internal static class CarrierQueries"):].replace("class CarrierQueries", "class OriginalCarrierQueries")
     (app / "OrdinaryCarrierQueries.cs").write_text('using Korda.Orm; using Korda.Orm.Execution; namespace Ledger;\n'
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Ordinary carrier comparison.")]\n' + original)
+    if not postgres:
+        return
     shutil.copyfile(here / "PortableCarrierConsumer.cs.txt", app / "PortableCarrierConsumer.cs")
     package, = feed.glob("*.nupkg")
     with ZipFile(package) as archive:
@@ -22,10 +24,13 @@ def prepare(app, feed):
     (app / "korda-orm.profiles.json").write_text(json.dumps(policy))
 
 
-def check_manifest(manifest):
+def check_manifest(manifest, generation):
     sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "PortableCarrierQueries.cs"]
     assert len(sites) == 3 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in sites), sites
-    assert "pg-type.enum" in sites[0]["bindingIds"] and "pg-type.domain" in sites[1]["bindingIds"]
+    for site, family, carrier, codec in zip(sites, ("enum", "domain"), ("State", "Rank"), ("enum.labels", "domain.base")):
+        assert "pg-type.declaration" in site["bindingIds"]
+        helper = (generation / ("Site_" + site["siteId"] + ".g.cs")).read_text(encoding="utf-8-sig")
+        assert "global::Ledger." + carrier in helper and "pg." + family + "|6:ledger|" in helper and codec in helper
     assert "select.projection-shape" in sites[2]["bindingIds"]
 
 
@@ -33,12 +38,15 @@ def verify(root, config, feed, version, env, run):
     app = root / "portable-application-carriers"
     app.mkdir()
     shutil.copyfile(config, app / "NuGet.Config")
-    prepare(app, feed)
+    prepare(app, feed, postgres=False)
     project = app / "Carriers.csproj"
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
 <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]"/></ItemGroup></Project>""")
-    run("dotnet", "build", project, "-m:1", "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env)
+    run("dotnet", "build", project, "-m:1", "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
-    check_manifest(json.loads((generation / "manifest.json").read_bytes()))
+    sites = [s for s in json.loads((generation / "manifest.json").read_bytes())["sites"]
+             if s["source"]["logicalPath"] == "PortableCarrierQueries.cs"]
+    assert len(sites) == 3 and sites[2]["classification"] == "Compiled"
+    assert all(not s["templates"] and s["classification"] == "RuntimeProfileUnknown" and s["missReasons"] == ["ORMPC027"] for s in sites[:2]), sites

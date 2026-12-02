@@ -38,7 +38,7 @@ internal static class CarrierConsumer
         }
     }
 
-    internal static void Verify(string connectionString)
+    internal static async Task Verify(string connectionString)
     {
         var source = new NpgsqlSlimDataSourceBuilder(connectionString);
         using var data = source.Build();
@@ -56,7 +56,7 @@ internal static class CarrierConsumer
         var stores = new ProviderCodecCatalogBuilder().AddWrite<Rank>(type.Descriptor.Id, rank).AddRead<Rank>(type.Descriptor.Id, null, rank).Build();
         var registry = new ProviderCodecCatalogBuilder(PostgreSqlServices.DefaultCodecs).AddPostgreSqlEnum(states).AddPostgreSqlDomain(domain, stores).Build();
         var pg = PostgreSqlProfile.Create();
-        using var session = OrmSession.Borrow(db, pg, new PostgreSqlServices(pg, registry));
+        await using var session = OrmSession.Borrow(db, pg, new PostgreSqlServices(pg, registry));
         foreach (bool ordinary in new[] { false, true })
         {
             int snapshots = 0, values = 0;
