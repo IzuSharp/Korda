@@ -171,7 +171,10 @@ internal static class FixedRowComparison
         if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty ||
             method.TypeArguments.Any(t => ScalarValueType.Find(t) is null)) return false;
         bool fixedField = IsComponent(binding.OperationId) || binding.OperationId == "row.record";
-        if (!fixedField && method.TypeArguments.Any(t => t.SpecialType == SpecialType.None)) return false;
+        bool compare = binding.OperationId == "row.compare";
+        if (!fixedField && method.TypeArguments.Any(t => t.SpecialType == SpecialType.None &&
+            !(compare && t is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T })))
+            return false;
         if (binding.OperationId == "model.n01.record.read-field")
             return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters is [var source] &&
                 source.Type is INamedTypeSymbol { Name: "SqlRowRecord", TypeArguments: [INamedTypeSymbol fields] } &&
