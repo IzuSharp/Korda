@@ -30,7 +30,7 @@ def write(directory):
         if ordinary:
             lines.append('[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Check ordinary temporal SQL/JSON against compiled results.")]')
         lines += ['internal static class ' + ('Original' if ordinary else '') + 'TemporalCarriers', '{', *methods, '}']
-    lines += ['internal static class TemporalCarrierChecks', '{', '''    internal static void Run(OrmSession session)
+    lines += ['internal static class TemporalCarrierChecks', '{', '''    internal static void Run(OrmSession session, DatabaseFamily family)
     {
         static long RoundTicks(long ticks, int precision)
         {
@@ -51,6 +51,12 @@ def write(directory):
             {
                 var fallback = samples[^1];
                 var expected = round(input ?? (jsonQuery && p == 6 ? fallback : null), p);
+                if (jsonQuery && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+                {
+                    try { _ = read(session, input, fallback); }
+                    catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "document.json-table-path.returning") { continue; }
+                    throw new InvalidDataException($"Unexpected {family} JSON_QUERY temporal result.");
+                }
                 var actual = read(session,input,fallback);
                 if (!Nullable.Equals(expected, actual))
                     throw new InvalidDataException($"{typeof(T).Name} p={p} query={jsonQuery} input={input} expected={expected} actual={actual}");

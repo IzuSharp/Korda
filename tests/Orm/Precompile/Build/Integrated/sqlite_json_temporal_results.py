@@ -27,7 +27,7 @@ foreach (int limit in new[] { 32766, 41 })
 {
     var profile = SqliteProfile.Create(limit);
     await using var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
-    TemporalCarrierChecks.Run(session);
+    TemporalCarrierChecks.Run(session, DatabaseFamily.Sqlite);
 }
 ''')
     output = app / "publish"
