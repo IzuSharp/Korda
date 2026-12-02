@@ -1,0 +1,42 @@
+#nullable enable
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CorrelatedColumnCopy
+{
+    internal static List<string?> Read(Func<JsonText?> document, Func<int> key, Func<SqlType<int>> type, Func<OrmSession> session)
+    {
+        var row = Table.Define(Sql.Name("outcome_parent"));
+        return Sql.Select(Sql.JsonValue(Sql.Value(document()), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(Sql.Case(SqlTypes.NullableText)
+                .When(row.Column("id", type()).Eq(key()), Sql.Literal("yes", SqlTypes.NullableText))
+                .Else(Sql.Literal("no", SqlTypes.NullableText)))).From(row).OrderBy(row.Column("id", SqlTypes.Int32).Asc()).ToList(session());
+    }
+
+    internal static void Verify(OrmSession session)
+    {
+        foreach (string? fail in new[] { null, "document", "type", "key", "copy", "session" })
+        {
+            var calls = new List<string>();
+            var expected = new InvalidOperationException("application input");
+            void Mark(string name)
+            {
+                calls.Add(name);
+                if (name == fail) throw expected;
+            }
+            var custom = SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, value => { Mark("copy"); return value + 1; });
+            List<string?>? rows = null;
+            try
+            {
+                rows = Read(() => { Mark("document"); return JsonText.Parse("{}"); },
+                    () => { Mark("key"); return 1; }, () => { Mark("type"); return custom; }, () => { Mark("session"); return session; });
+            }
+            catch (InvalidOperationException error) when (ReferenceEquals(error, expected) && fail is not null) { }
+            string[] order = ["document", "type", "key", "copy", "session"];
+            int length = fail is null ? order.Length : Array.IndexOf(order, fail) + 1;
+            if (!calls.SequenceEqual(order.Take(length)) ||
+                (fail is null ? rows is null || !rows.SequenceEqual(["no", "yes", "no"]) : rows is not null))
+                throw new InvalidOperationException($"Custom column snapshot failed at {fail}. Observed {string.Join(",", calls)}.");
+        }
+    }
+}
