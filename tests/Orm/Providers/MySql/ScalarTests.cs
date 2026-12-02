@@ -70,6 +70,17 @@ internal static class ScalarTests
 
     internal static async Task SignedIntegerLiterals(OrmSession session, SqlProfile profile)
     {
+        var output = Sql.Select(Sql.One().As("v")).Projection;
+        var walk = Sql.RecursiveCte<int>("literal_walk", output.Shape, self => Sql.Select(Sql.One().As("v"))
+            .UnionAll(Sql.Select(Sql.Two().As("v")).From(self).Where(self.Column("v", SqlTypes.Int32).Eq(Sql.One()))));
+        var named = Sql.WithRecursive(walk).SelectFrom(Sql.Name("literal_walk"), output);
+        if (SqlRenderer.Render(named, profile).Result.Columns[0].ConversionId != "cast.int32.checked" ||
+            !(await named.ToListAsync(session)).Order().SequenceEqual([1, 2]))
+            throw new InvalidOperationException("A named recursive CTE lost the integer conversion from its anchor.");
+        var qualified = Sql.WithRecursive(walk).SelectFrom(Sql.Name("physical_schema", "literal_walk"), output);
+        if (SqlRenderer.Render(qualified, profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("A qualified physical table inherited a CTE's result conversion.");
+
         var ordered = Sql.Select(Sql.One()).OrderBy(Sql.Value(2).Desc().NullsLast());
         if (await ordered.SingleAsync(session) != 1)
             throw new InvalidOperationException("A bound integer sort key changed the selected column.");
