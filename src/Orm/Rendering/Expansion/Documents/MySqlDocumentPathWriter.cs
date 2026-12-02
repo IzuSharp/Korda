@@ -41,6 +41,12 @@ internal static class MySqlDocumentPathWriter
             MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, ranges);
             return;
         }
+        if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&
+            document is ParameterNode or LiteralNode && MySqlJsonMemberWriter.RootMember(path.Value) is { } member)
+        {
+            MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, member: member);
+            return;
+        }
         bool sequence = path.Value.EndsWith("[*]", StringComparison.Ordinal);
         if (SingleTargetJsonPath.Normalize(sequence ? path.Value[..^3] : path.Value, writer.Profile.Family) is not { } normalized)
             throw Guard("path-cardinality", "An array wildcard, range or unverified path may select a sequence.");

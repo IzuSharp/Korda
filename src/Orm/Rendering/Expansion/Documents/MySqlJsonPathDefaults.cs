@@ -4,7 +4,7 @@ namespace Korda.Orm;
 internal static class MySqlJsonPathDefaults
 {
     internal static void Write(JsonConstructionNode node, SqlNode document, string path, bool sequence, ISqlWriter writer, int enclosingBytes,
-        MySqlJsonSubscriptWriter.Selection? ranges = null)
+        MySqlJsonSubscriptWriter.Selection? ranges = null, MySqlJsonMemberWriter.Selection? member = null)
     {
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = (node.Returning ?? node.ResultType) == SqlTypes.NullableText.Descriptor;
@@ -16,28 +16,29 @@ internal static class MySqlJsonPathDefaults
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, () =>
             Reject("default-scope", "The document fallback column must have a visible qualifier and its declared value type."));
         string alias = prefix + "j";
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
+        bool counted = !mysql && member is not null;
         string parent = alias + ".v";
         string isArray = $"JSON_TYPE({parent})='ARRAY'";
-        string multiple = $"({isArray} AND JSON_LENGTH({parent})>1)";
-        string item = sequence
+        string multiple = counted ? alias + ".present>1" : $"({isArray} AND JSON_LENGTH({parent})>1)";
+        string item = sequence && !counted
             ? $"(CASE WHEN {isArray} THEN JSON_EXTRACT({parent},'$[0]') ELSE COALESCE({parent},'null') END)"
             : $"COALESCE({parent},'null')";
 
         bool wrapped = query && node.Wrapper is JsonWrapper.Conditional or JsonWrapper.Unconditional;
-        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         if (!text) writer.Write("JSON_EXTRACT(");
         writer.Write("(SELECT ");
         if (text) writer.Write("CAST(");
         writer.Write("CASE");
-        if (ranges?.Strict == true)
+        if (ranges?.Strict == true || member?.Strict == true)
         {
-            writer.Write(" WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
+            writer.Write(counted ? " WHEN " + alias + ".present<0 THEN " : " WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
             Fallback(node.OnError);
         }
         writer.Write($" WHEN {alias}.present=0");
-        if (sequence) writer.Write($" OR ({isArray} AND JSON_LENGTH({parent})=0)");
+        if (sequence && !counted) writer.Write($" OR ({isArray} AND JSON_LENGTH({parent})=0)");
         writer.Write(" THEN ");
-        Fallback(node.OnEmpty);
+        Fallback(node.OnEmpty, empty: true);
         if (!wrapped && (sequence || !query))
         {
             writer.Write(" WHEN ");
@@ -63,7 +64,7 @@ internal static class MySqlJsonPathDefaults
         }
         writer.Write(" END");
         if (text) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
-        if (ranges is null)
+        if (ranges is null && member is null)
         {
             writer.Write(" FROM JSON_TABLE(");
             if (mysql) writer.Write("CAST(");
@@ -72,12 +73,19 @@ internal static class MySqlJsonPathDefaults
             writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
                 "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + ")");
         }
+        else if (counted)
+        {
+            writer.Write(" FROM ");
+            MySqlJsonMemberWriter.WriteMariaRows(document, member!, wrapped, writer);
+            writer.Write(" AS " + alias + ")");
+        }
         else
         {
             // A computed range is already a JSON array. MySQL does not accept a scalar
             // subquery as a JSON_TABLE argument. Keep SQL NULL documents as zero input rows.
             writer.Write(" FROM (SELECT 1 AS present, d.a AS v FROM (SELECT ");
-            MySqlJsonSubscriptWriter.Write(document, ranges, wrapped, writer);
+            if (member is not null) MySqlJsonMemberWriter.WriteMySql(document, member, writer);
+            else MySqlJsonSubscriptWriter.Write(document, ranges!, wrapped, writer);
             writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + ")");
         }
         if (!text) writer.Write(", '$')");
@@ -99,11 +107,18 @@ internal static class MySqlJsonPathDefaults
 
         void Error() => writer.Write("(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS k_error WHERE " + alias + ".present>=0)");
 
-        void Fallback(DocumentOutcome outcome)
+        void Fallback(DocumentOutcome outcome, bool empty = false)
         {
             switch (outcome.Policy)
             {
                 case DocumentOnOutcome.Default or DocumentOnOutcome.Null: writer.Write("NULL"); break;
+                case DocumentOnOutcome.Error when member is not null:
+                    // Ask the engine to raise its native missing-member or non-scalar
+                    // JSON_TABLE error. Correlation keeps evaluation in the selected arm.
+                    string pathClause = empty ? "PATH '$.missing' ERROR ON EMPTY" : "PATH '$' ERROR ON ERROR";
+                    writer.Write("(SELECT v FROM JSON_TABLE(JSON_ARRAY(" + alias + ".present), '$' COLUMNS(v LONGTEXT " +
+                        pathClause + ")) AS j)");
+                    break;
                 case DocumentOnOutcome.Error: Error(); break;
                 case DocumentOnOutcome.Value:
                     if (text) writer.Visit(outcome.DefaultValue!, 0);

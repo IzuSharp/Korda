@@ -13,7 +13,7 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = 0
 
-    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None):
+    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None, group_limit=None):
         nonlocal executed
         selected = (directory / (prefix + "-path-" + case + ".sql")).read_text()
         representation = document if raw else json.dumps(document, ensure_ascii=False)
@@ -35,17 +35,78 @@ def verify(client, family, directory, env=None):
             missing, invalid = map(sql_value, fallbacks)
             values = f"SET @e={missing}, @r={invalid}; "
         arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
-        if case == "serialized-default":
+        if case in ("serialized-default", "text-captured-missing"):
             arguments = "@e,@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
                   values + "PREPARE j FROM @stmt; EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
+        if group_limit is not None:
+            script = f"SET SESSION group_concat_max_len={int(group_limit)}; " + script
         if metadata:
             script += " SHOW COLUMNS FROM korda_document_path_type;"
         executed += 1
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
 
     verify_root_subscripts(execute)
+
+    if mysql:
+        for document, expected in (({}, "from parameter"), ({"n": 12}, "12"), (None, "NULL")):
+            current = execute("text-captured-missing", document, fallbacks=("from parameter", None))
+            assert current.returncode == 0 and current.stdout.rstrip("\n") == expected, (document, current.stderr, current.stdout)
+
+    if not mysql:
+        items = [{"n": "a" * 80}, {"n": "b" * 80}]
+        large = execute("member-query-auto", items, group_limit=32)
+        assert large.returncode == 0 and json.loads(large.stdout) == [item["n"] for item in items], large
+        duplicates = '[{"n":1,"n":"' + "a" * 80 + '"},{"n":2,"n":"' + "b" * 80 + '"}]'
+        no_array = execute("member-value-auto", duplicates, raw=True, group_limit=32)
+        assert no_array.returncode == 0 and no_array.stdout.strip() == "invalid", no_array
+        oversized = execute("member-query-auto", duplicates, raw=True, group_limit=32)
+        assert oversized.returncode and "1242" in oversized.stderr, oversized
+
+    for label, document, value, query in (
+        ("auto", '[{"n":3},{"n":5}]', "invalid", "[3,5]"),
+        ("lax", '[null,{"n":[7,8]}]', "invalid", "[7,8]"),
+        ("strict", '[{"n":3}]', "invalid", "invalid"),
+        ("auto", '{"n":1,"n":2}', "2", "2"),
+        ("lax", '[{"n":1,"n":2},{"n":3,"n":4}]', "invalid", "[2,4]"),
+        ("auto", '[{"n":true},[{"n":4}]]', "true", "true"),
+        ("strict", '{"n":null,"n":3}', "3", "3"),
+        ("upper", '{"n":2,"N":5}', "5", "5"),
+        ("strict-upper", '{"n":2}', "invalid", "invalid"),
+        ("missing", '{"n":2}', "missing", "missing"),
+    ):
+        for op, expected in (("value", value), ("query", query)):
+            got = execute(f"member-{op}-{label}", document, raw=True)
+            assert got.returncode == 0, (label, op, document, got.stderr)
+            actual = got.stdout.rstrip("\n")
+            if op == "query" and expected not in ("invalid", "missing"):
+                assert json.loads(actual) == json.loads(expected), (label, document, expected, actual)
+            else:
+                assert actual == expected, (label, document, expected, actual)
+
+    for mode in ("lax", "strict"):
+        for doc, value, query in [
+            ('{"n":1,"n":3}', '3', '3'), ('{"n":null}', 'NULL', 'null'),
+            ('{"n":[4]}', 'NULL', '[4]'), ('{}', 'NULL', 'NULL'),
+            ('[{"n":1},{"n":2}]', 'NULL', '[1,2]' if mode == "lax" else 'NULL'),
+            (None, 'NULL', 'NULL')
+        ]:
+            for role, expected in (("value", value), ("query", query)):
+                got = execute(f"member-json-{role}-{mode}", doc, raw=True)
+                assert got.returncode == 0, (mode, role, doc, got.stderr)
+                raw = got.stdout.rstrip("\n")
+                if expected == "NULL": assert raw == "NULL", (mode, role, doc, raw)
+                else: assert json.loads(raw) == json.loads(expected), (mode, role, doc, raw)
+                hard = execute(f"member-json-{role}-error-{mode}", doc, raw=True)
+                empty = doc == '{}' and mode == 'lax'
+                invalid = (doc == '{}' and mode == 'strict' or doc == '[{"n":1},{"n":2}]' or
+                           role == "value" and doc == '{"n":[4]}')
+                if empty or invalid:
+                    code = ("3665" if empty else "3666") if mysql else ("4176" if empty else "4178")
+                    assert hard.returncode and code in hard.stderr, (mode, role, doc, hard.stderr)
+                else:
+                    assert hard.returncode == 0 and hard.stdout == got.stdout, (mode, role, doc, hard)
 
     for case in ("query", "conditional", "wrapped", "serialized", "serialized-wrapped"):
         for document in (None, {}, {"n": None}, {"n": True}, {"n": "é"}, {"n": [1, 2]}, {"n": {"nested": 5}}):
