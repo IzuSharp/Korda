@@ -21,18 +21,37 @@ internal static class MariaJsonColumnMembers
     private static void WriteSelection(ColumnNode column, MySqlJsonMemberChain chain, bool cardinality, ISqlWriter writer)
     {
         string final = chain.Steps.Count.ToString(CultureInfo.InvariantCulture);
-        string count = "COUNT(CASE WHEN d" + final + ".found=1 OR k" + final + ".n IS NOT NULL THEN 1 END)";
+        bool lastIndex = chain.Steps[^1] is MySqlJsonMemberChain.Subscript;
+        string lastFound = Found(final, lastIndex);
+        string lastValue = Item(final, lastIndex);
+        string count = "COUNT(CASE WHEN " + lastFound + " THEN 1 END)";
         writer.Write(cardinality
             ? chain.Strict ? "CASE WHEN " + count + "<COUNT(*) THEN -1 ELSE " + count + " END" : count
-            : "CASE WHEN " + count + "=1 THEN MAX(CASE WHEN k" + final + ".n IS NOT NULL THEN k" + final + ".v ELSE d" + final + ".v END) END");
+            : "CASE WHEN " + count + "=1 THEN MAX(" + lastValue + ") END");
         writer.Write(" FROM JSON_TABLE(");
         writer.Visit(column, 0);
         writer.Write(",'$' COLUMNS(v JSON PATH '$')) AS m0");
         string previous = "m0.v";
+        string found = "TRUE";
         for (int index = 0; index < chain.Steps.Count; index++)
         {
-            var member = chain.Steps[index];
             string i = (index + 1).ToString(CultureInfo.InvariantCulture);
+            if (chain.Steps[index] is MySqlJsonMemberChain.Subscript subscript)
+            {
+                string array = "COALESCE(JSON_TYPE(ix" + i + ".v)='ARRAY',FALSE)";
+                string length = "CASE WHEN " + array + " THEN JSON_LENGTH(ix" + i + ".v) ELSE 1 END";
+                string position = subscript.Position(length);
+                string valid = position + " BETWEEN 0 AND (" + length + ")-1";
+                writer.Write(" LEFT JOIN JSON_TABLE(COALESCE(" + previous + ",'null'),'$' COLUMNS(v JSON PATH '$')) AS ix" +
+                    i + " ON " + found + " LEFT JOIN JSON_TABLE(CASE WHEN " + array + " AND " + valid +
+                    " THEN COALESCE(JSON_EXTRACT(ix" + i + ".v,CONCAT('$['," + position + ",']')),'null') ELSE COALESCE(ix" +
+                    i + ".v,'null') END,'$' COLUMNS(n FOR ORDINALITY,v JSON PATH '$')) AS a" + i +
+                    " ON (" + found + ") AND " + valid + (chain.Strict ? " AND " + array : ""));
+                previous = Item(i, true);
+                found = Found(i, true);
+                continue;
+            }
+            var member = ((MySqlJsonMemberChain.Member)chain.Steps[index]).Selection;
             string unwrap = chain.Strict ? "FALSE" : "JSON_TYPE(" + previous + ")='ARRAY'";
             string item = "CASE WHEN " + unwrap + " THEN e" + i + ".v ELSE " + previous + " END";
             string resolve = "(JSON_TYPE(" + item + ")='OBJECT' AND (LOCATE(CHAR(92)," + item + ")<>0 OR JSON_LENGTH(" +
@@ -48,8 +67,15 @@ internal static class MariaJsonColumnMembers
                 " LEFT JOIN " + keys + " AS k" + i + " ON BINARY k" + i + ".label=" + label +
                 " AND NOT EXISTS (SELECT 1 FROM " + keys + " AS later WHERE BINARY later.label=" + label +
                 " AND later.n>k" + i + ".n)");
-            previous = "CASE WHEN k" + i + ".n IS NOT NULL THEN k" + i + ".v ELSE d" + i + ".v END";
+            previous = Item(i, false);
+            found = Found(i, false);
         }
         writer.Write(" HAVING COUNT(*)>0");
     }
+
+    private static string Found(string i, bool subscript) => subscript ? "a" + i + ".n IS NOT NULL" :
+        "(d" + i + ".found=1 OR k" + i + ".n IS NOT NULL)";
+
+    private static string Item(string i, bool subscript) => subscript ? "a" + i + ".v" :
+        "CASE WHEN k" + i + ".n IS NOT NULL THEN k" + i + ".v ELSE d" + i + ".v END";
 }

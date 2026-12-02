@@ -3,8 +3,19 @@ using System.Text;
 
 namespace Korda.Orm;
 
-internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberWriter.Selection> Steps)
+internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberChain.Step> Steps)
 {
+    internal abstract record Step;
+    internal sealed record Member(MySqlJsonMemberWriter.Selection Selection) : Step;
+    internal sealed record Subscript(SqlJsonSubscripts.Bound Bound) : Step
+    {
+        internal string Position(string length) => Bound.FromLast
+            ? "(" + length + " - 1 + " + Bound.Offset.ToString(CultureInfo.InvariantCulture) + ")"
+            : Bound.Offset.ToString(CultureInfo.InvariantCulture);
+    }
+
+    internal bool HasEscapedMember => Steps.OfType<Member>().Any(step => step.Selection.PathToken.Contains('\\'));
+
     internal static MySqlJsonMemberChain? ForInput(SqlNode document, string path)
     {
         if (document is not (LiteralNode or ParameterNode or ColumnNode) || Parse(path) is not { } chain) return null;
@@ -20,8 +31,19 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             path = SqlJsonSubscripts.TrimStart(path[split..]);
         if (path.IsEmpty || path[0] != '$') return null;
         path = path[1..];
-        List<MySqlJsonMemberWriter.Selection> steps = [];
-        while (MySqlJsonMemberWriter.TakeMember(ref path, strict, out var member)) steps.Add(member!);
+        List<Step> steps = [];
+        while (!path.IsEmpty)
+        {
+            if (MySqlJsonMemberWriter.TakeMember(ref path, strict, out var member))
+                steps.Add(new Member(member!));
+            else if (path[0] == '[' && path.IndexOf(']') is > 1 and var end &&
+                SqlJsonSubscripts.Parse(path[1..end]) is [{ First: var first, Last: var last }] && first == last)
+            {
+                steps.Add(new Subscript(first));
+                path = path[(end + 1)..];
+            }
+            else return null;
+        }
         return path.IsEmpty && steps.Count > 1 ? new(strict, steps) : null;
     }
 
@@ -62,7 +84,13 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         for (int index = 0; index < Steps.Count; index++)
         {
             string i = (index + 1).ToString(CultureInfo.InvariantCulture);
-            var member = Steps[index];
+            if (Steps[index] is Subscript indexStep)
+            {
+                WriteIndex(previous, i, indexStep, writer);
+                previous = "s" + i;
+                continue;
+            }
+            var member = ((Member)Steps[index]).Selection;
             string path = "'$." + member.SqlToken + "'";
             if (!mysql)
             {
@@ -122,6 +150,20 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
         writer.Write(" END AS v FROM d CROSS JOIN hits");
         if (wrapped && !mysql) writer.Write(" CROSS JOIN sizes CROSS JOIN packed");
         writer.Write(")");
+    }
+
+    private void WriteIndex(string previous, string index, Subscript step, ISqlWriter writer)
+    {
+        const string array = "COALESCE(JSON_TYPE(v)='ARRAY',FALSE)";
+        string length = "CASE WHEN " + array + " THEN JSON_LENGTH(v) ELSE 1 END";
+        string valid = "atidx BETWEEN 0 AND size-1" + (Strict ? " AND isarr" : "");
+        writer.Write(", bounds" + index + " AS (SELECT pos,v,bad," + array + " AS isarr," +
+            length + " AS size FROM " + previous + "), indices" + index +
+            " AS (SELECT bounds" + index + ".*," + step.Position("size") + " AS atidx FROM bounds" + index +
+            "), s" + index + " AS (SELECT pos,CASE WHEN isarr AND atidx BETWEEN 0 AND size-1 THEN " +
+            "JSON_EXTRACT(v,CONCAT('$[',atidx,']')) ELSE v END AS v," +
+            (Strict ? "bad<>0 OR NOT (" + valid + ")" : "0") + " AS bad FROM indices" + index +
+            (Strict ? ")" : " WHERE " + valid + ")"));
     }
 
     private void WriteMariaStep(string previous, string i, MySqlJsonMemberWriter.Selection member, ISqlWriter writer)

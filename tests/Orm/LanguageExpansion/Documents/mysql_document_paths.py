@@ -29,6 +29,17 @@ def verify(client, family, directory, env=None):
                              input=fixture + selection, text=True, capture_output=True, env=env)
         assert run.returncode == 0 and run.stdout.splitlines() == expected, (shape, run)
         executed += 1
+    physical_inputs = [(1, '{"items":[[{"v":"nested"}]]}'), (2, '{"items":[[{"v":"left"},{"v":"right"}]]}'),
+                       (3, '{"items":[[{"v":"last","v":"final"}]]}'), (4, '{}'), (5, '{"items":[null]}')]
+    for shape, expected in (("indexed-text", ["nested", "invalid", "final", "missing", "missing"]),
+                            ("indexed-query", ['"nested"', "NULL", '"final"', "NULL", "NULL"])):
+        selection = (directory / (prefix + "-column-chain-" + shape + ".sql")).read_text()
+        values = ",".join(f"({row},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for row, doc in physical_inputs)
+        fixture = "CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); INSERT INTO member_source VALUES " + values + "; "
+        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+                                input=fixture + selection, text=True, capture_output=True, env=env)
+        assert result.returncode == 0 and result.stdout.splitlines() == expected, (shape, result)
+        executed += 1
     if not mysql:
         # The direct outer JSON input in a WITH definition fails to bind on MariaDB 11.8.
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
@@ -60,7 +71,7 @@ def verify(client, family, directory, env=None):
             missing, invalid = map(sql_value, fallbacks)
             values = f"SET @e={missing}, @r={invalid}; "
         arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
-        if case in ("serialized-default", "text-captured-missing", "chain-captured-empty"):
+        if case in ("serialized-default", "text-captured-missing", "chain-captured-empty", "indexed-captured-empty"):
             arguments = "@e,@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
@@ -79,7 +90,23 @@ def verify(client, family, directory, env=None):
         caught = execute("chain-captured-empty", doc, fallbacks=("caught", None))
         assert not caught.returncode and caught.stdout.strip() == expected, (family, caught)
 
+    for doc, expected in (({}, "caught"), ({"nested": [[{"n": 17}]]}, "17"), (None, "NULL")):
+        caught = execute("indexed-captured-empty", doc, fallbacks=("caught", None))
+        assert not caught.returncode and caught.stdout.strip() == expected, (family, caught)
+
     for name, document, value, query in (
+        ("subscript", '{"items":[[{"v":"nested"}]]}', "nested", '"nested"'),
+        ("subscript", '{"items":[[{"v":"left"},{"v":"right"}]]}', "invalid", '["left","right"]'),
+        ("subscript", '{"items":[[{"v":"first","v":"last"}]]}', "last", '"last"'),
+        ("subscript", '{"items":{"v":"singleton"}}', "singleton", '"singleton"'),
+        ("subscript", '{"items":[]}', "missing", "missing"),
+        ("strict-subscript", '{"items":[[{"v":"nested"}]]}', "invalid", "invalid"),
+        ("strict-subscript", '{"items":[{"v":null}]}', "NULL", "null"),
+        ("strict-subscript", '{"items":[]}', "invalid", "invalid"),
+        ("last-member", '{"items":[{"v":1},{"v":2},{"v":3}]}', "2", "2"),
+        ("last-member", '{"items":{"v":1}}', "missing", "missing"),
+        ("last-index", '{"items":[1,2,null]}', "NULL", "null"),
+        ("last-index", '{"items":3}', "invalid", "invalid"),
         ("nested", '[{"n":{"k":1}},{"n":{"k":3}}]', "invalid", "[1,3]"),
         ("nested", '{"n":[{"k":2},{"k":4}]}', "invalid", "[2,4]"),
         ("nested", '{"n":[[{"k":8}]]}', "missing", "missing"),
@@ -275,7 +302,7 @@ def verify(client, family, directory, env=None):
     assert control.returncode == 0 and json.loads(control.stdout) == 7, (control.stdout, control.stderr)
     for document, expected in ((None, "NULL"), ({}, "NULL"), ({"n": []}, "NULL"),
                                ({"n": [None]}, "null"), ({"n": [2, 7]}, "7"),
-                               ({"n": 7}, "7" if mysql else "NULL")):
+                               ({"n": 7}, "7")):
         result = execute("last", document)
         assert result.returncode == 0 and result.stdout.strip() == expected, (document, result.stdout, result.stderr)
     for values, expected in (([], "missing"), ([[{"x.y": "only"}]], "missing"),
