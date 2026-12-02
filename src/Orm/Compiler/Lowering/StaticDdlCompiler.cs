@@ -31,7 +31,12 @@ internal static class StaticDdlCompiler
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var relations = new RelationId.AllocationScope();
         var operands = new StructuralSqlOperand(matcher, recipes) { CaptureDdlParameters = true };
-        if (finish!.ResultRuleId == "statement.part")
+        if (finish!.ResultRuleId == "query.select-command" && finish.OperationId == "select.into-command")
+        {
+            var destination = operands.SelectInto(completion, out problem);
+            return destination is null ? null : new(completion, destination, recipes.ToImmutable(), relations.Used, [.. operands.TableReads]);
+        }
+        if (finish.ResultRuleId == "statement.part")
         {
             var statement = operands.ProveStatement(completion, out problem);
             return statement is null ? null : new(completion, statement, recipes.ToImmutable(), relations.Used, [.. operands.TableReads]) { InlineParameters = [.. operands.InlineParameters] };
