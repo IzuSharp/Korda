@@ -15,7 +15,7 @@ internal static class ParameterConstraintValidator
                 occurrence.Type.ClrIdentity == Int64Identity,
             ParameterValueConstraint.NonNegativeInt32 or ParameterValueConstraint.PercentageInt32 => occurrence.Type.Id.Value == "int32" &&
                 occurrence.Type.ClrIdentity == Int32Identity,
-            ParameterValueConstraint.SqliteJsonMemberIndexPath => occurrence.Type.Id.Value == "text" &&
+            ParameterValueConstraint.SqliteJsonMemberIndexPath or ParameterValueConstraint.MySqlJsonMemberIndexPath => occurrence.Type.Id.Value == "text" &&
                 occurrence.Type.ClrIdentity == StringIdentity,
             _ => false
         };
@@ -53,6 +53,13 @@ internal static class ParameterConstraintValidator
                     "The bound SQLite SQL/JSON path requires a root, named members and nonnegative array indices.");
             return;
         }
+        if (occurrence.Constraint == ParameterValueConstraint.MySqlJsonMemberIndexPath && value is string mysqlPath)
+        {
+            if (!SqliteMemberIndexPath.Accepts(mysqlPath) || !PortableMemberIndexTokens(mysqlPath))
+                throw new KordaOrmException("KORM-DIALECT-001", "document.json-table-path.path-parameter",
+                    "The bound MySQL-family SQL/JSON path requires ASCII member names and nonnegative Int32 array indices.");
+            return;
+        }
         bool negative = occurrence.Constraint switch
         {
             ParameterValueConstraint.NonNegativeInt64 when typeof(T) == typeof(long) => Unsafe.As<T, long>(ref value) < 0,
@@ -61,5 +68,22 @@ internal static class ParameterConstraintValidator
         };
         if (negative)
             throw new KordaOrmException("KORM-BIND-005", "Bind", "The parameter must be nonnegative.");
+    }
+
+    private static bool PortableMemberIndexTokens(string path)
+    {
+        for (int i = 0; i < path.Length; i++)
+        {
+            char token = path[i];
+            if (token == '[')
+            {
+                int start = ++i;
+                while (i < path.Length && char.IsAsciiDigit(path[i])) i++;
+                if (i == start || i == path.Length || path[i] != ']') return false;
+            }
+            else if (!char.IsAsciiLetterOrDigit(token) && token is not ('_' or '$' or '.' or ' ' or '\t' or '\r' or '\n'))
+                return false;
+        }
+        return true;
     }
 }

@@ -178,6 +178,12 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
                 (Strict ? ")" : " WHERE found=1)"));
         }
 
+        WriteResult(previous, wrapped, writer);
+    }
+
+    internal static void WriteResult(string previous, bool wrapped, ISqlWriter writer)
+    {
+        bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
         writer.Write(", hits AS (SELECT COUNT(*) AS n,COALESCE(MAX(bad),0) AS bad FROM " + previous + ")");
         if (wrapped && mysql)
             writer.Write(", packed AS (SELECT JSON_ARRAYAGG(JSON_EXTRACT(COALESCE(v,'null'),'$')) OVER " +
