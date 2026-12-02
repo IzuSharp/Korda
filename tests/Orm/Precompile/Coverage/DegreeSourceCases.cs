@@ -13,7 +13,7 @@ using Microsoft.CodeAnalysis.Text;
 internal static class DegreeSourceCases
 {
     private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended,
-        bool? Distinct, string? SelectedOperation, bool NoSupportedProfile, int MaterializedRecordProducers, string? Scenario);
+        bool? Distinct, string? SelectedOperation, bool NoSupportedProfile, int MaterializedRecordProducers, string? Scenario, bool RenderAndBind);
 
     internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog)
     {
@@ -54,8 +54,11 @@ internal static class DegreeSourceCases
             if (boundQueries != 0)
             {
                 var helpers = sites.Where(IsExplicitBindingHelper).ToArray();
-                if (helpers.Length != 2 * boundQueries || helpers.Any(item => item.Site.Policy != Korda.Orm.SqlPrecompilePolicy.Off))
-                    throw new InvalidDataException("Each explicitly Off bound query must retain its original Render and Bind calls.");
+                int combined = group.Count(row => row.RenderAndBind);
+                int singleCall = helpers.Count(item => item.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.RenderAndBind``", StringComparison.Ordinal));
+                if (singleCall != combined || helpers.Length != 2 * boundQueries - combined ||
+                    helpers.Any(item => item.Site.Policy != Korda.Orm.SqlPrecompilePolicy.Off))
+                    throw new InvalidDataException("The ordinary bound query lost its original render and bind operations.");
                 sites = [.. sites.Where(site => !IsExplicitBindingHelper(site))];
             }
             if (sites.Length != 2 * group.Count() || sites.Count(s => s.Site.Policy == Korda.Orm.SqlPrecompilePolicy.Off) != group.Count())
@@ -109,5 +112,6 @@ internal static class DegreeSourceCases
 
     private static bool IsExplicitBindingHelper(FrontendSite site) =>
         site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.TemplateBindingExtensions.Bind``", StringComparison.Ordinal) ||
-        site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.Render``", StringComparison.Ordinal);
+        site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.Render``", StringComparison.Ordinal) ||
+        site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.RenderAndBind``", StringComparison.Ordinal);
 }

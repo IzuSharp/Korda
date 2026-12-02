@@ -226,7 +226,7 @@ public static class PatternPredicates
         var node = condition.Node;
         var pattern = (node is NotNode negated ? negated.Expression : node) as PredicateNode;
         if (pattern is null || pattern.Operation is not (PredicateOperation.Like or PredicateOperation.NotLike
-            or PredicateOperation.LikeIgnoreCase or PredicateOperation.Similar))
+            or PredicateOperation.LikeIgnoreCase or PredicateOperation.Similar or PredicateOperation.NotSimilar))
             throw new KordaOrmException("KORM-QUERY-002", "Escape", "An escape clause requires a character pattern predicate.");
         var escaped = pattern with { Escape = escape };
         return new(node is NotNode ? SqlSemanticBuilder.Not(escaped) : escaped, condition.Captured);
