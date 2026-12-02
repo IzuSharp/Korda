@@ -115,6 +115,9 @@ internal static class ExpansionLowering
         protected override SqlNode RewriteNode(SqlNode node)
         {
             var result = Children(node);
+            if (result is TableFunctionNode finite && FiniteUnnest.Matches(finite) &&
+                Emulated(capabilities, "relation.unnest", "finite-elements", "relation.unnest.finite-elements", ExpansionPhase.BeforeDialect))
+                return Applied(finite, FiniteUnnest.Lower(finite), "relation.unnest.finite-elements");
             if (result is FunctionNode function)
             {
                 var operation = function.Function switch
