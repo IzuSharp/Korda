@@ -23,6 +23,12 @@ def verify(root, config, version, env, run):
             check = "ordered.Check"
         elif filename.startswith("PhysicalOrder"):
             check = "ordered.CheckOrder"
+        elif filename == "SortKeyTerms.cs":
+            check = "ordered.CheckTerm"
+        elif filename == "SortKeyPreferences.cs":
+            check = "ordered.CheckPreference"
+        elif filename == "OrderMetadata.cs":
+            check = "cteSession"
         elif filename.startswith("Page"):
             check = "page.Check"
         calls.append(f"{controls}.Run({check});")
