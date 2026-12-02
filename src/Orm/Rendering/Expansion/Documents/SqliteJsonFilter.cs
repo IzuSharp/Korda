@@ -51,7 +51,7 @@ internal static class SqliteJsonFilter
 
     private static string? Member(ref ReadOnlySpan<char> input)
     {
-        input = SqliteJsonSubscripts.TrimStart(input);
+        input = SqlJsonSubscripts.TrimStart(input);
         if (!input.IsEmpty && input[0] == '"')
         {
             var token = StringToken(ref input);
@@ -67,7 +67,7 @@ internal static class SqliteJsonFilter
 
     private static string? StringToken(ref ReadOnlySpan<char> input)
     {
-        input = SqliteJsonSubscripts.TrimStart(input);
+        input = SqlJsonSubscripts.TrimStart(input);
         if (input.IsEmpty || input[0] != '"') return null;
         for (int i = 1; i < input.Length; i++)
         {
@@ -98,7 +98,7 @@ internal static class SqliteJsonFilter
 
     private static bool Take(ref ReadOnlySpan<char> input, string token)
     {
-        var trimmed = SqliteJsonSubscripts.TrimStart(input);
+        var trimmed = SqlJsonSubscripts.TrimStart(input);
         if (!trimmed.StartsWith(token, StringComparison.OrdinalIgnoreCase)) return false;
         input = trimmed[token.Length..];
         return true;
