@@ -15,6 +15,7 @@ internal static class RetainedValuesCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         const string source = """
+            #nullable enable
             using System.Collections.Generic;
             using Korda.Orm;
             using Korda.Orm.Execution;
@@ -73,6 +74,8 @@ internal static class RetainedValuesCases
             throw new InvalidOperationException("Repeated VALUES rows must reuse the original five frozen scalars at eight SQL occurrences.");
         if (!CompiledSiteEmitter.TryEmit(compilation, captured, out var frozen, out reason) || frozen is null)
             throw new InvalidOperationException(reason);
-        _ = RewriteVerifier.Apply(compilation, [replacement, frozen]);
+        var rewritten = RewriteVerifier.Apply(compilation, [replacement, frozen]);
+        if (rewritten.GetDiagnostics().FirstOrDefault(d => d.Id == "CS8620") is { } nullability)
+            throw new InvalidOperationException(nullability.ToString());
     }
 }
