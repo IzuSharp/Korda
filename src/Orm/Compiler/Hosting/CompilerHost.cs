@@ -99,7 +99,13 @@ internal static class CompilerHost
                     }
                 }
                 string classification = plan is not null ? "Compiled" : site.Policy == SqlPrecompilePolicy.Off ? "RuntimeExplicit" :
-                    diagnostic?.Code switch { "ORMPC027" => "RuntimeProfileUnknown", "ORMPC003" => "RuntimeDynamic", _ => "RuntimeOptimizationMiss" };
+                    diagnostic?.Code switch
+                    {
+                        "ORMPC002" => "RuntimeMissingBinding",
+                        "ORMPC003" => "RuntimeDynamic",
+                        "ORMPC027" => "RuntimeProfileUnknown",
+                        _ => "RuntimeOptimizationMiss"
+                    };
                 var profileEvidence = (candidate.Plan?.ProfileCandidates ?? []).Select(p => new CandidateEvidence(Identity(p.Profile), p.Provenance, null))
                     .Concat(candidate.RejectedProfiles.Select(r => new CandidateEvidence(Identity(r.Candidate.Profile), r.Candidate.Provenance, r.Reason)));
                 var templateEvidence = plan?.Variants.SelectMany(v => v.Templates.OrderBy(p => p.Key, StringComparer.Ordinal)
