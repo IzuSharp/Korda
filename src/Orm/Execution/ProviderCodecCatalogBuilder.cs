@@ -39,6 +39,15 @@ public sealed class ProviderCodecCatalogBuilder
         return this;
     }
 
+    internal bool UsesDefaultScalar<T>(ProviderCodecCatalog basis, SqlTypeId id)
+    {
+        var key = new ProviderReadKey(id, null);
+        return writes.TryGetValue(id, out var output) && basis.Writes.TryGetValue(id, out var sourceOutput) &&
+            reads.TryGetValue(key, out var input) && basis.Reads.TryGetValue(key, out var sourceInput) &&
+            sourceOutput.Any(entry => entry is IWriteEntry<T> && output.Contains(entry)) &&
+            sourceInput.Any(entry => entry is IReadEntry<T> && input.Contains(entry));
+    }
+
     /// <summary>Consumes the builder and returns immutable lookup tables.</summary>
     public ProviderCodecCatalog Build()
     {

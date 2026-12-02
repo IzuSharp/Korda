@@ -165,14 +165,20 @@ public sealed class PostgreSqlServices : ProviderServices
     private static SqlTypeId EnumId(Npgsql.PostgresTypes.PostgresType wire) =>
         SqlSemanticBuilder.QualifiedTypeId("pg.enum", Sql.Name(wire.Namespace, wire.InternalName));
 
-    private static SqlTypeDescriptor? ExtensionType(Npgsql.PostgresTypes.PostgresType type) =>
-        type is Npgsql.PostgresTypes.PostgresBaseType { Namespace: "public" } ? type.InternalName switch
+    private static SqlTypeDescriptor? ExtensionType(Npgsql.PostgresTypes.PostgresType type)
+    {
+        if (type is not Npgsql.PostgresTypes.PostgresBaseType) return null;
+        var descriptor = type.InternalName switch
         {
             "citext" => AdvancedTypeCatalog.Citext.Type.Descriptor,
             "ltree" => AdvancedTypeCatalog.Ltree.Type.Descriptor,
             "hstore" => AdvancedTypeCatalog.Hstore.Type.Descriptor,
             _ => null
-        } : null;
+        };
+        if (descriptor is null || type.Namespace == "public") return descriptor;
+        var name = Sql.Name(type.Namespace, type.InternalName);
+        return descriptor with { Id = SqlSemanticBuilder.QualifiedTypeId("pg." + type.InternalName, name) };
+    }
 
     /// <inheritdoc/>
     public override void ValidateReaderColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member) =>

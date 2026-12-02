@@ -5,6 +5,18 @@ import shutil
 from zipfile import ZipFile
 
 
+def prepare_extensions(app, *, runtime):
+    here = Path(__file__).parent
+    source = (here / "QualifiedExtensionQueries.cs.txt").read_text()
+    (app / "QualifiedExtensionQueries.cs").write_text(source)
+    source = source.replace("internal static class QualifiedExtensions",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Ordinary qualified extension comparison.")]\n'
+        'internal static class OrdinaryQualifiedExtensions')
+    (app / "OrdinaryQualifiedExtensionQueries.cs").write_text(source)
+    if runtime:
+        shutil.copyfile(here / "QualifiedExtensionConsumer.cs.txt", app / "QualifiedExtensionConsumer.cs")
+
+
 def prepare(app, feed, *, postgres=True):
     here = Path(__file__).parent
     source = (here / "PortableCarrierQueries.cs.txt").read_text()
@@ -41,6 +53,7 @@ def verify(root, config, feed, version, env, run):
     app.mkdir()
     shutil.copyfile(config, app / "NuGet.Config")
     prepare(app, feed, postgres=False)
+    prepare_extensions(app, runtime=False)
     project = app / "Carriers.csproj"
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
 <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
@@ -48,7 +61,10 @@ def verify(root, config, feed, version, env, run):
     run("dotnet", "build", project, "-m:1", "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
-    sites = [s for s in json.loads((generation / "manifest.json").read_bytes())["sites"]
-             if s["source"]["logicalPath"] == "PortableCarrierQueries.cs"]
+    manifest = json.loads((generation / "manifest.json").read_bytes())
+    extensions = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "QualifiedExtensionQueries.cs"]
+    assert len(extensions) == 6 and all(s["classification"] == "RuntimeProfileUnknown" and
+        s["missReasons"] == ["ORMPC027"] and not s["templates"] for s in extensions), extensions
+    sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "PortableCarrierQueries.cs"]
     assert len(sites) == 8 and all(sites[i]["classification"] == "Compiled" for i in (2, 4, 5))
     assert all(not s["templates"] and s["classification"] == "RuntimeProfileUnknown" and s["missReasons"] == ["ORMPC027"] for s in (sites[0], sites[1], sites[3], sites[6], sites[7])), sites

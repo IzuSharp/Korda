@@ -124706,6 +124706,21 @@
           "ReceiverKind": "Enum",
           "OperationId": "pg-type.enum",
           "AvailabilityId": "registered.enum.labels"
+        },
+        {
+          "ReceiverKind": "QualifiedCitext",
+          "OperationId": "pg-type.citext",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "QualifiedHstore",
+          "OperationId": "pg-type.hstore",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "QualifiedLtree",
+          "OperationId": "pg-type.ltree",
+          "AvailabilityId": "default"
         }
       ]
     },
@@ -124783,6 +124798,21 @@
           "ReceiverKind": "Enum",
           "OperationId": "pg-type.enum",
           "AvailabilityId": "registered.enum.labels"
+        },
+        {
+          "ReceiverKind": "QualifiedCitext",
+          "OperationId": "pg-type.citext",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "QualifiedHstore",
+          "OperationId": "pg-type.hstore",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "QualifiedLtree",
+          "OperationId": "pg-type.ltree",
+          "AvailabilityId": "default"
         }
       ]
     },

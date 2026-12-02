@@ -39,6 +39,22 @@ internal static class PostgresDeclarationFactory
             // PostgresType uses empty facets when the caller omits them, even for a TIME store with precision six.
             return PostgresDeclarationRecipe.Domain(name, store with { Descriptor = descriptor with { Facets = new() } });
         }
+        if (call.TargetMethod.Name == nameof(Sql.PostgresType) && args["family"].ConstantValue is { HasValue: true, Value: int declaredFamily } &&
+            (PostgresTypeFamily)declaredFamily is PostgresTypeFamily.Citext or PostgresTypeFamily.Ltree or PostgresTypeFamily.Hstore &&
+            args["facets"].ConstantValue is { HasValue: true, Value: null })
+        {
+            var extension = PostgresDeclarationRecipe.Closed.Single(item => item.Member == ((PostgresTypeFamily)declaredFamily).ToString());
+            string wire = name.Segments[1];
+            if (wire == extension.AvailabilityId.Split('.')[1] && codec == "postgresql.qualified." + wire + ".v1")
+            {
+                var declaredCatalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");
+                if (declaredCatalog?.ContainingAssembly.Name != "Korda.Orm.AdvancedTypes" ||
+                    declaredCatalog.GetMembers(extension.Member) is not [IPropertySymbol { Type: INamedTypeSymbol { TypeArguments: [var declaredCarrier] } }] ||
+                    !SymbolEqualityComparer.Default.Equals(declaredCarrier, call.TargetMethod.TypeArguments[0])) return null;
+                proof = names.Add(factory);
+                return extension.QualifiedExtension(name, (SqlNullability)nullability);
+            }
+        }
         if (nullability != (int)SqlNullability.NonNull) return null;
         var recipe = PostgresDeclarationRecipe.Closed.FirstOrDefault(item => item.CodecId == codec &&
             name.Segments.SequenceEqual(item.AvailabilityId.Split('.'), StringComparer.Ordinal));

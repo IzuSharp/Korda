@@ -290,7 +290,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 call.Arguments is not [{ Parameter: { RefKind: RefKind.None } parameter } argument] ||
                 !SymbolEqualityComparer.Default.Equals(parameter.Type, carrier) ||
                 call.Instance?.Syntax is not ExpressionSyntax receiver ||
-                !binding.ReceiverOperations.Contains(new(declaration.Member, declaration.OperationId, declaration.AvailabilityId)))
+                !binding.ReceiverOperations.Contains(new(declaration.ReceiverKind, declaration.OperationId, declaration.AvailabilityId)))
                 return Reject(call, "ORMPC012", "The PostgreSQL value requires a proved closed declaration and capture policy.");
             var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
             int receiverStep = Steps.Count;

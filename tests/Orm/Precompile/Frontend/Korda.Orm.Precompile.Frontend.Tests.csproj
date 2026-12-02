@@ -3,6 +3,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="../Build/Integrated/QualifiedExtensionQueries.cs.txt" Link="QualifiedExtensionQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../Build/Integrated/CorrelatedGroupQueries.cs.txt" Link="CorrelatedGroupQueries.cs.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Schema/Archive.korda-schema.json" Link="Archive.korda-schema.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../../../src/Orm/Compiler/Korda.Orm.Compiler.csproj" />
