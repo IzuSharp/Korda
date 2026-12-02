@@ -19,8 +19,13 @@ internal static class FixedRowFieldCases
         ImmutableArray<ProfileCandidate> profiles = [new("pg", PostgreSqlProfile.Create(), "corpus"),
             new("sqlite", SqliteProfile.Create(), "corpus"), new("mysql", MySqlProfile.Create(0), "corpus"),
             new("maria", MariaDbProfile.Create(0), "corpus")];
-        var expected = profiles.ToDictionary(profile => profile.Name,
-            profile => SqlRenderer.Render(Sql.Select(Sql.Value((int?)47, SqlTypes.NullableInt32)), profile.Profile));
+        var expectedSql = new Dictionary<string, string>
+        {
+            ["pg"] = "SELECT $1 AS \"Value1\"",
+            ["sqlite"] = "SELECT @p0 AS \"Value1\"",
+            ["mysql"] = "SELECT @p0 AS `Value1`",
+            ["maria"] = "SELECT @p0 AS `Value1`"
+        };
         for (int degree = 1; degree <= 22; degree++)
         {
             string path = Path.Combine(directory, $"RowFields{degree:D2}.cs");
@@ -37,8 +42,7 @@ internal static class FixedRowFieldCases
                 var plan = site.Plan ?? throw new InvalidDataException($"Degree {degree}, line {site.Site.SourceSpan.Start}: {site.Diagnostic}");
                 foreach (var (name, template) in plan.Variants.Single().Templates)
                 {
-                    var reference = expected[name];
-                    if (template.Sql != reference.Sql || template.Parameters.Length != 1 ||
+                    if (template.Sql != expectedSql[name] || template.Parameters.Length != 1 ||
                         template.Parameters[0].Type != SqlTypes.NullableInt32.Descriptor ||
                         template.Result?.Columns.Single().Type != SqlTypes.NullableInt32.Descriptor)
                         throw new InvalidDataException($"Unexpected {name} SQL, selected parameter or nullable result: {template.Sql}");

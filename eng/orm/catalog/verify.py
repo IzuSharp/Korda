@@ -77,6 +77,26 @@ def verify_source_boundaries(family):
             raise ValueError(f"Incorrect absent-in-pin sources: {sorted(classified_absent ^ absent)}")
 
 
+def verify_admitted_signatures(signatures, registered, profile_states):
+    for signature in signatures:
+        operation = signature["OperationId"]
+        for method in signature["CSharpMethods"]:
+            binding = registered.get(source_catalog.public_method_key(method))
+            if binding is None:
+                raise ValueError(f"ORMPC026 admitted source {signature['Id']} has no binding for {method['MethodName']}")
+            cells = {arm["AvailabilityId"] for arm in binding.get("ReceiverOperations", []) if arm["OperationId"] == operation}
+            if binding["OperationId"] == operation:
+                cells.add(binding["AvailabilityId"])
+            if operation in binding.get("SourceAliases", []):
+                cells.add(operation)
+            if not cells:
+                raise ValueError(f"ORMPC026 admitted source {signature['Id']} has no route to {operation}")
+            for profile, states in profile_states.items():
+                for cell in cells:
+                    if states.get((operation, cell)) in {None, "Unimplemented"}:
+                        raise ValueError(f"ORMPC026 admitted source {signature['Id']} has no completed {profile} cell for {operation}/{cell}")
+
+
 def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     dispositions = source_catalog.verify(root)
     source, source_hash = source_catalog.read(root / "catalog.json")
@@ -96,6 +116,8 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
         doc_ids.add(doc)
     operations = defaultdict(set)
     profile_cells = {}
+    profile_states = {}
+    admitted = []
     operation_families = defaultdict(set)
     method_metadata = {}
     core_names = set()
@@ -109,7 +131,8 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
         path = Path(entry["Path"])
         data = json.loads((root / path).read_bytes())
         if path.parts[0] == "profiles":
-            profile_cells[path.stem] = {(r["OperationId"], r["AvailabilityId"]) for r in data["Entries"]}
+            profile_states[path.stem] = {(r["OperationId"], r["AvailabilityId"]): r["State"] for r in data["Entries"]}
+            profile_cells[path.stem] = set(profile_states[path.stem])
             unfinished[path.stem] = sum(r["State"] == "Unimplemented" for r in data["Entries"])
             continue
         verify_source_boundaries(data)
@@ -122,6 +145,8 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                 if missing_report is not None:
                     method_metadata.setdefault(key, method)
         for signature in data["Signatures"]:
+            if signature["Disposition"] in {"accepted", "alias"}:
+                admitted.append(signature)
             owner = signature["DeclaringType"]
             method = signature["Id"][len(owner) + 1:].rsplit(".", 1)[0]
             if owner == "org.jooq.impl.DSL":
@@ -424,6 +449,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
             continue
         if row["OperationId"] not in operations.get(key, ()):
             raise ValueError(f"ORMPC026 wrong method or operation {row['DocumentationId']}")
+    verify_admitted_signatures(admitted, registered, profile_states)
     missing = (operations.keys() - registered.keys()) | partial.keys()
     if missing_report is not None:
         signatures = []
