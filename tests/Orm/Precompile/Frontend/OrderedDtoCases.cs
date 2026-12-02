@@ -50,6 +50,8 @@ internal static class OrderedDtoCases
                 throw new InvalidOperationException("The ordered DTO lost its bound predicate, ordered projection or parameter layout.");
         }
 
+        OrderedDtoIlCases.Verify(basis, profiles);
+
         static string Method(string name, string body) => $"public static PersonView {name}(OrmSession s, Func<int> age) {{ {body} }}\n";
     }
 

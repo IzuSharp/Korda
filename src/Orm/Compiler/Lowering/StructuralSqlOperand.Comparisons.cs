@@ -30,6 +30,24 @@ internal sealed partial class StructuralSqlOperand
         if (binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
 
+        if (owner == nameof(ConditionOperations) && binding.ResultRuleId == "condition.three-valued" &&
+            method.Parameters.All(p => p.Type.ToDisplayString() == typeof(Condition).FullName) &&
+            binding.OperationId is "atom.a04.and" or "atom.a04.or" or "atom.a04.xor" or "atom.a04.not")
+        {
+            var terms = new Condition[call.Arguments.Length];
+            foreach (var argument in call.Arguments)
+                terms[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type) as Condition ?? throw ComparisonFailure(call);
+            result = binding.OperationId switch
+            {
+                "atom.a04.and" => terms[0].And(terms[1]),
+                "atom.a04.or" => terms[0].Or(terms[1]),
+                "atom.a04.xor" => terms[0].Xor(terms[1]),
+                _ => terms[0].Not()
+            };
+            recipes.Add(binding.ReplayRecipeId);
+            return true;
+        }
+
         if (binding.ResultRuleId == "subquery.field-metadata" && owner == nameof(QueryFieldMetadata))
         {
             var arguments = call.Arguments.OrderBy(arg => arg.Parameter!.Ordinal).ToArray();
