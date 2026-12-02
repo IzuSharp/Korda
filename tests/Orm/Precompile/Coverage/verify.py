@@ -38,6 +38,7 @@ def main():
         catalog = Path(temp) / "catalog"
         row_fields = Path(temp) / "row-fields"
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_fields.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/foreign_key_degrees.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_comparisons.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_ranges.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_subqueries.py", row_fields], check=True)
