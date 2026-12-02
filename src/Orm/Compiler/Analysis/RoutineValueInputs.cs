@@ -37,10 +37,12 @@ internal static class RoutineValueInputs
     private static SqlTypeDescriptor? CaptureDescriptor(ScalarValueType? scalar, SqlTypeDescriptor captured)
     {
         if (scalar is null) return null;
-        if (captured == scalar.Descriptor || captured == scalar.InferredDescriptor) return captured;
+        if (captured == scalar.Descriptor) return scalar.Descriptor;
+        if (captured == scalar.InferredDescriptor) return scalar.InferredDescriptor;
         if (scalar.Carrier != SpecialType.System_String || captured.Facets.Length is not { } width) return null;
         var text = captured.Nullability == SqlNullability.Nullable ? SqlTypes.NullableText.Descriptor : SqlTypes.Text.Descriptor;
-        return SqlTypeInspection.SetLength(text, width) == captured ? captured : null;
+        var bounded = SqlTypeInspection.SetLength(text, width);
+        return bounded == captured ? bounded : null;
     }
 
     internal static StructuralInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> values, KnownMethodMatcher matcher,
