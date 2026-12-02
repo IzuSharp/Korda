@@ -33,15 +33,22 @@ internal static class MySqlDocumentPathCases
             if (family == DatabaseFamily.MariaDb)
             {
                 var derivedSource = Sql.Select(payload.As("payload")).From(source).AsTable("member_view");
-                var result = Sql.JsonQuery(derivedSource.Column("payload", Sql.NullableJsonType), nestedPath)
-                    .Returning(Sql.NullableJsonType).WithConditionalWrapper();
-                try
+                CheckUnavailable(derivedSource, derivedSource.Column("payload", Sql.NullableJsonType));
+                var tableFunction = Sql.JsonTable(Sql.JsonArray(Sql.JsonObject()), "$[*]")
+                    .As("member_function", Sql.DocumentColumn("payload", Sql.NullableJsonType).Path("$"));
+                CheckUnavailable(tableFunction, tableFunction.Column("payload", Sql.NullableJsonType));
+
+                void CheckUnavailable(TableLike relation, Field<JsonText?> field)
                 {
-                    SqlRenderer.Render(Sql.Select(result).From(derivedSource), profile with { Rules = new ColumnRules() });
-                    throw new Exception("The wrapped member sequence accepted an unproved derived relation.");
+                    var result = Sql.JsonQuery(field, nestedPath).Returning(Sql.NullableJsonType).WithConditionalWrapper();
+                    try
+                    {
+                        SqlRenderer.Render(Sql.Select(result).From(relation), profile with { Rules = new ColumnRules() });
+                        throw new Exception("The wrapped member sequence accepted an unproved relation.");
+                    }
+                    catch (KordaOrmException miss) when (miss is { Code: "KORM-DIALECT-001",
+                        Operation: "document.json-table-path.member-column-wrapper" }) { }
                 }
-                catch (KordaOrmException miss) when (miss is { Code: "KORM-DIALECT-001",
-                    Operation: "document.json-table-path.member-column-wrapper" }) { }
             }
 
             void ColumnCase<T>(string label, Field<T> expression)
