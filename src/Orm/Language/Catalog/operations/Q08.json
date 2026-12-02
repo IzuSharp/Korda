@@ -79,7 +79,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/compound_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/compound_queries.py#verify"
       ]
     },
     {
@@ -136,7 +139,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/compound_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/compound_queries.py#verify"
       ]
     },
     {
@@ -216,7 +222,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/compound_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/compound_queries.py#verify"
       ]
     },
     {
@@ -273,7 +282,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/compound_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/compound_queries.py#verify"
       ]
     },
     {
@@ -353,7 +365,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/compound_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/compound_queries.py#verify"
       ]
     },
     {
@@ -410,7 +425,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/compound_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/compound_queries.py#verify"
       ]
     }
   ],
@@ -446,7 +464,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.exceptAll.24a9cf51369d14b5315fbc1e",
@@ -479,7 +497,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.exceptDistinct.1e43f1b804df2ce118c93b2f",
@@ -512,7 +530,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl forwards the same operand to SelectQueryImpl, where this overload and org.jooq.Select.except.7347101a8bd4291d5216629d both call combine(EXCEPT, other)."
     },
     {
       "Id": "org.jooq.Select.intersect.ff50345ff9d0cfbaee3ce3a1",
@@ -545,7 +564,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.intersectAll.c43244671a0039637adb5ca6",
@@ -578,7 +597,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.intersectDistinct.2f3d73b7b00895e485e184f8",
@@ -611,7 +630,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl forwards the same operand to SelectQueryImpl, where this overload and org.jooq.Select.intersect.ff50345ff9d0cfbaee3ce3a1 both call combine(INTERSECT, other)."
     },
     {
       "Id": "org.jooq.Select.union.b63a7044940d123d6b13db9f",
@@ -644,7 +664,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.unionAll.0fa7935c197e79943210b0ab",
@@ -677,7 +697,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.unionDistinct.808db5388373ad8073d53356",
@@ -710,7 +730,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl forwards the same operand to SelectQueryImpl, where this overload and org.jooq.Select.union.b63a7044940d123d6b13db9f both call combine(UNION, other)."
     },
     {
       "Id": "org.jooq.SelectUnionStep.except.4908c61d2633428d98084980",
@@ -743,7 +764,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectUnionStep.exceptAll.c5ab7d860af4cb634336a2e6",
@@ -776,7 +797,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectUnionStep.exceptDistinct.3666b265302d5c63dee45382",
@@ -809,7 +830,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl forwards the same operand to SelectQueryImpl, where this overload and org.jooq.SelectUnionStep.except.4908c61d2633428d98084980 both call combine(EXCEPT, other)."
     },
     {
       "Id": "org.jooq.SelectUnionStep.intersect.63761861243e465aa1af60f0",
@@ -842,7 +864,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectUnionStep.intersectAll.1b58c6545899ca67bcdb600a",
@@ -875,7 +897,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectUnionStep.intersectDistinct.ee8561c6c3abf446bf08aa76",
@@ -908,7 +930,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl forwards the same operand to SelectQueryImpl, where this overload and org.jooq.SelectUnionStep.intersect.63761861243e465aa1af60f0 both call combine(INTERSECT, other)."
     },
     {
       "Id": "org.jooq.SelectUnionStep.union.848c1be252baa16e5ebbeee3",
@@ -941,7 +964,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectUnionStep.unionAll.a7160121d281327f0ee294c9",
@@ -974,7 +997,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectUnionStep.unionDistinct.0e016f4f8e22a6ddbb05a9a7",
@@ -1007,7 +1030,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl forwards the same operand to SelectQueryImpl, where this overload and org.jooq.SelectUnionStep.union.848c1be252baa16e5ebbeee3 both call combine(UNION, other)."
     }
   ],
   "SourceEntries": [

@@ -45,6 +45,7 @@ import nested_domain_site
 import transitive
 import table_ddl_wire
 import value_cast_wire
+import compound_queries
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -235,6 +236,7 @@ def verify(root):
     site_input_changes.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
+    compound_queries.verify(root, app / "NuGet.Config", VERSION, env, run)
     foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
     write_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
