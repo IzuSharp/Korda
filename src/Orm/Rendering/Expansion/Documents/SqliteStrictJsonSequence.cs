@@ -4,7 +4,7 @@ namespace Korda.Orm;
 
 internal static class SqliteStrictJsonSequence
 {
-    internal static void Write(int depth, bool wrapMultiple, ISqlWriter writer)
+    internal static void Write(int depth, bool wrapMultiple, bool members, ISqlWriter writer)
     {
         // A SQL NULL in walk marks a structural error. A JSON null is the text 'null'.
         // Empty arrays produce no wildcard rows. An error on any branch takes precedence
@@ -12,6 +12,12 @@ internal static class SqliteStrictJsonSequence
         const string first = "(s.first + s.start_last * (json_array_length(w.item)-1))";
         const string last = "(s.final + s.end_last * (json_array_length(w.item)-1))";
         const string validRange = first + " BETWEEN 0 AND " + last + " AND " + last + " < json_array_length(w.item)";
+        string memberStep = members ? """
+            UNION ALL
+            SELECT w.i+1,m.value,w.ord||printf('%010d',m.key) FROM walk w JOIN steps s ON s.i=w.i
+            JOIN json_each(CASE WHEN json_type(w.item)='object' THEN
+            """ + SqliteJsonObjectMembers.Values("w.item") +
+            " ELSE '[null]' END) m WHERE w.item IS NOT NULL AND s.op='o'" : "";
         writer.Write($$"""
             ), walk(i, item, ord) AS (
               SELECT 0,d,''
@@ -37,6 +43,7 @@ internal static class SqliteStrictJsonSequence
               FROM walk w JOIN steps s ON s.i=w.i
               WHERE w.item IS NOT NULL AND s.op IN ('*','r') AND
                 (json_type(w.item)<>'array' OR (s.op='r' AND NOT ({{validRange}})))
+              {{memberStep}}
             )
             SELECT min(item) AS j, CASE WHEN count(item)>1 THEN
             """);
