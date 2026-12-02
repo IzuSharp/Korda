@@ -158,6 +158,8 @@ if (suite is "all" or "semantics" or "locks")
     StructuralJoinCases.VerifyLocks(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "subqueries")
     StructuralJoinCases.VerifySubqueries(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "delta-images")
+    DeltaImageCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "cte-queries")
     StructuralJoinCases.VerifyCteQueries(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "locators")

@@ -539221,6 +539221,750 @@
       "EvaluationRecipeId": "fluent.arguments",
       "ReplayRecipeId": "Korda.Orm.Sql.Cte",
       "AvailabilityId": "cte.as"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DataChangeDeltaTable`1.As(System.String)",
+      "DeclaringType": "Korda.Orm.DataChangeDeltaTable`1",
+      "MethodName": "As",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!0>",
+      "OperationId": "data-change.alias",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "delta.column-name"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DataChangeDeltaTable`1.As",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DataChangeDeltaTable`1.As",
+      "AvailabilityId": "data-change.alias"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DataChangeDeltaTable`1.Column``1(System.String,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.DataChangeDeltaTable`1",
+      "MethodName": "Column",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "data-change.column",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "delta.column-name"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DataChangeDeltaTable`1.Column",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DataChangeDeltaTable`1.Column",
+      "AvailabilityId": "data-change.column"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DataChangeDeltaTable`1.get_Command",
+      "DeclaringType": "Korda.Orm.DataChangeDeltaTable`1",
+      "MethodName": "get_Command",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Mutation",
+      "OperationId": "data-change.command",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DataChangeDeltaTable`1.get_Command",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DataChangeDeltaTable`1.get_Command",
+      "AvailabilityId": "data-change.command"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DataChangeDeltaTable`1.get_Image",
+      "DeclaringType": "Korda.Orm.DataChangeDeltaTable`1",
+      "MethodName": "get_Image",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.DataChangeImage",
+      "OperationId": "data-change.image",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DataChangeDeltaTable`1.get_Image",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DataChangeDeltaTable`1.get_Image",
+      "AvailabilityId": "data-change.image"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DataChangeDeltaTable`1.get_Shape",
+      "DeclaringType": "Korda.Orm.DataChangeDeltaTable`1",
+      "MethodName": "get_Shape",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.ResultShape",
+      "OperationId": "data-change.shape",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.DataChangeDeltaTable`1.get_Shape",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DataChangeDeltaTable`1.get_Shape",
+      "AvailabilityId": "data-change.shape"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.FinalTable(Korda.Orm.InsertBuilder)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "FinalTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.InsertBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "data-change.final.insert",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.FinalTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.FinalTable",
+      "AvailabilityId": "data-change.final.insert"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.FinalTable(Korda.Orm.MergeBuilder)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "FinalTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.MergeBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "data-change.final.merge",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.FinalTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.FinalTable",
+      "AvailabilityId": "data-change.final.merge"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.FinalTable(Korda.Orm.UpdateBuilder)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "FinalTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "data-change.final.update",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.FinalTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.FinalTable",
+      "AvailabilityId": "data-change.final.update"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.FinalTable``1(Korda.Orm.InsertBuilder,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "FinalTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.InsertBuilder",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!!0>",
+      "OperationId": "data-change.final.insert",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.FinalTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.FinalTable",
+      "AvailabilityId": "data-change.final.insert"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.FinalTable``1(Korda.Orm.MergeBuilder,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "FinalTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.MergeBuilder",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!!0>",
+      "OperationId": "data-change.final.merge",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.FinalTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.FinalTable",
+      "AvailabilityId": "data-change.final.merge"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.FinalTable``1(Korda.Orm.UpdateBuilder,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "FinalTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!!0>",
+      "OperationId": "data-change.final.update",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.FinalTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.FinalTable",
+      "AvailabilityId": "data-change.final.update"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.NewTable(Korda.Orm.InsertBuilder)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "NewTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.InsertBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "data-change.new.insert",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.NewTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.NewTable",
+      "AvailabilityId": "data-change.new.insert"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.NewTable(Korda.Orm.MergeBuilder)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "NewTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.MergeBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "data-change.new.merge",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.NewTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.NewTable",
+      "AvailabilityId": "data-change.new.merge"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.NewTable(Korda.Orm.UpdateBuilder)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "NewTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "data-change.new.update",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.NewTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.NewTable",
+      "AvailabilityId": "data-change.new.update"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.NewTable``1(Korda.Orm.InsertBuilder,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "NewTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.InsertBuilder",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!!0>",
+      "OperationId": "data-change.new.insert",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.NewTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.NewTable",
+      "AvailabilityId": "data-change.new.insert"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.NewTable``1(Korda.Orm.MergeBuilder,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "NewTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.MergeBuilder",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!!0>",
+      "OperationId": "data-change.new.merge",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.NewTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.NewTable",
+      "AvailabilityId": "data-change.new.merge"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.NewTable``1(Korda.Orm.UpdateBuilder,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "NewTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!!0>",
+      "OperationId": "data-change.new.update",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.NewTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.NewTable",
+      "AvailabilityId": "data-change.new.update"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.OldTable(Korda.Orm.DeleteBuilder)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "OldTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "data-change.old.delete",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.OldTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.OldTable",
+      "AvailabilityId": "data-change.old.delete"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.OldTable(Korda.Orm.MergeBuilder)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "OldTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.MergeBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "data-change.old.merge",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.OldTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.OldTable",
+      "AvailabilityId": "data-change.old.merge"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.OldTable(Korda.Orm.UpdateBuilder)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "OldTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "data-change.old.update",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.OldTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.OldTable",
+      "AvailabilityId": "data-change.old.update"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.OldTable``1(Korda.Orm.DeleteBuilder,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "OldTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.DeleteBuilder",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!!0>",
+      "OperationId": "data-change.old.delete",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.OldTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.OldTable",
+      "AvailabilityId": "data-change.old.delete"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.OldTable``1(Korda.Orm.MergeBuilder,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "OldTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.MergeBuilder",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!!0>",
+      "OperationId": "data-change.old.merge",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.OldTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.OldTable",
+      "AvailabilityId": "data-change.old.merge"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.OldTable``1(Korda.Orm.UpdateBuilder,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "OldTable",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DataChangeDeltaTable`1<!!0>",
+      "OperationId": "data-change.old.update",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.OldTable",
+      "ResultRuleId": "mutation.delta-table",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.OldTable",
+      "AvailabilityId": "data-change.old.update"
     }
   ]
 }

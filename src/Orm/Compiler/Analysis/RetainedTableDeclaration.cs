@@ -64,6 +64,21 @@ internal static partial class NameInspectionLiteral
             var table = new Table(new RelationId(-1L - reference.Span.Start), name, null, []);
             return new Table(table.Node with { DeclaredComment = (string?)comment.Value });
         }
+        if (value is IInvocationOperation { Instance: ILocalReferenceOperation original } declaration &&
+            declaration.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(Table).Assembly.FullName &&
+            declaration.TargetMethod.ContainingType.ToDisplayString() == "Korda.Orm.Table" &&
+            declaration.TargetMethod.Name is nameof(Table.WithColumns) or nameof(Table.WithFinalRowImage) &&
+            RetainedLocal(original, matcher, bindings, physicalDefinitionOnly: true) is Table physical)
+        {
+            if (declaration.TargetMethod.Name == nameof(Table.WithColumns) && declaration.Arguments is [var fields])
+                return physical.WithColumns([.. Elements(fields.Value, "Korda.Orm.IField").Select(field => ClosedField(field, matcher, bindings))]);
+            if (declaration.TargetMethod.Name == nameof(Table.WithFinalRowImage) && declaration.Arguments.Length == 2)
+            {
+                var flags = declaration.Arguments.OrderBy(arg => arg.Parameter!.Ordinal).Select(arg => arg.Value.ConstantValue).ToArray();
+                if (flags is [{ HasValue: true, Value: bool insert }, { HasValue: true, Value: bool update }])
+                    return physical.WithFinalRowImage(insert, update);
+            }
+        }
         if (physicalDefinitionOnly) throw new UnprovenOperand();
         if (value.Type is INamedTypeSymbol { Name: "Field" }) return ClosedField(value, matcher, bindings);
         return Declaration(value, matcher, bindings);

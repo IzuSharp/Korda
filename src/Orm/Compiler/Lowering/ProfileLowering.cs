@@ -42,6 +42,6 @@ internal static class ProfileLowering
         return accepted.ToImmutable();
     }
 
-    private static bool Unavailable(KordaOrmException error) => error.Code is "KORM-DIALECT-001" or "KORM-DIALECT-002" or "KORM-DIALECT-004" ||
+    private static bool Unavailable(KordaOrmException error) => error.Code is "KORM-DIALECT-001" or "KORM-DIALECT-002" or "KORM-DIALECT-004" or "KORM-DIALECT-005" ||
         error is { Code: "KORM-TYPE-005", Operation: "Literal.Text" } or { Code: "KORM-TYPE-004", Operation: "Sqlite.Decimal" };
 }
