@@ -19,10 +19,10 @@ internal static partial class NameInspectionLiteral
             if (matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "mutation.typed-values" or "mutation.captured-limit" } binding)
                 (command, values, retained) = FrozenWrite(call, binding, matcher, bindings);
             else if (call.TargetMethod.Name == nameof(InsertRowsN.AsInsert) && call.Instance is IInvocationOperation input &&
-                matcher.Match(input.TargetMethod).Binding is { ResultRuleId: "mutation.typed-values" } rows &&
+                matcher.Match(input.TargetMethod).Binding is { ResultRuleId: "mutation.typed-values" } rowBinding &&
                 matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "insert.closed-rows" } complete)
             {
-                (command, values, retained) = FrozenWrite(input, rows, matcher, bindings);
+                (command, values, retained) = FrozenWrite(input, rowBinding, matcher, bindings);
                 values = values with { InputCall = input };
                 bindings.Add(complete);
             }
