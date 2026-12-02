@@ -47,7 +47,7 @@ public static class NestedDynamicRecords
             var column = shape.RowColumns[i];
             var member = shape.RowMembers[i];
             if (member is not { Kind: ResultMemberKind.Scalar, Width: 1, Nested: null } || member.FirstOrdinal != i ||
-                cell is not { Kind: ResultMemberKind.Scalar, Nested: null } || member.Name != cell.Name || column.Alias != cell.Name ||
+                cell is not { Kind: ResultMemberKind.Scalar, Nested: null } || member.Name != cell.Name ||
                 member.LogicalType != cell.LogicalType || column.Type != cell.LogicalType || column.ConversionId != cell.ConversionId)
                 throw Mismatch();
             readers.Add(Cell(cell));
@@ -87,12 +87,12 @@ public static class NestedDynamicRecords
 
     private static NestedElementReader<DynamicCell> Envelope<T>(SqlTypeDescriptor type, NestedElementReader<T?> read) where T : struct
     {
-        if (type.RuntimeClrType == typeof(T))
+        if (type.RuntimeClrType == typeof(T) && type.Nullability == SqlNullability.NonNull)
         {
             var declaration = SqlTypes.Define<T>(type);
             return (ref Utf8JsonReader r, NestedReadContext c) => DynamicCells.Create(declaration, read(ref r, c) ?? throw NestedDiagnostics.Payload(c));
         }
-        if (type.RuntimeClrType != typeof(T?)) throw Mismatch();
+        if (type.RuntimeClrType != typeof(T?) || type.Nullability != SqlNullability.Nullable) throw Mismatch();
         var nullable = SqlTypes.Define<T?>(type);
         return (ref Utf8JsonReader r, NestedReadContext c) => DynamicCells.Create(nullable, read(ref r, c));
     }

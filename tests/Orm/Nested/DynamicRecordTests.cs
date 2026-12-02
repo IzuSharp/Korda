@@ -27,6 +27,10 @@ internal static class DynamicRecordTests
             "SQL NULL and JSON null must remain different cells with their original descriptors.");
         Program.Check(records[0].Get("payload", binary).SequenceEqual(new byte[] { 0xa2, 0xff }) &&
             records[1].Get("payload", binary).Length == 0, "Binary cells must own the decoded bytes.");
+        var renamed = shape with { RowColumns = shape.RowColumns.SetItem(0, shape.RowColumns[0] with { Alias = "physical_count" }) };
+        var named = Decode(renamed, """[[7,[0,null],""]]""").Single();
+        Program.Check(named.Get("physical_count", integer) == 7 && named.GetMember("count", integer) == 7,
+            "A logical name may differ from its physical column alias.");
         Program.Reject("KORM-MAP-002", () => records[0].Get(0, SqlTypes.Int32));
         Program.Reject("KORM-NESTED-003", () => Decode(shape, """[[3,[0,null]]]"""));
         Program.Reject("KORM-NESTED-003", () => Decode(shape, """[[3,[0,null],"",1]]"""));
