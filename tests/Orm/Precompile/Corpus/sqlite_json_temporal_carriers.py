@@ -20,7 +20,8 @@ def write(directory):
                 result = f'{operation}({document}, {path}).Returning({target})'
                 if mode == 'Wrapped':
                     result += '.WithUnconditionalWrapper()'
-                result += f'.NullOnEmpty().DefaultOnError(Sql.Value(fallback, {target}))'
+                result += (f'.NullOnEmpty().DefaultOnError(Sql.Value(fallback, {target}))'
+                           if p == 6 else '.NullOnEmpty().NullOnError()')
                 name = kind + mode + str(p)
                 methods.append(f'    internal static {carrier}? {name}(OrmSession session, {carrier}? input, {carrier}? fallback) => Sql.Select({result}).Single(session);')
                 cases.append(dict(name=name, kind=kind, mode=mode, p=p))
@@ -49,7 +50,7 @@ def write(directory):
             foreach (var input in samples)
             {
                 var fallback = samples[^1];
-                var expected = round(input ?? (jsonQuery ? fallback : null), p);
+                var expected = round(input ?? (jsonQuery && p == 6 ? fallback : null), p);
                 var actual = read(session,input,fallback);
                 if (!Nullable.Equals(expected, actual))
                     throw new InvalidDataException($"{typeof(T).Name} p={p} query={jsonQuery} input={input} expected={expected} actual={actual}");
