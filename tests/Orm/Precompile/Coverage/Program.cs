@@ -92,6 +92,7 @@ ScalarOperatorCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog)
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.Membership);
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.VariableRange);
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.VariableComparison);
+FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.VariableMembership);
 RowConstructionCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 DocumentSourceCases.Verify(Path.Combine(args[3], "document-tables"), compilation.RemoveAllSyntaxTrees(), catalog);
 NestedRowMappingCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);

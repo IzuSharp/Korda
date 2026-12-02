@@ -11,7 +11,7 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class FixedRowPredicateCases
 {
-    internal enum Kind { Comparison, Range, Subquery, Membership, VariableRange, VariableComparison }
+    internal enum Kind { Comparison, Range, Subquery, Membership, VariableRange, VariableComparison, VariableMembership }
 
     internal static void Verify(string directory, CSharpCompilation basis, MethodBindingCatalog catalog, Kind kind)
     {
@@ -23,9 +23,10 @@ internal static class FixedRowPredicateCases
             Kind.Membership => ("Membership", 20, 264),
             Kind.VariableRange => ("VariableRanges", 24, 28),
             Kind.VariableComparison => ("VariableComparisons", 59, 52),
+            Kind.VariableMembership => ("VariableMembership", 16, 12),
             _ => throw new ArgumentOutOfRangeException(nameof(kind))
         };
-        bool variable = kind is Kind.VariableRange or Kind.VariableComparison;
+        bool variable = kind is Kind.VariableRange or Kind.VariableComparison or Kind.VariableMembership;
         bool range = kind is Kind.Range or Kind.VariableRange;
         var rows = catalog.Bindings.Where(row => kind switch
             {
@@ -73,14 +74,15 @@ internal static class FixedRowPredicateCases
                 }
                 int endpoints = range && method.Identifier.ValueText.Contains("Then", StringComparison.Ordinal) ? 2 : 1;
                 if (matched != endpoints) throw new InvalidDataException($"Missing an endpoint in {method.Identifier}.");
-                bool emptyMembership = kind == Kind.Membership && (method.Identifier.ValueText.EndsWith("Empty", StringComparison.Ordinal) ||
+                bool emptyMembership = kind == Kind.VariableMembership && method.Identifier.ValueText.Contains("Empty", StringComparison.Ordinal) ||
+                    kind == Kind.Membership && (method.Identifier.ValueText.EndsWith("Empty", StringComparison.Ordinal) ||
                     method.Identifier.ValueText.EndsWith("NoArguments", StringComparison.Ordinal));
                 var templates = plan.Variants.Single().Templates;
                 if (templates.Count != profiles.Length || profiles.Any(profile =>
                     !templates.TryGetValue(profile.Name, out var template) || (kind is Kind.Comparison or Kind.Subquery && !template.Sql.Contains(" WHERE ", StringComparison.Ordinal)) ||
                     !emptyMembership && !template.Parameters.Any(parameter => parameter.Type == SqlTypes.NullableInt32.Descriptor) ||
                     template.Parameters.Any(parameter => parameter.Type != SqlTypes.NullableInt32.Descriptor &&
-                        !(kind is Kind.Subquery or Kind.Membership or Kind.VariableComparison && parameter.Type == SqlTypes.Boolean.Descriptor)) ||
+                        !(kind is Kind.Subquery or Kind.Membership or Kind.VariableComparison or Kind.VariableMembership && parameter.Type == SqlTypes.Boolean.Descriptor)) ||
                     template.Result?.Columns.Single().Type != (kind == Kind.Comparison ? SqlTypes.Int32.Descriptor : SqlTypes.NullableBoolean.Descriptor)))
                     throw new InvalidDataException($"Wrong profile, physical operand or result for {method.Identifier}");
                 if (kind == Kind.Membership && method.Identifier.ValueText == "NotInSubquery")
@@ -94,6 +96,8 @@ internal static class FixedRowPredicateCases
                 }
             }
         }
+        if (kind == Kind.VariableMembership && !seen.SetEquals(File.ReadLines(Path.Combine(directory, "VariableMembership.ids"))))
+            throw new InvalidDataException("Variable membership overloads differ from the ten pinned RowN declarations.");
         if (seen.Count != identities) throw new InvalidDataException($"Found {seen.Count} distinct {prefix} bindings.");
     }
 }
