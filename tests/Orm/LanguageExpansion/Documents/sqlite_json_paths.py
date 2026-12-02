@@ -230,9 +230,20 @@ def verify(db, directory):
         ("strict-object-members", '{}', "[]", -19),
         ("names-in-arrays", '{"n":[{"a":4},{"b":5},8]}', "[4,5]", -17),
         ("strict-names-in-arrays", '{"n":[{"a":4},{"b":5},8]}', "{}", -17),
+        ("absolute", "[-1.20,3]", "[1.20,3]", -17),
+        ("absolute", "[]", "[]", -19),
+        ("floor", "-99999999999999999999.0001", "[-100000000000000000000]", -17),
+        ("ceiling", "9007199254740993.000000004", "[9007199254740994]", -17),
+        ("ceiling", "[1.25]", "{}", -17),
+        ("numeric-members", '{"n":{"short":2.7,"z":-0.1}}', "[-1,2]", -17),
+        ("numeric-failure", '[4,5,"bad"]', "{}", -17),
+        ("floor", "1e131072", "{}", -17),
     ):
         check("strict-" + label, (document,), wrapped)
         check("strict-scalar-" + label, (document,), value)
+
+    check("absolute-number-spelling", ("-0.0300",), "0.0300")
+    check("absolute-number-spelling", ("1.2e60",), "12" + "0" * 59)
 
     # The reference JSONB key order and duplicate resolution must also hold when
     # SQLite stores its text in UTF-16. Keep the original large-number lexeme.

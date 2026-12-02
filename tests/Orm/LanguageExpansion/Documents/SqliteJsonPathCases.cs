@@ -159,7 +159,9 @@ internal static class SqliteJsonPathCases
             ("item-size", "$.size()"), ("item-size-type", "$.size().type()"),
             ("item-type-key", "$.\"type()\""),
             ("object-members", "$.*"), ("strict-object-members", "strict $.*"),
-            ("names-in-arrays", "$.n[*].*"), ("strict-names-in-arrays", "strict $.n[*].*") })
+            ("names-in-arrays", "$.n[*].*"), ("strict-names-in-arrays", "strict $.n[*].*"),
+            ("absolute", "$.AbS()"), ("floor", "$.floor()"), ("ceiling", "strict $.ceiling()"),
+            ("numeric-members", "$.n.*.floor()"), ("numeric-failure", "$[*].ceiling().type()") })
         {
             var source = Sql.Literal(expression, SqlTypes.Text);
             Emit("strict-" + label, Sql.JsonQuery(input, source).WithUnconditionalWrapper().Returning(type)
@@ -168,7 +170,9 @@ internal static class SqliteJsonPathCases
                 .DefaultOnEmpty(Sql.Literal((int?)-19, SqlTypes.NullableInt32))
                 .DefaultOnError(Sql.Literal((int?)-17, SqlTypes.NullableInt32)), doc);
         }
-        foreach (var invalid in new[] { "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
+        Emit("absolute-number-spelling", Sql.JsonValue(input, Sql.Literal("$.abs()", SqlTypes.Text))
+            .Returning(SqlTypes.NullableText), doc);
+        foreach (var invalid in new[] { "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
