@@ -62,7 +62,7 @@ internal static class ScalarOperatorCases
             }
             RewriteVerifier.Apply(compilation, edits);
         }
-        if (cases.Select(item => item.Symbol).Distinct().Count() != 408)
+        if (cases.Select(item => item.Symbol).Distinct().Count() != 910)
             throw new InvalidDataException("The portable scalar method inventory changed.");
     }
 }

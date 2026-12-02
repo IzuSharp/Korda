@@ -1,7 +1,8 @@
 """Build typed query and ordinary controls for the portable bit, numeric and character source operations."""
 import argparse
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from uuid import UUID
+from scalar_text_cases import text_or_binary
 import json
 from pathlib import Path
 import re
@@ -28,8 +29,9 @@ class Case:
     symbol: str
     operation: str
     expression: str
-    expected: int | str | UUID
+    expected: int | str | bytes | UUID
     nullable_expression: str | None = None
+    result_carrier: str = ""
 
 
 def documentation_id(method):
@@ -154,14 +156,28 @@ def calendar_or_uuid(method, operation):
 def corpus():
     roles = json.loads((ROOT / "tests/Orm/LanguageExpansion/Scalar/qom_roles.json").read_bytes())["E02"]
     by_symbol = {}
-    for family in ["E01", "E02", "E03", "E05", "E06"]:
+    for family in ["E01", "E02", "E03", "E04", "E05", "E06"]:
         data = json.loads((ROOT / f"src/Orm/Language/Catalog/operations/{family}.json").read_bytes())
         for operation in data["Operations"]:
             for method in operation["CSharpMethods"]:
                 candidate = direct(method, operation["OperationId"]) or calendar_or_uuid(method, operation["OperationId"])
+                if candidate is None and family in ("E03", "E04") and (text_case := text_or_binary(method)) is not None:
+                    candidate = Case(documentation_id(method), operation["OperationId"], *text_case)
                 if candidate is None and family == "E02":
                     candidate = bit_model(method, operation["OperationId"], roles)
                 if candidate is not None:
+                    sql_field = "Korda.Orm.Field`1<"
+                    result = method["ReturnType"]
+                    if method["DeclaringType"] == "Korda.Orm.ScalarModelOperations":
+                        # The model query projects its replaced or read operand via AsField(SqlTypes.Int32).
+                        result = "System.Int32"
+                    elif result.startswith(sql_field):
+                        result = result[len(sql_field):-1]
+                        if result.startswith("System.Nullable`1<"):
+                            result = result[len("System.Nullable`1<"):-1]
+                    if not result.startswith("System."):
+                        raise ValueError("Missing scalar projection carrier for " + candidate.symbol)
+                    candidate = replace(candidate, result_carrier=result)
                     if candidate.symbol in by_symbol and by_symbol[candidate.symbol] != candidate:
                         raise ValueError(f"Inconsistent scalar corpus entry {candidate.symbol}")
                     by_symbol[candidate.symbol] = candidate
@@ -179,33 +195,57 @@ def write(directory):
         source = ["#nullable enable", "using System;", "using Korda.Orm;", "using Korda.Orm.Execution;"]
         for control in [False, True]:
             suffix = "Off" if control else "Compiled"
-            policy = 'Off, Reason = "Original numeric or bit query."' if control else "Require"
+            policy = 'Off, Reason = "Original scalar query."' if control else "Require"
             source.extend([f"[SqlPrecompile(SqlPrecompilePolicy.{policy})]", f"internal static class {class_name}{suffix}", "{"])
             for index, case in enumerate(group):
                 forms = [(f"Value{index}", case.expression, case.expected)]
                 if case.nullable_expression:
-                    forms.append((f"Null{index}", case.nullable_expression, None))
+                    # The pinned Chr uses CHAR on SQLite and the MySQL family. Their SQL NULL
+                    # argument produces U+0000 or empty text respectively. PostgreSQL CHR returns NULL.
+                    null_result = {"PostgreSql": None, "Sqlite": "\0", "MySql": "", "MariaDb": ""} if case.operation == "scalar.chr" else None
+                    forms.append((f"Null{index}", case.nullable_expression, null_result))
                 for label, expr, expected in forms:
                     source.append(f"    internal static object? {label}(OrmSession session) => Sql.Select({expr}).Single(session);")
                     if not control:
-                        rows.append(dict(group=class_name, method=label, symbol=case.symbol, operation=case.operation,
-                                         expected=str(expected) if isinstance(expected, UUID) else expected))
+                        rows.append(dict(group=class_name, method=label, symbol=case.symbol, operation=case.operation, carrier=case.result_carrier,
+                                         expected={"hex": expected.hex()} if isinstance(expected, bytes) else str(expected) if isinstance(expected, UUID) else expected))
             source.append("}")
-        source.extend([f"internal static class {class_name}Checks", "{", "    internal static void Verify(OrmSession session)", "    {"])
+        source.extend([f"internal static class {class_name}Checks", "{", "    internal static void Verify(OrmSession session, DatabaseFamily family)", "    {",
+                       "        var failures = new System.Collections.Generic.List<Exception>();",
+                       "        void Check(string label, Func<OrmSession, object?> read, Type carrier, object? expected)",
+                       "        {",
+                       "            try",
+                       "            {",
+                       "                var actual = read(session);",
+                       "                bool match = actual is null ? expected is null : actual.GetType() == carrier && expected switch",
+                       "                {",
+                       "                    byte[] bytes => actual is byte[] result && result.AsSpan().SequenceEqual(bytes),",
+                       "                    int integer => Convert.ToDouble(actual) == integer,",
+                       "                    _ => Equals(actual, expected)",
+                       "                };",
+                       "                if (!match) throw new InvalidOperationException($\"Received {actual?.GetType().Name}: {actual}, expected {expected}.\");",
+                       "            }",
+                       "            catch (Exception problem) { failures.Add(new InvalidOperationException(label, problem)); }",
+                       "        }"])
         for item in [r for r in rows if r["group"] == class_name]:
             label = item["method"]
             expected = item["expected"]
+            if isinstance(expected, dict) and "PostgreSql" in expected:
+                families = ", ".join(f"DatabaseFamily.{family} => {json.dumps(value) if value is not None else '(string?)null'}"
+                                     for family, value in expected.items())
+                value = f"family switch {{ {families}, _ => throw new InvalidOperationException() }}"
+            elif expected is None:
+                value = "null"
+            elif isinstance(expected, dict):
+                value = f'Convert.FromHexString("{expected["hex"]}")'
+            elif item["operation"] == "scalar.binToUuid":
+                value = f'new Guid("{expected}")'
+            else:
+                value = json.dumps(expected)
             for suffix in ["Compiled", "Off"]:
-                call = f"{class_name}{suffix}.{label}(session)"
-                if expected is None:
-                    guard = f"{call} is not null"
-                elif item["operation"] == "scalar.binToUuid":
-                    guard = f'!Equals({call}, new Guid("{expected}"))'
-                elif isinstance(expected, str):
-                    guard = f"!Equals({call}, {json.dumps(expected)})"
-                else:
-                    guard = f"{call} is not {{ }} result{label}{suffix} || Convert.ToDouble(result{label}{suffix}) != {expected}"
-                source.append(f'        if ({guard}) throw new InvalidOperationException("{class_name}.{label}/{suffix} returned an unexpected scalar.");')
+                tag = f"{class_name}.{label}/{suffix}"
+                source.append(f'        Check("{tag}", {class_name}{suffix}.{label}, typeof({item["carrier"]}), {value});')
+        source.append('        if (failures.Count != 0) throw new AggregateException(failures);')
         source.extend(["    }", "}"])
         (directory / (class_name + ".cs")).write_text("\n".join(source) + "\n")
     (directory / "scalar-operators.json").write_text(json.dumps(rows, indent=2) + "\n")
