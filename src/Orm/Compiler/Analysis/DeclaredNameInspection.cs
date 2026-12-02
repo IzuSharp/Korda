@@ -12,11 +12,13 @@ internal static partial class NameInspectionLiteral
         if (operand is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } conversion)
             operand = conversion.Operand;
         if (operand is ILocalReferenceOperation local && local.Type is INamedTypeSymbol { ContainingNamespace.Name: "Orm" } carrier &&
-            carrier.ContainingAssembly.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" &&
-            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or "TableIdentity" or "SqlEmbeddableType" or "SqlEnumLabels" or "SqlEnumLabel" or "DdlBuilder" or "SqlComposite" or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(Asterisk) or
+            carrier.ContainingAssembly.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" or "Korda.Orm.Types" &&
+            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or "TableIdentity" or "SqlEmbeddableType" or "SqlEnumLabels" or "SqlEnumLabel" or "SqlFieldBinding" or "StaticConversion" or "SqlColumnDefinition" or "SqlColumnGenerator" or "SqlGeneratorContext" or "DdlBuilder" or "SqlComposite" or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(Asterisk) or
                 nameof(RoutineParameter<int>) or nameof(RoutineParameterMetadata) or nameof(RoutineMetadata))
             return RetainedLocal(local, matcher, bindings);
-        if (operand is IObjectCreationOperation creation && RoutineConstruction(creation, matcher, bindings) is { } routine) return routine;
+        if (operand is IInvocationOperation factory && ConversionDeclaration(factory, matcher, bindings) is { } conversionValue) return conversionValue;
+        if (operand is IObjectCreationOperation creation && (GeneratorConstruction(creation, matcher, bindings) ??
+            RoutineConstruction(creation, matcher, bindings)) is { } declared) return declared;
         if (RoutineTypeId(operand, matcher, bindings) is { } typeId) return typeId;
         if (RecordResult(operand, matcher, bindings) is { } recordResult) return recordResult;
         if (operand is IInvocationOperation { TargetMethod.Name: nameof(Enumerable.Count), Arguments: [var source], SemanticModel: { } model } count &&
@@ -73,6 +75,9 @@ internal static partial class NameInspectionLiteral
         if (call is not null && (binding.ResultRuleId == "composite.closed" && method.Name == nameof(Sql.Composite) ||
             binding.OperationId == "d04.create-index.on"))
             return SchemaMemberDeclaration(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.named-type-member" && call is not null) return NamedTypeMember(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.field-binding") return RegisteredBindingMember(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.generator") return GeneratorMember(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.embeddable") return EmbeddableMember(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.enum-label") return EnumLabelMember(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.routine") return RoutineMember(operand, binding, matcher, bindings);

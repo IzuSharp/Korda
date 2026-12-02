@@ -81,6 +81,10 @@ internal static partial class NameInspectionLiteral
             }
         }
         if (physicalDefinitionOnly) throw new UnprovenOperand();
+        if (value is IInvocationOperation generated && matcher.Match(generated.TargetMethod).Binding is { ResultRuleId: "metadata.retained-column" } raw)
+            return RetainedRawColumn(generated, raw, matcher, bindings);
+        if (value is IInvocationOperation { TargetMethod.Name: "Bind" } bound && matcher.Match(bound.TargetMethod).Binding is { ResultRuleId: "metadata.field-binding" } bindingRead)
+            return RegisteredBindingMember(bound, bindingRead, matcher, bindings, retained: true);
         if (value.Type is INamedTypeSymbol { Name: "Field" }) return ClosedField(value, matcher, bindings);
         return Declaration(value, matcher, bindings);
     }
@@ -92,14 +96,15 @@ internal static partial class NameInspectionLiteral
             call.TargetMethod.Name != nameof(Table.Column) || call.Instance is not ILocalReferenceOperation local ||
             RetainedLocal(local, matcher, bindings) is not Table table) throw new UnprovenOperand();
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
-        if (args.Length != 2) throw new UnprovenOperand();
+        if (args.Length is not (2 or 3)) throw new UnprovenOperand();
+        string? conversion = args.Length == 2 || Null(args[2]) ? null : Text(args[2]);
         string name = Text(args[0]);
         var descriptor = ClosedDescriptor(args[1], matcher, bindings);
-        return descriptor.ClrType == typeof(int) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int32)) :
-            descriptor.ClrType == typeof(int?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableInt32)) :
-            descriptor.ClrType == typeof(long) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int64)) :
-            descriptor.ClrType == typeof(bool) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Boolean)) :
-            descriptor.ClrType == typeof(string) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Text)) : throw new UnprovenOperand();
+        return descriptor.ClrType == typeof(int) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int32), conversion) :
+            descriptor.ClrType == typeof(int?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableInt32), conversion) :
+            descriptor.ClrType == typeof(long) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int64), conversion) :
+            descriptor.ClrType == typeof(bool) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Boolean), conversion) :
+            descriptor.ClrType == typeof(string) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Text), conversion) : throw new UnprovenOperand();
     }
 
     private static object TableMetadata(IOperation operand, MethodBinding binding, KnownMethodMatcher matcher,

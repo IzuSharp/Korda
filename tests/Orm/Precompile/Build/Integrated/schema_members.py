@@ -1,5 +1,6 @@
 """Verify retained schema declarations, fixed projection metadata and scoped fields from the consumer."""
 from text_patterns import FACTORIES
+from registered_bindings import CASES as REGISTERED
 
 
 TABLE = '''var table = Table.Define(Sql.Name("schema_member_rows"));
@@ -18,6 +19,7 @@ EMBEDDED = TABLE + '''
 
 # Setup stays in the caller, including physical table allocation and declaration validation.
 CASES = {
+    **REGISTERED,
     "SchemaIndexes": ("int", INDEX, 'Sql.Select(Sql.Literal(schema.GetIndexes("ix").Length))', "2"),
     "QualifiedIndex": ("int", INDEX, 'Sql.Select(Sql.Literal(schema.GetIndexes(Sql.Name("tenant","ix")).Length))', "1"),
     "MissingIndex": ("int", INDEX, 'Sql.Select(Sql.Literal(schema.GetIndexes("absent").Length))', "0"),
@@ -50,7 +52,7 @@ def prepare(app, families=("Sqlite",)):
                  ', "EXISTS (SELECT 1 AS {0} WHERE {1})", SqlTemplatePart.From(Sql.Name("ok")), SqlTemplatePart.From(Sql.Keyword("TRUE"))))')
         tests["Template" + family] = ("int", "", query, "1")
     source = ['using Korda.Orm; using Korda.Orm.Execution;', 'internal static class CompiledSchemaMembers {',
-              'private enum LocalStatus : long { Start = -3, End = long.MaxValue }']
+              'internal enum LocalStatus : long { Start = -3, End = long.MaxValue }']
     checks = []
     for name, (carrier, setup, expression, expected) in tests.items():
         source.append(f'internal static {carrier} {name}(OrmSession s) {{ {setup}\nreturn {expression}.First(s); }}')
