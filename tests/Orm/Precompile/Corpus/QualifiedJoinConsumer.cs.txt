@@ -29,8 +29,10 @@ internal sealed class QualifiedJoinConsumer(DbConnection connection, OrmSession 
     internal void Check(string source, string kind, string threshold,
         Func<OrmSession, int, List<int>> compiled, Func<OrmSession, int, List<int>> ordinary)
     {
-        bool opaqueLateral = kind is "CrossApply" or "OuterApply" && threshold != "None" && family is DatabaseFamily.MariaDb or DatabaseFamily.Sqlite;
-        string? unsupported = !exactProfile && threshold != "None" ? "Sql.Fragment" : opaqueLateral ? "join.lateral-derived" : kind switch
+        bool keyed = threshold == "Key";
+        bool fragment = threshold is "Capture" or "Constant" or "Plain";
+        bool opaqueLateral = kind is "CrossApply" or "OuterApply" && fragment && family is DatabaseFamily.MariaDb or DatabaseFamily.Sqlite;
+        string? unsupported = !exactProfile && fragment ? "Sql.Fragment" : opaqueLateral ? "join.lateral-derived" : kind switch
         {
             "Full" or "NaturalFull" when family is DatabaseFamily.MySql or DatabaseFamily.MariaDb => "join.full",
             "Straight" when family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite => "join.straight",
@@ -48,9 +50,9 @@ internal sealed class QualifiedJoinConsumer(DbConnection connection, OrmSession 
             var limit = threshold switch { "Capture" => gate, "Constant" => 2, "Plain" => 1, _ => int.MinValue };
             var filtered = right.Where(r => r > limit).ToArray();
             bool natural = kind.StartsWith("Natural", StringComparison.Ordinal);
-            bool Matches(int a, int b) => !natural || a == b;
+            bool Matches(int a, int b) => (!natural && !keyed) || a == b;
             int expected = left.Sum(a => filtered.Count(b => Matches(a, b)));
-            if (kind is "Semi" or "Anti") expected = (filtered.Length != 0) == (kind == "Semi") ? left.Length : 0;
+            if (kind is "Semi" or "Anti") expected = left.Count(a => filtered.Any(b => Matches(a, b)) == (kind == "Semi"));
             if (kind is "Left" or "Full" or "NaturalLeft" or "NaturalFull" or "OuterApply")
                 expected += left.Count(a => !filtered.Any(b => Matches(a, b)));
             if (kind is "Right" or "Full" or "NaturalRight" or "NaturalFull")
