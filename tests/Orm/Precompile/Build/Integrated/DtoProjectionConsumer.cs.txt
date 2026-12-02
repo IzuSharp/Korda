@@ -79,6 +79,7 @@ internal static class Program
             FrontendCaptureConsumer.Verify(session, SqliteProfile.Create(limit));
             OrderedDtoConsumer.Verify(session);
             ReboundConsumer.Verify(session);
+            FiniteConsumer.Verify(session);
             SchemaMemberConsumer.Verify(db, session, DatabaseFamily.Sqlite, limit == 32766);
             TextPatternConsumer.Verify(session, DatabaseFamily.Sqlite, limit == 32766);
             MixedIntegerProjection.Check(session, limit == 32766);

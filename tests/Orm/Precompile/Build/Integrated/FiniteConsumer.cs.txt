@@ -1,0 +1,56 @@
+using Korda.Orm.Execution;
+
+internal static class FiniteConsumer
+{
+    internal static void Verify(OrmSession session)
+    {
+        foreach (bool ordinary in new[] { false, true })
+        {
+            foreach (bool choose in new[] { false, true })
+            {
+                var events = new List<string>();
+                bool Selector() { events.Add("selector"); return choose; }
+                int Selected() { events.Add("selected"); return choose ? 193 : -47; }
+                int Skipped() => throw new Exception("The unselected query was constructed.");
+                OrmSession Open() { events.Add("session"); return session; }
+                Func<int> yes = choose ? Selected : Skipped, no = choose ? Skipped : Selected;
+                int result = ordinary ? OrdinaryFiniteQueries.Either(Selector, yes, no, Open) : FiniteQueries.Either(Selector, yes, no, Open);
+                if (result != (choose ? 193 : -47) || !events.SequenceEqual(["selector", "selected", "session"]))
+                    throw new Exception("A conditional query changed its source origin or execution order.");
+                var failure = new FormatException("selected query");
+                events.Clear();
+                int Fail() { events.Add("throw"); throw failure; }
+                yes = choose ? Fail : Skipped; no = choose ? Skipped : Fail;
+                try { _ = ordinary ? OrdinaryFiniteQueries.Either(Selector, yes, no, Open) : FiniteQueries.Either(Selector, yes, no, Open); }
+                catch (FormatException actual) when (ReferenceEquals(actual, failure) && events.SequenceEqual(["selector", "throw"])) { continue; }
+                throw new Exception("The selected query lost its original exception or evaluated the session.");
+            }
+            foreach (int which in new[] { 7, 4, -100 })
+            {
+                var events = new List<string>();
+                int Choose() { events.Add("selector"); return which; }
+                int Yes() { events.Add("yes"); return which == 7 ? 712 : throw new Exception("Unselected case."); }
+                int No() { events.Add("no"); return which == -100 ? -19 : throw new Exception("Unselected default."); }
+                OrmSession Open() { events.Add("session"); return session; }
+                int result = ordinary ? OrdinaryFiniteQueries.Switch(Choose, Yes, No, Open) : FiniteQueries.Switch(Choose, Yes, No, Open);
+                string[] expected = which switch { 7 => ["selector", "yes", "session"], 4 => ["selector", "session"], _ => ["selector", "no", "session"] };
+                if (result != (which == 7 ? 712 : which == 4 ? -31 : -19) || !events.SequenceEqual(expected)) throw new Exception("A switch arm changed its captures.");
+            }
+            foreach (bool a in new[] { false, true }) foreach (bool b in new[] { false, true })
+            {
+                var events = new List<string>();
+                int Initial() { events.Add("initial"); return 3; }
+                bool First() { events.Add("first"); return a; }
+                bool Second() { events.Add("second"); return b; }
+                int Yes() { events.Add("yes"); return 11; }
+                int No() { events.Add("no"); return 29; }
+                OrmSession Open() { events.Add("session"); return session; }
+                int result = ordinary ? OrdinaryFiniteQueries.Sequential(Initial, First, Yes, Second, No, Open) :
+                    FiniteQueries.Sequential(Initial, First, Yes, Second, No, Open);
+                var expected = new List<string> { "initial", "first" };
+                if (a) expected.Add("yes"); expected.Add("second"); if (b) expected.Add("no"); expected.Add("session");
+                if (result != (b ? 29 : a ? 11 : 3) || !events.SequenceEqual(expected)) throw new Exception("The sequential query changed a selector, capture or binder.");
+            }
+        }
+    }
+}

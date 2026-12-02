@@ -20,6 +20,7 @@ import reference_inputs
 import runtime_closure
 import source_edits
 import source_order
+import finite_queries
 import transitive
 
 HERE = Path(__file__).resolve().parent
@@ -200,6 +201,7 @@ def verify(root):
     check_pdb()
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
+    finite_queries.verify_budgets(root, app / "NuGet.Config", VERSION, env, run)
     dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)
     routine_profiles.verify(root, app / "NuGet.Config", VERSION, env, run)
     query_work.verify(root, app / "NuGet.Config", VERSION, env, run)

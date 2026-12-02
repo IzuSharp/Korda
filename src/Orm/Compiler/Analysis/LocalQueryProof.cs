@@ -80,7 +80,7 @@ internal static class LocalQueryProof
         return null;
     }
 
-    private static bool Reenters(BasicBlock target)
+    internal static bool Reenters(BasicBlock target)
     {
         // A backward goto outside the selected statements can still put their
         // CFG block on a cycle. Every incoming path must reach its first entry.

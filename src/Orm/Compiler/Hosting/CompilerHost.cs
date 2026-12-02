@@ -108,7 +108,8 @@ internal static class CompilerHost
                 var sourceOperations = site.Root.DescendantsAndSelf();
                 if (plan?.FixedCte is { } prefix)
                     sourceOperations = new[] { prefix.Definition, prefix.Reference }.SelectMany(s => schema.Compilation.GetSemanticModel(s.SyntaxTree).GetOperation(s)!.DescendantsAndSelf()).Concat(sourceOperations);
-                if (site.QueryLocal is { } local) sourceOperations = local.Initializer.DescendantsAndSelf().Concat(sourceOperations);
+                if (plan?.FiniteQuery is { } finite) sourceOperations = finite.Region.Definitions.SelectMany(d => d.DescendantsAndSelf()).Concat(sourceOperations);
+                else if (site.QueryLocal is { } local) sourceOperations = local.DiscardedDefinitions.Append(local.Initializer).SelectMany(d => d.DescendantsAndSelf()).Concat(sourceOperations);
                 var receiverOperations = candidate.Plan?.StructuralQuery?.ReceiverOperations ?? candidate.Plan?.StructuralInputQuery?.ReceiverOperations ??
                     candidate.Plan?.ClosedMutationCommand?.ReceiverOperations ?? candidate.Plan?.Ddl?.ReceiverOperations;
                 var bindingIds = new List<string>();

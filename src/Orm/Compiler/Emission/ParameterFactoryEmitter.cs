@@ -15,7 +15,7 @@ internal static class ParameterFactoryEmitter
     }
 
     internal static string Write(int index, RenderedPlan plan, BoundaryLayout layout, System.Collections.Immutable.ImmutableArray<CaptureSlot> captures,
-        System.Collections.Immutable.ImmutableArray<ExplicitParameterInput> explicitInputs = default)
+        System.Collections.Immutable.ImmutableArray<ExplicitParameterInput> explicitInputs = default, bool sharedBranchToken = false)
     {
         string exec = "global::Korda.Orm.Execution.";
         string name = "Factory" + index;
@@ -54,9 +54,10 @@ internal static class ParameterFactoryEmitter
             int i = occurrence.Ordinal;
             string parameter = $"Template{index}.Parameters[{i}]";
             fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<{keyword}> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<{keyword}>({parameter}.Type));");
-            pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.C{field}, {parameter});");
-            validate.AppendLine($"            Writer{i}.Validate(in args.C{field}, {parameter});");
-            add.AppendLine($"            Writer{i}.Add(in target, in args.C{field}, {parameter});");
+            string sourceMember = sharedBranchToken ? "Token" : "C" + field;
+            pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.{sourceMember}, {parameter});");
+            validate.AppendLine($"            Writer{i}.Validate(in args.{sourceMember}, {parameter});");
+            add.AppendLine($"            Writer{i}.Add(in target, in args.{sourceMember}, {parameter});");
         }
         return $$"""
                 private sealed class {{name}}({{exec}}ProviderServices services) : {{exec}}CompiledArgumentFactory<Args>(services)

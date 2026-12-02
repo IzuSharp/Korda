@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 
+import finite_queries
 import operator_positions
 import conditionals
 import schema_members
@@ -76,6 +77,7 @@ def verify(root, config, version, env, run):
     prepare_frontend_captures(app)
     prepare_ordered_dto(app)
     prepare_rebound_queries(app)
+    finite_queries.prepare(app)
     queries = Path(__file__).with_name("RowComparisonQueries.cs.txt").read_text()
     # SQLite has no document-table routes. Auto preserves the ordinary diagnostics
     # and evaluation order for those six sites in this otherwise Require-only fixture.
@@ -156,6 +158,7 @@ def verify_published(app, env):
     verify_frontend_captures(manifest)
     verify_ordered_dto(manifest)
     verify_rebound_queries(manifest)
+    finite_queries.verify_manifest(manifest)
     operator_positions.verify_manifest(app, manifest, 1)
     conditionals.verify_manifest(app, manifest)
     schema_members.verify_manifest(app, manifest)
@@ -178,6 +181,7 @@ def verify_published(app, env):
         "CompiledFrontendCaptures.cs",
         "OrderedDtoQueries.cs",
         "ReboundQueries.cs",
+        "FiniteQueries.cs",
     }
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] not in verified_sources]
     membership = [s for s in sites if s["source"]["logicalPath"] == "CompiledMembershipQueries.cs"]
