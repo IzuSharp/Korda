@@ -43,11 +43,18 @@ internal sealed partial class StructuralSqlOperand
             value = json.Descriptor;
             return true;
         }
-        if (input is IInvocationOperation { Arguments: [var field, var name] } && binding.ResultRuleId == "field.alias" &&
-            binding.DocumentationId == "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)" &&
-            name.Value.ConstantValue is { HasValue: true, Value: string alias })
+        if (input is IInvocationOperation aliasCall && binding.ResultRuleId == "field.alias" &&
+            binding.DocumentationId == "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)")
         {
-            value = StructuralFieldDispatch.Visit(Read(field.Value, field.Parameter!.Type), new FieldAlias(alias), input);
+            object? field = null;
+            string? alias = null;
+            foreach (var arg in aliasCall.Arguments)
+            {
+                if (arg.Parameter!.Ordinal == 0) field = Read(arg.Value, arg.Parameter.Type);
+                else alias = arg.Value.ConstantValue is { HasValue: true, Value: string text } ? text :
+                    throw new Unproved(arg.Value, "ORMPC004", "The projected field alias requires a closed identifier.");
+            }
+            value = StructuralFieldDispatch.Visit(field, new FieldAlias(alias!), input);
             recipes.Add(binding.ReplayRecipeId!);
             return true;
         }

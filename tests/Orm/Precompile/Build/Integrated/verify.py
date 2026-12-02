@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as XML
 
+import dynamic_structures
 import dto_projection
 import routine_profiles
 import failed_host
@@ -220,6 +221,7 @@ def verify(root):
     stream_constraints.verify(root, app / "NuGet.Config", VERSION, env, run)
     finite_queries.verify_budgets(root, app / "NuGet.Config", VERSION, env, run)
     nested_domain_site.verify(root, app / "NuGet.Config", VERSION, env, run)
+    dynamic_structures.verify(root, app / "NuGet.Config", VERSION, env, run)
     dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)
     routine_profiles.verify(root, app / "NuGet.Config", VERSION, env, run)
     query_work.verify(root, app / "NuGet.Config", VERSION, env, run)

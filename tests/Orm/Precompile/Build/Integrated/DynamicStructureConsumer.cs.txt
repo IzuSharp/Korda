@@ -1,0 +1,33 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Observe the original application callbacks.")]
+internal static class DynamicStructureConsumer
+{
+    internal static void Verify()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var profile = SqliteProfile.Create();
+        var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+        var events = new List<string>();
+        string Name() { events.Add("name"); return "n"; }
+        SqlComparator Op() { events.Add("operator"); return SqlComparator.Equal; }
+        Query<int> Fragment() { events.Add("fragment"); return Sql.Select(Sql.One()); }
+        if (DynamicStructureQueries.Identifier(session, Name, Op, Fragment) != 1 || !events.SequenceEqual(["name", "operator", "fragment"]))
+            throw new InvalidDataException("Dynamic SQL getters moved.");
+        events.Clear();
+        if (DynamicStructureQueries.Operator(session, Op, Fragment) != 1 || !events.SequenceEqual(["operator", "fragment"]))
+            throw new InvalidDataException("The dynamic comparison or query fragment was omitted.");
+        events.Clear();
+        if (DynamicStructureQueries.Fragment(session, Fragment) != 1 || !events.SequenceEqual(["fragment"]) ||
+            DynamicStructureQueries.Closed(session) != 1) throw new InvalidDataException("The compiled or ordinary subquery returned a different row.");
+        events.Clear();
+        var sentinel = new InvalidOperationException("dynamic alias");
+        string Fail() { events.Add("throw"); throw sentinel; }
+        try { _ = DynamicStructureQueries.Identifier(session, Fail, Op, Fragment); throw new InvalidDataException("The exception was lost."); }
+        catch (InvalidOperationException e) when (ReferenceEquals(e, sentinel) && events.SequenceEqual(["throw"])) { }
+    }
+}
