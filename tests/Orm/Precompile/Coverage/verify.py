@@ -102,6 +102,9 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/field_predicate_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/document_operand_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/document_function_sources.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/window_frame_sources.py", row_fields], check=True)
+        for family in ("E00", "E10"):
+            subprocess.run([sys.executable, HERE.parent / "Corpus/analytic_sources.py", row_fields, family], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/aggregate_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/aggregate_factories.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/unique_constraint_sources.py", row_fields], check=True)

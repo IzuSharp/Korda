@@ -303,7 +303,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -354,7 +357,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -416,7 +422,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -478,7 +487,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -522,7 +534,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -566,7 +581,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -610,7 +628,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -707,7 +728,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -804,7 +828,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -866,7 +893,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -928,7 +958,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -972,7 +1005,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1046,7 +1082,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1120,7 +1159,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1424,7 +1466,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1498,7 +1543,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1572,7 +1620,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1615,7 +1666,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1658,7 +1712,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1701,7 +1758,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1744,7 +1804,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1787,7 +1850,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1830,7 +1896,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1873,7 +1942,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1916,7 +1988,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -1959,7 +2034,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2002,7 +2080,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2053,7 +2134,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2104,7 +2188,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2155,7 +2242,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2206,7 +2296,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2257,7 +2350,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2308,7 +2404,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2359,7 +2458,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2410,7 +2512,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2461,7 +2566,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2512,7 +2620,10 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2545,7 +2656,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2578,7 +2692,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2653,7 +2770,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -2730,7 +2850,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -3776,7 +3899,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -3851,7 +3977,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -3928,7 +4057,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -4974,7 +5106,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -5209,7 +5344,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -5284,7 +5422,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -5317,7 +5458,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -5350,7 +5494,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -5441,7 +5588,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     },
     {
@@ -5474,7 +5624,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E10"
+        "AGG-E10",
+        "tests/Orm/Precompile/Corpus/analytic_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/window_source_consumer.py#prepare"
       ]
     }
   ],
@@ -5763,7 +5916,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.countOver.8391150f867069c765826f55",
@@ -5796,7 +5949,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.firstValue.c09e86d7aa543f65900372b0",
@@ -5854,7 +6007,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.lag.01f11c179803851702c8ff26",
@@ -5912,7 +6065,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.lag.96bc87a1dc4caf45fe53680d",
@@ -6012,7 +6165,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.lag.af8d9ecd71b4a1c92be07a01",
@@ -6112,7 +6265,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.lag.e07f99267daadf5956873001",
@@ -6191,7 +6344,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.lastValue.fe93a6e1bb68cadc849756fa",
@@ -6249,7 +6402,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.lead.0ada0abe21979f4f95b4c190",
@@ -6349,7 +6502,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.lead.1e0c5ca21b9c12c719dc6237",
@@ -6407,7 +6560,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.lead.6c5b5587d031783d250a5b52",
@@ -6486,7 +6639,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.lead.8d63f257f7858ec7950f8621",
@@ -6586,7 +6739,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.maxOver.6f9d0a39a95d3a92fae381a6",
@@ -6665,7 +6818,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.minOver.fc5e683232bcb323e23e0e7c",
@@ -6744,7 +6897,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.stddevPopOver.383f4ef4259c2d9f5eb3452e",
@@ -6800,7 +6953,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.stddevSampOver.f472891f01d505832b8a2fd2",
@@ -6856,7 +7009,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.sumOver.e8d2eca36619af0c05e3e0fc",
@@ -7142,7 +7295,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.varPopOver.c5b56c8ec6fae771cd7c186c",
@@ -7198,7 +7351,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.varSampOver.1990cadec9bda7a51df80748",
@@ -7254,7 +7407,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WindowFromFirstLastStep.fromFirst.beed6d077ffdfdf1b1d18069",
@@ -7280,7 +7433,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WindowFromFirstLastStep.fromLast.b06df6c25de4044086f0a302",
@@ -7306,7 +7459,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WindowIgnoreNullsStep.ignoreNulls.5905e2c10fb586bfbaf1cffa",
@@ -7332,7 +7485,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WindowIgnoreNullsStep.respectNulls.a2d942b5b64cd0d1a4280abc",
@@ -7358,7 +7511,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.cumeDist.0f9bc147e189d3b617fa34f7",
@@ -7384,7 +7537,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Double>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.cumeDist.b02bf6f31ab9d9a3b36912d9",
@@ -7402,7 +7555,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Double>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.cumeDist.dd5b204aebeb7afba3e6d695",
@@ -7428,7 +7581,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Double>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.denseRank.7bd4cd0ba543f057f1698e54",
@@ -7446,7 +7599,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.denseRank.85b9c957e49f634c193c08e8",
@@ -7472,7 +7625,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.denseRank.fb3f2fa63e48909266c0dfb0",
@@ -7498,7 +7651,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.firstValue.1f84b5a8970e2d2ff9540091",
@@ -7556,7 +7709,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lag.1d558861c583ae36db88e504",
@@ -7614,7 +7767,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lag.2349e72959bb35ee97b32a4d",
@@ -7714,7 +7867,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lag.40d7eeebd2a20643d990bfba",
@@ -7793,7 +7946,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lag.6103e7c9b1d9b2296d4f61ed",
@@ -7893,7 +8046,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lag.65524ca64cea60f66a46d0bf",
@@ -7993,7 +8146,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lag.73e597a0017372e5177d34dd",
@@ -8072,7 +8225,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lag.ddedf7d36c72f67ff7dde466",
@@ -8172,7 +8325,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lastValue.14a12526dc1d48cc684a9189",
@@ -8230,7 +8383,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lead.2fe712482d7b0496c0c08c3d",
@@ -8330,7 +8483,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lead.64becdf42f3a7907ed077a69",
@@ -8409,7 +8562,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lead.65aca2255d16d33571246b1a",
@@ -8467,7 +8620,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lead.7fb6a28c0ca1f3bbcc1024b7",
@@ -8567,7 +8720,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lead.953075ba7a189a65432a9346",
@@ -8667,7 +8820,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lead.bd8567883be9a85c66ae7e61",
@@ -8746,7 +8899,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.lead.c2fdd3180bf56ef61f5a6674",
@@ -8846,7 +8999,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.nthValue.550a9979b2b223f644aa58f4",
@@ -8925,7 +9078,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.nthValue.b343525ca39647934429d05a",
@@ -9004,7 +9157,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.ntile.0eab67217277e3cf5ac84797",
@@ -9030,7 +9183,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.ntile.70034954e66f00b544cf134c",
@@ -9056,7 +9209,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.percentRank.0cc89b0a5a5c188a8be21441",
@@ -9082,7 +9235,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Double>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.percentRank.8790c89f737060e6e38aae43",
@@ -9100,7 +9253,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Double>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.percentRank.d42644ab2ba5d2bb629abce2",
@@ -9126,7 +9279,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Double>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rank.61355fafad163e57a659eca2",
@@ -9152,7 +9305,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rank.6bd83b89eff26c175d75f919",
@@ -9178,7 +9331,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rank.cac87783fe1d9be9a2245782",
@@ -9196,7 +9349,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.ratioToReport.38f2c3c95b1b84b04e9be112",
@@ -9238,7 +9391,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.ratioToReport.d461af9b4f8bbe58a7426e11",
@@ -9264,7 +9417,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowNumber.39b4d4628737fc0a13b79658",
@@ -9282,7 +9435,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.CumeDistAgg.$fields.9c9dcbd22272a71ebfd74b11",
@@ -9315,7 +9468,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9342,7 +9495,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9376,7 +9529,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9403,7 +9556,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9430,7 +9583,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9464,7 +9617,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9498,7 +9651,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9525,7 +9678,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9552,7 +9705,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9586,7 +9739,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9620,7 +9773,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9647,7 +9800,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9674,7 +9827,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9708,7 +9861,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9742,7 +9895,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9769,7 +9922,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9796,7 +9949,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9830,7 +9983,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9864,7 +10017,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9891,7 +10044,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9918,7 +10071,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9952,7 +10105,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9986,7 +10139,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10013,7 +10166,7 @@
           "ReturnType": "Korda.Orm.WindowValueOrigin"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10047,7 +10200,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10074,7 +10227,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10101,7 +10254,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10135,7 +10288,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10169,7 +10322,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10196,7 +10349,7 @@
           "ReturnType": "Korda.Orm.NullTreatment"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10223,7 +10376,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10257,7 +10410,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10291,7 +10444,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10318,7 +10471,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10345,7 +10498,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10372,7 +10525,7 @@
           "ReturnType": "Korda.Orm.NamedWindow"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10406,7 +10559,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10440,7 +10593,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10467,7 +10620,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10494,7 +10647,7 @@
           "ReturnType": "Korda.Orm.WindowSpec"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -10528,7 +10681,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

@@ -15,6 +15,8 @@ internal sealed partial class StructuralSqlOperand
             IPropertyReferenceOperation property => property.Property.GetMethod,
             _ => null
         };
+        if (input is IInvocationOperation window && method is not null && matcher.Match(method).Binding is { } captured &&
+            TryCaptureWindow(window, captured, out value)) return true;
         if (method is null || matcher.Match(method).Binding is not { } binding ||
             !(binding.ResultRuleId == "window.closed" || windowHandles is not null && binding.ResultRuleId == "window.parameter" || windowInput is not null && binding.ResultRuleId == "window.mixed") ||
             binding.ReplayRecipeId != binding.SemanticRecipeId ||

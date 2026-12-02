@@ -21,6 +21,9 @@ def verify(root, config, version, env, run):
         from array_declarations import write as write_arrays
         from xml_declarations import write as write_xml
         from array_xml_consumer import prepare as prepare_documents
+        from analytic_sources import write as write_analytics
+        from window_frame_sources import write as write_windows
+        from window_source_consumer import prepare as prepare_windows
         from condition_sources import write as write_conditions
         from condition_consumer import prepare as prepare_conditions
         from case_sources import write as write_cases
@@ -102,6 +105,12 @@ def verify(root, config, version, env, run):
     })
     functions = json.loads((sources / "document-functions.json").read_bytes())
     prepare_document_operands(sources, app, sorted({r["group"] for r in functions}), "document-functions.json", "DocumentFunctionChecks")
+    write_windows(sources, only={"org.jooq.WindowRowsStep.rowsBetweenPreceding.4553caa1cff0b0ecb4b72b80"})
+    write_analytics(sources, "E00", {"org.jooq.AggregateFilterStep.filterWhere.695325f8c7577ce431d6b9c1"})
+    write_analytics(sources, "E10", {"org.jooq.impl.DSL.rowNumber.39b4d4628737fc0a13b79658"})
+    windows = [row for path in ("window-frame-sources.json", "e00-analytic-sources.json", "e10-analytic-sources.json")
+               for row in json.loads((sources / path).read_bytes())]
+    prepare_windows(sources, app, sorted({r["group"] for r in windows}))
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
@@ -126,6 +135,7 @@ foreach (int limit in new[] {32766, 41})
     AggregateFactoryConsumer.Verify(session, profile.Family);
     DocumentOperandChecks.Verify(session, profile.Family);
     DocumentFunctionChecks.Verify(session, profile.Family);
+    WindowSourceConsumer.Run(connection, session, profile.Family, limit == 41);
 }
 """)
     run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Auto", env=env)
@@ -135,7 +145,7 @@ foreach (int limit in new[] {32766, 41})
     seed, = [site for site in sites if Path(site["source"]["logicalPath"]).name == "ConditionConsumer.cs"]
     assert seed["classification"] == "RuntimeExplicit"
     declarations = [site for site in sites if site is not seed]
-    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + 1
+    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + len(windows) + 1
     rejected = [site for site in declarations if site["classification"] == "RuntimeProfileUnknown"]
     rejected_names = set()
     for site in rejected:

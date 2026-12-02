@@ -44491,6 +44491,20 @@
     },
     {
       "OperationId": "window.frame",
+      "AvailabilityId": "frame-operand",
+      "State": "Native",
+      "ValidatorIds": [
+        "scope.lexical",
+        "window.frame"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "window.frame",
       "AvailabilityId": "groups",
       "State": "Native",
       "ValidatorIds": [

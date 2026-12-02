@@ -213,6 +213,17 @@ if (args is [_, _, "document-operands", var documentOperands])
     DegreeSourceCases.Verify(documentOperands, "document-operands.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "analytic-sources", var analyticDirectory])
+{
+    foreach (string family in new[] { "e00", "e10" })
+        DegreeSourceCases.Verify(analyticDirectory, family + "-analytic-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "window-frame-sources", var windows])
+{
+    DegreeSourceCases.Verify(windows, "window-frame-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "aggregate-sources", var aggregates])
 {
     DegreeSourceCases.Verify(aggregates, "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -376,6 +387,9 @@ DegreeSourceCases.Verify(args[3], "cte-prefix-queries.json", compilation.RemoveA
 DegreeSourceCases.Verify(args[3], "relational-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "pattern-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "condition-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+foreach (string family in new[] { "e00", "e10" })
+    DegreeSourceCases.Verify(args[3], family + "-analytic-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "window-frame-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "array-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "xml-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "table-ddl-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -542,6 +556,17 @@ foreach (string id in new[] { "M:Korda.Orm.SqlNamedDeclaration.GetName", "M:Kord
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadataRows.ToJsonString())), "a name operation requires its exact pinned source alias");
     metadata.AsObject().Remove("SourceAliases");
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadataRows.ToJsonString())), "a name operation requires its exact pinned source alias");
+}
+foreach (string id in new[] {
+    "M:Korda.Orm.RelationalOperations.OrderBy(Korda.Orm.WindowSpec,Korda.Orm.SortField[])",
+    "M:Korda.Orm.RelationalOperations.PartitionBy(Korda.Orm.WindowSpec,Korda.Orm.IField[])" })
+{
+    var member = rows.Single(item => (string?)item!["DocumentationId"] == id)!.DeepClone();
+    var document = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(member) };
+    member["SourceAliases"]![0] = "window.frame";
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(document.ToJsonString())), "a specification replacement cannot claim a frame mutation");
+    member.AsObject().Remove("SourceAliases");
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(document.ToJsonString())), "a specification method requires its model alias");
 }
 foreach (var carrier in new[] { "QuantifiedQuery", "QuantifiedArray" })
 {
