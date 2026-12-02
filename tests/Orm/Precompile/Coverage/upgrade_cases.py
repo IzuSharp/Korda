@@ -1,6 +1,7 @@
 """Exercise semantic and ABI changes that leave the family and function names unchanged."""
 
 from pathlib import Path
+from source_boundaries import verify_file_families
 import shutil
 import sys
 import tempfile
@@ -40,6 +41,7 @@ def verify_source_boundaries(root, head):
 
 
 def verify():
+    verify_file_families(source_catalog.ROOT)
     with tempfile.TemporaryDirectory() as folder:
         head = Path(folder) / "head"
         root = source_catalog.ROOT

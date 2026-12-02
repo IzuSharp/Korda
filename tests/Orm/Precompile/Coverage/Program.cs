@@ -78,6 +78,7 @@ FrameEvaluationCases.Verify(compilation, Path.GetDirectoryName(args[1])!, catalo
 QuantifiedTruthCases.Verify(compilation, Path.GetDirectoryName(args[1])!, catalog);
 BookAuthorLoweringCases.Verify(compilation, Path.GetDirectoryName(args[1])!, catalog);
 ProfileBoundaryCases.Verify(compilation, catalog);
+UnavailableSyntaxCases.Verify(compilation, catalog);
 var model = compilation.GetSemanticModel(tree);
 var expected = test.GetProperty("Operations").EnumerateArray().Select(e => e.GetString()!).ToHashSet();
 foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>())
