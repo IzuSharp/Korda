@@ -1,6 +1,7 @@
 """Report the full declaration, operation, profile and upstream file changes between two catalogue snapshots."""
 
 import argparse
+from collections import defaultdict
 import json
 from pathlib import Path
 import re
@@ -80,15 +81,69 @@ def upstream_files(checkout, before, after):
     return result
 
 
+def affected_corpus(before, after, changes, global_change):
+    """Select checked-in operation fixtures and profile rules using both snapshots."""
+    families = set()
+    operations = set()
+    per_profile = defaultdict(set)
+    changed_profiles = {entry["Id"] for entry in changes["ProfileDomains"]}
+    changed_operations = {entry["Id"] for entry in changes["Operations"]}
+    changed_signatures = {entry["Id"] for entry in changes["Signatures"]}
+    semantic_operations = {entry["Id"] for entry in changes["Operations"] if entry["Change"] != "modified" or
+                           entry["Fields"].keys() - {"Upstream", "FamilyId"}}
+    signature_routes = {entry["Id"] for entry in changes["Signatures"] if entry["Change"] != "modified" or
+                        entry["Fields"].keys() & {"Disposition", "OperationId", "CSharpMethods"}}
+    changed_sources = {entry["Id"] for entry in changes["SourceEntries"]}
+    for data in (before, after):
+        operations.update(data["Operations"] if global_change else semantic_operations & data["Operations"].keys())
+        families.update(data["Operations"][op]["FamilyId"] for op in changed_operations & data["Operations"].keys())
+        for identity in changed_signatures & data["Signatures"].keys():
+            row = data["Signatures"][identity]
+            families.add(row["FamilyId"])
+            if identity in signature_routes and row["OperationId"] in data["Operations"]:
+                operations.add(row["OperationId"])
+        for identity in changed_sources & data["SourceEntries"].keys():
+            entry = data["SourceEntries"][identity]
+            families.add(entry["FamilyId"])
+            families.update(entry.get("RelatedFamilies", ()))
+        for profile, operation, _ in data["Capabilities"]:
+            if profile in changed_profiles:
+                per_profile[operation].add(profile)
+    for difference in changes["Capabilities"]:
+        profile, operation, _ = difference["Id"]
+        per_profile[operation].add(profile)
+
+    selected_profiles = defaultdict(set)
+    fixtures = defaultdict(set)
+    for data in (before, after):
+        for profile, operation, _ in data["Capabilities"]:
+            if operation in operations or profile in per_profile.get(operation, ()):
+                selected_profiles[operation].add(profile)
+        for operation in (operations | per_profile.keys()) & data["Operations"].keys():
+            row = data["Operations"][operation]
+            families.add(row["FamilyId"])
+            fixtures[operation].update(row["Fixtures"])
+    return {
+        "SourceFamilies": sorted(families),
+        "Operations": [
+            {"OperationId": operation, "Fixtures": sorted(owners), "Profiles": sorted(selected_profiles[operation])}
+            for operation, owners in sorted(fixtures.items())
+        ],
+    }
+
+
 def report(base, head, checkout=None):
     old, old_hash, before = snapshot(base)
     new, new_hash, after = snapshot(head)
+    changes = {key: list(differences(value, after[key])) for key, value in before.items()}
+    contract = list(differences({"catalog": {k: old[k] for k in ("ContractVersion", "RulesVersion")}},
+                                {"catalog": {k: new[k] for k in ("ContractVersion", "RulesVersion")}}))
     return {
         "Before": {"SourceCatalogHash": old_hash, "Upstream": old["Upstream"]},
         "After": {"SourceCatalogHash": new_hash, "Upstream": new["Upstream"]},
-        "ContractAndRules": list(differences({"catalog": {k: old[k] for k in ("ContractVersion", "RulesVersion")}},
-                                             {"catalog": {k: new[k] for k in ("ContractVersion", "RulesVersion")}})),
-        "Changes": {key: list(differences(value, after[key])) for key, value in before.items()},
+        "ContractAndRules": contract,
+        "Changes": changes,
+        "AffectedCorpus": affected_corpus(before, after, changes, bool(contract)),
         "UpstreamFiles": upstream_files(checkout, old["Upstream"]["Commit"], new["Upstream"]["Commit"]) if checkout else None,
     }
 

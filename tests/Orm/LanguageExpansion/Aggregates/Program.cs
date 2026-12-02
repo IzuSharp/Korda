@@ -114,6 +114,7 @@ internal sealed partial class LeafWriter(DatabaseFamily family,
     Func<SlotId, int, SqlTypeDescriptor, ParameterValueConstraint, string>? bind = null) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
+    private readonly DialectCapabilitySet capabilities = ExpansionCatalog.Describe(ExpansionFixtureProfiles.For(family));
     public SqlProfile Profile { get; } = new(family, new(1, 0), new(2, 0), PlaceholderStyle.Numbered,
         ImmutableDictionary<string,string>.Empty);
     public string Render(SqlNode value) { sql.Clear(); Visit(value, 0); return sql.ToString(); }
@@ -124,9 +125,9 @@ internal sealed partial class LeafWriter(DatabaseFamily family,
     public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
     public void Visit(SqlNode node, int parentPrecedence)
     {
-        if (node is SelectNode && AggregateSqlWriter.TryWrite(node, this, parentPrecedence)) return;
+        if (node is SelectNode && AggregateSqlWriter.TryWrite(node, this, capabilities, parentPrecedence)) return;
         if (ProductSqlWriter.TryWrite(node, this, parentPrecedence) || ProductQueryCore(node)) return;
-        if (AggregateSqlWriter.TryWrite(node, this)) return;
+        if (AggregateSqlWriter.TryWrite(node, this, capabilities)) return;
         switch (node)
         {
             case ParameterNode p: Write(NextParameter(p.Slot,-1,p.Type,ParameterValueConstraint.None)); return;
