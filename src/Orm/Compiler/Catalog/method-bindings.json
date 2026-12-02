@@ -545509,6 +545509,330 @@
       "EvaluationRecipeId": "capture.comparison-operands",
       "ReplayRecipeId": "Korda.Orm.SelectBetweenStep.And",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryFieldMetadata.AsField``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.QueryFieldMetadata",
+      "MethodName": "AsField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "metadata.fieldlike.asfield",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "ResultRuleId": "subquery.field-metadata",
+      "EvaluationRecipeId": "structural.query-field",
+      "ReplayRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "AvailabilityId": "metadata.fieldlike.asfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryFieldMetadata.AsField``1(Korda.Orm.Query{``0},System.Func{Korda.Orm.Field{System.Nullable{``0}},System.String})",
+      "DeclaringType": "Korda.Orm.QueryFieldMetadata",
+      "MethodName": "AsField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Func`2<Korda.Orm.Field`1<System.Nullable`1<!!0>>,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "metadata.fieldlike.asfield",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.closed-alias"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "ResultRuleId": "subquery.field-metadata",
+      "EvaluationRecipeId": "structural.query-field",
+      "ReplayRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "AvailabilityId": "metadata.fieldlike.asfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryFieldMetadata.AsField``1(Korda.Orm.Query{``0},System.String)",
+      "DeclaringType": "Korda.Orm.QueryFieldMetadata",
+      "MethodName": "AsField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "metadata.fieldlike.asfield",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.closed-alias"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "ResultRuleId": "subquery.field-metadata",
+      "EvaluationRecipeId": "structural.query-field",
+      "ReplayRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "AvailabilityId": "metadata.fieldlike.asfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryFieldMetadata.AsField``1(Korda.Orm.Query{System.Nullable{``0}})",
+      "DeclaringType": "Korda.Orm.QueryFieldMetadata",
+      "MethodName": "AsField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<System.Nullable`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "metadata.fieldlike.asfield",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "ResultRuleId": "subquery.field-metadata",
+      "EvaluationRecipeId": "structural.query-field",
+      "ReplayRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "AvailabilityId": "metadata.fieldlike.asfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryFieldMetadata.AsField``1(Korda.Orm.Query{System.Nullable{``0}},System.Func{Korda.Orm.Field{System.Nullable{``0}},System.String})",
+      "DeclaringType": "Korda.Orm.QueryFieldMetadata",
+      "MethodName": "AsField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<System.Nullable`1<!!0>>",
+        "System.Func`2<Korda.Orm.Field`1<System.Nullable`1<!!0>>,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "metadata.fieldlike.asfield",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.closed-alias"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "ResultRuleId": "subquery.field-metadata",
+      "EvaluationRecipeId": "structural.query-field",
+      "ReplayRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "AvailabilityId": "metadata.fieldlike.asfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryFieldMetadata.AsField``1(Korda.Orm.Query{System.Nullable{``0}},System.String)",
+      "DeclaringType": "Korda.Orm.QueryFieldMetadata",
+      "MethodName": "AsField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<System.Nullable`1<!!0>>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>",
+      "OperationId": "metadata.fieldlike.asfield",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.closed-alias"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "ResultRuleId": "subquery.field-metadata",
+      "EvaluationRecipeId": "structural.query-field",
+      "ReplayRecipeId": "Korda.Orm.QueryFieldMetadata.AsField",
+      "AvailabilityId": "metadata.fieldlike.asfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryFieldMetadata.AsReferenceField``1(Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.QueryFieldMetadata",
+      "MethodName": "AsReferenceField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "metadata.fieldlike.asfield",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryFieldMetadata.AsReferenceField",
+      "ResultRuleId": "subquery.field-metadata",
+      "EvaluationRecipeId": "structural.query-field",
+      "ReplayRecipeId": "Korda.Orm.QueryFieldMetadata.AsReferenceField",
+      "AvailabilityId": "metadata.fieldlike.asfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryFieldMetadata.AsReferenceField``1(Korda.Orm.Query{``0},System.Func{Korda.Orm.Field{``0},System.String})",
+      "DeclaringType": "Korda.Orm.QueryFieldMetadata",
+      "MethodName": "AsReferenceField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.Func`2<Korda.Orm.Field`1<!!0>,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "metadata.fieldlike.asfield",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.closed-alias"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryFieldMetadata.AsReferenceField",
+      "ResultRuleId": "subquery.field-metadata",
+      "EvaluationRecipeId": "structural.query-field",
+      "ReplayRecipeId": "Korda.Orm.QueryFieldMetadata.AsReferenceField",
+      "AvailabilityId": "metadata.fieldlike.asfield"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.QueryFieldMetadata.AsReferenceField``1(Korda.Orm.Query{``0},System.String)",
+      "DeclaringType": "Korda.Orm.QueryFieldMetadata",
+      "MethodName": "AsReferenceField",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "metadata.fieldlike.asfield",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "projection.closed-alias"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.QueryFieldMetadata.AsReferenceField",
+      "ResultRuleId": "subquery.field-metadata",
+      "EvaluationRecipeId": "structural.query-field",
+      "ReplayRecipeId": "Korda.Orm.QueryFieldMetadata.AsReferenceField",
+      "AvailabilityId": "metadata.fieldlike.asfield"
     }
   ]
 }

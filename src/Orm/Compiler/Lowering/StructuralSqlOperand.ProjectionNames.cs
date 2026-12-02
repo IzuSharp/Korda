@@ -18,7 +18,9 @@ internal sealed partial class StructuralSqlOperand
 
         var parameters = lambda.Symbol.Parameters;
         var first = parameters[0];
-        if (!IsField(first.Type) || parameters.Any(p => p.RefKind != RefKind.None) ||
+        if (!(IsField(first.Type) || first.Type is INamedTypeSymbol { Name: "Field", Arity: 1 } typed &&
+              typed.ContainingAssembly.Identity.GetDisplayName() == typeof(Field<>).Assembly.FullName &&
+              typed.ContainingNamespace.ToDisplayString() == "Korda.Orm") || parameters.Any(p => p.RefKind != RefKind.None) ||
             parameters.Length == 2 && parameters[1].Type.SpecialType != SpecialType.System_Int32)
             throw Unknown(creation);
 

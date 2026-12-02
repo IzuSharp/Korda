@@ -141,6 +141,8 @@ if (suite is "all" or "semantics" or "documents")
     ArrayQueryCases.VerifyDocumentOutcomeModels(compilation.RemoveAllSyntaxTrees(), profiles);
 }
 
+if (suite is "all" or "semantics" or "query-fields")
+    StructuralJoinCases.VerifyQueryFields(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "joins")
     StructuralJoinCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "filters")
