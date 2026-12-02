@@ -481,7 +481,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     }
 
 
-def stage(root, destination, source, source_hash, coverage):
+def stage(root, destination, source, source_hash, coverage, binding_path=BINDINGS):
     if destination.exists():
         raise ValueError("Use a new catalogue output directory.")
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -496,7 +496,7 @@ def stage(root, destination, source, source_hash, coverage):
             shutil.copyfile(root / name, target)
             if sha256(target.read_bytes()).hexdigest() != entry["Sha256"]:
                 raise ValueError(f"Catalogue input changed during staging: {name}")
-        for name, content in (("method-bindings.json", BINDINGS.read_bytes()),
+        for name, content in (("method-bindings.json", binding_path.read_bytes()),
                               ("coverage-manifest.json", source_catalog.canonical(coverage))):
             (output / name).write_bytes(content)
             files.append({"Path": name, "Sha256": sha256(content).hexdigest()})
@@ -512,19 +512,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", type=Path, default=source_catalog.ROOT)
     parser.add_argument("--missing-bindings", type=Path, metavar="FILE", help="write the exact missing CLR signatures and their SQL operations, including on strict failure")
+    parser.add_argument("--bindings", type=Path, default=BINDINGS, help="inspect or stage this exact compiler binding catalogue")
+    parser.add_argument("--require-all-bindings", action="store_true", help="require every public SQL method to have all its operation bindings")
     parser.add_argument("--strict", action="store_true", help="require complete implementation and binding coverage")
     parser.add_argument("--upstream", type=Path, help="audit the pinned local jOOQ checkout")
     parser.add_argument("--package-output", type=Path, help="stage a new host catalogue from the checked source")
     args = parser.parse_args()
     if args.upstream:
         audit_upstream(args.upstream.resolve())
-    source, digest, coverage, summary = inspect(args.catalog, missing_report=args.missing_bindings)
+    source, digest, coverage, summary = inspect(args.catalog, args.bindings, missing_report=args.missing_bindings)
     print(json.dumps(summary, indent=2))
+    if args.require_all_bindings and summary["MissingBindings"]:
+        raise SystemExit("Public SQL method binding coverage is incomplete.")
     if args.strict and (summary["MissingBindings"] or summary["SignatureDispositions"].get("required-planned")
                         or any(summary["UnimplementedProfileCells"].values())):
         raise SystemExit("Compiler catalogue acceptance is incomplete.")
     if args.package_output:
-        stage(args.catalog, args.package_output, source, digest, coverage)
+        stage(args.catalog, args.package_output, source, digest, coverage, args.bindings)
 
 
 if __name__ == "__main__":
