@@ -310,11 +310,10 @@ internal static class SqliteJsonPathCases
         Emit("constructor-observed", Sql.JsonValue(Sql.JsonArray(input), Sql.Literal("$[0]")).NullOnError(), doc);
         Reject(Sql.JsonValue(Sql.JsonArray(Tick("tick_doc", doc)), path).NullOnEmpty(), "evaluation");
         var getter = Sql.JsonGetAttribute(Tick("tick_empty", empty), Sql.Literal("fallback"));
-        foreach (var (receiver, result) in new[] { ("value", value), ("query", query) })
-        {
-            Emit("getter-" + receiver + "-empty", result.Default(getter).OnEmpty(), doc, empty);
-            Emit("getter-" + receiver + "-error", result.Default(getter).OnError(), doc, empty);
-        }
+        Emit("getter-value-empty", value.Default(getter).OnEmpty(), doc, empty);
+        Emit("getter-value-error", value.Default(getter).OnError(), doc, empty);
+        Emit("getter-query-empty", query.DefaultOnEmpty(getter), doc, empty);
+        Emit("getter-query-error", query.DefaultOnError(getter), doc, empty);
         var groupTable = Table.Define(Sql.Name("policy_groups"));
         var groupValue = groupTable.Column("n", SqlTypes.Int32);
         var firstItem = Sql.Literal("$[0]");
