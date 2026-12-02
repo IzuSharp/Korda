@@ -1,0 +1,53 @@
+using System.Globalization;
+
+namespace Korda.Orm;
+
+internal static partial class MariaJsonColumnMembers
+{
+    // MariaDB's WITH definitions cannot capture an outer table. Read the named relation
+    // in the same statement and match the complete original document in the final SELECT.
+    // Equal documents on separate rows have the same ordered member stream.
+    internal static void WriteWrapped(TableNode table, ColumnNode column, MySqlJsonMemberChain chain,
+        string present, int enclosingBytes, ISqlWriter writer)
+    {
+        string id = "kw";
+        string qualifier = ((RenderContext)writer).Scope.Relation(column.Relation).Segments[0];
+        string relation = table.Name.Segments[^1];
+        while (qualifier.StartsWith(id, StringComparison.OrdinalIgnoreCase) ||
+               relation.StartsWith(id, StringComparison.OrdinalIgnoreCase)) id += "w";
+        string original = id + "base." + writer.Identifier(column.Name);
+        string field = "CASE WHEN JSON_VALID(" + original + ") THEN " + original + " END";
+        string last = chain.Steps.Count.ToString(CultureInfo.InvariantCulture);
+        string item = "CASE WHEN k" + last + ".n IS NOT NULL THEN k" + last + ".v ELSE d" + last + ".v END";
+        string order = string.Join(",", Enumerable.Range(1, chain.Steps.Count)
+            .Select(i => "e" + i.ToString(CultureInfo.InvariantCulture) + ".pos"));
+
+        writer.Write("COALESCE((WITH " + id + "src AS (SELECT ROW_NUMBER() OVER() AS id," + field +
+            " AS original FROM " + writer.Identifier(table.Name) + " AS " + id + "base)," + id +
+            "items AS (SELECT src.id,src.original,ROW_NUMBER() OVER(PARTITION BY src.id ORDER BY " +
+            order + ")-1 AS pos,JSON_COMPACT(COALESCE(" + item + ",'null')) AS raw FROM " + id + "src AS src JOIN ");
+        WriteRows(chain, writer, () => writer.Write("src.original"));
+        writer.Write(" WHERE d" + last + ".found=1 OR k" + last + ".n IS NOT NULL)," + id +
+            "0 AS (SELECT id,CASE WHEN pos=0 THEN original END AS original,pos,raw,OCTET_LENGTH(raw) AS needed FROM " + id + "items)");
+
+        // A legal packet is at most 1 GiB. Thirty pairwise reductions cover every
+        // representable array without group_concat_max_len or recursive iteration limits.
+        string budget = "@@max_allowed_packet-" + checked(enclosingBytes + 2).ToString(CultureInfo.InvariantCulture);
+        const string needed = "SUM(needed)+COUNT(*)-1";
+        for (int level = 1; level <= 30; level++)
+        {
+            string next = id + level.ToString(CultureInfo.InvariantCulture);
+            string previous = id + (level - 1).ToString(CultureInfo.InvariantCulture);
+            writer.Write("," + next + " AS (SELECT id,MAX(original) AS original,pos DIV 2 AS pos," + needed +
+                " AS needed,CASE WHEN COUNT(raw)=COUNT(*) AND " + needed + "<=" + budget +
+                " THEN CONCAT_WS(',',MAX(CASE WHEN MOD(pos,2)=0 THEN raw END)," +
+                "MAX(CASE WHEN MOD(pos,2)=1 THEN raw END)) END AS raw FROM " +
+                previous + " GROUP BY id,pos DIV 2)");
+        }
+        writer.Write(" SELECT CONCAT('['," + id + "out.raw,']') FROM " + id + "30 AS " + id +
+            "out WHERE BINARY " + id + "out.original <=> BINARY ");
+        writer.Visit(column, 0);
+        writer.Write(" LIMIT 1),(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS " +
+            id + "overflow WHERE " + present + ">1))");
+    }
+}

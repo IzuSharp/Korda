@@ -18,8 +18,7 @@ def verify(client, family, directory, env=None):
         "query": ["NULL", "8", "NULL", "NULL"],
         "signed": ["-97", "8", "-91", "NULL"],
     }
-    if mysql:
-        statements["wrapped"] = ["[1, 3]", "8", "NULL", "NULL"]
+    statements["wrapped"] = ["[1, 3]" if mysql else "[1,3]", "8", "NULL", "NULL"]
     for shape, expected in statements.items():
         selection = (directory / (prefix + "-column-chain-" + shape + ".sql")).read_text()
         fixture = ("CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); "
@@ -29,6 +28,8 @@ def verify(client, family, directory, env=None):
                              input=fixture + selection, text=True, capture_output=True, env=env)
         assert run.returncode == 0 and run.stdout.splitlines() == expected, (shape, run)
         executed += 1
+    if not mysql:
+        executed += verify_maria_column_wrappers(client, directory, env)
     if not mysql:
         # The direct outer JSON input in a WITH definition fails to bind on MariaDB 11.8.
         sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
@@ -702,3 +703,30 @@ def verify_packet(client, family, directory, env=None):
             checked += 1
             assert actual.returncode == 0 and actual.stdout.strip() == "7", (actual.stdout, actual.stderr)
     print(f"{prefix} verified {checked} packet-boundary rows through direct SELECT, derived SELECT and CTAS.")
+
+def verify_maria_column_wrappers(client, directory, env):
+    selection = (directory / "MariaDb-column-chain-wrapped.sql").read_text()
+    inputs = [
+        ('{"n":[{"k":null},{"k":[7]}]}', [None, [7]]),
+        ('[{"n":{"k":1}},{"n":[{"k":3},{"k":9}]}]', [1, 3, 9]),
+        (r'{"n":[{"k":1,"k":2},{"\u006b":3}]}', [2, 3]),
+        ('{"n":{"k":"single"}}', "single"),
+        ('{"unknown":1}', None),
+    ]
+    for value in ("left", "right", "left"):
+        inputs.append((json.dumps({"prefix": "x"*2048, "n": {"k": value}}), value))
+    prefix = "CREATE TEMPORARY TABLE member_source(id INT, payload LONGTEXT); INSERT INTO member_source VALUES "
+    clean = ",".join(f"({i},CONVERT(0x{doc.encode().hex()} USING utf8mb4))" for i, (doc, _) in enumerate(inputs))
+    def rows(sql):
+        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+                                input=sql, text=True, capture_output=True, env=env, check=True)
+        return result.stdout.splitlines()
+    for limit in ("DEFAULT", 4, 5):
+        values = rows(f"SET group_concat_max_len={limit};SET max_sort_length=64;" + prefix + clean + ";" + selection)
+        assert [None if v == "NULL" else json.loads(v) for v in values] == [v for _, v in inputs]
+    setup = ("SET group_concat_max_len=4; SET max_recursive_iterations=1; "
+             "CREATE TEMPORARY TABLE member_source(id INT,payload LONGTEXT); ")
+    many = """INSERT INTO member_source VALUES(1,CONCAT('{"n":[',REPEAT('{"k":1},',2050),'{"k":2}]}'));"""
+    array, = rows(setup + many + selection)
+    assert json.loads(array) == [1] * 2050 + [2]
+    return 4

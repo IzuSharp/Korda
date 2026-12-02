@@ -30,17 +30,24 @@ internal static class MySqlDocumentPathCases
             ColumnCase("signed", Sql.JsonValue(payload, nestedPath).Returning(SqlTypes.NullableInt32)
                 .DefaultOnEmpty(Sql.Literal((int?)-91)).DefaultOnError(Sql.Literal((int?)-97)));
 
+            if (family == DatabaseFamily.MariaDb)
+            {
+                var derivedSource = Sql.Select(payload.As("payload")).From(source).AsTable("member_view");
+                var result = Sql.JsonQuery(derivedSource.Column("payload", Sql.NullableJsonType), nestedPath)
+                    .Returning(Sql.NullableJsonType).WithConditionalWrapper();
+                try
+                {
+                    SqlRenderer.Render(Sql.Select(result).From(derivedSource), profile with { Rules = new ColumnRules() });
+                    throw new Exception("The wrapped member sequence accepted an unproved derived relation.");
+                }
+                catch (KordaOrmException miss) when (miss is { Code: "KORM-DIALECT-001",
+                    Operation: "document.json-table-path.member-column-wrapper" }) { }
+            }
+
             void ColumnCase<T>(string label, Field<T> expression)
             {
                 var selected = Sql.Select(expression).From(source).OrderBy(source.Column("id", SqlTypes.Int32).Asc());
                 var render = profile with { Rules = new ColumnRules() };
-                if (family == DatabaseFamily.MariaDb && label == "wrapped")
-                {
-                    try { SqlRenderer.Render(selected, render); }
-                    catch (KordaOrmException error) when (error is { Code: "KORM-DIALECT-001",
-                        Operation: "document.json-table-path.member-column-wrapper" }) { return; }
-                    throw new Exception("The MariaDB member-sequence CTE lost its outer document qualifier.");
-                }
                 var rendered = SqlRenderer.Render(selected, render);
                 if (!rendered.Parameters.IsEmpty || !rendered.Sql.Contains("`j`.`payload`"))
                     throw new Exception("A JSON column input was rebound or captured as an argument.");
