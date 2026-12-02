@@ -128,5 +128,7 @@ internal static partial class WindowQueryCases
         Case(() => Sql.Select(Sql.Rank(new IField[] { Sql.One() }).WithinGroupOrderBy(Sql.One().Asc()).WithWithinGroupOrderBy(new SortField[] { }).WithinGroupOrderBy(Sql.One().Asc()))),
         Case(() => Sql.Select(Sql.Literal(Sql.Rank(new IField[] { Sql.One() }).WithinGroupOrderBy(Sql.One().Asc()).GetWithinGroupOrderBy().Length))),
         Case(() => Sql.Select(Sql.Literal(Sql.Rank(new IField[] { Sql.One() }).WithinGroupOrderBy(Sql.One().Asc()).GetAggregateFields().Length))),
+        Case(() => Sql.Select(Sql.Literal(Sql.MultisetAgg(Sql.One(), Sql.Two()).GetAggregateFields().Length))),
+        Case(() => Sql.Select(Sql.Literal(Sql.MultisetAggDistinct(new IField[] { Sql.One().As("a") }).GetAggregateFields().Length))),
     ];
 }

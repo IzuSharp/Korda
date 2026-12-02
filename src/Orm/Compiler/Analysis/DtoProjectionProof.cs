@@ -85,6 +85,10 @@ internal static class DtoProjectionProof
                 {
                     if (!RowMappingProof.Prove(field, nested, matcher, out reason)) return null;
                 }
+                else if (CollectionFields(field, matcher))
+                {
+                    if (!collection) return null;
+                }
                 else if (!FixedRowComparison.PositionalAggregate(field.TargetMethod) && !ScalarFieldCompiler.VariableAggregate(field.TargetMethod))
                 {
                     if (NestedProject(field, nested, matcher, out reason) is not { } child) return null;
@@ -106,6 +110,11 @@ internal static class DtoProjectionProof
             NestedProjects = projects.ToImmutable()
         };
     }
+
+    internal static bool CollectionFields(IInvocationOperation call, KnownMethodMatcher matcher) =>
+        matcher.Match(call.TargetMethod).Binding?.OperationId == "model.e07.withAggregateFields" &&
+        call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is IInvocationOperation source &&
+        (FixedRowComparison.PositionalAggregate(source.TargetMethod) || ScalarFieldCompiler.VariableAggregate(source.TargetMethod));
 
     private static IInvocationOperation? NestedProject(IInvocationOperation field, NestedMemberPlan nested,
         KnownMethodMatcher matcher, out string reason)

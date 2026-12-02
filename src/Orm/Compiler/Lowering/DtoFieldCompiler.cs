@@ -51,6 +51,8 @@ internal sealed partial class ScalarFieldCompiler
                 }
                 else
                 {
+                    var replacement = source.Binding.OperationId == "model.e07.withAggregateFields" ? source : null;
+                    if (replacement is not null) source = replacement.Operands[0];
                     bool declared = DtoProjectionProof.DeclaredNested(source.Invocation.TargetMethod);
                     var cells = declared ? source.Operands.Single().Operands : source.Operands;
                     var fields = ownsRowOperand ? RowFields(source.Operands.Single()) : cells.Select(Field).ToArray();
@@ -59,6 +61,15 @@ internal sealed partial class ScalarFieldCompiler
                     field = row ? SqlSemanticBuilder.NestedRow(children, member.Member.Nested.ElementIdentity, null) :
                         SqlSemanticBuilder.CollectionAggregate(children, member.Member.Nested.ElementIdentity,
                             null, descriptor, source.Binding.OperationId == "nested.multiset-agg-distinct");
+                    if (replacement is not null)
+                    {
+                        try
+                        {
+                            var fieldsToInstall = replacement.Operands.Skip(1).Select(Field).ToArray();
+                            field = AggregateModel.ReplaceCollectionFields((AggregateCallNode)field, fieldsToInstall).Node;
+                        }
+                        catch (KordaOrmException error) { throw new ScalarValidationException(replacement.Invocation, error); }
+                    }
                 }
             }
             else

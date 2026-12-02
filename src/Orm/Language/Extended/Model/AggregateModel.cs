@@ -51,13 +51,22 @@ public static partial class AggregateModel
 
     /// <summary>Reads all direct scalar arguments in their original order.</summary>
     public static ImmutableArray<SqlFieldOperand> GetAggregateFields<T>(this Field<T> value) =>
-        [.. SqlSemanticBuilder.AsAggregate(value.Node).Arguments.Select(n => new SqlFieldOperand(n,value.Captured))];
+        ReadFields(SqlSemanticBuilder.AsAggregate(value.Node), value.Captured);
 
-    /// <summary>Replaces the complete argument list of COUNT or a hypothetical-set aggregate.</summary>
+    internal static ImmutableArray<SqlFieldOperand> ReadFields(AggregateCallNode aggregate, ParameterValues captured) =>
+        [.. aggregate.Arguments.Select(argument => new SqlFieldOperand(argument, captured))];
+
+    /// <summary>Replaces the complete argument list of COUNT, a hypothetical-set aggregate or a multiset aggregate.</summary>
     public static Field<T> WithAggregateFields<T>(this Field<T> value, IEnumerable<IField> fields)
     {
         ArgumentNullException.ThrowIfNull(fields);
         var node = SqlSemanticBuilder.AsAggregate(value.Node);
+        if (node.Operation is AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct)
+        {
+            var (updated, replacements) = ReplaceCollectionFields(node, fields.ToArray());
+            var retained = ModelCaptures.From(value.Captured, Extras(node));
+            return new(value.Type, updated, ParameterValues.MergeCaptured(retained, replacements));
+        }
         if (node.Operation is not (AggregateId.Count or AggregateId.CountLarge) && !SqlSemanticBuilder.Hypothetical(node.Operation))
             throw SqlSemanticBuilder.InvalidAggregate("This aggregate has no variable-degree argument list.");
         var inputs = fields.Select(QueryProjection.Payload).ToImmutableArray();
@@ -68,6 +77,20 @@ public static partial class AggregateModel
         var captured = ModelCaptures.From(value.Captured, Extras(node));
         foreach (var input in inputs) captured = ParameterValues.MergeCaptured(captured,input.Captured);
         return new(value.Type,fresh,captured);
+    }
+
+    internal static (AggregateCallNode Node, ParameterValues Captured) ReplaceCollectionFields(AggregateCallNode node, IField[] fields)
+    {
+        var original = SqlSemanticBuilder.RequireCollectionShape(node);
+        bool dynamic = node.ResultType.ClrIdentity == ClrTypeIdentity.FromRuntime(typeof(ImmutableArray<DynamicRecord>));
+        var projection = dynamic ? Sql.SelectDynamic(fields).Projection :
+            QueryProjection.Create<DynamicRecord>(fields, ordinalAliases: true);
+        var items = QueryProjection.Items(projection);
+        var shape = SqlSemanticBuilder.CollectionShape(items, original.MappingId, original.Budget);
+        if (!dynamic && !shape.JsonMembers.Select(member => (member.Kind, member.LogicalType, member.Nested?.Id))
+                .SequenceEqual(original.JsonMembers.Select(member => (member.Kind, member.LogicalType, member.Nested?.Id))))
+            throw new KordaOrmException("KORM-TYPE-003", "MultisetAgg.Fields", "Replacement fields must preserve the typed collection element layout.");
+        return (node with { Arguments = [.. items.Select(item => item.Expression)], CollectionShape = shape }, projection.Captured);
     }
 
     internal static IEnumerable<SqlNode> Extras(AggregateCallNode node)
