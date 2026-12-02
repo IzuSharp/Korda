@@ -57,6 +57,11 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
     new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
+if (args is [_, _, "cte-degrees", var cteDegrees])
+{
+    DegreeSourceCases.Verify(cteDegrees, "cte-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "foreign-keys", var foreignKeyCases])
 {
     ForeignKeyDegreeCases.Verify(foreignKeyCases, compilation.RemoveAllSyntaxTrees(), catalog);
@@ -84,6 +89,7 @@ FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catal
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.VariableComparison);
 RowConstructionCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 NestedRowMappingCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "cte-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 ForeignKeyDegreeCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 NestedCollectionCases.Verify(Path.Combine(args[3], "multisets"), compilation.RemoveAllSyntaxTrees(), catalog);
 ScalarOperatorCases.Verify(Path.Combine(args[3], "math"), compilation.RemoveAllSyntaxTrees(), catalog, sqliteMath: true);

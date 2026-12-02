@@ -276,7 +276,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 recipes.Add(operation.ReplayRecipeId);
                 return PreserveShape(Sql.SelectDynamic(dynamicFields));
             }
-            if (sql.TargetMethod.Name is nameof(Sql.Select) or nameof(Sql.SelectDistinct) && sql.Arguments.Length is 1 or 2)
+            if (sql.TargetMethod.Name is nameof(Sql.Select) or nameof(Sql.SelectDistinct) && sql.Arguments.Length is >= 1 and <= 22)
             {
                 var fields = new object?[sql.Arguments.Length];
                 foreach (var argument in sql.Arguments)
@@ -285,6 +285,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 {
                     [IField first] => Projection(first, null),
                     [IField first, IField second] => Projection(first, second),
+                    { Length: >= 3 } when sql.TargetMethod.Arity == fields.Length && fields.All(item => item is IField) =>
+                        Sql.Select(QueryProjection.Create<object>([.. fields.Cast<IField>()], ordinalAliases: true)),
                     _ => null
                 };
                 if (query is not null)
