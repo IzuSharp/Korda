@@ -10,7 +10,7 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class DegreeSourceCases
 {
-    private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended, bool? Distinct);
+    private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended, bool? Distinct, string? Scenario);
 
     internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog)
     {
@@ -36,8 +36,16 @@ internal static class DegreeSourceCases
                 .Members.OfType<MethodDeclarationSyntax>().ToDictionary(m => m.Identifier.ValueText);
             var sites = FluentFrontend.Analyze(compilation, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 Korda.Orm.SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+            int boundQueries = group.Count(row => row.Scenario is "PostgreSql" or "Sqlite" or "MySql" or "MariaDb");
+            if (boundQueries != 0)
+            {
+                var helpers = sites.Where(IsExplicitBindingHelper).ToArray();
+                if (helpers.Length != 2 * boundQueries || helpers.Any(item => item.Site.Policy != Korda.Orm.SqlPrecompilePolicy.Off))
+                    throw new InvalidDataException("Each explicitly Off bound query must retain its original Render and Bind calls.");
+                sites = [.. sites.Where(site => !IsExplicitBindingHelper(site))];
+            }
             if (sites.Length != 2 * group.Count() || sites.Count(s => s.Site.Policy == Korda.Orm.SqlPrecompilePolicy.Off) != group.Count())
-                throw new InvalidDataException("A compiled declaration lost its ordinary control.");
+                throw new InvalidDataException($"The compiled declarations in {group.Key} lost their ordinary controls.");
             foreach (var row in group)
             {
                 var declaration = declarations[row.Method];
@@ -71,4 +79,8 @@ internal static class DegreeSourceCases
         }
         if (failures.Count > 0) throw new InvalidDataException(string.Join(Environment.NewLine, failures));
     }
+
+    private static bool IsExplicitBindingHelper(FrontendSite site) =>
+        site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.TemplateBindingExtensions.Bind``", StringComparison.Ordinal) ||
+        site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.Render``", StringComparison.Ordinal);
 }

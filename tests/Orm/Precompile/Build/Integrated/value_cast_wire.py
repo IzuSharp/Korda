@@ -1,0 +1,51 @@
+"""Exercise A02/A03 declaration fixtures through the installed SDK and the SQLite runtime."""
+import json
+from pathlib import Path
+import shutil
+import sys
+
+
+def verify(root, config, version, env, run):
+    corpus = Path(__file__).resolve().parents[2] / "Corpus"
+    sys.path.insert(0, str(corpus))
+    try:
+        from value_cast_consumer import prepare
+        from value_cast_sources import write
+    finally:
+        sys.path.remove(str(corpus))
+
+    app = root / "value-cast-wire"
+    sources = root / "value-cast-wire-sources"
+    app.mkdir()
+    selected = {
+        "M:Korda.Orm.ParameterOperations.GetParamName``1(Korda.Orm.Field{``0})",
+        "M:Korda.Orm.ParameterOperations.WithValue``1(Korda.Orm.Field{``0},``0)",
+        "M:Korda.Orm.ResultCoercions.Coerce``1(Korda.Orm.Query{``0},Korda.Orm.Table)",
+    }
+    write(sources, only=selected)
+    rows = json.loads((sources / "value-cast-sources.json").read_text())
+    prepare(sources, app, sorted({r["group"] for r in rows}))
+    shutil.copyfile(config, app / "NuGet.Config")
+    (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
+<OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
+<ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup>
+<PackageReference Include="Korda.Orm" Version="[{version}]"/></ItemGroup></Project>""")
+    (app / "Program.cs").write_text("""using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+using var connection = new SqliteConnection("Data Source=:memory:");
+connection.Open();
+foreach (int limit in new[] {32766, 41})
+{
+    var profile = SqliteProfile.Create(limit);
+    await using var session = OrmSession.Borrow(connection, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+    ValueCastCases.Run(connection, session, profile.Family, limit == 41);
+}
+""")
+    run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Require", env=env)
+    pointer, = (app / "obj").rglob("KordaOrm/current.json")
+    manifest = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"] / "manifest.json"
+    sites = json.loads(manifest.read_bytes())["sites"]
+    assert sum(site["classification"] == "Compiled" for site in sites) == len(rows)
+    assert sum(site["classification"] == "RuntimeExplicit" for site in sites) == len(rows)

@@ -75,20 +75,7 @@ internal static class ValuesSqlWriter
             var row = capabilities.Require("relation.values", "float32");
             if (row.State != SqlCapabilityState.Emulated || !row.RequiredCodecIds.Contains("values.float32.exact"))
                 throw ExpansionSelect.Unsupported(writer.Profile, "values.parameter-result-wire");
-            // A FLOAT column loses significant digits on text transport. First round to
-            // binary32 on the server, then carry that exact value through a DOUBLE column.
-            writer.Write("CAST(CAST(");
-            if (cell.Value is ParameterNode or LiteralNode)
-            {
-                // MySqlConnector and structural literals print binary32's shortest decimal.
-                // 3.4028235E38 rounds back to Single.MaxValue in C#, but both servers
-                // reject that decimal before rounding. The CLR input is already binary32.
-                writer.Write("LEAST(GREATEST(");
-                writer.Visit(cell.Value, 0);
-                writer.Write(", -3.4028234663852886E38), 3.4028234663852886E38)");
-            }
-            else writer.Visit(cell.Value, 0);
-            writer.Write(" AS FLOAT) AS DOUBLE)");
+            WriteSingle(cell.Value, writer);
             return;
         }
         var target = type.Id.Value switch
@@ -130,5 +117,23 @@ internal static class ValuesSqlWriter
             if (pinWidth) writer.Write(storage == "SIGNED" ? " ELSE CAST(9223372036854775807 AS SIGNED) END" :
                 " ELSE CAST(18446744073709551615 AS UNSIGNED) END");
         }
+    }
+
+    internal static void WriteSingle(SqlNode value, ISqlWriter writer)
+    {
+        // A FLOAT column loses significant digits on text transport. First round to
+        // binary32 on the server, then carry that exact value through a DOUBLE column.
+        writer.Write("CAST(CAST(");
+        if (value is ParameterNode or LiteralNode)
+        {
+            // MySqlConnector and structural literals print binary32's shortest decimal.
+            // 3.4028235E38 rounds back to Single.MaxValue in C#, but both servers
+            // reject that decimal before rounding. The CLR input is already binary32.
+            writer.Write("LEAST(GREATEST(");
+            writer.Visit(value, 0);
+            writer.Write(", -3.4028234663852886E38), 3.4028234663852886E38)");
+        }
+        else writer.Visit(value, 0);
+        writer.Write(" AS FLOAT) AS DOUBLE)");
     }
 }

@@ -845,7 +845,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 if (inspectionFailure is not null) return Reject(value.Value, inspectionFailure, "The parameter inspection needs a proved source.");
                 if (inspected is not null)
                 {
-                    if (inspected.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
+                    if (inspected.Value is null && (witness ?? type.Descriptor).Nullability != SqlNullability.Nullable &&
                         !ScalarValueType.UsesInferredReference(binding, call.TargetMethod))
                         return Reject(value.Value, "ORMPC008", "A required structural literal cannot contain a null parameter name.");
                     if (inspected.Value is string name && System.Text.Encoding.UTF8.GetByteCount(name) > site.MaxSqlBytes)

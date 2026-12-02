@@ -67,6 +67,11 @@ if (args is [_, _, "cte-queries", var cteQueries])
     DegreeSourceCases.Verify(cteQueries, "cte-prefix-queries.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "value-cast-sources", var valueCastSources])
+{
+    DegreeSourceCases.Verify(valueCastSources, "value-cast-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "field-metadata", var fieldMetadata])
 {
     DegreeSourceCases.Verify(fieldMetadata, "field-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -110,6 +115,7 @@ TableLikeSourceCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog
 SerializedSourceCases.Verify(Path.Combine(args[3], "serialized"), compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "select-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "cte-prefix-queries.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "value-cast-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "field-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "cte-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 ForeignKeyDegreeCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
