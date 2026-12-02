@@ -20,6 +20,33 @@ internal static class MySqlDocumentPathCases
             var input = Sql.Value(document);
             var path = Sql.Literal("$.n", SqlTypes.Text);
             var query = Sql.JsonQuery(input, path).Returning(Sql.NullableJsonType);
+            var source = Table.Define(Sql.Name("member_source")).As("j");
+            var payload = source.Column("payload", Sql.NullableJsonType);
+            var nestedPath = Sql.Literal("$.n.k");
+            ColumnCase("text", Sql.JsonValue(payload, nestedPath).Returning(SqlTypes.NullableText)
+                .DefaultOnEmpty(Sql.Literal("missing", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("invalid", SqlTypes.NullableText)));
+            ColumnCase("query", Sql.JsonQuery(payload, nestedPath).Returning(Sql.NullableJsonType).WithoutWrapper());
+            ColumnCase("wrapped", Sql.JsonQuery(payload, nestedPath).Returning(Sql.NullableJsonType).WithConditionalWrapper());
+            ColumnCase("signed", Sql.JsonValue(payload, nestedPath).Returning(SqlTypes.NullableInt32)
+                .DefaultOnEmpty(Sql.Literal((int?)-91)).DefaultOnError(Sql.Literal((int?)-97)));
+
+            void ColumnCase<T>(string label, Field<T> expression)
+            {
+                var selected = Sql.Select(expression).From(source).OrderBy(source.Column("id", SqlTypes.Int32).Asc());
+                var render = profile with { Rules = new ColumnRules() };
+                if (family == DatabaseFamily.MariaDb && label == "wrapped")
+                {
+                    try { SqlRenderer.Render(selected, render); }
+                    catch (KordaOrmException error) when (error is { Code: "KORM-DIALECT-001",
+                        Operation: "document.json-table-path.member-column-wrapper" }) { return; }
+                    throw new Exception("The MariaDB member-sequence CTE lost its outer document qualifier.");
+                }
+                var rendered = SqlRenderer.Render(selected, render);
+                if (!rendered.Parameters.IsEmpty || !rendered.Sql.Contains("`j`.`payload`"))
+                    throw new Exception("A JSON column input was rebound or captured as an argument.");
+                File.WriteAllText(Path.Combine(directory, family + "-column-chain-" + label + ".sql"), rendered.Sql);
+            }
+
             foreach (var outside in new[] {
                 profile with { MinimumVersion = new Version(profile.MinimumVersion.Major, profile.MinimumVersion.Minor - 1, 0) },
                 profile with { MaximumExclusive = new Version(profile.MaximumExclusive.Major, profile.MaximumExclusive.Minor, 0, 1) }
@@ -439,5 +466,11 @@ internal static class MySqlDocumentPathCases
                 throw new Exception("Missing exact JSON path rejection: " + expected);
             }
         }
+    }
+    private sealed class ColumnRules : IDialectRules
+    {
+        public DialectCapabilitySet DescribeCapabilities(SqlProfile profile) => ExpansionCatalog.Describe(profile);
+        public SqlNode Lower(SqlNode root, SqlProfile profile) => root;
+        public void Write(SqlNode node, ISqlWriter writer, int precedence) => writer.VisitCore(node, precedence);
     }
 }

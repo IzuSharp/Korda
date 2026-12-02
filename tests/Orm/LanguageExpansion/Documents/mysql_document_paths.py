@@ -13,6 +13,31 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = 0
 
+    statements = {
+        "text": ["invalid", "8", "missing", "NULL"],
+        "query": ["NULL", "8", "NULL", "NULL"],
+        "signed": ["-97", "8", "-91", "NULL"],
+    }
+    if mysql:
+        statements["wrapped"] = ["[1, 3]", "8", "NULL", "NULL"]
+    for shape, expected in statements.items():
+        selection = (directory / (prefix + "-column-chain-" + shape + ".sql")).read_text()
+        fixture = ("CREATE TEMPORARY TABLE member_source(id INT PRIMARY KEY,payload JSON); "
+                   """INSERT INTO member_source VALUES(1,'[{"n":{"k":1}},{"n":{"k":3}}]'),"""
+                   """(2,'{"n":{"k":8}}'),(3,'{}'),(4,NULL); """)
+        run = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+                             input=fixture + selection, text=True, capture_output=True, env=env)
+        assert run.returncode == 0 and run.stdout.splitlines() == expected, (shape, run)
+        executed += 1
+    if not mysql:
+        # The direct outer JSON input in a WITH definition fails to bind on MariaDB 11.8.
+        sql = ("CREATE TEMPORARY TABLE member_source(payload JSON); INSERT INTO member_source VALUES('{}'); "
+               "SELECT (WITH d AS (SELECT x.v FROM JSON_TABLE(j.payload,'$' COLUMNS(v JSON PATH '$')) AS x) "
+               "SELECT v FROM d) FROM member_source AS j")
+        run = subprocess.run([*client, "--database=mysql", "--batch"], input=sql, text=True, capture_output=True, env=env)
+        assert run.returncode != 0 and "1054" in run.stderr and "j.payload" in run.stderr, run
+        executed += 1
+
     def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None, group_limit=None):
         nonlocal executed
         selected = (directory / (prefix + "-path-" + case + ".sql")).read_text()
