@@ -92,6 +92,11 @@ internal static partial class NameInspectionLiteral
                 }
             }
             var carrier = boxed ? value.Type : last.Parameter.Type;
+            // A boxed T is the same runtime input as a non-null Nullable<T> for a nullable column.
+            if (boxed && carrier is { IsValueType: true } && call.SemanticModel is { } model &&
+                Nullable.GetUnderlyingType(field.TypeDescriptor.ClrType) is { } underlying &&
+                ScalarValueType.Find(carrier)?.Descriptor.ClrType == underlying)
+                carrier = model.Compilation.GetSpecialType(SpecialType.System_Nullable_T).Construct(carrier);
             var scalar = carrier is null ? null : ScalarValueType.Find(carrier);
             if (scalar is null || (scalar.Descriptor != field.TypeDescriptor && scalar.InferredDescriptor != field.TypeDescriptor) ||
                 value.Syntax is not ExpressionSyntax) throw new UnprovenOperand();

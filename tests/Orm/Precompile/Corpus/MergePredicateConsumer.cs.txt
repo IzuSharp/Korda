@@ -14,7 +14,7 @@ internal static class MergePredicateConsumer
     }
 
     internal static void Verify(DbConnection connection, OrmSession session, DatabaseFamily family, string source,
-        string initial, string effect, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+        string initial, string effect, string refusal, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
     {
         using var command = connection.CreateCommand();
         int Sql(string sql) { command.CommandText = sql; return command.ExecuteNonQuery(); }
@@ -34,7 +34,7 @@ internal static class MergePredicateConsumer
             else
             {
                 try { apply(session); throw new InvalidDataException(source + " executed on an unsupported profile."); }
-                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "Merge") { }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == refusal) { }
             }
             string actual = permitted ? effect : "Unchanged";
             command.CommandText = "SELECT id,v FROM merge_predicate_target ORDER BY id";

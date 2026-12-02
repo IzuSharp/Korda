@@ -1,0 +1,54 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class MergeAssignmentConsumer
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE merge_assignment_target (id INTEGER DEFAULT 201 PRIMARY KEY, score INTEGER DEFAULT 41, label VARCHAR(32) DEFAULT 'keep', marker INTEGER DEFAULT 31)";
+        command.ExecuteNonQuery();
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS merge_predicate_input (id INTEGER PRIMARY KEY)";
+        command.ExecuteNonQuery();
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, DatabaseFamily family, string source,
+        string stage, string effect, string refusal, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        bool matched = stage.StartsWith("Matched", StringComparison.Ordinal);
+        bool continued = stage.EndsWith("Continued", StringComparison.Ordinal);
+        using var command = db.CreateCommand();
+        void Execute(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        foreach (var apply in new[] { ordinary, compiled })
+        {
+            Execute("DELETE FROM merge_predicate_input");
+            Execute("INSERT INTO merge_predicate_input VALUES (201)");
+            Execute("DELETE FROM merge_assignment_target");
+            Execute("INSERT INTO merge_assignment_target VALUES (999,811,'unrelated',19)");
+            if (matched) Execute("INSERT INTO merge_assignment_target VALUES (201,41,'keep',31)");
+            bool permitted = family == DatabaseFamily.PostgreSql;
+            if (permitted)
+            {
+                if (apply(session) != 1) throw new InvalidDataException(source + " affected the wrong number of rows.");
+            }
+            else
+            {
+                try { apply(session); throw new InvalidDataException(source + " executed on an unsupported profile."); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == refusal) { }
+            }
+            command.CommandText = "SELECT id,score,label,marker FROM merge_assignment_target ORDER BY id";
+            using var reader = command.ExecuteReader();
+            if (matched || permitted)
+            {
+                int? score = !permitted ? 41 : effect switch { "Score" => 707, "NullScore" => null, _ => 41 };
+                string? label = !permitted ? "keep" : effect switch { "Label" => "written", "NullLabel" => null, _ => "keep" };
+                if (!reader.Read() || reader.GetInt32(0) != 201 || (reader.IsDBNull(1) ? (int?)null : reader.GetInt32(1)) != score ||
+                    (reader.IsDBNull(2) ? null : reader.GetString(2)) != label || reader.GetInt32(3) != (permitted && continued ? 37 : 31))
+                    throw new InvalidDataException(source + " changed a different assignment, null, or retained column.");
+            }
+            if (!reader.Read() || reader.GetInt32(0) != 999 || reader.GetInt32(1) != 811 || reader.GetString(2) != "unrelated" || reader.GetInt32(3) != 19 || reader.Read())
+                throw new InvalidDataException(source + " changed an unrelated row.");
+        }
+    }
+}

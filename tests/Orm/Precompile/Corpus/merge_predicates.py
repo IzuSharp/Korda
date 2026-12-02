@@ -114,20 +114,24 @@ def write(destination):
             for j, truth in enumerate(variants):
                 name = row["DeclaringType"].rsplit(".", 1)[-1] + row["Id"].rsplit(".", 1)[-1] + str(i) + str(j)
                 body, initial, effect = apply(row, method, truth)
-                cases[group].append((name, body, initial, effect))
+                cases[group].append((name, body, initial, effect, "Sql.Fragment" if "PostgreSqlProfile.Create()" in body else "Merge"))
                 manifest.append(dict(group=group, method=name, source=row["Id"], symbol=documentation_id(method)))
+    write_groups(destination, cases, manifest, "merge-predicates.json")
+
+
+def write_groups(destination, cases, manifest, filename):
     destination.mkdir(parents=True, exist_ok=True)
     for group, entries in cases.items():
-        methods = "\n".join(f"    internal static int {name}(OrmSession session) {{ {body} }}" for name, body, _, _ in entries)
+        methods = "\n".join(f"    internal static int {name}(OrmSession session) {{ {body} }}" for name, body, _, _, _ in entries)
         body = "\n{\n" + methods + "\n}\n"
-        controls = "\n".join(f'        check("{name}","{initial}","{effect}",{group}.{name},Ordinary{group}.{name});'
-                             for name, _, initial, effect in entries)
+        controls = "\n".join(f'        check("{name}","{initial}","{effect}","{refusal}",{group}.{name},Ordinary{group}.{name});'
+                             for name, _, initial, effect, refusal in entries)
         (destination/(group+".cs")).write_text("using Korda.Orm;\nusing Korda.Orm.Execution;\n" +
             "internal static class " + group + body + '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare ordered MERGE actions and null predicates.")]\n' +
             "internal static class Ordinary" + group + body + "internal static class " + group + "Controls\n{\n" +
-            "    internal static void Run(System.Action<string,string,string,System.Func<OrmSession,int>,System.Func<OrmSession,int>> check)\n    {\n" +
+            "    internal static void Run(System.Action<string,string,string,string,System.Func<OrmSession,int>,System.Func<OrmSession,int>> check)\n    {\n" +
             controls + "\n    }\n}\n")
-    (destination/"merge-predicates.json").write_text(json.dumps(manifest, indent=2)+"\n")
+    (destination/filename).write_text(json.dumps(manifest, indent=2)+"\n")
 
 
 if __name__ == "__main__":
