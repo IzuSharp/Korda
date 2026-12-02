@@ -13,6 +13,7 @@ internal static class ValueCastSourceConsumer
 
     internal static (string Code, string Operation)? Refusal(DatabaseFamily family, string kind, bool changedProfile)
     {
+        if (kind == "OffsetOutsideUtcContract") return ("KORM-BIND-005", "Capture");
         if (kind == "Domain" && family != DatabaseFamily.PostgreSql)
             return ("KORM-DIALECT-004", "create.postgresql-object");
         if (kind == "Default" && family == DatabaseFamily.Sqlite) return ("KORM-DIALECT-001", "value.default");

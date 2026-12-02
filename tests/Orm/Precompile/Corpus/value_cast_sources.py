@@ -127,8 +127,8 @@ def atoms(row, method, types):
         controls.append(compare(f"Sql.Value({neighbour})", neighbour))
     if not nullable and row["Signature"] == "Param<OffsetDateTime> val(OffsetDateTime value)":
         offset = "new DateTimeOffset(2024,3,17,1,27,5,TimeSpan.FromHours(8))"
-        controls.append(compare("Sql.Value(" + offset + ")", offset,
-                                tail=f"got.Offset == TimeSpan.Zero && got.UtcDateTime == {offset}.UtcDateTime"))
+        body, expected, _ = compare("Sql.Value(" + offset + ")", offset)
+        controls.append((body, expected, "OffsetOutsideUtcContract"))
     if nullable:
         controls.append(compare(f"Sql.{name}(({carrier}?)null)","null"))
     return controls

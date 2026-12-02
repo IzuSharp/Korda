@@ -40,6 +40,7 @@ internal static class ValueCastCases
     internal static void Run(DbConnection connection, OrmSession session, DatabaseFamily family, bool changedProfile)
     {
         ValueCastSourceConsumer.Prepare(connection);
+        var failures = new System.Collections.Generic.List<Exception>();
         string Kind(string method) => method switch
         {
 CASES
@@ -48,10 +49,18 @@ CASES
         void Check(string method, int expected, bool unused, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
         {
             string kind = Kind(method);
-            ValueCastSourceConsumer.Verify(connection, session, family, method, kind, expected,
-                ValueCastSourceConsumer.Refusal(family, kind, changedProfile), compiled, ordinary);
+            try
+            {
+                ValueCastSourceConsumer.Verify(connection, session, family, method, kind, expected,
+                    ValueCastSourceConsumer.Refusal(family, kind, changedProfile), compiled, ordinary);
+            }
+            catch (Exception error)
+            {
+                failures.Add(new InvalidOperationException($"{method} on {family}, changedProfile={changedProfile}", error));
+            }
         }
 CALLS
+        if (failures.Count != 0) throw new AggregateException(failures);
     }
 }
 """.replace("CASES", cases).replace("CALLS", calls))
