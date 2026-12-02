@@ -75,6 +75,7 @@ internal static class MySqlResultConversions
                 case LiteralNode { Type.Id.Value: "uuid", Value: TypedLiteral.GuidValue } when typeId == "uuid" && family == DatabaseFamily.MySql:
                 case LiteralNode { Type.Id.Value: "interval-day-second", Value: TypedLiteral.IntervalValue or TypedLiteral.NullValue }
                     when typeId == "interval-day-second" && family == DatabaseFamily.MariaDb:
+                case LiteralNode { Type.Id.Value: "float32", Value: TypedLiteral.FloatValue or TypedLiteral.NullValue } when typeId == "float32":
                 case LiteralNode { Type.Id.Value: "uint64", Value: TypedLiteral.UnsignedValue or TypedLiteral.NullValue } when typeId == "uint64":
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
