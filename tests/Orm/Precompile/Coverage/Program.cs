@@ -476,6 +476,17 @@ foreach (string id in new[] { "M:Korda.Orm.SqlNamedDeclaration.GetName", "M:Kord
     metadata.AsObject().Remove("SourceAliases");
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadataRows.ToJsonString())), "a name operation requires its exact pinned source alias");
 }
+foreach (string id in new[] {
+    "M:Korda.Orm.RelationalOperations.OrderBy(Korda.Orm.WindowSpec,Korda.Orm.SortField[])",
+    "M:Korda.Orm.RelationalOperations.PartitionBy(Korda.Orm.WindowSpec,Korda.Orm.IField[])" })
+{
+    var member = rows.Single(item => (string?)item!["DocumentationId"] == id)!.DeepClone();
+    var document = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(member) };
+    member["SourceAliases"]![0] = "window.frame";
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(document.ToJsonString())), "a specification replacement cannot claim a frame mutation");
+    member.AsObject().Remove("SourceAliases");
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(document.ToJsonString())), "a specification method requires its model alias");
+}
 foreach (var carrier in new[] { "QuantifiedQuery", "QuantifiedArray" })
 {
     var id = $"M:Korda.Orm.ExtendedRowOperations.Eq``1(Korda.Orm.Field{{``0}},Korda.Orm.{carrier}{{``0}})";

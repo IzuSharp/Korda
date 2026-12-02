@@ -431,7 +431,7 @@ def write(directory, family, only=None):
                     "System.Math.Round(System.Convert.ToDecimal(v,System.Globalization.CultureInfo.InvariantCulture),5))); return "
                     "System.Linq.Enumerable.SequenceEqual(observed,new decimal[]{"
                     + exp
-                    + "}) ? 1 : 0; }"
+                    + '}) ? 1 : throw new System.IO.InvalidDataException("Observed analytic values: " + string.Join(",",observed)); }'
                 )
                 groups[group].append((member, expr, 1, False))
                 if (

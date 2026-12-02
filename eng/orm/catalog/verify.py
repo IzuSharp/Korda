@@ -86,6 +86,12 @@ def verify_source_boundaries(family):
 DISTINCT_ON_FIELDS = "M:Korda.Orm.QueryOperations.DistinctOn``1(Korda.Orm.Query{``0},Korda.Orm.IField[])"
 
 
+WINDOW_SPECIFICATION_MEMBERS = {
+    "M:Korda.Orm.RelationalOperations.OrderBy(Korda.Orm.WindowSpec,Korda.Orm.SortField[])",
+    "M:Korda.Orm.RelationalOperations.PartitionBy(Korda.Orm.WindowSpec,Korda.Orm.IField[])",
+}
+
+
 # The same six field comparators consume a quantified SELECT or a quantified array.
 # The array recipe chooses the availability cell from the original array producer.
 QUANTIFIED_FIELD_ALIASES = {
@@ -129,9 +135,13 @@ def admission_gaps(signature, registered, profile_states):
             if binding["AvailabilityId"] != default:
                 yield f"incorrect join model availability on {binding['DocumentationId']}"
             cells.add(supplied)
+        if operation == "window.frame" and binding["AvailabilityId"] in {"frame-operand", "direct-offset"}:
+            # Bounds and staged endpoints are shared by all three frame units.
+            cells.update(("rows", "range", "groups"))
         if operation in binding.get("SourceAliases", []):
             route = QUANTIFIED_FIELD_ALIASES.get(binding["DocumentationId"])
-            if binding["DocumentationId"] == DISTINCT_ON_FIELDS and operation == "join.distinct-on-keys":
+            if (binding["DocumentationId"] == DISTINCT_ON_FIELDS and operation == "join.distinct-on-keys" or
+                    binding["DocumentationId"] in WINDOW_SPECIFICATION_MEMBERS and operation == "window.specification-model"):
                 cells.add("default")
             else:
                 cells.update(route[1] if route and operation == "comparison.quantified" else (operation,))
@@ -368,12 +378,14 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     operations.get(key) != set(ids.values()) or any((op, op) not in cells for cells in profile_cells.values() for op in ids.values())):
                 raise ValueError("ORMPC026 invalid CHECK or key metadata receiver routes")
             continue
-        if row["DocumentationId"] == DISTINCT_ON_FIELDS:
-            primary, alias = "query.distinct-on", "join.distinct-on-keys"
-            if (row["OperationId"] != primary or row["AvailabilityId"] != "default" or row["ResultRuleId"] != "query.closed-filter" or
+        if row["DocumentationId"] == DISTINCT_ON_FIELDS or row["DocumentationId"] in WINDOW_SPECIFICATION_MEMBERS:
+            primary, alias, rule = (("query.distinct-on", "join.distinct-on-keys", "query.closed-filter")
+                                    if row["DocumentationId"] == DISTINCT_ON_FIELDS else
+                                    ("window.definition", "window.specification-model", "window.closed"))
+            if (row["OperationId"] != primary or row["AvailabilityId"] != "default" or row["ResultRuleId"] != rule or
                     row.get("SourceAliases") != [alias] or operations.get(key) != {primary, alias} or
                     any((name, "default") not in cells for cells in profile_cells.values() for name in (primary, alias))):
-                raise ValueError("ORMPC026 invalid DISTINCT ON field-array source alias")
+                raise ValueError("ORMPC026 invalid source alias on " + row["DocumentationId"])
             continue
         if row["DocumentationId"] in QUANTIFIED_FIELD_ALIASES:
             primary, alias_cells = QUANTIFIED_FIELD_ALIASES[row["DocumentationId"]]

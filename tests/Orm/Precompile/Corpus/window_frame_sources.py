@@ -141,10 +141,12 @@ def case(row, method):
             "Named",
         )
     if name in ("OrderBy", "PartitionBy"):
-        start = "Sql.Window()"
+        start = BASE if java == "$orderBy" else "Sql.Window()"
         if name == "OrderBy":
             expr = f"{start}.OrderBy(new SortField[] {{ {KEY}.Desc(), {KEY}.Asc() }})"
             return framed(expr), [2, 2, 3, 4], "Rows"
+        if java == "$partitionBy":
+            return framed(f"{start}.PartitionBy({KEY}).PartitionBy(new IField[] {{ Sql.One() }})"), default, "Rows"
         expr = f"{start}.PartitionBy(new IField[] {{ {KEY}, Sql.One() }})"
         return framed(expr), [1, 1, 2, 2], "Rows"
     if name in ("GetOrderBy", "GetPartitionBy"):
@@ -219,9 +221,10 @@ def write(directory, only=None):
                 '{ var t=Table.Define(Sql.Name("orm_window_source")); var values='
                 + query
                 + ".ToList(session); "
-                + "return System.Linq.Enumerable.SequenceEqual(System.Linq.Enumerable.Order(System.Linq.Enumerable.Select(values, v => (int)v)),new int[]{"
+                + "var observed=System.Linq.Enumerable.Order(System.Linq.Enumerable.Select(values, v => (int)v)); "
+                + "return System.Linq.Enumerable.SequenceEqual(observed,new int[]{"
                 + expected
-                + "}) ? 1 : 0; }"
+                + '}) ? 1 : throw new System.IO.InvalidDataException("Observed window counts: " + string.Join(",",observed)); }'
             )
             groups[group].append((member, expr, 1, False))
             records.append(
