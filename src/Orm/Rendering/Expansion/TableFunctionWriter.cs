@@ -6,6 +6,19 @@ internal static class TableFunctionWriter
 {
     internal static bool TryWrite(TableFunctionNode node, ISqlWriter writer)
     {
+        if (node.Operation == TableFunctionKind.Named)
+        {
+            if (writer.Profile.Family != DatabaseFamily.PostgreSql)
+                throw ExpansionSelect.Unsupported(writer.Profile, "relation.function-table");
+            if (node.Routine is not { } routine || node.Name != routine.Name ||
+                !DeclaredRoutineProfiles.Matches(writer.Profile, routine))
+                throw ExpansionSelect.Unsupported(writer.Profile, "relation.function-table.declaration");
+            writer.Write(writer.Quote(routine.Name));
+            writer.Write("(");
+            WriteArguments(node, writer);
+            Alias(node, writer);
+            return true;
+        }
         if (node.Operation == TableFunctionKind.RowsFrom)
         {
             if (writer.Profile.Family != DatabaseFamily.PostgreSql) throw ExpansionSelect.Unsupported(writer.Profile, "relation.rows-from");
@@ -50,6 +63,11 @@ internal static class TableFunctionWriter
     private static void Call(TableFunctionNode node, ISqlWriter writer)
     {
         writer.Write(node.Operation == TableFunctionKind.GenerateSeries ? "pg_catalog.generate_series(" : "pg_catalog.unnest(");
+        WriteArguments(node, writer);
+    }
+
+    private static void WriteArguments(TableFunctionNode node, ISqlWriter writer)
+    {
         for (int i = 0; i < node.Arguments.Length; i++)
         {
             if (i != 0) writer.Write(", ");

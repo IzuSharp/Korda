@@ -1,0 +1,78 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class ResultFunctionConsumer
+{
+    internal static SqlTableFunctionSignature<DynamicRecord> Signature() =>
+        new(Sql.Name("set routines", "numbers"), Sql.RecordType(new IField[] {
+            Sql.Zero().As("reading"), Sql.Literal<string?>(null, SqlTypes.NullableText).As("label")
+        }), "fixture.result-function", RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor);
+
+    internal static void Prepare(DbConnection connection, DatabaseFamily family)
+    {
+        if (family != DatabaseFamily.PostgreSql) return;
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            CREATE SCHEMA IF NOT EXISTS "set routines";
+            CREATE OR REPLACE FUNCTION "set routines"."numbers"(input_count integer)
+            RETURNS TABLE(reading integer, label text)
+            LANGUAGE SQL IMMUTABLE AS $body$
+            SELECT i, CASE i WHEN 1 THEN 'one' WHEN 3 THEN 'three' ELSE NULL END
+            FROM pg_catalog.generate_series(1, input_count) AS series(i) ORDER BY i
+            $body$;
+            """;
+        command.ExecuteNonQuery();
+    }
+
+    internal static IEnumerable<SqlProfile> Profiles(SqlProfile standard)
+    {
+        if (standard.Family != DatabaseFamily.PostgreSql)
+        {
+            Denied(() => standard.WithTableRoutine(Signature()), "relation.function-table");
+            yield return standard;
+            yield break;
+        }
+        var signature = Signature();
+        yield return standard.WithTableRoutine(signature);
+        yield return standard;
+        var wrong = new SqlTableFunctionSignature<DynamicRecord>(Sql.Name("set routines", "numbers"),
+            Sql.RecordType(new IField[] { Sql.Literal<string?>(null, SqlTypes.NullableText).As("label"), Sql.Zero().As("reading") }),
+            "fixture.result-function", RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor);
+        yield return standard.WithTableRoutine(wrong);
+    }
+
+    internal static void Verify(OrmSession session, SqlProfile profile)
+    {
+        string? refused = profile.Family != DatabaseFamily.PostgreSql ? "relation.function-table" :
+            profile == profile.WithTableRoutine(Signature()) ? null : "relation.function-table.declaration";
+        CheckArgumentType();
+        CheckResults(session, refused);
+    }
+
+    private static void CheckArgumentType()
+    {
+        try { Signature().Call(Sql.Literal(2L, SqlTypes.Int64)); }
+        catch (KordaOrmException error) when (error.Code == "KORM-TYPE-003" && error.Operation == "FunctionTable") { return; }
+        throw new InvalidOperationException("The record-returning function accepted an incorrect SQL parameter descriptor.");
+    }
+
+    private static void CheckResults(OrmSession session, string? refused) =>
+        ResultFunctionSourcesControls.Run((name, expected, _, compiled, ordinary) =>
+        {
+            if (refused is not null)
+            {
+                Denied(() => compiled(session), refused);
+                Denied(() => ordinary(session), refused);
+            }
+            else if (compiled(session) != expected || ordinary(session) != expected)
+                throw new InvalidOperationException(name + " returned different values, column aliases, nullability, or row count.");
+        });
+
+    private static void Denied<T>(Func<T> call, string operation)
+    {
+        try { call(); }
+        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == operation) { return; }
+        throw new InvalidOperationException("Missing set-returning function rejection: " + operation);
+    }
+}

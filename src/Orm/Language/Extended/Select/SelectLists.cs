@@ -48,8 +48,12 @@ public static partial class Sql
     public static Query<DynamicRecord> SelectFrom(Table table) => Select(ReturningFields.All(table.Node).WithDeclaredParts([])).From(table);
 
     /// <summary>Projects a table's statically declared columns in order.</summary>
-    public static Query<DynamicRecord> SelectFrom(TableLike table, params IField[] columns) =>
-        Select(DynamicProjection([.. table.Asterisk(columns).Fields]).WithDeclaredParts([])).From(table);
+    public static Query<DynamicRecord> SelectFrom(TableLike table, params IField[] columns)
+    {
+        if (columns is { Length: 0 } && table is TableFunction { Node.Routine: not null })
+            return Select(DynamicProjection([.. TableAliases.SourceColumns(table).Select(column => ReturningFields.Field(column, "SelectFrom"))]).WithDeclaredParts([])).From(table);
+        return Select(DynamicProjection([.. table.Asterisk(columns).Fields]).WithDeclaredParts([])).From(table);
+    }
 
     /// <summary>Projects explicitly declared output columns from a qualified table name.</summary>
     public static Query<T> SelectFrom<T>(SqlName name, Projection<T> output) => SelectFromDeclared(Table.Define(name), output);

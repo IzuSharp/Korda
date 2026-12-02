@@ -4063,6 +4063,38 @@
             }
           ],
           "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlTableFunctionCall`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableFunctionSignature`1",
+          "MethodName": "Call",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableFunctionCall`1<!0>"
         }
       ],
       "Fixtures": [
@@ -4070,7 +4102,8 @@
         "TABLE-FUNCTION-SCOPE",
         "tests/Orm/Precompile/Corpus/table_function_sources.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/table_function_declarations.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/table_function_declarations.py#verify",
+        "tests/Orm/Precompile/Corpus/result_function_sources.py#write"
       ]
     },
     {
@@ -7594,9 +7627,42 @@
             }
           ],
           "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlTableFunctionCall`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableFunctionSignature`1",
+          "MethodName": "Call",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableFunctionCall`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned table(Field) method delegates unchanged to org.jooq.impl.DSL.unnest.5e93a80046085d3383bdb9ac for both array and Result-valued table functions."
     },
     {
       "Id": "org.jooq.impl.DSL.table.250367e879a72e70d907d4cf",
@@ -7907,9 +7973,42 @@
             }
           ],
           "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.Sql",
+          "MethodName": "Unnest",
+          "GenericArity": 1,
+          "Parameters": [
+            {
+              "Name": "result",
+              "Type": "Korda.Orm.SqlTableFunctionCall`1<!!0>",
+              "RefKind": "none",
+              "Params": false,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.TableFunction"
+        },
+        {
+          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+          "DeclaringType": "Korda.Orm.SqlTableFunctionSignature`1",
+          "MethodName": "Call",
+          "GenericArity": 0,
+          "Parameters": [
+            {
+              "Name": "arguments",
+              "Type": "Korda.Orm.IField[]",
+              "RefKind": "none",
+              "Params": true,
+              "Optional": false
+            }
+          ],
+          "ReturnType": "Korda.Orm.SqlTableFunctionCall`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "A declared array field expands its elements. A Result-valued routine with an exact PostgreSQL input and output signature is visited as a table function, with ordered typed result columns and fresh relation scope."
     },
     {
       "Id": "org.jooq.impl.DSL.unnest.69de31013144f0e23ae9fca7",

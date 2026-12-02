@@ -563817,6 +563817,66 @@
       "EvaluationRecipeId": "terminal.bound-command",
       "ReplayRecipeId": null,
       "AvailabilityId": "execution.single"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Unnest``1(Korda.Orm.SqlTableFunctionCall{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Unnest",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTableFunctionCall`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.TableFunction",
+      "OperationId": "relation.unnest",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Unnest",
+      "ResultRuleId": "relation.result-function",
+      "EvaluationRecipeId": "structural.relation-columns",
+      "ReplayRecipeId": "Korda.Orm.Sql.Unnest",
+      "AvailabilityId": "relation.unnest.result-function"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlTableFunctionSignature`1.Call(Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.SqlTableFunctionSignature`1",
+      "MethodName": "Call",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlTableFunctionCall`1<!0>",
+      "OperationId": "relation.unnest",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlTableFunctionSignature.Call",
+      "ResultRuleId": "relation.result-call",
+      "EvaluationRecipeId": "structural.relation-columns",
+      "ReplayRecipeId": "Korda.Orm.SqlTableFunctionSignature.Call",
+      "AvailabilityId": "relation.unnest.result-function"
     }
   ]
 }

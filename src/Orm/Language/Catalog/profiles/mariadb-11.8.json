@@ -46647,6 +46647,17 @@
     },
     {
       "OperationId": "relation.unnest",
+      "AvailabilityId": "relation.unnest.result-function",
+      "State": "Unsupported",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": "relation.function-table",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.unnest",
       "AvailabilityId": "finite-elements",
       "State": "Emulated",
       "ValidatorIds": [
