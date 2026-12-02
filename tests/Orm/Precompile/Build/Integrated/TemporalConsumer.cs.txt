@@ -1,0 +1,119 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class TemporalConsumer
+{
+    internal static void Verify(OrmSession session, System.Data.Common.DbConnection db)
+    {
+        foreach (bool ordinary in new[] { true, false })
+        {
+            var trace = new List<string>();
+            OrmSession Open() { trace.Add("session"); return session; }
+            DateOnly Day() { trace.Add("date"); return new(2024, 2, 29); }
+            long year = ordinary ? OrdinaryTemporalQueries.Year(Day, Open) : CompiledTemporalQueries.Year(Day, Open);
+            if (year != 2024 || !trace.SequenceEqual(["date", "session"]))
+                throw new Exception("Typed temporal extraction lost its nullable or ordered raw input.");
+            long? Hour(TimeOnly? t) => ordinary ? OrdinaryTemporalQueries.NullableHour(t, session) : CompiledTemporalQueries.NullableHour(t, session);
+            if (Hour(new(15, 45)) != 15 || Hour(null) is not null) throw new Exception("A typed temporal field lost its lifted hour.");
+
+            DateTime minuend = ordinary ? OrdinaryTemporalQueries.RecoveredTimestamp(session) : CompiledTemporalQueries.RecoveredTimestamp(session);
+            if (minuend != new DateTime(2024, 2, 29)) throw new Exception("The timestamp difference recovered the wrong endpoint.");
+            string extractPart = ordinary ? OrdinaryTemporalQueries.ExtractPart(session) : CompiledTemporalQueries.ExtractPart(session);
+            string configured = ordinary ? OrdinaryTemporalQueries.ConfiguredPart(session) : CompiledTemporalQueries.ConfiguredPart(session);
+            if (extractPart != "iso_day_of_week" || configured != "month") throw new Exception("The date-part model lost its canonical spelling.");
+
+            trace.Clear();
+            string? DateText() { trace.Add("text"); return "2024-02-29"; }
+            DateOnly? date = ordinary ? OrdinaryTemporalQueries.LegacyDate(DateText, Open) : CompiledTemporalQueries.LegacyDate(DateText, Open);
+            if (date != new DateOnly(2024, 2, 29) || !trace.SequenceEqual(["text", "session"]))
+                throw new Exception("The parsed temporal capture did not run once before its terminal.");
+            DateOnly? localDate = ordinary ? OrdinaryTemporalQueries.LocalDate("bad date", session) : CompiledTemporalQueries.LocalDate("bad date", session);
+            if (localDate is not null) throw new Exception("An unparseable local date should return SQL NULL.");
+            TimeOnly? legacy = ordinary ? OrdinaryTemporalQueries.LegacyTime("15:04:05.123", session) : CompiledTemporalQueries.LegacyTime("15:04:05.123", session);
+            TimeOnly? local = ordinary ? OrdinaryTemporalQueries.LocalTime("15:04:05.123", session) : CompiledTemporalQueries.LocalTime("15:04:05.123", session);
+            if (legacy != new TimeOnly(15, 4, 5) || local != new TimeOnly(15, 4, 5, 123))
+                throw new Exception("The legacy and local clock parsers lost their fractional distinction.");
+            DateTime? stamp = ordinary ? OrdinaryTemporalQueries.LegacyTimestamp("2024-02-29 15:04:05", session) :
+                CompiledTemporalQueries.LegacyTimestamp("2024-02-29 15:04:05", session);
+            if (stamp != new DateTime(2024, 2, 29, 15, 4, 5)) throw new Exception("The parsed timestamp did not round trip.");
+            DateTime? LocalStamp(Func<string?> text) => ordinary ? OrdinaryTemporalQueries.LocalTimestamp(text, Open) : CompiledTemporalQueries.LocalTimestamp(text, Open);
+            trace.Clear();
+            try { _ = LocalStamp(() => { trace.Add("text"); return "2024-02-29T15:04:05Z"; }); throw new Exception("A local timestamp accepted a time zone."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-TYPE-001" && error.Operation == "TemporalText" && trace.SequenceEqual(["text"])) { }
+            DateTime Clock(Func<int> scale) => ordinary ? OrdinaryTemporalQueries.RequestedClock(scale, Open) : CompiledTemporalQueries.RequestedClock(scale, Open);
+            trace.Clear();
+            try { Clock(() => { trace.Add("precision"); return 7; }); throw new Exception("Invalid precision reached the session."); }
+            catch (ArgumentOutOfRangeException error) when (Equals(error.Data["KordaCode"], "KORM-QUERY-002") && error.ParamName == "precision" && trace.SequenceEqual(["precision"])) { }
+            trace.Clear();
+            DateTime requested = Clock(() => { trace.Add("precision"); return 0; });
+            DateTime fixedClock = ordinary ? OrdinaryTemporalQueries.FixedClock(session) : CompiledTemporalQueries.FixedClock(session);
+            if (!trace.SequenceEqual(["precision", "session"]) || requested.Ticks % TimeSpan.TicksPerSecond != 0 ||
+                fixedClock.Ticks % TimeSpan.TicksPerSecond != 0 || Math.Abs((requested - fixedClock).TotalMinutes) > 5)
+                throw new Exception("The server clock lost its requested precision or capture order.");
+            string numericPart = ordinary ? OrdinaryTemporalQueries.NumericDatePart(session) : CompiledTemporalQueries.NumericDatePart(session);
+            string compactPart = ordinary ? OrdinaryTemporalQueries.CompactEpochPart(session) : CompiledTemporalQueries.CompactEpochPart(session);
+            string changedPart = ordinary ? OrdinaryTemporalQueries.UpdatedClockUnit(session) : CompiledTemporalQueries.UpdatedClockUnit(session);
+            if (numericPart != "month" || compactPart != "epoch" || changedPart != "hour")
+                throw new Exception("The nested extraction or timestamp-add model returned the wrong unit.");
+            trace.Clear();
+            string? ClockText() { trace.Add("text"); return "15:04:05"; }
+            string CapturedUnit(Func<string?> text) => ordinary ? OrdinaryTemporalQueries.CapturedClockUnit(text, Open) : CompiledTemporalQueries.CapturedClockUnit(text, Open);
+            string capturedUnit = CapturedUnit(ClockText);
+            if (capturedUnit != "minute" || !trace.SequenceEqual(["text", "session"]))
+                throw new Exception("A model getter lost the parsed argument that contributes no SQL parameter.");
+            trace.Clear();
+            var sentinel = new InvalidOperationException("temporal source failed");
+            try { CapturedUnit(() => { trace.Add("text"); throw sentinel; }); throw new Exception("A model operand swallowed its source exception."); }
+            catch (InvalidOperationException error) when (ReferenceEquals(error, sentinel) && trace.SequenceEqual(["text"])) { }
+            short small = ordinary ? OrdinaryTemporalQueries.SmallResult(session) : CompiledTemporalQueries.SmallResult(session);
+            short? Small(DateOnly? date) => ordinary ? OrdinaryTemporalQueries.NullableSmall(date, session) : CompiledTemporalQueries.NullableSmall(date, session);
+            float real = ordinary ? OrdinaryTemporalQueries.SingleResult(session) : CompiledTemporalQueries.SingleResult(session);
+            double doubleResult = ordinary ? OrdinaryTemporalQueries.DoubleResult(session) : CompiledTemporalQueries.DoubleResult(session);
+            if (small != 2 || Small(null) is not null || Small(new DateOnly(2024, 2, 29)) != 2 || real != 2024 || doubleResult != 29)
+                throw new Exception("A temporal extract lost its signed, nullable or real result type.");
+#if !KORDA_ORM_SQLITE_FIXTURE
+            bool postgres = db.GetType().Namespace == "Npgsql";
+            bool sqlite = db.GetType().Namespace == "Microsoft.Data.Sqlite";
+            ulong ReadUnsigned() => ordinary ? OrdinaryTemporalQueries.UnsignedResult(session) : CompiledTemporalQueries.UnsignedResult(session);
+            ulong? ReadNullableUnsigned(DateOnly? date) => ordinary ? OrdinaryTemporalQueries.NullableUnsigned(date, session) : CompiledTemporalQueries.NullableUnsigned(date, session);
+            decimal ReadDecimal() => ordinary ? OrdinaryTemporalQueries.DecimalResult(session) : CompiledTemporalQueries.DecimalResult(session);
+            foreach (var (read, value) in new (Func<ulong?> Read, ulong? Value)[] { (() => ReadUnsigned(), 2024), (() => ReadNullableUnsigned(null), null) })
+            {
+                try
+                {
+                    if (read() != value || postgres || sqlite) throw new Exception("Unexpected unsigned temporal result.");
+                }
+                catch (KordaOrmException error) when ((postgres || sqlite) && error.Code == "KORM-DIALECT-001" && error.Operation == "Extract") { }
+            }
+            try
+            {
+                if (ReadDecimal() != 2m || sqlite) throw new Exception("Unexpected exact decimal temporal result.");
+            }
+            catch (KordaOrmException error) when (sqlite && error.Code == "KORM-DIALECT-001" && error.Operation == "Extract") { }
+            var instant = new DateTimeOffset(2024, 2, 29, 13, 4, 5, TimeSpan.Zero);
+            DateTimeOffset? ReadInstant() => ordinary ? OrdinaryTemporalQueries.Instant("2024-02-29T15:04:05+02:00", session) :
+                CompiledTemporalQueries.Instant("2024-02-29T15:04:05+02:00", session);
+            DateTimeOffset? ReadOffsetStamp() => ordinary ? OrdinaryTemporalQueries.OffsetStamp("2024-02-29T13:04:05Z", session) :
+                CompiledTemporalQueries.OffsetStamp("2024-02-29T13:04:05Z", session);
+            if (ReadInstant() != instant || ReadOffsetStamp() != instant)
+                throw new Exception("The zoned parser did not preserve its UTC instant.");
+            SqlOffsetTime ReadOffset() => ordinary ? OrdinaryTemporalQueries.OffsetClock("15:04:05+02:00", session) :
+                CompiledTemporalQueries.OffsetClock("15:04:05+02:00", session);
+            SqlOffsetTime? ReadNullOffset() => ordinary ? OrdinaryTemporalQueries.NullableOffsetClock(null, session) :
+                CompiledTemporalQueries.NullableOffsetClock(null, session);
+            var expectedClock = new SqlOffsetTime(54_245_000_000_000, 7200);
+            (Func<SqlOffsetTime?> Read, SqlOffsetTime? Expected)[] offsets = [(() => ReadOffset(), expectedClock), (ReadNullOffset, null)];
+            string offsetDiagnostic = db.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase) ? "mariadb.type" : "OffsetTime";
+            foreach (var offset in offsets)
+            {
+                try
+                {
+                    if (offset.Read() != offset.Expected || !postgres)
+                        throw new Exception("The offset clock did not preserve its wall time, offset or NULL.");
+                }
+                catch (KordaOrmException error) when (!postgres && error.Code == "KORM-DIALECT-001" && error.Operation == offsetDiagnostic) { }
+            }
+#endif
+        }
+    }
+}

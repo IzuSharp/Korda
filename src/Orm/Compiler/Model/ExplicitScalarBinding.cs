@@ -15,6 +15,7 @@ internal sealed record ExplicitScalarBinding(IInvocationOperation Render, IInvoc
     internal (ControlStatementKind Kind, SqlName Name)? Setting { get; init; }
     internal BoundWindow? Window { get; init; }
     internal MethodBinding? Page { get; init; }
+    internal bool Combined => ReferenceEquals(Render, Bind);
     internal int ProjectionReads => Handles.Length - (Page is null ? 0 : 1);
     internal PostgresDeclarationRecipe? Declaration { get; init; }
     internal IOperation? Receiver { get; init; }

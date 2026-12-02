@@ -19,7 +19,49 @@ internal static partial class Program
         Check(Sql.Select(text.DefaultOnEmpty(Sql.Value("a'b", SqlTypes.NullableText))).Single(session) == "a'b");
         var json = Sql.Json("{\"answer\": 42}");
         Check(Sql.Select(missing.DefaultOnEmpty(Sql.Value((JsonText?)json))).Single(session)?.JsonData() == json.JsonData());
+        var guid = Guid.Parse("10181dde-5190-4a13-a7b5-afab7aa942fb");
+        VerifyScalarTarget(SqlTypes.NullableUuid, "\"10181dde-5190-4a13-a7b5-afab7aa942fb\"", guid, "\"not-a-uuid\"", Guid.Empty);
+        VerifyScalarTarget(SqlTypes.NullableDate, "\"2024-02-29\"", new DateOnly(2024, 2, 29), "\"2023-02-29\"", new DateOnly(2023, 3, 1));
+        VerifyScalarTarget(SqlTypes.NullableFloat32, "1.0000001192092896", float.BitIncrement(1f), "1e100", -float.MaxValue);
+        int[] roundedMicros = [0, 100000, 120000, 123000, 123500, 123460, 123456];
+        for (int precision = 0; precision < roundedMicros.Length; precision++)
+        {
+            var clock = new TimeOnly(12, 23, 34).Add(TimeSpan.FromMicroseconds(roundedMicros[precision]));
+            var local = new DateOnly(2024, 2, 29).ToDateTime(clock, DateTimeKind.Unspecified);
+            var instant = new DateTimeOffset(local, TimeSpan.FromHours(2)).ToUniversalTime();
+            SqlType<T?> Fraction<T>(SqlType<T?> type) where T : struct =>
+                SqlTypes.Define(type.Descriptor with { Facets = new(Precision: precision) }, type);
+            VerifyScalarTarget(Fraction(SqlTypes.NullableTime), "\"12:23:34.123456\"", clock, "\"invalid clock\"", TimeOnly.MinValue);
+            VerifyScalarTarget(Fraction(SqlTypes.NullableTimestamp), "\"2024-02-29T12:23:34.123456\"", local,
+                "\"invalid timestamp\"", local.AddDays(-1));
+            VerifyScalarTarget(Fraction(SqlTypes.NullableTimestampTz), "\"2024-02-29T12:23:34.123456+02:00\"", instant,
+                "\"invalid timestamp\"", instant.AddDays(-1));
+            VerifyScalarTarget(Fraction(SqlTypes.NullableOffsetTime), "\"12:23:34.123456+01:02:03\"",
+                new SqlOffsetTime(clock.Ticks * 100, 3723), "\"invalid clock\"", new SqlOffsetTime(86_400_000_000_000, -3599));
+        }
+        try
+        {
+            _ = SqlRenderer.Render(Sql.Select(Sql.JsonQuery(document, "$.absent").Returning(SqlTypes.NullableDate)), PostgreSqlProfile.Create());
+            throw new InvalidOperationException("Only a JSON scalar can request a PostgreSQL date result.");
+        }
+        catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "json.returning.type") { }
         var binary = Sql.JsonbValue(Sql.Value(Sql.Jsonb("{}")), "$.absent");
         Check(Sql.Select(binary.DefaultOnEmpty(Sql.Value((JsonbText?)Sql.Jsonb("[42]")))).Single(session)?.JsonData() == "[42]");
+
+        void VerifyScalarTarget<T>(SqlType<T?> target, string valid, T expected, string invalid, T fallback) where T : struct
+        {
+            var field = Sql.Value(Sql.Json("{\"ok\":" + valid + ",\"bad\":" + invalid + ",\"nil\":null}"));
+            Field<T?> Get(string path) => Sql.JsonValue(field, path).Returning(target);
+            T? Read(Field<T?> expression) => Sql.Select(expression).Single(session);
+            var captured = Sql.Value((T?)fallback, target);
+            Check(Nullable.Equals(Read(Get("$.ok")), expected));
+            Check(Nullable.Equals(Read(Get("$.missing").DefaultOnEmpty(captured)), fallback));
+            Check(Nullable.Equals(Read(Get("$.bad").DefaultOnError(captured)), fallback));
+            Check(Read(Get("$.bad").NullOnError()) is null);
+            Check(Read(Get("$.nil").DefaultOnEmpty(captured)) is null);
+            Check(Read(Get("$.missing").DefaultOnEmpty(Sql.Value((T?)null, target))) is null);
+            var binaryField = Sql.Value(Sql.Jsonb("{\"ok\":" + valid + "}"));
+            Check(Nullable.Equals(Read(Sql.JsonbValue(binaryField, "$.ok").Returning(target)), expected));
+        }
     }
 }

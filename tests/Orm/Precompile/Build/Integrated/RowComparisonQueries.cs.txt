@@ -230,6 +230,280 @@ internal static class CompiledRows
     internal static string ReadBinaryValueBaseType(OrmSession session) =>
         Sql.Select(Sql.Literal(Sql.JsonbValue(Sql.JsonbArray(Sql.One()), Sql.Literal("$[0]"))
             .WithJsonBaseType(Sql.GetDataType<JsonbText?>()).GetJsonBaseType().Id.Value)).First(session);
+    internal static int DeclaredMixedRangeSqlite(Func<short> read, Func<Param<short>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var high = Sql.Param("limit", SqlTypes.Int16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short)4).Between(upper: high, lower: read())),
+            SqliteProfile.Create(), bind(high)).FirstOrDefault(open());
+    }
+
+    internal static long? DeclaredShortSumSqlite(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.Int16);
+        var right = Sql.Param("rhs", SqlTypes.NullableInt16);
+        return SqlRenderer.Render(Sql.Select(NumericFields.Add(right: right, left: Sql.Value(left))), SqliteProfile.Create()).Bind(bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static double? DeclaredDoubleQuotientSqlite(Func<Param<double?>, Param<double>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.NullableFloat64);
+        var right = Sql.Param("rhs", SqlTypes.Float64);
+        return SqlRenderer.RenderAndBind(Sql.Select(NumericFields.Divide(Sql.Value(left), right)), SqliteProfile.Create(), bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredShortRangeSqlite(Func<Param<short?>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var low = Sql.Param("bound", SqlTypes.NullableInt16);
+        var high = Sql.Param("bound", SqlTypes.NullableInt16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short?)7).Between(upper: high, lower: low)), SqliteProfile.Create(), bind(low, high)).FirstOrDefault(open());
+    }
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static int DeclaredMixedRangePostgres(Func<short> read, Func<Param<short>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var high = Sql.Param("limit", SqlTypes.Int16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short)4).Between(upper: high, lower: read())),
+            PostgreSqlProfile.Create(), bind(high)).FirstOrDefault(open());
+    }
+
+    internal static long? DeclaredShortSumPostgres(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.Int16);
+        var right = Sql.Param("rhs", SqlTypes.NullableInt16);
+        return SqlRenderer.Render(Sql.Select(NumericFields.Add(right: right, left: Sql.Value(left))), PostgreSqlProfile.Create()).Bind(bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static double? DeclaredDoubleQuotientPostgres(Func<Param<double?>, Param<double>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.NullableFloat64);
+        var right = Sql.Param("rhs", SqlTypes.Float64);
+        return SqlRenderer.RenderAndBind(Sql.Select(NumericFields.Divide(Sql.Value(left), right)), PostgreSqlProfile.Create(), bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredShortRangePostgres(Func<Param<short?>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var low = Sql.Param("bound", SqlTypes.NullableInt16);
+        var high = Sql.Param("bound", SqlTypes.NullableInt16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short?)7).Between(upper: high, lower: low)), PostgreSqlProfile.Create(), bind(low, high)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredMixedRangeMySql(Func<short> read, Func<Param<short>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var high = Sql.Param("limit", SqlTypes.Int16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short)4).Between(upper: high, lower: read())),
+            MySqlProfile.Create(0), bind(high)).FirstOrDefault(open());
+    }
+
+    internal static long? DeclaredShortSumMySql(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.Int16);
+        var right = Sql.Param("rhs", SqlTypes.NullableInt16);
+        return SqlRenderer.Render(Sql.Select(NumericFields.Add(right: right, left: Sql.Value(left))), MySqlProfile.Create(0)).Bind(bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static double? DeclaredDoubleQuotientMySql(Func<Param<double?>, Param<double>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.NullableFloat64);
+        var right = Sql.Param("rhs", SqlTypes.Float64);
+        return SqlRenderer.RenderAndBind(Sql.Select(NumericFields.Divide(Sql.Value(left), right)), MySqlProfile.Create(0), bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredShortRangeMySql(Func<Param<short?>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var low = Sql.Param("bound", SqlTypes.NullableInt16);
+        var high = Sql.Param("bound", SqlTypes.NullableInt16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short?)7).Between(upper: high, lower: low)), MySqlProfile.Create(0), bind(low, high)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredMixedRangeMaria(Func<short> read, Func<Param<short>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var high = Sql.Param("limit", SqlTypes.Int16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short)4).Between(upper: high, lower: read())),
+            MariaDbProfile.Create(0), bind(high)).FirstOrDefault(open());
+    }
+
+    internal static long? DeclaredShortSumMaria(Func<Param<short>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.Int16);
+        var right = Sql.Param("rhs", SqlTypes.NullableInt16);
+        return SqlRenderer.Render(Sql.Select(NumericFields.Add(right: right, left: Sql.Value(left))), MariaDbProfile.Create(0)).Bind(bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static double? DeclaredDoubleQuotientMaria(Func<Param<double?>, Param<double>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var left = Sql.Param("lhs", SqlTypes.NullableFloat64);
+        var right = Sql.Param("rhs", SqlTypes.Float64);
+        return SqlRenderer.RenderAndBind(Sql.Select(NumericFields.Divide(Sql.Value(left), right)), MariaDbProfile.Create(0), bind(left, right)).FirstOrDefault(open());
+    }
+
+    internal static int DeclaredShortRangeMaria(Func<Param<short?>, Param<short?>, ParameterValues> bind, Func<OrmSession> open)
+    {
+        var low = Sql.Param("bound", SqlTypes.NullableInt16);
+        var high = Sql.Param("bound", SqlTypes.NullableInt16);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.One()).Where(Sql.Literal((short?)7).Between(upper: high, lower: low)), MariaDbProfile.Create(0), bind(low, high)).FirstOrDefault(open());
+    }
+
+#endif
+
+    internal static int ScalarNamedBounds(Func<short> upper, Func<short> lower, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(FieldOperations.Between(upper: upper(), value: Sql.Literal((short)3), lower: lower())).FirstOrDefault(open());
+
+    internal static int ScalarRawOperator(Func<string?> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal("oak").CompareWith(SqlComparator.IsDistinctFrom, read()!)).FirstOrDefault(open());
+
+    internal static int CapturedJsonTable(Func<JsonText> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).From(Sql.JsonTable(path: "$[*]", input: read())
+            .As("objects", Sql.ForOrdinality("pos"))).Single(open());
+
+    internal static int CapturedBinaryTable(Func<JsonbText> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).From(Sql.JsonbTable(read(), "$[*]")
+            .As("objects", Sql.ForOrdinality("pos"))).Single(open());
+
+    internal static int CapturedXmlTable(Func<SqlXml> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).From(Sql.XmlTable("/root/r").PassingByValue(type: SqlXml.Type, input: read())
+            .As("items", Sql.ForOrdinality("pos"))).Single(open());
+
+    internal static int? DocumentTableValue(OrmSession session)
+    {
+        var rows = Sql.JsonTable(Sql.JsonArray(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.Literal(29)))), "$[*]")
+            .As("items", Sql.DocumentColumn("value", SqlTypes.NullableInt32).Path("$.v"), Sql.ForOrdinality("ordinal"));
+        return Sql.Select(rows.Column("value", SqlTypes.NullableInt32)).From(rows).Single(session);
+    }
+
+    internal static long BinaryTableOrdinal(OrmSession session)
+    {
+        var rows = Sql.JsonbTable(Sql.JsonbArray(Sql.One()), Sql.Literal("$[*]"))
+            .As("items", Sql.DocumentColumn(Sql.UnquotedName("ordinal")).ForOrdinality());
+        return Sql.Select(rows.Column("ordinal", SqlTypes.Int64)).From(rows).Single(session);
+    }
+
+    internal static int XmlTableValue(OrmSession session)
+    {
+        var rows = Sql.XmlTable("/root/r").PassingByRef(Sql.XmlParseDocument(Sql.Literal("<root><r id='53'/></root>"), SqlXml.Type))
+            .As("items", Sql.DocumentColumn("id", SqlTypes.Int32).Path("@id").ErrorOnEmpty());
+        return Sql.Select(rows.Column("id", SqlTypes.Int32)).From(rows).Single(session);
+    }
+
+    internal static int ScalarStagedRange(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal((short)3).NotBetween(Sql.Literal((short)5)).And(Sql.Literal((short)8))).FirstOrDefault(session);
+
+    internal static bool? ScalarUnknownRange(OrmSession session) =>
+        Sql.Select(Sql.Field(Sql.Literal((short?)null).Between(Sql.Literal((short?)1), Sql.Literal((short?)8)))).Single(session);
+
+    internal static int ScalarQuantifiedComparison(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal((short)3).CompareWith(SqlComparator.Less,
+            Sql.Any(Sql.Select(Sql.Literal((short)4))).WithQuantifier(Quantifier.All))).FirstOrDefault(session);
+
+    internal static int ScalarReplacedNullTest(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(3L).IsNotNull().WithNullTestField(Sql.Literal((long?)null))).FirstOrDefault(session);
+
+    internal static string ScalarInverseKeyword(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlComparator.Greater.Inverse().ToKeyword().Text)).Single(session);
+
+    internal static bool? ScalarUnknownAny(OrmSession session) =>
+        Sql.Select(Sql.Field(Sql.Literal((short?)3).Eq(Sql.Any(SqlTypes.NullableInt16,
+            Sql.Literal((short?)2), Sql.Literal((short?)null))))).Single(session);
+
+    internal static int ScalarArrayAll(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Two().Gt(Sql.Any(SqlTypes.Int32, Sql.Two())
+            .WithArray(Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.Zero(), Sql.One()))
+            .WithQuantifier(Quantifier.All))).FirstOrDefault(session);
+
+    internal static int ScalarOrderedListField(OrmSession session) =>
+        Sql.Select(Sql.Two().NotIn(Sql.Two(), Sql.One(), Sql.Zero()).GetInList()[1].AsField(SqlTypes.Int32)).Single(session);
+
+    internal static int ScalarExistenceColumns(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.Exists(Sql.Select(Sql.One())).WithExistsQuery(Sql.Select(Sql.One(), Sql.Two()))
+            .GetExistsQuery().Columns.Length)).Single(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static bool? CapturedArrayAny(Func<int?[]> values, Func<OrmSession> open) =>
+        Sql.Select(Sql.Field(Sql.Literal((int?)1).Eq(Sql.Any<int?>(values: values(), element: SqlTypes.NullableInt32)))).Single(open());
+
+    internal static bool? CapturedArrayAll(Func<int, long> values, Func<OrmSession> open) =>
+        Sql.Select(Sql.Field(Sql.Two().Gt(Sql.All<int>(SqlTypes.Int32, checked((int)values(0)), checked((int)values(1)))))).Single(open());
+    internal static long DistinctAggregatePairs(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountDistinct(Sql.Row(table.Column("n", SqlTypes.Int32), table.Column("s", SqlTypes.NullableText))))
+            .From(table).Single(session);
+    }
+
+    internal static long DistinctAggregateColumn(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountLargeDistinct(Sql.Row(table.Column("n", SqlTypes.Int32)))).From(table).Single(session);
+    }
+
+    internal static int? SmallestAggregate(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Min(table.Column("n", SqlTypes.Int32))).From(table).Single(session);
+    }
+
+    internal static string? LargestDistinctText(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.MaxDistinctReference(table.Column("s", SqlTypes.NullableText))).From(table).Single(session);
+    }
+
+    internal static bool? AggregateTruth(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.Every(table.Column("n", SqlTypes.Int32).Gt(Sql.Zero()))).From(table).Single(session);
+    }
+
+    internal static int? AggregateBits(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.BitOrAgg(table.Column("n", SqlTypes.Int32))).From(table).Single(session);
+    }
+
+    internal static string? AggregateText(OrmSession session) =>
+        Sql.Select(Sql.StringAgg(Sql.Literal("cedar"), Sql.Literal(","))).Single(session);
+
+    internal static int? ModalAggregate(OrmSession session) =>
+        Sql.Select(Sql.Mode(Sql.Literal((int?)19))).Single(session);
+
+    internal static long DeclaredKeyRows(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_keyed"), [new TableKeyDefinition(["id"], true, true)]);
+        return Sql.Select(Sql.CountLarge(Sql.Count(table).GetCountTable())).From(table).Single(session);
+    }
+
+    internal static long DistinctDeclaredKeys(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_keyed"), [new TableKeyDefinition(["id"], true, true)]);
+        return Sql.Select(Sql.CountLargeDistinct(table)).From(table).Single(session);
+    }
+
+    internal static long UnqualifiedStarCount(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_keyed"));
+        return Sql.Select(Sql.Count(Sql.Asterisk())).From(table).Single(session);
+    }
+
+    internal static long DistinctQualifiedStars(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountLargeDistinct(table.Asterisk())).From(table).Single(session);
+    }
+
+    internal static long UndeclaredKeyRows(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.CountDistinct(table)).From(table).Single(session);
+    }
+
+    internal static short? SmallModalAggregate(OrmSession session) =>
+        Sql.Select(Sql.Mode(Sql.Literal((short?)-7))).Single(session);
+
+    internal static short? EmptySmallBitAggregate(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_aggregate_set"));
+        return Sql.Select(Sql.BitOrAgg(Sql.Literal((short)-3))).From(table).Where(Sql.False()).Single(session);
+    }
+#endif
 
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
         Sql.Select(Sql.JsonObject(Sql.JsonEntry(value: value(), type: SqlTypes.Int32, key: key()))).First(open());
@@ -401,7 +675,37 @@ internal static class CompiledRows
 
     internal static int XmlProcessHash(OrmSession session) => Sql.Select(Sql.Value(SqlXml.ValueOf("<process/>").GetHashCode())).First(session);
 
+    internal static JsonText? OrderedNullableJsonArray(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_json_order"));
+        return Sql.Select(Sql.JsonArrayAgg(data.Column("v", SqlTypes.NullableInt32))
+            .OrderBy((IEnumerable<SortField>)[data.Column("g", SqlTypes.NullableInt16).Asc(NullOrder.Last), data.Column("r", SqlTypes.NullableInt64).Desc()]))
+            .From(data).Single(session);
+    }
+
+    internal static JsonText? DistinctOrderedJsonArray(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_json_order"));
+        return Sql.Select(Sql.JsonArrayAggDistinct(data.Column("v", SqlTypes.NullableInt32))
+            .OrderBy(data.Column("v", SqlTypes.NullableInt32).Desc(NullOrder.Last))).From(data).Single(session);
+    }
+
+    internal static JsonText? EmptyOrderedJsonArray(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_json_order"));
+        return Sql.Select(Sql.JsonArrayAgg(data.Column("v", SqlTypes.NullableInt32))
+            .OrderBy(data.Column("r", SqlTypes.NullableInt64).Asc())).From(data).Where(Sql.False()).Single(session);
+    }
+
 #if !KORDA_ORM_SQLITE_FIXTURE
+    internal static JsonbText? OrderedJsonBinaryArray(OrmSession session)
+    {
+        var data = Table.Define(Sql.Name("orm_json_order"));
+        return Sql.Select(Sql.JsonbArrayAgg(data.Column("v", SqlTypes.NullableInt32))
+            .OrderBy((IEnumerable<SortField>)[data.Column("g", SqlTypes.NullableInt16).Desc(NullOrder.First), data.Column("r", SqlTypes.NullableInt64).Asc()]))
+            .From(data).Single(session);
+    }
+
     internal static long OrderedRank(OrmSession session)
     {
         var data = Table.Define(Sql.Name("orm_row_bag_data"));
@@ -428,6 +732,128 @@ internal static class CompiledRows
             SqlTypes.NullableReference(SqlXml.Type)).OrderBy((IEnumerable<SortField>)[data.Column("id", SqlTypes.Int32).Desc()]), SqlTypes.NullableText)).From(data).First(session);
     }
 #endif
+
+    internal static long DecfloatLimit(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("1e180").LongValue())).First(session);
+
+    internal static int DecfloatRuntime(Func<string> value, Func<OrmSession> session) =>
+        Sql.Select(Sql.Value(SqlDecfloat.ValueOf(value()).IntValue())).First(session());
+
+    internal static bool DecfloatSpecial(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("-inf").IsNegativeInfinity)).First(session);
+
+    internal static double DecfloatBinary(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("0x1.0000000000001p+0").DoubleValue())).First(session);
+
+    internal static int CompositeArity(OrmSession session) => Sql.Select(Sql.Literal(
+        Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32))
+            .Constructor(Sql.One()).Arguments.Length)).First(session);
+
+    internal static bool CompositeAssignable(OrmSession session) => Sql.Select(Sql.Literal(
+        Sql.CompositeHierarchy((Sql.Composite<int>(Sql.Name("child"), static x => x, Sql.CompositeAttribute("n", SqlTypes.Int32)),
+                                Sql.Composite<string>(Sql.Name("root"), static x => x, true, Sql.CompositeAttribute("s", SqlTypes.Text))),
+                               (Sql.Composite<string>(Sql.Name("root"), static x => x, true, Sql.CompositeAttribute("s", SqlTypes.Text)), null))
+            .IsAssignableFrom(Sql.Composite<string>(Sql.Name("root"), static x => x, true, Sql.CompositeAttribute("s", SqlTypes.Text)),
+                              Sql.Composite<int>(Sql.Name("child"), static x => x, Sql.CompositeAttribute("n", SqlTypes.Int32))))).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static int CompositeMember(OrmSession session) => Sql.Select(
+        Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32))
+            .Member(Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32))
+                    .Construct(Sql.Literal(41)), Sql.CompositeAttribute("key", SqlTypes.Int32))).First(session);
+#endif
+
+    internal static bool RootQualifier(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_composite_row"));
+        return Sql.Select(Sql.Literal(Sql.CompositePath(
+            Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)), table,
+            table.Column("record", Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)).Type))
+            .Qualifier.Path is null)).First(session);
+    }
+
+    internal static bool MemberQualifier(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_composite_row"));
+        return Sql.Select(Sql.Literal(Sql.CompositePath(
+            Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)), table,
+            table.Column("record", Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)).Type))
+            .Member(Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)),
+                Sql.CompositeAttribute("key", SqlTypes.Int32)).Qualifier.Path is null)).First(session);
+    }
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static double DecfloatNegativeZero(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("-0x0p0").DoubleValue())).First(session);
+
+    internal static double DecfloatLargeExponent(OrmSession session) =>
+        Sql.Select(Sql.Literal(SqlDecfloat.ValueOf("1e20").DoubleValue())).First(session);
+
+    internal static int PhysicalCompositePath(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("orm_composite_row"));
+        return Sql.Select(Sql.CompositePath(
+            Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)), table,
+            table.Column("record", Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)).Type))
+            .Member(Sql.Composite<int>(Sql.Name("pg_temp", "orm_pair"), static x => x, Sql.CompositeAttribute("key", SqlTypes.Int32)),
+                Sql.CompositeAttribute("key", SqlTypes.Int32)).Field).From(table).First(session);
+    }
+#endif
+
+    internal static int ConfiguredSequenceStart(OrmSession session) =>
+        Sql.Select(Sql.Sequence<int>(Sql.Name("orm_sequence")).WithOptions(start: Sql.Two()).StartWith!).First(session);
+
+    internal static bool SequenceCycle(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.Sequence<int>(Sql.Name("orm_sequence")).Cycle)).First(session);
+
+#if !KORDA_ORM_SQLITE_FIXTURE
+    internal static long? SequenceNext(OrmSession session) =>
+        Sql.Select(Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).WithOptions(cycle: true).NextVal()).First(session);
+
+    internal static int CreateDeclaredSequence(OrmSession session) =>
+        Sql.CreateSequence(Sql.Sequence<long>(Sql.Name("orm_declared_n04")).WithOptions(cycle: true)).ToCommand().Execute(session);
+
+    internal static int CreateDeclaredSequenceIfMissing(OrmSession session) =>
+        Sql.CreateSequenceIfNotExists(Sql.Sequence<int>(Sql.Name("orm_declared_n04"))).ToCommand().Execute(session);
+
+    internal static int AlterDeclaredSequence(OrmSession session) =>
+        Sql.AlterSequence(Sql.Sequence<int>(Sql.Name("orm_declared_n04"))).Cycle().ToCommand().Execute(session);
+
+    internal static int AlterDeclaredSequenceIfPresent(OrmSession session) =>
+        Sql.AlterSequenceIfExists(Sql.Sequence<long>(Sql.Name("orm_declared_n04"))).NoCycle().ToCommand().Execute(session);
+
+    internal static int DropDeclaredSequence(OrmSession session) =>
+        Sql.DropSequence(Sql.Sequence<int>(Sql.Name("orm_declared_n04"))).ToCommand().Execute(session);
+
+    internal static int DropDeclaredSequenceIfPresent(OrmSession session) =>
+        Sql.DropSequenceIfExists(Sql.Sequence<long>(Sql.Name("orm_declared_n04"))).ToCommand().Execute(session);
+
+    internal static long? SequenceCurrent(OrmSession session) =>
+        Sql.Select(Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).CurrVal()).First(session);
+
+    internal static long? SequenceFieldCount(OrmSession session) =>
+        Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).NextVals(Sql.One()).FirstOrDefault(session);
+
+    internal static long? SequenceRawCount(Func<int> count, Func<OrmSession> session) =>
+        Sql.Sequence(Sql.Name("orm_sequence"), SqlTypes.NullableInt64).NextVals(count()).FirstOrDefault(session());
+#endif
+
+    private enum SequenceLabel : short { Late = 23, Early = -4 }
+
+    internal static short EnumLabel(OrmSession session) => Sql.Select(Sql.Literal(
+        (short)Sql.EnumType(new[] { SequenceLabel.Late, SequenceLabel.Early, SequenceLabel.Late }, 2)!.Value)).First(session);
+
+    internal static bool EnumMissing(OrmSession session) => Sql.Select(Sql.Literal(
+        Sql.EnumType<SequenceLabel>([SequenceLabel.Late], -1).HasValue)).First(session);
+
+    internal static int CompositeRecordKey(Func<DynamicRecord> record, Func<OrmSession> session)
+    {
+        var table = Table.Define(Sql.Name("declared_record"), [new TableKeyDefinition(["b", "a"], true, true)]);
+        var row = Sql.TableRow(table, Sql.SelectDynamic(table.Column("a", SqlTypes.Text),
+            table.Column("extra", SqlTypes.Text), table.Column("b", SqlTypes.Text)).Projection);
+        return Sql.Select(Sql.One()).Where(row.Record(record()).Key().ValuesRow.Eq(
+            Sql.Row(new IField[] { Sql.Literal("last"), Sql.Literal("first") }))).FirstOrDefault(session());
+    }
 
     internal static int ArrayAppendOperand(OrmSession session) =>
         Sql.Select(Sql.ArrayAppend(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One()), Sql.Two())

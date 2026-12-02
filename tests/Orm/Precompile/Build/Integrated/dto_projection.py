@@ -1,9 +1,16 @@
 """Verify mixed-carrier DTOs and row queries through the installed precompiler, generated mapper and SQLite."""
 from collections import Counter
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
+
+
+SQLITE_DOCUMENT_TABLES = {
+    "CapturedJsonTable", "CapturedBinaryTable", "CapturedXmlTable",
+    "DocumentTableValue", "BinaryTableOrdinal", "XmlTableValue",
+}
 
 
 def verify(root, config, version, env, run):
@@ -14,14 +21,27 @@ def verify(root, config, version, env, run):
     shutil.copy2(Path(__file__).with_name("MixedIntegerProjection.cs.txt"), app / "MixedIntegerProjection.cs")
     shutil.copy2(Path(__file__).with_name("RowComparisonConsumer.cs.txt"), app / "RowComparisonConsumer.cs")
     queries = Path(__file__).with_name("RowComparisonQueries.cs.txt").read_text()
-    (app / "CompiledRows.cs").write_text(queries)
+    # SQLite has no document-table routes. Auto preserves the ordinary diagnostics
+    # and evaluation order for those six sites in this otherwise Require-only fixture.
+    methods = "|".join(sorted(SQLITE_DOCUMENT_TABLES))
+    compiled_queries, count = re.subn(
+        rf"^(    internal static [^ ]+ (?:{methods})\()", r"    [SqlPrecompile(SqlPrecompilePolicy.Auto)]\n\1",
+        queries, flags=re.MULTILINE)
+    assert count == len(SQLITE_DOCUMENT_TABLES)
+    (app / "CompiledRows.cs").write_text(compiled_queries)
     (app / "OriginalRows.cs").write_text(queries.replace("internal static class CompiledRows",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary row comparison control.")]\ninternal static class OriginalRows'))
+    shutil.copy2(Path(__file__).with_name("TemporalConsumer.cs.txt"), app / "TemporalConsumer.cs")
+    temporal = Path(__file__).with_name("TemporalQueries.cs.txt").read_text()
+    (app / "CompiledTemporalQueries.cs").write_text(temporal)
+    (app / "OrdinaryTemporalQueries.cs").write_text(temporal.replace("internal static class CompiledTemporalQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary temporal control.")]\ninternal static class OrdinaryTemporalQueries'))
+    (app / "RequireByDefault.cs").write_text("[assembly: Korda.Orm.SqlPrecompile(Korda.Orm.SqlPrecompilePolicy.Require)]")
     project = app / "App.csproj"
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType>
 <RuntimeIdentifier>linux-x64</RuntimeIdentifier><PublishAot>true</PublishAot><Nullable>enable</Nullable>
-<ImplicitUsings>enable</ImplicitUsings><KordaOrmPrecompileMode>Require</KordaOrmPrecompileMode><DefineConstants>$(DefineConstants);KORDA_ORM_SQLITE_FIXTURE</DefineConstants></PropertyGroup>
+<ImplicitUsings>enable</ImplicitUsings><KordaOrmPrecompileMode>Auto</KordaOrmPrecompileMode><DefineConstants>$(DefineConstants);KORDA_ORM_SQLITE_FIXTURE</DefineConstants></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>""")
     run("dotnet", "publish", project, "-c", "Release", "-m:1", env=env)
     verify_published(app, env)
@@ -34,7 +54,64 @@ def verify_published(app, env):
     store = obj / "KordaOrm"
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
+    source = (app / "CompiledRows.cs").read_text().splitlines()
+    fallbacks = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "CompiledRows.cs"
+                 and s["classification"] == "RuntimeProfileUnknown"]
+    methods = {next(name for name in SQLITE_DOCUMENT_TABLES if name + "(" in
+                    next(line for line in reversed(source[:s["source"]["startLine"]]) if "internal static " in line))
+               for s in fallbacks}
+    assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
+    assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
     sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    temporal = [s for s in sites if s["source"]["logicalPath"].endswith("CompiledTemporalQueries.cs")]
+    assert len(temporal) == 21 and all(len(s["templates"]) == 1 for s in temporal)
+    assert sum("temporal.extract" in s["bindingIds"] for s in temporal) == 9
+    assert any({"scalar.epochLarge", "model.scalar.getExtractDatePart"} <= set(s["bindingIds"]) for s in temporal)
+    assert any({"temporal.timestampAdd", "model.scalar.withDateAddDatePart"} <= set(s["bindingIds"]) for s in temporal)
+    captured_unit = [s for s in temporal if {"scalar.localTime", "model.scalar.getExtractDatePart"} <= set(s["bindingIds"])]
+    assert len(captured_unit) == 1
+    assert sum("clock.currentLocalDateTime" in s["bindingIds"] for s in temporal) == 1
+    assert any("model.scalar.withDateAddDatePart" in s["bindingIds"] for s in temporal)
+    sites = [s for s in sites if s not in temporal]
+    keyed = [site for site in sites if "row.record-key" in site["bindingIds"]]
+    assert len(keyed) == 1 and len(keyed[0]["templates"]) == 1
+    sites = [site for site in sites if site not in keyed]
+    options = [site for site in sites if "metadata.sequence.replace-options" in site["bindingIds"]]
+    assert len(options) == 1 and len(options[0]["templates"]) == 1
+    sites = [site for site in sites if site not in options]
+    rows_source = (app / "CompiledRows.cs").read_text().splitlines()
+    declared_operations = {
+        "NumericFields.Add(right: right, left: Sql.Value(left))": "arithmetic.add",
+        "NumericFields.Divide(Sql.Value(left), right)": "arithmetic.divide",
+        ".Between(upper: high, lower: low)": "atom.a05.between",
+        ".Between(upper: high, lower: read())": "atom.a05.between",
+    }
+    for expression, operation in declared_operations.items():
+        matches = [site for site in sites if site["source"]["logicalPath"] == "CompiledRows.cs" and
+            expression in "\n".join(rows_source[site["source"]["startLine"] - 1:site["source"]["endLine"]])]
+        assert len(matches) == 1 and operation in matches[0]["bindingIds"] and len(matches[0]["templates"]) == 1, expression
+        assert {"execution.render", "execution.render-and-bind"}.intersection(matches[0]["bindingIds"])
+        sites.remove(matches[0])
+    enum_indices = [site for site in sites if "enum.index" in site["bindingIds"]]
+    assert len(enum_indices) == 2 and all(len(site["templates"]) == 1 for site in enum_indices)
+    sites = [site for site in sites if site not in enum_indices]
+    sequences = [site for site in sites if "sequence.declaration" in site["bindingIds"]]
+    assert len(sequences) == 1 and len(sequences[0]["templates"]) == 1
+    sites = [site for site in sites if site not in sequences]
+    decimal_float = [site for site in sites if "value.decfloat" in site["bindingIds"]]
+    assert len(decimal_float) == 4 and all(len(site["templates"]) == 1 for site in decimal_float)
+    qualifier_ids = {"model.n04.udtpathfield.read-getqualifier", "model.n04.udtpathtablefield.read-getqualifier"}
+    qualifiers = [site for site in sites if qualifier_ids.intersection(site["bindingIds"])]
+    assert len(qualifiers) == 2 and all(len(site["templates"]) == 1 for site in qualifiers)
+    assert {op for site in qualifiers for op in site["bindingIds"] if op in qualifier_ids} == qualifier_ids
+    sites = [site for site in sites if site not in qualifiers]
+    composites = [site for site in sites if "model.n04.composite.declare" in site["bindingIds"]]
+    assert len(composites) == 2 and all(len(site["templates"]) == 1 for site in composites)
+    assert sum("composite.hierarchy" in site["bindingIds"] for site in composites) == 1
+    sites = [site for site in sites if site not in decimal_float and site not in composites]
+    ordered_json = [site for site in sites if "document.aggregate-order" in site["bindingIds"]]
+    assert len(ordered_json) == 3 and all(len(site["templates"]) == 1 for site in ordered_json)
+    sites = [site for site in sites if site not in ordered_json]
     serialized = [site for site in sites if "document.xml-lexical" in site["bindingIds"] or "value.serialized-data" in site["bindingIds"]]
     assert len(serialized) == 3 and all(len(site["templates"]) == 1 for site in serialized)
     assert sum("value.serialized-data" in site["bindingIds"] for site in serialized) == 1
@@ -47,6 +124,26 @@ def verify_published(app, env):
     value_types = [s for s in sites if "model.e13.jsonvalue.read-type" in s["bindingIds"]]
     assert len(value_types) == 2 and all("model.e13.jsonvalue.replace-type" in s["bindingIds"] for s in value_types)
     sites = [s for s in sites if s not in value_types]
+    for call, operation in (("FieldOperations.Between(upper:", "atom.a05.between"), ('Sql.Literal("oak").CompareWith', "atom.a05.compare")):
+        matching = [site for site in sites if site["source"]["logicalPath"] == "CompiledRows.cs" and
+                    call in "\n".join(rows_source[site["source"]["startLine"] - 1:site["source"]["endLine"]])]
+        assert len(matching) == 1 and operation in matching[0]["bindingIds"] and len(matching[0]["templates"]) == 1, call
+        sites.remove(matching[0])
+    scalar_comparisons = [
+        {"atom.a05.and.upper"},
+        {"atom.a01.field.condition", "atom.a05.between"},
+        {"model.a05.predicatemodel.withquantifier.query"},
+        {"model.a05.predicatemodel.withnulltestfield"},
+        {"model.a05.operatormetadata.inverse", "model.a05.operatormetadata.tokeyword"},
+        {"atom.a05.any", "atom.a05.eq.quantified"},
+        {"model.a05.predicatemodel.witharray.array"},
+        {"model.a05.predicatemodel.getinlist", "model.a00.sqlmodellist.at"},
+        {"model.a05.predicatemodel.withexistsquery", "model.a00.query-operand.columns"},
+    ]
+    for required in scalar_comparisons:
+        matching = [site for site in sites if required <= set(site["bindingIds"])]
+        assert len(matching) == 1 and len(matching[0]["templates"]) == 1, required
+        sites.remove(matching[0])
     document_access = [s for s in sites if any(op.startswith(("document.json-get-", "document.jsonb-get-")) for op in s["bindingIds"])]
     assert len(document_access) == 9 and all(len(s["templates"]) == 1 for s in document_access)
     selected = {op for s in document_access for op in s["bindingIds"] if op.startswith("model.e13.")}

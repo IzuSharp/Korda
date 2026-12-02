@@ -754,7 +754,7 @@ public static partial class Sql
     internal static Field<T> DistinctAggregate<T>(Field<T> source) =>
         new(source.Type, SqlSemanticBuilder.AsAggregate(source.Node) with { Distinct = true }, source.Captured);
 
-    private static Field<TOut> OrderedValueAggregate<T, TOut>(AggregateId id, Field<T> value, SqlType<TOut> target,
+    internal static Field<TOut> OrderedValueAggregate<T, TOut>(AggregateId id, Field<T> value, SqlType<TOut> target,
         bool distinct, bool orderable, IField? key)
     {
         if (orderable) SqlSemanticBuilder.RequireOrderable(key?.TypeDescriptor ?? value.TypeDescriptor);
@@ -763,7 +763,7 @@ public static partial class Sql
             : AggregateField(id, target, distinct, conversion, value, key);
     }
 
-    private static Field<TOut> IntegralAggregate<T, TOut>(AggregateId id, Field<T> value, SqlType<TOut> result)
+    internal static Field<TOut> IntegralAggregate<T, TOut>(AggregateId id, Field<T> value, SqlType<TOut> result)
     {
         if (value.TypeDescriptor.Id.Value is not ("int16" or "int32" or "int64" or "uint64"))
             throw SqlSemanticBuilder.UnsupportedType("Aggregate.Integral");

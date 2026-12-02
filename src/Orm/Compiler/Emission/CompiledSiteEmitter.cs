@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Lowering;
+using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
@@ -21,6 +22,10 @@ internal static class CompiledSiteEmitter
     internal static bool TryEmit(CSharpCompilation compilation, CompiledSitePlan plan,
         [NotNullWhen(true)] out SiteReplacement? output, [NotNullWhen(false)] out string? missReason)
     {
+        if ((plan.ExplicitScalar?.Declaration ?? plan.ScalarExpression?.Declaration) is { EnumName: not null } declaredEnum &&
+            (plan.Site.Root is not IInvocationOperation { TargetMethod.TypeArguments: [var row] } || row.TypeKind != TypeKind.Enum ||
+             declaredEnum.ValueType.Descriptor.ClrIdentity != ClrIdentityBuilder.FromSymbol(row, compilation)))
+            throw RewriteVerifier.Invalid("The terminal no longer returns the declared enum carrier.");
         if (plan.ExplicitScalar is { } explicitBinding)
         {
             output = ExplicitScalarEmitter.Write(compilation, plan, explicitBinding);
@@ -42,7 +47,7 @@ internal static class CompiledSiteEmitter
         ScalarTerminal? terminal = null;
         if (!plan.IsNonQuery)
         {
-            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && plan.DtoProjection is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && plan.ScalarExpression?.Declaration?.EnumName is null && plan.DtoProjection is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
         else if (!(plan.DeclaredCommand is not null ? DeclaredCommandCompiler.IsTerminal(call, boundary.Operation.BindingId) :
@@ -158,7 +163,7 @@ internal static class CompiledSiteEmitter
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
         string resultType = plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
             ? terminal!.RowType.ToDisplayString(rowFormat)
-            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : terminal!.ValueType!.SourceKeyword(terminal.RowType));
+            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (plan.FixedCte is { } fixedCte)
@@ -245,7 +250,8 @@ internal static class CompiledSiteEmitter
                     string? columnType = plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null
                         ? null : resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType;
                     string initializer = plan.DtoProjection is { } dto && dto.OutputFields.Any(field => field.Member.Nested is not null)
-                        ? StaticTemplateEmitter.Nested(template, profile, resultType, dto) : StaticTemplateEmitter.Flat(template, profile, resultType, columnType);
+                        ? StaticTemplateEmitter.Nested(template, profile, resultType, dto) : StaticTemplateEmitter.Flat(template, profile, resultType, columnType,
+                            plan.ScalarExpression?.Declaration is { EnumName: not null } declared ? declared : null);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     string create = template.RenderRelationCount == 0 ? "new" : Exec + $"CompiledQuery<Args,{resultType}>.ForRenderedRelations";
                     string relations = template.RenderRelationCount == 0 ? "" : ", " + template.RenderRelationCount.ToString(System.Globalization.CultureInfo.InvariantCulture);

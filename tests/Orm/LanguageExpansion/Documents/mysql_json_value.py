@@ -91,28 +91,112 @@ def verify(client, directory, env=None):
             ("null-" + target, {"n": maximum+1}, "NULL"),
             ("error-" + target, {"n": maximum+1}, "1690 (22003)"),
         ])
+    temporal = {
+        "date": ("2001-02-03", "2004-05-06", "2024-02-29", "0000-00-00"),
+        "time": ("01:02:03.444555", "20:15:30.111222", "23:59:59.999999", "-00:00:00.000001"),
+        "stamp": ("2001-02-03 01:02:03.444555", "2004-05-06 20:15:30.111222",
+                  "2024-02-29 23:59:59.999999", "9999-12-31 23:59:59.500000")
+    }
+    for name, (missing, invalid, accepted, outside) in temporal.items():
+        cases.extend([
+            (name + "-bound", {}, missing), (name + "-bound", {"n": "bad"}, invalid),
+            (name + "-bound", {"n": outside}, invalid), (name + "-bound", {"n": accepted}, accepted),
+            (name + "-bound", {"n": None}, "NULL"), (name + "-bound", None, "NULL"),
+            (name + "-missing-error", {}, "3966 (22035)"), (name + "-missing-error", {"n": outside}, invalid),
+            (name + "-conversion-error", {}, missing), (name + "-conversion-error", {"n": outside}, "1690 (22003)"),
+            (name + "-conversion-error", {"n": "bad"}, "1690 (22003)"),
+            (name + "-conversion-error", {"n": None}, "NULL")])
+
+    cases.append(("date-bound", b'{"n":', "3141 (22032)"))
+
+    integers = {
+        "int8": (-128, 127), "uint8": (0, 255), "int16": (-32768, 32767), "uint16": (0, 65535),
+        "int32": (-2**31, 2**31 - 1), "uint32": (0, 2**32 - 1),
+        "int64": (-2**63, 2**63 - 1), "uint64": (0, 2**64 - 1)
+    }
+    for name, (low, high) in integers.items():
+        cases.extend([
+            (name + "-bound", {}, str(low)), (name + "-bound", {"n": low}, str(low)),
+            (name + "-bound", {"n": high}, str(high)), (name + "-bound", {"n": low - 1}, str(high)),
+            (name + "-bound", {"n": str(high + 1)}, str(high)), (name + "-bound", {"n": 1.5}, "2"),
+            (name + "-bound", {"n": "invalid"}, str(high)), (name + "-bound", {"n": None}, "NULL"),
+            (name + "-bound", None, "NULL"), (name + "-missing-error", {}, "3966 (22035)"),
+            (name + "-conversion-error", {"n": high + 1}, "1690 (22003)"),
+            (name + "-conversion-error", {"n": "bad"}, "1690 (22003)")])
+
+    decimals = {
+        "dec5": ("1.25", "7.50", "999.99", "999.994", "999.995", "decimal(5,2)"),
+        "dec28": ("1.1250", "7.2500", "999999999999999999999999.9999",
+                  "999999999999999999999999.99994", "999999999999999999999999.99995", "decimal(28,4)"),
+        "dec2": ("0.12", "0.57", "0.99", "0.994", "0.995", "decimal(2,2)")
+    }
+    for name, (missing, invalid, edge, inside, outside, _) in decimals.items():
+        for suffix in ("", "-bound"):
+            cases.extend([(name + suffix, {}, missing), (name + suffix, {"n": inside}, edge),
+                          (name + suffix, {"n": outside}, invalid), (name + suffix, {"n": "-" + outside}, invalid),
+                          (name + suffix, {"n": None}, "NULL"), (name + suffix, None, "NULL")])
+        cases.extend([(name + "-null", {"n": outside}, "NULL"), (name + "-default-null", {"n": outside}, "NULL"),
+                      (name + "-error", {"n": outside}, "1690 (22003)"), (name + "-error", {}, "3966 (22035)"),
+                      (name + "-conversion-error", {"n": outside}, "1690 (22003)"),
+                      (name + "-missing-error", {}, "3966 (22035)")])
+    cases.extend([("dec5", {"n": 999.995}, "7.50"), ("dec5-bound", {"n": -999.995}, "7.50"),
+                  ("dec5", {"n": 12.345}, "12.35"), ("dec28", {"n": "123456789012345678901234.5678"}, "123456789012345678901234.5678")])
+
+    floating = {"single": ("-1.5", "-7.25"), "double": ("-1.5", "-7.25")}
+    for name, (missing, invalid) in floating.items():
+        cases.extend([
+            (name + "-bound", {}, missing), (name + "-bound", {"n": "invalid"}, invalid),
+            (name + "-bound", {"n": str(upper)}, invalid), (name + "-bound", {"n": None}, "NULL"),
+            (name + "-bound", None, "NULL"), (name + "-bound", {"n": "1e-999999999999999999"}, "0"),
+            (name + "-missing-error", {}, "3966 (22035)"), (name + "-missing-error", {"n": str(upper)}, invalid),
+            (name + "-conversion-error", {}, missing), (name + "-conversion-error", {"n": str(upper)}, "1690 (22003)"),
+            (name + "-conversion-error", {"n": "bad"}, "1690 (22003)")])
+    cases.extend([("double-bound", {"n": str(upper - 1)}, "1.7976931348623157e308"),
+                  ("double-bound", {"n": "5e-324"}, "5e-324"), ("double-bound", {"n": "-1e-999999999999999"}, "-0"),
+                  ("single-bound", {"n": "1e39"}, "-7.25"), ("single-conversion-error", {"n": "1e39"}, "1690 (22003)"),
+                  ("single-bound", {"n": "1.00000011920928955078125"}, "1.0000001192092896"),
+                  ("single-bound", {"n": "1.401298464324817e-45"}, "1.401298464324817e-45"),
+                  ("single-bound", {"n": "-1e-999999999999999"}, "-0")])
+
+    values_by_type = temporal | integers | decimals | floating
+
+    def parameters(label):
+        name, _, suffix = label.partition("-")
+        if name not in values_by_type or suffix not in {"bound", "missing-error", "conversion-error"}:
+            return "", "@doc"
+        missing, invalid = values_by_type[name][:2]
+        setup = f"SET @e='{missing}', @r='{invalid}'; "
+        values = {"bound": "@e,@r,@doc", "missing-error": "@r,@doc", "conversion-error": "@e,@doc"}
+        return setup, values[suffix]
+
     for label, document, expected in cases:
         select = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
         query = "CONVERT(0x" + select.encode().hex() + " USING utf8mb4)"
         encoded = document if isinstance(document, bytes) else json.dumps(document).encode()
         payload = "NULL" if document is None else "CONVERT(0x" + encoded.hex() + " USING utf8mb4)"
-        script = ("SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
+        setup, arguments = parameters(label)
+        script = (setup + "SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=" + query + ", @doc=" + payload + "; PREPARE j FROM @stmt; "
-                  "EXECUTE j USING @doc; DEALLOCATE PREPARE j;")
+                  "EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
         result = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
                                 text=True, input=script, capture_output=True, env=env)
         if expected in {"1690 (22003)", "3141 (22032)", "3966 (22035)", "3967 (22034)"}:
             assert result.returncode and expected in result.stderr, (label, result.stderr)
         else:
-            assert result.returncode == 0 and result.stdout.strip() == expected, (label, result.stdout, result.stderr)
+            assert result.returncode == 0 and result.stdout.strip() == expected, (label, document, expected, result.stdout, result.stderr)
     wire_types = [("ordinary", "bigint"), ("single", "double"), ("double", "double"), ("date", "date"), ("time", "time(6)"), ("stamp", "datetime(6)")]
     wire_types += [("defaults-" + target, "bigint unsigned" if target.startswith("u") else "bigint")
                    for target in ("int8", "uint8", "int16", "uint16", "int32", "uint32")]
+    wire_types += [("date-bound", "date"), ("time-bound", "time(6)"), ("stamp-bound", "datetime(6)")]
+    wire_types += [(name + "-bound", "bigint unsigned" if name.startswith("u") else "bigint") for name in integers]
+    wire_types += [(name + suffix, spec[-1]) for name, spec in decimals.items() for suffix in ("", "-bound")]
+    wire_types += [(name + "-bound", "double") for name in floating]
     for label, sql_type in wire_types:
+        setup, arguments = parameters(label)
         selected = (directory / ("mysql-json-value-" + label + ".sql")).read_text()
         create = "CREATE TEMPORARY TABLE korda_json_value_metadata AS " + selected + " AS extracted"
-        script = ("SET @cmd=CONVERT(0x" + create.encode().hex() +
-                  " USING utf8mb4), @doc='{}'; PREPARE j FROM @cmd; EXECUTE j USING @doc; "
+        script = (setup + "SET @cmd=CONVERT(0x" + create.encode().hex() +
+                  " USING utf8mb4), @doc='{}'; PREPARE j FROM @cmd; EXECUTE j USING " + arguments + "; "
                   "SHOW COLUMNS FROM korda_json_value_metadata;")
         metadata = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], check=True,
                                   text=True, input=script, capture_output=True, env=env).stdout.strip().split("\t")

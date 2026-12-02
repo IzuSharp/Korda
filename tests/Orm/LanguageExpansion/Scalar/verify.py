@@ -95,7 +95,7 @@ def main():
             "uuid-bytes": bytes.fromhex("00112233445566778899aabbccddeeff"),
             "uuid-roundtrip": "00112233-4455-6677-8899-aabbccddeeff", "uuid-null": None,
         }
-        clocks = {"server-instant": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000Z','now')", "server-clock-precision": "CURRENT_TIMESTAMP", "server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
+        clocks = {"server-instant": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000Z','now')", "server-clock-precision": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000','now')", "server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
                   "server-timestamp": "CURRENT_TIMESTAMP", "server-local-timestamp": "CURRENT_TIMESTAMP", "server-now": "CURRENT_TIMESTAMP"}
         expected.update(dict.fromkeys(clocks, True))
         encoded_cases = [case for case in json.loads(cases.read_text())

@@ -5,17 +5,19 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Model;
 
-internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Json, Jsonb, Xml, DeclaredType }
+internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Json, Jsonb, Xml, DeclaredType, FieldType, Temporal, QuantifiedArray }
 
 internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argument, SqlTypeDescriptor Descriptor, StructuralInputType TypeSource, int? ElementIndex = null)
 {
-    // An omitted optional marker has no slot. A present marker uses ordinary
-    // SqlTypes.Text, whose capture and replay field both carry non-null string.
-    internal ITypeSymbol Carrier => TypeSource == StructuralInputType.Text ? Argument.Parameter!.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated) :
-        ElementIndex is null ? Argument.Parameter!.Type : Argument.Parameter!.Type switch
+    internal ITypeSymbol? ConvertedCarrier { get; init; }
+
+    internal ITypeSymbol Carrier => ConvertedCarrier ?? TypeSource switch
     {
-        IArrayTypeSymbol array => array.ElementType,
-        INamedTypeSymbol { TypeArguments: [var item] } => item,
+        // A present optional marker uses a non-null SQL text capture.
+        StructuralInputType.Text => Argument.Parameter!.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated),
+        _ when ElementIndex is null => Argument.Parameter!.Type,
+        _ when Argument.Parameter!.Type is IArrayTypeSymbol array => array.ElementType,
+        _ when Argument.Parameter!.Type is INamedTypeSymbol { TypeArguments: [var item] } => item,
         _ => throw new InvalidOperationException("A finite array input requires one element type.")
     };
 }
@@ -23,6 +25,7 @@ internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argum
 internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocationOperation Call, MethodBinding Method,
     ImmutableArray<IArgumentOperation> Arguments, ImmutableArray<StructuralInputSlot> Slots, Query<object> Query, ImmutableArray<string> Recipes)
 {
+    internal int RelationCount { get; init; }
     internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;
     internal static bool IsRaw(ArgumentRole role) => role is ArgumentRole.RuntimeValue or ArgumentRole.RuntimeValueList;
 
@@ -34,8 +37,8 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
 
     internal IArgumentOperation? Declaration => Method.ResultRuleId switch
     {
-        "array.captured" => Arguments.Single(a => a.Parameter!.Ordinal == 0),
-        "document.captured-change" or "document.captured-constructor" => ValueDeclaration(Call, Method),
+        "array.captured" or "comparison.captured" or "comparison.captured-array" => Arguments.Single(a => a.Parameter!.Ordinal == 0),
+        "document.table-input" or "document.captured-change" or "document.captured-constructor" => ValueDeclaration(Call, Method),
         _ => null
     };
 }

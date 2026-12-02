@@ -21,12 +21,18 @@ internal sealed partial class StructuralSqlOperand
             return true;
         }
         if (input is IInvocationOperation { Arguments: [{ Value: IInvocationOperation source }] } call &&
-            matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "ddl.inspection", OperationId: { } operation } binding &&
+            matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "ddl.inspection" } binding &&
             binding.SemanticRecipeId == binding.ReplayRecipeId && binding.ReplayRecipeId == "Korda.Orm.DdlModel." + call.TargetMethod.Name)
         {
             var builder = StaticDdlCompiler.Builder(source, matcher, recipes, this, out var failure);
             if (builder is null) throw new Unproved(source, failure?.Code ?? "ORMPC004", "The inspected DDL builder must be structural.");
-            result = builder.Inspect(operation);
+            if (binding.OperationId is { } operation)
+                result = builder.Inspect(operation);
+            else
+            {
+                RecordReceiverOperation(binding, call, builder.ModelKind);
+                result = builder.InvokeModelMember(call.TargetMethod.Name, []);
+            }
             recipes.Add(binding.ReplayRecipeId);
             return true;
         }

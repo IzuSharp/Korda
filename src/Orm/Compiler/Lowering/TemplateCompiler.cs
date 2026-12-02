@@ -24,6 +24,13 @@ internal static class TemplateCompiler
         var fields = new ScalarFieldCompiler(captures, planner.Int32Descriptor, planner.TextDescriptor);
         IStatementPart part;
         if (expression.ConstantValue is ScopedTableRowQuery scoped) part = scoped.Query;
+        else if (expression.Declaration is { EnumName: not null } declared && expression.CaptureOrdinal is int ordinal)
+        {
+            var descriptor = declared.ValueType.Descriptor;
+            var parameter = SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1L), descriptor) with { ConversionId = declared.CodecId };
+            var column = SqlSemanticBuilder.ProjectColumn(parameter, descriptor, 0, ordinalAliases: false);
+            part = new CompiledStatement(SqlSemanticBuilder.SelectProjection([new(parameter, column.Alias, descriptor)]), ResultShape.Flat([column]));
+        }
         else if (dto is null)
             part = fields.Query(expression, e => fields.ProjectedField(e, e.Declaration?.ValueType ??
                 ScalarTerminal.ResultType(rowType, model.Compilation) ?? throw new InvalidOperationException("Unknown scalar projection carrier."), null));

@@ -12,7 +12,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
     internal IInvocationOperation? CapturedCall { get; init; }
     internal ImmutableArray<StructuralInputSlot> CapturedSlots { get; private set; }
 
-    internal static IField ParameterField<T>(SqlType<T> type, int ordinal) =>
+    internal static Field<T> ParameterField<T>(SqlType<T> type, int ordinal) =>
         new Field<T>(type, SqlSemanticBuilder.Parameter(new SlotId(ordinal + 1), type.Descriptor), ParameterValues.Empty);
 
     internal List<ILocalReferenceOperation> TableReads { get; } = [];
@@ -72,6 +72,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 return constant.Value;
             if (constant.Value is int flag && type.TypeKind == TypeKind.Enum && type.ContainingAssembly.Name == "Korda.Orm.Contracts")
             {
+                if (type.Name == nameof(ComparisonKind)) return (ComparisonKind)flag;
+                if (type.Name == nameof(Quantifier)) return (Quantifier)flag;
                 if (type.Name == nameof(WindowExclusion)) return (WindowExclusion)flag;
                 if (type.Name == nameof(WindowFrameUnit)) return (WindowFrameUnit)flag;
                 if (type.Name == nameof(WindowValueOrigin)) return (WindowValueOrigin)flag;
@@ -86,7 +88,9 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             {
                 return type.ToDisplayString() switch
                 {
+                    "Korda.Orm.SqlDatePart" when SameDatePart(type, input) => (SqlDatePart)number,
                     "Korda.Orm.XmlPassingMode" => (XmlPassingMode)number,
+                    "Korda.Orm.SqlComparator" => (SqlComparator)number,
                     "Korda.Orm.JsonNullOption" => (JsonNullOption)number,
                     "Korda.Orm.JsonPathOutcome" => (JsonPathOutcome)number,
                     "Korda.Orm.ConditionOperator" when Enum.IsDefined((ConditionOperator)number) => (ConditionOperator)number,
@@ -117,7 +121,15 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadTemporal(input, out var dateValue)) return dateValue;
+        if (TryReadEnumIndex(input, out var enumValue)) return enumValue;
+        if (TryReadSequence(input, out var sequenceValue)) return sequenceValue;
+        if (TryReadComposite(input, out var composite)) return composite;
+        if (TryReadDecfloat(input, out var decfloatValue)) return decfloatValue;
+        if (TryReadAggregate(input, out var aggregate)) return aggregate;
         if (TryReadXml(input, out var xml)) return xml;
+        if (TryReadComparison(input, out var comparison)) return comparison;
+        if (TryReadDocumentTable(input, out var rowSource)) return rowSource;
         if (TryReadDocument(input, out var document)) return document;
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
@@ -263,7 +275,9 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         {
             "string" => Materialize<string>(),
             "Korda.Orm.NamedWindow" => Materialize<NamedWindow>(),
+            "Korda.Orm.SqlCompositeAttribute" => Materialize<SqlCompositeAttribute>(),
             "Korda.Orm.SqlJsonEntry" => Materialize<SqlJsonEntry>(),
+            "Korda.Orm.SqlDocumentColumn" => values.Select(value => value is DeclaredColumn column ? column.Value : throw UnknownDocumentColumn(input)).ToArray(),
             "Korda.Orm.JoinColumnPair" => Materialize<JoinColumnPair>(),
             "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),

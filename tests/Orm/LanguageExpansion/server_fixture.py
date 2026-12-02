@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-from Documents import maria_json, mysql_document_paths, mysql_json_value, ordered_json_arrays
+from Documents import maria_json, mysql_document_paths, mysql_json_value, mysql_temporal_precision, ordered_json_arrays
 from native_fixture import published
 from Scalar import server_checks
 
@@ -181,6 +181,7 @@ def main():
             else:
                 maria_json.verify(client, run, directory, env)
                 print(f"MariaDB {version} verified guarded JSON aggregation and its cardinality errors.", flush=True)
+            mysql_temporal_precision.verify(client, args.family, directory, env)
             mysql_document_paths.verify(client, args.family, directory, env)
 
 

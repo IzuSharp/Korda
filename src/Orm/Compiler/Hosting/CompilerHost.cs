@@ -106,7 +106,8 @@ internal static class CompilerHost
                 if (plan?.FixedCte is { } prefix)
                     sourceOperations = new[] { prefix.Definition, prefix.Reference }.SelectMany(s => schema.Compilation.GetSemanticModel(s.SyntaxTree).GetOperation(s)!.DescendantsAndSelf()).Concat(sourceOperations);
                 if (site.QueryLocal is { } local) sourceOperations = local.Initializer.DescendantsAndSelf().Concat(sourceOperations);
-                var receiverOperations = candidate.Plan?.StructuralQuery?.ReceiverOperations ?? candidate.Plan?.StructuralInputQuery?.ReceiverOperations;
+                var receiverOperations = candidate.Plan?.StructuralQuery?.ReceiverOperations ?? candidate.Plan?.StructuralInputQuery?.ReceiverOperations ??
+                    candidate.Plan?.Ddl?.ReceiverOperations;
                 evidence.Add(new(site.SiteId, span, classification,
                     [.. sourceOperations.Select(operation => operation switch
                         {

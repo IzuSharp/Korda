@@ -12,8 +12,15 @@ internal sealed partial class ScalarExpressionEmitter
 {
     private Group EmitTableRecord(ScalarExpressionPlan node, RetainedRecordSource source, InvocationExpressionSyntax syntax, string function, string type)
     {
-        if (node.Invocation.Parent is not IPropertyReferenceOperation { Property.GetMethod: { } rowGetter, Parent: IPropertyReferenceOperation
-                { Property.GetMethod: { } valuesGetter, Syntax: MemberAccessExpressionSyntax values } } ||
+        var selection = node.Invocation.Parent;
+        var rowGetter = selection switch
+        {
+            IPropertyReferenceOperation property => property.Property.GetMethod,
+            IInvocationOperation key when source.KeyPositions.IsDefault == false => key.TargetMethod,
+            _ => null
+        };
+        if (rowGetter is null || selection?.Parent is not IPropertyReferenceOperation { Property.GetMethod: { } valuesGetter,
+                Syntax: MemberAccessExpressionSyntax values } ||
             node.TableRecordRow is not { } tableRow || tableRow.DocumentationId != rowGetter.OriginalDefinition.GetDocumentationCommentId() ||
             node.RecordRowProperty is not { OperationId: "model.n01.record.read-valuesrow" } selected ||
             selected.DocumentationId != valuesGetter.OriginalDefinition.GetDocumentationCommentId() ||

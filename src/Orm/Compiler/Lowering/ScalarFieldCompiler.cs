@@ -253,8 +253,17 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private TResult VisitField<TResult>(ScalarExpressionPlan operand, ScalarValueType type, IFieldReader<TResult> reader)
     {
-        TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField) => reader.Read(
-            operand.ConstantValue is WindowValueCall ? (Field<T>)ValueWindow(operand) : makeField(operand));
+        TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField)
+        {
+            if (operand.Declaration is { DomainName: { } name } domain)
+            {
+                var descriptor = domain.ValueType.Descriptor;
+                var declared = Sql.PostgresType<T>(PostgresTypeFamily.Domain, name, domain.CodecId,
+                    static value => value, descriptor.Nullability, descriptor.Facets);
+                return reader.Read(Declared(operand, declared));
+            }
+            return reader.Read(operand.ConstantValue is WindowValueCall ? (Field<T>)ValueWindow(operand) : makeField(operand));
+        }
         return type.Member switch
         {
             nameof(Sql.JsonType) => Project<JsonText>(e => Leaf(e, Sql.JsonType)),
@@ -280,6 +289,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             nameof(SqlTypes.NullableUInt16) => Project<ushort?>(e => Leaf(e, SqlTypes.NullableUInt16)),
             nameof(SqlTypes.UInt32) => Project<uint>(e => Leaf(e, SqlTypes.UInt32)),
             nameof(SqlTypes.NullableUInt32) => Project<uint?>(e => Leaf(e, SqlTypes.NullableUInt32)),
+            nameof(SqlTypes.UInt64) => Project<ulong>(e => Leaf(e, SqlTypes.UInt64)),
+            nameof(SqlTypes.NullableUInt64) => Project<ulong?>(e => Leaf(e, SqlTypes.NullableUInt64)),
             nameof(SqlTypes.NullableInt32) => Project<int?>(e => Leaf(e, SqlTypes.NullableInt32)),
             nameof(SqlTypes.Int32) => Project(Int32),
             nameof(SqlTypes.NullableInt64) => Project<long?>(e => Leaf(e, SqlTypes.NullableInt64)),
