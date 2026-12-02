@@ -47,7 +47,7 @@ internal sealed partial class StructuralSqlOperand
             binding.DocumentationId == "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)" &&
             name.Value.ConstantValue is { HasValue: true, Value: string alias })
         {
-            value = StructuralFieldDispatch.Visit(Read(field.Value, field.Parameter!.Type), new DocumentAlias(alias), input);
+            value = StructuralFieldDispatch.Visit(Read(field.Value, field.Parameter!.Type), new FieldAlias(alias), input);
             recipes.Add(binding.ReplayRecipeId!);
             return true;
         }
@@ -80,7 +80,7 @@ internal sealed partial class StructuralSqlOperand
         return true;
     }
 
-    private sealed record DocumentAlias(string Name) : IStructuralFieldOperation
+    private sealed record FieldAlias(string Name) : IStructuralFieldOperation
     {
         public object Run<T>(Field<T> field) => field.As(Name);
     }
