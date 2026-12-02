@@ -52,6 +52,10 @@ internal static class ResultUsageDiscovery
             .Where(demand => demand is not null).Select(demand => demand!).ToImmutableArray();
     }
 
+    private static bool IsNullableRecordCarrier(ITypeSymbol type) =>
+        type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T,
+            TypeArguments: [INamedTypeSymbol { IsRecord: true, TypeKind: TypeKind.Struct }] };
+
     internal static ImmutableArray<ITypeSymbol> ResultTypes(IInvocationOperation invocation)
     {
         var called = invocation.TargetMethod;
@@ -63,7 +67,8 @@ internal static class ResultUsageDiscovery
         if (owner.ContainingAssembly.Name != "Korda.Orm.Execution" || owner.ContainingType is not null ||
             owner.ContainingNamespace.ToDisplayString() != "Korda.Orm.Execution") return [];
         if (owner.MetadataName == "CompiledQuery`2")
-            return QueryMethods.Contains(method) || method == "AsCommand" ? [owner.TypeArguments[1]] : [];
+            return (QueryMethods.Contains(method) || method == "AsCommand") && !IsNullableRecordCarrier(owner.TypeArguments[1])
+                ? [owner.TypeArguments[1]] : [];
         if (owner.Name == "RawExecutionExtensions" &&
             method is "QueryMultiple" or "QueryMultipleAsync" && called.Arity is 2 or 3)
             return called.TypeArguments;
@@ -73,6 +78,10 @@ internal static class ResultUsageDiscovery
             receiver.ContainingAssembly.Name == "Korda.Orm.Contracts" && receiver.ContainingType is null &&
             receiver.ContainingNamespace.ToDisplayString() == "Korda.Orm" &&
             receiver.MetadataName is "Query`1" or "BoundCommand`1" or "ReturningMutation`1";
+        // Sql.Project<T> independently demands a DTO mapping. A typed query returning
+        // Nullable<T> can instead be a single declared SQL field with a provider codec.
+        if (owner.Name == "QueryExecutionExtensions" && isQueryExtension && IsNullableRecordCarrier(called.TypeArguments[0]))
+            return [];
         bool mapped = owner.MetadataName switch
         {
             "RawExecutionExtensions" => RawMethods.Contains(method),
