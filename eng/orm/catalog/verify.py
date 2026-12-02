@@ -322,6 +322,19 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     any((name, name) not in cells for cells in profile_cells.values() for name in reference_steps)):
                 raise ValueError("ORMPC026 invalid fixed foreign-key reference source aliases")
             continue
+        if row["DeclaringType"] == "Korda.Orm.MergeModelAction" and row["MethodName"] in {
+                "GetWhere", "WithWhere", "GetDelete", "WithDelete", "GetUpdateSet", "WithUpdateSet"}:
+            name = row["MethodName"]
+            action = "with" if name.startswith("With") else "get"
+            member = {"Where": "where", "Delete": "delete", "UpdateSet": "update-set"}[name.removeprefix("With").removeprefix("Get")]
+            kinds = ["matched", "not-matched", "not-matched-by-source"] if member == "where" else ["matched", "not-matched-by-source"]
+            routes = [(k, f"merge.model-merge-{k}-{action}-{member}") for k in kinds]
+            expected = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row.get("ReceiverOperations") != expected or row["ReceiverRole"] != "Descriptor" or
+                    row["ResultRuleId"] != "merge.action-model" or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    {op for _, op in routes} != operations.get(key) or any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError("ORMPC026 invalid MERGE action match-category routes " + row["DocumentationId"])
+            continue
         if row["DocumentationId"] in {"M:Korda.Orm.SqlConstraintMetadata." + name for name in ("get_Constraint", "Enforced", "GetTable")}:
             member = {"get_Constraint": "constraint", "Enforced": "enforced", "GetTable": "gettable"}[row["MethodName"]]
             ids = {kind: f"metadata.{kind}.{member}" for kind in ("check", "key")}

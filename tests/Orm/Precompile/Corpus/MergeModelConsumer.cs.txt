@@ -1,0 +1,57 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class MergeModelConsumer
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        foreach (string table in new[] { "merge_model_target", "merge_model_alt", "merge_model_input", "merge_model_empty" })
+        {
+            command.CommandText = $"CREATE TEMPORARY TABLE IF NOT EXISTS {table} (id INTEGER PRIMARY KEY)";
+            command.ExecuteNonQuery();
+        }
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, DatabaseFamily family, string source,
+        string kind, string result, string refusal, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        if (kind == "Scalar")
+        {
+            int expected = int.Parse(result, System.Globalization.CultureInfo.InvariantCulture);
+            if (ordinary(session) != expected || compiled(session) != expected) throw new InvalidDataException(source + " inspected a different MERGE action.");
+            return;
+        }
+        using var command = db.CreateCommand();
+        void Execute(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        foreach (var apply in new[] { ordinary, compiled })
+        {
+            foreach (string table in new[] { "merge_model_target", "merge_model_alt", "merge_model_input", "merge_model_empty" })
+                Execute("DELETE FROM " + table);
+            Execute("INSERT INTO merge_model_target VALUES (31)");
+            Execute("INSERT INTO merge_model_alt VALUES (41)");
+            Execute("INSERT INTO merge_model_input VALUES (51)");
+            bool allowed = family == DatabaseFamily.PostgreSql;
+            if (allowed)
+            {
+                if (apply(session) != (result == "None" ? 0 : 1)) throw new InvalidDataException(source + " changed the affected-row count.");
+            }
+            else
+            {
+                try { apply(session); throw new InvalidDataException(source + " executed an unsupported MERGE."); }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == refusal) { }
+            }
+            foreach (var (name, deleted, value) in new[] { ("merge_model_target", "Target", 31), ("merge_model_alt", "Alternate", 41) })
+            {
+                command.CommandText = "SELECT id FROM " + name;
+                using var rows = command.ExecuteReader();
+                if (allowed && result == deleted)
+                {
+                    if (rows.Read()) throw new InvalidDataException(source + " retained the deleted row.");
+                }
+                else if (!rows.Read() || rows.GetInt32(0) != value || rows.Read()) throw new InvalidDataException(source + " changed the wrong table or predicate.");
+            }
+        }
+    }
+}

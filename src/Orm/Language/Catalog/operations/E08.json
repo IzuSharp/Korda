@@ -2414,7 +2414,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2457,7 +2459,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2500,7 +2504,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2543,7 +2549,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2586,7 +2594,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2629,7 +2639,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2680,7 +2692,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2731,7 +2745,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2782,7 +2798,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2833,7 +2851,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2884,7 +2904,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2935,7 +2957,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     }
   ],
@@ -5057,8 +5081,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.ApproxPercentileCont.$percentile.46ef6b3ebea7dadfb3d2745a",
@@ -5084,8 +5108,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.ApproxPercentileDisc.$percentile.46ef6b3ebea7dadfb3d2745a",
@@ -5111,8 +5135,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.ApproxPercentileDisc.$percentile.d291f4a6b1fec02e9abccef7",
@@ -5145,8 +5169,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.Corr.$x.3e7302630bfd3c1d9c76db9e",
@@ -5172,8 +5196,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.Corr.$x.df7c2bffad7ef49bfbda7a82",
@@ -5206,8 +5230,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.Corr.$y.6a08fc46ba393234bc525e0d",
@@ -5233,8 +5257,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.Corr.$y.d047bd83a475e5961d40ed80",
@@ -5267,8 +5291,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.CovarPop.$x.3e7302630bfd3c1d9c76db9e",
@@ -5294,8 +5318,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.CovarPop.$x.cd9dd62318e33ade6bf908d0",
@@ -5328,8 +5352,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.CovarPop.$y.6a08fc46ba393234bc525e0d",
@@ -5355,8 +5379,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.CovarPop.$y.d9e85128dfd83355ef3ac96d",
@@ -5389,8 +5413,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.CovarSamp.$x.3e7302630bfd3c1d9c76db9e",
@@ -5416,8 +5440,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.CovarSamp.$x.4c6847ddc490fbc7a7411812",
@@ -5450,8 +5474,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.CovarSamp.$y.6a08fc46ba393234bc525e0d",
@@ -5477,8 +5501,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.CovarSamp.$y.c2ad27be1fa86a79ba9481ea",
@@ -5511,8 +5535,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.MaxBy.$by.5203b5b1b563a21fc98f3809",
@@ -5545,8 +5569,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.MaxBy.$by.ea623908fa06b5d9adf4746e",
@@ -5572,8 +5596,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.MaxBy.$value.55b8be2285f05f941597c291",
@@ -5599,8 +5623,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.MaxBy.$value.c57eb8f55ed789da25b4eb57",
@@ -5633,8 +5657,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.Median.$field.5e903793047eccb83f9989ee",
@@ -5660,8 +5684,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.Median.$field.9bcf93266ef57f6ae34c8fc6",
@@ -5694,8 +5718,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.MinBy.$by.e768dc41f9d1cb5cc6443fda",
@@ -5728,8 +5752,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.MinBy.$by.ea623908fa06b5d9adf4746e",
@@ -5755,8 +5779,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.MinBy.$value.16bdb8ba851e7b1649374ffc",
@@ -5789,8 +5813,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.MinBy.$value.55b8be2285f05f941597c291",
@@ -5816,8 +5840,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.Mode.$field.37df79a8dbc763158e66abab",
@@ -5843,8 +5867,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.Mode.$field.567ad9f72bd4a3606090048c",
@@ -5877,8 +5901,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.PercentileCont.$percentile.46ef6b3ebea7dadfb3d2745a",
@@ -5904,8 +5928,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.PercentileCont.$percentile.a771b873b4dbcb68d0f1caaf",
@@ -5938,8 +5962,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.PercentileDisc.$percentile.46ef6b3ebea7dadfb3d2745a",
@@ -5965,8 +5989,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.PercentileDisc.$percentile.772224fcb0bf59ffc352749d",
@@ -5999,8 +6023,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrAvgX.$x.3e7302630bfd3c1d9c76db9e",
@@ -6026,8 +6050,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrAvgX.$x.e3b4e8bf7789c99cb8481b6f",
@@ -6060,8 +6084,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrAvgX.$y.243c77145703ee85c0ac9c54",
@@ -6094,8 +6118,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrAvgX.$y.6a08fc46ba393234bc525e0d",
@@ -6121,8 +6145,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrAvgY.$x.3e7302630bfd3c1d9c76db9e",
@@ -6148,8 +6172,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrAvgY.$x.4b8c309d6e41e65f830d78fb",
@@ -6182,8 +6206,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrAvgY.$y.415528a928310d730f73f1ff",
@@ -6216,8 +6240,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrAvgY.$y.6a08fc46ba393234bc525e0d",
@@ -6243,8 +6267,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrCount.$x.3e7302630bfd3c1d9c76db9e",
@@ -6270,8 +6294,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrCount.$x.66441ca3e4ad7602163436a3",
@@ -6304,8 +6328,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrCount.$y.6a08fc46ba393234bc525e0d",
@@ -6331,8 +6355,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrCount.$y.cf81f70a60c3c303608db826",
@@ -6365,8 +6389,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrIntercept.$x.3e7302630bfd3c1d9c76db9e",
@@ -6392,8 +6416,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrIntercept.$x.61c14a9170d0a8e9fbaa29eb",
@@ -6426,8 +6450,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrIntercept.$y.5c7d96ba7d02a32f6e88d0b1",
@@ -6460,8 +6484,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrIntercept.$y.6a08fc46ba393234bc525e0d",
@@ -6487,8 +6511,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrR2.$x.3e7302630bfd3c1d9c76db9e",
@@ -6514,8 +6538,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrR2.$x.9deee4ab5d0a99f01d8a56c9",
@@ -6548,8 +6572,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrR2.$y.3fab2601e749cf9341842719",
@@ -6582,8 +6606,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrR2.$y.6a08fc46ba393234bc525e0d",
@@ -6609,8 +6633,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSlope.$x.3e7302630bfd3c1d9c76db9e",
@@ -6636,8 +6660,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSlope.$x.7e2c252c264b6555c525d38f",
@@ -6670,8 +6694,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSlope.$y.004bd5789ae7ca724e6f2e5b",
@@ -6704,8 +6728,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSlope.$y.6a08fc46ba393234bc525e0d",
@@ -6731,8 +6755,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSxx.$x.3e7302630bfd3c1d9c76db9e",
@@ -6758,8 +6782,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSxx.$x.921fe91de21f4cf9b9152f1d",
@@ -6792,8 +6816,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSxx.$y.68545ea572fcab1fe1a7446d",
@@ -6826,8 +6850,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSxx.$y.6a08fc46ba393234bc525e0d",
@@ -6853,8 +6877,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSxy.$x.3e7302630bfd3c1d9c76db9e",
@@ -6880,8 +6904,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSxy.$x.bac1291df9a2ceb77dc69c9d",
@@ -6914,8 +6938,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSxy.$y.6a08fc46ba393234bc525e0d",
@@ -6941,8 +6965,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSxy.$y.b3e8d67b8c50bdad3c0c164c",
@@ -6975,8 +6999,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSyy.$x.394794f777b58798c5bec85b",
@@ -7009,8 +7033,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSyy.$x.3e7302630bfd3c1d9c76db9e",
@@ -7036,8 +7060,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSyy.$y.6a08fc46ba393234bc525e0d",
@@ -7063,8 +7087,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.RegrSyy.$y.ae0a4a4230874d96d10e8cdd",
@@ -7097,8 +7121,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.StddevPop.$field.5e903793047eccb83f9989ee",
@@ -7124,8 +7148,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.StddevPop.$field.5fc64b4d055c47130d05c6e1",
@@ -7158,8 +7182,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.StddevSamp.$field.2e09ed6d24b31647591bf47c",
@@ -7192,8 +7216,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.StddevSamp.$field.5e903793047eccb83f9989ee",
@@ -7219,8 +7243,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.VarPop.$field.5e903793047eccb83f9989ee",
@@ -7246,8 +7270,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.VarPop.$field.f855e82f57e800f0ea39d226",
@@ -7280,8 +7304,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.VarSamp.$field.5e903793047eccb83f9989ee",
@@ -7307,8 +7331,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.VarSamp.$field.c2cd1fe9202725012ef0a7ff",
@@ -7341,8 +7365,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     }
   ],
   "SourceEntries": [

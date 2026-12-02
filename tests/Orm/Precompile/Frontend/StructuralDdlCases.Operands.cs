@@ -77,7 +77,7 @@ internal static partial class StructuralDdlCases
         Case(() => Sql.AlterTable("target").AddIfNotExists("id", SqlTypes.Int32).ToCommand()),
         Case(() => Sql.AlterTable("target").AddColumn(Sql.Name("newcol"), SqlTypes.Int32).After(Sql.Name("id")).ToCommand()),
         Case(() => Sql.AlterTable("target").AddColumn(Sql.Name("newcol"), SqlTypes.Int32).After("id").ToCommand()),
-        Case(() => Sql.AlterTable("target").Alter(Sql.Constraint(Sql.Name("id"), Sql.Check(Sql.True()))).SetNotNull().ToCommand()),
+        Case(() => Sql.AlterTable("target").Alter(Sql.Constraint(Sql.Name("id"), Sql.Check(Sql.True()))).Enforced().ToCommand()),
         Case(() => Sql.AlterTable("target").Alter(Sql.Name("id")).SetNotNull().ToCommand()),
         Case(() => Sql.AlterTable("target").Alter("id").SetNotNull().ToCommand()),
         Case(() => Sql.AlterTable("target").AlterColumn(Sql.Name("id")).SetNotNull().ToCommand()),

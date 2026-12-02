@@ -1,0 +1,304 @@
+using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using Korda.Orm;
+
+internal sealed class TableDdlState(DbConnection connection, DatabaseFamily family, Func<DbException,int> errorNumber)
+{
+    private const string Table = "ddl_source_table";
+    private const string Second = "ddl_source_second";
+    private bool MySqlFamily => family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+    private string Temporary => family == DatabaseFamily.Sqlite ? "TEMP" : "TEMPORARY";
+
+    private bool transaction;
+    internal void Finish()
+    {
+        if (transaction) { Execute("ROLLBACK"); transaction=false; }
+    }
+    internal void Prepare(string scenario)
+    {
+        Finish();
+        if (scenario == "Metadata") return;
+        foreach (var table in new[] { Table, Second })
+        {
+            if (MySqlFamily) Execute($"DROP TEMPORARY TABLE IF EXISTS {table}");
+            else if (family == DatabaseFamily.PostgreSql) Execute($"DROP TABLE IF EXISTS pg_temp.{table}");
+            else if (family == DatabaseFamily.Sqlite) Execute($"DROP TABLE IF EXISTS temp.{table}");
+            Execute($"DROP TABLE IF EXISTS {table}");
+        }
+        if (scenario.StartsWith("CreateOnCommit",StringComparison.Ordinal) && family==DatabaseFamily.PostgreSql)
+        {
+            Execute("BEGIN"); transaction=true;return;
+        }
+        if(scenario=="ScopeInspection"){Execute($"CREATE TABLE {Table}(id INTEGER)");Execute($"INSERT INTO {Table} VALUES (71)");return;}
+        if (scenario.StartsWith("Create", StringComparison.Ordinal) || scenario is "PgStorage" or "DropAbsent") return;
+        if (scenario == "DropTemporary" || scenario.StartsWith("Refused", StringComparison.Ordinal))
+        {
+            Execute($"CREATE TABLE {Table}(permanent_marker INTEGER)");
+            Execute($"INSERT INTO {Table} VALUES (937)");
+            Execute($"CREATE {Temporary} TABLE {Table}(id INTEGER)");
+            Execute($"INSERT INTO {Table} VALUES (23)");
+        }
+        else if (scenario.StartsWith("Truncate",StringComparison.Ordinal))
+        {
+            foreach (string table in new[] {Table,Second})
+            {
+                if(table==Table && family==DatabaseFamily.PostgreSql && scenario is "TruncateContinueIdentity" or "TruncateRestartIdentity")
+                {
+                    Execute($"CREATE TABLE {table}(id INTEGER GENERATED ALWAYS AS IDENTITY)");
+                    Execute($"INSERT INTO {table} DEFAULT VALUES");
+                    Execute($"INSERT INTO {table} DEFAULT VALUES");
+                }
+                else
+                {
+                    Execute($"CREATE TABLE {table}(id INTEGER)");
+                    Execute($"INSERT INTO {table} VALUES (23),(37)");
+                }
+            }
+        }
+        else if (scenario is "RenameColumn" or "RenameTable" or "DropColumns" or "DropColumn")
+        {
+            Execute($"CREATE TABLE {Table}(id INTEGER, extra INTEGER, other INTEGER)");
+            Execute($"INSERT INTO {Table} VALUES (11,23,37)");
+        }
+        else if(scenario is "Enforced" or "NotEnforced" or "RenameConstraint" or "DropConstraint")
+        {
+            if (family==DatabaseFamily.PostgreSql && scenario is "Enforced" or "NotEnforced")
+            {
+                Execute($"CREATE TABLE {Second}(id INTEGER PRIMARY KEY)");
+                Execute($"INSERT INTO {Second} VALUES (11)");
+                Execute($"CREATE TABLE {Table}(id INTEGER, ddl_chk INTEGER, CONSTRAINT ddl_chk FOREIGN KEY(id) REFERENCES {Second}(id))");
+            }
+            else Execute($"CREATE TABLE {Table}(id INTEGER, ddl_chk INTEGER, CONSTRAINT ddl_chk CHECK (id > 0))");
+            Execute($"INSERT INTO {Table} VALUES (11,23)");
+        }
+        else if(scenario=="DropPrimaryKey")Execute($"CREATE TABLE {Table}(id INTEGER NOT NULL, CONSTRAINT ddl_pk PRIMARY KEY(id))");
+        else if(scenario=="DropUnique")Execute($"CREATE TABLE {Table}(id INTEGER, CONSTRAINT ddl_uq UNIQUE(id))");
+        else if(scenario=="DropForeignKey"){
+            Execute($"CREATE TABLE {Second}(id INTEGER PRIMARY KEY)");
+            Execute($"CREATE TABLE {Table}(id INTEGER, CONSTRAINT ddl_fk FOREIGN KEY(id) REFERENCES {Second}(id))");
+        }
+        else if(scenario=="RenameIndex"){
+            Execute($"CREATE TABLE {Table}(id INTEGER)");
+            Execute($"CREATE INDEX ddl_source_ix ON {Table}(id)");
+        }
+        else if(scenario is "DropColumnCascade" or "DropColumnRestrict"){
+            Execute($"CREATE TABLE {Table}(id INTEGER, extra INTEGER, other INTEGER)");Execute($"INSERT INTO {Table} VALUES (11,23,37)");
+        }
+        else if(scenario is "SetDefault" or "DropDefault" or "SetType" or "ChangeColumn" or "SetNotNull" or "DropNotNull"){
+            string modifier=scenario=="DropNotNull"?" NOT NULL":scenario=="DropDefault"?" DEFAULT 37":"";
+            Execute($"CREATE TABLE {Table}(id INTEGER, extra INTEGER{modifier})");
+            Execute($"INSERT INTO {Table} VALUES (11,23)");
+        }
+        else if(scenario is "SetGenerated" or "DropGenerated"){
+            Execute($"CREATE TABLE {Table}(id INTEGER, extra INTEGER GENERATED ALWAYS AS (id+7) STORED)");
+            Execute($"INSERT INTO {Table}(id) VALUES (11)");
+        }
+        else if(scenario is "DropIdentity" or "SetGeneratedAlwaysAsIdentity" or "SetGeneratedByDefaultAsIdentity"){
+            string definition=scenario=="DropIdentity" && family==DatabaseFamily.PostgreSql?
+                "GENERATED BY DEFAULT AS IDENTITY":"NOT NULL";
+            Execute($"CREATE TABLE {Table}(id INTEGER, extra INTEGER {definition})");
+        }
+        else Execute($"CREATE TABLE {Table}(id INTEGER)");
+    }
+
+    internal string Snapshot()
+    {
+        string Describe(string table)
+        {
+            try
+            {
+                if (family==DatabaseFamily.PostgreSql && Scalar($"SELECT to_regclass('{table}')::text") is DBNull)
+                    return "<absent>";
+                using var command=connection.CreateCommand();
+                command.CommandText=$"SELECT * FROM {table} ORDER BY 1";
+                using var reader=command.ExecuteReader();
+                var components=Enumerable.Range(0,reader.FieldCount).Select(reader.GetName).ToList();
+                while(reader.Read())
+                    for (int i=0;i<reader.FieldCount;++i)
+                        components.Add(Convert.ToString(reader.GetValue(i),CultureInfo.InvariantCulture) ?? "NULL");
+                return string.Join(",",components);
+            }
+            catch (DbException error) when (IsMissingTable(error)) { return "<absent>"; }
+        }
+        return Describe(Table)+"|"+Describe(Second);
+    }
+
+    private bool IsMissingTable(DbException error) => error switch
+    {
+        _ when family==DatabaseFamily.PostgreSql => error.SqlState=="42P01",
+        Microsoft.Data.Sqlite.SqliteException sqlite => sqlite.SqliteErrorCode==1 &&
+            sqlite.Message.Contains("no such table",StringComparison.OrdinalIgnoreCase),
+        _ when MySqlFamily => errorNumber(error)==1146,
+        _ => false
+    };
+
+    internal void Check(string scenario)
+    {
+        switch (scenario)
+        {
+            case "Metadata": return;
+            case "ScopeInspection": Equal(71,Int($"SELECT id FROM {Table}"));return;
+            case "CreateOnCommitPreserve":case "CreateOnCommitDelete":case "CreateOnCommitDrop":
+                Execute($"INSERT INTO {Table}(id) VALUES (71)");
+                if(!transaction)throw new InvalidDataException("An ON COMMIT scenario needs an explicit transaction.");
+                Execute("COMMIT");transaction=false;
+                string expectedRows=scenario switch { "CreateOnCommitDrop"=>"<absent>|<absent>", "CreateOnCommitDelete"=>"id|<absent>", _=>"id,71|<absent>"};
+                if(Snapshot()!=expectedRows)throw new InvalidDataException("ON COMMIT did not produce its declared table and row state.");
+                return;
+            case "Create":
+            case "CreateGlobal":
+            case "CreateLocal":
+            case "CreateTemporary":
+            case "CreateConstraint":
+            case "CreateComment":
+            case "CreateIndex":
+            case "CreateUnique":
+                if (scenario is "CreateGlobal" or "CreateLocal" or "CreateTemporary")
+                {
+                    if (family == DatabaseFamily.PostgreSql) Equal(1,Int($"SELECT count(*) FROM pg_class WHERE oid='{Table}'::regclass AND relpersistence='t'"));
+                    else if (family == DatabaseFamily.Sqlite) Equal(1,Int($"SELECT count(*) FROM temp.sqlite_schema WHERE type='table' AND name='{Table}'"));
+                    else
+                    {
+                        using var cmd=connection.CreateCommand();cmd.CommandText=$"SHOW CREATE TABLE {Table}";
+                        using var reader=cmd.ExecuteReader();
+                        if (!reader.Read() || !reader.GetString(1).StartsWith("CREATE TEMPORARY TABLE",StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidDataException("Expected a temporary table.");
+                    }
+                }
+                Execute($"INSERT INTO {Table}(id) VALUES (11)"); Equal(11,Int($"SELECT id FROM {Table}"));
+                if (scenario=="CreateConstraint"){
+                    string check=family==DatabaseFamily.Sqlite?$"SELECT count(*) FROM sqlite_schema WHERE type='table' AND name='{Table}' AND instr(sql,'ddl_chk')>0":
+                        $"SELECT count(*) FROM information_schema.table_constraints WHERE table_schema={(MySqlFamily?"database()":"current_schema()")} AND table_name='{Table}' AND constraint_name='ddl_chk'";
+                    Equal(1,Int(check));
+                }
+                if (scenario=="CreateUnique")
+                {
+                    try {Execute($"INSERT INTO {Table}(id) VALUES (11)");}
+                    catch(DbException error) when (error switch
+                    {
+                        _ when family==DatabaseFamily.PostgreSql => error.SqlState=="23505",
+                        Microsoft.Data.Sqlite.SqliteException sqlite => sqlite.SqliteErrorCode==19,
+                        _ when MySqlFamily => errorNumber(error)==1062,
+                        _ => false
+                    }){return;}
+                    throw new InvalidDataException("Duplicate key was accepted.");
+                }
+                if (scenario=="CreateIndex") Equal(1,Int(family switch {
+                    DatabaseFamily.PostgreSql => $"SELECT count(*) FROM pg_indexes WHERE schemaname=current_schema() AND tablename='{Table}' AND indexname='ddl_source_ix'",
+                    DatabaseFamily.Sqlite => $"SELECT count(*) FROM sqlite_schema WHERE type='index' AND tbl_name='{Table}' AND name='ddl_source_ix'",
+                    _ => $"SELECT count(*) FROM information_schema.statistics WHERE table_schema=database() AND table_name='{Table}' AND index_name='ddl_source_ix'"
+                }));
+                if (scenario=="CreateComment")
+                {
+                    string commentSql=family==DatabaseFamily.PostgreSql ? $"SELECT obj_description('{Table}'::regclass,'pg_class')" : $"SELECT table_comment FROM information_schema.tables WHERE table_schema=database() AND table_name='{Table}'";
+                    if (!Equals("source comment",Scalar(commentSql))) throw new InvalidDataException("Table comment changed.");
+                }
+                return;
+            case "DropAbsent":if(Snapshot()!="<absent>|<absent>")throw new InvalidDataException("An absent DROP target changed.");return;
+            case "PgStorage":
+                Equal(1,Int($"SELECT count(*) FROM pg_class WHERE oid='{Table}'::regclass AND 'fillfactor=75'=ANY(reloptions)"));
+                return;
+            case "CreatePopulated": Equal(7,Int($"SELECT id FROM {Table}"));return;
+            case "CreateEmpty": Equal(0,Int($"SELECT COUNT(*) FROM {Table}"));Execute($"INSERT INTO {Table}(id) VALUES (3)");return;
+            case "Add": case "AddFirst": case "AddAfter": case "AddIfAbsent": case "AddTwo":
+                Execute($"INSERT INTO {Table}(id,extra) VALUES (11,23)"); Equal(23,Int($"SELECT extra FROM {Table}"));
+                if(scenario=="AddTwo"){Execute($"UPDATE {Table} SET other=37");Equal(37,Int($"SELECT other FROM {Table}"));}
+                if(scenario is "AddFirst" or "AddAfter")
+                {
+                    string first=scenario=="AddFirst"?"extra":"id";
+                    if(!Snapshot().StartsWith(first+",",StringComparison.Ordinal))throw new InvalidDataException("Unexpected column order.");
+                }
+                return;
+            case "SetType":case "ChangeColumn":
+                string column=scenario=="ChangeColumn"?"revised":"extra";
+                Equal(23,Int($"SELECT {column} FROM {Table} WHERE id=11"));
+                Execute($"INSERT INTO {Table}(id,{column}) VALUES (17,5000000000)");
+                if(Convert.ToInt64(Scalar($"SELECT {column} FROM {Table} WHERE id=17"))!=5000000000L)throw new InvalidDataException("Expected a 64-bit physical column.");
+                return;
+            case "SetDefault":case "DropDefault":
+                try { Execute($"INSERT INTO {Table}(id) VALUES (17)"); }
+                catch(DbException e) when (scenario=="DropDefault" && MySqlFamily && errorNumber(e)==1364)
+                {
+                    Equal(1,Int($"SELECT count(*) FROM information_schema.columns WHERE table_schema=database() AND table_name='{Table}' AND column_name='extra' AND column_default IS NULL"));
+                    return;
+                }
+                object? value=Scalar($"SELECT extra FROM {Table} WHERE id=17");
+                if(scenario=="SetDefault") Equal(41,Convert.ToInt32(value));else if(value is not DBNull)throw new InvalidDataException("Expected no default.");
+                return;
+            case "DropNotNull":Execute($"INSERT INTO {Table}(id,extra) VALUES (17,NULL)");return;
+            case "SetNotNull":Deny($"INSERT INTO {Table}(id,extra) VALUES (17,NULL)","null");return;
+            case "DropGenerated":Execute($"UPDATE {Table} SET extra=47");Equal(47,Int($"SELECT extra FROM {Table}"));return;
+            case "SetGenerated":Execute($"INSERT INTO {Table}(id) VALUES (17)");Equal(41,Int($"SELECT extra FROM {Table} WHERE id=17"));return;
+            case "SetGeneratedAlwaysAsIdentity":case "SetGeneratedByDefaultAsIdentity":case "DropIdentity":
+                string identity=Convert.ToString(Scalar($"SELECT identity_generation FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='{Table}' AND column_name='extra'"))??"";
+                string wanted=scenario=="DropIdentity"?"":scenario=="SetGeneratedAlwaysAsIdentity"?"ALWAYS":"BY DEFAULT";
+                if(identity!=wanted)throw new InvalidDataException($"Expected identity policy {wanted}, got {identity}.");
+                return;
+            case "DropConstraint":case "NotEnforced":
+                Execute($"INSERT INTO {Table}(id,ddl_chk) VALUES (-3,47)");Equal(47,Int($"SELECT ddl_chk FROM {Table} WHERE id=-3"));return;
+            case "Enforced":Deny($"INSERT INTO {Table}(id,ddl_chk) VALUES (-3,47)",family==DatabaseFamily.PostgreSql?"foreign-key":"check");Equal(23,Int($"SELECT ddl_chk FROM {Table}"));return;
+            case "DropPrimaryKey":case "DropUnique": Execute($"INSERT INTO {Table} VALUES (7),(7)");Equal(2,Int($"SELECT count(*) FROM {Table}"));return;
+            case "DropForeignKey":Execute($"INSERT INTO {Table} VALUES (71)");Equal(71,Int($"SELECT id FROM {Table}"));return;
+            case "RenameConstraint":
+                Equal(1,Int($"SELECT COUNT(*) FROM information_schema.table_constraints WHERE table_schema=current_schema() AND table_name='{Table}' AND constraint_name='revised_ck'"));
+                Deny($"INSERT INTO {Table}(id,ddl_chk) VALUES (-3,47)","check");return;
+            case "RenameIndex":
+                string sql=family==DatabaseFamily.PostgreSql?$"SELECT count(*) FROM pg_indexes WHERE schemaname=current_schema() AND tablename='{Table}' AND indexname='revised_ix'":$"SELECT count(*) FROM information_schema.statistics WHERE table_schema=database() AND table_name='{Table}' AND index_name='revised_ix'";
+                Equal(1,Int(sql));return;
+            case "AlterComment":
+                string description=family==DatabaseFamily.PostgreSql?$"SELECT obj_description('{Table}'::regclass,'pg_class')":$"SELECT table_comment FROM information_schema.tables WHERE table_schema=database() AND table_name='{Table}'";
+                if(!Equals("source comment",Scalar(description)))throw new InvalidDataException("ALTER TABLE lost its comment.");
+                return;
+            case "AddConstraint":
+                if(family==DatabaseFamily.PostgreSql || MySqlFamily)Equal(1,Int($"SELECT count(*) FROM information_schema.table_constraints WHERE table_schema={(MySqlFamily?"database()":"current_schema()")} AND table_name='{Table}' AND constraint_name='ddl_chk'"));
+                return;
+            case "RenameTable":
+            case "RenameColumn":
+            case "DropColumn":
+            case "DropColumns":case "DropColumnCascade":case "DropColumnRestrict":
+            case "DropTemporary":
+            case "Drop":
+            case "DropRestrict":
+            case "DropCascade":
+            case "Truncate": case "TruncateTwo": case "TruncateCascade": case "TruncateRestrict":
+            case "TruncateContinueIdentity": case "TruncateRestartIdentity":
+                string expected=scenario switch {
+                    "AddConstraint" => "id|<absent>",
+                    "RenameTable" => "<absent>|id,extra,other,11,23,37",
+                    "RenameColumn" => "id,revised,other,11,23,37|<absent>",
+                    "DropColumn" or "DropColumnCascade" or "DropColumnRestrict" => "id,other,11,37|<absent>",
+                    "DropColumns" => "id,11|<absent>",
+                    "DropTemporary" => "permanent_marker,937|<absent>",
+                    "Drop" or "DropCascade" or "DropRestrict" => "<absent>|<absent>",
+                    "TruncateTwo" => "id|id",
+                    _ => "id|id,23,37"
+                };
+                var actual=Snapshot(); if(actual!=expected)throw new InvalidDataException($"{scenario} expected {expected}, got {actual}.");
+                if(scenario is "TruncateContinueIdentity" or "TruncateRestartIdentity"){
+                    Execute($"INSERT INTO {Table} DEFAULT VALUES");
+                    Equal(scenario=="TruncateContinueIdentity"?3:1,Int($"SELECT id FROM {Table}"));
+                }
+                return;
+            default:throw new InvalidDataException("Unexpected successful operation "+scenario);
+        }
+    }
+    private void Deny(string sql,string reason)
+    {
+        try{Execute(sql);}
+        catch(DbException error) when(error switch {
+            _ when family==DatabaseFamily.PostgreSql => error.SqlState==(reason=="null"?"23502":reason=="foreign-key"?"23503":"23514"),
+            Microsoft.Data.Sqlite.SqliteException lite=>lite.SqliteErrorCode==19,
+            _ when MySqlFamily=>reason=="null"?errorNumber(error)==1048:errorNumber(error) is 3819 or 4025,
+            _=>false
+        }){return;}
+        throw new InvalidDataException("Expected a "+reason+" constraint violation.");
+    }
+    private void Execute(string sql) { using var cmd=connection.CreateCommand();cmd.CommandText=sql;cmd.ExecuteNonQuery(); }
+    private object? Scalar(string sql) {using var cmd=connection.CreateCommand();cmd.CommandText=sql;return cmd.ExecuteScalar();}
+    private int Int(string sql)=>Convert.ToInt32(Scalar(sql),CultureInfo.InvariantCulture);
+    private static void Equal(int expected,int actual) {if (expected!=actual)throw new InvalidDataException($"Expected {expected}, got {actual}.");}
+}

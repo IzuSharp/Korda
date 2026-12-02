@@ -33,28 +33,20 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(binding.ReplayRecipeId);
             return true;
         }
-        if (binding is { OperationId: "aggregate.sum", ResultRuleId: "aggregate.sum.result",
-                ReplayRecipeId: "Korda.Orm.Sql.Sum", SemanticRecipeId: "Korda.Orm.Sql.Sum" } &&
-            call.Arguments is [var summand] && Read(summand.Value, summand.Parameter!.Type) is IField term)
+        if (AggregateFieldRecipes.Function(binding) is { } aggregate &&
+            call.Arguments.Length > 0 && method.Parameters.All(parameter =>
+                parameter.Type is INamedTypeSymbol { Name: nameof(Field<int>), Arity: 1 }))
         {
-            var inputId = term.TypeDescriptor.Id.Value;
-            result = inputId is "float32" or "float64"
-                ? (IField)Sql.NumericAggregate(term, SqlTypes.NullableFloat64, FunctionId.Sum, inputId)
-                : Sql.NumericAggregate(term, SqlTypes.NullableDecimal, FunctionId.Sum, inputId);
-            recipes.Add(binding.ReplayRecipeId);
-            IncludesStructuralQuery = true;
-            return true;
-        }
-        if (binding.ResultRuleId == binding.OperationId + ".result" && method.Arity == 2 && call.Arguments.Length == 2 &&
-            AggregateFieldRecipes.Function(binding) is { } statistic &&
-            statistic is AggregateId.Corr or AggregateId.CovarPop or AggregateId.CovarSamp or AggregateId.RegrAvgX or
-                AggregateId.RegrAvgY or AggregateId.RegrCount or AggregateId.RegrIntercept or AggregateId.RegrR2 or
-                AggregateId.RegrSlope or AggregateId.RegrSXX or AggregateId.RegrSXY or AggregateId.RegrSYY)
-        {
-            if (Arguments() is not [IField y, IField x]) throw StructuralSetAggregate.Unknown(call);
-            result = statistic == AggregateId.RegrCount
-                ? Sql.NumericSetAggregate(statistic, SqlTypes.Int64, false, y, x)
-                : Sql.NumericSetAggregate(statistic, SqlTypes.NullableFloat64, false, y, x);
+            var fields = Arguments().Select(argument => argument as IField ?? throw StructuralSetAggregate.Unknown(call)).ToArray();
+            var output = method.ReturnType as INamedTypeSymbol;
+            var carrier = output?.TypeArguments is [var value] ? ScalarValueType.Find(value)?.Descriptor.Id.Value : null;
+            result = carrier switch
+            {
+                "int64" => AggregateFieldRecipes.Build(method, binding.OperationId, aggregate, SqlTypes.Int64, fields),
+                "float64" => AggregateFieldRecipes.Build(method, binding.OperationId, aggregate, SqlTypes.NullableFloat64, fields),
+                "decimal" => AggregateFieldRecipes.Build(method, binding.OperationId, aggregate, SqlTypes.NullableDecimal, fields),
+                _ => throw StructuralSetAggregate.Unknown(call)
+            };
             recipes.Add(binding.ReplayRecipeId!);
             IncludesStructuralQuery = true;
             return true;

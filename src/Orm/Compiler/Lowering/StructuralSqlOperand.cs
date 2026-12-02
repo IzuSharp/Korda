@@ -242,6 +242,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                     ImmutableArray<NamedWindow> windows => Array.AsReadOnly(windows.ToArray()),
                     ImmutableArray<IStatementPart> parts => Array.AsReadOnly(parts.ToArray()),
                     ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
+                    ImmutableArray<Table> tables => Array.AsReadOnly(tables.ToArray()),
                     ImmutableArray<SqlConstraint> constraints => Array.AsReadOnly(constraints.ToArray()),
                     ImmutableArray<SqlIndexKey> keys => Array.AsReadOnly(keys.ToArray()),
                     ImmutableArray<SqlPrivilege> privileges => Array.AsReadOnly(privileges.ToArray()),

@@ -12,7 +12,8 @@ internal sealed partial class StructuralSqlOperand
         if (input is IPropertyReferenceOperation { Instance: IInvocationOperation getter } property &&
             property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
             property.Property.ContainingAssembly.Name == "System.Collections.Immutable" &&
-            matcher.Match(getter.TargetMethod).Binding?.ReplayRecipeId == "Korda.Orm.ScalarModelOperations.GetConcatWsValues" &&
+            matcher.Match(getter.TargetMethod).Binding?.ReplayRecipeId is
+                "Korda.Orm.ScalarModelOperations.GetConcatWsValues" or "Korda.Orm.AggregateModel.GetAggregateFields" &&
             Read(getter, getter.Type!) is ImmutableArray<SqlFieldOperand> members)
         {
             result = (property.Property.Name, property.Arguments) switch

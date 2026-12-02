@@ -13,6 +13,18 @@ internal static partial class NameInspectionLiteral
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
         var receiver = Declaration(call.Instance ?? args[0], matcher, bindings);
         var method = call.TargetMethod.Name;
+        if (!binding.ReceiverOperations.IsEmpty && receiver is MergeModelAction model)
+        {
+            string kind = model.Clause.Match switch
+            {
+                MergeMatchKind.Matched => "matched",
+                MergeMatchKind.NotMatchedByTarget => "not-matched",
+                MergeMatchKind.NotMatchedBySource => "not-matched-by-source",
+                _ => throw new UnprovenOperand()
+            };
+            var selected = binding.ReceiverOperations.SingleOrDefault(route => route.ReceiverKind == kind) ?? throw new UnprovenOperand();
+            binding = binding with { OperationId = selected.OperationId, AvailabilityId = selected.AvailabilityId };
+        }
         object? result = receiver switch
         {
             MergeBuilder merge => method switch
