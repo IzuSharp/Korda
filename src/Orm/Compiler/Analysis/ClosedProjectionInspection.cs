@@ -102,6 +102,8 @@ internal static partial class NameInspectionLiteral
             input = reference.Operand;
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } method)
             throw new UnprovenOperand();
+        if (method.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two")
+            return ClosedField(call, matcher, bindings) as Field<int> ?? throw new UnprovenOperand();
         if (method.OperationId == "atom.a02.literal" && call.Arguments is
             [{ Parameter.Type.SpecialType: SpecialType.System_Int32, Value.ConstantValue: { HasValue: true, Value: int number } }])
         {

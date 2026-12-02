@@ -438646,14 +438646,26 @@
       "ParameterTypes": [],
       "RefKinds": [],
       "ReturnType": "System.Boolean",
-      "OperationId": "merge.model-merge-matched-get-delete",
-      "ReceiverRole": "None",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
       "ParameterRoles": [],
       "SemanticRecipeId": "Korda.Orm.MergeModelAction.GetDelete",
       "ResultRuleId": "merge.action-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.MergeModelAction.GetDelete",
-      "AvailabilityId": "merge.model-merge-matched-get-delete"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "matched",
+          "OperationId": "merge.model-merge-matched-get-delete",
+          "AvailabilityId": "merge.model-merge-matched-get-delete"
+        },
+        {
+          "ReceiverKind": "not-matched-by-source",
+          "OperationId": "merge.model-merge-not-matched-by-source-get-delete",
+          "AvailabilityId": "merge.model-merge-not-matched-by-source-get-delete"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -438664,14 +438676,26 @@
       "ParameterTypes": [],
       "RefKinds": [],
       "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationAssignment>",
-      "OperationId": "merge.model-merge-matched-get-update-set",
-      "ReceiverRole": "None",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
       "ParameterRoles": [],
       "SemanticRecipeId": "Korda.Orm.MergeModelAction.GetUpdateSet",
       "ResultRuleId": "merge.action-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.MergeModelAction.GetUpdateSet",
-      "AvailabilityId": "merge.model-merge-matched-get-update-set"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "matched",
+          "OperationId": "merge.model-merge-matched-get-update-set",
+          "AvailabilityId": "merge.model-merge-matched-get-update-set"
+        },
+        {
+          "ReceiverKind": "not-matched-by-source",
+          "OperationId": "merge.model-merge-not-matched-by-source-get-update-set",
+          "AvailabilityId": "merge.model-merge-not-matched-by-source-get-update-set"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -438700,14 +438724,31 @@
       "ParameterTypes": [],
       "RefKinds": [],
       "ReturnType": "Korda.Orm.Condition",
-      "OperationId": "merge.model-merge-matched-get-where",
-      "ReceiverRole": "None",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
       "ParameterRoles": [],
       "SemanticRecipeId": "Korda.Orm.MergeModelAction.GetWhere",
       "ResultRuleId": "merge.action-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.MergeModelAction.GetWhere",
-      "AvailabilityId": "merge.model-merge-matched-get-where"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "matched",
+          "OperationId": "merge.model-merge-matched-get-where",
+          "AvailabilityId": "merge.model-merge-matched-get-where"
+        },
+        {
+          "ReceiverKind": "not-matched",
+          "OperationId": "merge.model-merge-not-matched-get-where",
+          "AvailabilityId": "merge.model-merge-not-matched-get-where"
+        },
+        {
+          "ReceiverKind": "not-matched-by-source",
+          "OperationId": "merge.model-merge-not-matched-by-source-get-where",
+          "AvailabilityId": "merge.model-merge-not-matched-by-source-get-where"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -438752,8 +438793,8 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.MergeModelAction",
-      "OperationId": "merge.model-merge-matched-with-delete",
-      "ReceiverRole": "None",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
       "ParameterRoles": [
         {
           "ParameterOrdinal": 0,
@@ -438767,7 +438808,19 @@
       "ResultRuleId": "merge.action-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.MergeModelAction.WithDelete",
-      "AvailabilityId": "merge.model-merge-matched-with-delete"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "matched",
+          "OperationId": "merge.model-merge-matched-with-delete",
+          "AvailabilityId": "merge.model-merge-matched-with-delete"
+        },
+        {
+          "ReceiverKind": "not-matched-by-source",
+          "OperationId": "merge.model-merge-not-matched-by-source-with-delete",
+          "AvailabilityId": "merge.model-merge-not-matched-by-source-with-delete"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -438782,8 +438835,8 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.MergeModelAction",
-      "OperationId": "merge.model-merge-matched-with-update-set",
-      "ReceiverRole": "None",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
       "ParameterRoles": [
         {
           "ParameterOrdinal": 0,
@@ -438797,7 +438850,19 @@
       "ResultRuleId": "merge.action-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.MergeModelAction.WithUpdateSet",
-      "AvailabilityId": "merge.model-merge-matched-with-update-set"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "matched",
+          "OperationId": "merge.model-merge-matched-with-update-set",
+          "AvailabilityId": "merge.model-merge-matched-with-update-set"
+        },
+        {
+          "ReceiverKind": "not-matched-by-source",
+          "OperationId": "merge.model-merge-not-matched-by-source-with-update-set",
+          "AvailabilityId": "merge.model-merge-not-matched-by-source-with-update-set"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -438842,8 +438907,8 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.MergeModelAction",
-      "OperationId": "merge.model-merge-matched-with-where",
-      "ReceiverRole": "None",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
       "ParameterRoles": [
         {
           "ParameterOrdinal": 0,
@@ -438857,7 +438922,24 @@
       "ResultRuleId": "merge.action-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.MergeModelAction.WithWhere",
-      "AvailabilityId": "merge.model-merge-matched-with-where"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "matched",
+          "OperationId": "merge.model-merge-matched-with-where",
+          "AvailabilityId": "merge.model-merge-matched-with-where"
+        },
+        {
+          "ReceiverKind": "not-matched",
+          "OperationId": "merge.model-merge-not-matched-with-where",
+          "AvailabilityId": "merge.model-merge-not-matched-with-where"
+        },
+        {
+          "ReceiverKind": "not-matched-by-source",
+          "OperationId": "merge.model-merge-not-matched-by-source-with-where",
+          "AvailabilityId": "merge.model-merge-not-matched-by-source-with-where"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

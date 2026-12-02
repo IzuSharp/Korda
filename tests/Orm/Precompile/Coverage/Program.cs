@@ -57,6 +57,11 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
     new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
+if (args is [_, _, "merge-models", var mergeModels])
+{
+    DegreeSourceCases.Verify(mergeModels, "merge-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "merge-assignments", var mergeAssignments])
 {
     DegreeSourceCases.Verify(mergeAssignments, "merge-assignments.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -150,6 +155,7 @@ DegreeSourceCases.Verify(args[3], "insert-degrees.json", compilation.RemoveAllSy
 DegreeSourceCases.Verify(args[3], "merge-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "merge-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "merge-assignments.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "merge-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "cte-prefix-queries.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "relational-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "field-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
