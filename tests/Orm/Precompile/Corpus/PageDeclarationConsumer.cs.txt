@@ -1,0 +1,32 @@
+using Korda.Orm.Execution;
+
+internal sealed class PageDeclarationConsumer(OrmSession session)
+{
+    private static readonly int[] Rows = [1, 2, 2, 3, 4];
+
+    internal void Check(string name, string scenario, Func<OrmSession, int, List<int>> compiled,
+        Func<OrmSession, int, List<int>> ordinary)
+    {
+        foreach (int count in new[] { 1, 3 })
+        {
+            IEnumerable<int> expected = scenario switch
+            {
+                "Limit" => Rows.Take(count),
+                "LimitAfterOffset" => Rows.Skip(1).Take(count),
+                "LimitAfterSeek" => Rows.Where(n => n > 1).Take(count),
+                "Offset" => Rows.Skip(count),
+                "OffsetAfterLimit" => Rows.Skip(count).Take(2),
+                "Percent" => [1, 2],
+                "PercentAfterOffset" => [2, 2],
+                "Ties" => [1, 2, 2],
+                "TiesAfterOffset" => [2, 2],
+                _ => throw new ArgumentOutOfRangeException(nameof(scenario))
+            };
+            var original = ordinary(session, count);
+            var actual = compiled(session, count);
+            if (!expected.SequenceEqual(original) || !expected.SequenceEqual(actual))
+                throw new InvalidOperationException($"{name} {scenario}({count}): expected [{string.Join(",", expected)}], " +
+                    $"ordinary [{string.Join(",", original)}], compiled [{string.Join(",", actual)}].");
+        }
+    }
+}

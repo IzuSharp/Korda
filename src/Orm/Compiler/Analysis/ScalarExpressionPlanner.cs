@@ -232,7 +232,10 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && ScalarFieldCompiler.VariableAggregate(call.TargetMethod))
             return Composite(call, binding, null, 1, false, parentGroup);
         if (id == "metadata.a01.field.as" && call.TargetMethod.Parameters is [_, { Type.SpecialType: SpecialType.System_String }] &&
-            call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is IInvocationOperation rowField && RowMappingProof.RuntimeDegree(rowField.TargetMethod))
+            call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is IInvocationOperation aliased &&
+            (RowMappingProof.RuntimeDegree(aliased.TargetMethod) || call.Parent?.Parent is IInvocationOperation projection &&
+                matcher.Match(projection.TargetMethod).Binding?.OperationId is "select.projection" or "select.distinct-projection" &&
+                call.TargetMethod.TypeArguments is [var projectedCarrier] && ScalarValueType.Find(projectedCarrier) is not null))
             return Composite(call, binding, null, 2, false, parentGroup);
         if (id == "row.static-mapping" && RowMappingProof.Matches(call.TargetMethod) ||
             id == "metadata.a01.row.field" && (RowMappingProof.Positional(call.TargetMethod) || RowMappingProof.RuntimeDegree(call.TargetMethod)))
