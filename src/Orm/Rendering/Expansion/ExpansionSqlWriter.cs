@@ -37,11 +37,11 @@ internal static class ExpansionSqlWriter
             case SetNode { ViewAccess: ViewAccess.ReadOnly } view:
                 writer.Visit(view with { ViewAccess = ViewAccess.Default }, parentPrecedence);
                 return true;
-            case SelectNode candidate when writer.Profile.Family == DatabaseFamily.Sqlite && SerializedJsonWriter.NeedsGroup(candidate):
+            case SelectNode candidate when SerializedJsonWriter.NeedsGroup(candidate, writer.Profile.Family):
                 writer.Visit(RankedSelections.SerializedDocuments(candidate, writer.Profile), parentPrecedence);
                 return true;
-            case CastNode { SerializeJsonAsUtf8: true } serialized:
-                SerializedJsonWriter.Write(serialized.Value, writer);
+            case CastNode { SerializeJsonResult: true } serialized:
+                SerializedJsonWriter.Write(serialized, writer);
                 return true;
             case CastNode { ValuesParameterType: true } cell:
                 ValuesSqlWriter.Write(cell, writer, parentPrecedence, capabilities);

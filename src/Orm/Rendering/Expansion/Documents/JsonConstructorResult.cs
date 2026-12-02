@@ -10,16 +10,24 @@ internal static class JsonConstructorResult
 
     internal static bool Supports(SqlTypeDescriptor type) => type == Sql.JsonType.Descriptor ||
         type == Sql.NullableJsonType.Descriptor || type == SqlTypes.Text.Descriptor || type == SqlTypes.NullableText.Descriptor ||
-        Binary(type);
+        Binary(type) || CharacterLimit(type) is not null;
 
     internal static bool Binary(SqlTypeDescriptor type) =>
         type == SqlTypes.Binary.Descriptor || type == SqlTypes.NullableBinary.Descriptor;
 
+    internal static int? CharacterLimit(SqlTypeDescriptor type)
+    {
+        if (type.Facets.Length is not int length || length <= 0) return null;
+        var unbounded = type with { Facets = type.Facets with { Length = null } };
+        return unbounded == SqlTypes.Text.Descriptor || unbounded == SqlTypes.NullableText.Descriptor ? length : null;
+    }
+
     internal static string PostgresType(SqlTypeDescriptor type) =>
-        Binary(type) ? "bytea" : JsonFunctionWriter.ReturningType(type);
+        Binary(type) ? "bytea" : CharacterLimit(type) is int length
+            ? FormattableString.Invariant($"varchar({length})") : JsonFunctionWriter.ReturningType(type);
 
     internal static SqlNode Convert(SqlNode document, SqlTypeDescriptor target) =>
-        Binary(target) ? new CastNode(document, target, null) { SerializeJsonAsUtf8 = true } :
+        Binary(target) || CharacterLimit(target) is not null ? new CastNode(document, target, null) { SerializeJsonResult = true } :
         target.Id == SqlTypes.Text.Descriptor.Id ? new CastNode(document, target, null) : document;
 
     internal static SqlNode Lower(JsonConstructionNode node)

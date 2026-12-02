@@ -91,11 +91,20 @@ internal static class RankedSelections
     internal static SelectNode SerializedDocuments(SelectNode source, SqlProfile profile)
     {
         RequireMovable(source, profile);
-        if (source.Qualify is not null || source.Having is { } having && SerializedJsonWriter.ContainsGroup(having))
-            throw ExpansionSelect.Unsupported(profile, "json.serialize.aggregate-predicate");
+        if (source.Qualify is not null)
+            throw ExpansionSelect.Unsupported(profile, "json.serialize.qualify-requires-prior-lowering");
         var layers = new Layers(source, profile);
         var outer = layers.Final(layers.InnerId);
-        var inner = layers.Inner();
+        var having = source.Having;
+        if (having is not null && SerializedJsonWriter.ContainsGroup(having, profile.Family))
+        {
+            if (source.Projection.Any(item => QueryExpressions.ContainsWindow(item.Expression)) ||
+                source.OrderBy.Any(sort => QueryExpressions.ContainsWindow(sort.Expression)))
+                throw ExpansionSelect.Unsupported(profile, "json.serialize.having-before-window");
+            outer = outer with { Where = layers.Translate(having, layers.InnerId) };
+            having = null;
+        }
+        var inner = layers.Inner() with { Having = having };
         return outer with { From = new DerivedTableNode(inner, layers.InnerId, layers.Names.Take("__korda_json_results")) };
     }
 

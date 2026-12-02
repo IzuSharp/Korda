@@ -314,7 +314,7 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
                 return;
             case CastNode n:
                 Fields(n.Value, n.ResultType, n.ConversionId, n.ValuesParameterType);
-                if (n.SerializeJsonAsUtf8) Fields(nameof(n.SerializeJsonAsUtf8));
+                if (n.SerializeJsonResult) Fields(nameof(n.SerializeJsonResult));
                 return;
             case ChangeColumnDefinition n:
                 Fields(nameof(ChangeColumnDefinition), n.OldName, n.Column, n.Existence, n.IfColumnExists);
