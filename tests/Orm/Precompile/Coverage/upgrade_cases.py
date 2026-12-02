@@ -193,6 +193,16 @@ def verify():
             assert apply_source["Id"] in str(error) and "join.cross-apply/table-function" in str(error)
         else:
             raise AssertionError("Accepted a general APPLY table despite its incomplete table-function profile.")
+        hint = next(row for row in bindings["Bindings"] if row["OperationId"] == "join.model-hint")
+        hint_source = next(row for row in source_catalog.read(root / "operations/Q02.json")[0]["Signatures"]
+                           if row["OperationId"] == "join.model-hint")
+        hint_profiles = {profile: {("join.model-hint", "default"): "Native"} for profile in source_catalog.RULE_SETS}
+        try:
+            verify_admitted_signatures([hint_source], {binding_key(hint): hint}, hint_profiles)
+        except ValueError as error:
+            assert hint_source["Id"] in str(error) and "join.model-hint/requested-algorithm" in str(error)
+        else:
+            raise AssertionError("Admitted the hint setter without a route for an explicit algorithm.")
         cell_key = (field["OperationId"], field["AvailabilityId"])
         profile_states = {profile: {cell_key: "Native"} for profile in source_catalog.RULE_SETS}
         profile_states["sqlite-3.45"][cell_key] = "Unimplemented"

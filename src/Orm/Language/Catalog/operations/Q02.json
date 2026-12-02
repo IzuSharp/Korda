@@ -369,7 +369,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -1131,7 +1134,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3515,7 +3521,10 @@
       "ValuePolicy": "Freeze structured declarations; compose and retain the captured parameter slots of surviving expressions.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3677,7 +3686,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3713,7 +3725,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3749,7 +3764,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3793,7 +3811,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3837,7 +3858,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3889,7 +3913,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3933,7 +3960,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -3977,7 +4007,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4376,7 +4409,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4420,7 +4456,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4472,7 +4511,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4516,7 +4558,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4568,7 +4613,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4612,7 +4660,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4656,7 +4707,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4708,7 +4762,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4760,7 +4817,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4804,7 +4864,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4856,7 +4919,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4900,7 +4966,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4952,7 +5021,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -4996,7 +5068,10 @@
       "ValuePolicy": "Keep captures of the surviving operands in the immutable model.",
       "Upstream": "org.jooq.JoinType / org.jooq.impl.JoinTable / org.jooq.impl.DivideBy / org.jooq.impl.HintedTable at 3c58109e7ab69772de75e640852935ee7e284177",
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Joins/verify.py"
+        "tests/Orm/LanguageExpansion/Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/join_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/qualified_joins.py#prepare"
       ]
     },
     {
@@ -11744,7 +11819,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Referenced key and ordered column metadata participate in relationship joins."
     },
     {
@@ -11763,7 +11838,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Referenced key and ordered column metadata participate in relationship joins."
     },
     {
@@ -11782,7 +11857,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Referenced key and ordered column metadata participate in relationship joins."
     },
     {
@@ -11809,7 +11884,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Join grammar, qualification and correlation capabilities."
     },
     {
@@ -11836,7 +11911,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Join grammar, qualification and correlation capabilities."
     },
     {
@@ -11863,7 +11938,7 @@
           "ReturnType": "Korda.Orm.SqlKeyword"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Join grammar, qualification and correlation capabilities."
     },
     {
@@ -11897,7 +11972,7 @@
           "ReturnType": "Korda.Orm.SqlKeyword"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Join grammar, qualification and correlation capabilities."
     },
     {
@@ -11924,7 +11999,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Join grammar, qualification and correlation capabilities."
     },
     {
@@ -11958,7 +12033,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectDistinctOnStep.distinctOn.9877f41c07e46d26c9d777d2",
@@ -11991,7 +12066,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectDistinctOnStep.on.d1a88808659a94a2c717c29d",
@@ -12024,7 +12099,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl.on delegates to org.jooq.SelectDistinctOnStep.distinctOn.9877f41c07e46d26c9d777d2 after preserving argument order with Arrays.asList."
     },
     {
       "Id": "org.jooq.SelectDistinctOnStep.on.db12da95e583be81bb11c546",
@@ -12057,7 +12133,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectImpl.on delegates to org.jooq.SelectDistinctOnStep.distinctOn.9877f41c07e46d26c9d777d2 with the same fields collection."
     },
     {
       "Id": "org.jooq.SelectJoinStep.crossApply.3d900a6492a62cd75c09c5b2",
@@ -13992,7 +14069,7 @@
           "ReturnType": "Korda.Orm.JoinOnStep`1<Korda.Orm.Query`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.join.d22f6a9ed01a7f91175d0452",
@@ -14062,7 +14139,7 @@
           "ReturnType": "Korda.Orm.JoinOnStep`1<Korda.Orm.Query`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectJoinStep.join.f55502877e7df3b21013c313",
@@ -20056,7 +20133,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.fullJoin.106295fe78c340d3fda0a762",
@@ -20754,7 +20831,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.innerJoin.4421ad9beec0ba936d030680",
@@ -21432,7 +21509,7 @@
           "ReturnType": "Korda.Orm.JoinOnStep`1<Korda.Orm.JoinedTable>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.join.e02b982b3070870c51b99fd3",
@@ -21502,7 +21579,7 @@
           "ReturnType": "Korda.Orm.JoinOnStep`1<Korda.Orm.JoinedTable>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.join.e629c277811225ce9dccfc52",
@@ -24840,7 +24917,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableOnConditionStep.and.36ee89db2360aa5c5ae32e51",
@@ -26171,7 +26248,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26198,7 +26275,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26225,7 +26302,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26259,7 +26336,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26286,7 +26363,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.JoinHint>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26320,7 +26397,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26347,7 +26424,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26381,7 +26458,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26415,7 +26492,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26442,7 +26519,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26476,7 +26553,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26503,7 +26580,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26537,7 +26614,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26564,7 +26641,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26598,7 +26675,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26625,7 +26702,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26652,7 +26729,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26686,7 +26763,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26720,7 +26797,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26747,7 +26824,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26781,7 +26858,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26808,7 +26885,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26835,7 +26912,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26869,7 +26946,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26896,7 +26973,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -26930,7 +27007,7 @@
           "ReturnType": "Korda.Orm.JoinedTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

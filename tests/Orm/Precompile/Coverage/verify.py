@@ -54,6 +54,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/cte_queries.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/select_degrees.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/insert_degrees.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/join_model_sources.py", row_fields / "join-models"], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/merge_degrees.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/update_row_degrees.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/returning_sources.py", row_fields], check=True)

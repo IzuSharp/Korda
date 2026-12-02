@@ -5,6 +5,8 @@ namespace Korda.Orm.Compiler.Catalog;
 
 internal static class DirectSourceAliases
 {
+    private const string DistinctOnFields = "M:Korda.Orm.QueryOperations.DistinctOn``1(Korda.Orm.Query{``0},Korda.Orm.IField[])";
+
     internal static (string Operation, string Alias, string Rule)? Find(SignatureIdentity method)
     {
         if (method.DeclaringType == "Korda.Orm.ExtendedRowOperations" && method.MethodName is "Eq" or "Ne" or "Lt" or "Le" or "Gt" or "Ge")
@@ -13,7 +15,9 @@ internal static class DirectSourceAliases
             if (method.DocumentationId == prefix + "QuantifiedQuery{``0})" || method.DocumentationId == prefix + "QuantifiedArray{``0})")
                 return ($"atom.a05.{method.MethodName.ToLowerInvariant()}.quantified", "comparison.quantified", "comparison.closed");
         }
-        return FindMetadata(method.DocumentationId);
+        return method.DocumentationId == DistinctOnFields
+            ? ("query.distinct-on", "join.distinct-on-keys", "query.closed-filter")
+            : FindMetadata(method.DocumentationId);
     }
 
     private static (string Operation, string Alias, string Rule)? FindMetadata(string id) => id switch
@@ -46,7 +50,7 @@ internal static class DirectSourceAliases
     {
         if (!aliased || method.Assembly != typeof(Sql).Assembly.FullName ||
             row.GetProperty("OperationId").GetString() != expected.Operation ||
-            row.GetProperty("AvailabilityId").GetString() != expected.Operation ||
+            row.GetProperty("AvailabilityId").GetString() != (method.DocumentationId == DistinctOnFields ? "default" : expected.Operation) ||
             row.GetProperty("ResultRuleId").GetString() != expected.Rule ||
             row.GetProperty("SourceAliases").EnumerateArray().Select(CatalogValidator.Text).ToArray() is not [var alias] ||
             alias != expected.Alias)
