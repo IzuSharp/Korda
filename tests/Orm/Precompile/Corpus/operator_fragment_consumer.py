@@ -48,7 +48,7 @@ internal static class OperatorFragmentSourceChecks
             (string? selected, string scenario) = method switch
             {
 CASES
-                _ => (null,"Operator")
+                _ => ((string?)null,"Operator")
             };
             bool mismatch=selected != null && (family.ToString()!=selected || changedProfile);
             foreach (var (mode,call) in new[]{("ordinary",original),("compiled",compiled)})
