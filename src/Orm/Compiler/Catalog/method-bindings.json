@@ -562343,6 +562343,93 @@
       "EvaluationRecipeId": "bind.after-inputs",
       "ReplayRecipeId": "Korda.Orm.SqlRenderer.RenderAndBind",
       "AvailabilityId": "execution.render-and-bind"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.QueryExecutionExtensions.ToListAsync``1(Korda.Orm.ReturningMutation{``0},Korda.Orm.Execution.OrmSession,System.Threading.CancellationToken)",
+      "DeclaringType": "Korda.Orm.Execution.QueryExecutionExtensions",
+      "MethodName": "ToListAsync",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.ReturningMutation`1<!!0>",
+        "Korda.Orm.Execution.OrmSession",
+        "System.Threading.CancellationToken"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Threading.Tasks.Task`1<System.Collections.Generic.List`1<!!0>>",
+      "OperationId": "execution.to-list-async",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "ExecutionOption",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.QueryExecutionExtensions.ToListAsync",
+      "ResultRuleId": "terminal.to-list-async",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.to-list-async"
+    },
+    {
+      "Assembly": "Korda.Orm.Execution, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Execution.QueryExecutionExtensions.ToList``1(Korda.Orm.ReturningMutation{``0},Korda.Orm.Execution.OrmSession)",
+      "DeclaringType": "Korda.Orm.Execution.QueryExecutionExtensions",
+      "MethodName": "ToList",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.ReturningMutation`1<!!0>",
+        "Korda.Orm.Execution.OrmSession"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "System.Collections.Generic.List`1<!!0>",
+      "OperationId": "execution.to-list",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "ExecutionReceiver",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Execution.QueryExecutionExtensions.ToList",
+      "ResultRuleId": "terminal.to-list",
+      "EvaluationRecipeId": "terminal.internal-bind",
+      "ReplayRecipeId": null,
+      "AvailabilityId": "execution.to-list"
     }
   ]
 }

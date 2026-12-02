@@ -1,0 +1,71 @@
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class LockMergeDocumentBoundary
+{
+    internal static List<int> Alias(OrmSession session)
+    {
+        var physical = Table.Define(Sql.Name("pcov_books"));
+        var book = physical.As("book_alias");
+        return Sql.Select(book.Column("id", SqlTypes.Int32)).From(book)
+            .OrderBy(book.Column("id", SqlTypes.Int32).Asc())
+            .ForUpdateOfFields(book.Column("id", SqlTypes.Int32)).SkipLocked().ToList(session);
+    }
+
+    internal static List<Row<int, int>> Upsert(OrmSession session)
+    {
+        var book = Table.Define(Sql.Name("pcov_books"));
+        var source = Table.Define(Sql.Name("pcov_source"));
+        return Sql.MergeInto(book).Using(source).On(book.Column("id", SqlTypes.Int32).Eq(source.Column("id", SqlTypes.Int32)))
+            .WhenMatched().ThenUpdate(Sql.Set(book.Column("price", SqlTypes.Int32), source.Column("price", SqlTypes.Int32)))
+            .WhenNotMatchedByTarget().ThenInsert(book.Column("id", SqlTypes.Int32), book.Column("price", SqlTypes.Int32))
+            .Values(source.Column("id", SqlTypes.Int32), source.Column("price", SqlTypes.Int32))
+            .Returning(Sql.Select(book.Column("id", SqlTypes.Int32), book.Column("price", SqlTypes.Int32)).Projection)
+            .ToList(session);
+    }
+
+    internal static List<Row<int, int>> DeleteBeforeUpdate(OrmSession session)
+    {
+        var book = Table.Define(Sql.Name("pcov_books"));
+        var source = Table.Define(Sql.Name("pcov_source"));
+        return Sql.MergeInto(book).Using(source).On(book.Column("id", SqlTypes.Int32).Eq(source.Column("id", SqlTypes.Int32)))
+            .WhenMatched().ThenUpdate(Sql.Set(book.Column("price", SqlTypes.Int32), source.Column("price", SqlTypes.Int32)))
+            .DeleteWhere(book.Column("price", SqlTypes.Int32).Gt(Sql.Literal(12)))
+            .WhenNotMatchedByTarget().ThenInsert(book.Column("id", SqlTypes.Int32), book.Column("price", SqlTypes.Int32))
+            .Values(source.Column("id", SqlTypes.Int32), source.Column("price", SqlTypes.Int32))
+            .Returning(Sql.Select(book.Column("id", SqlTypes.Int32), book.Column("price", SqlTypes.Int32)).Projection)
+            .ToList(session);
+    }
+
+    internal static Task<List<Row<int, int>>> RemoveAsync(OrmSession session, CancellationToken cancellationToken)
+    {
+        var book = Table.Define(Sql.Name("pcov_books"));
+        var source = Table.Define(Sql.Name("pcov_source"));
+        return Sql.MergeInto(book).Using(source).On(book.Column("id", SqlTypes.Int32).Eq(source.Column("id", SqlTypes.Int32)))
+            .WhenNotMatchedBySource().ThenDelete()
+            .Returning(Sql.Select(book.Column("id", SqlTypes.Int32), book.Column("price", SqlTypes.Int32)).Projection)
+            .ToListAsync(session, cancellationToken);
+    }
+
+    internal static List<int> FixedWait(OrmSession session)
+    {
+        var book = Table.Define(Sql.Name("pcov_books"));
+        return Sql.Select(book.Column("id", SqlTypes.Int32)).From(book).ForUpdate().WaitFor(0).ToList(session);
+    }
+
+    internal static List<int> DynamicWait(OrmSession session, int seconds)
+    {
+        var book = Table.Define(Sql.Name("pcov_books"));
+        return Sql.Select(book.Column("id", SqlTypes.Int32)).From(book).ForUpdate().WaitFor(seconds).ToList(session);
+    }
+
+    internal static int? Json(OrmSession session)
+    {
+        var rows = Sql.JsonTable(Sql.JsonArray(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), Sql.Literal(29)))), "$[*]")
+            .As("items", Sql.DocumentColumn("value", SqlTypes.NullableInt32).Path("$.v"), Sql.ForOrdinality("pos"));
+        return Sql.Select(rows.Column("value", SqlTypes.NullableInt32)).From(rows).Single(session);
+    }
+}

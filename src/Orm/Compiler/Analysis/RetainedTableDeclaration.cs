@@ -67,6 +67,14 @@ internal static partial class NameInspectionLiteral
             var table = new Table(new RelationId(-1L - reference.Span.Start), name, null, []);
             return new Table(table.Node with { DeclaredComment = (string?)comment.Value });
         }
+        if (value is IInvocationOperation { Instance: ILocalReferenceOperation source,
+                Arguments: [{ Value.ConstantValue: { HasValue: true, Value: string alias } }] } aliasCall &&
+            matcher.Match(aliasCall.TargetMethod).Binding is { ReplayRecipeId: "Korda.Orm.Table.As" } aliasBinding &&
+            RetainedLocal(source, matcher, bindings, physicalDefinitionOnly: true) is Table underlying)
+        {
+            bindings.Add(aliasBinding);
+            return underlying.WithAlias(alias, new RelationId(-1L - reference.Span.Start));
+        }
         if (value is IInvocationOperation { Instance: ILocalReferenceOperation original } declaration &&
             declaration.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(Table).Assembly.FullName &&
             declaration.TargetMethod.ContainingType.ToDisplayString() == "Korda.Orm.Table" &&

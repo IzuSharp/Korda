@@ -11,6 +11,9 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
 {
     internal ScalarValueType? ValueType { get; private init; }
     internal bool HasSupportedRow => ValueType is not null;
+    internal bool IsTypedRow => RowType is INamedTypeSymbol { Name: "Row", Arity: >= 1 and <= 22 } row &&
+        row.ContainingNamespace.ToDisplayString() == "Korda.Orm" &&
+        row.ContainingAssembly.Identity.GetDisplayName() == typeof(Row<,>).Assembly.FullName;
     internal bool IsDynamicRecord => RowType.ToDisplayString() == typeof(DynamicRecord).FullName &&
         RowType.ContainingAssembly.Identity.GetDisplayName() == typeof(DynamicRecord).Assembly.FullName;
 
