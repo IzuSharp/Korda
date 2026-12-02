@@ -146,12 +146,12 @@ internal static class MySqlDocumentPathCases
                 foreach (string mode in new[] { "lax", "strict" })
                 {
                     var field = Sql.Literal(mode + " $." + token);
-                    var empty = Sql.Literal("missing", SqlTypes.NullableText);
-                    var error = Sql.Literal("invalid", SqlTypes.NullableText);
+                    var onEmpty = Sql.Literal("missing", SqlTypes.NullableText);
+                    var onError = Sql.Literal("invalid", SqlTypes.NullableText);
                     Emit("quoted-value-" + mode + "-" + name, Sql.JsonValue(input, field).Returning(SqlTypes.NullableText)
-                        .DefaultOnEmpty(empty).DefaultOnError(error));
+                        .DefaultOnEmpty(onEmpty).DefaultOnError(onError));
                     Emit("quoted-query-" + mode + "-" + name, Sql.JsonQuery(input, field).Returning(SqlTypes.NullableText)
-                        .WithConditionalWrapper().DefaultOnEmpty(empty).DefaultOnError(error));
+                        .WithConditionalWrapper().DefaultOnEmpty(onEmpty).DefaultOnError(onError));
                 }
             }
             Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
