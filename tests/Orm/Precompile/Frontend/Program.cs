@@ -150,6 +150,7 @@ if (suite is "all" or "semantics" or "sources")
 
 if (suite is "all" or "semantics" or "routines")
     RoutineMetadataCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite == "bit-positions") ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles, bitPositionsOnly: true);
 if (suite is "all" or "semantics" or "series")
     GenerateSeriesCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "sampling")
