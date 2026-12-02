@@ -13,6 +13,13 @@ internal static class StructuralQueryCompiler
     internal static MethodBinding? InputBinding(IInvocationOperation call, KnownMethodMatcher matcher)
     {
         var binding = matcher.Match(call.TargetMethod).Binding;
+        if (binding is { ResultRuleId: "document.nullable-value", ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.SqlChild }] } &&
+            call.TargetMethod.Name is nameof(Sql.JsonValue) or nameof(Sql.JsonbValue) &&
+            call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is IInvocationOperation value &&
+            value.Arguments is [var raw] && DocumentScalar.Find(raw.Parameter!.Type) is not null &&
+            matcher.Match(value.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs",
+                ReplayRecipeId: "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured" })
+            return binding with { ResultRuleId = "document.captured-query" };
         if (binding is not { ResultRuleId: "condition.three-valued", EvaluationRecipeId: "capture.after-inputs",
                 ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.RuntimeValue }] } ||
             call.TargetMethod.ContainingType.Name != nameof(FieldOperations) ||

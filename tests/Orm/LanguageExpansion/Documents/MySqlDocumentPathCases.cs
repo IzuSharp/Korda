@@ -105,9 +105,19 @@ internal static class MySqlDocumentPathCases
                 if (supported.Any(op => caps.Require("document." + op, route).State != SqlCapabilityState.Emulated))
                     throw new InvalidOperationException("Missing SQL/JSON terminal array path capability " + route);
             }
+            foreach (var (operation, type) in new[] { ("json-value", "nullable-text"), ("json-value", "nullable-json"), ("json-query", "nullable-json") })
+            {
+                string route = operation + ".terminal-array.outer-column." + type;
+                foreach (string role in new[] { operation, "returning", "default-on-empty", "default-on-error" })
+                    if (caps.Require("document." + role, route).State != SqlCapabilityState.Emulated)
+                        throw new Exception("Missing correlated sequence capability " + route);
+            }
             var arrayPath = Sql.Literal("$.items[*]", SqlTypes.Text);
             var arrayQuery = Sql.JsonQuery(input, arrayPath).Returning(SqlTypes.NullableText);
             var arrayScalar = Sql.JsonValue(input, arrayPath).Returning(SqlTypes.NullableText);
+            var unscoped = Table.Define(Sql.Name("j")).Column("fallback", SqlTypes.NullableText);
+            Reject(arrayScalar.DefaultOnError(unscoped), "document.json-table-path.default-scope");
+            Reject(arrayQuery.DefaultOnEmpty(Sql.UpperNullable(unscoped)), "document.json-table-path.default-scope");
             foreach (var (label, field) in new[] { ("plain", arrayQuery.WithoutWrapper()),
                 ("conditional", arrayQuery.WithConditionalWrapper()), ("wrapped", arrayQuery.WithUnconditionalWrapper()), ("scalar", arrayScalar) })
                 Emit("sequence-" + label, field.DefaultOnEmpty(Sql.Literal("empty", SqlTypes.NullableText))
