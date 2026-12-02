@@ -151,6 +151,18 @@ internal static class SqliteJsonPathCases
                 .DefaultOnEmpty(Sql.Literal((int?)-19, SqlTypes.NullableInt32))
                 .DefaultOnError(Sql.Literal((int?)-17, SqlTypes.NullableInt32)), doc);
         }
+        foreach (var (label, expression) in new[] {
+            ("member", " StRiCt $.n "), ("mixed", "strict $[*].n"), ("element", "strict $[0]"),
+            ("array", "strict $[*]"), ("range", "strict $[0 to last]"), ("invalid-range", "strict $[1 to 0]"),
+            ("list", "strict $[0,2,0]"), ("nested", "strict $.n[*].v") })
+        {
+            var source = Sql.Literal(expression, SqlTypes.Text);
+            Emit("strict-" + label, Sql.JsonQuery(input, source).WithUnconditionalWrapper().Returning(type)
+                .WithJsonOnEmpty(JsonPathOutcome.EmptyArray).WithJsonOnError(JsonPathOutcome.EmptyObject), doc);
+            Emit("strict-scalar-" + label, Sql.JsonValue(input, source).Returning(SqlTypes.NullableInt32)
+                .DefaultOnEmpty(Sql.Literal((int?)-19, SqlTypes.NullableInt32))
+                .DefaultOnError(Sql.Literal((int?)-17, SqlTypes.NullableInt32)), doc);
+        }
         foreach (var invalid in new[] { "$.*", "$[*].*", "$[**]", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
@@ -170,7 +182,7 @@ internal static class SqliteJsonPathCases
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
-            foreach (string pathScope in new[] { "single-target", "terminal-array", "array-steps", "array-subscripts" })
+            foreach (string pathScope in new[] { "single-target", "terminal-array", "array-steps", "array-subscripts", "strict-steps" })
             {
                 if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||
                     id != "document.json-value" && new[] { "text", "boolean", "int16", "int32", "int64", "uuid" }.Any(typeId =>

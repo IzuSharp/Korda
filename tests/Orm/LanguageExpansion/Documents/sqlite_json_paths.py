@@ -200,6 +200,27 @@ def verify(db, directory):
         check("range-" + label, (document,), sequence)
         check("range-scalar-" + label, (document,), value)
 
+    for label, document, wrapped, value in (
+        ("member", '{"n":null}', "[null]", None),
+        ("member", '{"n":1,"n":17}', "[17]", 17),
+        ("member", '{"other":1}', "{}", -17),
+        ("mixed", '[{"n":1},{"n":3},{}]', "{}", -17),
+        ("mixed", '[{"n":7},{"n":1}]', "[7,1]", -17),
+        ("element", "8", "{}", -17),
+        ("element", "[8]", "[8]", 8),
+        ("array", "[]", "[]", -19),
+        ("array", "null", "{}", -17),
+        ("range", "[9,3]", "[9,3]", -17),
+        ("range", "[]", "{}", -17),
+        ("invalid-range", "[9,4,2]", "{}", -17),
+        ("list", "[8,2,3]", "[8,3,8]", -17),
+        ("list", "[8]", "{}", -17),
+        ("nested", '{"n":[{},{"v":3}]}', "{}", -17),
+        ("nested", '{"n":[]}', "[]", -19),
+    ):
+        check("strict-" + label, (document,), wrapped)
+        check("strict-scalar-" + label, (document,), value)
+
     for label, results in (
         ("plain", ("\"hi\"", "null", "[1,2]", "error")),
         ("conditional", ("\"hi\"", "null", "[1,2]", "[null,12,\"λ\",{}]")),
