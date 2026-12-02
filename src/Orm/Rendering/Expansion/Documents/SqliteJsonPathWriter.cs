@@ -195,24 +195,40 @@ internal static class SqliteJsonPathWriter
 
     private static bool CanEvaluateScalarInput(SqlNode input)
     {
-        bool outerColumn = false;
-        return ScalarInput(input) && (outerColumn || SqliteJsonFixedInput.FixedDocument(input) ||
-            SqlSemanticBuilder.Effects(input).CanDuplicate);
+        bool correlated = false;
+        bool repeatable = ScalarInput(input);
+        return repeatable || correlated && Scalar(input);
 
         bool ScalarInput(SqlNode operand)
         {
-            if (operand is ColumnNode) { outerColumn = true; return true; }
-            return operand switch
+            switch (operand)
             {
-                LiteralNode or ParameterNode => true,
-                CastNode cast => ScalarInput(cast.Value),
-                JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>
-                    json.Arguments.All(ScalarInput) && json.Members.All(member => ScalarInput(member.Key!) && ScalarInput(member.Value)),
-                FunctionNode call => SqlSemanticBuilder.TryBuiltInContext(call.Function) == FunctionCategory.Scalar &&
-                    call.Arguments.All(ScalarInput),
-                NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(ScalarInput),
-                _ => false
-            };
+                case ColumnNode:
+                    correlated = true;
+                    return true;
+                case ScalarSubqueryNode { Query: SelectNode query }:
+                    // A proven scalar query preserves its inner scope. A local child
+                    // column alone does not correlate the containing expression.
+                    if (!Scalar(operand)) return false;
+                    correlated |= QuantifiedComparisons.OuterReferences(query).Count != 0;
+                    return true;
+                case JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json:
+                    // Traverse every argument, even after finding a changing sibling.
+                    // A later outer reference may make the whole invocation row-local.
+                    bool stableInputs = true;
+                    foreach (var member in json.Members)
+                    {
+                        stableInputs &= ScalarInput(member.Key!);
+                        stableInputs &= ScalarInput(member.Value);
+                    }
+                    foreach (var argument in json.Arguments) stableInputs &= ScalarInput(argument);
+                    return stableInputs;
+                default:
+                    if (!Scalar(operand)) return false;
+                    bool stableChildren = true;
+                    foreach (var child in QueryExpressions.Children(operand)) stableChildren &= ScalarInput(child);
+                    return stableChildren && SqlSemanticBuilder.Effects(operand).CanDuplicate;
+            }
         }
     }
 

@@ -538,6 +538,23 @@ def verify(db, directory):
     assert rows == [('first',), ('next',), (None,), ('actual',), (None,), ('invalid',), (None,)], rows
     assert calls == ['first', 'next'], calls
 
+    db.execute("ALTER TABLE default_child ADD COLUMN child_doc TEXT")
+    db.execute("""UPDATE default_child SET child_doc=CASE child_key WHEN 1 THEN '{"n":1}' ELSE '{}' END""")
+    seen = []
+    def json_child(document):
+        seen.append(document)
+        return document
+    db.create_function("tick_json_child", 1, json_child)
+    assert db.execute(sql("independent-source-document")).fetchone() == ("1",)
+    expected = [row[0] for row in db.execute("SELECT c.child_doc FROM default_parent p JOIN default_child c ON c.child_key=p.parent_key ORDER BY p.rowid")]
+    rows = db.execute(sql("independent-row-document") + " FROM default_parent ORDER BY rowid").fetchall()
+    assert seen == expected, (seen, expected)
+    control = """SELECT c.child_doc -> '$.n' FROM default_parent p LEFT JOIN default_child c
+                 ON c.child_key=p.parent_key ORDER BY p.rowid"""
+    assert rows == db.execute(control).fetchall(), rows
+    seen.clear()
+    assert db.execute(sql("independent-row-document") + " FROM default_parent WHERE 0").fetchall() == [] and not seen
+
     stable = " FROM default_parent ORDER BY rowid"
     cases = (("independent-empty", ("captured",), ["captured", "captured", "captured", "actual", None, "next", None]),
              ("independent-empty", (None,), [None, None, None, "actual", None, "next", None]),
