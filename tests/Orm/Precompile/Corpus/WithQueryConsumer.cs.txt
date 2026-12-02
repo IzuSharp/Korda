@@ -1,0 +1,33 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class WithQueryConsumer(OrmSession session, bool exactProfile)
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        foreach (string sql in new[] { "DROP TABLE IF EXISTS cte_physical", "CREATE TABLE cte_physical (chosen INTEGER NOT NULL)",
+                                        "INSERT INTO cte_physical VALUES (31)" })
+        {
+            command.CommandText = sql;
+            command.ExecuteNonQuery();
+        }
+    }
+
+    internal void Check(string source, object expected, bool declaredSql, Func<OrmSession, object> compiled, Func<OrmSession, object> ordinary)
+    {
+        foreach (var query in new[] { ordinary, compiled })
+        {
+            if (declaredSql && !exactProfile)
+            {
+                try { query(session); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "Sql.Fragment") { continue; }
+                throw new InvalidDataException(source + " ran a fragment against another profile.");
+            }
+            var actual = query(session);
+            if (!Equals(actual, expected))
+                throw new InvalidDataException($"{source} returned {actual} ({actual?.GetType()}) instead of {expected} ({expected.GetType()}).");
+        }
+    }
+}
