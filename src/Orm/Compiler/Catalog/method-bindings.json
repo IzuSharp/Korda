@@ -484488,7 +484488,7 @@
       "ResultRuleId": "document.closed-constructor",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.JsonArrayAgg",
-      "AvailabilityId": "document.json-array-agg"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -484518,7 +484518,7 @@
       "ResultRuleId": "document.closed-constructor",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.JsonArrayAggDistinct",
-      "AvailabilityId": "document.json-array-agg-distinct"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -494904,7 +494904,7 @@
       "ResultRuleId": "field.receiver-descriptor",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.JsonValueDefaultStep.OnEmpty",
-      "AvailabilityId": "document.default-on-empty"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -494922,7 +494922,7 @@
       "ResultRuleId": "field.receiver-descriptor",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.JsonValueDefaultStep.OnError",
-      "AvailabilityId": "document.default-on-error"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -494961,7 +494961,7 @@
       "ResultRuleId": "document.typed-default-step",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.Default",
-      "AvailabilityId": "document.json-value"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

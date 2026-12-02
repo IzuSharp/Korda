@@ -65,7 +65,10 @@ internal static class StructuralQueryCompiler
                 call.Arguments.Any(a => a.Parameter is { Ordinal: 1, Type.SpecialType: SpecialType.System_String } &&
                 !a.Value.ConstantValue.HasValue)) structuralField = true;
             if (rule == "operator.closed") operatorModel = true;
-            if (rule is "routine.closed" or "aggregate.filter" or "document.closed-query" or "document.closed-access" or "document.closed-change" || nested?.OperationId == "query.qualify") valueInputs = true;
+            if (rule is "routine.closed" or "aggregate.filter" or "document.closed-query" or "document.closed-access" or
+                "document.closed-change" or "document.closed-outcome" || nested?.OperationId == "query.qualify" ||
+                DocumentScalar.OptionalDefault(nested?.OperationId))
+                valueInputs = true;
             if (nested?.OperationId == "atom.a02.value" && (WithinJoinTemplate(call, matcher) || WithinFilterBindings(call, matcher)))
                 valueInputs = true;
             if (nested?.OperationId == "atom.a05.in.fields") valueInputs = true;
