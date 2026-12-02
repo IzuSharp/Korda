@@ -55,7 +55,8 @@ internal static class StructuralQueryCompiler
                 call.Descendants().OfType<ILocalReferenceOperation>()
                 .Any(read => read.Type?.ToDisplayString() == "Korda.Orm.Table"))
                 structuralField = true;
-            if (rule is "query.select-model" or "query.table-coercion") structuralField = true;
+            if (rule is "query.select-model" or "query.table-coercion" ||
+                nested?.ReplayRecipeId == "Korda.Orm.SelectListOperations.GetDistinctOn") structuralField = true;
             if (binding.ResultRuleId == "metadata.cte-select" && rule is "metadata.cte-prefix" or "metadata.cte-list")
                 structuralField = true;
             if (rule is "metadata.scope-field" or "metadata.star-projection" &&

@@ -80,7 +80,10 @@ internal sealed partial class StructuralSqlOperand
         }
         if (binding.OperationId == "select.from" && method.ContainingType.Name == nameof(QueryOperations) &&
             ReadArguments() is [Query<object> select, TableLike relation])
+        {
             result = select.From(relation);
+            IncludesStructuralQuery = true;
+        }
         else if (binding.OperationId is "declared.template-child" or "identifier.keyword-part" or "identifier.template-part" &&
             id == "Korda.Orm.SqlTemplatePart.From" &&
             call.Arguments is [var child])

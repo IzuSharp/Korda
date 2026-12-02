@@ -526,7 +526,8 @@
         "VIEW-READONLY",
         "VIEW-CHECK-OPTION",
         "VIEW-DISTINCT",
-        "tests/Orm/Precompile/Frontend/StructuralJoinCases.Locks.cs#VerifyLocks"
+        "tests/Orm/Precompile/Frontend/StructuralJoinCases.Locks.cs#VerifyLocks",
+        "tests/Orm/Precompile/Corpus/select_model_sources.py#write"
       ]
     },
     {
@@ -574,7 +575,8 @@
         "VIEW-READONLY",
         "VIEW-CHECK-OPTION",
         "VIEW-DISTINCT",
-        "tests/Orm/Precompile/Frontend/StructuralJoinCases.Locks.cs#VerifyLocks"
+        "tests/Orm/Precompile/Frontend/StructuralJoinCases.Locks.cs#VerifyLocks",
+        "tests/Orm/Precompile/Corpus/select_model_sources.py#write"
       ]
     }
   ],
