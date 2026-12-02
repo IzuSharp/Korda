@@ -283,7 +283,24 @@ internal static class SqliteJsonPathCases
             Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), stamp), Sql.JsonEntry(Sql.Literal("other"), Tick("unused", stamp))),
             Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
-        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "returning");
+        var integerInput = Sql.Value(Sql.Param("float_source", SqlTypes.NullableInt64));
+        var fallbackReal = Sql.Value(Sql.Param("float_default", SqlTypes.NullableFloat64));
+        var numericDocument = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(integerInput).NullOnNull()));
+        var numericPath = Sql.Literal("$.n[0]");
+        var floatingValue = Sql.JsonValue(numericDocument, numericPath).Returning(SqlTypes.NullableFloat64);
+        var floatingQuery = Sql.JsonQuery(numericDocument, numericPath).Returning(SqlTypes.NullableFloat64);
+        Emit("independent-float-value", floatingValue.DefaultOnError(fallbackReal), integerInput, fallbackReal);
+        Emit("independent-float-query", floatingQuery.DefaultOnError(fallbackReal), integerInput, fallbackReal);
+        Emit("independent-float-wrapped", floatingQuery.WithUnconditionalWrapper().DefaultOnError(fallbackReal),
+            integerInput, fallbackReal);
+        Emit("independent-float-absent", Sql.JsonValue(Sql.JsonArray(integerInput).AbsentOnNull(), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat64).Default(fallbackReal).OnEmpty(), integerInput, fallbackReal);
+        Emit("independent-float-literal", Sql.JsonValue(Sql.JsonArray(Sql.Literal(0.5)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat64));
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        Reject(Sql.JsonValue(Sql.JsonArray(Sql.Literal(1.0000000000000002)), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableFloat64), "floating-domain");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "returning");
         foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })
             Reject(Sql.JsonValue(input, Sql.Literal(invalid, SqlTypes.Text)).Returning(type), "path");
@@ -327,6 +344,7 @@ internal static class SqliteJsonPathCases
                 : "SELECT " + writer.Render(field.Node);
             var expectedType = typeof(T) == typeof(string) ? SqlTypes.NullableText.Descriptor :
                 typeof(T) == typeof(bool?) ? SqlTypes.NullableBoolean.Descriptor :
+                typeof(T) == typeof(double?) ? SqlTypes.NullableFloat64.Descriptor :
                 typeof(T) == typeof(short?) ? SqlTypes.NullableInt16.Descriptor :
                 typeof(T) == typeof(int?) ? SqlTypes.NullableInt32.Descriptor :
                 typeof(T) == typeof(long?) ? SqlTypes.NullableInt64.Descriptor :
