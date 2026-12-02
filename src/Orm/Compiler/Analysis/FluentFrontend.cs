@@ -121,12 +121,12 @@ internal static class FluentFrontend
             var mutation = terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
             if (mutation is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) mutation = upcast.Operand;
             if (mutation is IInvocationOperation builder && matcher.Match(builder.TargetMethod).Binding is { } recipe &&
-                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "mutation.closed-source" or "cte.mutation-body" or "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.typed-values" or "insert.closed-model" or "mutation.assignment-stage" or "mutation.condition" or "mutation.guarded-write" or "mutation.write-model" ||
+                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "mutation.returning-model" or "mutation.closed-source" or "cte.mutation-body" or "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.typed-values" or "insert.closed-model" or "mutation.assignment-stage" or "mutation.condition" or "mutation.guarded-write" or "mutation.write-model" ||
                     recipe.OperationId is "delete.where" or "update.confirm-all-rows" ||
                     recipe is { ResultRuleId: "metadata.cte-mutation", OperationId: "keyed-merge.values" or "keyed-merge.select" }))
             {
                 var sourceMutation = StructuralSqlOperand.ContainsWriteSource(builder, matcher);
-                var proof = recipe.ResultRuleId == "cte.mutation-body" || sourceMutation
+                var proof = recipe.ResultRuleId is "mutation.returning-model" or "cte.mutation-body" || sourceMutation
                     ? StructuralSqlOperand.ReadWritableCommand(builder, matcher, out var diagnostic)
                     : NameInspectionLiteral.ReadClosedMutationCommand(builder, matcher, out diagnostic);
                 if (proof is not null)
@@ -305,7 +305,7 @@ internal static class FluentFrontend
                 return Reject(site, source, "ORMPC012", "The structural query needs a proved scalar or dynamic-record result.");
             var structural = StructuralQueryCompiler.Prove(source, matcher, out var failure);
             if (structural is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
-            return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Query,
+            return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Statement,
                 structural.Recipes, source.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural }, source);
         }
 

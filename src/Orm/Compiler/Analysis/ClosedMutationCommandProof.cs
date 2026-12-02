@@ -7,7 +7,7 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static partial class NameInspectionLiteral
 {
-    internal static ClosedMutationCommand? ReadClosedMutationCommand(IInvocationOperation call, KnownMethodMatcher matcher, out string diagnostic)
+    internal static ClosedMutationCommand? ReadClosedMutationCommand(IInvocationOperation call, KnownMethodMatcher matcher, out string diagnostic, bool completeInsertStage = false)
     {
         diagnostic = "ORMPC004";
         var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
@@ -19,7 +19,13 @@ internal static partial class NameInspectionLiteral
             if (matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "mutation.typed-values" } binding)
                 (command, values, retained) = FrozenWrite(call, binding, matcher, bindings);
             else
-                command = Declaration(call, matcher, bindings) as Mutation;
+                command = Declaration(call, matcher, bindings) switch
+                {
+                    InsertSetRows rows when completeInsertStage => rows.AsInsert(),
+                    InsertConflictUpdate update when completeInsertStage => update.AsInsert(),
+                    Mutation mutation => mutation,
+                    _ => null
+                };
             if (command is not (KeyedMerge or MergeBuilder or InsertBuilder or UpdateBuilder or DeleteBuilder) ||
                 !ReferenceEquals(command.Captured, ParameterValues.Empty)) return null;
 

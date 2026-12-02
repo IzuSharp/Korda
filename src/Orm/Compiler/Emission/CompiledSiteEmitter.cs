@@ -210,7 +210,8 @@ internal static class CompiledSiteEmitter
             (edits, helpers, replayQuery) = StructuralInputEmitter.Build(arrayInput, plan, qualified, resultType);
         else if (plan.StructuralQuery is { } closedQuery)
         {
-            (edits, helpers) = StructuralReplayEmitter.Build(closedQuery.RelationCount, closedQuery.TableReads, query, qualified, $"global::Korda.Orm.Query<{resultType}>");
+            string carrier = closedQuery.Statement is ReturningMutation<object> ? "ReturningMutation" : "Query";
+            (edits, helpers) = StructuralReplayEmitter.Build(closedQuery.RelationCount, closedQuery.TableReads, query, qualified, $"global::Korda.Orm.{carrier}<{resultType}>");
             replayQuery = "field.Replay()";
         }
         else if (plan.SchemaReturning is { } rowMutation)
