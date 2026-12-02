@@ -11,7 +11,7 @@ internal sealed partial class StructuralSqlOperand
         result = null;
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding ||
             binding.ResultRuleId is not ("document.closed-query" or "document.closed-change" or "document.nullable-value") &&
-            binding.OperationId is not ("model.e13.jsonvalue.read-json" or "model.e13.jsonvalue.read-path" or
+            !DocumentScalar.HasOperandRoutes(binding) && binding.OperationId is not ("model.e13.jsonvalue.read-json" or "model.e13.jsonvalue.read-path" or
                 "model.e13.jsonvalue.replace-json" or "model.e13.jsonvalue.replace-path" or
                 "model.e13.jsonarraylength.read-field" or "model.e13.jsonarraylength.replace-field" or
                 "model.e13.jsonkeyexists.read-json" or "model.e13.jsonkeyexists.replace-json" or
@@ -28,7 +28,18 @@ internal sealed partial class StructuralSqlOperand
             args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
         bool change = binding.ResultRuleId == "document.closed-change";
         result = change ? StructuralJsonChange.Apply(call.TargetMethod.Name, args, input) : ReadJsonQuery(call.TargetMethod.Name, args, input);
-        if (!binding.ReceiverOperations.IsEmpty && args[0] is IField receiver)
+        if (DocumentScalar.HasOperandRoutes(binding))
+        {
+            var node = args[0] switch { Condition c => c.Node, IField f => QueryProjection.Payload(f).Node, _ => null };
+            var family = node switch
+            {
+                JsonConstructionNode { Operation: FunctionId.JsonArrayLength or FunctionId.JsonKeyExists } => "json",
+                JsonConstructionNode { Operation: FunctionId.JsonbArrayLength or FunctionId.JsonbKeyExists } => "jsonb",
+                _ => throw new Unproved(input, "ORMPC008", "Expected a JSON array length or key test.")
+            };
+            RecordReceiverOperation(binding, input, family);
+        }
+        else if (!binding.ReceiverOperations.IsEmpty && args[0] is IField receiver)
         {
             var family = change ? StructuralJsonChange.Kind(receiver, input) : QueryProjection.Payload(receiver).Node switch
             {

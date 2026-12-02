@@ -512,14 +512,14 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                 raise ValueError(f"ORMPC026 invalid shared JSON constructor routes for {row['DocumentationId']}")
             continue
         if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and (access := re.fullmatch(
-                r"(Get|With)Json(GetAttribute|GetElement|Keys|Insert|Remove|Replace|Set)(AsText)?(Field|Attribute|Index|Path|Value)", row["MethodName"])):
+                r"(Get|With)Json(GetAttribute|GetElement|Keys|Insert|Remove|Replace|Set|ArrayLength|KeyExists)(AsText)?(Field|Attribute|Index|Path|Value|Json|Key)", row["MethodName"])):
             verb, function, text, member = access.groups()
             stem = (function + (text or "")).lower()
             action = ("read-" if verb == "Get" else "replace-") + member.lower()
             routes = [(kind, f"model.e13.{kind}{stem}.{action}") for kind in ("json", "jsonb")]
             arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
             if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
-                    row["ReceiverRole"] != "Field" or operations.get(key) != {op for _, op in routes} or
+                    row["ReceiverRole"] != ("None" if function == "KeyExists" else "Field") or operations.get(key) != {op for _, op in routes} or
                     any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
                 raise ValueError(f"ORMPC026 invalid shared JSON operand routes for {row['DocumentationId']}")
             continue
