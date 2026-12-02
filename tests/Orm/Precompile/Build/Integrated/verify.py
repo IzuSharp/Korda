@@ -22,6 +22,7 @@ import schema_projection
 import schema_diagnostic_sites
 import schema_profile_selection
 import seek_writers
+import foreign_keys
 import profile_dispositions
 import query_work
 import rejected_outputs
@@ -219,6 +220,7 @@ def verify(root):
     site_input_changes.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
+    foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
     textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
