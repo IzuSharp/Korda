@@ -137,6 +137,11 @@ if (args is [_, _, "order-metadata", var orderMetadata])
     DegreeSourceCases.Verify(orderMetadata, "order-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "numeric-fields", var numericSources])
+{
+    DegreeSourceCases.Verify(numericSources, "numeric-field-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "sort-keys", var sortKeys])
 {
     DegreeSourceCases.Verify(sortKeys, "sort-keys.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -418,6 +423,7 @@ DegreeSourceCases.Verify(args[3], "order-declarations.json", compilation.RemoveA
 DegreeSourceCases.Verify(args[3], "page-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "compound-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "order-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "numeric-field-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "sort-keys.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "with-mutation-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "grouping-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
