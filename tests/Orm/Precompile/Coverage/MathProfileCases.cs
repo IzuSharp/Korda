@@ -47,6 +47,16 @@ internal static class MathProfileCases
                 profile.Family == DatabaseFamily.Sqlite ? "yes" : "1") };
             if (ProfileResolver.Infer(Facts(invalid)) is not null)
                 throw new InvalidDataException("Invalid SQLite math capabilities must stay outside schema inference.");
+            try
+            {
+                ProfilesConfigurationReader.Bind(new(candidate.Name, invalid.Family.ToString(), invalid.MinimumVersion.ToString(),
+                    invalid.MaximumExclusive.ToString(), invalid.Placeholders.ToString(), invalid.Settings, path));
+            }
+            catch (InvalidDataException e) when (e.Message.StartsWith("ORMPC006", StringComparison.Ordinal))
+            {
+                continue;
+            }
+            throw new InvalidDataException("The explicit profile accepted an invalid SQLite math capability.");
         }
     }
 }
