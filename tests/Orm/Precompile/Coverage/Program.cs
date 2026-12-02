@@ -93,6 +93,7 @@ FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catal
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.VariableRange);
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.VariableComparison);
 RowConstructionCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
+DocumentSourceCases.Verify(Path.Combine(args[3], "document-tables"), compilation.RemoveAllSyntaxTrees(), catalog);
 NestedRowMappingCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "cte-prefix-queries.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "cte-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
