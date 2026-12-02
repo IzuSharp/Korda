@@ -3566,7 +3566,7 @@
         }
       ],
       "SemanticRecipeId": "Korda.Orm.Sql.CubridDecr",
-      "ResultRuleId": "scalar.int32",
+      "ResultRuleId": "numeric.cubrid-column",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.CubridDecr",
       "AvailabilityId": "scalar.cubridDecr"
@@ -3596,7 +3596,7 @@
         }
       ],
       "SemanticRecipeId": "Korda.Orm.Sql.CubridIncr",
-      "ResultRuleId": "scalar.int32",
+      "ResultRuleId": "numeric.cubrid-column",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.CubridIncr",
       "AvailabilityId": "scalar.cubridIncr"

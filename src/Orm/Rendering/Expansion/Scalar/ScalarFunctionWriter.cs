@@ -83,7 +83,8 @@ internal static class ScalarFunctionWriter
         // Text-protocol and prepared parameters can infer DECIMAL or BIGINT for the
         // same Float64 expression. Preserve the operation's rounding and expose its declared wire type.
         bool doubleResult = mysql && node.ResultType.Id == SqlTypes.Float64.Descriptor.Id && node.Function is
-            FunctionId.Abs or FunctionId.Ceil or FunctionId.Floor or FunctionId.Minus or FunctionId.Neg or FunctionId.Round or FunctionId.Trunc;
+            FunctionId.Abs or FunctionId.Ceil or FunctionId.Floor or FunctionId.Minus or FunctionId.Neg or FunctionId.Round or FunctionId.Trunc or
+            FunctionId.Pi or FunctionId.Tau;
         if (doubleResult) Sql("CAST(");
         switch (node.Function)
         {

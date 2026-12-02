@@ -258,6 +258,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private TResult VisitField<TResult>(ScalarExpressionPlan operand, ScalarValueType type, IFieldReader<TResult> reader)
     {
+        // The registered UnaryPlus returns the same field, including its descriptor and capture slots.
+        if (ArithmeticRecipe.IsUnaryPlus(operand.Binding)) return VisitField(operand.Operands.Single(), type, reader);
         TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField)
         {
             if (operand.Declaration is { DomainName: { } name } domain)
