@@ -40,7 +40,7 @@ internal static class DocumentPathPolicyFixture
                 try
                 {
                     string sentinel = name.Contains("DefaultOnError", StringComparison.Ordinal) ? "error" : "empty";
-                    var jsonFallback = Sql.Value(Sql.JsonOrNull(System.Text.Json.JsonSerializer.Serialize(sentinel)));
+                    var jsonFallback = Sql.Value(Sql.JsonOrNull(("\"" + sentinel + "\"")));
                     string sql = name.StartsWith("Value", StringComparison.Ordinal)
                         ? Render(Sql.JsonValue(document, path).Returning(SqlTypes.NullableText), Sql.Value((string?)sentinel))
                         : name.StartsWith("WrappedQuery", StringComparison.Ordinal)

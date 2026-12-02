@@ -70,7 +70,7 @@ internal static partial class PathPolicyChecks
             if (path.Policy != "Returning")
             {
                 string sentinel = path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? "empty" : "error";
-                string fallback = path.Receiver == "Value" ? sentinel : JsonSerializer.Serialize(sentinel);
+                string fallback = path.Receiver == "Value" ? sentinel : ("\"" + sentinel + "\"");
                 policy = path.Policy.StartsWith("Default", StringComparison.Ordinal) ? "DEFAULT '" + fallback + "'"
                     : path.Policy.StartsWith("Error", StringComparison.Ordinal) ? "ERROR" : "NULL";
                 policy += path.Policy.EndsWith("Empty", StringComparison.Ordinal) ? " ON EMPTY" : " ON ERROR";
