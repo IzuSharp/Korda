@@ -186,6 +186,11 @@ internal static class CompiledSiteEmitter
             helpers = FixedCteEmitter.Helpers(fixedCte);
             replayQuery = "Replay()";
         }
+        else if (plan.ClosedMutationCommand is { StructuralRelationCount: { } relationCount } writable)
+        {
+            (edits, helpers) = StructuralReplayEmitter.Build(relationCount, writable.Reads, query, qualified, "global::Korda.Orm.Mutation");
+            replayQuery = "field.Replay()";
+        }
         else if (plan.ClosedMutationCommand is { } keyedCommand)
             (edits, helpers, replayQuery) = ClosedMutationCommandEmitter.Build(keyedCommand, qualified, plan.Site.SiteId, plan.Captures);
         else if (command is not null)
