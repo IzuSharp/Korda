@@ -37,7 +37,13 @@ internal static class RoutineValueEmitter
             fields.Add($"internal readonly {Orm}CapturedParameter<{carrier}> {field};");
             parameters.Add($"{Orm}CapturedParameter<{carrier}> {parameter}");
             assignments.Add($"{field} = {parameter};");
-            arguments.Add((operation.Syntax.SpanStart, $"{parameter}: {Orm}ParameterCapture.Capture({Orm}SqlTypes.{member}, {raw})"));
+            var sourceArguments = operation.Arguments;
+            string snapshot = sourceArguments.Length == 1
+                ? $"{Orm}ParameterCapture.Capture({Orm}SqlTypes.{member}, {raw})"
+                : $"{Orm}ParameterCapture.Capture<{carrier}>({string.Join(", ", sourceArguments.Select(argument =>
+                    (argument.Parameter!.Ordinal == capture.ParameterOrdinal ? "value: " : "type: ") +
+                    RuntimeValuePlanner.SourceExpression(argument).ToString()))})";
+            arguments.Add((operation.Syntax.SpanStart, $"{parameter}: {snapshot}"));
             replacements.Add((ExpressionSyntax)operation.Syntax,
                 SyntaxFactory.ParseExpression($"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.{field})"));
         }
