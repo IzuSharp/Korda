@@ -1,0 +1,85 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal readonly record struct ConvertibleInput(Func<int> Convert)
+{
+    public static implicit operator int(ConvertibleInput input) => input.Convert();
+}
+
+internal static class VariadicConsumer
+{
+    internal static void Verify(OrmSession session)
+    {
+        var trace = new List<string>();
+        var error = new InvalidOperationException("Injected failure");
+        OrmSession Open() { trace.Add("session"); return session; }
+        foreach (bool ordinary in new[] { true, false })
+        {
+            foreach (bool range in new[] { false, true })
+            foreach (int failure in new[] { 0, 1, 2, 3 })
+            {
+                trace.Clear();
+                int First() { trace.Add("first"); return 3; }
+                int Second() { trace.Add("second"); return failure == 3 ? throw error : 7; }
+                int Copy(int n)
+                {
+                    trace.Add("copy" + n);
+                    if (n == 3 && failure == 1 || n == 7 && failure == 2) throw error;
+                    return n == 3 ? 5 : n;
+                }
+                try
+                {
+                    int row = ordinary
+                        ? range ? OrdinaryVariadicQueries.Range(First, Second, Copy, Open) : OrdinaryVariadicQueries.List(First, Second, Copy, Open)
+                        : range ? VariadicQueries.Range(First, Second, Copy, Open) : VariadicQueries.List(First, Second, Copy, Open);
+                    if (failure != 0 || row != 1) throw new InvalidDataException("The predicate lost its copied value.");
+                }
+                catch (KordaOrmException e) when (failure is 1 or 2 && e.Code == "KORM-BIND-005" &&
+                    e.Operation == "Capture" && ReferenceEquals(e.InnerException, error)) { }
+                catch (InvalidOperationException e) when (failure == 3 && ReferenceEquals(e, error)) { }
+                Check(failure switch
+                {
+                    0 => ["first", "second", "copy3", "copy7", "session"],
+                    1 => ["first", "second", "copy3"],
+                    2 => ["first", "second", "copy3", "copy7"],
+                    _ => ["first", "second"]
+                });
+            }
+            foreach (int failure in new[] { 0, 1, 2 })
+            {
+                trace.Clear();
+                ConvertibleInput ReadUser()
+                {
+                    trace.Add("user");
+                    return new(() => { trace.Add("convert"); return failure == 1 ? throw error : 4; });
+                }
+                long ReadLong() { trace.Add("long"); return failure == 2 ? long.MaxValue : 7; }
+                int Copy(int n) { trace.Add("copy" + n); return n + 1; }
+                try
+                {
+                    int row = ordinary ? OrdinaryVariadicQueries.Converted(ReadUser, ReadLong, Copy, Open)
+                        : VariadicQueries.Converted(ReadUser, ReadLong, Copy, Open);
+                    if (row != 1 || failure != 0) throw new InvalidDataException("Converted inputs lost their values.");
+                }
+                catch (InvalidOperationException e) when (failure == 1 && ReferenceEquals(e, error)) { }
+                catch (OverflowException) when (failure == 2) { }
+                Check(failure switch
+                {
+                    0 => ["user", "convert", "long", "copy4", "copy7", "session"],
+                    1 => ["user", "convert"],
+                    _ => ["user", "convert", "long"]
+                });
+            }
+            trace.Clear();
+            int empty = ordinary ? OrdinaryVariadicQueries.Empty(Open) : VariadicQueries.Empty(Open);
+            int emptyValues = ordinary ? OrdinaryVariadicQueries.EmptyValues(Open) : VariadicQueries.EmptyValues(Open);
+            if (empty != 0 || emptyValues != 0) throw new InvalidDataException("An empty membership must exclude the row.");
+            Check(["session", "session"]);
+        }
+
+        void Check(string[] expected)
+        {
+            if (!trace.SequenceEqual(expected)) throw new InvalidDataException("Unexpected predicate trace: " + string.Join(", ", trace));
+        }
+    }
+}

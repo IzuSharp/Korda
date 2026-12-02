@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
+using Microsoft.CodeAnalysis.Operations;
 
 namespace Korda.Orm.Compiler.Emission;
 
@@ -28,7 +29,10 @@ internal static class FixedMembershipEmitter
         foreach (var argument in source.Arguments)
         {
             string name = argument.Parameter!.Ordinal == 0 ? "subject" : "items";
-            arguments.Add(name + ": " + RuntimeValuePlanner.SourceExpression(argument));
+            string expression = argument is { ArgumentKind: ArgumentKind.ParamCollection, Value: ICollectionExpressionOperation expanded }
+                ? "[" + string.Join(", ", expanded.Elements.Select(element => RuntimeValuePlanner.ExpandedExpression(argument, element))) + "]"
+                : RuntimeValuePlanner.SourceExpression(argument).ToString();
+            arguments.Add(name + ": " + expression);
         }
         string extraArgument = records ? (source.Call.TargetMethod.Name == nameof(FieldOperations.NotIn) ? ", true" : ", false") : "";
         string replay = "global::" + source.Method.ReplayRecipeId + $"({state}.Subject, {state}.Items{extraArgument})";

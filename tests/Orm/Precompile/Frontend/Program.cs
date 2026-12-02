@@ -86,6 +86,7 @@ if (suite is "all" or "binding")
 {
     Check(sites.Length == 17, "Unrelated lookalike should be ignored.");
     MethodIdentityCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    VariadicPredicateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScopedPolicyCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ContextBoundaryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     OrderedDtoCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
