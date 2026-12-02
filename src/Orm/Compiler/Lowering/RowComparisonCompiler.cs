@@ -49,7 +49,7 @@ internal static class FixedRowComparison
         { Name: "RowExpressionN", Arity: 0, ContainingAssembly.Name: "Korda.Orm.Contracts", ContainingNamespace.Name: "Orm" };
 
     internal static INamedTypeSymbol? SqlRowSequence(ITypeSymbol type) =>
-        SequenceElement(type) is { } row && (ScalarCarriers(row) || IsVariableRow(row)) && row.ContainingAssembly.Name == "Korda.Orm.Contracts" ? row : null;
+        SequenceElement(type) is { } row && (ScalarCarriers(row, allowNullable: true) || IsVariableRow(row)) && row.ContainingAssembly.Name == "Korda.Orm.Contracts" ? row : null;
 
     internal static INamedTypeSymbol? FieldSequence(ITypeSymbol type) => SequenceElement(type) is
         { Name: nameof(IField), ContainingAssembly.Name: "Korda.Orm.Contracts" } field ? field : null;
