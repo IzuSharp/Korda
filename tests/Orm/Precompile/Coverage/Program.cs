@@ -8,7 +8,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-if (args.Length != 3) throw new ArgumentException("Expected staged catalogue, corpus case path and profile selectors.");
+if (args.Length != 4) throw new ArgumentException("Expected staged catalogue, corpus case path, profile selectors and row-field sources.");
 var directory = args[0];
 var catalog = CatalogLoader.Load(directory);
 using var fixture = JsonDocument.Parse(File.ReadAllBytes(args[1]));
@@ -50,6 +50,7 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
 PublicInventory.Verify(compilation, directory);
+FixedRowFieldCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 foreach (var (id, operation) in new[]
 {
     ("M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)", "execution.render"),
