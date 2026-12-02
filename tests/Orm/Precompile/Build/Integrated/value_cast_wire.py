@@ -10,6 +10,8 @@ def verify(root, config, version, env, run):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     sys.path.insert(0, str(corpus))
     try:
+        from text_function_sources import write as write_text_functions
+        from text_function_consumer import prepare as prepare_text_functions
         from operator_model_sources import write as write_operators
         from declared_fragment_sources import write as write_fragments
         from operator_fragment_consumer import prepare as prepare_operators_and_fragments
@@ -136,6 +138,18 @@ def verify(root, config, version, env, run):
     })
     declared_models = prepare_operators_and_fragments(sources, app)
     assert len(declared_models) == 5
+    write_text_functions(sources, only={
+        "org.jooq.Field.concat.415c79655e658eca2fa8414a",
+        "org.jooq.impl.DSL.concatWs.491244dfe918f14106e733c8",
+        "org.jooq.impl.DSL.md5.c24259eb21a9032d460e1291",
+        "org.jooq.impl.DSL.regexpReplaceFirst.9e5ea99b7c14ad4141e8fd08",
+    })
+    text_functions = prepare_text_functions(sources, app)
+    text_reasons = {"scalar.md5": "sqlite.digest.md5-unavailable",
+                    "scalar.regexpReplaceFirst": "sqlite.regex.replacement-unavailable"}
+    expected_rejections = {row["method"]: text_reasons[row["operation"]] for row in text_functions
+                           if row["operation"] in text_reasons}
+    expected_rejections.update({row["method"]: "pattern.similar" for row in unavailable})
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
@@ -162,6 +176,7 @@ foreach (int limit in new[] {32766, 41})
     DocumentFunctionChecks.Verify(session, profile.Family);
     DocumentModelChecks.Verify(session, profile.Family);
     WindowSourceConsumer.Run(connection, session, profile.Family, limit == 41);
+    TextFunctionChecks.Run(session, profile.Family, limit == 41);
     OperatorFragmentSourceChecks.Run(connection, session, profile.Family, limit == 41);
 }
 """)
@@ -172,18 +187,18 @@ foreach (int limit in new[] {32766, 41})
     seed, = [site for site in sites if Path(site["source"]["logicalPath"]).name == "ConditionConsumer.cs"]
     assert seed["classification"] == "RuntimeExplicit"
     declarations = [site for site in sites if site is not seed]
-    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + len(models) + len(windows) + len(declared_models) + 1
+    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + len(models) + len(windows) + len(declared_models) + len(text_functions) + 1
     rejected = [site for site in declarations if site["classification"] == "RuntimeProfileUnknown"]
     rejected_names = set()
     for site in rejected:
         loc = site["source"]
         line = (app / loc["logicalPath"]).read_text().splitlines()[loc["startLine"] - 1]
-        method, = [r["method"] for r in unavailable if r["method"] + "(" in line]
+        method, = [method for method in expected_rejections if method + "(" in line]
         rejected_names.add(method)
         assert site["missReasons"] == ["ORMPC027"] and not site["templates"]
         candidate, = site["candidates"]
-        assert candidate["rejectionReason"] == "pattern.similar", candidate
-    assert rejected_names == {r["method"] for r in unavailable} and len(rejected) == len(unavailable)
+        assert candidate["rejectionReason"] == expected_rejections[method], candidate
+    assert rejected_names == expected_rejections.keys() and len(rejected) == len(expected_rejections)
     assert sum(site["classification"] == "Compiled" for site in declarations) == expected - len(rejected)
     assert sum(site["classification"] == "RuntimeExplicit" for site in declarations) == expected
     # Require must report those exact original sites and preserve the last valid generation.
