@@ -22,8 +22,6 @@ internal static partial class NameInspectionLiteral
         {
             bool extension = call.Instance is null;
             var keySource = Strip(extension ? Arg(call, 1) : call.Instance!);
-            if (keySource.Type is not INamedTypeSymbol { TypeArguments: [var child, var parent] } ||
-                !FixedRowComparison.IsDynamicRecord(child) || !FixedRowComparison.IsDynamicRecord(parent)) throw new UnprovenOperand();
             IInvocationOperation declare;
             if (keySource is ILocalReferenceOperation keyRead && UnchangedLocalInitializer(keyRead) is IInvocationOperation retained)
             {
@@ -44,8 +42,15 @@ internal static partial class NameInspectionLiteral
             bindings.Add(declaration);
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
             var source = Strip(argument.Value);
-            bool single = argument.Parameter!.Type.Name == "SqlTableRecord";
-            var input = single ? new[] { Record(source, argument, keyColumns) } : Elements(source, "Korda.Orm.SqlTableRecord<Korda.Orm.DynamicRecord>")
+            var parameterType = argument.Parameter!.Type;
+            var elementType = parameterType switch
+            {
+                IArrayTypeSymbol array => array.ElementType,
+                INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T, TypeArguments: [var element] } => element,
+                _ => null
+            };
+            bool single = elementType is null;
+            var input = elementType is null ? [Record(source, argument, keyColumns)] : Elements(source, elementType.ToDisplayString())
                 .Select(read => Record(read, argument, keyColumns)).ToArray();
             bool sequence = argument.Parameter.Type is not IArrayTypeSymbol && !single;
             DerivedTable<DynamicRecord> relation = (extension, parents, single, sequence) switch

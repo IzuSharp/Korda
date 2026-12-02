@@ -65,9 +65,11 @@ internal static class StructuralReplayEmitter
                 int slot = Array.FindIndex(groups, group => group[0] is ILocalReferenceOperation local && SymbolEqualityComparer.Default.Equals(local.Local, cell.Record.Local));
                 if (slot < 0) throw new InvalidOperationException("Navigation lost a retained record source.");
                 string source = groups.Length == 1 ? "state" : "state." + members[slot];
-                string carrier = input.Slots[i].Carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
-                    SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier));
-                captures.Add($"internal readonly global::Korda.Orm.CapturedParameter<{carrier}> C{i} = global::Korda.Orm.Compilation.CompiledSqlValues.RecordParameter({source}, {cell.Column}, global::Korda.Orm.SqlTypes.{cell.TypeMember});");
+                var format = SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
+                    SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
+                string carrier = input.Slots[i].Carrier.ToDisplayString(format);
+                string row = ((INamedTypeSymbol)cell.Record.Local.Type).TypeArguments[0].ToDisplayString(format);
+                captures.Add($"internal readonly global::Korda.Orm.CapturedParameter<{carrier}> C{i} = global::Korda.Orm.Compilation.CompiledSqlValues.RecordParameter<{row}, {carrier}>({source}, {cell.Column}, global::Korda.Orm.SqlTypes.{cell.TypeMember});");
             }
         }
         string helpers = $"    internal readonly struct Args({declaration}{stateType} state, {callback} factory) {{ {string.Join("\n", captures)} internal {resultType} Replay() => {invoke}; }}";

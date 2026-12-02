@@ -7,8 +7,12 @@ namespace Korda.Orm.Compilation;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class CompiledSqlValues
 {
+    /// <summary>Reads a frozen scalar from a dynamic table record.</summary>
+    public static CapturedParameter<T> RecordParameter<T>(SqlTableRecord<DynamicRecord> record, int ordinal, SqlType<T> type) =>
+        RecordParameter<DynamicRecord, T>(record, ordinal, type);
+
     /// <summary>Reads the original frozen scalar from a retained, physically qualified record.</summary>
-    public static CapturedParameter<T> RecordParameter<T>(SqlTableRecord<DynamicRecord> record, int ordinal, SqlType<T> type)
+    public static CapturedParameter<T> RecordParameter<TRow, T>(SqlTableRecord<TRow> record, int ordinal, SqlType<T> type)
     {
         ArgumentNullException.ThrowIfNull(record);
         var fields = record.Row.ValuesRow.Fields();

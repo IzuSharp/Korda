@@ -15,7 +15,23 @@ var missing=childRows.Record(values[2]);
 var p1=parentRows.Record(values[3]);
 var p2=parentRows.Record(values[4]);'''
 
+TYPED_SETUP = SETUP.replace('Sql.SelectDynamic(id,region)', 'Sql.Select(id.As("id"),region.As("region"))').replace(
+    'Sql.SelectDynamic(cid,link,area)', 'Sql.Select(cid.As("id"),link.As("parent_id"),area.As("region"))')
+SCALAR_SETUP = '''
+var parents=Table.Define(Sql.Name("nav_parents"),[new(["id"],true,true)]);
+var children=Table.Define(Sql.Name("nav_children"));
+var id=parents.Column("id",SqlTypes.Int32); var link=children.Column("parent_id",SqlTypes.NullableInt32);
+var parentRows=Sql.TableRow(parents,Sql.Select(id).Projection);
+var childRows=Sql.TableRow(children,Sql.Select(link).Projection);
+var constraint=Sql.ForeignKey((IEnumerable<IField>)new IField[]{link}).References(parents,id);
+var key=constraint.RecordReference(childRows,parentRows);
+var first=childRows.Record(values[5]); var p1=parentRows.Record(values[6]);'''
+
 CASES = {
+    'TypedRowParent': ('key.Parent(first)', 'keyId == 1 ? 1 : 0'),
+    'TypedRowsChildren': ('key.Children(p1,p2,p1)', 'keyId == 1 ? 3 : 1'),
+    'TypedScalarParent': ('key.Parent(first)', 'keyId == 1 ? 2 : 0'),
+    'TypedScalarChildren': ('key.Children(p1)', 'keyId == 1 ? 3 : 0'),
     'SingleParent': ('key.Parent(first)', 'keyId == 1 ? 1 : 0'),
     'FilteredParents': ('key.Parents(first,second)', '0'),
     'ProjectedChildren': ('key.Children(p1)', 'keyId == 1 ? 1 : 0'),
@@ -41,7 +57,8 @@ def prepare(app):
         query = (f'Sql.Select(Sql.One()).From({table}).FirstOrDefault(s)' if method == 'ProjectedChildren' else
                  f'Sql.Select(Sql.Count()).From({table}).Where(Sql.False()).Single(s)' if method == 'FilteredParents' else
                  f'Sql.Select(Sql.Count()).From({table}).Single(s)')
-        source.append(f'''internal static long {method}(OrmSession s, DynamicRecord[] values) {{ {SETUP}
+        setup = TYPED_SETUP if method.startswith('TypedRow') else SCALAR_SETUP if method.startswith('TypedScalar') else SETUP
+        source.append(f'''internal static long {method}(OrmSession s, DynamicRecord[] values) {{ {setup}
             var before=Table.Define(Sql.Name("before_query")).Id.Value;
             var answer={query};
             if (Table.Define(Sql.Name("after_query")).Id.Value != before+2) throw new Exception("{method} relation identities");
@@ -85,6 +102,16 @@ internal static class RecordNavigationConsumer {
         var id=table.Column("id",SqlTypes.Int32); var region=table.Column("region",SqlTypes.Int32);
         return Sql.SelectDynamic(id,region).From(table).Where(id.Eq(Sql.Value(selector))).Single(s);
     }
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Read a nullable scalar record for both navigation paths.")]
+    private static DynamicRecord ChildLink(OrmSession s,int selector) {
+        var t=Table.Define(Sql.Name("nav_source_children")); var id=t.Column("id",SqlTypes.Int32); var link=t.Column("parent_id",SqlTypes.NullableInt32);
+        return Sql.SelectDynamic(link).From(t).Where(id.Eq(Sql.Value(selector))).Single(s);
+    }
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Read a scalar record for both navigation paths.")]
+    private static DynamicRecord ParentId(OrmSession s,int selector) {
+        var t=Table.Define(Sql.Name("nav_source_parents")); var id=t.Column("id",SqlTypes.Int32);
+        return Sql.SelectDynamic(id).From(t).Where(id.Eq(Sql.Value(selector))).Single(s);
+    }
     internal static void Verify(DbConnection db, OrmSession s) {
         foreach (string sql in new[] {"CREATE TEMPORARY TABLE IF NOT EXISTS nav_parents (id INTEGER NOT NULL, region INTEGER NOT NULL)",
             "CREATE TEMPORARY TABLE IF NOT EXISTS nav_children (id INTEGER NOT NULL,parent_id INTEGER,region INTEGER NOT NULL)",
@@ -96,7 +123,7 @@ internal static class RecordNavigationConsumer {
             using var command=db.CreateCommand(); command.CommandText=sql; command.ExecuteNonQuery();
         }
         foreach (int keyId in new[] {1,-17}) {
-            DynamicRecord[] values = [Child(s, keyId == 1 ? 91 : 90), Child(s,92), Child(s,93), Parent(s,keyId), Parent(s,2)];
+            DynamicRecord[] values = [Child(s, keyId == 1 ? 91 : 90), Child(s,92), Child(s,93), Parent(s,keyId), Parent(s,2), ChildLink(s,keyId == 1 ? 91 : 90), ParentId(s,keyId)];
             if (DynamicRecordNavigation.Once(s,values,false) != (keyId==1 ? 2 : 1) || DynamicRecordNavigation.Once(s,values,true) != -1)
                 throw new Exception("A dynamic navigation record source changed behavior.");
             foreach (bool compiled in new[] {false,true}) {
