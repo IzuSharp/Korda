@@ -45,6 +45,8 @@ def verify(client, family, directory, env=None):
         executed += 1
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
 
+    verify_root_subscripts(execute)
+
     for case in ("query", "conditional", "wrapped", "serialized", "serialized-wrapped"):
         for document in (None, {}, {"n": None}, {"n": True}, {"n": "é"}, {"n": [1, 2]}, {"n": {"nested": 5}}):
             result = execute(case, document)
@@ -321,6 +323,35 @@ def verify(client, family, directory, env=None):
     else:
         assert proof.stdout.rstrip("\n") == "NULL", proof.stdout
     print(f"{prefix} verified {executed} prepared SQL/JSON outcome, wrapper, type and error cases.")
+
+
+def verify_root_subscripts(execute):
+    # Orders from the matching PostgreSQL 18 SQL/JSON paths. Each entry gives selected
+    # positions for a four-element input and the number of repetitions of a scalar.
+    paths = {"first": ([0, 1, 2], 1), "tail": ([1, 2, 3], 0), "last-two": ([2, 3], 1),
+             "clipped": ([0, 1, 2], 1), "before": ([], 0), "descending": ([], 0),
+             "last-first": ([], 1), "repeat": ([0, 0, 1], 2), "mixed": ([2, 0, 1, 2], 1),
+             "empty-middle": ([0, 0], 2), "negative": ([0, 1], 1), "negative-first": ([0, 1], 1)}
+    array = [None, True, {"k": "v"}, [7]]
+    for name, (indices, copies) in paths.items():
+        for document, matches in (([], []), (array, [array[i] for i in indices]), (3, [3] * copies),
+                                  ({"k": 4}, [{"k": 4}] * copies), ("null", [None] * copies)):
+            for operation in ("value", "query"):
+                result = execute(f"range-{operation}-{name}", document, raw=document == "null")
+                assert result.returncode == 0, (name, document, result.stderr)
+                actual = result.stdout.rstrip("\n")
+                if not matches:
+                    assert actual == "missing", (name, operation, document, actual)
+                elif operation == "query":
+                    expected = matches if len(matches) > 1 else matches[0]
+                    assert json.loads(actual) == expected, (name, document, actual, expected)
+                elif len(matches) != 1 or isinstance(matches[0], (list, dict)):
+                    assert actual == "invalid", (name, document, actual)
+                elif matches[0] is None:
+                    assert actual == "NULL", (name, document, actual)
+                else:
+                    assert actual == json.dumps(matches[0]), (name, document, actual)
+        assert execute("range-query-" + name, None).stdout.strip() == "NULL", name
 
 
 def verify_packet(client, family, directory, env=None):

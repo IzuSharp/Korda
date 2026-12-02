@@ -24,7 +24,7 @@ internal static class MySqlJsonSubscriptWriter
         // and MariaDB disagree on last-relative ranges over a scalar passed directly
         // to JSON_EXTRACT. Normalize it once, and clip each range against its length.
         writer.Write("(SELECT CASE WHEN parts.v IS NULL OR OCTET_LENGTH(parts.v) NOT BETWEEN 1 AND @@max_allowed_packet THEN " +
-            "(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS overflow WHERE parts.v IS NULL OR parts.v IS NOT NULL) " +
+            "(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS overflow WHERE parts.v IS NULL OR OCTET_LENGTH(parts.v) NOT BETWEEN 1 AND @@max_allowed_packet) " +
             "ELSE parts.v END FROM (SELECT ");
         if (ranges.Count > 1) writer.Write("JSON_MERGE_PRESERVE(");
         for (int i = 0; i < ranges.Count; i++)
