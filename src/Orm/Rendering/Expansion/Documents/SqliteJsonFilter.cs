@@ -37,8 +37,20 @@ internal static class SqliteJsonFilter
         else
         {
             if (!Take(ref input, "@") || negative && operandGroups == 0) return null;
-            bool type = Take(ref input, ".");
-            if (type && (!Take(ref input, "type") || !Take(ref input, "(") || !Take(ref input, ")"))) return null;
+            string? member = null;
+            bool type = false;
+            if (Take(ref input, "."))
+            {
+                var token = Member(ref input);
+                if (token is null) return null;
+                type = token.Equals("type", StringComparison.OrdinalIgnoreCase) && Take(ref input, "(");
+                if (type)
+                {
+                    if (!Take(ref input, ")")) return null;
+                }
+                else if ((member = SingleTargetJsonPath.Normalize("$." + token, DatabaseFamily.Sqlite)) is null)
+                    return null;
+            }
             char comparison;
             if (Take(ref input, "==")) comparison = '=';
             else if (Take(ref input, "!=") || Take(ref input, "<>")) comparison = '!';
@@ -57,7 +69,7 @@ internal static class SqliteJsonFilter
             {
                 var value = CompareLiteral(ref input, comparison);
                 if (value is null) return null;
-                step = new(negative ? 'n' : 'p', comparison + value);
+                step = new(negative ? 'n' : 'p', comparison + value, FilterMember: member);
             }
         }
         int remaining = groups + operandGroups;
@@ -72,7 +84,7 @@ internal static class SqliteJsonFilter
             step = step.Kind switch
             {
                 'e' or 'v' => new(known ? 'W' : 'w', step.Path),
-                'p' or 'n' => new(known ? 'k' : 'u', step.Path),
+                'p' or 'n' => step with { Kind = known ? 'k' : 'u' },
                 _ => new(known ? 'W' : 'w', "$") // Item-type comparisons are always known.
             };
         }
@@ -209,13 +221,20 @@ internal static class SqliteJsonFilter
         string type = SqliteJsonSequenceWriter.TypeName(item);
         string unknownMember = strict ? "json_type(" + item + ",s.p) IS NULL" : "0";
         var valueComparisons = steps.Where(step => step.Kind is 'p' or 'n' or 'u' or 'k').ToArray();
-        bool ordered = valueComparisons.Any(step => !IsBooleanOrNull(step));
-        bool simple = valueComparisons.Any(IsBooleanOrNull);
+        var direct = valueComparisons.Where(step => step.FilterMember is null).ToArray();
+        bool ordered = direct.Any(step => !IsBooleanOrNull(step));
+        bool simple = direct.Any(IsBooleanOrNull);
         string comparison = "";
+        if (direct.Length != valueComparisons.Length)
+        {
+            string guard = direct.Length == 0 ? "" : " AND s.member_path IS NOT NULL";
+            comparison = "WHEN s.op IN ('p','n','u','k')" + guard + " THEN " +
+                KeepComparison(SqliteJsonOrderedComparison.State(item, strict, member: true));
+        }
         if (simple)
         {
             string guard = ordered ? " AND substr(s.p,2,1) IN ('n','t','f')" : "";
-            comparison = "WHEN s.op IN ('p','n','u','k')" + guard + " THEN " +
+            comparison += " WHEN s.op IN ('p','n','u','k')" + guard + " THEN " +
                 KeepComparison(SqliteJsonFilterComparison.State(item, strict));
         }
         if (ordered)

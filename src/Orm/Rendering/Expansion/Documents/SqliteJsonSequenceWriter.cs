@@ -4,7 +4,8 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonSequenceWriter
 {
-    internal readonly record struct Step(char Kind, string Path, IReadOnlyList<SqliteJsonSubscripts.Range>? Ranges = null);
+    internal readonly record struct Step(char Kind, string Path, IReadOnlyList<SqliteJsonSubscripts.Range>? Ranges = null,
+        string? FilterMember = null);
 
     private static readonly (string Name, char Op)[] ItemMethods = [
         ("type()", 't'), ("size()", 's'), ("abs()", 'a'), ("floor()", 'f'), ("ceiling()", 'c'),
@@ -106,7 +107,9 @@ internal static class SqliteJsonSequenceWriter
             writer.Write(strict ? "SELECT d AS j, NULL AS many, 0 AS failed" : "SELECT d AS j, NULL AS many");
             return;
         }
-        writer.Write("WITH RECURSIVE steps(i, part, op, p, start_last, first, end_last, final) AS (VALUES ");
+        bool hasFilterMember = steps.Any(step => step.FilterMember is not null);
+        writer.Write("WITH RECURSIVE steps(i, part, op, p, start_last, first, end_last, final" +
+            (hasFilterMember ? ",member_path" : "") + ") AS (VALUES ");
         for (int i = 0; i < steps.Count; i++)
         {
             var step = steps[i];
@@ -119,9 +122,16 @@ internal static class SqliteJsonSequenceWriter
                 {
                     var range = ranges[part];
                     writer.Write((range.First.FromLast ? ",1," : ",0,") + range.First.Offset.ToString(CultureInfo.InvariantCulture));
-                    writer.Write((range.Last.FromLast ? ",1," : ",0,") + range.Last.Offset.ToString(CultureInfo.InvariantCulture) + ")");
+                    writer.Write((range.Last.FromLast ? ",1," : ",0,") + range.Last.Offset.ToString(CultureInfo.InvariantCulture));
                 }
-                else writer.Write(",0,0,0,0)");
+                else writer.Write(",0,0,0,0");
+                if (hasFilterMember)
+                {
+                    writer.Write(",");
+                    if (step.FilterMember is null) writer.Write("NULL");
+                    else writer.Visit(path with { Value = new TypedLiteral.TextValue(step.FilterMember) }, 0);
+                }
+                writer.Write(")");
             }
         }
         bool members = steps.Any(step => step.Kind == 'o');

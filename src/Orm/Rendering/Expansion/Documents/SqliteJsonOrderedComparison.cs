@@ -5,14 +5,40 @@ internal static class SqliteJsonOrderedComparison
     // Numeric ordering compares sign, decimal point position and significant digits.
     // UTF-16 files need an explicit code-point key for string ordering. SQLite's
     // binary collation follows the database byte representation.
-    internal static string State(string item, bool strict)
+    internal static string State(string item, bool strict, bool member = false)
     {
         string arguments = strict ? "SELECT 0," + item :
             "SELECT c.key,CASE WHEN json_type(" + item + ")='array' THEN (" + item +
             ") -> CAST(c.key AS INTEGER) ELSE " + item +
             " END FROM json_each(CASE WHEN json_type(" + item + ")='array' THEN " + item + " ELSE '[0]' END) c";
+        string members = "";
+        if (member)
+        {
+            // Lax member access unwraps a parent array, then comparison unwraps its
+            // projected values. A missing strict member is unknown. A missing lax
+            // member contributes no pair. Keep the last member for duplicate names.
+            members = $$"""
+                objects(idx,obj) AS (
+                  {{arguments}} UNION ALL SELECT idx,json_remove(obj,s.member_path) FROM objects
+                  WHERE json_remove(obj,s.member_path) -> s.member_path IS NOT NULL
+                ), projected(j) AS MATERIALIZED (
+                  SELECT obj -> s.member_path FROM objects
+                  WHERE obj -> s.member_path IS NULL OR json_remove(obj,s.member_path) -> s.member_path IS NULL
+                ),
+                """;
+            arguments = strict ? "SELECT row_number() OVER(), j FROM projected" : """
+                SELECT row_number() OVER(),CASE WHEN json_type(j)='array' THEN j -> CAST(c.key AS INTEGER) ELSE j END
+                FROM projected JOIN json_each(CASE WHEN json_type(j)='array' THEN j ELSE '[0]' END) c
+                WHERE j IS NOT NULL
+                """;
+        }
+        string literalKinds = member ? """
+            WHEN kind IS NULL THEN 1
+            WHEN kind='null' OR substr(s.p,2)='null' OR kind IN ('true','false') AND substr(s.p,2) IN ('true','false')
+              THEN 2*CASE WHEN kind=substr(s.p,2) THEN substr(s.p,1,1)='=' ELSE substr(s.p,1,1)='!' END
+            """ : "WHEN kind='null' THEN CASE WHEN substr(s.p,1,1)='!' THEN 2 ELSE 0 END";
         return $$"""
-            (WITH RECURSIVE args(i,j) AS MATERIALIZED (
+            (WITH RECURSIVE {{members}}args(i,j) AS MATERIALIZED (
                SELECT -1,substr(s.p,2) UNION ALL {{arguments}}
              ), kind(i,j,t) AS MATERIALIZED (
                SELECT i,j,json_type(j) FROM args
@@ -51,7 +77,7 @@ internal static class SqliteJsonOrderedComparison
                FROM kind a LEFT JOIN keys l ON l.i=a.i LEFT JOIN keys r ON r.i=-1 WHERE a.i>=0
              )
              SELECT coalesce(max(CASE
-               WHEN kind='null' THEN CASE WHEN substr(s.p,1,1)='!' THEN 2 ELSE 0 END
+               {{literalKinds}}
                WHEN cmp IS NULL THEN 1
                ELSE 2*CASE substr(s.p,1,1) WHEN '=' THEN cmp=0 WHEN '!' THEN cmp<>0
                  WHEN '<' THEN cmp<0 WHEN 'L' THEN cmp<=0 WHEN '>' THEN cmp>0 ELSE cmp>=0 END END),0)
