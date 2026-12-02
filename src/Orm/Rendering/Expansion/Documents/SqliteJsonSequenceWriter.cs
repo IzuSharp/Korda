@@ -110,7 +110,7 @@ internal static class SqliteJsonSequenceWriter
                 else writer.Write(",0,0,0,0)");
             }
         }
-        bool members = steps.Exists(step => step.Kind == 'o');
+        bool members = steps.Any(step => step.Kind == 'o');
         if (strict)
         {
             SqliteStrictJsonSequence.Write(steps.Count, wrapMultiple, members, writer);
