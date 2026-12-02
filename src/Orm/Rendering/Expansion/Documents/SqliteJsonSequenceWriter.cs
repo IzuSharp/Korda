@@ -8,10 +8,12 @@ internal static class SqliteJsonSequenceWriter
 
     // SQL/JSON lax member access unwraps one array level. Numeric access wraps a
     // non-array as a singleton. An explicit wildcard consumes one array level.
-    internal static List<Step>? Parse(string path)
+    internal static List<Step>? Parse(string path, out bool strict)
     {
         var trimmed = SqliteJsonSubscripts.TrimStart(path.AsSpan()).TrimEnd(" \t\r\n".AsSpan());
-        if (trimmed.StartsWith("lax", StringComparison.OrdinalIgnoreCase))
+        strict = trimmed.StartsWith("strict", StringComparison.OrdinalIgnoreCase);
+        if (strict) trimmed = SqliteJsonSubscripts.TrimStart(trimmed[6..]);
+        else if (trimmed.StartsWith("lax", StringComparison.OrdinalIgnoreCase))
             trimmed = SqliteJsonSubscripts.TrimStart(trimmed[3..]);
         path = trimmed.ToString();
         if (path.Length == 0 || path[0] != '$') return null;
@@ -61,11 +63,11 @@ internal static class SqliteJsonSequenceWriter
 
     // Walk JSON lexemes. json_each provides array indices only, because its SQL
     // value column rounds large numbers and removes the quotes around strings.
-    internal static void Write(IReadOnlyList<Step> steps, LiteralNode path, bool wrapMultiple, ISqlWriter writer)
+    internal static void Write(IReadOnlyList<Step> steps, LiteralNode path, bool strict, bool wrapMultiple, ISqlWriter writer)
     {
         if (steps.Count == 0)
         {
-            writer.Write("SELECT d AS j, NULL AS many");
+            writer.Write(strict ? "SELECT d AS j, NULL AS many, 0 AS failed" : "SELECT d AS j, NULL AS many");
             return;
         }
         writer.Write("WITH RECURSIVE steps(i, part, op, p, start_last, first, end_last, final) AS (VALUES ");
@@ -85,6 +87,11 @@ internal static class SqliteJsonSequenceWriter
                 }
                 else writer.Write(",0,0,0,0)");
             }
+        }
+        if (strict)
+        {
+            SqliteStrictJsonSequence.Write(steps.Count, wrapMultiple, writer);
+            return;
         }
         // Duplicate object names follow the last matching member. Removing an
         // earlier match preserves both the next member and its original JSON number.

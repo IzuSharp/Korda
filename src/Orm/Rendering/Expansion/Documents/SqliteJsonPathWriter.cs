@@ -21,7 +21,7 @@ internal static class SqliteJsonPathWriter
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
             || pathNode.Type != SqlTypes.Text.Descriptor)
             throw Reject("path", "A literal SQL/JSON path is required.");
-        if (SqliteJsonSequenceWriter.Parse(path.Value) is not { } steps)
+        if (SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps)
             throw Reject("path", "The path requires fixed member names, array indices or array wildcards.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
@@ -47,7 +47,8 @@ internal static class SqliteJsonPathWriter
         writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN 0 " +
             "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN 1 ELSE (SELECT ");
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
-        writer.Write(wrapsMany ? "CASE WHEN many IS NOT NULL THEN many ELSE " : "CASE WHEN many IS NOT NULL THEN 1 ELSE ");
+        writer.Write(strict ? "CASE WHEN failed THEN 1 " : "CASE ");
+        writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : "WHEN many IS NOT NULL THEN 1 ELSE ");
         if (query && !typedScalar)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
@@ -71,7 +72,7 @@ internal static class SqliteJsonPathWriter
         // OFFSET prevents flattening: the document and extracted item each evaluate once.
         // The derived-table aliases aren't in scope inside their input SELECTs.
         writer.Write(" END FROM (");
-        SqliteJsonSequenceWriter.Write(steps, pathNode, wrapsMany, writer);
+        SqliteJsonSequenceWriter.Write(steps, pathNode, strict, wrapsMany, writer);
         writer.Write(")) END FROM (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS d LIMIT 1 OFFSET 0)), coalesce(");
