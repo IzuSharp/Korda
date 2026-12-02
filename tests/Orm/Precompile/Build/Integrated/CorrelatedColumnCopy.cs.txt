@@ -31,7 +31,9 @@ internal static class CorrelatedColumnCopy
                 rows = Read(() => { Mark("document"); return JsonText.Parse("{}"); },
                     () => { Mark("key"); return 1; }, () => { Mark("type"); return custom; }, () => { Mark("session"); return session; });
             }
-            catch (InvalidOperationException error) when (ReferenceEquals(error, expected) && fail is not null) { }
+            catch (InvalidOperationException error) when (ReferenceEquals(error, expected) && fail is not (null or "copy")) { }
+            catch (KordaOrmException error) when (fail == "copy" && error is { Code: "KORM-BIND-005", Operation: "Capture" } &&
+                ReferenceEquals(error.InnerException, expected)) { }
             string[] order = ["document", "type", "key", "copy", "session"];
             int length = fail is null ? order.Length : Array.IndexOf(order, fail) + 1;
             if (!calls.SequenceEqual(order.Take(length)) ||
