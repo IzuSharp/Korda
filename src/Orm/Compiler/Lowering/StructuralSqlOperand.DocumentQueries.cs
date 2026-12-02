@@ -11,7 +11,7 @@ internal sealed partial class StructuralSqlOperand
         result = null;
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding ||
             binding.ResultRuleId is not ("document.closed-query" or "document.closed-change" or "document.nullable-value") &&
-            !DocumentScalar.HasOperandRoutes(binding) && binding.OperationId is not ("model.e13.jsonvalue.read-json" or "model.e13.jsonvalue.read-path" or
+            !DocumentScalar.HasOperandRoutes(binding) && binding.OperationId is not ("document.is-json" or "document.is-not-json" or "model.e13.jsonvalue.read-json" or "model.e13.jsonvalue.read-path" or
                 "model.e13.jsonvalue.replace-json" or "model.e13.jsonvalue.replace-path" or
                 "model.e13.jsonarraylength.read-field" or "model.e13.jsonarraylength.replace-field" or
                 "model.e13.jsonkeyexists.read-json" or "model.e13.jsonkeyexists.replace-json" or
@@ -35,7 +35,9 @@ internal sealed partial class StructuralSqlOperand
             {
                 JsonConstructionNode { Operation: FunctionId.JsonArrayLength or FunctionId.JsonKeyExists } => "json",
                 JsonConstructionNode { Operation: FunctionId.JsonbArrayLength or FunctionId.JsonbKeyExists } => "jsonb",
-                _ => throw new Unproved(input, "ORMPC008", "Expected a JSON array length or key test.")
+                PredicateNode { Operation: PredicateOperation.IsJson } => "isjson",
+                NotNode { Expression: PredicateNode { Operation: PredicateOperation.IsJson } } => "isnotjson",
+                _ => throw new Unproved(input, "ORMPC008", "The receiver does not expose the requested JSON operand.")
             };
             RecordReceiverOperation(binding, input, family);
         }
@@ -56,6 +58,11 @@ internal sealed partial class StructuralSqlOperand
 
     private static object? ReadJsonQuery(string name, object?[] args, IOperation input) => (name, args) switch
     {
+        (nameof(Sql.IsJson) or nameof(Sql.IsNotJson), [IField field]) =>
+            StructuralFieldDispatch.Visit(field, new DocumentPredicate(name, null), input),
+        (nameof(JsonModelOperations.GetIsJsonField), [Condition model]) => model.GetIsJsonField(),
+        (nameof(JsonModelOperations.WithIsJsonField), [Condition model, IField field]) =>
+            StructuralFieldDispatch.Visit(field, new DocumentPredicate(name, model), input),
         (nameof(Sql.JsonArrayLength), [Field<JsonText> value]) => Sql.JsonArrayLength(value),
         (nameof(Sql.JsonArrayLength), [Field<JsonText?> value]) => Sql.JsonArrayLength(value),
         (nameof(Sql.JsonbArrayLength), [Field<JsonbText> value]) => Sql.JsonbArrayLength(value),
@@ -110,6 +117,13 @@ internal sealed partial class StructuralSqlOperand
             nameof(JsonModelOperations.WithJsonValuePath) => Source.WithJsonValuePath(field),
             _ => Source.WithJsonArrayLengthField(field)
         };
+    }
+
+    private sealed record DocumentPredicate(string Method, Condition? Source) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => Source is not null
+            ? Source.WithIsJsonField(field)
+            : Method == nameof(Sql.IsNotJson) ? field.IsNotJson() : field.IsJson();
     }
 
     private sealed record KeyReplacement(string Name, Condition Source) : IStructuralFieldOperation

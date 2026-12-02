@@ -660,6 +660,16 @@ var jsonNullTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new J
 jsonNull["ReceiverOperations"]!.AsArray().RemoveAt(2);
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonNullTable.ToJsonString())), "JSON array subqueries require their own null-option route");
 
+var jsonPolarity = rows.Single(row => (string?)row!["MethodName"] == "GetIsJsonField")!.DeepClone();
+var polarityTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonPolarity) };
+jsonPolarity["ReceiverOperations"]![1]!["OperationId"] = "model.e13.isjson.read-field";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(polarityTable.ToJsonString())), "The negated JSON predicate requires its own operand identity.");
+
+var resultPolicy = rows.Single(row => (string?)row!["DocumentationId"] == JsonOutcomeBinding.ReturningId)!.DeepClone();
+var resultPolicies = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(resultPolicy) };
+resultPolicy["ReceiverOperations"]!.AsArray().RemoveAt(3);
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(resultPolicies.ToJsonString())), "JSON RETURNING must preserve the array query receiver.");
+
 var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));
 var firstSymbol = (IMethodSymbol)model.GetSymbolInfo(first).Symbol!;

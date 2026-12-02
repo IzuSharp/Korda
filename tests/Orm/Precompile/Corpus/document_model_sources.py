@@ -212,6 +212,10 @@ def write(output, only=None):
             if example is not None:
                 routes = {arm["OperationId"] for arm in indexed[symbol].get("ReceiverOperations", [])}
                 selected = row["OperationId"] if row["OperationId"] in routes else None
+                if selected == "document.returning" and not is_model:
+                    kind = row["DeclaringType"].removeprefix("org.jooq.").removesuffix("ReturningStep").lower()
+                    selected = f"model.e13.{kind}.replace-returning"
+                    assert selected in routes
                 binary = method["MethodName"].startswith("Jsonb") and method["DeclaringType"] == "Korda.Orm.Sql" and row["DeclaringType"] == "org.jooq.impl.DSL"
                 denied = {"Sqlite": "KORM-DIALECT-001/Sqlite.Type", "MySql": "KORM-DIALECT-001/mysql.type",
                           "MariaDb": "KORM-DIALECT-001/mariadb.type"} if binary else {}

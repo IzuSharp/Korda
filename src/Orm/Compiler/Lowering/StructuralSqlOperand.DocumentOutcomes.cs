@@ -36,7 +36,8 @@ internal sealed partial class StructuralSqlOperand
             var args = new object?[method.Parameters.Length];
             foreach (var argument in call.Arguments) args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
             value = StructuralDocumentConstructor.Outcome(method.Name, args, input);
-            if (model) RecordReceiverOperation(binding, input, StructuralDocumentConstructor.ReceiverKind(args[0], input));
+            if (model || binding.OperationId == "document.returning")
+                RecordReceiverOperation(binding, input, StructuralDocumentConstructor.ReceiverKind(args[0], input));
         }
         IncludesStructuralQuery = true;
         recipes.Add(binding.ReplayRecipeId);

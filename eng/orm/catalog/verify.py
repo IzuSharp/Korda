@@ -504,14 +504,29 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
                 raise ValueError(f"ORMPC026 invalid shared serialized-data or aggregate-order routes for {row['DocumentationId']}")
             continue
-        if row["DeclaringType"] == "Korda.Orm.XmlModelOperations" and row["MethodName"] in {"GetXmlDocumentField", "WithXmlDocumentField"}:
+        xml_predicate = row["DeclaringType"] == "Korda.Orm.XmlModelOperations" and row["MethodName"] in {"GetXmlDocumentField", "WithXmlDocumentField"}
+        json_predicate = row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {"GetIsJsonField", "WithIsJsonField"}
+        if xml_predicate or json_predicate:
             suffix = "replace-field" if row["MethodName"].startswith("With") else "read-field"
-            arms = [{"ReceiverKind": kind, "OperationId": f"model.e14.{kind}.{suffix}", "AvailabilityId": f"model.e14.{kind}.{suffix}"}
-                    for kind in ("isdocument", "isnotdocument")]
+            family = "e14" if xml_predicate else "e13"
+            kinds = ("isdocument", "isnotdocument") if xml_predicate else ("isjson", "isnotjson")
+            arms = [{"ReceiverKind": kind, "OperationId": f"model.{family}.{kind}.{suffix}", "AvailabilityId": f"model.{family}.{kind}.{suffix}"}
+                    for kind in kinds]
             if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
-                    row["ReceiverRole"] != "Field" or operations.get(key) != {arm["OperationId"] for arm in arms} or
+                    row["ReceiverRole"] != ("Field" if xml_predicate else "None") or operations.get(key) != {arm["OperationId"] for arm in arms} or
                     any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
-                raise ValueError(f"ORMPC026 invalid XML document test routes for {row['DocumentationId']}")
+                raise ValueError(f"ORMPC026 invalid document predicate model routes for {row['DocumentationId']}")
+            continue
+        if row["DocumentationId"] == "M:Korda.Orm.Sql.Returning``2(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1})":
+            arms = [{"ReceiverKind": "field", "OperationId": "document.returning", "AvailabilityId": "default"}]
+            for kind in ("jsonarray", "jsonarrayagg", "jsonarrayquery", "jsonobject", "jsonobjectagg", "jsonquery", "jsonvalue"):
+                op = f"model.e13.{kind}.replace-returning"
+                arms.append({"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op})
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or row["ResultRuleId"] != "field.target-descriptor" or
+                    operations.get(key) != {arm["OperationId"] for arm in arms} or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                raise ValueError("ORMPC026 invalid SQL/JSON RETURNING operation and model receivers")
             continue
         if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {
                 "GetJsonOnEmpty", "WithJsonOnEmpty", "GetJsonOnError", "WithJsonOnError", "GetJsonReturning", "WithoutJsonReturning"}:

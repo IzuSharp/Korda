@@ -483420,7 +483420,7 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.SqlFieldOperand",
-      "OperationId": "model.e13.isjson.read-field",
+      "OperationId": null,
       "ReceiverRole": "None",
       "ParameterRoles": [
         {
@@ -483435,7 +483435,19 @@
       "ResultRuleId": "field.retain-descriptor",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.JsonModelOperations.GetIsJsonField",
-      "AvailabilityId": "model.e13.isjson.read-field"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "isjson",
+          "OperationId": "model.e13.isjson.read-field",
+          "AvailabilityId": "model.e13.isjson.read-field"
+        },
+        {
+          "ReceiverKind": "isnotjson",
+          "OperationId": "model.e13.isnotjson.read-field",
+          "AvailabilityId": "model.e13.isnotjson.read-field"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -483452,7 +483464,7 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.Condition",
-      "OperationId": "model.e13.isjson.replace-field",
+      "OperationId": null,
       "ReceiverRole": "None",
       "ParameterRoles": [
         {
@@ -483474,7 +483486,19 @@
       "ResultRuleId": "condition.three-valued",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.JsonModelOperations.WithIsJsonField",
-      "AvailabilityId": "model.e13.isjson.replace-field"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "isjson",
+          "OperationId": "model.e13.isjson.replace-field",
+          "AvailabilityId": "model.e13.isjson.replace-field"
+        },
+        {
+          "ReceiverKind": "isnotjson",
+          "OperationId": "model.e13.isnotjson.replace-field",
+          "AvailabilityId": "model.e13.isnotjson.replace-field"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -494447,7 +494471,7 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.Field`1<!!1>",
-      "OperationId": "document.returning",
+      "OperationId": null,
       "ReceiverRole": "Field",
       "ParameterRoles": [
         {
@@ -494469,7 +494493,49 @@
       "ResultRuleId": "field.target-descriptor",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.Returning",
-      "AvailabilityId": "default"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "field",
+          "OperationId": "document.returning",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "jsonarray",
+          "OperationId": "model.e13.jsonarray.replace-returning",
+          "AvailabilityId": "model.e13.jsonarray.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonarrayagg",
+          "OperationId": "model.e13.jsonarrayagg.replace-returning",
+          "AvailabilityId": "model.e13.jsonarrayagg.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonarrayquery",
+          "OperationId": "model.e13.jsonarrayquery.replace-returning",
+          "AvailabilityId": "model.e13.jsonarrayquery.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonobject",
+          "OperationId": "model.e13.jsonobject.replace-returning",
+          "AvailabilityId": "model.e13.jsonobject.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonobjectagg",
+          "OperationId": "model.e13.jsonobjectagg.replace-returning",
+          "AvailabilityId": "model.e13.jsonobjectagg.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonquery",
+          "OperationId": "model.e13.jsonquery.replace-returning",
+          "AvailabilityId": "model.e13.jsonquery.replace-returning"
+        },
+        {
+          "ReceiverKind": "jsonvalue",
+          "OperationId": "model.e13.jsonvalue.replace-returning",
+          "AvailabilityId": "model.e13.jsonvalue.replace-returning"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
