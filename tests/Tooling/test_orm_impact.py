@@ -382,7 +382,7 @@ class OrmImpactTests(unittest.TestCase):
         p = self.plan("tests/Orm/Precompile/Coverage/Names.cs")
         self.assertEqual(actions(p), {"orm.precompile.coverage"})
         self.assertEqual(p["resources"]["orm.precompile.coverage"], ["dotnet"])
-        for name in ("IntegerCaptures.json", "fixed_row_fields.py"):
+        for name in ("IntegerCaptures.json", "fixed_row_fields.py", "fixed_row_comparisons.py"):
             path = "tests/Orm/Precompile/Corpus/" + name
             p = self.plan(path)
             self.assertEqual(p["reasons"]["orm-precompile-coverage"], [path])
