@@ -25,6 +25,20 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(binding.ReplayRecipeId);
             return true;
         }
+        if (binding.ResultRuleId == binding.OperationId + ".result" && method.Arity == 2 && call.Arguments.Length == 2 &&
+            AggregateFieldRecipes.Function(binding) is { } statistic &&
+            statistic is AggregateId.Corr or AggregateId.CovarPop or AggregateId.CovarSamp or AggregateId.RegrAvgX or
+                AggregateId.RegrAvgY or AggregateId.RegrCount or AggregateId.RegrIntercept or AggregateId.RegrR2 or
+                AggregateId.RegrSlope or AggregateId.RegrSXX or AggregateId.RegrSXY or AggregateId.RegrSYY)
+        {
+            if (Arguments() is not [IField y, IField x]) throw StructuralSetAggregate.Unknown(call);
+            result = statistic == AggregateId.RegrCount
+                ? Sql.NumericSetAggregate(statistic, SqlTypes.Int64, false, y, x)
+                : Sql.NumericSetAggregate(statistic, SqlTypes.NullableFloat64, false, y, x);
+            recipes.Add(binding.ReplayRecipeId!);
+            IncludesStructuralQuery = true;
+            return true;
+        }
         if (binding.ResultRuleId is not ("aggregate.row-count" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "aggregate.table-count" or "aggregate.closed-model") ||
             binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{method.ContainingType.Name}.{method.Name}") return false;
         var operands = Arguments();
