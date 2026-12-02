@@ -69,14 +69,19 @@ internal static class CompiledSiteEmitter
         var sourceMethod = queryCall?.TargetMethod ?? (querySource as IPropertyReferenceOperation)?.Property.GetMethod;
         if (querySource.Syntax is not ExpressionSyntax query || sourceMethod?.ContainingAssembly.Name != "Korda.Orm.Language" ||
             (queryCall is null && plan.StructuralQuery?.Source.Syntax != query) ||
-            plan.Conditional is null && plan.Variants is not [{ VariantIndex: 0, SelectorPath.IsEmpty: true }])
+            plan.FiniteQuery is null && plan.Conditional is null && plan.Variants is not [{ VariantIndex: 0, SelectorPath.IsEmpty: true }])
             return false;
         var expression = plan.ScalarExpression;
         var choice = plan.Conditional;
-        bool wholeQuery = plan.StructuralInputQuery is not null || plan.StructuralQuery is not null || plan.FixedCte is not null || plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
+        bool wholeQuery = plan.FiniteQuery is not null || plan.StructuralInputQuery is not null || plan.StructuralQuery is not null || plan.FixedCte is not null || plan.DtoProjection is not null || plan.IsNonQuery || plan.SchemaReturning is not null || plan.SchemaProjection is not null || expression?.IsQuery == true;
         if (plan.FixedCte is { } cte)
         {
             if (cte.With.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(cte.Recipes)) return false;
+        }
+        else if (plan.FiniteQuery is { } branches)
+        {
+            if (local != branches.Region.Local || branches.SelectedDefinition.Length != plan.Variants.Length ||
+                plan.Variants.Any(v => v.SelectorPath.Length != branches.Region.Branches.Length)) return false;
         }
         else if (plan.StructuralInputQuery is { } array)
         {
@@ -184,7 +189,13 @@ internal static class CompiledSiteEmitter
             : plan.DtoProjection?.ResultTypeName ?? plan.StructuralInputQuery?.DtoResultType ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
-        if (plan.FixedCte is { } fixedCte)
+        ImmutableArray<(InvocationExpressionSyntax, ExpressionSyntax)> branchAssignments = [];
+        if (plan.FiniteQuery is { } finite)
+        {
+            (edits, branchAssignments, helpers) = FiniteQueryEmitter.Build(finite, plan, qualified);
+            replayQuery = "field.Replay()";
+        }
+        else if (plan.FixedCte is { } fixedCte)
         {
             edits = [new(query.Span, "new " + qualified + ".Args()")];
             helpers = FixedCteEmitter.Helpers(fixedCte);
@@ -232,6 +243,7 @@ internal static class CompiledSiteEmitter
         else
             (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, edits,
                 operand.Rewrite, staticCall, wholeQuery);
+        if (!branchAssignments.IsEmpty) localReplacement = localReplacement! with { OtherDefinitions = branchAssignments };
         if (local is { DiscardedDefinitions.IsEmpty: false } rebound)
         {
             var discarded = ImmutableArray.CreateBuilder<(InvocationExpressionSyntax, ExpressionSyntax)>();
@@ -247,7 +259,7 @@ internal static class CompiledSiteEmitter
                 var originalDefinition = (InvocationExpressionSyntax)definition.Syntax;
                 discarded.Add((originalDefinition, QueryExpressionRewriter.ReplaceWhole(originalDefinition, construction)));
             }
-            localReplacement = localReplacement! with { DiscardedDefinitions = discarded.ToImmutable() };
+            localReplacement = localReplacement! with { OtherDefinitions = discarded.ToImmutable() };
             helpers += $"\n    internal static Args Discard<T>({Orm}CapturedParameter<T> value) => default;\n";
         }
         var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync");
@@ -295,8 +307,10 @@ internal static class CompiledSiteEmitter
                     string relations = template.RenderRelationCount == 0 ? "" : ", " + template.RenderRelationCount.ToString(System.Globalization.CultureInfo.InvariantCulture);
                     fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = {create}(Template{index}, Validate{index}, static s => new Factory{index}(s){relations});");
                 }
-                fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
+                fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures, sharedBranchToken: plan.FiniteQuery is not null));
                 string matches = guarded ? $"{Exec}OrmSession.MatchesCompiledProfile(session, {profile})" : $"session.Profile == {profile}";
+                if (plan.FiniteQuery is { } branch)
+                    matches = $"field.Path == {variant.VariantIndex} && field.Definition == {branch.SelectedDefinition[variant.VariantIndex]} && " + matches;
                 if (plan.Conditional != null) matches = (variant.VariantIndex == 0 ? "field.First" : "!field.First") + " && " + matches;
                 dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");
                 index++;

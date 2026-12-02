@@ -89,6 +89,7 @@ if (suite is "all" or "binding")
     ScopedPolicyCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     OrderedDtoCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ReboundQueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    FiniteQueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     var emptyDefaults = Analyze(rows, SqlPrecompilePolicy.Auto, []);
     Check(emptyDefaults[0].Plan?.ProfileCandidates is [{ Name: "lite" }] &&
         emptyDefaults[1].Diagnostic is { Code: "ORMPC027", Severity: ProtocolSeverity.Info },

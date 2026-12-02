@@ -170,6 +170,26 @@ internal static class FluentFrontend
                 region.DiscardedDefinitions.Any(old => old.Syntax.Span.Contains(d.Location.SourceSpan)));
             if (missing is not null) return Reject(site, query, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan);
         }
+        if (query is ILocalReferenceOperation branched && scalarTerminal.RowType.SpecialType == SpecialType.System_Int32 &&
+            FiniteQueryRegion.Resolve(model, branched, terminal, token) is { } finite)
+        {
+            site = site with { QueryLocal = finite.Local };
+            var missing = missingInputs.FirstOrDefault(d => finite.Local.Span.Contains(d.Location.SourceSpan));
+            if (missing is not null) return Reject(site, branched, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan);
+            if (!ContextEligibility.Allows(model, terminal.Syntax, token)) return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            int product = 1;
+            foreach (var branch in finite.Branches)
+            {
+                if (product > maxVariants / branch.Definitions.Length)
+                    return Reject(site, branch.Selector, "ORMPC010", $"The finite selectors exceed KordaOrmMaxVariants={maxVariants}.");
+                product *= branch.Definitions.Length;
+            }
+            ScalarProblem? problem = null;
+            var outcome = Lower(rejected => FiniteQueryCompiler.Compile(model, site, finite, terminal, endpoint, scalarTerminal,
+                matcher, profiles, rejected, token, out problem), branched);
+            return problem is null ? outcome : Reject(site, problem.Origin, problem.Code, problem.Reason);
+        }
         if (query is IPropertyReferenceOperation { Property.GetMethod: { } getter } &&
             matcher.Match(getter).Binding is { OperationId: "cte.model.select-body", ResultRuleId: "cte.query-model" } or
                 { OperationId: "select.destination.source", ResultRuleId: "query.select-model" })
