@@ -31,6 +31,12 @@ def rendering_abi(row):
         "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
             ("Rendering", "Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.SqlStatement", "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
              "Korda.Orm.RenderedMutationTemplate", "execution.render"),
+        "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.Mutation,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)":
+            ("Rendering", "Korda.Orm.SqlRenderer", "Render", ["Korda.Orm.Mutation", "Korda.Orm.SqlProfile", "Korda.Orm.RenderShape"],
+             "Korda.Orm.RenderedMutationTemplate", "execution.render"),
+        "M:Korda.Orm.SqlRenderer.RenderAndBind(Korda.Orm.Mutation,Korda.Orm.SqlProfile,Korda.Orm.ParameterValues)":
+            ("Rendering", "Korda.Orm.SqlRenderer", "RenderAndBind", ["Korda.Orm.Mutation", "Korda.Orm.SqlProfile", "Korda.Orm.ParameterValues"],
+             "Korda.Orm.BoundMutation", "execution.render-and-bind"),
         "M:Korda.Orm.RenderedMutationTemplate.Bind(Korda.Orm.ParameterValues)":
             ("Contracts", "Korda.Orm.RenderedMutationTemplate", "Bind", ["Korda.Orm.ParameterValues"], "Korda.Orm.BoundMutation", "execution.bind"),
     }
