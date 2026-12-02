@@ -18,10 +18,10 @@ def column(name="Int32", nullable=False, tag=None):
     return f'table.Column("{sql_name}{"_null" if nullable else ""}", SqlTypes.{sql_type})'
 
 
-def direct(method):
+def direct(row, method):
     name = method["MethodName"]
     types = [param["Type"] for param in method["Parameters"]]
-    collection = collection_factory(method, column)
+    collection = collection_factory(row, method, column)
     if collection is not None:
         return collection
     first = types[0] if types else ""
@@ -111,7 +111,7 @@ def write(output, only=None):
             if only is not None and row["Id"] not in only:
                 continue
             for method in row["CSharpMethods"]:
-                recipe = direct(method)
+                recipe = direct(row, method)
                 if recipe:
                     cases.append((row, method, *recipe))
     records = []
@@ -131,7 +131,9 @@ def write(output, only=None):
                               f'        return {check} ? 1 : throw new InvalidOperationException($"Unexpected aggregate value {{value}}.");' , "    }"])
                 if not prefix:
                     records.append({"group": group, "method": member, "source": row["Id"], "symbol": documentation_id(method),
-                                    "refusals": refusals(method)})
+                                    "refusals": refusals(row, method)})
+                    if method["MethodName"] == "OrderBy":
+                        records[-1]["selectedOperation"] = row["OperationId"]
             lines.append("}")
         lines.extend([f"internal static class {group}Controls", "{",
                       "    internal static void Run(Action<string,Func<OrmSession,int>,Func<OrmSession,int>> check)", "    {"])

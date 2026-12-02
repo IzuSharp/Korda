@@ -65,7 +65,7 @@ internal static partial class StaticTemplateEmitter
     };
 
     private static string RuntimeType(SqlTypeDescriptor descriptor) =>
-        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : PostgresDriverRange.Keyword(descriptor) ?? ArrayCaptureCarrier.Keyword(descriptor) ?? ScalarValueType.Of(descriptor).Keyword;
+        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : PostgresDriverRange.Keyword(descriptor) ?? ArrayCaptureCarrier.ResultKeyword(descriptor) ?? ScalarValueType.Of(descriptor).Keyword;
 
     internal static string FieldType(SqlTypeDescriptor descriptor) =>
         descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity && descriptor.Nullability == SqlNullability.Nullable

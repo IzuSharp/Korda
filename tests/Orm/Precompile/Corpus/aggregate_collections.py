@@ -1,7 +1,7 @@
 """Observable order, separators, insertion of duplicates and binary results for collection aggregates."""
 
 
-def factory(method, column):
+def factory(row, method, column):
     name = method["MethodName"]
     parameters = [item["Type"] for item in method["Parameters"]]
     value = column("Text")
@@ -11,9 +11,13 @@ def factory(method, column):
         count = 2 if name.endswith("Distinct") else 4
         return expr, f"value is SqlArray<int> a && a.Count == {count} && a[0] == 8 && a[{count-1}] == 2"
     if name == "OrderBy":
+        array = row["DeclaringType"] == "org.jooq.ArrayAggOrderByStep"
+        value = column() if array else value
         key = value + ".Desc()"
         keys = f"(System.Collections.Generic.IEnumerable<SortField>)new SortField[] {{ {key} }}" if "IEnumerable" in parameters[1] else key
-        return f'Sql.ListAgg({value}, Sql.Literal("|")).OrderBy({keys})', 'value?.ToString() == "h|b|b|b"'
+        if array:
+            return f"Sql.ArrayAgg({value}).OrderBy({keys})", "value is SqlArray<int> a && a.Count == 4 && a[0] == 8 && a[3] == 2"
+        return f"Sql.GroupConcat({value}).OrderBy({keys})", 'value?.ToString() == "h,b,b,b"'
     if name == "Separator":
         delimiter = '"|"' if parameters[1] == "System.String" else 'Sql.Literal("|")'
         return f'Sql.GroupConcat(Sql.Literal("z")).Separator({delimiter})', 'value?.ToString() == "z|z|z|z"'
@@ -42,7 +46,7 @@ def factory(method, column):
     return expr, f'value?.ToString() == "{expected}"'
 
 
-def refusals(method):
+def refusals(row, method):
     name = method["MethodName"]
     types = [p["Type"] for p in method["Parameters"]]
     sql_type = method["ReturnType"]
@@ -55,13 +59,14 @@ def refusals(method):
         mysql = sqlite = "KORM-DIALECT-001/aggregate.qualified-asterisk"
     if "Count" in name and types and "RowExpression" in types[0] and not types[0].startswith("Korda.Orm.RowExpression`1<"):
         sqlite = "KORM-DIALECT-001/count.distinct-tuple"
-    if name in {"Sum", "SumDistinct", "Avg", "AvgDistinct"} and "System.Decimal" in sql_type:
+    if (name in {"Avg", "AvgDistinct"} and "System.Decimal" in sql_type or
+            name in {"Sum", "SumDistinct"} and "System.Decimal" in types[0]):
         sqlite = "KORM-TYPE-004/Sqlite.Decimal"
     if name in {"ModeReference","MaxByReference","MinByReference"}:
         mysql = "KORM-DIALECT-001/ordered-set.lossless-integer-cell"
     if name == "ModeReference":
         sqlite = "KORM-DIALECT-001/ordered-set.sqlite-coordinate-transport"
-    if name in {"ArrayAgg","ArrayAggDistinct"}:
+    if name in {"ArrayAgg","ArrayAggDistinct"} or row["DeclaringType"] == "org.jooq.ArrayAggOrderByStep":
         mysql = sqlite = "KORM-DIALECT-001/aggregate.grammar"
     if name.startswith("BinaryListAgg"):
         sqlite = "KORM-DIALECT-001/binary-concat"
