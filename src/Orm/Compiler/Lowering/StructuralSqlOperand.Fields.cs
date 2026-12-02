@@ -107,6 +107,22 @@ internal sealed partial class StructuralSqlOperand
                 _ => throw new Unproved(call, "ORMPC004", "The physical column has no closed DDL field recipe.")
             };
         }
+        if (matcher.Match(method).Binding is { OperationId: "atom.a02.literal", DocumentationId:
+                "M:Korda.Orm.Sql.Literal``1(``0,Korda.Orm.SqlType{``0})", ReplayRecipeId: "Korda.Orm.Sql.Literal" } typedLiteral)
+        {
+            object? raw = null;
+            SqlTypeDescriptor? descriptor = null;
+            foreach (var argument in call.Arguments)
+            {
+                var part = Read(argument.Value, argument.Parameter!.Type);
+                if (argument.Parameter.Ordinal == 0) raw = part;
+                else descriptor = part as SqlTypeDescriptor;
+            }
+            if (descriptor is null) throw UnknownTypedLiteral(call);
+            var typed = StructuralDocumentConstructor.WithType(descriptor, new DeclaredLiteral(raw, call), call);
+            recipes.Add(typedLiteral.ReplayRecipeId);
+            return (IField)typed;
+        }
         if (method.ContainingType.Name != nameof(Sql) || method.Name != nameof(Sql.Literal) ||
             matcher.Match(method).Binding is not { OperationId: "atom.a02.literal", ReplayRecipeId: "Korda.Orm.Sql.Literal" } binding ||
             call.Arguments is not [{ Value: { } input, Parameter: { } parameter }])
@@ -144,4 +160,13 @@ internal sealed partial class StructuralSqlOperand
         }
         return field;
     }
+    private sealed record DeclaredLiteral(object? Value, IOperation Source) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type) => Value is T typed ? Sql.Literal(typed, type) :
+            Value is null && default(T) is null ? Sql.Literal(default(T)!, type) : throw UnknownTypedLiteral(Source);
+    }
+
+    private static Unproved UnknownTypedLiteral(IOperation source) =>
+        new(source, "ORMPC004", "The literal requires a known value and compatible declared SQL type.");
+
 }
