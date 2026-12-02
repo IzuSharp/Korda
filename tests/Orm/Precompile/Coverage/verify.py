@@ -38,6 +38,7 @@ def main():
         row_fields = Path(temp) / "row-fields"
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_fields.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/fixed_row_comparisons.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/scalar_operators.py", row_fields], check=True)
         subprocess.run([sys.executable, ROOT / "eng/orm/catalog/verify.py", "--package-output", catalog], check=True)
         subprocess.run(["dotnet", "run", "--project", HERE / "Korda.Orm.Precompile.Coverage.Tests.csproj",
                         "-c", args.configuration, "--", catalog, HERE.parent / "Corpus/SelectOne.json", args.profiles, row_fields],

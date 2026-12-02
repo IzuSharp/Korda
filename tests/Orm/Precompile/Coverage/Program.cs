@@ -52,6 +52,7 @@ Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
 PublicInventory.Verify(compilation, directory);
 FixedRowFieldCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 FixedRowComparisonCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
+ScalarOperatorCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 foreach (var (id, operation) in new[]
 {
     ("M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)", "execution.render"),

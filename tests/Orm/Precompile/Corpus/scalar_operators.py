@@ -1,0 +1,178 @@
+"""Build typed query and ordinary controls for the portable bit, numeric and character source operations."""
+import argparse
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[4]
+TYPES = {"Int16": ("short", "Int16"), "Int32": ("int", "Int32"), "Int64": ("long", "Int64"),
+         "Single": ("float", "Float32"), "Double": ("double", "Float64")}
+# Arguments exercise ordering as well as signed results. The expected values are independent of SQL rendering.
+NUMERIC = {
+    "Add": ((8, 3), 11), "Subtract": ((8, 3), 5), "Multiply": ((8, 3), 24), "Divide": ((9, 3), 3),
+    "IntegerDivide": ((8, 3), 2), "Modulo": ((8, 3), 2), "Negate": ((8,), -8), "Abs": ((-8,), 8),
+}
+BITS = {
+    "BitAnd": ((13, 6), 4), "BitOr": ((13, 6), 15), "BitXor": ((13, 6), 11),
+    "BitNand": ((13, 6), -5), "BitNor": ((13, 6), -16), "BitXNor": ((13, 6), -12),
+    "BitNot": ((13,), -14), "BitCount": ((13,), 3), "BitGet": ((21, 2), 1),
+    "Shl": ((5, 2), 20), "Shr": ((-8, 2), -2),
+}
+MATH = {"Abs": ((-8,), 8), "Minus": ((8,), -8), "Neg": ((8,), -8), "Sign": ((-8,), -1),
+        "Ceil": ((1.23,), 2), "Floor": ((1.23,), 1), "Square": ((3,), 9)}
+
+@dataclass(frozen=True)
+class Case:
+    symbol: str
+    operation: str
+    expression: str
+    expected: int | str
+    nullable_expression: str | None = None
+
+
+def documentation_id(method):
+    def name(t):
+        return re.sub(r"`\d+<", "{", t).replace(">", "}").replace("!!", "``")
+    arity = f"``{method['GenericArity']}" if method["GenericArity"] else ""
+    parameters = ",".join(name(p["Type"]) for p in method["Parameters"])
+    return f"M:{method['DeclaringType']}.{method['MethodName']}{arity}" + (f"({parameters})" if parameters else "")
+
+
+def operand(metadata, value):
+    field = metadata.startswith("Korda.Orm.Field`1<")
+    if field:
+        metadata = metadata[len("Korda.Orm.Field`1<"):-1]
+    nullable = metadata.startswith("System.Nullable`1<")
+    if nullable:
+        metadata = metadata[len("System.Nullable`1<"):-1]
+    if not metadata.startswith("System.") or metadata[7:] not in TYPES:
+        return None
+    carrier, descriptor = TYPES[metadata[7:]]
+    text = f"({carrier}{'?' if nullable else ''})({value})"
+    if field:
+        text = f"Sql.Literal({text}, SqlTypes.{'Nullable' if nullable else ''}{descriptor})"
+    return text, nullable
+
+
+def direct(method, operation):
+    name = method["MethodName"]
+    owner = method["DeclaringType"]
+    basic = name.removesuffix("Nullable")
+    if owner == "Korda.Orm.NumericFields":
+        spec = NUMERIC.get(basic)
+    elif owner == "Korda.Orm.Sql":
+        spec = BITS.get(basic) or MATH.get(basic)
+        if basic == "Chr":
+            spec = ((65,), "A")
+        if basic == "BitSet":
+            spec = ((21, 1), 23) if len(method["Parameters"]) == 2 else ((7, 1, 0), 5)
+    else:
+        return None
+    if spec is None:
+        return None
+    values, expected = spec
+    params = [p["Type"] for p in method["Parameters"]]
+    if len(params) != len(values):
+        return None
+    args = [operand(t, value) for t, value in zip(params, values)]
+    if any(arg is None for arg in args):
+        return None
+    def call(items):
+        if owner == "Korda.Orm.NumericFields":
+            return f"{items[0]}.{name}({', '.join(items[1:])})"
+        return f"Sql.{name}({', '.join(items)})"
+    expression = call([arg[0] for arg in args])
+    nullable = next((i for i, (_, allows_null) in enumerate(args) if allows_null), None)
+    null_expression = None
+    if nullable is not None:
+        items = [arg[0] for arg in args]
+        items[nullable] = operand(params[nullable], "null")[0]
+        null_expression = call(items)
+    return Case(documentation_id(method), operation, expression, expected, null_expression)
+
+
+def bit_model(method, operation, roles):
+    match = re.fullmatch(r"(Get|With)(BitCount|BitGet|BitSet|Shl|Shr)(Value|Bit|Count|NewValue)", method["MethodName"])
+    if not match:
+        return None
+    action, parent, role = match.groups()
+    index = roles[parent][role[0].lower()+role[1:]][0]
+    values = {"BitCount": [13], "BitGet": [21, 2], "BitSet": [7, 1, 0], "Shl": [5, 2], "Shr": [-8, 2]}[parent]
+    def field(number):
+        return f"Sql.Literal({number})"
+    original = "Sql." + parent + "(" + ", ".join(map(field, values)) + ")"
+    if action == "Get":
+        expression = original + "." + method["MethodName"] + "()!.AsField(SqlTypes.Int32)"
+        expected = values[index]
+    else:
+        replacement = 1 if role != "Value" else 3
+        expr = original + "." + method["MethodName"] + "(" + field(replacement) + ")"
+        expression = expr + ".Get" + parent + role + "()!.AsField(SqlTypes.Int32)"
+        expected = replacement
+    return Case(documentation_id(method), operation, expression, expected)
+
+
+def corpus():
+    roles = json.loads((ROOT / "tests/Orm/LanguageExpansion/Scalar/qom_roles.json").read_bytes())["E02"]
+    by_symbol = {}
+    for family in ["E01", "E02", "E03"]:
+        data = json.loads((ROOT / f"src/Orm/Language/Catalog/operations/{family}.json").read_bytes())
+        for operation in data["Operations"]:
+            for method in operation["CSharpMethods"]:
+                candidate = direct(method, operation["OperationId"])
+                if candidate is None and family == "E02":
+                    candidate = bit_model(method, operation["OperationId"], roles)
+                if candidate is not None:
+                    if candidate.symbol in by_symbol and by_symbol[candidate.symbol] != candidate:
+                        raise ValueError(f"Inconsistent scalar corpus entry {candidate.symbol}")
+                    by_symbol[candidate.symbol] = candidate
+    return sorted(by_symbol.values(), key=lambda case: case.symbol)
+
+
+def write(directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    rows = []
+    operators = corpus()
+    for start in range(0, len(operators), 32):
+        group_index = start // 32
+        group = operators[start:start + 32]
+        class_name = f"ScalarOperators{group_index:02}"
+        source = ["#nullable enable", "using System;", "using Korda.Orm;", "using Korda.Orm.Execution;"]
+        for control in [False, True]:
+            suffix = "Off" if control else "Compiled"
+            policy = 'Off, Reason = "Original numeric or bit query."' if control else "Require"
+            source.extend([f"[SqlPrecompile(SqlPrecompilePolicy.{policy})]", f"internal static class {class_name}{suffix}", "{"])
+            for index, case in enumerate(group):
+                forms = [(f"Value{index}", case.expression, case.expected)]
+                if case.nullable_expression:
+                    forms.append((f"Null{index}", case.nullable_expression, None))
+                for label, expr, expected in forms:
+                    source.append(f"    internal static object? {label}(OrmSession session) => Sql.Select({expr}).Single(session);")
+                    if not control:
+                        rows.append(dict(group=class_name, method=label, symbol=case.symbol, operation=case.operation, expected=expected))
+            source.append("}")
+        source.extend([f"internal static class {class_name}Checks", "{", "    internal static void Verify(OrmSession session)", "    {"])
+        for item in [r for r in rows if r["group"] == class_name]:
+            label = item["method"]
+            expected = item["expected"]
+            for suffix in ["Compiled", "Off"]:
+                call = f"{class_name}{suffix}.{label}(session)"
+                if expected is None:
+                    guard = f"{call} is not null"
+                elif isinstance(expected, str):
+                    guard = f"!Equals({call}, {json.dumps(expected)})"
+                else:
+                    guard = f"{call} is not {{ }} result{label}{suffix} || Convert.ToDouble(result{label}{suffix}) != {expected}"
+                source.append(f'        if ({guard}) throw new InvalidOperationException("{class_name}.{label}/{suffix} returned an unexpected scalar.");')
+        source.extend(["    }", "}"])
+        (directory / (class_name + ".cs")).write_text("\n".join(source) + "\n")
+    (directory / "scalar-operators.json").write_text(json.dumps(rows, indent=2) + "\n")
+    return rows
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    write(args.output)
