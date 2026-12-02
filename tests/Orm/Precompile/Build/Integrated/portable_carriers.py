@@ -26,12 +26,13 @@ def prepare(app, feed, *, postgres=True):
 
 def check_manifest(manifest, generation):
     sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "PortableCarrierQueries.cs"]
-    assert len(sites) == 3 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in sites), sites
-    for site, family, carrier, codec in zip(sites, ("enum", "domain"), ("State", "Rank"), ("enum.labels", "domain.base")):
+    assert len(sites) == 6 and all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in sites), sites
+    for site, family, carrier, codec in [(sites[0], "enum", "State", "enum.labels"), (sites[1], "domain", "Rank", "domain.base"),
+                                       (sites[3], "domain", "Credit", "domain.base")]:
         assert "pg-type.declaration" in site["bindingIds"]
         helper = (generation / ("Site_" + site["siteId"] + ".g.cs")).read_text(encoding="utf-8-sig")
         assert "global::Ledger." + carrier in helper and "pg." + family + "|6:ledger|" in helper and codec in helper
-    assert "select.projection-shape" in sites[2]["bindingIds"]
+    assert all("select.projection-shape" in sites[i]["bindingIds"] for i in (2, 4, 5))
 
 
 def verify(root, config, feed, version, env, run):
@@ -48,5 +49,5 @@ def verify(root, config, feed, version, env, run):
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = [s for s in json.loads((generation / "manifest.json").read_bytes())["sites"]
              if s["source"]["logicalPath"] == "PortableCarrierQueries.cs"]
-    assert len(sites) == 3 and sites[2]["classification"] == "Compiled"
-    assert all(not s["templates"] and s["classification"] == "RuntimeProfileUnknown" and s["missReasons"] == ["ORMPC027"] for s in sites[:2]), sites
+    assert len(sites) == 6 and all(sites[i]["classification"] == "Compiled" for i in (2, 4, 5))
+    assert all(not s["templates"] and s["classification"] == "RuntimeProfileUnknown" and s["missReasons"] == ["ORMPC027"] for s in (sites[0], sites[1], sites[3])), sites

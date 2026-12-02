@@ -56,10 +56,16 @@ public static class Mapping<T>
             "KORM-MAP-001", "Mapping", $"No compiled mapping is registered for '{typeof(T)}'.");
     }
 
-    internal static CompiledMapping<T> Get(ProviderServices services)
+    internal static CompiledMapping<T> Get(ProviderServices services, ResultShape? shape = null)
     {
+        var assigned = Volatile.Read(ref registration);
+        // An application record can be projected as a DTO and also be the closed carrier
+        // of one converted SQL field. Only the latter shape belongs to the scalar codec.
+        if (shape is { Columns: [{ ConversionId: not null } column], Members: [{ Kind: ResultMemberKind.Scalar } member] } &&
+            column.Type.RuntimeClrType == typeof(T) && member.LogicalType.RuntimeClrType == typeof(T))
+            return assigned is { Identity: null } ? assigned.Mapping : ProviderScalar.Default;
         if (!services.HasProviderScalar<T>()) return Get();
-        return Volatile.Read(ref registration)?.Mapping ?? ProviderScalar.Default;
+        return assigned?.Mapping ?? ProviderScalar.Default;
     }
 
     private static class ProviderScalar
