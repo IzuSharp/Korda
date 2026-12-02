@@ -41,6 +41,7 @@ def verify(root, config, version, env, run):
   <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup>
 </Project>''')
     calls = "\n".join(f"{group}Controls.Run(Check);" for group in groups)
+    filter_calls = "\n".join(f"    {group}Controls.Run(filters.Check);" for group in filter_groups)
     key_calls = "\n".join(f"    {Path(name).stem}Controls.Run(joins.Check);" for name in joins if name.startswith("RelationshipJoin"))
     division_calls = "\n".join(f"        {Path(name).stem}Controls.Run(joins.CheckDivision);" for name in joins if name.startswith("Divide"))
     model_calls = "\n".join(f"        {Path(name).stem}Controls.Run(joins.CheckModel);" for name in joins if name.startswith("Model"))
@@ -68,7 +69,7 @@ foreach (bool populated in new[] { false, true })
 foreach (bool witness in new[] { false, true })
 {
     filters.Populate(populated, witness);
-    FILTER_CALLS
+''' + filter_calls + '''
 }
 var joins = new QualifiedJoinConsumer(connection, session, profile.Family, true);
 joins.Prepare();
@@ -88,7 +89,7 @@ foreach (bool right in new[] { false, true })
 JoinCaptureOrder.Verify(session);
 joins.Populate(true, true);
 DivisionCaptureOrder.Verify(session);
-'''.replace("FILTER_CALLS", "\n    ".join(group + "Controls.Run(filters.Check);" for group in filter_groups)))
+''')
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Require", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
