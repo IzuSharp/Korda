@@ -80,6 +80,9 @@ internal static class MySqlResultConversions
             }
             switch (node)
             {
+                case FunctionNode { Function: FunctionId.Microsecond } when family == DatabaseFamily.MySql && typeId == "int32":
+                case FunctionNode { Function: FunctionId.Uuid } when family == DatabaseFamily.MySql && typeId == "uuid":
+                    return true;
                 // Direct result parameters and literals may use a wider signed protocol type.
                 case ParameterNode { Type.Id.Value: var parameterType }
                     when typeId == parameterType && typeId is "int16" or "int32" or "int64" or "uint64":

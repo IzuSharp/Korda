@@ -117,7 +117,7 @@ public static partial class Sql
         ArgumentNullException.ThrowIfNull(array);
         SqlSemanticBuilder.RequireMatch(type.Type.Descriptor, array.TypeDescriptor, "Unnest");
         return new(SqlSemanticBuilder.TableFunction(null, TableFunctionKind.Unnest, [array.Node],
-            [new(0, "unnest", type.Element.Descriptor)], false, null, false, "unnest", RelationId.Allocate(),
+            [new(0, "unnest", type.Element.Descriptor, ValuesCheckedConversion(type.Element.Descriptor))], false, null, false, "unnest", RelationId.Allocate(),
             "relation.unnest"), array.Captured);
     }
 }

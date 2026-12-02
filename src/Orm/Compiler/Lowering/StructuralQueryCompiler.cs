@@ -46,6 +46,8 @@ internal static class StructuralQueryCompiler
         {
             var nested = InputBinding(call, matcher);
             var rule = nested?.ResultRuleId;
+            if (nested?.OperationId == "arithmetic.unaryPlus" && call.Arguments is [{ Value: IInvocationOperation operand }] &&
+                matcher.Match(operand.TargetMethod).Binding?.OperationId == "atom.a02.value") continue;
             if (nested?.OperationId is { } operation && (operation.StartsWith("join.model-", StringComparison.Ordinal) ||
                 operation.StartsWith("join.kind-metadata", StringComparison.Ordinal) ||
                 operation.StartsWith("join.inverse-key", StringComparison.Ordinal) &&

@@ -5,6 +5,9 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class ArithmeticRecipe
 {
+    internal static bool IsUnaryPlus(MethodBinding binding) =>
+        binding.OperationId == "arithmetic.unaryPlus" && binding.ReplayRecipeId == "Korda.Orm.Sql.UnaryPlus";
+
     internal static ArithmeticKind? Kind(MethodBinding binding) => binding.OperationId switch
     {
         "arithmetic.divide" when binding.SemanticRecipeId == "Korda.Orm.NumericFields.Divide" => ArithmeticKind.Divide,

@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Analysis;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -74,7 +75,12 @@ internal sealed partial class StructuralSqlOperand
             nameof(PatternModel.GetPattern) or nameof(PatternModel.GetPatternValue) or
             nameof(PatternModel.WithPattern) or nameof(PatternModel.WithPatternValue) or nameof(PatternModel.WithPatternEscape);
         bool escaped = owner == nameof(PatternPredicates) && binding.OperationId == "atom.a06.escape";
-        if (!escaped && !patternProducer && !patternOperand && binding.ResultRuleId != "text.closed-model" &&
+        bool textCast = binding.DocumentationId == "M:Korda.Orm.FieldOperations.Cast``2(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1})" &&
+            method.TypeArguments is [_, { SpecialType: SpecialType.System_String }] && call.SemanticModel is { } model &&
+            call.Arguments.Any(a => a.Parameter!.Ordinal == 1 &&
+                (ScalarExpressionPlanner.KnownDescriptor(model, a.Value, nameof(SqlTypes.Text)) ||
+                 ScalarExpressionPlanner.KnownDescriptor(model, a.Value, nameof(SqlTypes.NullableText))));
+        if (!textCast && !escaped && !patternProducer && !patternOperand && binding.ResultRuleId != "text.closed-model" &&
             !(binding.ResultRuleId == "text.parameter" && windowHandles is not null)) return false;
         var args = new object?[method.Parameters.Length];
         foreach (var arg in call.Arguments)
@@ -94,6 +100,9 @@ internal sealed partial class StructuralSqlOperand
         }
         result = (owner, method.Name, args) switch
         {
+            (nameof(FieldOperations), nameof(FieldOperations.Cast), [IField field, SqlTypeDescriptor target])
+                when textCast && (target == SqlTypes.Text.Descriptor || target == SqlTypes.NullableText.Descriptor) =>
+                    StructuralFieldDispatch.Visit(field, new CastText(target == SqlTypes.NullableText.Descriptor), call),
             (nameof(Sql), nameof(Sql.Concat), []) => Sql.Concat(),
             (nameof(Sql), nameof(Sql.Concat), [Field<string?>[] fields]) => Sql.Concat(fields),
             (nameof(Sql), nameof(Sql.Concat), [Field<string?> first, Field<string?>[] rest]) => Sql.Concat(first, rest),
@@ -150,6 +159,11 @@ internal sealed partial class StructuralSqlOperand
 
     private Field<string?>[] ReadTextFields(IOperation source) =>
         Parts<Field<string?>>(CollectionElements(source), source)?.ToArray()!;
+
+    private sealed record CastText(bool Nullable) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => Nullable ? field.Cast(SqlTypes.NullableText) : (object)field.Cast(SqlTypes.Text);
+    }
 
     private sealed record ReplaceSeparator(Field<string?> Original) : IStructuralFieldOperation
     {

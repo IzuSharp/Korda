@@ -50,6 +50,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         string? id = binding.OperationId;
+        if (ArithmeticRecipe.IsUnaryPlus(binding))
+            return Composite(call, binding, field, 1, false, parentGroup, scalarOperands: true);
         if (id == "query.order" && (call.Parent?.Parent?.Syntax == site.Root.Syntax ||
             call.Parent?.Parent is IInvocationOperation cursor && QueryOrderProof.Cursor(cursor.TargetMethod) && cursor.Parent?.Parent?.Syntax == site.Root.Syntax) &&
             NameInspectionLiteral.ReadOrderedQuery(call, matcher) is { } ordered)
@@ -1004,7 +1006,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                     argument.Value.ConstantValue is not { HasValue: true, Value: int number })
                     return Reject(argument.Value, "ORMPC004", "The temporal unit must be a compile-time SQL date part.");
                 unit = (SqlDatePart)number;
-                inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
+                if (argument.ArgumentKind != ArgumentKind.DefaultValue)
+                    inputs.Add(Input(argument, operation, inputs.Count, EvaluationInputKind.Barrier, [], null));
                 continue;
             }
             if (QueryOrderProof.ErasedCursor(call.TargetMethod) && parameter.Ordinal == 1)

@@ -5,6 +5,7 @@ using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
 using Korda.Orm.Compiler.Emission;
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -17,7 +18,8 @@ internal static class DegreeSourceCases
         bool? Distinct, string? SelectedOperation, bool NoSupportedProfile, int MaterializedRecordProducers,
         string? Scenario, bool RenderAndBind, string? ExpectedDiagnostic, bool ReversedOperands);
 
-    internal static void VerifyDeclaredValues(string directory, CSharpCompilation basis, MethodBindingCatalog catalog)
+    internal static void VerifyDeclaredValues(string directory, CSharpCompilation basis, MethodBindingCatalog catalog,
+        ImmutableArray<ProfileCandidate> selectedProfiles = default)
     {
         var pair = new SqlFunctionSignature<int>(Sql.Name("korda_fixture_pair"), SqlTypes.Int32, "fixture.pair",
             RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor, SqlTypes.Int32.Descriptor);
@@ -27,12 +29,28 @@ internal static class DegreeSourceCases
             profile => profile.WithScalarRoutine(pair).WithAggregateRoutine(count, allowDistinct: true));
     }
 
+    internal static void VerifyResultFunctions(string directory, CSharpCompilation basis, MethodBindingCatalog catalog)
+    {
+        var function = new SqlTableFunctionSignature<DynamicRecord>(Sql.Name("set routines", "numbers"),
+            Sql.RecordType(new IField[] { Sql.Zero().As("reading"), Sql.Literal<string?>(null, SqlTypes.NullableText).As("label") }),
+            "fixture.result-function", RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor);
+        var baseline = MathProfileCases.Profiles(false).Single(candidate => candidate.Profile.Family == DatabaseFamily.PostgreSql).Profile;
+        var declaration = baseline.WithTableRoutine(function).Settings.Single(setting => setting.Value == "table");
+        if (declaration.Key != "korda.routine.v1.be82c7226016ec94dc444254098d30d2d91872ddc6c2390245ca654218a4b931")
+            throw new InvalidDataException($"The set-returning declaration changed its profile identity: {declaration.Key}");
+        Verify(directory, "result-function-sources.json", basis, catalog,
+            profile => profile.Family == DatabaseFamily.PostgreSql ? profile.WithTableRoutine(function) : profile);
+    }
+
     internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog,
         Func<SqlProfile, SqlProfile>? configure = null)
     {
         var cases = JsonSerializer.Deserialize<Case[]>(File.ReadAllBytes(Path.Combine(directory, manifest)),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
         var symbols = catalog.Bindings.ToDictionary(binding => binding.DocumentationId);
+        var profiles = (selectedProfiles.IsDefault ? MathProfileCases.Profiles(false) : selectedProfiles).Select(p => p with { Opportunistic = true, Profile = configure?.Invoke(p.Profile) ?? p.Profile }).ToImmutableArray();
+    }
+
         var profiles = MathProfileCases.Profiles(false).Select(p => p with { Opportunistic = true, Profile = configure?.Invoke(p.Profile) ?? p.Profile }).ToImmutableArray();
         var failures = new List<string>();
         foreach (var group in cases.GroupBy(row => row.Group))
@@ -130,7 +148,7 @@ internal static class DegreeSourceCases
                     site.Plan.StructuralQuery?.ReceiverOperations.Values.Contains(selected) != true &&
                     site.Plan.Ddl?.ReceiverOperations.Values.Contains(selected) != true)
                     failures.Add(row.Source + " did not select its declared receiver operation " + selected);
-                if ((row.SelectedOperation is not null || manifest == "insert-models.json") &&
+                if ((row.SelectedOperation is not null || manifest is "insert-models.json" or "numeric-field-sources.json") &&
                     !CompiledSiteEmitter.TryEmit(compilation, site.Plan, out _, out var miss))
                     failures.Add(row.Source + " could not replay its selected metadata calls: " + miss);
                 if (row.Distinct is bool distinct && site.Plan.Variants.Single().Templates.Values.Any(template =>

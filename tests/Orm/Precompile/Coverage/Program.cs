@@ -8,6 +8,11 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
+if (args is ["--write-vendor-profiles", var vendorOutput])
+{
+    MathProfileCases.WriteConfiguration(vendorOutput, VendorProfileCases.Profiles(), "have_compress");
+    return;
+}
 if (args is ["--write-math-profiles", var output])
 {
     MathProfileCases.WriteConfiguration(output);
@@ -75,6 +80,11 @@ if (args is [_, _, "write-sets", var writeSets])
 if (args is [_, _, "declared-fragments", var declaredFragments])
 {
     DegreeSourceCases.Verify(declaredFragments, "declared-fragment-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "text-functions", var textFunctions])
+{
+    DegreeSourceCases.Verify(textFunctions, "text-function-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
 if (args is [_, _, "operator-models", var operatorModels])
@@ -147,6 +157,21 @@ if (args is [_, _, "order-metadata", var orderMetadata])
     DegreeSourceCases.Verify(orderMetadata, "order-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "vendor-binary-sources", var binarySources])
+{
+    DegreeSourceCases.Verify(binarySources, "vendor-binary-sources.json", compilation.RemoveAllSyntaxTrees(), catalog, VendorProfileCases.Profiles());
+    return;
+}
+if (args is [_, _, "numeric-scalars", var numericScalars])
+{
+    DegreeSourceCases.Verify(numericScalars, "numeric-scalar-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "numeric-fields", var numericSources])
+{
+    DegreeSourceCases.Verify(numericSources, "numeric-field-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "sort-keys", var sortKeys])
 {
     DegreeSourceCases.Verify(sortKeys, "sort-keys.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -180,6 +205,11 @@ if (args is [_, _, "seek-declarations", var seekDeclarations])
 if (args is [_, _, "locator-sources", var locatorSources])
 {
     DegreeSourceCases.Verify(locatorSources, "locator-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "result-function-sources", var resultFunctions])
+{
+    DegreeSourceCases.VerifyResultFunctions(resultFunctions, compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
 if (args is [_, _, "table-function-sources", var tableFunctions])
@@ -443,6 +473,10 @@ DegreeSourceCases.Verify(args[3], "order-declarations.json", compilation.RemoveA
 DegreeSourceCases.Verify(args[3], "page-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "compound-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "order-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
+MathProfileCases.WriteConfiguration(Path.Combine(args[3], "vendor-profiles.json"), VendorProfileCases.Profiles(), "have_compress");
+DegreeSourceCases.Verify(args[3], "vendor-binary-sources.json", compilation.RemoveAllSyntaxTrees(), catalog, VendorProfileCases.Profiles());
+DegreeSourceCases.Verify(args[3], "numeric-scalar-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "numeric-field-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "sort-keys.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "with-mutation-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "grouping-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -455,6 +489,7 @@ DegreeSourceCases.Verify(args[3], "table-alias-hint-sources.json", compilation.R
 DegreeSourceCases.Verify(args[3], "sample-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "filtered-table-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "locator-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.VerifyResultFunctions(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "table-function-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "insert-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "merge-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -478,6 +513,7 @@ DegreeSourceCases.Verify(args[3], "condition-sources.json", compilation.RemoveAl
 foreach (string family in new[] { "e00", "e10" })
     DegreeSourceCases.Verify(args[3], family + "-analytic-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "declared-fragment-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "text-function-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "operator-model-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "window-frame-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.VerifyDeclaredValues(args[3], compilation.RemoveAllSyntaxTrees(), catalog);

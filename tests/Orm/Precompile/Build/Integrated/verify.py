@@ -25,10 +25,14 @@ import schema_diagnostic_sites
 import schema_profile_selection
 import physical_parameters
 import seek_writers
+import vendor_binary
+import numeric_fields
+import numeric_scalars
 import foreign_keys
 import write_sources
 import with_mutations
 import grouping_declarations
+import temporal_session
 import select_models
 import with_queries
 import series_sources
@@ -249,6 +253,9 @@ def verify(root):
     site_input_changes.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
+    vendor_binary.verify(root, app / "NuGet.Config", VERSION, env, run)
+    numeric_fields.verify(root, app / "NuGet.Config", VERSION, env, run)
+    numeric_scalars.verify(root, app / "NuGet.Config", VERSION, env, run)
     compound_queries.verify(root, app / "NuGet.Config", VERSION, env, run)
     foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
     write_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
@@ -256,6 +263,7 @@ def verify(root):
     grouping_declarations.verify(root, app / "NuGet.Config", VERSION, env, run)
     with_queries.verify(root, app / "NuGet.Config", VERSION, env, run)
     select_models.verify(root, app / "NuGet.Config", VERSION, env, run)
+    temporal_session.verify(root, app / "NuGet.Config", VERSION, env, run)
     series_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_relations.verify(root, app / "NuGet.Config", VERSION, env, run)
     routine_controls.verify(root, app / "NuGet.Config", VERSION, env, run)

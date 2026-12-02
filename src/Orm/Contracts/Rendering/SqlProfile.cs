@@ -37,11 +37,23 @@ public sealed record SqlProfile(DatabaseFamily Family, Version MinimumVersion,
 
     internal IDialectRules? Rules { get; init; }
 
+    internal const string PostgreSqlTimeZone = "TimeZone";
     internal const string SqliteMathFunctions = "sqlite.enable_math_functions";
 
     internal bool AcceptsAdditionalSetting(string key, string value) =>
+        Family == DatabaseFamily.PostgreSql && key == PostgreSqlTimeZone && value == "UTC" ||
         Family == DatabaseFamily.Sqlite && key == SqliteMathFunctions && value is "0" or "1" ||
-        RoutineProfileSettings.IsSetting(key, value);
+        (Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) && key switch
+        {
+            "block_encryption_mode" => value == "aes-128-ecb",
+            "have_compress" => value is "YES" or "NO",
+            "old_passwords" => Family == DatabaseFamily.MariaDb && value is "0" or "1",
+            "group_concat_max_len" => Family == DatabaseFamily.MariaDb &&
+                ulong.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var length) &&
+                length >= 4 && value == length.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            _ => false
+        } || RoutineProfileSettings.IsSetting(key, value) ||
+        Family == DatabaseFamily.PostgreSql && RoutineProfileSettings.IsTableSetting(key, value);
 
     /// <summary>Compares the complete immutable metadata, including every setting.</summary>
     public bool Equals(SqlProfile? other)

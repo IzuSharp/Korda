@@ -38657,6 +38657,31 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.unnest",
+      "AvailabilityId": "finite-elements",
+      "State": "Native",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "relation.unnest",
+      "AvailabilityId": "relation.unnest.result-function",
+      "State": "Native",
+      "ValidatorIds": [],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.values",
       "AvailabilityId": "default",
       "State": "Emulated",

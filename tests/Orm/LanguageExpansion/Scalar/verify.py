@@ -69,8 +69,8 @@ def main():
             "shift-sub-month": "2024-02-29", "shift-below-midnight": "2000-02-28",
             "shift-ts-second": "2000-03-01T00:00:00.999999", "shift-ts-day": "2000-02-28T23:59:59.999999",
             "shift-ts-leap": "1999-02-28T23:59:59.999999", "shift-ts-null": None,
-            "trunc-leap-month": "2000-02-01", "trunc-timestamp-year": "2000-01-01 00:00:00",
-            "trunc-timestamp-second": "2000-02-29 23:59:59", "trunc-timestamp-null": None,
+            "trunc-leap-month": "2000-02-01", "trunc-timestamp-year": "2000-01-01T00:00:00.000000",
+            "trunc-timestamp-second": "2000-02-29T23:59:59.000000", "trunc-timestamp-null": None,
             "text-date-abbreviated": "2024-02-09", "text-date-prefix": "2024-02-29", "text-invalid-date": None,
             "text-legacy-clock": "12:34:56.000000", "text-local-clock": "01:02:03.000001",
             "text-timestamp": "2024-02-29 23:59:59.000001", "text-local-datetime": "2024-02-03 00:00:00.000000",
@@ -95,8 +95,10 @@ def main():
             "uuid-bytes": bytes.fromhex("00112233445566778899aabbccddeeff"),
             "uuid-roundtrip": "00112233-4455-6677-8899-aabbccddeeff", "uuid-null": None,
         }
-        clocks = {"server-instant": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000Z','now')", "server-clock-precision": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000','now')", "server-date": "CURRENT_DATE", "server-time": "CURRENT_TIME", "server-local-time": "CURRENT_TIME",
-                  "server-timestamp": "CURRENT_TIMESTAMP", "server-local-timestamp": "CURRENT_TIMESTAMP", "server-now": "CURRENT_TIMESTAMP"}
+        local_time = "(CURRENT_TIME || '.000000')"
+        local_timestamp = "(REPLACE(CURRENT_TIMESTAMP,' ','T') || '.000000')"
+        clocks = {"server-instant": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000Z','now')", "server-clock-precision": "STRFTIME('%Y-%m-%dT%H:%M:%S.000000','now')", "server-date": "CURRENT_DATE", "server-time": local_time, "server-local-time": local_time,
+                  "server-timestamp": local_timestamp, "server-local-timestamp": local_timestamp, "server-now": local_timestamp}
         expected.update(dict.fromkeys(clocks, True))
         encoded_cases = [case for case in json.loads(cases.read_text())
                          if case["case"].startswith(("portable-reverse", "portable-translate", "portable-split", "portable-index"))]

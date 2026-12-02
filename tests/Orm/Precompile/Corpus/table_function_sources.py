@@ -20,7 +20,7 @@ def example(row, method):
             if parameter.startswith("System.Collections.Generic"):
                 values = "(System.Collections.Generic.IEnumerable<int?>)" + values
             source = "Sql.Unnest(SqlTypes.NullableInt32, " + values + ")"
-        return setup, f"Sql.Select(Sql.Count()).From({source})", 4, "array.sql-type"
+        return setup, f"Sql.Select(Sql.Count()).From({source})", 4, ""
     if op == "relation.lateral":
         return "", 'Sql.Select(Sql.Count()).From(Sql.Lateral(Table.Define(Sql.Name("table_source_rows"))))', 3, ""
     two = "Sql.GenerateSeries(Sql.One(), Sql.Two())"
@@ -41,7 +41,10 @@ def write(directory, sqlite_only=False):
     for row in catalog["Signatures"]:
         if row["OperationId"] not in {"relation.unnest", "relation.lateral", "relation.rows-from", "relation.rows-from.get-tables"}:
             continue
-        method, = row["CSharpMethods"]
+        # The result-valued cursor is exercised with its own declared set-returning function.
+        method, = [method for method in row["CSharpMethods"]
+                   if "SqlTableFunction" not in method["DeclaringType"] and
+                   all("SqlTableFunction" not in parameter["Type"] for parameter in method["Parameters"])]
         name = "TableSource" + sha256(row["Id"].encode()).hexdigest()[:24]
         setup, query, expected, refusal = example(row, method)
         definition = f"    internal static long {name}(OrmSession s) {{ {setup} return {query}.Single(s); }}"

@@ -217,9 +217,45 @@ def verify(db, directory):
         ("list", "[8]", "{}", -17),
         ("nested", '{"n":[{},{"v":3}]}', "{}", -17),
         ("nested", '{"n":[]}', "[]", -19),
+        ("item-types", '[22,true,false,null,"x",[],{}]', '["number","boolean","boolean","null","string","array","object"]', -17),
+        ("strict-item-sizes", "[[],[0,1]]", "[0,2]", -17),
+        ("strict-item-sizes", "[[],1]", "{}", -17),
+        ("item-size", "null", "[1]", 1),
+        ("item-size", "[1,2]", "[2]", 2),
+        ("item-size-type", "[2,3]", '["number"]', -17),
+        ("item-type-key", '{"type()":32}', "[32]", 32),
+        ("object-members", '{"ab":3,"a":9,"ab":2,"z":12345678901234567890123}', "[9,12345678901234567890123,2]", -17),
+        ("object-members", '[{"long":4,"s":7},null,{"k":3}]', "[7,4,3]", -17),
+        ("strict-object-members", '[]', "{}", -17),
+        ("strict-object-members", '{}', "[]", -19),
+        ("names-in-arrays", '{"n":[{"a":4},{"b":5},8]}', "[4,5]", -17),
+        ("strict-names-in-arrays", '{"n":[{"a":4},{"b":5},8]}', "{}", -17),
+        ("absolute", "[-1.20,3]", "[1.20,3]", -17),
+        ("absolute", "[]", "[]", -19),
+        ("floor", "-99999999999999999999.0001", "[-100000000000000000000]", -17),
+        ("ceiling", "9007199254740993.000000004", "[9007199254740994]", -17),
+        ("ceiling", "[1.25]", "{}", -17),
+        ("numeric-members", '{"n":{"short":2.7,"z":-0.1}}', "[-1,2]", -17),
+        ("numeric-failure", '[4,5,"bad"]', "{}", -17),
+        ("floor", "1e131072", "{}", -17),
+        ("floor", "-0e1073741823", "[0]", 0),
+        ("floor", "0e1073741824", "{}", -17),
     ):
         check("strict-" + label, (document,), wrapped)
         check("strict-scalar-" + label, (document,), value)
+
+    check("absolute-number-spelling", ("-0.0300",), "0.0300")
+    check("absolute-number-spelling", ("1.2e60",), "12" + "0" * 59)
+
+    # The reference JSONB key order and duplicate resolution must also hold when
+    # SQLite stores its text in UTF-16. Keep the original large-number lexeme.
+    for encoding in ("UTF-8", "UTF-16le", "UTF-16be"):
+        with sqlite3.connect(":memory:") as encoded:
+            encoded.execute(f"PRAGMA encoding='{encoding}'")
+            encoded.execute("CREATE TABLE storage(k TEXT)")
+            encoded.create_function("tick_doc", 1, lambda value: value)
+            members = '{"𐀀":1,"aa":2,"α":3,"â":4,"z":5,"aa":20,"aé":6,"x\\u0000":7,"x":8}'
+            assert encoded.execute(sql("strict-object-members"), (members,)).fetchone()[0] == "[8,5,20,7,4,3,6,1]"
 
     for label, results in (
         ("plain", ("\"hi\"", "null", "[1,2]", "error")),
