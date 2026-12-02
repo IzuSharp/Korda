@@ -7,7 +7,8 @@ internal sealed class TableFunctionSourceConsumer(OrmSession session, DatabaseFa
     internal static void Prepare(DbConnection db)
     {
         using var command = db.CreateCommand();
-        foreach (string sql in new[] { "DROP TABLE IF EXISTS table_source_rows", "CREATE TABLE table_source_rows (n INTEGER)", "INSERT INTO table_source_rows VALUES (3),(5),(8)" })
+        foreach (string sql in new[] { "DROP TABLE IF EXISTS table_source_rows", "CREATE TABLE table_source_rows (n INTEGER)", "INSERT INTO table_source_rows VALUES (3),(5),(8)",
+            "DROP TABLE IF EXISTS table_source_keys", "CREATE TABLE table_source_keys (k INTEGER)", "INSERT INTO table_source_keys VALUES (5),(8),(13),(21)" })
         {
             command.CommandText = sql;
             command.ExecuteNonQuery();
@@ -18,7 +19,7 @@ internal sealed class TableFunctionSourceConsumer(OrmSession session, DatabaseFa
     {
         foreach (var read in new[] { ordinary, compiled })
         {
-            if (refusal == "Lateral" ? family == DatabaseFamily.Sqlite : refusal.Length != 0 && family != DatabaseFamily.PostgreSql)
+            if (refusal.Length != 0 && family != DatabaseFamily.PostgreSql)
             {
                 try { read(session); }
                 catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == refusal) { continue; }

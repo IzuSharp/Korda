@@ -22,7 +22,7 @@ def example(row, method):
             source = "Sql.Unnest(SqlTypes.NullableInt32, " + values + ")"
         return setup, f"Sql.Select(Sql.Count()).From({source})", 4, "array.sql-type"
     if op == "relation.lateral":
-        return "", 'Sql.Select(Sql.Count()).From(Sql.Lateral(Table.Define(Sql.Name("table_source_rows"))))', 3, "Lateral"
+        return "", 'Sql.Select(Sql.Count()).From(Sql.Lateral(Table.Define(Sql.Name("table_source_rows"))))', 3, ""
     two = "Sql.GenerateSeries(Sql.One(), Sql.Two())"
     five = "Sql.GenerateSeries(Sql.One(), Sql.Literal(5))"
     zipped = f"Sql.RowsFrom({two}, {five})"
@@ -52,7 +52,16 @@ def write(directory, sqlite_only=False):
         calls.append(f'        check("{name}", {expected}, "{refusal}", {group}.{name}, Ordinary{group}.{name});')
         rows.append(dict(group=group, method=name, source=row["Id"], symbol=documentation_id(method),
                          operation=row["OperationId"], refusal=refusal))
-    assert len(rows) == 9
+    lateral = next(row for row in rows if row["operation"] == "relation.lateral")
+    name = lateral["method"] + "Join"
+    setup = 'var left = Table.Define(Sql.Name("table_source_rows")); var right = Table.Define(Sql.Name("table_source_keys"));'
+    query = 'Sql.Select(Sql.Count()).From(Sql.Lateral(left.Join(right).On(left.Column("n", SqlTypes.Int32).Eq(right.Column("k", SqlTypes.Int32)))))'
+    joined = f"    internal static long {name}(OrmSession s) {{ {setup} return {query}.Single(s); }}"
+    primary.append(joined)
+    ordinary.append(joined)
+    calls.append(f'        check("{name}", 2, "", {group}.{name}, Ordinary{group}.{name});')
+    rows.append(dict(lateral, method=name))
+    assert len(rows) == 10 and len({row["source"] for row in rows}) == 9
     directory.mkdir(exist_ok=True, parents=True)
     lines = ["using System;", "using Korda.Orm;", "using Korda.Orm.Execution;", f"internal static class {group}", "{",
              *primary, "}", '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Read the original table source.")]',

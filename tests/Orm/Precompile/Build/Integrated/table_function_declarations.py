@@ -49,14 +49,18 @@ foreach (int limit in new[] {32766,41})
         line = (app / path).read_text().splitlines()[source["startLine"] - 1]
         name, = (name for name in rows if name + "(" in line)
         row = rows.pop(name)
-        assert row["operation"] in site["bindingIds"], (row, site["bindingIds"])
+        if row["operation"] == "relation.rows-from":
+            # The table initializer executes in the caller before the terminal's query region.
+            assert "var t = Sql.RowsFrom(" in line and "relation.output-field" in site["bindingIds"], site
+        else:
+            assert row["operation"] in site["bindingIds"], (row, site["bindingIds"])
         if row["refusal"]:
             assert site["classification"] == "RuntimeProfileUnknown" and not site["templates"], site
             assert site["missReasons"] == ["ORMPC027"] and site["candidates"][0]["rejectionReason"] == row["refusal"]
             rejected.add(f'{path}({source["startLine"]},')
         else:
             assert site["classification"] == "Compiled" and len(site["templates"]) == 1, site
-    assert not rows and len(rejected) == 8
+    assert not rows and len(rejected) == 7
     strict = subprocess.run(["dotnet", "build", project, "-c", "Release", "--no-restore", "-m:1",
                              "-p:KordaOrmPrecompileMode=Require"], env=env, capture_output=True, text=True)
     errors = [line for line in strict.stdout.splitlines() if ": error " in line]
