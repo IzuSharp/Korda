@@ -269,6 +269,9 @@ internal static class SqliteJsonPathCases
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
+            if (id != "document.json-value" && caps.Require(id, "sqlite.json-query.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated ||
+                id != "document.json-query" && caps.Require(id, "sqlite.json-value.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated)
+                throw new InvalidOperationException("Missing bound SQLite JSON path capability for " + id);
             foreach (string pathScope in new[] { "single-target", "terminal-array", "array-steps", "array-subscripts", "strict-steps" })
             {
                 if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||

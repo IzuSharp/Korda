@@ -41,8 +41,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         {
             if (document is FunctionId.JsonArrayLength or FunctionId.JsonbArrayLength)
                 return (Field<T>)(IField)DocumentFunction(expression, document, SqlTypes.NullableInt32);
-            if (document == FunctionId.JsonValue) return (Field<T>)(IField)DocumentFunction(expression, document, Sql.NullableJsonType);
-            if (document == FunctionId.JsonbValue) return (Field<T>)(IField)DocumentFunction(expression, document, Sql.NullableJsonbType);
+            if (document is FunctionId.JsonValue or FunctionId.JsonQuery) return (Field<T>)(IField)DocumentFunction(expression, document, Sql.NullableJsonType);
+            if (document is FunctionId.JsonbValue or FunctionId.JsonbQuery) return (Field<T>)(IField)DocumentFunction(expression, document, Sql.NullableJsonbType);
         }
         if (ConditionalFieldRecipe.Matches(expression.Binding)) return ConditionalFields<T>(expression);
         if (expression.ConstantValue is ScalarFieldModel) return (Field<T>)ReadConditionalModel(expression);
