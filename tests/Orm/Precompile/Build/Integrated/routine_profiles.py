@@ -32,6 +32,7 @@ def configuration(profiles):
 def write_sources(app):
     suite = Path(__file__).parent
     shutil.copyfile(suite / "RoutineConsumer.cs.txt", app / "RoutineConsumer.cs")
+    shutil.copyfile(suite / "RoutineDispatchCases.cs.txt", app / "RoutineDispatchCases.cs")
     queries = (suite / "RoutineQueries.cs.txt").read_text()
     (app / "CompiledRoutineQueries.cs").write_text(queries)
     (app / "OrdinaryRoutineQueries.cs").write_text(queries.replace("internal static class CompiledRoutineQueries",
@@ -68,10 +69,12 @@ using var db = new SqliteConnection("Data Source=:memory:");
 db.Open();
 var standard = SqliteProfile.Create();
 RoutineConsumer.Prepare(db, DatabaseFamily.Sqlite);
+var physicalCalls = RoutineDispatchCases.Install(db, DatabaseFamily.Sqlite);
 foreach (var profile in new[] { RoutineConsumer.Register(standard), RoutineConsumer.Register(SqliteProfile.Create(41)), standard })
 {
     var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     RoutineConsumer.Verify(session, profile != standard, profile == RoutineConsumer.Register(standard));
+    RoutineDispatchCases.Verify(session, profile != standard, profile == RoutineConsumer.Register(standard), physicalCalls);
     session.DisposeAsync().GetAwaiter().GetResult();
 }
 """)

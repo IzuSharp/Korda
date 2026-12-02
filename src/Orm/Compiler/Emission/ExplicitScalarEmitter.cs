@@ -18,6 +18,7 @@ internal static partial class ExplicitScalarEmitter
     internal static SiteReplacement Write(CSharpCompilation compilation, CompiledSitePlan plan, ExplicitScalarBinding binding)
     {
         if (binding.Membership is { } membership) return ExplicitListEmitter.Write(compilation, plan, binding, membership);
+        var metrics = DispatchInstrumentation.For(compilation);
         bool setting = binding.Setting.HasValue;
         bool command = binding.IsCommand;
         bool combined = binding.Combined;
@@ -112,12 +113,14 @@ internal static partial class ExplicitScalarEmitter
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
             fields.AppendLine($"    private static readonly {planType} Plan{i} = {ParameterFactoryEmitter.IdentityGuard(i, template, layout)}new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));
+            profiles.AppendLine($"        if (profile == Profile{i}) {{ {metrics.Hit}");
             if (!combined)
-                profiles.AppendLine($"        if (profile == Profile{i}) return new({sourceHandle}, {i}, null);");
+                profiles.AppendLine($"            return new({sourceHandle}, {i}, null);");
             else if (binding.ParameterGroup is not null)
-                profiles.AppendLine($"        if (profile == Profile{i}) return new(Plan{i}, BindWindow{i}(query, values ?? {Orm}ParameterValues.Empty), null);");
+                profiles.AppendLine($"            return new(Plan{i}, BindWindow{i}(query, values ?? {Orm}ParameterValues.Empty), null);");
             else
-                profiles.AppendLine($"        if (profile == Profile{i}) {{ var args = new Args((values ?? {Orm}ParameterValues.Empty).GetCaptured({sourceHandle})); Validate{i}(in args); return new(Plan{i}, args, null); }}");
+                profiles.AppendLine($"            var args = new Args((values ?? {Orm}ParameterValues.Empty).GetCaptured({sourceHandle})); Validate{i}(in args); return new(Plan{i}, args, null);");
+            profiles.AppendLine("        }");
             if (binding.ParameterGroup is not null)
             {
                 fields.AppendLine(BindWindow(i, template, layout, plan.ExplicitInputs.Length + plan.Captures.Length));
@@ -149,12 +152,14 @@ internal static partial class ExplicitScalarEmitter
                 internal static Invocation RenderAndBind({{origin}} query, {{Orm}}SqlProfile profile, {{Orm}}ParameterValues? values = null)
                 {
             {{profiles}}
+                    {{metrics.Miss}}
                     return new(null, default, {{Orm}}SqlRenderer.RenderAndBind({{replayQuery}}, profile, values));
                 }
             """ : $$"""
                 internal static Rendered Render({{origin}} query, {{Orm}}SqlProfile profile)
                 {
             {{profiles}}
+                    {{metrics.Miss}}
                     return new({{sourceHandle}}, -1, {{Orm}}SqlRenderer.Render({{replayQuery}}, profile));
                 }
                 internal readonly struct Rendered({{renderedHandleType}} handle, int profile, {{templateType}}? fallback)

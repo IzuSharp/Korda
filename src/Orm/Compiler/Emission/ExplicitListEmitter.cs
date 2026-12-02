@@ -15,6 +15,7 @@ internal static class ExplicitListEmitter
 
     internal static SiteReplacement Write(CSharpCompilation compilation, CompiledSitePlan plan, ExplicitScalarBinding binding, BoundMembership list)
     {
+        var metrics = DispatchInstrumentation.For(compilation);
         if (plan.Site.Root.Syntax is not InvocationExpressionSyntax original || !compilation.ContainsSyntaxTree(original.SyntaxTree) ||
             original.ContainsDirectives || plan.Site.Policy == SqlPrecompilePolicy.Off || plan.Site.SourceSpan != original.Span ||
             plan.Site.SiteId.Length != 64 || plan.Site.SiteId.Any(c => !char.IsAsciiHexDigitLower(c)) ||
@@ -80,8 +81,10 @@ internal static class ExplicitListEmitter
             }
             string cells = string.Join(", ", elements.Select(i => seen.Contains(i.ResultTokenOrdinal!.Value) ? "cell" + i.ResultTokenOrdinal : "default"));
             members.AppendLine(elements.Length == 0 ? "return Args.FromValidatedBinding(); }" : $"return new Args({cells}); }}");
-            renderCases.AppendLine(binding.Combined ? $"if (profile == Profile{n}) return new(Plan{n}, Read{n}(source, values ?? {Orm}ParameterValues.Empty), null);" :
-                $"if (profile == Profile{n}) return new(source, {n}, null);");
+            renderCases.AppendLine($"if (profile == Profile{n}) {{ {metrics.Hit}");
+            renderCases.AppendLine(binding.Combined ? $"    return new(Plan{n}, Read{n}(source, values ?? {Orm}ParameterValues.Empty), null);" :
+                $"    return new(source, {n}, null);");
+            renderCases.AppendLine("}");
             bindCases.AppendLine($"case {n}: return new(Plan{n}, Read{n}(source, values), null);");
             n++;
         }
@@ -115,10 +118,12 @@ internal static class ExplicitListEmitter
         string body = binding.Combined ? $$"""
             internal static Invocation RenderAndBind(Source source, {{Orm}}SqlProfile profile, {{Orm}}ParameterValues? values) {
                 {{renderCases}}
+                {{metrics.Miss}}
                 return new(null, default, {{Orm}}SqlRenderer.RenderAndBind(source.Replay(source.Originals), profile, values)); }
             """ : $$"""
             internal static Rendered Render(Source source, {{Orm}}SqlProfile profile, {{Orm}}RenderShape shape) {
                 {{renderCases}}
+                {{metrics.Miss}}
                 return new(source, -1, {{Orm}}SqlRenderer.Render(source.Replay(source.Originals), profile, shape)); }
             internal readonly struct Rendered(Source source, int profile, {{template}}? fallback) {
                 internal Invocation Bind({{Orm}}ParameterValues values) {
