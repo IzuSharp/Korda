@@ -69,9 +69,20 @@ internal static class ClosedMutationCommandEmitter
                     }
                     string carrier = ScalarValueType.CaptureKeyword(capture);
                     var type = ScalarValueType.Of(capture.Descriptor);
-                    members.Add($"        internal readonly global::Korda.Orm.CapturedParameter<{carrier}> C{capture.Ordinal} = " +
-                        $"global::Korda.Orm.ParameterCapture.Capture(global::Korda.Orm.SqlTypes.{type.Member}, {value});");
-                    frozen.Add($"global::Korda.Orm.Compilation.CompiledSqlValues.FromCaptured({snapshot}.C{capture.Ordinal})");
+                    string sqlType = $"global::Korda.Orm.SqlTypes.{type.Member}";
+                    string token = $"global::Korda.Orm.ParameterCapture.Capture({sqlType}, {value})";
+                    bool limit = values.Binding.ResultRuleId == "mutation.captured-limit";
+                    bool frozenLimit = limit && argument.Parameter.Type is INamedTypeSymbol { Name: nameof(CapturedParameter<int>) };
+                    if (limit)
+                    {
+                        if (frozenLimit) token = $"global::Korda.Orm.Compilation.CompiledSqlReplay.RequireMutationLimit({value})";
+                        else if (argument.Parameter.Type.SpecialType == SpecialType.System_Int32)
+                            token = $"global::Korda.Orm.ParameterCapture.NonNegativeInt32({sqlType}, {value}, \"count\")";
+                        else token = $"global::Korda.Orm.Compilation.CompiledSqlReplay.RequireMutationLimit({token})";
+                    }
+                    members.Add($"        internal readonly global::Korda.Orm.CapturedParameter<{carrier}> C{capture.Ordinal} = {token};");
+                    frozen.Add(frozenLimit ? $"{snapshot}.C{capture.Ordinal}" :
+                        $"global::Korda.Orm.Compilation.CompiledSqlValues.FromCaptured({snapshot}.C{capture.Ordinal})");
                 }
 
                 string replayInput;

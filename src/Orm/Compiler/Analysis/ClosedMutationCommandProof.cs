@@ -16,7 +16,7 @@ internal static partial class NameInspectionLiteral
             IOperation retained = call;
             Mutation? command;
             FrozenMutationValues? values = null;
-            if (matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "mutation.typed-values" } binding)
+            if (matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "mutation.typed-values" or "mutation.captured-limit" } binding)
                 (command, values, retained) = FrozenWrite(call, binding, matcher, bindings);
             else
                 command = Declaration(call, matcher, bindings) as Mutation;

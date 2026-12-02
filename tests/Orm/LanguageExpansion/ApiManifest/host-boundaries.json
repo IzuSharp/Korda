@@ -718,5 +718,43 @@
       "ReturnType": "Korda.Orm.CapturedParameter`1<System.Nullable`1<System.DateTimeOffset>>"
     },
     "Reason": "Generated C# selects the ordinary instant or offset timestamp parser and freezes its nullable result."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "RequireMutationLimit",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "count",
+          "Type": "Korda.Orm.CapturedParameter`1<System.Int32>",
+          "RefKind": "in",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<System.Int32>"
+    },
+    "Reason": "Checks a frozen mutation limit at its C# construction boundary for compiled replay. The validated token is returned without allocating a SQL slot or producing a SQL node."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "RequireMutationLimit",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "count",
+          "Type": "Korda.Orm.CapturedParameter`1<System.Int64>",
+          "RefKind": "in",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<System.Int64>"
+    },
+    "Reason": "Checks a frozen mutation limit at its C# construction boundary for compiled replay. The validated token is returned without allocating a SQL slot or producing a SQL node."
   }
 ]

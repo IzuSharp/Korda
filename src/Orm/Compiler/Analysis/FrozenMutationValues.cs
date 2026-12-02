@@ -15,6 +15,31 @@ internal static partial class NameInspectionLiteral
         var method = call.TargetMethod;
         var arguments = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
         var receiver = call.Instance ?? arguments[0].Value;
+        if (binding.ResultRuleId == "mutation.captured-limit")
+        {
+            if (arguments is not [_, var count] || Declaration(receiver, matcher, bindings) is not Mutation target)
+                throw new UnprovenOperand();
+            bool token = method.ContainingType.Name == nameof(Korda.Orm.Compilation.CompiledSqlReplay);
+            var inputType = token && count.Parameter!.Type is INamedTypeSymbol { TypeArguments: [var component] }
+                ? component : count.Parameter!.Type;
+            var type = inputType.SpecialType switch
+            {
+                SpecialType.System_Int32 => SqlTypes.Int32.Descriptor,
+                SpecialType.System_Int64 => SqlTypes.Int64.Descriptor,
+                _ => throw new UnprovenOperand()
+            };
+            var operand = Field(type, new SlotId(1));
+            Mutation limited = (target, operand) switch
+            {
+                (UpdateBuilder update, Field<int> i) => update.Limit(i),
+                (UpdateBuilder update, Field<long> l) => update.Limit(l),
+                (DeleteBuilder delete, Field<int> i) => delete.Limit(i),
+                (DeleteBuilder delete, Field<long> l) => delete.Limit(l),
+                _ => throw new UnprovenOperand()
+            };
+            bindings.Add(binding);
+            return (limited, new(binding, [type], [count], null, 1, false), receiver);
+        }
         // The explicit receiver precedes the value arguments of this ordinary C# call.
         if (call.Syntax is not InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax member } ||
             member.Expression.Span != receiver.Syntax.Span) throw new UnprovenOperand();

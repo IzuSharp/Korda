@@ -1336,7 +1336,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             for (int offset = 0; offset < count * components.Length; offset++)
             {
                 int index = offset % components.Length;
-                var component = components[index];
+                var component = binding.ResultRuleId == "mutation.captured-limit" && value.ParameterType is INamedTypeSymbol { Name: nameof(CapturedParameter<int>), TypeArguments: [var number] }
+                    ? number : components[index];
                 int ordinal = Captures.Count, step = Steps.Count;
                 var parameter = call.TargetMethod.Parameters[value.ParameterOrdinal];
                 var capture = QueryOrderProof.RawCount(call.TargetMethod, parameter) && parameter.Type.SpecialType == SpecialType.System_Int32
