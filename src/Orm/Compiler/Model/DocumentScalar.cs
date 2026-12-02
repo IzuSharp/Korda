@@ -26,6 +26,8 @@ internal static class DocumentScalar
     internal static FunctionId? Function(string? operation) => operation switch
     {
         "document.json-value" => FunctionId.JsonValue,
+        "document.json-query" => FunctionId.JsonQuery,
+        "document.jsonb-query" => FunctionId.JsonbQuery,
         "document.jsonb-value" => FunctionId.JsonbValue,
         "document.json-array-length" => FunctionId.JsonArrayLength,
         "document.jsonb-array-length" => FunctionId.JsonbArrayLength,

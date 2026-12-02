@@ -61,7 +61,7 @@ foreach (int limit in new[] { 32766, 41 }) {
     manifest = json.loads((folder / "manifest.json").read_bytes())
     check_manifest(manifest)
     stable = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "StableSqliteDefaultQueries.cs"]
-    assert len(stable) == 3 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
+    assert len(stable) == 5 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
     prepare_json(app)
     custom = Path(__file__).with_name("CorrelatedColumnCopy.cs.txt").read_text()
     (app / "CorrelatedColumnCopy.cs").write_text(custom)

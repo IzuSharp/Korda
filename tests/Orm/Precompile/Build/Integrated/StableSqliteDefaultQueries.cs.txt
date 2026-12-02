@@ -18,6 +18,14 @@ internal static class StableSqliteDefaultQueries
                 .OrderBy(table.Column("id", SqlTypes.Int32).Asc()).LimitLiteral(1)))).Single(session);
     }
 
+    internal static string? BoundValue(OrmSession session, Func<JsonText?> document, Func<string> path, Func<string?> fallback) =>
+        Sql.Select(Sql.JsonValue(Sql.Value(document()), path()).Returning(SqlTypes.NullableText)
+            .Default(Sql.Value(fallback(), SqlTypes.NullableText)).OnEmpty()).Single(session);
+
+    internal static string? BoundQuery(OrmSession session, Func<JsonText?> document, Func<string> path, Func<string?> fallback) =>
+        Sql.Select(Sql.JsonQuery(Sql.Value(document()), Sql.Value(path(), SqlTypes.Text)).Returning(SqlTypes.NullableText)
+            .DefaultOnError(Sql.Value(fallback(), SqlTypes.NullableText))).Single(session);
+
     internal static string? QueryValue(OrmSession session, JsonText? document, string? fallback)
     {
         var table = Table.Define(Sql.Name("stable_default_words"));

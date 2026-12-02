@@ -241,7 +241,13 @@ internal static class SqliteJsonPathCases
             .Returning(SqlTypes.NullableText), doc);
         foreach (var invalid in new[] { "$ ? (@ == 01)", "$ ? (@ >= 1E+)", "$ ? (@ >= 1e131072)", "$ ? (@ >= true)", "$ ? (@ == TRUE)", "$ ? (!@ == true)", "$ ? (@ == true is unknown)", "$ ? ((@ == true) isunknown)", "$ ? (exists(@.1))", "$ ? (@.type() == \"a\\u0000b\")", "$ ? (exists(@.a)", "$ ? (@.type() = 0)", "$.integer(3)", "$.boolean(1)", "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
-        Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
+        var parameterPath = Sql.Value(Sql.Param("path", SqlTypes.Text));
+        var boundValue = Sql.JsonValue(input, parameterPath).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(Sql.Literal((string?)"empty", SqlTypes.NullableText))
+            .DefaultOnError(Sql.Literal((string?)"error", SqlTypes.NullableText));
+        Emit("parameter-value", boundValue, doc, parameterPath);
+        Emit("parameter-query", Sql.JsonQuery(input, parameterPath).WithConditionalWrapper().Returning(type), doc, parameterPath);
+        Reject(Sql.JsonValue(input, Table.Define(Sql.Name("paths")).Column("path", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
@@ -288,6 +294,9 @@ internal static class SqliteJsonPathCases
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
+            if (id != "document.json-value" && caps.Require(id, "sqlite.json-query.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated ||
+                id != "document.json-query" && caps.Require(id, "sqlite.json-value.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated)
+                throw new InvalidOperationException("Missing bound SQLite JSON path capability for " + id);
             foreach (string pathScope in new[] { "single-target", "terminal-array", "array-steps", "array-subscripts", "strict-steps" })
             {
                 if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||
@@ -315,7 +324,10 @@ internal static class SqliteJsonPathCases
                 typeof(T) == typeof(int?) ? SqlTypes.NullableInt32.Descriptor :
                 typeof(T) == typeof(long?) ? SqlTypes.NullableInt64.Descriptor :
                 typeof(T) == typeof(Guid?) ? SqlTypes.NullableUuid.Descriptor : type.Descriptor;
-            if (field.TypeDescriptor != expectedType || !slots.SequenceEqual(parameters.Select(f => QueryProjection.Payload(f).Node)))
+            var expectedSlots = parameters.Select(f => (ParameterNode)QueryProjection.Payload(f).Node).ToArray();
+            if (label.StartsWith("parameter-", StringComparison.Ordinal))
+                expectedSlots[1] = expectedSlots[1] with { Constraint = ParameterValueConstraint.SqliteJsonMemberIndexPath };
+            if (field.TypeDescriptor != expectedType || !slots.SequenceEqual(expectedSlots))
                 throw new InvalidOperationException("SQLite JSON output descriptor or physical parameter sequence changed: " + label);
             File.WriteAllText(Path.Combine(directory, "sqlite-path-" + label + ".sql"), sql);
         }

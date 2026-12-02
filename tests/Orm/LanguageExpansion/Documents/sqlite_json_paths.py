@@ -28,6 +28,24 @@ def verify(db, directory):
                               ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000")):
             check("temporal-" + shape, (raw,), expected, ())
 
+    for path, document, value, wrapped in (
+        ("$.items[0]", '{"items":["abc"]}', "abc", '"abc"'),
+        ("$", 'null', None, 'null'),
+        ("$.items[0]", '{"items":9}', "9", "9"),
+        ("$.items[1]", '{"items":9}', "empty", None),
+        ("STRict\t$.items[0]", '{"items":9}', "error", None),
+        ("lax $.items[0].v", '[{"items":[{"v":3}]},{"items":{"v":7}}]', "error", '[3,7]'),
+        ("strict $.items[0].v", '{"items":[{}]}', "error", None),
+        ("$.items[0]", '{"items":[1],"i\\u0074ems":[9007199254740993123456789]}',
+         "9007199254740993123456789", "9007199254740993123456789"),
+        ("$[0].n", '[{"n":null}]', None, "null"),
+        ("$[2147483647]", '[]', "empty", None),
+        ("$.n", '[[],{}]', "empty", None),
+        ("$.n", None, None, None),
+    ):
+        check("parameter-value", (document, path), value)
+        check("parameter-query", (document, path), wrapped)
+
     check("word-fallbacks", ('{}', "  empty ", "xx!"), "empty", ("doc", "empty"))
     check("word-fallbacks", ('{"n":[]}', "  empty ", "xx!"), "!", ("doc", "error"))
     check("word-fallbacks", ('{"n":"actual"}', "  empty ", "xx!"), "actual")
