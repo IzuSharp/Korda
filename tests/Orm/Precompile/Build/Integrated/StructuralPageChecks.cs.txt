@@ -1,0 +1,82 @@
+using System.Data.Common;
+using System.Text.Json;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class StructuralPageChecks
+{
+    internal static void Prepare(DbConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TABLE structural_pages (k VARCHAR(16), v VARCHAR(80))";
+        command.ExecuteNonQuery();
+        command.CommandText = "INSERT INTO structural_pages (k, v) VALUES ('a', 'snow'), ('b', NULL), ('c', 'snow')";
+        command.ExecuteNonQuery();
+    }
+
+    internal static void Run(OrmSession session, DatabaseFamily family)
+    {
+        foreach (var (objectResult, compiled, original) in new (bool, Func<OrmSession, string>, Func<OrmSession, string>)[]
+        {
+            (false, CompiledStructuralPageQueries.ArrayText, OriginalStructuralPageQueries.ArrayText),
+            (false, CompiledStructuralPageQueries.ArrayJson, OriginalStructuralPageQueries.ArrayJson),
+            (true, CompiledStructuralPageQueries.ObjectText, OriginalStructuralPageQueries.ObjectText),
+            (true, CompiledStructuralPageQueries.ObjectJson, OriginalStructuralPageQueries.ObjectJson)
+        })
+        {
+            string? refused = null;
+            foreach (var read in new[] { original, compiled })
+            {
+                string text;
+                try { text = read(session); }
+                catch (KordaOrmException error) when (family == DatabaseFamily.MariaDb && error.Code == "KORM-DIALECT-001")
+                {
+                    if (refused is not null && refused != error.Operation)
+                        throw new InvalidDataException($"Window refusal changed from {refused} to {error.Operation}.");
+                    refused = error.Operation;
+                    continue;
+                }
+                if (family == DatabaseFamily.MariaDb) throw new InvalidDataException("MariaDB accepted a windowed JSON aggregate.");
+                using var document = JsonDocument.Parse(text);
+                var json = document.RootElement;
+                bool correct = objectResult
+                    ? json.EnumerateObject().Count() == 3 && json.GetProperty("b").ValueKind == JsonValueKind.Null &&
+                        json.GetProperty("a").GetString() == "snow" && json.GetProperty("c").GetString() == "snow"
+                    : json.GetArrayLength() == 3 && json.EnumerateArray().Count(item => item.ValueKind == JsonValueKind.Null) == 1 &&
+                        json.EnumerateArray().Count(item => item.GetString() == "snow") == 2;
+                if (!correct) throw new InvalidDataException($"{family} returned {text}.");
+            }
+        }
+
+        foreach (var (offset, read) in new (bool, Func<Func<int>, Func<OrmSession>, List<long>>)[]
+        {
+            (false, CompiledStructuralPageQueries.Limit), (false, OriginalStructuralPageQueries.Limit),
+            (true, CompiledStructuralPageQueries.Offset), (true, OriginalStructuralPageQueries.Offset)
+        })
+        {
+            foreach (int count in new[] { -1, 0, 1, 2 })
+            {
+                var trace = new List<string>();
+                long before = Table.Define(Sql.Name("before_page")).Id.Value;
+                int Count()
+                {
+                    trace.Add("count");
+                    long observed = Table.Define(Sql.Name("count_marker")).Id.Value;
+                    if (observed != before + (offset ? 1 : 2)) throw new InvalidOperationException("Page arguments were reordered.");
+                    return count;
+                }
+                OrmSession Session() { trace.Add("session"); return session; }
+                List<long>? rows = null;
+                try { rows = read(Count, Session); }
+                catch (ArgumentOutOfRangeException error) when (count < 0 && error.ParamName == "count" &&
+                    Equals(error.Data["KordaCode"], "KORM-QUERY-001")) { }
+                if (count < 0 ? rows is not null || !trace.SequenceEqual(["count"]) :
+                    rows is null || rows.Count != (offset ? 3 - count : count) || rows.Any(row => row != 3) ||
+                    !trace.SequenceEqual(["count", "session"]))
+                    throw new InvalidOperationException("A captured page changed the row count, guard or session evaluation.");
+                if (Table.Define(Sql.Name("after_page")).Id.Value != before + 3)
+                    throw new InvalidOperationException("The page replay allocated a different number of relations.");
+            }
+        }
+    }
+}

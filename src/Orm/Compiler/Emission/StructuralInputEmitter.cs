@@ -23,6 +23,7 @@ internal static class StructuralInputEmitter
                 $"global::Korda.Orm.Query<{row}>", recordInputs: input);
             return (navEdits, navHelpers, "field.Replay()");
         }
+        if (input.Slots is [{ TypeSource: StructuralInputType.PageCount }]) return StructuralPageEmitter.Build(input, owner, row);
         if (input.Method.ResultRuleId is "relation.record-column" or "relation.record-values") return RecordTableEmitter.Build(input, site, owner, row);
         if (input.Method.ResultRuleId == "conditional.captured") return ConditionalInputEmitter.Build(input, site, owner, row);
         if (input.Method.ResultRuleId == "subquery.record-comparison") return SubqueryRecordEmitter.Build(input, site, owner, row);

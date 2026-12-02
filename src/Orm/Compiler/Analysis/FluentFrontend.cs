@@ -234,15 +234,17 @@ internal static class FluentFrontend
             }
         }
         bool structuralQuery = StructuralQueryCompiler.IsStructural(select, projection!, matcher, out var capturedCalls);
-        if (capturedCalls.Length != 0)
+        var paged = capturedCalls.IsEmpty ? StructuralInputPlanner.ProveOuterPage(select, projection!, matcher) : null;
+        if (paged is not null || capturedCalls.Length != 0)
         {
             if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The query with captured operands needs a proved scalar result.");
-            var inputs = capturedCalls.All(call => RoutineValueInputs.IsInput(call, matcher))
-                ? RoutineValueInputs.Prove(select, capturedCalls, matcher, model, site, token, out var problem)
-                : StructuralInputPlanner.Prove(select, capturedCalls, matcher, model, out problem);
+            ScalarProblem? problem = null;
+            var inputs = paged ?? (capturedCalls.All(call => RoutineValueInputs.IsInput(call, matcher))
+                ? RoutineValueInputs.Prove(select, capturedCalls, matcher, model, site, token, out problem)
+                : StructuralInputPlanner.Prove(select, capturedCalls, matcher, model, out problem));
             if (inputs is null) return Reject(site, problem!.Origin, problem.Code, problem.Reason);
             return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
                 inputs, matcher, profiles, rejected, token), select);

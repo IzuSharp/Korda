@@ -1,0 +1,40 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CompiledStructuralPageQueries
+{
+    internal static string ArrayText(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("structural_pages"));
+        return Sql.Select(Sql.JsonArrayAgg(table.Column("v", SqlTypes.NullableText))
+            .NullOnNull().Returning(SqlTypes.NullableText).Over(Sql.Window())).From(table).Limit(1).Single(session)!;
+    }
+
+    internal static string ArrayJson(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("structural_pages"));
+        return Sql.Select(Sql.JsonArrayAgg(table.Column("v", SqlTypes.NullableText))
+            .NullOnNull().Returning(Sql.GetDataType<JsonText?>()).Over(Sql.Window())).From(table).Limit(1).Single(session)!.Value.JsonData();
+    }
+
+    internal static string ObjectText(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("structural_pages"));
+        return Sql.Select(Sql.JsonObjectAgg(table.Column("k", SqlTypes.Text), table.Column("v", SqlTypes.NullableText))
+            .NullOnNull().Returning(SqlTypes.NullableText).Over(Sql.Window())).From(table).Limit(1).Single(session)!;
+    }
+
+    internal static string ObjectJson(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("structural_pages"));
+        return Sql.Select(Sql.JsonObjectAgg(table.Column("k", SqlTypes.Text), table.Column("v", SqlTypes.NullableText))
+            .NullOnNull().Returning(Sql.GetDataType<JsonText?>()).Over(Sql.Window())).From(table).Limit(1).Single(session)!.Value.JsonData();
+    }
+
+    internal static List<long> Limit(Func<int> count, Func<OrmSession> session) =>
+        Sql.Select(Sql.Count().Over(Sql.Window())).From(Table.Define(Sql.Name("structural_pages"))).Limit(count()).ToList(session());
+
+    internal static List<long> Offset(Func<int> count, Func<OrmSession> session) =>
+        QueryOperations.Offset(count: count(), query: Sql.Select(Sql.Count().Over(Sql.Window()))
+            .From(Table.Define(Sql.Name("structural_pages")))).ToList(session());
+}

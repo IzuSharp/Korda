@@ -11,6 +11,28 @@ namespace Korda.Orm.Compiler.Analysis;
 
 internal static class StructuralInputPlanner
 {
+    internal static StructuralInputQuery? ProveOuterPage(IInvocationOperation call, MethodBinding method, KnownMethodMatcher matcher)
+    {
+        if (method is not { ResultRuleId: "query.tail", ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.RuntimeValue }] } ||
+            method.OperationId is not ("query.limit" or "query.offset") || call.TargetMethod.Parameters[1].Type.SpecialType != SpecialType.System_Int32 ||
+            method.SemanticRecipeId != $"Korda.Orm.QueryOperations.{call.TargetMethod.Name}" ||
+            method.ReplayRecipeId != $"Korda.Orm.Compilation.CompiledSqlReplay.{call.TargetMethod.Name}") return null;
+        var receiver = call.Arguments.Single(argument => argument.Parameter!.Ordinal == 0);
+        var count = call.Arguments.Single(argument => argument.Parameter!.Ordinal == 1);
+        if (receiver.Value is not IInvocationOperation querySource || matcher.Match(querySource.TargetMethod).Binding is not { } queryMethod ||
+            !StructuralQueryCompiler.IsStructural(querySource, queryMethod, matcher, out var inputs) || !inputs.IsEmpty ||
+            StructuralQueryCompiler.Prove(querySource, matcher, out _) is not { Statement: Query<object> query } source ||
+            !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
+        var type = SqlTypes.Int32;
+        var parameter = new Field<int>(type, SqlSemanticBuilder.Parameter(new SlotId(1), type.Descriptor), ParameterValues.Empty);
+        var result = method.OperationId == "query.limit" ? query.Limit(parameter) : query.Offset(parameter);
+        return new(call, call, method, call.Arguments, [new(0, count, type.Descriptor, StructuralInputType.PageCount)],
+            result, source.Recipes.Add(method.ReplayRecipeId))
+        {
+            RelationCount = source.RelationCount, SurroundingTables = source.TableReads, ReceiverOperations = source.ReceiverOperations
+        };
+    }
+
     internal static StructuralInputQuery? Prove(IInvocationOperation root, ImmutableArray<IInvocationOperation> calls, KnownMethodMatcher matcher,
         SemanticModel model, out ScalarProblem? problem)
     {
@@ -161,7 +183,9 @@ internal sealed partial class ScalarExpressionPlanner
         // Each fresh sequence is a single C# operand. Its elements are snapshotted
         // only after all C# arguments, in the order used by the ordinary array body.
         var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
-        string snapshot = source.Method.ResultRuleId == "comparison.fixed-tokens" ? nameof(ParameterCapture.FreezeList) : nameof(ParameterCapture.Capture);
+        bool pageCount = source.Slots is [{ TypeSource: StructuralInputType.PageCount }];
+        string snapshot = pageCount ? nameof(ParameterCapture.NonNegativeInt32) :
+            source.Method.ResultRuleId == "comparison.fixed-tokens" ? nameof(ParameterCapture.FreezeList) : nameof(ParameterCapture.Capture);
         var capture = source.NavigationCells.IsDefault ? contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers(snapshot).OfType<IMethodSymbol>().Single() :
             model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlValues")!.GetMembers(nameof(Korda.Orm.Compilation.CompiledSqlValues.RecordParameter)).OfType<IMethodSymbol>().Single(m => m.Arity == 2);
         var steps = ImmutableArray.CreateBuilder<int>();
@@ -181,7 +205,7 @@ internal sealed partial class ScalarExpressionPlanner
                 };
             var captureMethod = reader is null ? capture : model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlReplay")!
                 .GetMembers(reader).OfType<IMethodSymbol>().Single();
-            var closedCapture = source.NavigationCells.IsDefault ? captureMethod.Construct(carrier) :
+            var closedCapture = pageCount ? captureMethod : source.NavigationCells.IsDefault ? captureMethod.Construct(carrier) :
                 captureMethod.Construct(((INamedTypeSymbol)source.NavigationCells[index].Record.Local.Type).TypeArguments[0], carrier);
             int ordinal = slot.Argument.Parameter!.Ordinal;
             IOperation capturedExpression = slot.DocumentValue?.Value ?? slot.Argument.Value;

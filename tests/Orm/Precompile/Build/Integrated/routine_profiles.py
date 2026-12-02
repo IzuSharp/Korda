@@ -39,6 +39,11 @@ def write_sources(app):
     (app / "CompiledRawComparisonQueries.cs").write_text(comparisons)
     (app / "OriginalRawComparisonQueries.cs").write_text(comparisons.replace("internal static class CompiledRawComparisonQueries",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare raw operand evaluation and original SQL rows.")]\ninternal static class OriginalRawComparisonQueries'))
+    shutil.copyfile(suite / "StructuralPageChecks.cs.txt", app / "StructuralPageChecks.cs")
+    pages = (suite / "StructuralPageQueries.cs.txt").read_text()
+    (app / "CompiledStructuralPageQueries.cs").write_text(pages)
+    (app / "OriginalStructuralPageQueries.cs").write_text(pages.replace("internal static class CompiledStructuralPageQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare page guards, SQL and relation identity order.")]\ninternal static class OriginalStructuralPageQueries'))
     queries = (suite / "RoutineQueries.cs.txt").read_text()
     (app / "CompiledRoutineQueries.cs").write_text(queries)
     (app / "OrdinaryRoutineQueries.cs").write_text(queries.replace("internal static class CompiledRoutineQueries",
@@ -60,6 +65,11 @@ def inspect_manifest(app, profile_count):
     assert len(predicates) == len(controls) == 2 and all(site["classification"] == "RuntimeExplicit" for site in controls)
     assert all(site["classification"] == "Compiled" and len(site["templates"]) == profile_count for site in predicates)
     assert {operation for site in predicates for operation in site["bindingIds"] if operation in ("atom.a05.ne", "atom.a05.eq")} == {"atom.a05.eq", "atom.a05.ne"}
+    pages = [s for s in sites if s["source"]["logicalPath"] == "CompiledStructuralPageQueries.cs"]
+    ordinary = [s for s in sites if s["source"]["logicalPath"] == "OriginalStructuralPageQueries.cs"]
+    assert len(pages) == len(ordinary) == 6 and all(s["classification"] == "RuntimeExplicit" for s in ordinary)
+    assert all(s["classification"] == "Compiled" and s["templates"] for s in pages)
+    assert sum("query.limit" in s["bindingIds"] for s in pages) == 5 and sum("query.offset" in s["bindingIds"] for s in pages) == 1
     return routes
 
 
@@ -93,6 +103,7 @@ using Microsoft.Data.Sqlite;
 if (System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported) throw new Exception("Native AOT required.");
 using var db = new SqliteConnection("Data Source=:memory:");
 db.Open();
+StructuralPageChecks.Prepare(db);
 var standard = SqliteProfile.Create();
 RoutineConsumer.Prepare(db, DatabaseFamily.Sqlite);
 var physicalCalls = RoutineDispatchCases.Install(db, DatabaseFamily.Sqlite);
@@ -101,6 +112,7 @@ foreach (var profile in new[] { RoutineConsumer.Register(standard), RoutineConsu
     var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     RoutineConsumer.Verify(session, profile != standard, profile == RoutineConsumer.Register(standard));
     RawComparisonChecks.Run(session);
+    StructuralPageChecks.Run(session, profile.Family);
     RoutineDispatchCases.Verify(session, profile != standard, profile == RoutineConsumer.Register(standard), physicalCalls);
     RegisteredValueChecks.Run(db, session, profile.Family, profile != standard);
     session.DisposeAsync().GetAwaiter().GetResult();
