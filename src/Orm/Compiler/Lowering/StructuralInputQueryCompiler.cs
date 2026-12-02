@@ -13,7 +13,7 @@ internal static class StructuralInputQueryCompiler
         ScalarTerminal result, StructuralInputQuery source, KnownMethodMatcher matcher, ImmutableArray<ProfileCandidate> profiles,
         ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
-        var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+        var planner = new ScalarExpressionPlanner(model, site, matcher, token) { RetainsCaptureTypeAtSource = !source.RoutineValues.IsEmpty };
         foreach (var argument in terminal.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue))
         {
             if (argument.Parameter!.Ordinal == 0) planner.FreezeStructuralInputs(source);

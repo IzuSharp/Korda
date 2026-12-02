@@ -13,7 +13,7 @@ internal static class RoutineValueInputs
         SemanticModel model, QuerySite site, CancellationToken token, out ScalarProblem? problem, RowPlan? mapping = null)
     {
         problem = new(root, "ORMPC004", "The routine requires independently reached, ordered SQL value captures and a closed declaration.");
-        var planner = new ScalarExpressionPlanner(model, site, matcher, token);
+        var planner = new ScalarExpressionPlanner(model, site, matcher, token) { RetainsCaptureTypeAtSource = true };
         var recipes = ImmutableArray.CreateBuilder<string>();
         var reader = new StructuralSqlOperand(matcher, recipes) { ReadProjectedColumns = mapping is not null };
         var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>();

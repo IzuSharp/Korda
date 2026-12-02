@@ -45,6 +45,40 @@ internal static class VariadicConsumer
                     _ => ["first", "second"]
                 });
             }
+            foreach (bool nested in new[] { false, true })
+            foreach (int failure in new[] { 0, 1, 2, 3 })
+            {
+                trace.Clear();
+                int Lower() { trace.Add("lower"); return 3; }
+                int Upper() { trace.Add("upper"); return failure == 3 ? throw error : 7; }
+                int Copy(int n)
+                {
+                    trace.Add("copy" + n);
+                    if (n == 3 && failure == 1 || n == 7 && failure == 2) throw error;
+                    return n == 3 ? 5 : n;
+                }
+                try
+                {
+                    int result = nested
+                        ? ordinary ? OrdinaryVariadicQueries.NestedFields(Lower, Upper, Copy, Open) : VariadicQueries.NestedFields(Lower, Upper, Copy, Open)
+                        : ordinary ? OrdinaryVariadicQueries.NamedRange(Lower, Upper, Copy, Open) : VariadicQueries.NamedRange(Lower, Upper, Copy, Open);
+                    if (result != 1 || failure != 0) throw new InvalidDataException("The captured operand lost its result or failure.");
+                }
+                catch (KordaOrmException ex) when (failure is 1 or 2 && ex.Code == "KORM-BIND-005" &&
+                    ex.Operation == "Capture" && ReferenceEquals(ex.InnerException, error)) { }
+                catch (InvalidOperationException ex) when (failure == 3 && ReferenceEquals(ex, error)) { }
+                Check((nested, failure) switch
+                {
+                    (true, 0) => ["lower", "copy3", "upper", "copy7", "session"],
+                    (true, 1) => ["lower", "copy3"],
+                    (true, 2) => ["lower", "copy3", "upper", "copy7"],
+                    (true, 3) => ["lower", "copy3", "upper"],
+                    (false, 0) => ["upper", "lower", "copy3", "copy7", "session"],
+                    (false, 1) => ["upper", "lower", "copy3"],
+                    (false, 2) => ["upper", "lower", "copy3", "copy7"],
+                    _ => ["upper"]
+                });
+            }
             foreach (int failure in new[] { 0, 1, 2 })
             {
                 trace.Clear();

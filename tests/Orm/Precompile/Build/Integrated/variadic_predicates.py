@@ -15,10 +15,11 @@ def prepare(app):
 def check_manifest(manifest):
     for name, classification in (("VariadicQueries.cs", "Compiled"), ("OrdinaryVariadicQueries.cs", "RuntimeExplicit")):
         sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == name]
-        assert len(sites) == 5 and all(s["classification"] == classification for s in sites), sites
+        assert len(sites) == 7 and all(s["classification"] == classification for s in sites), sites
         if classification == "Compiled":
             assert all(s["templates"] and "select.where" in s["bindingIds"] and "execution.first-or-default" in s["bindingIds"] for s in sites)
-            operations = ("atom.a05.between", "atom.a05.in", "atom.a05.in", "atom.a05.in.fields", "atom.a05.in")
+            operations = ("atom.a05.between", "atom.a05.in", "atom.a05.in", "atom.a05.in.fields", "atom.a05.in",
+                          "atom.a05.between", "atom.a05.in.fields")
             assert all(op in s["bindingIds"] for op, s in zip(operations, sites, strict=True)), sites
 
 
