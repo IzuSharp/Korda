@@ -37,7 +37,7 @@ def write(app, paths=PATHS):
                     result = "result?.JsonData()"
                 if policy.startswith("Default"):
                     sentinel = "empty" if policy == "DefaultOnEmpty" else "error"
-                    fallback = (f'Sql.Value((string?)"{sentinel}")' if receiver == "Value" else
+                    fallback = (f'Sql.Value("{sentinel}", SqlTypes.NullableText)' if receiver == "Value" else
                                 f'Sql.Value(Sql.JsonOrNull({json.dumps(json.dumps(sentinel))}))')
                     sql += f".Default({fallback}).{policy.removeprefix('Default')}()"
                 elif policy != "Returning":
