@@ -13,7 +13,8 @@ using Microsoft.CodeAnalysis.Text;
 internal static class DegreeSourceCases
 {
     private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended,
-        bool? Distinct, string? SelectedOperation, bool NoSupportedProfile, int MaterializedRecordProducers, string? Scenario, bool RenderAndBind);
+        bool? Distinct, string? SelectedOperation, bool NoSupportedProfile, int MaterializedRecordProducers,
+        string? Scenario, bool RenderAndBind, string? ExpectedDiagnostic);
 
     internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog)
     {
@@ -74,10 +75,11 @@ internal static class DegreeSourceCases
                     .Distinct<IMethodSymbol>(SymbolEqualityComparer.Default).ToArray();
                 bool bound = candidates.Any(method => method.GetDocumentationCommentId() == row.Symbol && catalog.Matches(method, symbols[row.Symbol]));
                 var site = sites.Single(s => declaration.Span.Contains(s.Site.SourceSpan));
-                if (row.NoSupportedProfile)
+                if (row.NoSupportedProfile || row.ExpectedDiagnostic is not null)
                 {
-                    if (!bound || site.Plan is not null || site.Diagnostic?.Code != "ORMPC027")
-                        failures.Add($"{row.Source} must bind {row.Symbol} and report ORMPC027 for the unavailable join.");
+                    string code = row.ExpectedDiagnostic ?? "ORMPC027";
+                    if (!bound || site.Plan is not null || site.Diagnostic?.Code != code)
+                        failures.Add($"{row.Source} must bind {row.Symbol} and report {code} without publishing a template (observed {site.Diagnostic?.Code}).");
                     continue;
                 }
                 if (!bound || site.Plan is null || site.Plan.Variants.Single().Templates.Count == 0)
