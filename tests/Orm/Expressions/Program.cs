@@ -285,6 +285,11 @@ internal static class ExpressionChecks
         Failure("KORM-DIALECT-001", () => SqlSemanticBuilder.RequireDuplicable(original.Value, "between.duplicate", Profile));
         Failure("KORM-DIALECT-001", () => SqlSemanticBuilder.RequireDuplicable(Id.IntegerDivide(1).Node, "move.failure", Profile));
         SqlSemanticBuilder.RequireDuplicable(Id.Node, "safe.duplicate", Profile);
+        SqlSemanticBuilder.RequireDuplicable(Sql.Scalar(Sql.Select(Sql.Literal(4))).Node, "quantifier.duplicate-comparison", Profile);
+        Failure("KORM-DIALECT-001", () => SqlSemanticBuilder.RequireDuplicable(
+            Sql.Scalar(Sql.Select(Sql.Literal(4)).UnionAll(Sql.Select(Sql.Literal(5)))).Node, "quantifier.duplicate-comparison", Profile));
+        Failure("KORM-DIALECT-001", () => SqlSemanticBuilder.RequireDuplicable(
+            Sql.Scalar(Sql.Select(Id.IntegerDivide(0))).Node, "quantifier.duplicate-comparison", Profile));
 
         foreach (var (outcomes, any, all) in new (bool?[], bool?, bool?)[]
         {
