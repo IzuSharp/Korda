@@ -1,0 +1,57 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class InsertModelConsumer
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        foreach (string table in new[] {"write_model_inputs","write_model_old"})
+        {
+            command.CommandText = $"CREATE TEMPORARY TABLE IF NOT EXISTS {table}(id INTEGER NOT NULL DEFAULT 341 UNIQUE,v INTEGER NOT NULL DEFAULT 512 UNIQUE)";
+            command.ExecuteNonQuery();
+        }
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, DatabaseFamily family, string declaration,
+        string action, string outcome, string mode, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        bool conflict = mode == "Explicit";
+        bool mysql = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+        string? refusal = conflict && mysql ? "AnyUniqueKeyUpdate" : mode == "Returning" && family == DatabaseFamily.MySql ? "InsertReturning" : null;
+        using var command = db.CreateCommand();
+        void Run(string sql) { command.CommandText=sql; command.ExecuteNonQuery(); }
+        foreach (var apply in new[] {ordinary,compiled})
+        {
+            Run("DELETE FROM write_model_inputs"); Run("DELETE FROM write_model_old");
+            Run("INSERT INTO write_model_inputs VALUES(999,811)"); Run("INSERT INTO write_model_old VALUES(998,812)");
+            if (conflict) Run("INSERT INTO write_model_inputs VALUES(201,41)");
+            if (refusal is null)
+            {
+                int expected = action == "Read" ? int.Parse(outcome,System.Globalization.CultureInfo.InvariantCulture) :
+                    action == "Return" ? (outcome == "Fresh" ? 201 : 202) : outcome == "Ignore" ? 0 : 1;
+                if (apply(session) != expected) throw new InvalidDataException(declaration + " read the wrong model, write count or RETURNING column.");
+            }
+            else
+            {
+                try { apply(session); throw new InvalidDataException(declaration + " accepted an unavailable mutation."); }
+                catch (KordaOrmException e) when (e.Operation==refusal && e.Code==(conflict ? "KORM-DIALECT-004" : "KORM-DIALECT-005")) { }
+            }
+            command.CommandText = "SELECT id,v,0 AS is_target FROM write_model_old UNION ALL SELECT id,v,1 AS is_target FROM write_model_inputs ORDER BY id";
+            using var rows=command.ExecuteReader();
+            if(conflict)Check(201,refusal is not null || outcome=="Ignore" ? 41 : outcome=="OtherUpdate" ? 708 : 707);
+            else if(action!="Read" && refusal is null)
+            {
+                (int key,int value)=outcome switch {"Defaults"=>(341,512),"Replaced"=>(202,708),_=>(201,707)};
+                Check(key,value);
+            }
+            Check(998,812); Check(999,811);
+            if(rows.Read())throw new InvalidDataException(declaration+" changed the wrong target.");
+            void Check(int key,int value)
+            {
+                if(!rows.Read() || rows.GetInt32(0)!=key || rows.GetInt32(1)!=value || rows.GetInt32(2)!=(key==998 ? 0 : 1))throw new InvalidDataException(declaration+" changed a retained row or failed to replace its source at "+key);
+            }
+        }
+    }
+}

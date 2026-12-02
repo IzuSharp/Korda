@@ -271,6 +271,12 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
     common_cells = set.intersection(*profile_cells.values())
     single_cells = {operation: variant for operation, variant in common_cells if len(declared_variants[operation]) == 1}
     metadata_names = {
+        "M:Korda.Orm.Sql.InsertInto(Korda.Orm.Table,Korda.Orm.IField[])":
+            ("insert.target", "insert.target-columns", "mutation.no-result"),
+        "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyIgnore(System.Boolean)":
+            ("insert.model-insert-with-on-duplicate-key-ignore", "insert.option-flags", "insert.closed-model"),
+        "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyUpdate(System.Boolean)":
+            ("insert.model-insert-with-on-duplicate-key-update", "insert.option-flags", "insert.closed-model"),
         "M:Korda.Orm.SchemaMetadata.GetSchema(Korda.Orm.SqlNamedDeclaration)":
             ("metadata.qualified.getschema", "metadata.qualified.model-schema", "metadata.named-declaration"),
         "M:Korda.Orm.Asterisk.get_Qualifier":

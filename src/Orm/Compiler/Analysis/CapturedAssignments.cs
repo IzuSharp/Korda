@@ -103,7 +103,10 @@ internal static partial class NameInspectionLiteral
             var slot = new SlotId(proof.SlotCount + cells.Count + 1L);
             var parameter = QueryProjection.Payload(field).WithExpression(SqlSemanticBuilder.Parameter(slot, field.TypeDescriptor), ParameterValues.Empty);
             fields.Add(Sql.AssignField(field, parameter));
-            cells.Add(new(value, carrier!, field.TypeDescriptor, last.Parameter.Ordinal));
+            // The snapshot uses the column descriptor's nullable reference carrier even when a map supplies a non-null literal.
+            var snapshotType = carrier!.IsReferenceType && field.TypeDescriptor.Nullability == SqlNullability.Nullable
+                ? carrier.WithNullableAnnotation(NullableAnnotation.Annotated) : carrier;
+            cells.Add(new(value, snapshotType, field.TypeDescriptor, last.Parameter.Ordinal));
         }
     }
 }

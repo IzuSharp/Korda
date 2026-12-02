@@ -57,6 +57,16 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
     new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
+if (args is [_, _, "insert-models", var insertModels])
+{
+    DegreeSourceCases.Verify(insertModels, "insert-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "insert-inputs", var insertInputs])
+{
+    DegreeSourceCases.Verify(insertInputs, "insert-inputs.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "write-sets", var writeSets])
 {
     DegreeSourceCases.Verify(writeSets, "write-sets.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -345,6 +355,8 @@ DegreeSourceCases.Verify(args[3], "update-row-degrees.json", compilation.RemoveA
 DegreeSourceCases.Verify(args[3], "returning-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "write-relations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "insert-arbiters.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "insert-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "insert-inputs.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "write-sets.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "write-limits.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "merge-key-only.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -526,6 +538,17 @@ foreach (var carrier in new[] { "QuantifiedQuery", "QuantifiedArray" })
     var mutated = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(comparator) };
     comparator["SourceAliases"]![0] = "atom.a05.any";
     Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(mutated.ToJsonString())), "a quantified comparison cannot claim the quantifier factory");
+}
+
+foreach (string sourceMethod in new[] {
+    "M:Korda.Orm.Sql.InsertInto(Korda.Orm.Table,Korda.Orm.IField[])",
+    "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyIgnore(System.Boolean)",
+    "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyUpdate(System.Boolean)" })
+{
+    var declaration = rows.Single(row => (string?)row!["DocumentationId"] == sourceMethod)!.DeepClone();
+    var invalid = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(declaration) };
+    declaration["SourceAliases"]![0] = "insert.defaults";
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(invalid.ToJsonString())), "an INSERT target or conflict action cannot authorize a default row source");
 }
 
 var converse = rows.Single(row => (string?)row!["DocumentationId"] ==

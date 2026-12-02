@@ -2877,7 +2877,11 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_sets.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify",
+        "tests/Orm/Precompile/Frontend/ExplicitMutationCases.cs#Verify"
       ]
     },
     {
@@ -2931,7 +2935,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_sets.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -10940,7 +10947,7 @@
           "ReturnType": "Korda.Orm.UpdateBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UpdateSetStep.set.5c7dcee5d35cdc1f910d6dfc",
@@ -11010,7 +11017,7 @@
           "ReturnType": "Korda.Orm.UpdateBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UpdateSetStep.set.70cc4212cbfd8a578b552a60",
@@ -11050,7 +11057,7 @@
           "ReturnType": "Korda.Orm.UpdateBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UpdateSetStep.set.99fc75ccddfa719a356b8121",
@@ -11150,7 +11157,7 @@
           "ReturnType": "Korda.Orm.UpdateBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UpdateSetStep.set.fe46d568aa9a087fc9b00c89",
@@ -11183,7 +11190,7 @@
           "ReturnType": "Korda.Orm.UpdateBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UpdateSetStep.setNull.d8b3cbb809ba7a17e198a784",
@@ -11216,7 +11223,7 @@
           "ReturnType": "Korda.Orm.UpdateBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UpdateWhereStep.where.07eb67817f26bd480d28a406",

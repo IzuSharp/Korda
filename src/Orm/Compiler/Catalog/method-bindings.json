@@ -9836,7 +9836,10 @@
       "ResultRuleId": "mutation.no-result",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.InsertInto",
-      "AvailabilityId": "insert.target"
+      "AvailabilityId": "insert.target",
+      "SourceAliases": [
+        "insert.target-columns"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -459717,7 +459720,10 @@
       "ResultRuleId": "insert.closed-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.InsertConflictOptions.OnDuplicateKeyIgnore",
-      "AvailabilityId": "insert.model-insert-with-on-duplicate-key-ignore"
+      "AvailabilityId": "insert.model-insert-with-on-duplicate-key-ignore",
+      "SourceAliases": [
+        "insert.option-flags"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -459747,7 +459753,10 @@
       "ResultRuleId": "insert.closed-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.InsertConflictOptions.OnDuplicateKeyUpdate",
-      "AvailabilityId": "insert.model-insert-with-on-duplicate-key-update"
+      "AvailabilityId": "insert.model-insert-with-on-duplicate-key-update",
+      "SourceAliases": [
+        "insert.option-flags"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
