@@ -37,7 +37,7 @@ internal static class MySqlJsonPathDefaults
         writer.Write($" WHEN {alias}.present=0");
         if (sequence) writer.Write($" OR ({isArray} AND JSON_LENGTH({parent})=0)");
         writer.Write(" THEN ");
-        Fallback(node.OnEmpty);
+        Fallback(node.OnEmpty, empty: true);
         if (!wrapped && (sequence || !query))
         {
             writer.Write(" WHEN ");
@@ -100,11 +100,18 @@ internal static class MySqlJsonPathDefaults
 
         void Error() => writer.Write("(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS k_error WHERE " + alias + ".present>=0)");
 
-        void Fallback(DocumentOutcome outcome)
+        void Fallback(DocumentOutcome outcome, bool empty = false)
         {
             switch (outcome.Policy)
             {
                 case DocumentOnOutcome.Default or DocumentOnOutcome.Null: writer.Write("NULL"); break;
+                case DocumentOnOutcome.Error when member is not null:
+                    // Ask the engine to raise its native missing-member or non-scalar
+                    // JSON_TABLE error. Correlation keeps evaluation in the selected arm.
+                    string pathClause = empty ? "PATH '$.missing' ERROR ON EMPTY" : "PATH '$' ERROR ON ERROR";
+                    writer.Write("(SELECT v FROM JSON_TABLE(JSON_ARRAY(" + alias + ".present), '$' COLUMNS(v LONGTEXT " +
+                        pathClause + ")) AS j)");
+                    break;
                 case DocumentOnOutcome.Error: Error(); break;
                 case DocumentOnOutcome.Value:
                     if (text) writer.Visit(outcome.DefaultValue!, 0);
