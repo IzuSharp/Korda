@@ -420,5 +420,149 @@
       "ReturnType": "Korda.Orm.CapturedParameter`1<System.Int32>"
     },
     "Reason": "Validates the frozen limit or offset at its original C# clause and returns the original parameter token for generated replay."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "CaptureSubqueryRecord",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "query",
+          "Type": "Korda.Orm.Query`1<!!0>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "record",
+          "Type": "Korda.Orm.DynamicRecord",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<!!0>"
+    },
+    "Reason": "Freezes a materialized scalar record using the query projection and validates its stored representation."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "CaptureSubqueryRecord",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "range",
+          "Type": "Korda.Orm.SelectBetweenStep`1<!!0>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "record",
+          "Type": "Korda.Orm.DynamicRecord",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<!!0>"
+    },
+    "Reason": "Freezes a materialized scalar record using the query projection and validates its stored representation."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "SubqueryMembershipRecords",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "query",
+          "Type": "Korda.Orm.Query`1<!!0>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "tokens",
+          "Type": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.CapturedParameter`1<!!0>>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "negate",
+          "Type": "System.Boolean",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.Condition"
+    },
+    "Reason": "Reconstructs scalar-query record membership from frozen cells without reading the materialized records again."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "MembershipRecords",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "field",
+          "Type": "Korda.Orm.Field`1<!!0>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "tokens",
+          "Type": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.CapturedParameter`1<!!0>>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "negate",
+          "Type": "System.Boolean",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.Condition"
+    },
+    "Reason": "Reconstructs field membership from frozen record cells without reading the records again."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "CaptureMembershipRecords",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "field",
+          "Type": "Korda.Orm.Field`1<!!0>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "records",
+          "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.DynamicRecord>",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.CapturedParameter`1<!!0>>"
+    },
+    "Reason": "Freezes the cells of a materialized field membership list using their declared snapshot policy."
   }
 ]
