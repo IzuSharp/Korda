@@ -85,6 +85,7 @@ if (suite == "ddl-model") StructuralDdlCases.Verify(compilation.RemoveAllSyntaxT
 if (suite is "all" or "binding")
 {
     Check(sites.Length == 17, "Unrelated lookalike should be ignored.");
+    ReusableTemplateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     MethodIdentityCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScopedPolicyCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     OrderedDtoCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

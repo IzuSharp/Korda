@@ -1,0 +1,70 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary reference for template identity and single execution.")]
+internal static class ReusableTemplateConsumer
+{
+    internal static void Verify()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        foreach (int limit in new[] { 32766, 41 })
+        {
+            var profile = SqliteProfile.Create(limit);
+            var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+            foreach (bool ordinary in new[] { false, true })
+            foreach (int failure in new[] { -1, 0, 1 })
+            {
+                var events = new List<string>();
+                RenderedTemplate<int>? saved = null;
+                int Limit() { events.Add("profile"); return limit; }
+                int Copy(int value) { events.Add("copy:" + value); return value; }
+                ParameterValues Values(int n, Param<int> p)
+                {
+                    events.Add("values:" + n);
+                    return n == failure ? ParameterValues.Empty : ParameterValues.Empty.With(p, n == 0 ? 17 : 83);
+                }
+                OrmSession Open(int n) { events.Add("open:" + n); return session; }
+                void Observe(RenderedTemplate<int> template, Param<int> p)
+                {
+                    events.Add("observe");
+                    var expected = SqlRenderer.Render(Sql.Select(Sql.Value(p)), profile);
+                    if (saved is not null && !ReferenceEquals(saved, template) || template.Id != expected.Id ||
+                        template.Sql != expected.Sql || template.Profile != expected.Profile ||
+                        !template.Parameters.SequenceEqual(expected.Parameters) || template.Parameters.Single().Slot != p.Id ||
+                        !template.Result.Columns.SequenceEqual(expected.Result.Columns))
+                        throw new InvalidDataException("The caller observed a different template, parameter handle or projection.");
+                    saved = template;
+                }
+                try
+                {
+                    var result = ordinary ? OrdinaryTemplateQueries.Two(Limit, Copy, Values, Open, Observe) :
+                        ReusableTemplateQueries.Two(Limit, Copy, Values, Open, Observe);
+                    if (failure >= 0 || !result.SequenceEqual([17, 83])) throw new InvalidDataException("The binds did not have independent values.");
+                }
+                catch (KordaOrmException e) when (failure >= 0 && e.Code == "KORM-BIND-001") { }
+                string[] expectedEvents = failure switch {
+                    0 => ["profile", "values:0"],
+                    1 => ["profile", "values:0", "copy:17", "open:0", "observe", "values:1"],
+                    _ => ["profile", "values:0", "copy:17", "open:0", "observe", "values:1", "copy:83", "open:1", "observe"]
+                };
+                if (!events.SequenceEqual(expectedEvents)) throw new InvalidDataException(string.Join(",", events));
+            }
+            foreach (bool ordinary in new[] { false, true })
+            {
+                var p = Sql.Param("escaped", SqlTypes.Int32);
+                var one = SqlRenderer.Render(Sql.Select(Sql.Value(p)), profile).Bind(ParameterValues.Empty.With(p, 91));
+                var output = new List<int>();
+                try
+                {
+                    if (ordinary) OrdinaryTemplateQueries.Escaped(one, session, output.Add);
+                    else ReusableTemplateQueries.Escaped(one, session, output.Add);
+                    throw new InvalidDataException("Escaping the bound command created another invocation.");
+                }
+                catch (KordaOrmException e) when (e.Code == "KORM-EXEC-006" && output.SequenceEqual([91])) { }
+            }
+        }
+    }
+}

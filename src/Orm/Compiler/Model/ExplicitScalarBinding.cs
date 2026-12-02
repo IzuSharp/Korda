@@ -1,9 +1,11 @@
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Korda.Orm.Compiler.Model;
 
+internal sealed record RetainedTemplate(ILocalReferenceOperation Read, TypeSyntax DeclaredType, bool FirstUse);
 internal sealed record WindowHandle(ILocalSymbol Local, ITypeSymbol Carrier, string SourceType, SqlTypeDescriptor Descriptor, IField Field);
 internal sealed record WindowRawInput(IInvocationOperation Call, MethodBinding Method, IArgumentOperation Argument, ScalarValueType Carrier, SqlTypeDescriptor Descriptor);
 internal sealed record BoundListHandle(ILocalReferenceOperation Reference, ITypeSymbol Carrier, ListParameterShape Shape);
@@ -30,6 +32,7 @@ internal sealed record ExplicitScalarBinding(IInvocationOperation Render, IInvoc
     internal MethodBinding? Page { get; init; }
     internal bool Combined => ReferenceEquals(Render, Bind);
     internal int ProjectionReads => Handles.Length - (Page is null ? 0 : 1);
+    internal RetainedTemplate? Retained { get; init; }
     internal PostgresDeclarationRecipe? Declaration { get; init; }
     internal IOperation? Receiver { get; init; }
 }
