@@ -168,6 +168,8 @@ if (suite is "all" or "semantics" or "delta-images")
     DeltaImageCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "cte-queries")
     StructuralJoinCases.VerifyCteQueries(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "returning-models")
+    ReturningModelCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "locators")
     PhysicalLocatorCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "percentiles")

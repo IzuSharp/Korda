@@ -552343,6 +552343,563 @@
       "EvaluationRecipeId": "fluent.arguments",
       "ReplayRecipeId": "Korda.Orm.Sql.OldTable",
       "AvailabilityId": "data-change.old.update"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Returning(Korda.Orm.Mutation)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Returning",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Mutation"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<Korda.Orm.DynamicRecord>",
+      "OperationId": null,
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Returning",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Returning",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "delete",
+          "OperationId": "returning.delete.all",
+          "AvailabilityId": "returning.delete.all"
+        },
+        {
+          "ReceiverKind": "insert",
+          "OperationId": "returning.insert.all",
+          "AvailabilityId": "returning.insert.all"
+        },
+        {
+          "ReceiverKind": "store",
+          "OperationId": "returning.store.all",
+          "AvailabilityId": "returning.store.all"
+        },
+        {
+          "ReceiverKind": "update",
+          "OperationId": "returning.update.all",
+          "AvailabilityId": "returning.update.all"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Returning(Korda.Orm.Mutation,Korda.Orm.IFieldOrAsterisk[])",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Returning",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Mutation",
+        "Korda.Orm.IFieldOrAsterisk[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<Korda.Orm.DynamicRecord>",
+      "OperationId": null,
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Returning",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Returning",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "delete",
+          "OperationId": "returning.delete.fields",
+          "AvailabilityId": "returning.delete.fields"
+        },
+        {
+          "ReceiverKind": "insert",
+          "OperationId": "returning.insert.fields",
+          "AvailabilityId": "returning.insert.fields"
+        },
+        {
+          "ReceiverKind": "store",
+          "OperationId": "returning.store.fields",
+          "AvailabilityId": "returning.store.fields"
+        },
+        {
+          "ReceiverKind": "update",
+          "OperationId": "returning.update.fields",
+          "AvailabilityId": "returning.update.fields"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Returning(Korda.Orm.Mutation,System.Collections.Generic.IEnumerable{Korda.Orm.IFieldOrAsterisk})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Returning",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Mutation",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.IFieldOrAsterisk>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<Korda.Orm.DynamicRecord>",
+      "OperationId": null,
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Returning",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Returning",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "delete",
+          "OperationId": "returning.delete.fields",
+          "AvailabilityId": "returning.delete.fields"
+        },
+        {
+          "ReceiverKind": "insert",
+          "OperationId": "returning.insert.fields",
+          "AvailabilityId": "returning.insert.fields"
+        },
+        {
+          "ReceiverKind": "store",
+          "OperationId": "returning.store.fields",
+          "AvailabilityId": "returning.store.fields"
+        },
+        {
+          "ReceiverKind": "update",
+          "OperationId": "returning.update.fields",
+          "AvailabilityId": "returning.update.fields"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Returning``1(Korda.Orm.Mutation,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Returning",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Mutation",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>",
+      "OperationId": "merge.returning",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Returning",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Returning",
+      "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.ReturningResult(Korda.Orm.Mutation,Korda.Orm.IFieldOrAsterisk[])",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "ReturningResult",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Mutation",
+        "Korda.Orm.IFieldOrAsterisk[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<Korda.Orm.DynamicRecord>",
+      "OperationId": null,
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.ReturningResult",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.ReturningResult",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "delete",
+          "OperationId": "returning.delete.fields",
+          "AvailabilityId": "returning.delete.fields"
+        },
+        {
+          "ReceiverKind": "insert",
+          "OperationId": "returning.insert.fields",
+          "AvailabilityId": "returning.insert.fields"
+        },
+        {
+          "ReceiverKind": "update",
+          "OperationId": "returning.update.fields",
+          "AvailabilityId": "returning.update.fields"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.ReturningResult(Korda.Orm.Mutation,System.Collections.Generic.IEnumerable{Korda.Orm.IFieldOrAsterisk})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "ReturningResult",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Mutation",
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.IFieldOrAsterisk>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<Korda.Orm.DynamicRecord>",
+      "OperationId": null,
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.ReturningResult",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.ReturningResult",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "delete",
+          "OperationId": "returning.delete.fields",
+          "AvailabilityId": "returning.delete.fields"
+        },
+        {
+          "ReceiverKind": "insert",
+          "OperationId": "returning.insert.fields",
+          "AvailabilityId": "returning.insert.fields"
+        },
+        {
+          "ReceiverKind": "update",
+          "OperationId": "returning.update.fields",
+          "AvailabilityId": "returning.update.fields"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.InsertConflictUpdate.Returning``1(Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.InsertConflictUpdate",
+      "MethodName": "Returning",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>",
+      "OperationId": "returning.insert.fields",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.InsertConflictUpdate.Returning",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.InsertConflictUpdate.Returning",
+      "AvailabilityId": "returning.insert.fields"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.InsertSetRows.Returning``1(Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.InsertSetRows",
+      "MethodName": "Returning",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>",
+      "OperationId": "returning.insert.fields",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.InsertSetRows.Returning",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.InsertSetRows.Returning",
+      "AvailabilityId": "returning.insert.fields"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MutationModel.GetMerge``1(Korda.Orm.ReturningMutation{``0})",
+      "DeclaringType": "Korda.Orm.MutationModel",
+      "MethodName": "GetMerge",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.ReturningMutation`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeBuilder",
+      "OperationId": "merge.returning-get-body",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MutationModel.GetMerge",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.MutationModel.GetMerge",
+      "AvailabilityId": "merge.returning-get-body"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MutationModel.GetReturning``1(Korda.Orm.ReturningMutation{``0})",
+      "DeclaringType": "Korda.Orm.MutationModel",
+      "MethodName": "GetReturning",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.ReturningMutation`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Projection`1<!!0>",
+      "OperationId": null,
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MutationModel.GetReturning",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.MutationModel.GetReturning",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "delete",
+          "OperationId": "delete.model-delete-returning-get-returning",
+          "AvailabilityId": "delete.model-delete-returning-get-returning"
+        },
+        {
+          "ReceiverKind": "insert",
+          "OperationId": "insert.model-insert-returning-get-returning",
+          "AvailabilityId": "insert.model-insert-returning-get-returning"
+        },
+        {
+          "ReceiverKind": "update",
+          "OperationId": "update.model-update-returning-get-returning",
+          "AvailabilityId": "update.model-update-returning-get-returning"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MutationModel.WithMerge``1(Korda.Orm.ReturningMutation{``0},Korda.Orm.MergeBuilder)",
+      "DeclaringType": "Korda.Orm.MutationModel",
+      "MethodName": "WithMerge",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.ReturningMutation`1<!!0>",
+        "Korda.Orm.MergeBuilder"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>",
+      "OperationId": "merge.returning-replace-body",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MutationModel.WithMerge",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.MutationModel.WithMerge",
+      "AvailabilityId": "merge.returning-replace-body"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MutationModel.WithReturning``2(Korda.Orm.ReturningMutation{``0},Korda.Orm.Projection{``1})",
+      "DeclaringType": "Korda.Orm.MutationModel",
+      "MethodName": "WithReturning",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.ReturningMutation`1<!!0>",
+        "Korda.Orm.Projection`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.ReturningMutation`1<!!1>",
+      "OperationId": null,
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MutationModel.WithReturning",
+      "ResultRuleId": "mutation.returning-model",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.MutationModel.WithReturning",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "delete",
+          "OperationId": "delete.model-delete-returning-with-returning",
+          "AvailabilityId": "delete.model-delete-returning-with-returning"
+        },
+        {
+          "ReceiverKind": "insert",
+          "OperationId": "insert.model-insert-returning-with-returning",
+          "AvailabilityId": "insert.model-insert-returning-with-returning"
+        },
+        {
+          "ReceiverKind": "update",
+          "OperationId": "update.model-update-returning-with-returning",
+          "AvailabilityId": "update.model-update-returning-with-returning"
+        }
+      ]
     }
   ]
 }

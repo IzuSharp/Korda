@@ -381,6 +381,15 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in ddl)):
                 raise ValueError(f"ORMPC026 invalid DDL table action receivers {row['DocumentationId']}")
             continue
+        if row["ResultRuleId"] == "mutation.returning-model" and "ReceiverOperations" in row:
+            source_ops = operations.get(key, set())
+            kinds_by_op = {op: (op.split(".")[1] if op.startswith("returning.") else op.split(".")[0]) for op in source_ops}
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op}
+                    for op, kind in sorted(kinds_by_op.items(), key=lambda pair: pair[1])]
+            if (not arms or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverOperations"] != arms or any((op, op) not in cells for op in source_ops for cells in profile_cells.values())):
+                raise ValueError(f"ORMPC026 incorrect RETURNING model receiver or availability {row['DocumentationId']}")
+            continue
         if operations.get(key) == expected or "ReceiverOperations" in row:
             if (operations.get(key) != expected or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or
                     row["AvailabilityId"] is not None or row.get("ReceiverOperations") != pairs or

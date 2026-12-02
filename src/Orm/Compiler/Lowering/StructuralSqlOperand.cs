@@ -173,6 +173,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             return ReadProjectionName(naming);
         if (TryReadRecursiveCte(input, out var recursive)) return recursive;
         if (TryReadDeltaImage(input, out var image)) return image;
+        if (input is IInvocationOperation returning && TryReadReturningModel(returning, out var rowModel)) return rowModel;
         if (TryReadWritableCte(input, out var writable)) return writable;
         if (TryReadCteQuery(input, out var withQuery)) return withQuery;
         if (TryReadDomainChecks(input, out var domainValue)) return domainValue;
@@ -345,6 +346,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             "Korda.Orm.IGroupField" => Materialize<IGroupField>(),
             "System.Collections.Generic.IReadOnlyCollection<Korda.Orm.IField>" => Materialize<IReadOnlyCollection<IField>>(),
             "Korda.Orm.SortField" => Materialize<SortField>(),
+            "Korda.Orm.IFieldOrAsterisk" => Materialize<IFieldOrAsterisk>(),
             "Korda.Orm.ISelectFieldOrAsterisk" => Materialize<ISelectFieldOrAsterisk>(),
             "Korda.Orm.Condition" => Materialize<Condition>(),
             "Korda.Orm.SqlTableElement" => Materialize<SqlTableElement>(),
