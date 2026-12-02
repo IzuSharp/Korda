@@ -319,7 +319,7 @@ internal static class SqliteJsonPathCases
         var singleFallback = Sql.Value(Sql.Param("single_default", SqlTypes.NullableFloat32));
         Emit("independent-single-constructed", Sql.JsonValue(numericDocument, numericPath)
             .Returning(SqlTypes.NullableFloat32).DefaultOnError(singleFallback), integerInput, singleFallback);
-        Emit("independent-single-missing", Sql.JsonValue(Sql.JsonArray(), numericPath)
+        Emit("independent-single-missing", Sql.JsonValue(Sql.JsonArray(), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableFloat32).Default(singleFallback).OnEmpty(), singleFallback);
         Emit("float-single-stored", Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32)
             .DefaultOnError(singleFallback), doc, singleFallback);
