@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Analysis;
 using Microsoft.CodeAnalysis;
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis.Operations;
@@ -93,6 +94,7 @@ internal sealed record ConditionMap(ScalarValueType ValueType, ImmutableArray<IO
 internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOperation Invocation,
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
+    internal AtomTypeWitness? AtomWitness { get; init; }
     internal SqlDatePart? DatePart { get; init; }
     internal SqlTypeDescriptor? ConditionalResult { get; init; }
 
@@ -128,6 +130,8 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
         foreach (var operand in Operands)
             foreach (var recipe in operand.ReplayRecipes())
                 yield return recipe;
+        if (AtomWitness is { } witness)
+            foreach (var binding in witness.Bindings) yield return binding.ReplayRecipeId!;
         foreach (var constant in ConstantBindings) yield return constant.ReplayRecipeId!;
         if (ConstantValue is RetainedTableBag bag)
             foreach (var method in bag.AliasBindings) yield return method.ReplayRecipeId!;

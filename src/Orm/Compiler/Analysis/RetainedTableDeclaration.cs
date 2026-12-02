@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -52,6 +53,32 @@ internal static partial class NameInspectionLiteral
             // relation on every host-side read without allocating or predicting an application ID.
             var keys = factory.Arguments.Length == 1 ? [] : ReadDeclaredKeys(factory.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value, model.Compilation);
             return new Table(new RelationId(-1L - reference.Span.Start), identifier, null, keys);
+        }
+        if (value is IInvocationOperation named && matcher.Match(named.TargetMethod).Binding is
+            { OperationId: "relation.physical", ReplayRecipeId: "Korda.Orm.Sql.NamedTable" } binding)
+        {
+            var comment = named.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value.ConstantValue;
+            if (!comment.HasValue || comment.Value is not (null or string)) throw new UnprovenOperand();
+            var name = Name(named.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, bindings)
+                ?? throw new UnprovenOperand();
+            bindings.Add(binding);
+            var table = new Table(new RelationId(-1L - reference.Span.Start), name, null, []);
+            return new Table(table.Node with { DeclaredComment = (string?)comment.Value });
+        }
+        if (value is IInvocationOperation { Instance: ILocalReferenceOperation original } declaration &&
+            declaration.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(Table).Assembly.FullName &&
+            declaration.TargetMethod.ContainingType.ToDisplayString() == "Korda.Orm.Table" &&
+            declaration.TargetMethod.Name is nameof(Table.WithColumns) or nameof(Table.WithFinalRowImage) &&
+            RetainedLocal(original, matcher, bindings, physicalDefinitionOnly: true) is Table physical)
+        {
+            if (declaration.TargetMethod.Name == nameof(Table.WithColumns) && declaration.Arguments is [var fields])
+                return physical.WithColumns([.. Elements(fields.Value, "Korda.Orm.IField").Select(field => ClosedField(field, matcher, bindings))]);
+            if (declaration.TargetMethod.Name == nameof(Table.WithFinalRowImage) && declaration.Arguments.Length == 2)
+            {
+                var flags = declaration.Arguments.OrderBy(arg => arg.Parameter!.Ordinal).Select(arg => arg.Value.ConstantValue).ToArray();
+                if (flags is [{ HasValue: true, Value: bool insert }, { HasValue: true, Value: bool update }])
+                    return physical.WithFinalRowImage(insert, update);
+            }
         }
         if (physicalDefinitionOnly) throw new UnprovenOperand();
         if (value.Type is INamedTypeSymbol { Name: "Field" }) return ClosedField(value, matcher, bindings);
@@ -127,12 +154,16 @@ internal static partial class NameInspectionLiteral
                 }
             }
         }
+        else if (method.ContainingType.Name == nameof(DmlOperations) && method.Name == nameof(DmlOperations.Identity))
+            result = StructuralFieldDispatch.Visit(ClosedField(args[1], matcher, bindings),
+                new DeclareTableIdentity(Known<Table>(args[0])), operand);
         else if (method.Name == nameof(SchemaMetadata.Describe))
         {
             var row = Known<SqlTableRow<DynamicRecord>>(args[0]);
             var constraints = IsNull(args[1]) ? [] : Elements(args[1], "Korda.Orm.SqlConstraint").Select(Known<SqlConstraint>).ToArray();
-            if (!IsNull(args[2])) throw new UnprovenOperand();
-            result = row.Describe(constraints, identity: OptionalField(args[3]), recordVersion: OptionalField(args[4]),
+            var indexes = IsNull(args[2]) ? [] : Elements(args[2], "Korda.Orm.DdlBuilder<Korda.Orm.Ddl.Create, Korda.Orm.Ddl.Index>")
+                .Select(Known<DdlBuilder<Ddl.Create, Ddl.Index>>).ToArray();
+            result = row.Describe(constraints, indexes, identity: OptionalField(args[3]), recordVersion: OptionalField(args[4]),
                 recordTimestamp: OptionalField(args[5]), options: IsNull(args[6]) ? null : Known<SqlTableOptions>(args[6]), comment: Text(args[7]));
         }
         else if (method.Name == nameof(SchemaMetadata.GetTable) && method.ContainingType.Name == nameof(SchemaMetadata))
@@ -151,10 +182,15 @@ internal static partial class NameInspectionLiteral
                 (SqlTableMetadata t, "get_RecordTimestamp") => t.RecordTimestamp,
                 (SqlTableMetadata t, "get_RecordType") => t.RecordType,
                 (SqlTableMetadata t, "get_RecordVersion") => t.RecordVersion,
+                (SqlTableMetadata t, nameof(SqlTableMetadata.GetChecks)) => t.GetChecks(),
+                (SqlTableMetadata t, nameof(SqlTableMetadata.GetIndexes)) => t.GetIndexes(),
+                (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.Condition)) => key.Condition(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetTableType)) => t.GetTableType(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetPrimaryKey)) => t.GetPrimaryKey(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetUniqueKeys)) => t.GetUniqueKeys(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetKeys)) => t.GetKeys(),
+                (ITableIdentity identity, "get_Table") => identity.Table,
+                (ITableIdentity identity, "get_Field") => identity.Field,
                 (SqlIdentity identity, "get_Field") => identity.Field,
                 (SqlIdentity identity, "get_Table") => identity.Table,
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetReferences)) => t.GetReferences(),

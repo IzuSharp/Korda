@@ -10,7 +10,7 @@ internal sealed partial record StructuralDdlBuilder(object Receiver, Func<DdlCom
         new(builder, builder.ToCommand, builder.Node, (method, values) => Model(builder, method, values));
 
     internal string ModelKind => Node.Verb.ToString().ToLowerInvariant() +
-        (Node.Object == DdlObject.MaterializedView ? "view" : Node.Object.ToString().ToLowerInvariant());
+        (Node.Object switch { DdlObject.MaterializedView => "view", DdlObject.PrivilegeTarget => "", _ => Node.Object.ToString().ToLowerInvariant() });
 
     internal static StructuralDdlBuilder? Start(string operation, object?[] args) =>
         (operation, args) switch
@@ -135,6 +135,7 @@ internal sealed partial record StructuralDdlBuilder(object Receiver, Func<DdlCom
     internal StructuralDdlBuilder? Apply(string operation, object?[] args) =>
         (operation, Receiver, args) switch
         {
+            (_, _, [SequenceParameter parameter]) => parameter.Apply(operation, Receiver),
             ("d03.alter-type.add-value", DdlBuilder<D.Alter, D.Type> parent, [string name]) => Bind(parent.AddValue(name)),
             ("public.d02.schema.authorization", DdlBuilder<D.Create, D.Schema> parent, [SqlName name]) => Bind(parent.Authorization(name)),
             ("d03.alter-domain-drop-constraint-cascade.cascade", DdlBuilder<D.Alter, D.Domain> parent, []) => Bind(parent.Cascade()),

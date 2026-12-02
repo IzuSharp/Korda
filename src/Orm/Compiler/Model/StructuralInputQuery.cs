@@ -5,10 +5,11 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace Korda.Orm.Compiler.Model;
 
-internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Json, Jsonb, Xml, DeclaredType, FieldType, Temporal, QuantifiedArray }
+internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Binary, Json, Jsonb, Xml, DeclaredType, FieldType, QueryColumn, Temporal, QuantifiedArray, RoutineValue, Numeric, ReceiverType, NullableText, Characters, Conditional, StagedUpper, ListElement }
 
 internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argument, SqlTypeDescriptor Descriptor, StructuralInputType TypeSource, int? ElementIndex = null)
 {
+    internal string? PairMember { get; init; }
     internal ITypeSymbol? ConvertedCarrier { get; init; }
 
     internal ITypeSymbol Carrier => ConvertedCarrier ?? TypeSource switch
@@ -22,10 +23,16 @@ internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argum
     };
 }
 
+internal sealed record SamplingInputPair(IInvocationOperation Size, MethodBinding SizeMethod);
+
 internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocationOperation Call, MethodBinding Method,
     ImmutableArray<IArgumentOperation> Arguments, ImmutableArray<StructuralInputSlot> Slots, Query<object> Query, ImmutableArray<string> Recipes)
 {
+    internal ImmutableArray<IInvocationOperation> RoutineValues { get; init; } = [];
+    internal ListParameterShape? MembershipList { get; init; }
+    internal SamplingInputPair? SamplingPair { get; init; }
     internal int RelationCount { get; init; }
+    internal ImmutableArray<ILocalReferenceOperation> SurroundingTables { get; init; } = [];
     internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;
     internal static bool IsRaw(ArgumentRole role) => role is ArgumentRole.RuntimeValue or ArgumentRole.RuntimeValueList;
 
@@ -37,6 +44,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
 
     internal IArgumentOperation? Declaration => Method.ResultRuleId switch
     {
+        "subquery.captured-comparison" when Call.TargetMethod.IsExtensionMethod => Arguments.Single(a => a.Parameter!.Ordinal == 0),
         "array.captured" or "comparison.captured" or "comparison.captured-array" => Arguments.Single(a => a.Parameter!.Ordinal == 0),
         "document.table-input" or "document.captured-change" or "document.captured-constructor" => ValueDeclaration(Call, Method),
         _ => null

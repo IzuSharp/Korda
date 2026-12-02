@@ -9,7 +9,7 @@ internal static class DdlModelBinding
     private const string Owner = "Korda.Orm.DdlModel";
     private const string Prefix = "Korda.Orm.DdlBuilder";
     private const string Marker = "Korda.Orm.Ddl.";
-    private sealed record Shape(string Receiver, string GetterType, string SetterType, string[] Operations);
+    private sealed record Shape(string Receiver, string GetterType, string SetterType, string[] Operations, string? GetterOperand = null);
     private static readonly Dictionary<string, Shape> Methods = CreateMethods();
 
     internal static bool Requires(string documentationId) => Methods.ContainsKey(documentationId);
@@ -41,15 +41,26 @@ internal static class DdlModelBinding
             Add(suffix, "!!0", Marker + name, read, write, [.. new[] { "alter", "create", "drop" }
                 .Select(verb => $"model.{family}.{verb}{ordinary.ToLowerInvariant()}")]);
         }
+        string[] privilegeOperations = ["model.d09.grant", "model.d09.revoke"];
+        Add("On", "!!0", Marker + "PrivilegeTarget", "Korda.Orm.SqlName", "Korda.Orm.Table", privilegeOperations);
+        Add("Privileges", "!!0", Marker + "PrivilegeTarget", "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlPrivilege>",
+            "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlPrivilege>", privilegeOperations, "System.Collections.Generic.IEnumerable{Korda.Orm.SqlPrivilege}");
+        const string sequence = "Korda.Orm.SqlSequence`1<!!1>";
+        const string sequenceReceiver = Prefix + "`2<!!0,Korda.Orm.Ddl.Sequence>";
+        var sequenceShape = new Shape(sequenceReceiver, sequence, sequence,
+            ["model.d06.altersequence", "model.d06.createsequence", "model.d06.dropsequence"], "Korda.Orm.SqlType`1<!!1>");
+        const string target = "Korda.Orm.DdlBuilder{``0,Korda.Orm.Ddl.Sequence}";
+        methods.Add($"M:{Owner}.GetSequence``2({target},Korda.Orm.SqlType{{``1}})", sequenceShape);
+        methods.Add($"M:{Owner}.WithSequence``2({target},Korda.Orm.SqlSequence{{``1}})", sequenceShape);
         return methods;
 
-        void Add(string suffix, string verb, string target, string read, string write, string[] operations)
+        void Add(string suffix, string verb, string target, string read, string write, string[] operations, string? writeXml = null)
         {
             string receiver = $"{Prefix}`2<{verb},{target}>";
             string xml = Prefix + "{" + (verb + "," + target).Replace("!!0", "``0") + "}";
             var shape = new Shape(receiver, read, write, operations.Order(StringComparer.Ordinal).ToArray());
             methods.Add($"M:{Owner}.Get{suffix}``1({xml})", shape);
-            methods.Add($"M:{Owner}.With{suffix}``1({xml},{write})", shape);
+            methods.Add($"M:{Owner}.With{suffix}``1({xml},{writeXml ?? write})", shape);
         }
     }
 
@@ -57,10 +68,12 @@ internal static class DdlModelBinding
     {
         var shape = Methods[method.DocumentationId];
         bool setter = method.MethodName.StartsWith("With", StringComparison.Ordinal);
-        string[] parameters = setter ? [shape.Receiver, shape.SetterType] : [shape.Receiver];
+        string[] parameters = setter ? [shape.Receiver, shape.SetterType] :
+            shape.GetterOperand is { } operand ? [shape.Receiver, operand] : [shape.Receiver];
+        int arity = shape.GetterOperand is null ? 1 : 2;
         string recipe = Owner + "." + method.MethodName;
         if (method.Assembly != "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null" ||
-            method.DeclaringType != Owner || method.GenericArity != 1 || !method.DocumentationId.StartsWith("M:" + recipe + "``1(", StringComparison.Ordinal) ||
+            method.DeclaringType != Owner || method.GenericArity != arity || !method.DocumentationId.StartsWith($"M:{recipe}``{arity}(", StringComparison.Ordinal) ||
             !method.ParameterTypes.SequenceEqual(parameters) || !method.RefKinds.SequenceEqual(parameters.Select(_ => "none")) ||
             method.ReturnType != (setter ? shape.Receiver : shape.GetterType) ||
             row.GetProperty("ReceiverRole").GetString() != "DdlBuilder" ||

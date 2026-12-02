@@ -117,6 +117,10 @@ internal static partial class Program
             "Reused template retained invocation values.");
         var dynamicRow = runtime.QuerySingle(Bind(1, 2), Mapping<DynamicRecord>.Get().Bind(shape, services));
         Require(dynamicRow.Get("Amount", SqlTypes.Int64) == 121L, "Dynamic scalar cell did not retain its type.");
+        var renamedShape = new ResultShape(shape.Columns, [shape.Members[0] with { Name = "LogicalAmount" }]);
+        var renamedRow = runtime.QuerySingle(Bind(1, 2), Mapping<DynamicRecord>.Get().Bind(renamedShape, services));
+        Require(renamedRow.Get("Amount", SqlTypes.Int64) == 121L && renamedRow.GetMember("LogicalAmount", SqlTypes.Int64) == 121L,
+            "A checked logical result label changed its physical reader column.");
         var externalPair = RowProducer.Register();
         RowMappings<long, long>.EnsureRegistered();
         Require(ReferenceEquals(externalPair, Mapping<Row<long, long>>.Get()), "Two assemblies installed different closed Row mappings.");

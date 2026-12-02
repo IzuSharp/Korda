@@ -27,6 +27,7 @@ internal sealed record MethodBinding(
     ReceiverRole ReceiverRole, ImmutableArray<ArgumentBinding> ParameterRoles, string SemanticRecipeId,
     string ResultRuleId, string EvaluationRecipeId, string? ReplayRecipeId, string? AvailabilityId)
 {
+    internal ImmutableArray<string> SourceAliases { get; init; } = [];
     internal ImmutableArray<ReceiverOperation> ReceiverOperations { get; init; } = [];
     public ImmutableArray<ArgumentBinding> ParameterRoles { get; } = [.. ParameterRoles];
 }

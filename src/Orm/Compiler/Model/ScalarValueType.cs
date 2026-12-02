@@ -5,7 +5,15 @@ namespace Korda.Orm.Compiler.Model;
 // The compiler knows these provider-independent scalar capture contracts without loading application types.
 internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, string Member, SqlTypeDescriptor Descriptor)
 {
+    internal static readonly ScalarValueType UInt64 = new(SpecialType.System_UInt64, "ulong", nameof(SqlTypes.UInt64), SqlTypes.UInt64.Descriptor);
+    internal static readonly ScalarValueType TupleId = new(SpecialType.None, "global::Korda.Orm.SqlTupleId", nameof(SqlTypes.TupleId), SqlTypes.TupleId.Descriptor);
     internal static readonly ScalarValueType Xml = new(SpecialType.None, "global::Korda.Orm.SqlXml", nameof(SqlXml.Type), SqlXml.Type.Descriptor);
+
+    internal static readonly ScalarValueType NullableXml = new(SpecialType.None, "global::Korda.Orm.SqlXml?", nameof(SqlTypes.NullableReference), SqlTypes.NullableReference(SqlXml.Type).Descriptor);
+
+    internal static ScalarValueType? DocumentAtom(ITypeSymbol type) => DocumentScalar.Find(type) ??
+        (type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) == "global::Korda.Orm.SqlXml" &&
+            type.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlXml).Assembly.FullName ? NullableXml : null);
 
     private static readonly ScalarValueType Binary = new(SpecialType.System_Array, "byte[]", nameof(SqlTypes.Binary), SqlTypes.Binary.Descriptor);
     private static readonly ScalarValueType[] Types =
@@ -115,7 +123,7 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     }
 
     internal string SourceKeyword(ITypeSymbol type) =>
-        type.IsReferenceType && type.NullableAnnotation == NullableAnnotation.Annotated ? Keyword + "?" : Keyword;
+        type.IsReferenceType && type.NullableAnnotation == NullableAnnotation.Annotated && !Keyword.EndsWith('?') ? Keyword + "?" : Keyword;
     internal ITypeSymbol Symbol(Microsoft.CodeAnalysis.Compilation compilation)
     {
         ITypeSymbol carrier = Carrier == SpecialType.None
@@ -125,6 +133,8 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     }
 
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
+        (descriptor == SqlTypes.UInt64.Descriptor ? UInt64 : null) ??
+        (descriptor == SqlTypes.TupleId.Descriptor ? TupleId : null) ??
         Array.Find(PostgresDeclarationRecipe.Closed, recipe => recipe.ValueType.Descriptor == descriptor)?.ValueType ??
         (descriptor.Id.Value == "xml" && descriptor.ClrIdentity == SqlXml.Type.Descriptor.ClrIdentity ? Xml : null) ??
         Array.Find(DocumentScalar.Carriers, entry => entry.Descriptor == descriptor) ??

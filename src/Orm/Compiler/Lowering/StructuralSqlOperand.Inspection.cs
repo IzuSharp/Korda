@@ -9,6 +9,7 @@ internal sealed partial class StructuralSqlOperand
     private bool TryInspect(IOperation input, out object? result)
     {
         if (TryReadJsonQuery(input, out result)) return true;
+        if (TryReadIndexInspection(input, out result)) return true;
         if (input is IPropertyReferenceOperation { Property.Name: nameof(SqlTypeId.Value), Instance: IPropertyReferenceOperation
               { Property.Name: nameof(SqlTypeDescriptor.Id), Instance: { } typeSource } id } descriptorValue &&
             descriptorValue.Property.ContainingType.ToDisplayString() == typeof(SqlTypeId).FullName &&
@@ -20,18 +21,29 @@ internal sealed partial class StructuralSqlOperand
             result = descriptor.Id.Value;
             return true;
         }
-        if (input is IInvocationOperation { Arguments: [{ Value: IInvocationOperation source }] } call &&
+        if (input is IInvocationOperation call &&
             matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "ddl.inspection" } binding &&
             binding.SemanticRecipeId == binding.ReplayRecipeId && binding.ReplayRecipeId == "Korda.Orm.DdlModel." + call.TargetMethod.Name)
         {
-            var builder = StaticDdlCompiler.Builder(source, matcher, recipes, this, out var failure);
-            if (builder is null) throw new Unproved(source, failure?.Code ?? "ORMPC004", "The inspected DDL builder must be structural.");
+            StructuralDdlBuilder? builder = null;
+            var values = new object?[call.Arguments.Length - 1];
+            foreach (var argument in call.Arguments)
+            {
+                int ordinal = argument.Parameter!.Ordinal;
+                if (ordinal != 0) values[ordinal - 1] = Read(argument.Value, argument.Parameter.Type);
+                else if (argument.Value is IInvocationOperation source)
+                {
+                    builder = StaticDdlCompiler.Builder(source, matcher, recipes, this, out var failure);
+                    if (builder is null) throw new Unproved(source, failure?.Code ?? "ORMPC004", "The inspected DDL builder must be structural.");
+                }
+            }
+            if (builder is null) throw new Unproved(call, "ORMPC004", "The inspected DDL builder must be structural.");
             if (binding.OperationId is { } operation)
                 result = builder.Inspect(operation);
             else
             {
                 RecordReceiverOperation(binding, call, builder.ModelKind);
-                result = builder.InvokeModelMember(call.TargetMethod.Name, []);
+                result = builder.InvokeModelMember(call.TargetMethod.Name, values);
             }
             recipes.Add(binding.ReplayRecipeId);
             return true;
@@ -61,6 +73,7 @@ internal sealed partial class StructuralSqlOperand
             if (test is not IConstantPatternOperation { Value: { } expected } || pattern.Value.Type is not { } type) return false;
             var actual = Read(pattern.Value, type);
             if (expected.ConstantValue is { HasValue: true, Value: null }) result = actual is null;
+            else if (actual is char c && expected.ConstantValue is { HasValue: true, Value: char testChar }) result = c == testChar;
             else if (actual is SqlDependencyMode mode && Read(expected, type) is SqlDependencyMode value) result = mode == value;
             else return false;
             if (negate) result = !(bool)result;

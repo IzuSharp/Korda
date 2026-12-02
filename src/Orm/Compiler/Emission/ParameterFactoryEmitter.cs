@@ -15,7 +15,8 @@ internal static class ParameterFactoryEmitter
         var pure = new StringBuilder();
         var validate = new StringBuilder();
         var add = new StringBuilder();
-        if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || !layout.ListShapeInputIds.IsEmpty)
+        if (layout.OccurrenceTokenMap.Length != plan.Parameters.Length || layout.ListShapeInputIds.Any(id =>
+                explicitInputs.IsDefault || (uint)id >= (uint)explicitInputs.Length || explicitInputs[id].SourceKind != ExplicitInputKind.ListShape))
             throw RewriteVerifier.Invalid("Inconsistent direct capture layout.");
         foreach (var occurrence in plan.Parameters)
         {
@@ -30,18 +31,24 @@ internal static class ParameterFactoryEmitter
             };
             int logical = token.SourceKind == TokenSourceKind.ExplicitParameterInput && !explicitInputs.IsDefault && (uint)token.SourceId < (uint)explicitInputs.Length ?
                 explicitInputs[token.SourceId].LogicalSlot : token.SourceId;
+            bool listElement = occurrence.ElementIndex >= 0 && plan.ListParameters.Any(list => list.Slot == occurrence.Slot &&
+                list.ElementType == occurrence.Type && occurrence.ElementIndex < list.Count);
+            if (listElement && token.SourceKind == TokenSourceKind.CaptureSlot) logical = checked((int)(occurrence.Slot.Value - 1));
             if (descriptor != occurrence.Type || token.LogicalSlot != logical ||
-                occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != resultOrdinal || token.ElementIndex != -1 || occurrence.ElementIndex != -1)
+                occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != resultOrdinal || token.ElementIndex != occurrence.ElementIndex || occurrence.ElementIndex != -1 && !listElement)
                 throw RewriteVerifier.Invalid("The physical parameter does not identify the typed capture.");
             string keyword = token.SourceKind == TokenSourceKind.CaptureSlot
                 ? ScalarValueType.CaptureKeyword(captures[token.SourceId]) : ScalarValueType.IsNamedEnum(explicitInputs[token.SourceId].ValueType, occurrence.Type)
-                    ? explicitInputs[token.SourceId].ValueType.ToDisplayString(Microsoft.CodeAnalysis.SymbolDisplayFormat.FullyQualifiedFormat) : ScalarValueType.Of(occurrence.Type).Keyword;
+                    ? explicitInputs[token.SourceId].ValueType.ToDisplayString(Microsoft.CodeAnalysis.SymbolDisplayFormat.FullyQualifiedFormat)
+                    : ScalarValueType.Of(occurrence.Type).SourceKeyword(explicitInputs[token.SourceId].ValueType);
+            int field = token.SourceKind == TokenSourceKind.CaptureSlot ? token.SourceId :
+                explicitInputs[token.SourceId].SourceKind == ExplicitInputKind.ListElement ? token.ResultTokenOrdinal : token.LogicalSlot;
             int i = occurrence.Ordinal;
             string parameter = $"Template{index}.Parameters[{i}]";
             fields.AppendLine($"        private readonly {exec}PreparedParameterWriter<{keyword}> Writer{i} = services.PrepareWriter(global::Korda.Orm.SqlTypes.Define<{keyword}>({parameter}.Type));");
-            pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.C{token.LogicalSlot}, {parameter});");
-            validate.AppendLine($"            Writer{i}.Validate(in args.C{token.LogicalSlot}, {parameter});");
-            add.AppendLine($"            Writer{i}.Add(in target, in args.C{token.LogicalSlot}, {parameter});");
+            pure.AppendLine($"        global::Korda.Orm.ParameterCapture.Validate(in args.C{field}, {parameter});");
+            validate.AppendLine($"            Writer{i}.Validate(in args.C{field}, {parameter});");
+            add.AppendLine($"            Writer{i}.Add(in target, in args.C{field}, {parameter});");
         }
         return $$"""
                 private sealed class {{name}}({{exec}}ProviderServices services) : {{exec}}CompiledArgumentFactory<Args>(services)

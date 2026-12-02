@@ -13,13 +13,38 @@ internal static partial class ArrayQueryCases
     {
         ComparisonBoundaries(basis, profiles);
         VerifyCases(basis, profiles,
+        [
+            Case(() => Sql.Select(Sql.Field(Sql.Two().Between(Sql.One()).And(RawUpperInt)))),
+            Case(() => Sql.Select(Sql.Field(Sql.Literal((short)2).NotBetweenSymmetric(Sql.Literal((short)3)).And(RawUpper)))),
+        ], ["comparison.staged-upper"], "StagedRangeUpper", ", int RawUpperInt, short RawUpper");
+        VerifyCases(basis, profiles,
             [Case(() => Sql.Select(Sql.Field(Sql.One().Eq(Sql.Any<int>(SqlTypes.Int32, 0, 1))))),
              Case(() => Sql.Select(Sql.Field(Sql.One().Gt(Sql.All(values: QuantifiedValues, element: SqlTypes.Int32))))),
              Case(() => Sql.Select(Sql.Field(Sql.One().Eq(Sql.Any<int>(SqlTypes.Int32, new int[0])))))],
             ["comparison.captured-array"], "CapturedArrayQuantifiers", ", int[] QuantifiedValues");
+        VerifyCases(basis, profiles,
+        [
+            ListCase(() => Sql.Select(Sql.Field(Sql.One().In((IEnumerable<int>)[RawUpperInt, 1])))),
+            ListCase(() => Sql.Select(Sql.Field(Sql.One().NotIn(new int[] { RawUpperInt, 1 })))),
+            ListCase(() => Sql.Select(Sql.Field(Sql.One().In(new int[0])))),
+            ListCase(() => Sql.Select(Sql.Field(Korda.Orm.Compilation.CompiledSqlValues.In(Sql.One(),
+                [ParameterCapture.Capture(SqlTypes.Int32, RawUpperInt), ParameterCapture.Capture(SqlTypes.Int32, 1)])))),
+            ListCase(() => Sql.Select(Sql.Field(Korda.Orm.Compilation.CompiledSqlValues.NotIn(Sql.One(),
+                System.Collections.Immutable.ImmutableArray<CapturedParameter<int>>.Empty)))),
+        ], ["comparison.fixed-values", "comparison.fixed-tokens"], "FixedMembership", ", int RawUpperInt");
         VerifyCases(basis, profiles, CapturedComparisonModels(), ["comparison.captured"], "CapturedComparisons", ", short RawLow, short RawUpper");
         VerifyCases(basis, profiles, ComparisonModels(), ["comparison.closed"], "ScalarComparisons");
     }
+
+    private static ArrayCase ListCase<T>(Func<Query<T>> query,
+        [System.Runtime.CompilerServices.CallerArgumentExpression(nameof(query))] string source = "") =>
+        new(source[(source.IndexOf("=>", StringComparison.Ordinal) + 2)..].Trim(), profile =>
+        {
+            var template = SqlRenderer.RenderAndBind(query(), profile).Template;
+            return new(template.Id, template.Sql, template.Result, template.Parameters) { Lists = template.ListParameters };
+        });
+
+    private const int RawUpperInt = 3;
 
     private static void ComparisonBoundaries(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {

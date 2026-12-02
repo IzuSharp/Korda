@@ -165,7 +165,48 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
     builder = "Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table}"
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
     rename_ids = {f"M:Korda.Orm.DdlOperations.To({builder},{value})" for value in ("Korda.Orm.SqlName", "System.String")}
+    declared_variants = defaultdict(set)
+    for cells in profile_cells.values():
+        for operation, variant in cells:
+            declared_variants[operation].add(variant)
+    common_cells = set.intersection(*profile_cells.values())
+    single_cells = {operation: variant for operation, variant in common_cells if len(declared_variants[operation]) == 1}
+    record_origins = {
+        "M:Korda.Orm.SqlCompositeConstructor`1.get_Declaration": ("model.n04.udtconstructor.read-udt", "model.n04.udtrecord.read-udt"),
+        "M:Korda.Orm.SqlTableRecord`1.get_Table": ("model.n04.tablerecord.read-gettable", "model.n04.qualifiedrecord.read-getqualifier"),
+    }
     for key, row in registered.items():
+        source_names = record_origins.get(row["DocumentationId"])
+        if source_names or "SourceAliases" in row or row["ResultRuleId"] == "composite.record-origin":
+            if (source_names is None or row["ResultRuleId"] != "composite.record-origin" or
+                    row["OperationId"] != source_names[0] or row["AvailabilityId"] != source_names[0] or
+                    row.get("SourceAliases") != [source_names[1]] or operations.get(key) != set(source_names) or
+                    any((name, name) not in cells for cells in profile_cells.values() for name in source_names)):
+                raise ValueError("ORMPC026 invalid qualified record source aliases")
+            continue
+        if row["ResultRuleId"] == "query.closed-lock":
+            operation = row["OperationId"]
+            lock_variants = {"ForKeyShare": "key-share", "ForNoKeyUpdate": "no-key-update", "ForUpdate": "update",
+                             "ForShare": "share", "NoWait": "wait.nowait", "SkipLocked": "wait.skip-locked", "WaitFor": "wait.seconds"}
+            variant = lock_variants.get(row["MethodName"].removesuffix("OfFields")) if operation == "query.lock" else "default"
+            if (operations.get(key) != {operation} or row["AvailabilityId"] != variant or
+                    any((operation, variant) not in cells for cells in profile_cells.values())):
+                raise ValueError(f"ORMPC026 invalid lock or view-access profile cell for {row['DocumentationId']}")
+        operation = row["OperationId"]
+        if operation in single_cells and row["AvailabilityId"] != single_cells[operation]:
+            raise ValueError(f"ORMPC026 invalid availability cell for {row['DocumentationId']}: "
+                             f"{operation} requires {single_cells[operation]}, received {row['AvailabilityId']}")
+        if row["ResultRuleId"] in {"subquery.closed-comparison", "subquery.scalar-field", "subquery.captured-comparison", "subquery.record-comparison"}:
+            ids = operations.get(key, set())
+            if ids == {"subquery.compare.quantified", "subquery.distinct-quantified"}:
+                arms = [{"ReceiverKind": "ordered-or-equality", "OperationId": "subquery.compare.quantified", "AvailabilityId": "subquery.compare.quantified"},
+                        {"ReceiverKind": "null-safe", "OperationId": "subquery.distinct-quantified", "AvailabilityId": "default"}]
+                if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                        any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                    raise ValueError(f"ORMPC026 invalid quantified comparison routes for {row['DocumentationId']}")
+                continue
+            if ids != {row["OperationId"]} or any((row["OperationId"], row["AvailabilityId"]) not in cells for cells in profile_cells.values()):
+                raise ValueError(f"ORMPC026 invalid scalar subquery availability for {row['DocumentationId']}")
         if row["ResultRuleId"] == "document.table" and len(operations.get(key, set())) == 2:
             ids = sorted(operations[key])
             arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": "default" if op == "nested." + kind else op}
@@ -269,6 +310,22 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
                 raise ValueError(f"ORMPC026 invalid shared JSON operand routes for {row['DocumentationId']}")
             continue
+        if row["DeclaringType"] == "Korda.Orm.AggregateModel" and row["MethodName"] in {
+                "GetAggregateDistinct", "GetAggregateField", "WithAggregateField", "GetAggregateValue", "WithAggregateValue"}:
+            name = row["MethodName"]
+            kinds = [("general", "e07"), ("statistical", "e08"), ("collection", "e09")]
+            if name == "GetAggregateDistinct":
+                kinds = [kinds[0], kinds[2]]
+            elif name.endswith("Value"):
+                kinds = kinds[1:]
+            routes = [(kind, f"model.{family}.{name[0].lower()}{name[1:]}") for kind, family in kinds]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or row["ResultRuleId"] != "aggregate.closed-model" or
+                    operations.get(key) != {op for _, op in routes} or
+                    any((op, op) not in cells for _, op in routes for cells in profile_cells.values())):
+                raise ValueError(f"ORMPC026 invalid aggregate model receiver families {row['DocumentationId']}")
+            continue
         if row["DeclaringType"] == "Korda.Orm.PostgresTypeDeclaration`1" and row["MethodName"] == "Value":
             if (row["ParameterTypes"] not in (["!0"], ["Korda.Orm.Param`1<!0>"]) or row["ReceiverRole"] != "Descriptor" or
                     row["OperationId"] is not None or row["AvailabilityId"] is not None or
@@ -294,15 +351,36 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
                 raise ValueError(f"ORMPC026 invalid control statement name receivers {row['DocumentationId']}")
             continue
-        if (row["DeclaringType"] == "Korda.Orm.DdlModel" and row["GenericArity"] == 1 and
-                row["MethodName"] in {verb + member for verb in ("Get", "With") for member in
-                                      ("IfExists", "IfNotExists", "Database", "Schema", "Domain", "Index", "View", "Materialized")}):
+        if (row["DeclaringType"] == "Korda.Orm.DdlModel" and (row["GenericArity"] == 2 and row["MethodName"] in {"GetSequence", "WithSequence"} or
+                row["GenericArity"] == 1 and row["MethodName"] in {verb + member for verb in ("Get", "With") for member in
+                                      ("IfExists", "IfNotExists", "Database", "Schema", "Domain", "Index", "View", "Materialized", "Privileges", "On")})):
             model_ops = sorted(operations.get(key, ()))
             arms = [{"ReceiverKind": op.split(".")[2], "OperationId": op, "AvailabilityId": op} for op in model_ops]
             if (not model_ops or any(not op.startswith("model.d") for op in model_ops) or
                     row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
                     row["ReceiverRole"] != "DdlBuilder" or any((op, op) not in cells for cells in profile_cells.values() for op in model_ops)):
                 raise ValueError(f"ORMPC026 incorrect DDL model receiver table {row['DocumentationId']}")
+            continue
+        if (row["DeclaringType"] == "Korda.Orm.DdlModel" and row["MethodName"] in {"GetOn", "GetTable", "GetUnique", "GetWhere"}
+                and row["ParameterTypes"] == ["Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"]):
+            name = row["MethodName"]
+            metadata = "metadata.index." + ("getfields" if name == "GetOn" else name.lower())
+            routes = [("ddl", "model.d04.createindex." + name), ("metadata", metadata)]
+            if name == "GetTable":
+                routes.append(("model", "metadata.index.model-table"))
+            arms = [{"ReceiverKind": use, "OperationId": op, "AvailabilityId": op} for use, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ResultRuleId"] != "ddl.index-inspection" or {op for _, op in routes} != operations.get(key) or
+                    any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError("ORMPC026 invalid create-index inspection routes " + row["DocumentationId"])
+            continue
+        if row["DocumentationId"] == "M:Korda.Orm.SqlDomain`1.WithChecks(Korda.Orm.SqlConstraint[])":
+            routes = [("ddl", "public.d03.domain.checks"), ("metadata", "metadata.domain.replace-checks")]
+            arms = [{"ReceiverKind": use, "OperationId": op, "AvailabilityId": op} for use, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["ResultRuleId"] != "domain.closed-checks" or
+                    row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    operations.get(key) != {op for _, op in routes} or any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError("ORMPC026 invalid typed domain check routes")
             continue
         set_column = row["DocumentationId"] == set_id
         rename = row["DocumentationId"] in rename_ids
@@ -314,6 +392,15 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     row.get("ReceiverOperations") != ddl or operations.get(key) != {arm["OperationId"] for arm in ddl} or
                     any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in ddl)):
                 raise ValueError(f"ORMPC026 invalid DDL table action receivers {row['DocumentationId']}")
+            continue
+        if row["ResultRuleId"] == "mutation.returning-model" and "ReceiverOperations" in row:
+            source_ops = operations.get(key, set())
+            kinds_by_op = {op: (op.split(".")[1] if op.startswith("returning.") else op.split(".")[0]) for op in source_ops}
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op}
+                    for op, kind in sorted(kinds_by_op.items(), key=lambda pair: pair[1])]
+            if (not arms or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverOperations"] != arms or any((op, op) not in cells for op in source_ops for cells in profile_cells.values())):
+                raise ValueError(f"ORMPC026 incorrect RETURNING model receiver or availability {row['DocumentationId']}")
             continue
         if operations.get(key) == expected or "ReceiverOperations" in row:
             if (operations.get(key) != expected or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or

@@ -13,6 +13,19 @@ internal static partial class NameInspectionLiteral
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } method)
             throw new UnprovenOperand();
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        if (method.ResultRuleId == "metadata.embeddable" && call.TargetMethod.Name == nameof(SqlEmbeddableType<DynamicRecord>.Select))
+            return EmbeddableMember(call, method, matcher, bindings) as Query<DynamicRecord> ?? throw new UnprovenOperand();
+        if (method.OperationId == "query.asterisk" && args is [var starOperand] && Declaration(starOperand.Value, matcher, bindings) is Asterisk star)
+        {
+            bindings.Add(method);
+            return Sql.Select(star);
+        }
+        if (method.OperationId == "select.projection" && call.TargetMethod.Name == nameof(Sql.SelectDynamic) && args is [var sequence])
+        {
+            var fields = Elements(sequence.Value, "Korda.Orm.IField").Select(f => ClosedField(f, matcher, bindings)).ToArray();
+            bindings.Add(method);
+            return Sql.SelectDynamic(fields);
+        }
         if (method.ResultRuleId == "projection.closed-coercion")
         {
             var original = ClosedProjection(args[0].Value, matcher, bindings);
@@ -53,6 +66,9 @@ internal static partial class NameInspectionLiteral
 
     private static Projection<DynamicRecord> FromProperty(IOperation input, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
+        if (input is IPropertyReferenceOperation { Property.GetMethod: { } getter } embedded &&
+            matcher.Match(getter).Binding is { ResultRuleId: "metadata.embeddable" } member)
+            return EmbeddableMember(embedded, member, matcher, bindings) as Projection<DynamicRecord> ?? throw new UnprovenOperand();
         if (input is not IPropertyReferenceOperation { Instance: { } receiver, SemanticModel: { } model } property ||
             property.Property.Name != nameof(Query<int>.Projection) ||
             !SymbolEqualityComparer.Default.Equals(property.Property.ContainingType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Query`1")))

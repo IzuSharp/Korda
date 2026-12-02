@@ -14,7 +14,7 @@ internal static class ScalarFunctionCases
 {
     private sealed record Shape(string Name, string Arguments, IField Field, int FieldOnlyOperands = 0, string? ModelFactory = null, IField? ModelOperand = null, string? OperandType = null);
 
-    internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, bool bitPositionsOnly = false)
     {
         var advertised = profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
             .Select(p => p with { Name = p.Name + "-vendor", Profile = p.Profile with
@@ -613,6 +613,25 @@ internal static class ScalarFunctionCases
             new("WidthBucket", "dddi", Sql.WidthBucket(doubles[0], doubles[1], doubles[2], integers[3])),
             new("WidthBucketNullable", "DDDI", Sql.WidthBucketNullable(liftedDoubles[0], liftedDoubles[1], liftedDoubles[2], liftedIntegers[3])),
             new("BitAnd", "ii", Sql.BitAnd(integers[0], integers[1])),
+            new("BitGet", "ii", Sql.BitGet(integers[0], integers[1])),
+            new("BitGetNullable", "II", Sql.BitGetNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitSet", "ii", Sql.BitSet(integers[0], integers[1])),
+            new("BitSetNullable", "II", Sql.BitSetNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("BitSet", "iii", Sql.BitSet(integers[0], integers[1], integers[2])),
+            new("BitSetNullable", "III", Sql.BitSetNullable(liftedIntegers[0], liftedIntegers[1], liftedIntegers[2])),
+            new("Shl", "ii", Sql.Shl(integers[0], integers[1])),
+            new("ShlNullable", "II", Sql.ShlNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("Shr", "ii", Sql.Shr(integers[0], integers[1])),
+            new("ShrNullable", "II", Sql.ShrNullable(liftedIntegers[0], liftedIntegers[1])),
+            new("WithBitGetBit", "iii", Sql.BitGet(integers[0], integers[1]).WithBitGetBit(integers[2]), FieldOnlyOperands: 7, ModelFactory: "BitGet", ModelOperand: Sql.BitGet(integers[0], integers[1]).GetBitGetBit()!.AsField(SqlTypes.Int32), OperandType: nameof(SqlTypes.Int32)),
+            new("WithBitGetValue", "iii", Sql.BitGet(integers[0], integers[1]).WithBitGetValue(integers[2]), FieldOnlyOperands: 7, ModelFactory: "BitGet", ModelOperand: Sql.BitGet(integers[0], integers[1]).GetBitGetValue()!.AsField(SqlTypes.Int32), OperandType: nameof(SqlTypes.Int32)),
+            new("WithBitSetBit", "iiii", Sql.BitSet(integers[0], integers[1], integers[2]).WithBitSetBit(integers[3]), FieldOnlyOperands: 15, ModelFactory: "BitSet", ModelOperand: Sql.BitSet(integers[0], integers[1], integers[2]).GetBitSetBit()!.AsField(SqlTypes.Int32), OperandType: nameof(SqlTypes.Int32)),
+            new("WithBitSetNewValue", "iiii", Sql.BitSet(integers[0], integers[1], integers[2]).WithBitSetNewValue(integers[3]), FieldOnlyOperands: 15, ModelFactory: "BitSet", ModelOperand: Sql.BitSet(integers[0], integers[1], integers[2]).GetBitSetNewValue()!.AsField(SqlTypes.Int32), OperandType: nameof(SqlTypes.Int32)),
+            new("WithBitSetValue", "iiii", Sql.BitSet(integers[0], integers[1], integers[2]).WithBitSetValue(integers[3]), FieldOnlyOperands: 15, ModelFactory: "BitSet", ModelOperand: Sql.BitSet(integers[0], integers[1], integers[2]).GetBitSetValue()!.AsField(SqlTypes.Int32), OperandType: nameof(SqlTypes.Int32)),
+            new("WithShlCount", "iii", Sql.Shl(integers[0], integers[1]).WithShlCount(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Shl", ModelOperand: Sql.Shl(integers[0], integers[1]).GetShlCount()!.AsField(SqlTypes.Int32), OperandType: nameof(SqlTypes.Int32)),
+            new("WithShlValue", "iii", Sql.Shl(integers[0], integers[1]).WithShlValue(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Shl", ModelOperand: Sql.Shl(integers[0], integers[1]).GetShlValue()!.AsField(SqlTypes.Int32), OperandType: nameof(SqlTypes.Int32)),
+            new("WithShrCount", "iii", Sql.Shr(integers[0], integers[1]).WithShrCount(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Shr", ModelOperand: Sql.Shr(integers[0], integers[1]).GetShrCount()!.AsField(SqlTypes.Int32), OperandType: nameof(SqlTypes.Int32)),
+            new("WithShrValue", "iii", Sql.Shr(integers[0], integers[1]).WithShrValue(integers[2]), FieldOnlyOperands: 7, ModelFactory: "Shr", ModelOperand: Sql.Shr(integers[0], integers[1]).GetShrValue()!.AsField(SqlTypes.Int32), OperandType: nameof(SqlTypes.Int32)),
             new("BitAndNullable", "II", Sql.BitAndNullable(liftedIntegers[0], liftedIntegers[1])),
             new("BitOr", "ii", Sql.BitOr(integers[0], integers[1])),
             new("BitOrNullable", "II", Sql.BitOrNullable(liftedIntegers[0], liftedIntegers[1])),
@@ -719,14 +738,35 @@ internal static class ScalarFunctionCases
             Arguments = shape.Arguments[..^1],
             Field = shape.ModelOperand!,
         });
-        var calls = shapes.Concat(getters).SelectMany(shape => Enumerable.Range(0, 1 << shape.Arguments.Length)
+        var selected = shapes.Concat(getters);
+        if (bitPositionsOnly) selected = selected.Where(s => (s.ModelFactory ?? s.Name) is "BitGet" or "BitSet" or "Shl" or "Shr" or "BitGetNullable" or "BitSetNullable" or "ShlNullable" or "ShrNullable");
+        var calls = selected.SelectMany(shape => Enumerable.Range(0, 1 << shape.Arguments.Length)
             .Where(mask => (mask & shape.FieldOnlyOperands) == 0 && !shape.Arguments.Where((kind, index) => (kind is 'h' or 'm') && (mask & (1 << index)) != 0).Any())
             .Select(mask => (Shape: shape, Mask: mask)));
         foreach (var batch in calls.Chunk(80))
             CheckOverloads(basis, profiles, batch, indices);
+        if (bitPositionsOnly) return;
         VerifyModelReplacement(basis, profiles);
         VerifyTemporalUnits(basis, profiles);
         VerifyTextDescriptorMismatch(basis, profiles);
+    }
+
+
+    internal static void VerifyInsertText(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        var indices = new Dictionary<SlotId, int>();
+        Field<T> Operand<T>(int index, SqlType<T> type)
+        {
+            var parameter = Sql.Param("p" + index, type);
+            indices.Add(parameter.Id, index);
+            return Sql.Value(parameter);
+        }
+        var text = new Shape("InsertText", "siis", Sql.InsertText(Operand(0, SqlTypes.Text),
+            Operand(1, SqlTypes.Int32), Operand(2, SqlTypes.Int32), Operand(3, SqlTypes.Text)));
+        var nullable = new Shape("InsertTextNullable", "SIIS", Sql.InsertTextNullable(Operand(0, SqlTypes.NullableText),
+            Operand(1, SqlTypes.NullableInt32), Operand(2, SqlTypes.NullableInt32), Operand(3, SqlTypes.NullableText)));
+        // The first operand is always a field. The remaining three are either all fields or all values.
+        CheckOverloads(basis, profiles, [(text, 0), (text, 14), (nullable, 0), (nullable, 14)], indices);
     }
 
     private static void CheckOverloads(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles,

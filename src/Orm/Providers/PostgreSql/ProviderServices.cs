@@ -19,8 +19,7 @@ public sealed class PostgreSqlServices : ProviderServices
     /// <summary>Uses an immutable PostgreSQL profile and codec catalog without opening a connection.</summary>
     public PostgreSqlServices(SqlProfile profile, ProviderCodecCatalog codecs)
     {
-        if (!PostgreSqlProfile.Create().Equals(profile)) throw OrmSession.Incompatible();
-        Profile = PostgreSqlProfile.Create();
+        Profile = RoutineProfileSettings.ForProvider(PostgreSqlProfile.Create(), profile) ?? throw OrmSession.Incompatible();
         this.codecs = codecs ?? throw OrmSession.Incompatible();
         Parameters = new PostgreSqlParameterEncoder(codecs);
         Commands = new LayoutCommandFactory(Parameters, this);

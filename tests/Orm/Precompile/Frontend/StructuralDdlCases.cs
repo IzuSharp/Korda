@@ -30,6 +30,7 @@ internal static partial class StructuralDdlCases
     internal static void Verify(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
     {
         VerifyModelReceivers(basis, profiles);
+        VerifyUnprovedDeclarations(basis, profiles);
         Fixture[] fixtures = [
             Case(() => Sql.CreateSequence(Sql.Sequence<long>(Sql.Name("ordered")).WithOptions(cycle: true)).ToCommand()),
             Case(() => Sql.CreateSequenceIfNotExists(Sql.Sequence<int>(Sql.Name("ordered"))).ToCommand()),
@@ -243,7 +244,28 @@ internal static partial class StructuralDdlCases
             Case(() => Sql.CommentOnTable(Sql.Name("mixed schema", "name")).Is((string?)null).ToCommand()),
             Case(() => Sql.DropTable(Sql.Name("mixed schema", "table").QuotedName()).ToCommand())
         ];
-        foreach (var batch in fixtures.Concat(OperandFixtures()).Concat(ViewAndTypeFixtures()).Concat(InspectionFixtures()).Concat(ReplacementFixtures()).Concat(ModelFixtures()).Chunk(50))
+        VerifySequenceAllocations(basis, profiles);
+        VerifyFixtures(basis, profiles, fixtures.Concat(OperandFixtures()).Concat(ViewAndTypeFixtures()).Concat(InspectionFixtures())
+            .Concat(ReplacementFixtures()).Concat(ModelFixtures()).Concat(DeclarationFixtures()).Concat(TypedColumnFixtures()).Concat(ProjectionNameFixtures()).Concat(SequenceParameterFixtures()).Concat(IndexInspectionFixtures()));
+    }
+
+    internal static void VerifyDeclarations(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        VerifyUnprovedDeclarations(basis, profiles);
+        VerifyOpaqueProjectionNames(basis, profiles);
+        VerifySequenceAllocations(basis, profiles);
+        VerifyFixtures(basis, profiles, DeclarationFixtures().Concat(TypedColumnFixtures()).Concat(ProjectionNameFixtures()).Concat(SequenceParameterFixtures()).Concat(IndexInspectionFixtures()));
+    }
+
+    internal static void VerifySelectInto(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles) =>
+        VerifyFixtures(basis, profiles, [
+            Case(() => Sql.SelectOne().Into(Table.Define(Sql.Name("stored_count"))).ToCommand()),
+            Case(() => Sql.SelectZero().Into(Table.Define(Sql.Name("first_target"))).WithIntoTable(Table.Define(Sql.Name("replacement"))).ToCommand())
+        ]);
+
+    private static void VerifyFixtures(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, IEnumerable<Fixture> fixtures)
+    {
+        foreach (var batch in fixtures.Chunk(50))
         {
             var methods = batch.Select((f, i) => $"int Site{i}(OrmSession s) {{ {f.Prelude} return {f.Expression}.Execute(s); }}");
             var source = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class Cases {" +

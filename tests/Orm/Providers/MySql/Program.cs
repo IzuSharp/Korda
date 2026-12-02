@@ -61,6 +61,7 @@ await ScalarTests.SignedIntegerLiterals(session, profile);
 await ScalarTests.NullParameterResults(session, db, services);
 await ScalarTests.FloatingFunctions(session);
 await ScalarTests.WidthBuckets(session);
+await ScalarTests.GeneratedSeries(session);
 await ScalarTests.TemporalScalars(session);
 await ScalarTests.ScalarMeasures(session, services.Profile);
 await ScalarTests.NullableTextFunctions(session);

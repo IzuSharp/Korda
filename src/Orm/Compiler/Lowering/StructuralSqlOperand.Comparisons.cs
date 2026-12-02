@@ -19,10 +19,51 @@ internal sealed partial class StructuralSqlOperand
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding) return false;
         var method = call.TargetMethod;
         string owner = method.ContainingType.Name;
+        if (binding.ResultRuleId == "subquery.record-comparison" && ReferenceEquals(call, CapturedCall) &&
+            binding.SemanticRecipeId == $"Korda.Orm.{owner}.{method.Name}")
+        {
+            result = ReadRecordSubquery(call, binding);
+            IncludesStructuralQuery = true;
+            recipes.Add(binding.ReplayRecipeId!);
+            return true;
+        }
         if (binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
 
-        if (binding.OperationId == "atom.a01.field.condition" && call.Arguments is [var condition] &&
+        if (binding.ResultRuleId == "subquery.field-metadata" && owner == nameof(QueryFieldMetadata))
+        {
+            var arguments = call.Arguments.OrderBy(arg => arg.Parameter!.Ordinal).ToArray();
+            var query = arguments[0];
+            if (Read(query.Value, query.Parameter!.Type) is not Query<object> declaration || declaration.Projection.Fields is not [var output])
+                throw ComparisonFailure(call);
+            var fieldResult = ScalarField(declaration, output, call);
+            result = fieldResult;
+            if (arguments.Length == 2)
+            {
+                var alias = arguments[1];
+                string resolved = alias.Value switch
+                {
+                    IDelegateCreationOperation naming when ReadProjectionName(naming) is Func<IField, string> choose => choose(fieldResult),
+                    { ConstantValue: { HasValue: true, Value: string name } } => name,
+                    _ => throw new Unproved(alias.Value, "ORMPC004", "A query field alias requires a closed string or pure naming expression.")
+                };
+                result = StructuralFieldDispatch.Visit(fieldResult, new FieldAlias(resolved), call);
+            }
+            IncludesStructuralQuery = true;
+        }
+        else if (binding.ResultRuleId == "subquery.scalar-field" && call.Arguments is [var body] &&
+            Read(body.Value, body.Parameter!.Type) is Query<object> scalar && scalar.Projection.Fields is [var column])
+        {
+            result = ScalarField(scalar, column, call);
+            IncludesStructuralQuery = true;
+        }
+        else if (binding.ResultRuleId == "subquery.closed-comparison" ||
+            binding.ResultRuleId == "subquery.captured-comparison" && ReferenceEquals(call, CapturedCall))
+        {
+            result = ReadSubqueryComparison(call);
+            IncludesStructuralQuery = true;
+        }
+        else if (binding.OperationId == "atom.a01.field.condition" && call.Arguments is [var condition] &&
             Read(condition.Value, condition.Parameter!.Type) is Condition predicate) result = Sql.Field(predicate);
         else if (binding.OperationId == "comparison.quantified" && owner == nameof(Sql) &&
             call.Arguments is [var queryArgument] && Read(queryArgument.Value, queryArgument.Parameter!.Type) is Query<object> source)

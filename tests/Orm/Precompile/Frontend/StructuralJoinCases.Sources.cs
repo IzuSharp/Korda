@@ -26,6 +26,8 @@ internal static partial class StructuralJoinCases
         Case((left, right) => SelectRelations.WithFrom(Sql.Select(Sql.One()),SelectRelations.GetFrom(Sql.Select(Sql.One()).From(left)))),
         Case((left, right) => SelectRelations.WithFrom(Sql.Select(Sql.One()), (System.Collections.Generic.IEnumerable<TableLike>)new TableLike[] { right })),
         Case((left, right) => Sql.Select(Sql.One()).From(Sql.Dual())),
+        Case((left, right) => Sql.Select(Sql.One()).From(Sql.JsonEach(Sql.JsonArray(Sql.One(), Sql.Two())))),
+        Case((left, right) => Sql.Select(Sql.One()).From(Sql.JsonTree(Sql.Literal("[[3,4]]"), Sql.Literal("$[0]")))),
         Case((left, right) => Sql.Select(Sql.One()).From(Sql.GenerateSeries(Sql.One(), Sql.One()))),
         Case((left, right) => Sql.Select(Sql.One()).From(Sql.GenerateSeries(Sql.One(), Sql.One(), Sql.One()))),
         Case((left, right) => Sql.Select(Sql.One()).From(Sql.Lateral(left))),

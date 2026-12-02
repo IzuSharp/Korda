@@ -44,8 +44,9 @@ internal static class ScalarFunctionWriter
         {
             // The server infers binary output for a NULL source of these character operations.
             // Supply the character set at the untyped input, preserving column collations and binary overloads.
-            bool textInput = mysql && index == 0 && node.Function is (FunctionId.Replace or FunctionId.Substring or FunctionId.Mid)
-                && args[index] is (ParameterNode or LiteralNode { Value: TypedLiteral.NullValue });
+            bool textInput = index == 0 && args[index] is (ParameterNode or LiteralNode { Value: TypedLiteral.NullValue }) &&
+                (mysql && node.Function is (FunctionId.Replace or FunctionId.Substring or FunctionId.Mid) ||
+                 family == DatabaseFamily.MySql && node.Function == FunctionId.Overlay);
             if (textInput) Sql("CONVERT(");
             writer.Visit(args[index], 0);
             if (textInput) Sql(" USING utf8mb4)");
@@ -143,7 +144,7 @@ internal static class ScalarFunctionWriter
             case FunctionId.Abs: Call("ABS"); break;
             case FunctionId.Minus:
             case FunctionId.Neg: Sql("(-"); Arg(0); Sql(")"); break;
-            case FunctionId.E: Sql("EXP(1.0)"); break;
+            case FunctionId.E: Sql(family == DatabaseFamily.PostgreSql ? "EXP(CAST(1 AS double precision))" : "EXP(1.0)"); break;
             case FunctionId.Tau: Sql("(2.0 * PI())"); break;
             case FunctionId.Rand: Sql(postgres ? "RANDOM()" : "RAND()"); break;
             case FunctionId.Sign: Call("SIGN"); break;

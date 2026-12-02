@@ -6,6 +6,11 @@ from pathlib import Path
 import shutil
 import subprocess
 
+import operator_positions
+import conditionals
+import schema_members
+import text_patterns
+
 
 SQLITE_DOCUMENT_TABLES = {
     "CapturedJsonTable", "CapturedBinaryTable", "CapturedXmlTable",
@@ -37,6 +42,15 @@ def verify(root, config, version, env, run):
     (app / "OrdinaryTemporalQueries.cs").write_text(temporal.replace("internal static class CompiledTemporalQueries",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary temporal control.")]\ninternal static class OrdinaryTemporalQueries'))
     (app / "RequireByDefault.cs").write_text("[assembly: Korda.Orm.SqlPrecompile(Korda.Orm.SqlPrecompilePolicy.Require)]")
+    shutil.copyfile(Path(__file__).with_name("MembershipConsumer.cs.txt"), app / "MembershipConsumer.cs")
+    membership = Path(__file__).with_name("MembershipQueries.cs.txt").read_text()
+    (app / "CompiledMembershipQueries.cs").write_text(materialized_sources(membership))
+    (app / "OrdinaryMembershipQueries.cs").write_text(membership.replace("internal static class CompiledMembershipQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary membership control.")]\ninternal static class OrdinaryMembershipQueries'))
+    operator_positions.prepare(app)
+    conditionals.prepare(app)
+    schema_members.prepare(app)
+    text_patterns.prepare(app)
     project = app / "App.csproj"
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType>
@@ -47,6 +61,39 @@ def verify(root, config, version, env, run):
     verify_published(app, env)
 
 
+def materialized_sources(source):
+    # The materialized rows come from ordinary dynamic projections. Their consumers
+    # still must produce compiled templates and are counted individually below.
+    for name in ("PhysicalRecord", "LiteralRecord"):
+        declaration = "    internal static bool? " + name + "("
+        assert source.count(declaration) == 1
+        source = source.replace(declaration, "    [SqlPrecompile(SqlPrecompilePolicy.Auto)]\n" + declaration)
+    return source
+
+
+def verify_membership(app, sites, profiles):
+    source = (app / "CompiledMembershipQueries.cs").read_text().splitlines()
+    operations = {
+        "Raw": "atom.a05.in", "Nullable": "atom.a05.notIn", "Empty": "atom.a05.notIn",
+        "Frozen": "atom.a05.in", "FrozenEmpty": "atom.a05.notIn", "Staged": "atom.a05.and.upper",
+        "Declared": "atom.a05.in", "DeclaredEmpty": "atom.a05.notIn", "Combined": "atom.a05.notIn",
+        "PhysicalRecord": "model.a05.fieldoperations.in", "LiteralRecord": "model.a05.fieldoperations.notin",
+        "NoRecords": "model.a05.fieldoperations.notin",
+    }
+    found = []
+    for site in sites:
+        line = site["source"]["startLine"]
+        method = next(text.split("bool? ")[1].split("(")[0] for text in reversed(source[:line])
+                      if "internal static bool? " in text)
+        assert len(site["templates"]) == profiles, (method, site["templates"])
+        if "Sql.SelectDynamic" in source[line - 1]:
+            assert method in {"PhysicalRecord", "LiteralRecord"}
+            continue
+        assert operations[method] in site["bindingIds"], (method, site["bindingIds"])
+        found.append(method)
+    assert sorted(found) == sorted(operations), found
+
+
 def verify_published(app, env):
     native = app / "bin/Release/net11.0/linux-x64/publish/App"
     runtime_id, row_identity = subprocess.check_output([native], env=env, text=True).splitlines()
@@ -54,6 +101,10 @@ def verify_published(app, env):
     store = obj / "KordaOrm"
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
+    operator_positions.verify_manifest(app, manifest, 1)
+    conditionals.verify_manifest(app, manifest)
+    schema_members.verify_manifest(app, manifest)
+    text_patterns.verify_manifest(app, manifest)
     source = (app / "CompiledRows.cs").read_text().splitlines()
     fallbacks = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "CompiledRows.cs"
                  and s["classification"] == "RuntimeProfileUnknown"]
@@ -62,7 +113,10 @@ def verify_published(app, env):
                for s in fallbacks}
     assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
-    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled"]
+    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] not in ("CompiledOperatorQueries.cs", "CompiledTextPatterns.cs")]
+    membership = [s for s in sites if s["source"]["logicalPath"] == "CompiledMembershipQueries.cs"]
+    verify_membership(app, membership, 1)
+    sites = [s for s in sites if s not in membership]
     temporal = [s for s in sites if s["source"]["logicalPath"].endswith("CompiledTemporalQueries.cs")]
     assert len(temporal) == 21 and all(len(s["templates"]) == 1 for s in temporal)
     assert sum("temporal.extract" in s["bindingIds"] for s in temporal) == 9

@@ -45,18 +45,22 @@ public static partial class ExtendedRelationalOperations
     private static Condition RecordMembership<T>(Query<T> query, DynamicRecord[] records, bool negated)
     {
         ArgumentNullException.ThrowIfNull(records);
+        return MembershipFields(query, records.Select(record => RecordOperand(query, record)), negated);
+    }
+
+    internal static Condition MembershipFields<T>(Query<T> query, IEnumerable<Field<T>> fields, bool negated)
+    {
         var scalar = ScalarOperand(query);
-        if (records.Length == 0) return negated ? Sql.True() : Sql.False();
-        var operands = ImmutableArray.CreateBuilder<SqlNode>(records.Length + 1);
+        var operands = ImmutableArray.CreateBuilder<SqlNode>();
         operands.Add(scalar);
         var captures = query.Captured;
-        foreach (var record in records)
+        foreach (var field in fields)
         {
-            var field = RecordOperand(query, record);
             operands.Add(field.Node);
             captures = ParameterValues.MergeCaptured(captures, field.Captured);
         }
-        var predicate = new PredicateNode(PredicateOperation.InFields, operands.MoveToImmutable(), PatternQuantifier.One, null);
+        if (operands.Count == 1) return negated ? Sql.True() : Sql.False();
+        var predicate = new PredicateNode(PredicateOperation.InFields, operands.ToImmutable(), PatternQuantifier.One, null);
         return new(negated ? SqlSemanticBuilder.Not(predicate) : predicate, captures);
     }
 
@@ -69,11 +73,17 @@ public static partial class ExtendedRelationalOperations
 
     internal static Field<T> RecordOperand<T>(Query<T> query, DynamicRecord record)
     {
+        var type = RecordType(query, record);
+        return Sql.Value(record.Get(0, type), type);
+    }
+
+    internal static SqlType<T> RecordType<T>(Query<T> query, DynamicRecord record)
+    {
         ArgumentNullException.ThrowIfNull(record);
         var field = ScalarDeclaration(query);
         SqlSemanticBuilder.RequireFlat(record.Shape, 1);
         if (query.Projection.Shape.Columns[0].ConversionId != record.Shape.Columns[0].ConversionId)
             throw SqlSemanticBuilder.TypeMismatch("Compare.Record.ConversionId");
-        return Sql.Value(record.Get(0, field.Type), field.Type);
+        return field.Type;
     }
 }

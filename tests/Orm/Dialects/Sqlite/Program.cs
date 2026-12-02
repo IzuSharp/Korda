@@ -27,6 +27,8 @@ Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { Minimum
 Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { MaximumExclusive = new(4,0,1) }));
 Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { Settings = profile.Settings.SetItem("double_quoted_string_literals", "on") }));
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(rows, repeated.Profile));
+try { SqlRenderer.Render(Sql.Select(Sql.CastNull<DateOnly>()), profile); throw new Exception("Missing SQLite CAST target."); }
+catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "sqlite.cast") { }
 var small = SqliteProfile.Create(2);
 Check(SqlRenderer.Render(repeat, small).Parameters.Length == 2, "reduced limit");
 var list = Sql.ListParam("keys", SqlTypes.Int64);
@@ -37,6 +39,11 @@ Check(maximum.Parameters.Length == 32766 && maximum.Parameters[^1] is { Ordinal:
 Reject("KORM-DIALECT-002", () => SqlRenderer.Render(membership, profile, RenderShape.Empty.WithList(list, 32767)));
 var empty = SqlRenderer.Render(membership, small, RenderShape.Empty.WithList(list, 0));
 Check(empty.Parameters.IsEmpty && empty.Sql.EndsWith("WHERE FALSE", StringComparison.Ordinal), empty.Sql);
+
+var entries = Sql.JsonEach(name).As("entry");
+var correlatedJson = Sql.Select(entries.Column("type", SqlTypes.Text)).From(users).CrossJoin(entries);
+var jsonSql = SqlRenderer.Render(correlatedJson, profile).Sql;
+Check(jsonSql.Contains("json_each(", StringComparison.Ordinal) && !jsonSql.Contains("LATERAL", StringComparison.Ordinal), jsonSql);
 
 var marker = Sql.Value(two).As("marker");
 var localAlias = Sql.Select(marker).From(users).OrderBy(marker.Desc()).LimitLiteral(1);

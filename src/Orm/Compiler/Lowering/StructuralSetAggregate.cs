@@ -99,10 +99,37 @@ internal static class StructuralSetAggregate
         _ => throw Unknown(at)
     };
 
+    internal sealed class Filter(object?[] operands, IOperation at) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => operands switch
+        {
+            [_, Condition condition] => field.FilterWhere(condition),
+            [_, Condition[] conditions] => field.FilterWhere(conditions),
+            [_, IEnumerable<Condition> conditions] => field.FilterWhere(conditions),
+            [_, Field<bool> flag] => field.FilterWhere(flag),
+            [_, Field<bool?> flag] => field.FilterWhere(flag),
+            [_, SqlFragment fragment] => field.FilterWhere(fragment),
+            [_, SqlProfile profile, string sql, SqlTemplatePart[] children] => field.FilterWhere(profile, sql, children),
+            _ => throw Unknown(at)
+        };
+    }
+
+    internal sealed class OrderMode(IField key, SortDirection direction, NullOrder nulls) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => OrderedAggregateFunctionOfDeferredType.Ordered(field, key, direction, nulls);
+    }
+
     internal sealed class Text(string name, object?[] args, IOperation at) : IStructuralFieldOperation
     {
         public object Run<T>(Field<T> field) => (name, args) switch
         {
+            (nameof(Sql.ArrayAgg), [_]) => Sql.ArrayAgg(field),
+            (nameof(Sql.ArrayAggDistinct), [_]) => Sql.ArrayAggDistinct(field),
+            (nameof(Sql.BinaryListAgg), [_]) => Sql.BinaryListAgg(field),
+            (nameof(Sql.BinaryListAgg), [_, Field<byte[]> separator]) => Sql.BinaryListAgg(field, separator),
+            (nameof(Sql.BinaryListAggDistinct), [_]) => Sql.BinaryListAggDistinct(field),
+            (nameof(Sql.BinaryListAggDistinct), [_, Field<byte[]> separator]) => Sql.BinaryListAggDistinct(field, separator),
+            (nameof(AggregateModifierOperations.Separator), [Field<string?> text, Field<string> separator]) => text.Separator(separator),
             (nameof(Sql.ListAgg), [_]) => Sql.ListAgg(field),
             (nameof(Sql.ListAgg), [_, Field<string> separator]) => Sql.ListAgg(field, separator),
             (nameof(Sql.ListAggDistinct), [_]) => Sql.ListAggDistinct(field),

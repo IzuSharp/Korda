@@ -202,6 +202,7 @@ public sealed class DynamicCell<T> : DynamicCell
     internal override bool IsNull => Value is null;
     private readonly SqlType<T> declaration;
     internal override IField Capture(IFieldInputFactory factory) => factory.Capture(Value, declaration);
+    internal CapturedParameter<T> CaptureToken() => ParameterCapture.Capture(declaration, Value);
     internal DynamicCell(SqlType<T> type, T value) : base(type.Descriptor) => (Value, declaration) = (value, type);
 }
 

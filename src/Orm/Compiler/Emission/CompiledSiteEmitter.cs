@@ -38,7 +38,10 @@ internal static class CompiledSiteEmitter
             !compilation.ContainsSyntaxTree(original.SyntaxTree) || original.ContainsDirectives ||
             original.ArgumentList.Arguments.Count is < 1 or > 3 ||
             plan.Site.Policy == SqlPrecompilePolicy.Off || plan.Variants.IsEmpty || !plan.ExplicitInputs.IsEmpty ||
-            !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true, ListShapes.IsEmpty: true } replay ||
+            !plan.RuntimeValidations.IsEmpty || plan.CaptureReplayPlan is not { ExplicitInputs.IsEmpty: true } replay ||
+            (plan.StructuralInputQuery?.MembershipList is { } list
+                ? replay.ListShapes is not [{ LogicalSlot: 0, SourceId: 0, ElementIndex: null, ExpectedCount: var count }] || count != list.Count
+                : !replay.ListShapes.IsEmpty) ||
             plan.BindingBoundaries is not [{ Kind: BindingBoundaryKind.TerminalInternalBind, RequiresValidationMarker: false } boundary] ||
             boundary.TerminalSiteId != plan.Site.SiteId)
             return false;
@@ -47,7 +50,7 @@ internal static class CompiledSiteEmitter
         ScalarTerminal? terminal = null;
         if (!plan.IsNonQuery)
         {
-            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && plan.ScalarExpression?.Declaration?.EnumName is null && plan.DtoProjection is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !(terminal.IsDynamicRecord && plan.StructuralQuery is not null) && plan.ScalarExpression?.Declaration?.EnumName is null && plan.DtoProjection is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
         else if (!(plan.DeclaredCommand is not null ? DeclaredCommandCompiler.IsTerminal(call, boundary.Operation.BindingId) :
@@ -60,8 +63,11 @@ internal static class CompiledSiteEmitter
         if (local is not null && (queryOperand is not ILocalReferenceOperation read || read.Syntax != local.Use ||
             !SymbolEqualityComparer.Default.Equals(read.Local, local.Local)))
             throw RewriteVerifier.Invalid("The query local does not match its proved terminal use.");
-        if ((local?.Initializer ?? queryOperand) is not IInvocationOperation queryCall ||
-            queryCall.Syntax is not InvocationExpressionSyntax query || queryCall.TargetMethod.ContainingAssembly.Name != "Korda.Orm.Language" ||
+        var querySource = local?.Initializer ?? queryOperand;
+        var queryCall = querySource as IInvocationOperation;
+        var sourceMethod = queryCall?.TargetMethod ?? (querySource as IPropertyReferenceOperation)?.Property.GetMethod;
+        if (querySource.Syntax is not ExpressionSyntax query || sourceMethod?.ContainingAssembly.Name != "Korda.Orm.Language" ||
+            (queryCall is null && plan.StructuralQuery?.Source.Syntax != query) ||
             plan.Conditional is null && plan.Variants is not [{ VariantIndex: 0, SelectorPath.IsEmpty: true }])
             return false;
         var expression = plan.ScalarExpression;
@@ -77,7 +83,7 @@ internal static class CompiledSiteEmitter
         }
         else if (plan.StructuralQuery is { } structural)
         {
-            if (structural.Call.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(structural.Recipes)) return false;
+            if (structural.Source.Syntax != query || !plan.Captures.IsEmpty || !replay.ReplayRecipeIds.SequenceEqual(structural.Recipes)) return false;
         }
         else if (plan.ClosedMutationCommand is { } keyed)
         {
@@ -96,7 +102,10 @@ internal static class CompiledSiteEmitter
         else if (plan.Ddl is { } ddl)
         {
             if (ddl.Completion.Syntax != query || !plan.Captures.IsEmpty || plan.ResultShape is not null ||
-                !replay.ReplayRecipeIds.SequenceEqual(ddl.Recipes) || ddl.Command is DdlCommand && ddl.Completion.Arguments is not [{ Value: IInvocationOperation }])
+                !replay.ReplayRecipeIds.SequenceEqual(ddl.Recipes) || ddl.Command is DdlCommand &&
+                ddl.Completion.Arguments is not [{ Value: IInvocationOperation }] &&
+                !(ddl.Completion is { Arguments.IsEmpty: true, Instance: IInvocationOperation } &&
+                  ddl.Completion.TargetMethod.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.SelectDestination`1.ToCommand"))
                 return false;
         }
         else if (plan.SchemaReturning is { } returning)
@@ -122,6 +131,7 @@ internal static class CompiledSiteEmitter
         else
         {
             if (choice is null && (expression is null || !ScalarExpressionEmitter.Supports(expression))) return false;
+            if (queryCall is null) return false;
             IOperation root = queryCall;
             if (!wholeQuery)
             {
@@ -153,6 +163,13 @@ internal static class CompiledSiteEmitter
         else if (!SessionConstruction.TryDescribe(session, model, execution, qualified, out operand, out missReason))
             return false;
         var operandSyntax = queryOperand.Syntax;
+        if (local is null && plan.StructuralQuery is not null)
+        {
+            while (operandSyntax.Parent is PostfixUnaryExpressionSyntax postfix && postfix.IsKind(SyntaxKind.SuppressNullableWarningExpression) ||
+                operandSyntax.Parent is ParenthesizedExpressionSyntax)
+                operandSyntax = operandSyntax.Parent!;
+            query = (ExpressionSyntax)operandSyntax;
+        }
         bool staticCall = operandSyntax.Parent is ArgumentSyntax argument && argument.Parent == original.ArgumentList;
         if (!staticCall && (original.Expression is not MemberAccessExpressionSyntax member || member.Expression != operandSyntax))
         {
@@ -161,7 +178,7 @@ internal static class CompiledSiteEmitter
         }
         var rowFormat = SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
-        string resultType = plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
+        string resultType = terminal?.IsDynamicRecord is true || plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
             ? terminal!.RowType.ToDisplayString(rowFormat)
             : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
@@ -172,6 +189,11 @@ internal static class CompiledSiteEmitter
             helpers = FixedCteEmitter.Helpers(fixedCte);
             replayQuery = "Replay()";
         }
+        else if (plan.ClosedMutationCommand is { StructuralRelationCount: { } relationCount } writable)
+        {
+            (edits, helpers) = StructuralReplayEmitter.Build(relationCount, writable.Reads, query, qualified, "global::Korda.Orm.Mutation");
+            replayQuery = "field.Replay()";
+        }
         else if (plan.ClosedMutationCommand is { } keyedCommand)
             (edits, helpers, replayQuery) = ClosedMutationCommandEmitter.Build(keyedCommand, qualified, plan.Site.SiteId, plan.Captures);
         else if (command is not null)
@@ -181,14 +203,15 @@ internal static class CompiledSiteEmitter
         else if (plan.Ddl is { } structuralDdl)
         {
             string carrier = structuralDdl.Command is SqlStatement ? "global::Korda.Orm.SqlStatement" : "global::Korda.Orm.DdlCommand";
-            (edits, helpers) = StructuralReplayEmitter.Build(structuralDdl.RelationCount, structuralDdl.TableReads, query, qualified, carrier);
+            (edits, helpers) = StructuralReplayEmitter.Build(structuralDdl.RelationCount, structuralDdl.TableReads, query, qualified, carrier, structuralDdl.InlineParameters);
             replayQuery = "field.Replay()";
         }
         else if (plan.StructuralInputQuery is { } arrayInput)
             (edits, helpers, replayQuery) = StructuralInputEmitter.Build(arrayInput, plan, qualified, resultType);
         else if (plan.StructuralQuery is { } closedQuery)
         {
-            (edits, helpers) = StructuralReplayEmitter.Build(closedQuery.RelationCount, closedQuery.TableReads, query, qualified, $"global::Korda.Orm.Query<{resultType}>");
+            string carrier = closedQuery.Statement is ReturningMutation<object> ? "ReturningMutation" : "Query";
+            (edits, helpers) = StructuralReplayEmitter.Build(closedQuery.RelationCount, closedQuery.TableReads, query, qualified, $"global::Korda.Orm.{carrier}<{resultType}>");
             replayQuery = "field.Replay()";
         }
         else if (plan.SchemaReturning is { } rowMutation)
@@ -208,21 +231,17 @@ internal static class CompiledSiteEmitter
         else
             (replacement, localReplacement) = QueryExpressionRewriter.ReplaceLocal(original, qualified, local, edits,
                 operand.Rewrite, staticCall, wholeQuery);
-        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync");
+        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync");
         output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, PureDeclarations = plan.FixedCte is { } prefix ? [prefix.Definition,prefix.Reference] : [] };
         missReason = null;
         return true;
     }
 
     private static string EmitClass(string name, CompiledSitePlan plan,
-        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string terminal, bool isAsync)
+        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string returnType, string terminal, bool isAsync)
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
-        bool nullableResult = (resultType == "string" || plan.DtoProjection?.ReferenceResult == true) && terminal.Contains("OrDefault", StringComparison.Ordinal);
-        string returnRow = nullableResult ? resultType + "?" : resultType;
-        if (terminal is "ToList" or "ToListAsync") returnRow = $"global::System.Collections.Generic.List<{returnRow}>";
-        string returnType = isAsync ? $"global::System.Threading.Tasks.Task<{returnRow}>" : returnRow;
         string tokenParameter = isAsync ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
         string tokenArgument = isAsync ? ", cancellationToken" : "";
         bool guarded = operand.Rewrite is null;
@@ -247,7 +266,7 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    string? columnType = plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null
+                    string? columnType = resultType == Orm + nameof(DynamicRecord) || plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null
                         ? null : resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType;
                     string initializer = plan.DtoProjection is { } dto && dto.OutputFields.Any(field => field.Member.Nested is not null)
                         ? StaticTemplateEmitter.Nested(template, profile, resultType, dto) : StaticTemplateEmitter.Flat(template, profile, resultType, columnType,

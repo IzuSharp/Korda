@@ -12511,6 +12511,20 @@
     },
     {
       "OperationId": "function.aggregate",
+      "AvailabilityId": "declared-routine",
+      "State": "Native",
+      "ValidatorIds": [
+        "function.declaration",
+        "function.signature"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "function.aggregate",
       "AvailabilityId": "undeclared",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -12524,6 +12538,20 @@
     },
     {
       "OperationId": "function.aggregate-distinct",
+      "AvailabilityId": "declared-routine",
+      "State": "Native",
+      "ValidatorIds": [
+        "function.declaration",
+        "function.signature"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "function.aggregate-distinct",
       "AvailabilityId": "undeclared",
       "State": "Unsupported",
       "ValidatorIds": [
@@ -12532,6 +12560,20 @@
       "LoweringRuleId": null,
       "Phase": "None",
       "ReasonId": "function.declaration-required",
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
+      "OperationId": "function.scalar",
+      "AvailabilityId": "declared-routine",
+      "State": "Native",
+      "ValidatorIds": [
+        "function.declaration",
+        "function.signature"
+      ],
+      "LoweringRuleId": null,
+      "Phase": "None",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

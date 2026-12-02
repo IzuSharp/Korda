@@ -48,29 +48,6 @@ internal sealed partial class StructuralSqlOperand
         public object Run<T>(Field<T> field) => new DeclaredColumn<T>(Sql.DocumentColumn(field));
     }
 
-    private readonly Dictionary<ILocalSymbol, DocumentTable> retainedDocumentTables = new(SymbolEqualityComparer.Default);
-
-    private DocumentTable RetainedDocument(ILocalReferenceOperation read)
-    {
-        if (!retainedDocumentTables.TryGetValue(read.Local, out var table))
-        {
-            if (NameInspectionLiteral.UnchangedLocalInitializer(read) is not IInvocationOperation initializer ||
-                matcher.Match(initializer.TargetMethod).Binding?.ReplayRecipeId != "Korda.Orm.DocumentTableSource.As")
-                throw UnknownDocumentColumn(read);
-            // The original declaration has already allocated its identity before the terminal is evaluated.
-            // Use a separate range for the host proof and replay against that exact retained value.
-            long privateStart = -2L - read.Local.DeclaringSyntaxReferences[0].Span.Start;
-            using var identities = new RelationId.AllocationScope(privateStart);
-            var nested = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>());
-            if (nested.Read(initializer, initializer.Type!) is not DocumentTable result || identities.Used != 1 ||
-                nested.TableReads.Count != 0 || !ReferenceEquals(result.Captured, ParameterValues.Empty))
-                throw UnknownDocumentColumn(read);
-            retainedDocumentTables.Add(read.Local, table = result);
-        }
-        TableReads.Add(read);
-        return table;
-    }
-
     private sealed record ReadColumn(DocumentTable Table, string Name) : StructuralDocumentConstructor.ITypeOperation
     {
         public object Run<T>(SqlType<T> type) => Table.Column(Name, type);
@@ -123,7 +100,7 @@ internal sealed partial class StructuralSqlOperand
                 local.SemanticModel?.Compilation.GetTypeByMetadataName(typeof(DocumentTable).FullName!)) &&
             local.Local.Type.ContainingAssembly.Identity.GetDisplayName() == typeof(DocumentTable).Assembly.FullName)
         {
-            result = RetainedDocument(local);
+            result = RetainedRowSource(local, document: true);
             return true;
         }
         if (source is IInvocationOperation captured && matcher.Match(captured.TargetMethod).Binding is { ResultRuleId: "document.table-input" } inputBinding)

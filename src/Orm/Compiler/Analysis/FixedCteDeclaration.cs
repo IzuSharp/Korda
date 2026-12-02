@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Lowering;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -108,10 +109,28 @@ internal static partial class NameInspectionLiteral
         else if (call.TargetMethod.Name == nameof(NameOperations.Fields))
         {
             var relation = Name(args[0].Value, matcher, bindings) ?? throw new UnprovenOperand();
-            var aliases = args.Skip(1).SelectMany(a => a.Parameter!.Type is IArrayTypeSymbol array
-                ? Elements(a.Value, array.ElementType.ToDisplayString()) : [a.Value]);
-            result = new DerivedColumnList(relation, aliases.Select(a => a.Type?.SpecialType == SpecialType.System_String
-                ? Text(a) : NameOperations.Segment(Name(a, matcher, bindings) ?? throw new UnprovenOperand())));
+            if (args is [_, { Value: IDelegateCreationOperation mapper }])
+            {
+                // String-returning selectors use only closed constants and the mapped ordinal.
+                var reader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>());
+                try
+                {
+                    result = reader.ReadProjectionName(mapper) switch
+                    {
+                        Func<IField, string> selector => relation.Fields(selector),
+                        Func<IField, int, string> selector => relation.Fields(selector),
+                        _ => throw new UnprovenOperand()
+                    };
+                }
+                catch (StructuralSqlOperand.Unproved) { throw new UnprovenOperand(); }
+            }
+            else
+            {
+                var aliases = args.Skip(1).SelectMany(a => a.Parameter!.Type is IArrayTypeSymbol array
+                    ? Elements(a.Value, array.ElementType.ToDisplayString()) : [a.Value]);
+                result = new DerivedColumnList(relation, aliases.Select(a => a.Type?.SpecialType == SpecialType.System_String
+                    ? Text(a) : NameOperations.Segment(Name(a, matcher, bindings) ?? throw new UnprovenOperand())));
+            }
         }
         else if (call.Instance is { } instance)
         {

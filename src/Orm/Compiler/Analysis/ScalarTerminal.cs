@@ -11,6 +11,8 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
 {
     internal ScalarValueType? ValueType { get; private init; }
     internal bool HasSupportedRow => ValueType is not null;
+    internal bool IsDynamicRecord => RowType.ToDisplayString() == typeof(DynamicRecord).FullName &&
+        RowType.ContainingAssembly.Identity.GetDisplayName() == typeof(DynamicRecord).Assembly.FullName;
 
     internal static bool TryResolve(IInvocationOperation call, Microsoft.CodeAnalysis.Compilation compilation,
         [NotNullWhen(true)] out ScalarTerminal? terminal)
@@ -59,6 +61,8 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
 
     internal static ScalarValueType? ResultType(ITypeSymbol row, Microsoft.CodeAnalysis.Compilation compilation) =>
         ScalarValueType.Find(row) ?? DocumentScalar.Find(row) ??
+        (SymbolEqualityComparer.Default.Equals(row, compilation.GetTypeByMetadataName("Korda.Orm.SqlTupleId")) &&
+            row.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlTupleId).Assembly.FullName ? ScalarValueType.TupleId : null) ??
         (SymbolEqualityComparer.Default.Equals(row, compilation.GetTypeByMetadataName("Korda.Orm.SqlXml")) ? ScalarValueType.Xml : null) ??
         PostgresDeclarationRecipe.Result(row, compilation);
 }

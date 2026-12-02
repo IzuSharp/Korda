@@ -17,9 +17,16 @@ internal static class StructuralInputEmitter
 
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery input, CompiledSitePlan site, string owner, string row)
     {
+        if (input.Method.ResultRuleId == "conditional.captured") return ConditionalInputEmitter.Build(input, site, owner, row);
+        if (input.Method.ResultRuleId == "subquery.record-comparison") return SubqueryRecordEmitter.Build(input, site, owner, row);
+        if (!input.RoutineValues.IsEmpty) return RoutineValueEmitter.Build(input, site, owner, row);
+        if (input.MembershipList is not null || input.Method.ResultRuleId == "comparison.fixed-records") return FixedMembershipEmitter.Build(input, site, owner, row);
         if (input.Call.Syntax is not InvocationExpressionSyntax original || input.Root.Syntax is not ExpressionSyntax query ||
             !query.Span.Contains(original.Span) || input.Slots.Length != site.Captures.Length)
             throw RewriteVerifier.Invalid("The captured SQL operands do not belong to the proved query.");
+
+        if (input.SamplingPair is { } pair)
+            return SamplingPairEmitter.Build(input, pair, original, query, owner, row);
 
         var tokens = query.SyntaxTree.GetRoot().DescendantTokens().Where(t => t.IsKind(SyntaxKind.IdentifierToken))
             .Select(t => t.ValueText).ToHashSet(StringComparer.Ordinal);
@@ -34,24 +41,39 @@ internal static class StructuralInputEmitter
         var replayArguments = new List<ArgumentSyntax>();
         var declaration = input.Declaration;
         string? declaredType = declaration?.Parameter!.Type.ToDisplayString(TypeName);
+        if (input.Method.ResultRuleId == "relation.captured-seed" && input.Call.Instance is { Type: { } receiver } sampleReceiver)
+        {
+            string type = receiver.ToDisplayString(TypeName);
+            declarations.Add(type + " sample");
+            callArguments.Add("sample: " + sampleReceiver.Syntax);
+            fields.Add("internal readonly " + type + " Sample;");
+            assignments.Add("Sample = sample;");
+        }
         foreach (var argument in input.Arguments)
         {
             int ordinal = argument.Parameter!.Ordinal;
             string source = RuntimeValuePlanner.SourceExpression(argument).ToString();
+            if (input.Method.ResultRuleId == "text.captured" && argument.ArgumentKind == ArgumentKind.ParamArray)
+            {
+                var array = (IArrayTypeSymbol)argument.Parameter.Type;
+                var elements = original.ArgumentList.Arguments.Skip(ordinal).Select(a => a.Expression.ToString());
+                source = $"new {array.ElementType.ToDisplayString(TypeName)}[] {{ {string.Join(", ", elements)} }}";
+            }
             if (ReferenceEquals(argument, declaration))
             {
                 declarations.Add(declaredType + " declaration");
                 callArguments.Add("declaration: " + source);
                 if (input.Method.ResultRuleId == "comparison.captured-array")
                     names[ordinal] = $"{Orm}Sql.ArrayType({state}.Declaration)";
-                else if (input.Method.ResultRuleId is "array.captured" or "comparison.captured")
+                else if (input.Method.ResultRuleId is "array.captured" or "comparison.captured" or "subquery.captured-comparison")
                     names[ordinal] = state + ".Declaration";
             }
             else if (StructuralInputQuery.IsRaw(input.Method.ParameterRoles[ordinal].Role))
             {
                 var slots = input.Slots.Where(s => s.Argument.Parameter!.Ordinal == ordinal).ToArray();
                 bool sequence = argument.Parameter.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T };
-                if (slots.Length == 0 && !sequence)
+                bool textArray = input.Method.ResultRuleId == "text.captured" && argument.Parameter.Type is IArrayTypeSymbol { ElementType.SpecialType: SpecialType.System_String };
+                if (slots.Length == 0 && !sequence && !textArray)
                 {
                     names[ordinal] = "null";
                     continue;
@@ -68,7 +90,9 @@ internal static class StructuralInputEmitter
                 }
                 callArguments.Add(name + ": " + source);
                 string Field(StructuralInputSlot slot) => $"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.C{slot.Ordinal})";
-                if (sequence)
+                if (textArray)
+                    names[ordinal] = $"new {Orm}Field<string?>[] {{ {string.Join(", ", slots.Select(Field))} }}";
+                else if (sequence)
                 {
                     var item = ((INamedTypeSymbol)argument.Parameter.Type).TypeArguments[0].ToDisplayString(TypeName);
                     names[ordinal] = $"new {Orm}Field<{item}>[] {{ {string.Join(", ", slots.Select(Field))} }}";
@@ -77,7 +101,7 @@ internal static class StructuralInputEmitter
                     names[ordinal] = slot.ElementIndex is null ? Field(slot) : $"{Orm}Sql.Array({Orm}Sql.ArrayType({Orm}SqlTypes.Int32), {Field(slot)})";
                 else throw RewriteVerifier.Invalid("The scalar array input has an unexpected number of snapshots.");
             }
-            else if (input.Method.ResultRuleId == "comparison.captured")
+            else if (input.Method.ResultRuleId is "aggregate.captured-separator" or "subquery.captured-comparison" or "text.captured" or "comparison.captured" or "relation.captured-sample" or "relation.captured-series")
             {
                 string type = argument.Parameter!.Type.ToDisplayString(TypeName);
                 string local = "argument" + ordinal;
@@ -90,7 +114,7 @@ internal static class StructuralInputEmitter
             }
             else names[ordinal] = source;
         }
-        if (declaredType is not null && input.Method.ResultRuleId is "array.captured" or "comparison.captured" or "comparison.captured-array")
+        if (declaredType is not null && input.Method.ResultRuleId is "array.captured" or "comparison.captured" or "comparison.captured-array" or "subquery.captured-comparison")
         {
             fields.Add($"internal readonly {declaredType} Declaration;");
             assignments.Add("Declaration = declaration;");
@@ -102,13 +126,20 @@ internal static class StructuralInputEmitter
             string? sqlType = slot.TypeSource switch
             {
                 StructuralInputType.Temporal => null,
+                StructuralInputType.StagedUpper => Orm + "SqlTypes." + ScalarValueType.Find(slot.Carrier)!.DescriptorMember(slot.Descriptor),
                 StructuralInputType.ArrayType => "declaration.Type",
                 StructuralInputType.ElementType => "declaration.Element",
                 StructuralInputType.DeclaredType => "declaration",
+                StructuralInputType.ReceiverType => "argument0.Type",
+                StructuralInputType.NullableText => Orm + "SqlTypes.NullableText",
+                StructuralInputType.Characters => Orm + "SqlTypes.Text",
                 StructuralInputType.QuantifiedArray => Orm + "Sql.ArrayType(declaration).Type",
+                StructuralInputType.QueryColumn => $"(({Orm}Field<{slot.Carrier.ToDisplayString(TypeName)}>){Orm}ProjectionMetadata.Fields(declaration.Projection)[0]).Type",
                 StructuralInputType.FieldType => "declaration.Type",
+                StructuralInputType.Numeric => Orm + "SqlTypes." + ScalarValueType.Of(slot.Descriptor).Member,
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
                 StructuralInputType.Text => Orm + "SqlTypes.Text",
+                StructuralInputType.Binary => Orm + "SqlTypes.Binary",
                 StructuralInputType.Xml => Orm + "SqlXml.Type",
                 StructuralInputType.Json => Orm + "Sql.GetDataType<" + Orm + "JsonText>()",
                 StructuralInputType.Jsonb => Orm + "Sql.GetDataType<" + Orm + "JsonbText>()",
@@ -120,7 +151,9 @@ internal static class StructuralInputEmitter
             string carrier = ScalarValueType.CaptureKeyword(capture);
             fields.Add($"internal readonly {Orm}CapturedParameter<{carrier}> C{slot.Ordinal};");
             string raw = "raw" + slot.Argument.Parameter!.Ordinal;
-            if (slot.TypeSource == StructuralInputType.QuantifiedArray)
+            if (slot.TypeSource == StructuralInputType.Characters)
+                raw = $"new string({raw} ?? throw new global::System.ArgumentNullException(\"characters\"))";
+            else if (slot.TypeSource == StructuralInputType.QuantifiedArray)
                 raw = $"{carrier}.Create(declaration, {raw})";
             else if (slot.ElementIndex is not null)
             {
@@ -166,7 +199,7 @@ internal static class StructuralInputEmitter
                 target = member.WithName(SyntaxFactory.IdentifierName(nameof(XmlExistsPassingStep.PassingByRef)));
         }
         var replayCall = original.WithExpression(target).WithArgumentList(SyntaxFactory.ArgumentList(SyntaxFactory.SeparatedList(replayArguments)));
-        if (input.Method.ResultRuleId == "comparison.captured" && input.Call.TargetMethod.IsExtensionMethod)
+        if (input.Method.ResultRuleId is "aggregate.captured-separator" or "subquery.captured-comparison" or "text.captured" or "comparison.captured" or "relation.captured-sample" && input.Call.TargetMethod.IsExtensionMethod)
         {
             string name = original.Expression switch
             {
@@ -174,10 +207,20 @@ internal static class StructuralInputEmitter
                 SimpleNameSyntax simple => simple.ToString(),
                 _ => throw RewriteVerifier.Invalid("The original extension method cannot be named for field replay.")
             };
+            if (input.Method.ResultRuleId == "subquery.captured-comparison" &&
+                input.Call.TargetMethod.Name is nameof(ExtendedRelationalOperations.IsDistinctFrom) or nameof(ExtendedRelationalOperations.IsNotDistinctFrom))
+            {
+                // The query API exposes its field operand through Compare for these two conveniences.
+                var kind = SyntaxFactory.Argument(SyntaxFactory.ParseExpression(Orm + "ComparisonKind." + input.Call.TargetMethod.Name));
+                replayCall = replayCall.WithArgumentList(replayCall.ArgumentList.WithArguments(replayCall.ArgumentList.Arguments.Insert(1, kind)));
+                name = nameof(ExtendedRelationalOperations.Compare);
+            }
             string containing = input.Call.TargetMethod.ContainingType.ToDisplayString(TypeName);
             replayCall = replayCall.WithExpression(SyntaxFactory.ParseExpression(containing + "." + name));
         }
-        var body = query.ReplaceNode(original, replayCall);
+        if (input.Method.ResultRuleId == "relation.captured-seed" && original.Expression is MemberAccessExpressionSyntax seed)
+            replayCall = replayCall.WithExpression(seed.WithExpression(SyntaxFactory.ParseExpression(state + ".Sample")));
+        var body = ReplayBody(input, original, query, replayCall, state, callArguments, declarations, fields, assignments);
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
         declarations.Add(callback + " replay");
         callArguments.Add($"replay: static {state} => {body}");
@@ -195,6 +238,28 @@ internal static class StructuralInputEmitter
             string.Join(", ", declarations) + ") {\n" + string.Join("\n", assignments) + "\n}\n}";
         return ([new(query.Span, $"new {owner}.Args({string.Join(", ", callArguments)})")], helpers, "field.Replay()");
     }
+
+    internal static ExpressionSyntax ReplayBody(StructuralInputQuery input, InvocationExpressionSyntax original, ExpressionSyntax query,
+        ExpressionSyntax replayCall, string state, List<string> callArguments, List<string> declarations, List<string> fields, List<string> assignments)
+    {
+        var retained = new Dictionary<TextSpan, ExpressionSyntax>();
+        int relations = 0;
+        foreach (var group in input.SurroundingTables.GroupBy(t => t.Local, SymbolEqualityComparer.Default))
+        {
+            var table = group.First();
+            string member = "R" + relations++;
+            string type = table.Local.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(TypeName);
+            declarations.Add(type + " " + member);
+            callArguments.Add(member + ": " + table.Syntax);
+            fields.Add("internal readonly " + type + " " + member + ";");
+            assignments.Add("this." + member + " = " + member + ";");
+            foreach (var reference in group) retained[reference.Syntax.Span] = SyntaxFactory.ParseExpression(state + "." + member);
+        }
+        var operands = query.DescendantNodesAndSelf().OfType<ExpressionSyntax>().Where(node => node == original || retained.ContainsKey(node.Span));
+        return retained.Count == 0 ? query.ReplaceNode(original, replayCall) : query.ReplaceNodes(operands, (node, updated) =>
+            node == original ? replayCall : retained[node.Span].WithTriviaFrom(updated));
+    }
+
     private static string TemporalSnapshot(string method, string value)
     {
         string freeze = method switch

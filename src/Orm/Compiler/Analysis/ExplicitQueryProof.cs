@@ -15,7 +15,7 @@ internal static class ExplicitQueryProof
     {
         var mixedCalls = query.Descendants().OfType<IInvocationOperation>()
             .Select(call => (Call: call, Binding: matcher.Match(call.TargetMethod).Binding))
-            .Where(pair => pair.Binding?.ResultRuleId is "window.mixed" or "comparison.mixed").ToArray();
+            .Where(pair => pair.Binding?.ResultRuleId is "window.mixed" or "comparison.mixed" or "conditional.mixed").ToArray();
         bool combined = ReferenceEquals(render, bind);
         if (mixedCalls.Length > 1) return null;
         bool mixed = mixedCalls.Length == 1;
@@ -39,7 +39,7 @@ internal static class ExplicitQueryProof
                     factory.Arguments is not [{ Value.ConstantValue.Value: string name }, { Value: var descriptor }] ||
                     read.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } type ||
                     !SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Param`1")) ||
-                    ScalarValueType.Find(carrier) is not { } scalar || read.Local.RefKind != RefKind.None ||
+                    (carrier.SpecialType == SpecialType.System_UInt64 ? ScalarValueType.UInt64 : ScalarValueType.Find(carrier)) is not { } scalar || read.Local.RefKind != RefKind.None ||
                     variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                     ExplicitBindingProof.HasWrite(block, read.Local, model, token)) return null;
                 bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.KnownDescriptor(model, descriptor, nameof(SqlTypes.NullableText));
@@ -47,6 +47,7 @@ internal static class ExplicitQueryProof
                 var id = new SlotId(parameters.Count + (mixed ? 2L : 1L));
                 IField? field = scalar.Member switch
                 {
+                    nameof(SqlTypes.UInt64) => Field(SqlTypes.UInt64),
                     nameof(SqlTypes.Int16) => Field(SqlTypes.Int16), nameof(SqlTypes.NullableInt16) => Field(SqlTypes.NullableInt16),
                     nameof(SqlTypes.Float32) => Field(SqlTypes.Float32), nameof(SqlTypes.NullableFloat32) => Field(SqlTypes.NullableFloat32),
                     nameof(SqlTypes.Float64) => Field(SqlTypes.Float64), nameof(SqlTypes.NullableFloat64) => Field(SqlTypes.NullableFloat64),
@@ -55,7 +56,7 @@ internal static class ExplicitQueryProof
                     nameof(SqlTypes.Int32) => Field(SqlTypes.Int32), nameof(SqlTypes.NullableInt32) => Field(SqlTypes.NullableInt32),
                     nameof(SqlTypes.Int64) => Field(SqlTypes.Int64), nameof(SqlTypes.NullableInt64) => Field(SqlTypes.NullableInt64),
                     nameof(SqlTypes.Text) when optionalText => Field(SqlTypes.NullableText),
-                    nameof(SqlTypes.Text) => Field(SqlTypes.Text), _ => null
+                    nameof(SqlTypes.Text) => Field(SqlTypes.Text), nameof(SqlTypes.Binary) => Field(SqlTypes.Binary), _ => null
                 };
                 if (field is null) return null;
                 handle = new(read.Local, carrier, scalar, field.TypeDescriptor, field);
@@ -77,9 +78,17 @@ internal static class ExplicitQueryProof
             var call = mixedCalls[0].Call;
             var fieldReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>(), known);
             if (ScalarValueType.Find(rawArgument.Parameter!.Type) is not { } carrier ||
-                !fieldReader.TryRead(call.Arguments.Single(a => a.Parameter!.Ordinal == 0), out var value, out _) || value is not IField source)
+                !fieldReader.TryRead(call.Arguments.Single(a => a.Parameter!.Ordinal == 0), out var value, out _))
                 return null;
-            var type = mixedCalls[0].Binding!.ResultRuleId == "comparison.mixed" || rawArgument.Parameter.Ordinal == 2 ? source.TypeDescriptor : SqlTypes.Int32.Descriptor;
+            var type = value switch
+            {
+                StructuralCase.IStage stage when mixedCalls[0].Binding!.ResultRuleId == "conditional.mixed" =>
+                    rawArgument.Parameter.Name == "match" ? stage.OperandType : stage.ResultType,
+                IField source when mixedCalls[0].Binding!.ResultRuleId == "comparison.mixed" || rawArgument.Parameter.Ordinal == 2 => source.TypeDescriptor,
+                IField => SqlTypes.Int32.Descriptor,
+                _ => null
+            };
+            if (type is null) return null;
             if (type != carrier.Descriptor && !(type == SqlTypes.NullableText.Descriptor && carrier.Descriptor == SqlTypes.Text.Descriptor)) return null;
             var placeholder = SqlSemanticBuilder.Parameter(new SlotId(1), type);
             var frozen = StructuralArrayModel.RecoverField(new SqlFieldOperand(placeholder, ParameterValues.Empty, type), type, rawArgument);

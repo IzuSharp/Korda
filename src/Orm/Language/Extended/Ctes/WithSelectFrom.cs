@@ -5,7 +5,17 @@ namespace Korda.Orm;
 public partial class WithClause
 {
     /// <summary>Selects named result columns from a qualified table name.</summary>
-    public Query<T> SelectFrom<T>(SqlName name, Projection<T> output) => Bind(Sql.SelectFrom(name, output));
+    public Query<T> SelectFrom<T>(SqlName name, Projection<T> output)
+    {
+        if (name is { Segments: [var local] } && declarations.FirstOrDefault(cte => cte.Node.Name == local) is { } definition)
+        {
+            // Preserve the CTE identity so the result reader can trace its actual projected expressions.
+            var source = new CteReference<T>(new(definition.Node.Id, RelationId.Allocate(), local),
+                definition.Node.Columns, definition.Captured);
+            return Bind(Sql.Select(SqlSemanticBuilder.RebindProjection(output, source.Id)).From(source));
+        }
+        return Bind(Sql.SelectFrom(name, output));
+    }
 
     /// <summary>Selects from a declared SQL relation, binding the output to the new relation's lexical identity.</summary>
     public Query<T> SelectFrom<T>(SqlFragment fragment, string alias, Projection<T> output)
