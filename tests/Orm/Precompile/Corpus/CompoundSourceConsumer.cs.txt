@@ -1,0 +1,42 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class CompoundSourceConsumer(OrmSession session, DatabaseFamily family)
+{
+    internal void Check(string name, string operation, bool limited, Func<OrmSession, int, List<int>> compiled,
+        Func<OrmSession, int, List<int>> ordinary)
+    {
+        int[] left = limited ? [1, 1, 1, 2] : [1, 1, 1, 2, 3];
+        foreach (int pivot in new[] { 1, 3 })
+        {
+            int[] right = [pivot, pivot, 2, 2, 4];
+            var expected = new List<int>();
+            foreach (int value in left.Concat(right).Distinct().Order())
+            {
+                int a = left.Count(x => x == value), b = right.Count(x => x == value);
+                int count = operation switch
+                {
+                    "Union" or "UnionDistinct" => 1,
+                    "UnionAll" => a + b,
+                    "Except" or "ExceptDistinct" => a > 0 && b == 0 ? 1 : 0,
+                    "ExceptAll" => Math.Max(0, a - b),
+                    "Intersect" or "IntersectDistinct" => a > 0 && b > 0 ? 1 : 0,
+                    "IntersectAll" => Math.Min(a, b),
+                    _ => throw new ArgumentOutOfRangeException(nameof(operation))
+                };
+                expected.AddRange(Enumerable.Repeat(value, count));
+            }
+            foreach (var execute in new[] { ordinary, compiled })
+            {
+                bool unsupported = family == DatabaseFamily.Sqlite && operation is "ExceptAll" or "IntersectAll";
+                try
+                {
+                    var actual = execute(session, pivot);
+                    if (unsupported || !expected.SequenceEqual(actual))
+                        throw new InvalidOperationException($"{name} {operation}({pivot}): expected [{string.Join(",", expected)}], got [{string.Join(",", actual)}].");
+                }
+                catch (KordaOrmException error) when (unsupported && error.Code == "KORM-DIALECT-001" && error.Operation == operation) { }
+            }
+        }
+    }
+}

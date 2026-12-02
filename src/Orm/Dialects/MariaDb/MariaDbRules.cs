@@ -18,7 +18,7 @@ internal sealed class MariaDbRules : IDialectRules
             type.Id.Value is "array" or "timetz" || type.Facets.Domain is not null))
             throw new KordaOrmException("KORM-DIALECT-001", "mariadb.type",
                 $"MariaDB cannot preserve SQL type '{type.Id.Value}'.") { Profile = writer.Profile };
-        if (node is CastNode { ValuesParameterType: false } cast && SqlTypeSpellings.Cast(cast.ResultType, DatabaseFamily.MariaDb) is null)
+        if (node is CastNode { ValuesParameterType: false, SerializeJsonResult: false } cast && SqlTypeSpellings.Cast(cast.ResultType, DatabaseFamily.MariaDb) is null)
             throw new KordaOrmException("KORM-DIALECT-001", "mariadb.cast",
                 $"MariaDB has no CAST target for '{cast.ResultType.Id.Value}'.") { Profile = writer.Profile };
         if (node is LiteralNode literal && MariaDbLiteralWriter.TryWrite(literal, writer)) return;

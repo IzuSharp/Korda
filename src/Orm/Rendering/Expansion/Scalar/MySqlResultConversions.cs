@@ -66,8 +66,23 @@ internal static class MySqlResultConversions
             if (typeId is "int16" or "int32" && WindowFunction(node) is { Arguments: [var first], Function:
                     FunctionId.FirstValue or FunctionId.LastValue or FunctionId.NthValue or FunctionId.Lead or FunctionId.Lag })
                 return family == DatabaseFamily.MySql || Carries(first);
+            if (typeId is "int16" or "int32" && node is OverNode { Function: var aggregate })
+            {
+                // MySQL widens native integer columns in window extrema. MariaDB keeps their
+                // widths but reports a wider signed value for literals and bound arguments.
+                var operand = aggregate switch
+                {
+                    AggregateCallNode { Operation: AggregateId.Min or AggregateId.Max, Arguments: [var arg] } => arg,
+                    FunctionNode { Function: FunctionId.Min or FunctionId.Max, Arguments: [var arg] } => arg,
+                    _ => null
+                };
+                if (operand is not null) return family == DatabaseFamily.MySql || Carries(operand);
+            }
             switch (node)
             {
+                case FunctionNode { Function: FunctionId.Microsecond } when family == DatabaseFamily.MySql && typeId == "int32":
+                case FunctionNode { Function: FunctionId.Uuid } when family == DatabaseFamily.MySql && typeId == "uuid":
+                    return true;
                 // Direct result parameters and literals may use a wider signed protocol type.
                 case ParameterNode { Type.Id.Value: var parameterType }
                     when typeId == parameterType && typeId is "int16" or "int32" or "int64" or "uint64":

@@ -13,7 +13,7 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = 0
 
-    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None):
+    def execute(case, document, *, metadata=False, correlated=False, raw=False, fallbacks=None, group_limit=None):
         nonlocal executed
         selected = (directory / (prefix + "-path-" + case + ".sql")).read_text()
         representation = document if raw else json.dumps(document, ensure_ascii=False)
@@ -35,15 +35,96 @@ def verify(client, family, directory, env=None):
             missing, invalid = map(sql_value, fallbacks)
             values = f"SET @e={missing}, @r={invalid}; "
         arguments = "@e,@r,@doc" if fallbacks is not None or case == "scalar-default" else "@doc"
-        if case == "serialized-default":
+        if case in ("serialized-default", "text-captured-missing"):
             arguments = "@e,@doc"
         script = ("SET NAMES utf8mb4; SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
                   "SET @stmt=CONVERT(0x" + selected.encode().hex() + " USING utf8mb4), @doc=" + payload + "; " +
                   values + "PREPARE j FROM @stmt; EXECUTE j USING " + arguments + "; DEALLOCATE PREPARE j;")
+        if group_limit is not None:
+            script = f"SET SESSION group_concat_max_len={int(group_limit)}; " + script
         if metadata:
             script += " SHOW COLUMNS FROM korda_document_path_type;"
         executed += 1
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
+
+    verify_root_subscripts(execute)
+    verify_object_members(execute, client, family, env)
+
+    if mysql:
+        for document, expected in (({}, "from parameter"), ({"n": 12}, "12"), (None, "NULL")):
+            current = execute("text-captured-missing", document, fallbacks=("from parameter", None))
+            assert current.returncode == 0 and current.stdout.rstrip("\n") == expected, (document, current.stderr, current.stdout)
+
+    if not mysql:
+        items = [{"n": "a" * 80}, {"n": "b" * 80}]
+        large = execute("member-query-auto", items, group_limit=32)
+        assert large.returncode == 0 and json.loads(large.stdout) == [item["n"] for item in items], large
+        duplicates = '[{"n":1,"n":"' + "a" * 80 + '"},{"n":2,"n":"' + "b" * 80 + '"}]'
+        no_array = execute("member-value-auto", duplicates, raw=True, group_limit=32)
+        assert no_array.returncode == 0 and no_array.stdout.strip() == "invalid", no_array
+        oversized = execute("member-query-auto", duplicates, raw=True, group_limit=32)
+        assert oversized.returncode and "1242" in oversized.stderr, oversized
+
+    for label, document, value, query in (
+        ("auto", '[{"n":3},{"n":5}]', "invalid", "[3,5]"),
+        ("lax", '[null,{"n":[7,8]}]', "invalid", "[7,8]"),
+        ("strict", '[{"n":3}]', "invalid", "invalid"),
+        ("auto", '{"n":1,"n":2}', "2", "2"),
+        ("lax", '[{"n":1,"n":2},{"n":3,"n":4}]', "invalid", "[2,4]"),
+        ("auto", '[{"n":true},[{"n":4}]]', "true", "true"),
+        ("strict", '{"n":null,"n":3}', "3", "3"),
+        ("upper", '{"n":2,"N":5}', "5", "5"),
+        ("strict-upper", '{"n":2}', "invalid", "invalid"),
+        ("missing", '{"n":2}', "missing", "missing"),
+    ):
+        for op, expected in (("value", value), ("query", query)):
+            got = execute(f"member-{op}-{label}", document, raw=True)
+            assert got.returncode == 0, (label, op, document, got.stderr)
+            actual = got.stdout.rstrip("\n")
+            if op == "query" and expected not in ("invalid", "missing"):
+                assert json.loads(actual) == json.loads(expected), (label, document, expected, actual)
+            else:
+                assert actual == expected, (label, document, expected, actual)
+
+    for name, key in [('empty', ''), ('dot', 'a.b'), ('quote', 'quoted"name'), ('backslash', 'reverse\\slash'), ('apostrophe', "it's"), ('accent', 'é'), ('unicode', '🙂/key'), ('punct', 'punct[0]'), ('escaped-n', 'n')]:
+        token = json.dumps(key, ensure_ascii=False)
+        alternate = json.dumps(key, ensure_ascii=True)
+        single = "{" + token + ":13," + alternate + ":17}"
+        array = "[" + single + ", {" + token + ":23}]"
+        for mode in ("lax", "strict"):
+            for document, value, query in ((single, "17", "17"), (array, "invalid", "[17,23]" if mode == "lax" else "invalid"),
+                                           ("{}", "missing" if mode == "lax" else "invalid", "missing" if mode == "lax" else "invalid")):
+                for role, expected in (("value", value), ("query", query)):
+                    result = execute(f"quoted-{role}-{mode}-{name}", document, raw=True)
+                    assert result.returncode == 0, (name, mode, role, result.stderr)
+                    actual = result.stdout.rstrip("\n")
+                    if expected.startswith("["):
+                        assert json.loads(actual) == json.loads(expected), (name, mode, role, document, actual)
+                    else:
+                        assert actual == expected, (name, mode, role, document, actual, expected)
+
+    for mode in ("lax", "strict"):
+        for doc, value, query in [
+            ('{"n":1,"n":3}', '3', '3'), ('{"n":null}', 'NULL', 'null'),
+            ('{"n":[4]}', 'NULL', '[4]'), ('{}', 'NULL', 'NULL'),
+            ('[{"n":1},{"n":2}]', 'NULL', '[1,2]' if mode == "lax" else 'NULL'),
+            (None, 'NULL', 'NULL')
+        ]:
+            for role, expected in (("value", value), ("query", query)):
+                got = execute(f"member-json-{role}-{mode}", doc, raw=True)
+                assert got.returncode == 0, (mode, role, doc, got.stderr)
+                raw = got.stdout.rstrip("\n")
+                if expected == "NULL": assert raw == "NULL", (mode, role, doc, raw)
+                else: assert json.loads(raw) == json.loads(expected), (mode, role, doc, raw)
+                hard = execute(f"member-json-{role}-error-{mode}", doc, raw=True)
+                empty = doc == '{}' and mode == 'lax'
+                invalid = (doc == '{}' and mode == 'strict' or doc == '[{"n":1},{"n":2}]' or
+                           role == "value" and doc == '{"n":[4]}')
+                if empty or invalid:
+                    code = ("3665" if empty else "3666") if mysql else ("4176" if empty else "4178")
+                    assert hard.returncode and code in hard.stderr, (mode, role, doc, hard.stderr)
+                else:
+                    assert hard.returncode == 0 and hard.stdout == got.stdout, (mode, role, doc, hard)
 
     for case in ("query", "conditional", "wrapped", "serialized", "serialized-wrapped"):
         for document in (None, {}, {"n": None}, {"n": True}, {"n": "é"}, {"n": [1, 2]}, {"n": {"nested": 5}}):
@@ -323,6 +404,102 @@ def verify(client, family, directory, env=None):
     print(f"{prefix} verified {executed} prepared SQL/JSON outcome, wrapper, type and error cases.")
 
 
+def verify_object_members(execute, client, family, env):
+    source = '{"n":12345678901234567890123}'
+    physical = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+        input=("CREATE TEMPORARY TABLE wildcard_number(j JSON NOT NULL); INSERT INTO wildcard_number VALUES('" +
+               source + "'); SELECT JSON_TYPE(JSON_EXTRACT(j,'$.n')),JSON_UNQUOTE(JSON_EXTRACT(j,'$.n')) FROM wildcard_number;"),
+        capture_output=True, text=True, check=True, env=env).stdout.rstrip("\n").split("\t")
+    # MySQL stores this number as a binary JSON double before the path is evaluated.
+    # MariaDB retains its decimal digits in the JSON column.
+    expected_number = "1.2345678901234568e22" if family == "mysql" else "12345678901234567890123"
+    assert physical == ["DOUBLE" if family == "mysql" else "INTEGER", expected_number], physical
+    for mode in ("lax", "strict"):
+        on_non_object = "missing" if mode == "lax" else "invalid"
+        for document, value, query in (
+            ("{}", "missing", "missing"),
+            (source, expected_number, expected_number),
+            ("null", on_non_object, on_non_object),
+            ('{"n":null}', "NULL", "null"),
+            ('{"n":[3]}', "invalid", "[3]"),
+            ('{"bb":2,"z":1,"ab":3}', "invalid", "[1,3,2]"),
+            ('{"ab":7,"aa":1,"ab":18,"z":2}', "invalid", "[2,1,18]"),
+            (r'{"q":1,"q":7,"\u0071":9,"é":16,"ab":15,"z":14}', "invalid", "[9,14,15,16]"),
+            ('[{"bb":2,"z":1},{"b":4,"a":5},true,[{"n":100}]]', "invalid", "[1,2,5,4]" if mode == "lax" else "invalid"),
+            ('[null,{"n":7},[]]', "7" if mode == "lax" else "invalid", "7" if mode == "lax" else "invalid"),
+        ):
+            for name, expected in (("values", value), ("members", query)):
+                result = execute("object-" + name + "-" + mode, document, raw=True)
+                assert result.returncode == 0, (mode, document, result.stderr)
+                actual = result.stdout.rstrip("\n")
+                if expected.startswith("["):
+                    assert json.loads(actual) == json.loads(expected), (mode, document, expected, actual)
+                else:
+                    assert actual == expected, (mode, document, expected, actual)
+
+
+def verify_root_subscripts(execute):
+    # Orders from the matching PostgreSQL 18 SQL/JSON paths. Each entry gives selected
+    # positions for a four-element input and the number of repetitions of a scalar.
+    paths = {"first": ([0, 1, 2], 1), "tail": ([1, 2, 3], 0), "last-two": ([2, 3], 1),
+             "clipped": ([0, 1, 2], 1), "before": ([], 0), "descending": ([], 0),
+             "last-first": ([], 1), "repeat": ([0, 0, 1], 2), "mixed": ([2, 0, 1, 2], 1),
+             "empty-middle": ([0, 0], 2), "negative": ([0, 1], 1), "negative-first": ([0, 1], 1)}
+    array = [None, True, {"k": "v"}, [7]]
+    for name, (indices, copies) in paths.items():
+        for document, matches in (([], []), (array, [array[i] for i in indices]), (3, [3] * copies),
+                                  ({"k": 4}, [{"k": 4}] * copies), ("null", [None] * copies)):
+            for operation in ("value", "query"):
+                result = execute(f"range-{operation}-{name}", document, raw=document == "null")
+                assert result.returncode == 0, (name, document, result.stderr)
+                actual = result.stdout.rstrip("\n")
+                if not matches:
+                    assert actual == "missing", (name, operation, document, actual)
+                elif operation == "query":
+                    expected = matches if len(matches) > 1 else matches[0]
+                    assert json.loads(actual) == expected, (name, document, actual, expected)
+                elif len(matches) != 1 or isinstance(matches[0], (list, dict)):
+                    assert actual == "invalid", (name, document, actual)
+                elif matches[0] is None:
+                    assert actual == "NULL", (name, document, actual)
+                else:
+                    assert actual == json.dumps(matches[0]), (name, document, actual)
+            for role in ("value", "query"):
+                result = execute(f"range-json-{role}-{name}", document, raw=document == "null")
+                assert result.returncode == 0, (name, role, document, result.stderr)
+                text = result.stdout.rstrip("\n")
+                if not matches or role == "value" and (len(matches) != 1 or matches[0] is None or isinstance(matches[0], (dict, list))):
+                    assert text == "NULL", (name, role, document, text)
+                else:
+                    expected = matches[0] if len(matches) == 1 else matches
+                    assert json.loads(text) == expected, (name, role, document, text, expected)
+                strict = execute(f"range-json-{role}-error-{name}", document, raw=document == "null")
+                if len(matches) != 1 or role == "value" and isinstance(matches[0], (dict, list)):
+                    assert strict.returncode and "1242" in strict.stderr, (name, role, document, strict.stderr)
+                else:
+                    assert strict.returncode == 0 and strict.stdout == result.stdout, (name, role, document, strict.stderr)
+        assert execute("range-query-" + name, None).stdout.strip() == "NULL", name
+
+    # Strict wildcard yields an empty stream for an empty array. A numeric
+    # subscript, reversed range or an invalid list element is a structural error.
+    strict = {"first": [0], "last": [2], "full": [0, 1, 2], "descending": None,
+              "beyond": None, "negative": None, "repeat": [0, 0], "mixed": [0, 2, 0], "wildcard": [0, 1, 2]}
+    for label, indices in strict.items():
+        for doc, matches in (([2, 4, 6], None if indices is None else [[2, 4, 6][i] for i in indices]),
+                             ([], [] if label == "wildcard" else None), ("null", None), (3, None), ({"v": 2}, None)):
+            for role in ("value", "query"):
+                result = execute(f"range-{role}-strict-{label}", doc, raw=doc == "null")
+                assert result.returncode == 0, (label, role, doc, result.stderr)
+                text = result.stdout.rstrip("\n")
+                if matches is None or role == "value" and len(matches) > 1:
+                    assert text == "invalid", (label, role, doc, text)
+                elif not matches:
+                    assert text == "missing", (label, role, doc, text)
+                else:
+                    assert json.loads(text) == (matches[0] if len(matches) == 1 else matches), (label, role, doc, text)
+        assert execute(f"range-query-strict-{label}", None).stdout.strip() == "NULL"
+
+
 def verify_packet(client, family, directory, env=None):
     """Replay the prepared source at the actual 4096-byte server limit."""
     prefix = "MySql" if family == "mysql" else "MariaDb"
@@ -386,6 +563,41 @@ def verify_packet(client, family, directory, env=None):
                 assert actual.returncode and ("1242" in actual.stderr or "1301" in actual.stderr), (family, n, document, actual.stderr)
             else:
                 assert actual.returncode == 0 and json.loads(actual.stdout) == [1000] * n, (family, n, document, actual.stderr)
+    for role in ("value", "query"):
+        selected = (directory / (prefix + "-path-range-" + role + "-repeat.sql")).read_text()
+        script = ("SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
+                  "SET @d=JSON_ARRAY(REPEAT('x',2500)); SET @s='" + selected.replace("'", "''") +
+                  "'; PREPARE p FROM @s; EXECUTE p USING @d;")
+        result = run(script)
+        checked += 1
+        if role == "value":
+            assert result.returncode == 0 and result.stdout.strip() == "invalid", (family, role, result.stderr)
+        else:
+            assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (family, role, result.stderr)
+    selected = (directory / (prefix + "-path-object-members-lax.sql")).read_text()
+    for doc, expected in (
+        ("JSON_OBJECT('zz',REPEAT('x',80),'a',REPEAT('y',80))", ["y" * 80, "x" * 80]),
+        ("""CONCAT('{"a":0,"a":"',REPEAT('x',80),'","b":323}')""", ["x" * 80, 323]),
+        ("""CONCAT('{"n":[',REPEAT('1000,',681),'1000]}')""", [1000] * 682),
+        ("""CONCAT('{"n":[',REPEAT('1000,',682),'1000]}')""", [1000] * 683),
+    ):
+        # MariaDB can return a JSON array larger than the session's aggregate limit.
+        # MySQL's spaced form for the final input exceeds the packet by two bytes.
+        original = selected + " AS result"
+        for form in forms:
+            statement = (original if form == "direct" else "SELECT result FROM (" + original + ") AS d"
+                         if form == "derived" else "CREATE TEMPORARY TABLE path_check AS " + original)
+            script = ("SET SESSION sql_mode='NO_BACKSLASH_ESCAPES,STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY'; "
+                      "SET SESSION group_concat_max_len=32; SET @doc=" + doc + "; SET @s='" +
+                      statement.replace("'", "''") + "'; PREPARE p FROM @s; EXECUTE p USING @doc;")
+            if form == "ctas":
+                script += " SELECT result FROM path_check;"
+            result = run(script)
+            checked += 1
+            if family == "mysql" and len(expected) == 683:
+                assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (form, result)
+            else:
+                assert result.returncode == 0 and json.loads(result.stdout) == expected, (family, form, result)
     if family == "mariadb":
         # The coefficient fits one packet. Its shortened scientific form must stay bounded too.
         for case in ("integer-default-int64", "single", "double"):

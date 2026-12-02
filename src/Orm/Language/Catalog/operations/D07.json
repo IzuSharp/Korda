@@ -973,7 +973,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1118,7 +1121,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1326,7 +1332,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1541,7 +1550,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1763,7 +1775,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1992,7 +2007,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2228,7 +2246,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2471,7 +2492,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2721,7 +2745,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2978,7 +3005,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3242,7 +3272,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3513,7 +3546,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3665,7 +3701,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3943,7 +3982,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4228,7 +4270,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4520,7 +4565,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4679,7 +4727,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4845,7 +4896,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5018,7 +5072,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5198,7 +5255,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5385,7 +5445,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5579,7 +5642,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5780,7 +5846,10 @@
         "LANGX-11",
         "tests/Orm/Precompile/Corpus/foreign_key_degrees.py#write",
         "tests/Orm/Precompile/Coverage/ForeignKeyDegreeCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/foreign_keys.py#verify",
+        "tests/Orm/Precompile/Corpus/implicit_key_sources.py#write",
+        "tests/Orm/Precompile/Corpus/sequence_constraint_consumer.py#prepare_implicit",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -13038,7 +13107,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep1.references.945794c8f8d6fdf63a105c5c",
@@ -13111,7 +13181,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep1.references.edbb112ed562cac51e311f5a",
@@ -13151,7 +13222,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep10.references.82d3f882c361b5112e4dcfcf",
@@ -13191,7 +13263,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep10.references.ab0667f7b64e775b328425e3",
@@ -13327,7 +13400,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep10.references.dea71fafef009ac459de7b15",
@@ -13447,7 +13521,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep11.references.05e7f9559f12d530c4c9f1f9",
@@ -13637,7 +13712,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep11.references.9cc2a60a0a279be81ab5b04c",
@@ -13710,7 +13786,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep11.references.edbb112ed562cac51e311f5a",
@@ -13750,7 +13827,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep12.references.41a213afcfa9332cc38a94ea",
@@ -13947,7 +14025,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep12.references.bd3c046defea3d6b0083a18d",
@@ -13980,7 +14059,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep12.references.edbb112ed562cac51e311f5a",
@@ -14020,7 +14100,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep12.references.fd066fc2cb299ceccf7b83ee",
@@ -14100,7 +14181,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep13.references.88707cbb7ebf13cd44a8bb23",
@@ -14213,7 +14295,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep13.references.d574612e55b1a68f28b1a253",
@@ -14377,7 +14460,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep14.references.82d3f882c361b5112e4dcfcf",
@@ -14417,7 +14501,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep14.references.831003a8ef904c649d42cfeb",
@@ -14661,7 +14746,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep14.references.edbb112ed562cac51e311f5a",
@@ -14701,7 +14787,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep15.references.82d3f882c361b5112e4dcfcf",
@@ -14741,7 +14828,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep15.references.8be4caa5daa78f3e73196429",
@@ -14814,7 +14902,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep15.references.e3c90bd2083f9630cf9f39d2",
@@ -15032,7 +15121,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep16.references.78d17acf9c304907d803b174",
@@ -15112,7 +15202,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep16.references.a00a579d4039a019043d2ecb",
@@ -15290,7 +15381,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep16.references.bdba230991df9de06e0e1213",
@@ -15370,7 +15462,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep17.references.16813ce7b0c233621c146106",
@@ -15490,7 +15583,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep17.references.bd3c046defea3d6b0083a18d",
@@ -15523,7 +15617,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep17.references.c5194bb0c53945b556c998fe",
@@ -15715,7 +15810,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep18.references.23251e8f04a6d7ef5c961e45",
@@ -15835,7 +15931,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep18.references.bd3c046defea3d6b0083a18d",
@@ -15868,7 +15965,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep18.references.e38442bce9aeaf1c4960baec",
@@ -16067,7 +16165,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep19.references.530be9c908e1470c269a4955",
@@ -16147,7 +16246,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep19.references.934e4c58119f154ebc7e4f25",
@@ -16220,7 +16320,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep19.references.edbb112ed562cac51e311f5a",
@@ -16260,7 +16361,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep19.references.fccfec313d04ca4a67a62533",
@@ -16513,7 +16615,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep2.references.90e56316387bf6b1401bb4c3",
@@ -16586,7 +16689,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep2.references.e084fa3a4526c50ed9fc0463",
@@ -16666,7 +16770,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep20.references.1fe419dffb2f947615bbd1da",
@@ -16879,7 +16984,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep20.references.bd3c046defea3d6b0083a18d",
@@ -16912,7 +17018,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep20.references.d4fe1fa68ceb15471a837c10",
@@ -17032,7 +17139,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep21.references.25332db612359f6be4d68809",
@@ -17152,7 +17260,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep21.references.bd3c046defea3d6b0083a18d",
@@ -17185,7 +17294,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep21.references.eaf597024b6e51551f059009",
@@ -17405,7 +17515,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep22.references.82d3f882c361b5112e4dcfcf",
@@ -17445,7 +17556,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep22.references.ac0b30cbbcc5449caeaa6f2a",
@@ -17518,7 +17630,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep22.references.ed353400bd4e5457bd5ea0ad",
@@ -17745,7 +17858,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep22.references.fecc3122d5fc87fee7ab3846",
@@ -17879,7 +17993,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep3.references.a9e55c0dbf7e11ddb28393c5",
@@ -17992,7 +18107,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep3.references.edbb112ed562cac51e311f5a",
@@ -18032,7 +18148,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep4.references.7bbd1bad848891bbdada4d26",
@@ -18112,7 +18229,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep4.references.bd3c046defea3d6b0083a18d",
@@ -18145,7 +18263,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep4.references.bfafd6b150b2224ac7a417fd",
@@ -18286,7 +18405,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep5.references.13979cac0ba51a65c3d3142a",
@@ -18434,7 +18554,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep5.references.9d1f3a5a1eec658839360b6f",
@@ -18507,7 +18628,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep5.references.edbb112ed562cac51e311f5a",
@@ -18547,7 +18669,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep6.references.2ff13edfd3db464ceae76dc1",
@@ -18627,7 +18750,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep6.references.9cf804f95ee98e57743b28c2",
@@ -18700,7 +18824,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep6.references.edbb112ed562cac51e311f5a",
@@ -18740,7 +18865,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep6.references.fc1092af803d93c1d8a33ec1",
@@ -18895,7 +19021,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep7.references.ab526e64f38bbdb647b41c41",
@@ -19010,7 +19137,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep7.references.edbb112ed562cac51e311f5a",
@@ -19050,7 +19178,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep7.references.f8de1d2e6b26754a801a0be7",
@@ -19170,7 +19299,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep8.references.bd3c046defea3d6b0083a18d",
@@ -19203,7 +19333,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep8.references.e28c9c23c3d4ed22bb280abf",
@@ -19372,7 +19503,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep9.references.82d3f882c361b5112e4dcfcf",
@@ -19412,7 +19544,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep9.references.84088214c22cb520463f6721",
@@ -19541,7 +19674,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep9.references.beba8af31fbe26338595a6f7",
@@ -19621,7 +19755,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStep9.references.f54d91dcb4aebf06c9fa59ae",
@@ -19884,7 +20019,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.a0477f4cb79969f2bcb3c42c",
@@ -19987,7 +20123,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintForeignKeyReferencesStepN.references.bed1ef068d3bf9381f23c869",
@@ -20090,7 +20227,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "An implicit reference uses the ordered target primary key. On MariaDB and MySQL a declared parent or the self-referenced table definition supplies the exact target list. Bare external names on those providers require an explicit target or declared key."
     },
     {
       "Id": "org.jooq.ConstraintTypeStep.check.6fc644faaaa271d88679103e",

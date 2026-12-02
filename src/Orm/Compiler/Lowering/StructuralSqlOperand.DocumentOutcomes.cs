@@ -20,7 +20,9 @@ internal sealed partial class StructuralSqlOperand
         var method = call.TargetMethod;
         bool closeStep = DocumentOption.DefaultStep(method);
         bool model = binding.ResultRuleId == "document.closed-outcome";
-        if (!model && !DocumentOption.Matches(binding.OperationId) && !DocumentOption.StartsDefault(method)) return false;
+        bool fallbackOperand = DocumentScalar.OptionalDefault(binding.OperationId) ||
+            binding.OperationId is "model.e13.jsonvalue.read-onemptydefault" or "model.e13.jsonvalue.read-onerrordefault";
+        if (!model && !fallbackOperand && !DocumentOption.Matches(binding.OperationId) && !DocumentOption.StartsDefault(method)) return false;
         string owner = closeStep ? "JsonValueDefaultStep" : method.ContainingType.Name;
         if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
         if (closeStep)
@@ -34,7 +36,8 @@ internal sealed partial class StructuralSqlOperand
             var args = new object?[method.Parameters.Length];
             foreach (var argument in call.Arguments) args[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
             value = StructuralDocumentConstructor.Outcome(method.Name, args, input);
-            if (model) RecordReceiverOperation(binding, input, StructuralDocumentConstructor.ReceiverKind(args[0], input));
+            if (model || binding.OperationId == "document.returning")
+                RecordReceiverOperation(binding, input, StructuralDocumentConstructor.ReceiverKind(args[0], input));
         }
         IncludesStructuralQuery = true;
         recipes.Add(binding.ReplayRecipeId);

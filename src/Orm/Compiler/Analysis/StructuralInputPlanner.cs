@@ -36,7 +36,7 @@ internal static class StructuralInputPlanner
             else return null;
         }
         if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
-            StructuralQueryCompiler.InputBinding(call, matcher) is not { ResultRuleId: "relation.record-column" or "relation.record-values" or "relation.array-values" or "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured-value" or "array.captured" or "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
+            StructuralQueryCompiler.InputBinding(call, matcher) is not { ResultRuleId: "window.captured" or "relation.record-column" or "relation.record-values" or "relation.array-values" or "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured-value" or "array.captured" or "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
         if (binding.ResultRuleId is "atom.erased-value" or "atom.frozen-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted" &&
             (matcher.Match(root.TargetMethod).Binding?.OperationId != "select.projection" ||
                 root.Arguments is not [var projection] || !ReferenceEquals(projection.Value, call))) return null;
@@ -49,9 +49,9 @@ internal static class StructuralInputPlanner
                 reader.CapturedSlots.IsDefault || !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
             bool sampling = binding.ResultRuleId is "relation.captured-sample" or "relation.captured-seed";
             bool predicateSubject = binding is { ResultRuleId: "comparison.captured", EvaluationRecipeId: "capture.after-inputs" };
-            bool retainedAggregate = binding.ResultRuleId is "aggregate.captured-percentile" or "aggregate.captured-separator" &&
+            bool externalTableReads = binding.ResultRuleId is "aggregate.captured-percentile" or "aggregate.captured-separator" or "document.captured-query" &&
                 reader.TableReads.All(read => !call.Syntax.Span.Contains(read.Syntax.Span));
-            if (!sampling && !retainedAggregate && reader.TableReads.Count != 0 &&
+            if (!sampling && !externalTableReads && binding.ResultRuleId != "window.captured" && reader.TableReads.Count != 0 &&
                 (binding.ResultRuleId != "relation.record-column" || call.Instance is not ILocalReferenceOperation retained ||
                  reader.TableReads.Any(read => !SymbolEqualityComparer.Default.Equals(read.Local, retained.Local)))) return null;
             if (sampling || predicateSubject && ids.Used != 0)
@@ -146,6 +146,16 @@ internal sealed partial class ScalarExpressionPlanner
                 }
                 continue;
             }
+            if (source.Slots.FirstOrDefault(s => ReferenceEquals(s.Argument, argument) && s.DocumentValue is not null)?.DocumentValue is { } nestedDocument)
+            {
+                // Sql.Value freezes the document while this argument is evaluated, before later named arguments.
+                int index = Steps.Count;
+                Steps.Add(new(index, EvaluationStepKind.Capture, nestedDocument.Value.Syntax.Span, [], nestedDocument.Parameter!.Type));
+                inputs.Add(new(inputs.Count, index, EvaluationInputKind.ExistingCapture, nestedDocument.Parameter.Type,
+                    nestedDocument.Value, nestedDocument.Value.Syntax.Span, model.GetConversion(RuntimeValuePlanner.SourceExpression(nestedDocument), token),
+                    argument.Parameter.Ordinal, null, null, null));
+                continue;
+            }
             inputs.Add(Input(argument, operation, inputs.Count, kind, [], null));
         }
         // Each fresh sequence is a single C# operand. Its elements are snapshotted
@@ -174,7 +184,7 @@ internal sealed partial class ScalarExpressionPlanner
             var closedCapture = source.NavigationCells.IsDefault ? captureMethod.Construct(carrier) :
                 captureMethod.Construct(((INamedTypeSymbol)source.NavigationCells[index].Record.Local.Type).TypeArguments[0], carrier);
             int ordinal = slot.Argument.Parameter!.Ordinal;
-            IOperation capturedExpression = slot.Argument.Value;
+            IOperation capturedExpression = slot.DocumentValue?.Value ?? slot.Argument.Value;
             if (source.RetainedValuesTable is { } retained)
             {
                 capturedExpression = retained;

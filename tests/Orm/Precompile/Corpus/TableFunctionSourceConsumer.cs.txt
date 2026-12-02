@@ -1,0 +1,60 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class TableFunctionSourceConsumer(OrmSession session, DatabaseFamily family)
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        foreach (string sql in new[] { "DROP TABLE IF EXISTS table_source_rows", "CREATE TABLE table_source_rows (n INTEGER)", "INSERT INTO table_source_rows VALUES (3),(5),(8)",
+            "DROP TABLE IF EXISTS table_source_keys", "CREATE TABLE table_source_keys (k INTEGER)", "INSERT INTO table_source_keys VALUES (5),(8),(13),(21)" })
+        {
+            command.CommandText = sql;
+            command.ExecuteNonQuery();
+        }
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Inspect the original finite relation and its one-based ordinals.")]
+    internal void VerifyFiniteRows()
+    {
+        var members = new int?[] { 7, null, 7, 19 };
+        var frozen = Sql.Unnest(SqlTypes.NullableInt32, members).WithOrdinality().As("members", "item", "n");
+        members[0] = 99;
+        var ordinal = frozen.Column("n", SqlTypes.Int64);
+        var items = Sql.Select(frozen.Column("item", SqlTypes.NullableInt32)).From(frozen).OrderBy(ordinal.Asc()).ToList(session);
+        var ordinals = Sql.Select(ordinal).From(frozen).OrderBy(ordinal.Asc()).ToList(session);
+        if (!items.SequenceEqual(new int?[] { 7, null, 7, 19 }) || !ordinals.SequenceEqual(new long[] { 1, 2, 3, 4 }))
+            throw new InvalidDataException("The finite array lost a frozen value, duplicate, NULL or ordinal.");
+
+        var arrayType = Sql.ArrayType(SqlTypes.NullableInt64);
+        IEnumerable<Field<long?>> expressions = new Field<long?>[]
+        {
+            Sql.Value((int?)-8).Abs(), Sql.Value((int?)null).Abs(), Sql.Value((int?)-5).Abs()
+        };
+        var computed = Sql.Unnest(arrayType, Sql.Array(arrayType, expressions)).WithOrdinality();
+        var result = Sql.Select(computed.Column("unnest", SqlTypes.NullableInt64)).From(computed)
+            .OrderBy(computed.Column("ordinality", SqlTypes.Int64).Asc()).ToList(session);
+        if (!result.SequenceEqual(new long?[] { 8, null, 5 }))
+            throw new InvalidDataException("UNNEST lost a computed field or changed its ordinal.");
+
+        var empty = Sql.Unnest(SqlTypes.Int32, Array.Empty<int>());
+        if (Sql.Select(Sql.Count()).From(empty).Single(session) != 0)
+            throw new InvalidDataException("The empty array yielded a row.");
+    }
+
+    internal void Check(string source, long expected, string refusal, Func<OrmSession,long> compiled, Func<OrmSession,long> ordinary)
+    {
+        foreach (var read in new[] { ordinary, compiled })
+        {
+            if (refusal.Length != 0 && family != DatabaseFamily.PostgreSql)
+            {
+                try { read(session); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == refusal) { continue; }
+                throw new InvalidDataException($"{source} accepted an unsupported table source on {family}.");
+            }
+            long actual = read(session);
+            if (actual != expected) throw new InvalidDataException($"{source} returned {actual}, expected {expected}.");
+        }
+    }
+}

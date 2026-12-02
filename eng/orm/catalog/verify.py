@@ -86,6 +86,12 @@ def verify_source_boundaries(family):
 DISTINCT_ON_FIELDS = "M:Korda.Orm.QueryOperations.DistinctOn``1(Korda.Orm.Query{``0},Korda.Orm.IField[])"
 
 
+WINDOW_SPECIFICATION_MEMBERS = {
+    "M:Korda.Orm.RelationalOperations.OrderBy(Korda.Orm.WindowSpec,Korda.Orm.SortField[])",
+    "M:Korda.Orm.RelationalOperations.PartitionBy(Korda.Orm.WindowSpec,Korda.Orm.IField[])",
+}
+
+
 # The same six field comparators consume a quantified SELECT or a quantified array.
 # The array recipe chooses the availability cell from the original array producer.
 QUANTIFIED_FIELD_ALIASES = {
@@ -99,6 +105,18 @@ QUANTIFIED_FIELD_ALIASES = {
 }
 
 
+JSON_RETURNING_METHOD = "M:Korda.Orm.Sql.Returning``2(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1})"
+# The public CLR receiver also accepts JSON_VALUE and JSON_QUERY. Each pinned
+# constructor step can only produce the corresponding constructor or aggregate.
+CONSTRUCTED_RETURNING = {
+    "org.jooq.JSONArrayReturningStep": ("jsonarray", "constructed-document"),
+    "org.jooq.JSONArrayQueryReturningStep": ("jsonarrayquery", "constructed-document"),
+    "org.jooq.JSONObjectReturningStep": ("jsonobject", "constructed-document"),
+    "org.jooq.JSONArrayAggReturningStep": ("jsonarrayagg", "aggregate-document"),
+    "org.jooq.JSONObjectAggReturningStep": ("jsonobjectagg", "aggregate-document"),
+}
+
+
 def admission_gaps(signature, registered, profile_states):
     operation = signature["OperationId"]
     if not signature["CSharpMethods"]:
@@ -109,6 +127,18 @@ def admission_gaps(signature, registered, profile_states):
             yield f"no binding for {method['MethodName']} on {method['DeclaringType']}"
             continue
         cells = {arm["AvailabilityId"] for arm in binding.get("ReceiverOperations", []) if arm["OperationId"] == operation}
+        returning = CONSTRUCTED_RETURNING.get(signature["DeclaringType"])
+        if operation == "document.returning" and binding["DocumentationId"] == JSON_RETURNING_METHOD and returning:
+            receiver, availability = returning
+            model = f"model.e13.{receiver}.replace-returning"
+            arms = binding.get("ReceiverOperations", [])
+            if ({"ReceiverKind": receiver, "OperationId": model, "AvailabilityId": model} not in arms or
+                    {"ReceiverKind": "field", "OperationId": operation, "AvailabilityId": "default"} not in arms):
+                yield f"missing {receiver} SQL/JSON RETURNING route on {binding['DocumentationId']}"
+            for profile, states in profile_states.items():
+                if states.get((model, model)) in {None, "Unimplemented"}:
+                    yield f"no completed {profile} cell for {model} on {binding['DocumentationId']}"
+            cells = {availability}
         if binding["OperationId"] == operation:
             cells.add(binding["AvailabilityId"])
         if operation in {"join.cross-apply", "join.outer-apply"} and binding["OperationId"] == operation:
@@ -129,9 +159,13 @@ def admission_gaps(signature, registered, profile_states):
             if binding["AvailabilityId"] != default:
                 yield f"incorrect join model availability on {binding['DocumentationId']}"
             cells.add(supplied)
+        if operation == "window.frame" and binding["AvailabilityId"] in {"frame-operand", "direct-offset"}:
+            # Bounds and staged endpoints are shared by all three frame units.
+            cells.update(("rows", "range", "groups"))
         if operation in binding.get("SourceAliases", []):
             route = QUANTIFIED_FIELD_ALIASES.get(binding["DocumentationId"])
-            if binding["DocumentationId"] == DISTINCT_ON_FIELDS and operation == "join.distinct-on-keys":
+            if (binding["DocumentationId"] == DISTINCT_ON_FIELDS and operation == "join.distinct-on-keys" or
+                    binding["DocumentationId"] in WINDOW_SPECIFICATION_MEMBERS and operation == "window.specification-model"):
                 cells.add("default")
             else:
                 cells.update(route[1] if route and operation == "comparison.quantified" else (operation,))
@@ -271,6 +305,12 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
     common_cells = set.intersection(*profile_cells.values())
     single_cells = {operation: variant for operation, variant in common_cells if len(declared_variants[operation]) == 1}
     metadata_names = {
+        "M:Korda.Orm.Sql.InsertInto(Korda.Orm.Table,Korda.Orm.IField[])":
+            ("insert.target", "insert.target-columns", "mutation.no-result"),
+        "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyIgnore(System.Boolean)":
+            ("insert.model-insert-with-on-duplicate-key-ignore", "insert.option-flags", "insert.closed-model"),
+        "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyUpdate(System.Boolean)":
+            ("insert.model-insert-with-on-duplicate-key-update", "insert.option-flags", "insert.closed-model"),
         "M:Korda.Orm.SchemaMetadata.GetSchema(Korda.Orm.SqlNamedDeclaration)":
             ("metadata.qualified.getschema", "metadata.qualified.model-schema", "metadata.named-declaration"),
         "M:Korda.Orm.Asterisk.get_Qualifier":
@@ -303,6 +343,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
         "M:Korda.Orm.DdlOperations.References``1(Korda.Orm.SqlForeignKey{``0}," + kind + "," + kind + "[])": kind
         for kind in ("Korda.Orm.SqlName", "System.String")
     }
+    foreign_key_methods["M:Korda.Orm.DdlOperations.References``1(Korda.Orm.SqlForeignKey{``0},Korda.Orm.Table)"] = "Korda.Orm.Table"
     reference_steps = [f"d07.constraint-foreign-key-references-step{degree}.references" for degree in range(1, 23)]
     row_model_routes = {
         "M:Korda.Orm.AggregateModel.GetAggregateFields``1(Korda.Orm.Field{``0})":
@@ -337,9 +378,12 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
             continue
         reference_kind = foreign_key_methods.get(row["DocumentationId"])
         if reference_kind:
+            parameters = ["Korda.Orm.SqlForeignKey`1<!!0>", reference_kind]
+            if reference_kind != "Korda.Orm.Table":
+                parameters.append(reference_kind + "[]")
             if (row["DeclaringType"] != "Korda.Orm.DdlOperations" or row["MethodName"] != "References" or
-                    row["GenericArity"] != 1 or row["RefKinds"] != ["none"] * 3 or
-                    row["ParameterTypes"] != ["Korda.Orm.SqlForeignKey`1<!!0>", reference_kind, reference_kind + "[]"] or
+                    row["GenericArity"] != 1 or row["RefKinds"] != ["none"] * len(parameters) or
+                    row["ParameterTypes"] != parameters or
                     row["ReturnType"] != "Korda.Orm.SqlConstraint" or row["ResultRuleId"] != "ddl.foreign-key" or
                     row["OperationId"] != reference_steps[0] or row["AvailabilityId"] != reference_steps[0] or
                     row.get("SourceAliases") != reference_steps[1:] or operations.get(key) != set(reference_steps) or
@@ -380,12 +424,14 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     operations.get(key) != set(ids.values()) or any((op, op) not in cells for cells in profile_cells.values() for op in ids.values())):
                 raise ValueError("ORMPC026 invalid CHECK or key metadata receiver routes")
             continue
-        if row["DocumentationId"] == DISTINCT_ON_FIELDS:
-            primary, alias = "query.distinct-on", "join.distinct-on-keys"
-            if (row["OperationId"] != primary or row["AvailabilityId"] != "default" or row["ResultRuleId"] != "query.closed-filter" or
+        if row["DocumentationId"] == DISTINCT_ON_FIELDS or row["DocumentationId"] in WINDOW_SPECIFICATION_MEMBERS:
+            primary, alias, rule = (("query.distinct-on", "join.distinct-on-keys", "query.closed-filter")
+                                    if row["DocumentationId"] == DISTINCT_ON_FIELDS else
+                                    ("window.definition", "window.specification-model", "window.closed"))
+            if (row["OperationId"] != primary or row["AvailabilityId"] != "default" or row["ResultRuleId"] != rule or
                     row.get("SourceAliases") != [alias] or operations.get(key) != {primary, alias} or
                     any((name, "default") not in cells for cells in profile_cells.values() for name in (primary, alias))):
-                raise ValueError("ORMPC026 invalid DISTINCT ON field-array source alias")
+                raise ValueError("ORMPC026 invalid source alias on " + row["DocumentationId"])
             continue
         if row["DocumentationId"] in QUANTIFIED_FIELD_ALIASES:
             primary, alias_cells = QUANTIFIED_FIELD_ALIASES[row["DocumentationId"]]
@@ -498,14 +544,29 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
                 raise ValueError(f"ORMPC026 invalid shared serialized-data or aggregate-order routes for {row['DocumentationId']}")
             continue
-        if row["DeclaringType"] == "Korda.Orm.XmlModelOperations" and row["MethodName"] in {"GetXmlDocumentField", "WithXmlDocumentField"}:
+        xml_predicate = row["DeclaringType"] == "Korda.Orm.XmlModelOperations" and row["MethodName"] in {"GetXmlDocumentField", "WithXmlDocumentField"}
+        json_predicate = row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {"GetIsJsonField", "WithIsJsonField"}
+        if xml_predicate or json_predicate:
             suffix = "replace-field" if row["MethodName"].startswith("With") else "read-field"
-            arms = [{"ReceiverKind": kind, "OperationId": f"model.e14.{kind}.{suffix}", "AvailabilityId": f"model.e14.{kind}.{suffix}"}
-                    for kind in ("isdocument", "isnotdocument")]
+            family = "e14" if xml_predicate else "e13"
+            kinds = ("isdocument", "isnotdocument") if xml_predicate else ("isjson", "isnotjson")
+            arms = [{"ReceiverKind": kind, "OperationId": f"model.{family}.{kind}.{suffix}", "AvailabilityId": f"model.{family}.{kind}.{suffix}"}
+                    for kind in kinds]
             if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
-                    row["ReceiverRole"] != "Field" or operations.get(key) != {arm["OperationId"] for arm in arms} or
+                    row["ReceiverRole"] != ("Field" if xml_predicate else "None") or operations.get(key) != {arm["OperationId"] for arm in arms} or
                     any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
-                raise ValueError(f"ORMPC026 invalid XML document test routes for {row['DocumentationId']}")
+                raise ValueError(f"ORMPC026 invalid document predicate model routes for {row['DocumentationId']}")
+            continue
+        if row["DocumentationId"] == JSON_RETURNING_METHOD:
+            arms = [{"ReceiverKind": "field", "OperationId": "document.returning", "AvailabilityId": "default"}]
+            for kind in ("jsonarray", "jsonarrayagg", "jsonarrayquery", "jsonobject", "jsonobjectagg", "jsonquery", "jsonvalue"):
+                op = f"model.e13.{kind}.replace-returning"
+                arms.append({"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op})
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverRole"] != "Field" or row["ResultRuleId"] != "field.target-descriptor" or
+                    operations.get(key) != {arm["OperationId"] for arm in arms} or
+                    any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in arms)):
+                raise ValueError("ORMPC026 invalid SQL/JSON RETURNING operation and model receivers")
             continue
         if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and row["MethodName"] in {
                 "GetJsonOnEmpty", "WithJsonOnEmpty", "GetJsonOnError", "WithJsonOnError", "GetJsonReturning", "WithoutJsonReturning"}:
@@ -535,14 +596,14 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                 raise ValueError(f"ORMPC026 invalid shared JSON constructor routes for {row['DocumentationId']}")
             continue
         if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and (access := re.fullmatch(
-                r"(Get|With)Json(GetAttribute|GetElement|Keys|Insert|Remove|Replace|Set)(AsText)?(Field|Attribute|Index|Path|Value)", row["MethodName"])):
+                r"(Get|With)Json(GetAttribute|GetElement|Keys|Insert|Remove|Replace|Set|ArrayLength|KeyExists)(AsText)?(Field|Attribute|Index|Path|Value|Json|Key)", row["MethodName"])):
             verb, function, text, member = access.groups()
             stem = (function + (text or "")).lower()
             action = ("read-" if verb == "Get" else "replace-") + member.lower()
             routes = [(kind, f"model.e13.{kind}{stem}.{action}") for kind in ("json", "jsonb")]
             arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
             if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
-                    row["ReceiverRole"] != "Field" or operations.get(key) != {op for _, op in routes} or
+                    row["ReceiverRole"] != ("None" if function == "KeyExists" else "Field") or operations.get(key) != {op for _, op in routes} or
                     any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
                 raise ValueError(f"ORMPC026 invalid shared JSON operand routes for {row['DocumentationId']}")
             continue

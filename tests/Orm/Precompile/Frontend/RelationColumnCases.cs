@@ -41,6 +41,10 @@ internal static partial class RelationColumnCases
         }
         int supported = sources.Count;
         sources.Add($"var t=TableAliases.As({derived}, \"renamed\", c => next()); return Sql.Select(t.Column(\"n\",SqlTypes.Int32)).From(t).First(s);");
+        const string tables = "Sql.RowsFrom(Sql.GenerateSeries(Sql.One(),Sql.Two())).GetTables()";
+        sources.Add($"return Sql.Select(Sql.One()).From({tables}[n()]).First(s);");
+        int invalid = sources.Count;
+        sources.Add($"return Sql.Select(Sql.One()).From({tables}[1]).First(s);");
         sources.Add($"var t={fragment}; return Sql.Select(t.Column(\"absent\",SqlTypes.Int32)).From(t).First(s);");
         sources.Add("return Sql.Select(Sql.One()).From(left.GetHintedTable()).First(s);");
         var methods = sources.Select((source, i) => $"int M{i}(OrmSession s, System.Func<string> next, System.Func<int> n) {{ var left=Table.Define(Sql.Name(\"input_rows\")); var right=Table.Define(Sql.Name(\"renamed\")); {source} }}");
@@ -59,7 +63,7 @@ internal static partial class RelationColumnCases
             var site = sites[i];
             if (i >= supported)
             {
-                var expected = i == supported ? "ORMPC004" : "ORMPC008";
+                var expected = i < invalid ? "ORMPC004" : "ORMPC008";
                 if (site.Plan is not null || site.Diagnostic?.Code != expected)
                     throw new InvalidDataException($"{sources[i]}: expected {expected}, got {site.Diagnostic}");
                 continue;

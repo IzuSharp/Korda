@@ -56,7 +56,7 @@ internal sealed partial class StructuralSqlOperand
     }
 
     private static Query<T> TypedQuery<T>(Query<object> source) =>
-        new(new(source.Projection.Shape, source.Projection.Fields), source.Node, source.Captured);
+        new(source.Projection.WithCarrier<T>(), source.Node, source.Captured);
 
     private static IField ScalarField(Query<object> query, IField field, IOperation at)
     {

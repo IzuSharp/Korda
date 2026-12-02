@@ -132,6 +132,13 @@ internal static class CompilerHost
                     sourceOperations = new[] { prefix.Definition, prefix.Reference }.SelectMany(s => schema.Compilation.GetSemanticModel(s.SyntaxTree).GetOperation(s)!.DescendantsAndSelf()).Concat(sourceOperations);
                 if (plan?.FiniteQuery is { } finite) sourceOperations = finite.Region.Definitions.SelectMany(d => d.DescendantsAndSelf()).Concat(sourceOperations);
                 else if (site.QueryLocal is { } local) sourceOperations = local.DiscardedDefinitions.Append(local.Initializer).SelectMany(d => d.DescendantsAndSelf()).Concat(sourceOperations);
+                IEnumerable<ILocalReferenceOperation> tableReads = plan?.StructuralQuery?.TableReads ?? [];
+                if (plan?.StructuralInputQuery?.RetainedValuesTable is { } capturedTable)
+                    tableReads = tableReads.Append(capturedTable);
+                var retainedRelations = tableReads.DistinctBy(read => read.Local, SymbolEqualityComparer.Default)
+                    .Select(read => NameInspectionLiteral.UnchangedLocalInitializer(read)).OfType<IInvocationOperation>()
+                    .Where(call => matcher.Match(call.TargetMethod).Binding?.OperationId is "relation.values" or "join.divide-by" or "relation.with-ordinality");
+                sourceOperations = retainedRelations.SelectMany(call => call.DescendantsAndSelf()).Concat(sourceOperations);
                 var receiverOperations = candidate.Plan?.StructuralQuery?.ReceiverOperations ?? candidate.Plan?.StructuralInputQuery?.ReceiverOperations ??
                     candidate.Plan?.ClosedMutationCommand?.ReceiverOperations ?? candidate.Plan?.Ddl?.ReceiverOperations;
                 var bindingIds = new List<string>();
@@ -140,7 +147,12 @@ internal static class CompilerHost
                 {
                     if (operation is IInvocationOperation or IPropertyReferenceOperation &&
                         receiverOperations?.TryGetValue(operation.Syntax.Span, out var selected) == true)
+                    {
                         bindingIds.Add(selected);
+                        if (operation is IInvocationOperation selectedCall && matcher.Match(selectedCall.TargetMethod).Binding is
+                            { DocumentationId: JsonOutcomeBinding.ReturningId, OperationId: { } primary })
+                            bindingIds.Add(primary);
+                    }
                     else if (operation is IInvocationOperation call && candidate.Plan?.SchemaReturning is { } returning && call.Syntax == returning.Call.Syntax)
                     {
                         if (returning.Selected?.OperationId is { } id) bindingIds.Add(id);

@@ -36,12 +36,21 @@ internal static class DocumentScalar
         _ => null
     };
 
+    internal static bool HasOperandRoutes(MethodBinding binding) => binding.ReceiverOperations.Length == 2 &&
+        binding.ReceiverOperations[0].OperationId is
+            "model.e13.isjson.read-field" or "model.e13.isjson.replace-field" or
+            "model.e13.jsonarraylength.read-field" or "model.e13.jsonarraylength.replace-field" or
+            "model.e13.jsonkeyexists.read-json" or "model.e13.jsonkeyexists.replace-json" or
+            "model.e13.jsonkeyexists.read-key" or "model.e13.jsonkeyexists.replace-key";
+
     internal static bool ModelRead(string? operation) => operation is
+        "model.e13.jsonbarraylength.read-field" or "model.e13.jsonbkeyexists.read-json" or "model.e13.jsonbkeyexists.read-key" or
         "model.e13.jsonarraylength.read-field" or "model.e13.jsonkeyexists.read-json" or "model.e13.jsonkeyexists.read-key" or
         "model.e13.jsonvalue.read-json" or "model.e13.jsonvalue.read-path" or
         "model.e13.jsonvalue.read-onemptydefault" or "model.e13.jsonvalue.read-onerrordefault";
 
     internal static bool ModelReplace(string? operation) => operation is
+        "model.e13.jsonbarraylength.replace-field" or "model.e13.jsonbkeyexists.replace-json" or "model.e13.jsonbkeyexists.replace-key" or
         "model.e13.jsonarraylength.replace-field" or "model.e13.jsonkeyexists.replace-json" or "model.e13.jsonkeyexists.replace-key" or
         "model.e13.jsonvalue.replace-json" or "model.e13.jsonvalue.replace-path" || OptionalDefault(operation);
 
@@ -55,7 +64,7 @@ internal static class DocumentScalar
             TypeArguments: [var carrier] } ? Find(carrier) : null;
 }
 
-internal sealed record DocumentOption(ScalarValueType Source, string? TargetMember)
+internal sealed record DocumentOption(ScalarValueType Source, string? TargetMember, string? ReceiverOperation = null)
 {
     internal static bool DefaultStep(IMethodSymbol method) => method is
         { IsStatic: false, Parameters.Length: 0, ContainingType: { Name: nameof(JsonValueDefaultStep<int>), Arity: 1 } } &&

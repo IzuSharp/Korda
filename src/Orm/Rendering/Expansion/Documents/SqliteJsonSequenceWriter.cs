@@ -4,7 +4,7 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonSequenceWriter
 {
-    internal readonly record struct Step(char Kind, string Path, IReadOnlyList<SqliteJsonSubscripts.Range>? Ranges = null);
+    internal readonly record struct Step(char Kind, string Path, IReadOnlyList<SqlJsonSubscripts.Range>? Ranges = null);
 
     private static readonly (string Name, char Op)[] ItemMethods = [
         ("type()", 't'), ("size()", 's'), ("abs()", 'a'), ("floor()", 'f'), ("ceiling()", 'c'),
@@ -22,11 +22,11 @@ internal static class SqliteJsonSequenceWriter
     // non-array as a singleton. An explicit wildcard consumes one array level.
     internal static List<Step>? Parse(string path, out bool strict)
     {
-        var trimmed = SqliteJsonSubscripts.TrimStart(path.AsSpan()).TrimEnd(" \t\r\n".AsSpan());
+        var trimmed = SqlJsonSubscripts.TrimStart(path.AsSpan()).TrimEnd(" \t\r\n".AsSpan());
         strict = trimmed.StartsWith("strict", StringComparison.OrdinalIgnoreCase);
-        if (strict) trimmed = SqliteJsonSubscripts.TrimStart(trimmed[6..]);
+        if (strict) trimmed = SqlJsonSubscripts.TrimStart(trimmed[6..]);
         else if (trimmed.StartsWith("lax", StringComparison.OrdinalIgnoreCase))
-            trimmed = SqliteJsonSubscripts.TrimStart(trimmed[3..]);
+            trimmed = SqlJsonSubscripts.TrimStart(trimmed[3..]);
         path = trimmed.ToString();
         if (path.Length == 0 || path[0] != '$') return null;
         var steps = new List<Step>();
@@ -84,7 +84,7 @@ internal static class SqliteJsonSequenceWriter
                 }
                 if (SingleTargetJsonPath.Normalize("$" + path[start..i], DatabaseFamily.Sqlite) is { } direct)
                     steps.Add(new('[', direct));
-                else if (SqliteJsonSubscripts.Parse(contents) is { } ranges)
+                else if (SqlJsonSubscripts.Parse(contents) is { } ranges)
                     steps.Add(new('r', "", ranges));
                 else return null;
                 continue;
@@ -125,10 +125,10 @@ internal static class SqliteJsonSequenceWriter
             }
         }
         bool members = steps.Any(step => step.Kind == 'o');
-        bool filters = steps.Any(SqliteJsonFilter.IsFilter);
+        string filterRows = SqliteJsonFilter.Rows(steps, strict, !strict && methods.NeedsErrors);
         if (strict)
         {
-            SqliteStrictJsonSequence.Write(steps.Count, wrapMultiple, members, filters, methods, writer);
+            SqliteStrictJsonSequence.Write(steps.Count, wrapMultiple, members, filterRows, methods, writer);
             return;
         }
         const string candidate = "CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END";
@@ -157,10 +157,10 @@ internal static class SqliteJsonSequenceWriter
                 w.ord || printf('%010d%010d',s.part,a.key){{(members ? " || printf('%010d',m.key)" : "")}}{{(checkedItems ? "," + SqliteJsonItemMethods.Predicate : "")}}
               FROM walk w JOIN steps s ON s.i=w.i
               JOIN json_each(CASE WHEN s.op IN ('.','*','r'{{(members ? ",'o'" : "")}}{{itemOps}}) AND json_type(w.item)='array' THEN w.item ELSE '[0]' END) a{{memberJoin}}
-              WHERE w.item IS NOT NULL {{(filters ? "AND s.op NOT IN (" + SqliteJsonFilter.Operators + ")" : "")}} AND (s.op <> 'r' OR a.key BETWEEN
+              WHERE w.item IS NOT NULL {{(filterRows.Length != 0 ? "AND s.op NOT IN (" + SqliteJsonFilter.Operators + ")" : "")}} AND (s.op <> 'r' OR a.key BETWEEN
                 s.first + s.start_last * (CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item)-1 ELSE 0 END) AND
                 s.final + s.end_last * (CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item)-1 ELSE 0 END))
-              {{(filters ? SqliteJsonFilter.Rows(false, checkedItems) : "")}}
+              {{filterRows}}
             )
             """);
         if (checkedItems)

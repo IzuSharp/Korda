@@ -16,6 +16,9 @@ internal static class JsonAccessBinding
         string member = method[(replace ? "WithJson".Length : "GetJson".Length)..];
         return member switch
         {
+            "ArrayLengthField" => ("arraylength", "field", replace),
+            "KeyExistsJson" => ("keyexists", "json", replace),
+            "KeyExistsKey" => ("keyexists", "key", replace),
             "GetAttributeField" => ("getattribute", "field", replace),
             "GetAttributeAttribute" => ("getattribute", "attribute", replace),
             "GetAttributeAsTextField" => ("getattributeastext", "field", replace),
@@ -47,13 +50,28 @@ internal static class JsonAccessBinding
         string[] parameters = replace ? [Field, "Korda.Orm.Field`1<!!1>"] : [Field];
         string doc = "M:Korda.Orm.JsonModelOperations." + method.MethodName + (replace ?
             "``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})" : "``1(Korda.Orm.Field{``0})");
-        if (method.DocumentationId != doc || method.GenericArity != parameters.Length ||
+        bool condition = function == "keyexists";
+        int arity = parameters.Length;
+        if (condition)
+        {
+            parameters = replace ? ["Korda.Orm.Condition", Field] : ["Korda.Orm.Condition"];
+            arity = replace ? 1 : 0;
+            doc = "M:Korda.Orm.JsonModelOperations." + method.MethodName + (replace
+                ? "``1(Korda.Orm.Condition,Korda.Orm.Field{``0})" : "(Korda.Orm.Condition)");
+        }
+        string rule = function switch
+        {
+            "keyexists" => replace ? "condition.three-valued" : "field.erased-operand",
+            "arraylength" => replace ? "field.receiver-descriptor" : "field.erased-operand",
+            _ when function.StartsWith("get", StringComparison.Ordinal) => "document.closed-access",
+            _ => "document.closed-change"
+        };
+        if (method.DocumentationId != doc || method.GenericArity != arity ||
             method.Assembly != "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null" ||
             !method.ParameterTypes.SequenceEqual(parameters) || method.RefKinds.Any(k => k != "none") ||
-            method.ReturnType != (replace ? Field : "Korda.Orm.SqlFieldOperand") ||
+            method.ReturnType != (replace ? (condition ? "Korda.Orm.Condition" : Field) : "Korda.Orm.SqlFieldOperand") ||
             row.GetProperty("OperationId").ValueKind != JsonValueKind.Null || row.GetProperty("AvailabilityId").ValueKind != JsonValueKind.Null ||
-            row.GetProperty("ReceiverRole").GetString() != "Field" || row.GetProperty("ResultRuleId").GetString() !=
-            (function.StartsWith("get", StringComparison.Ordinal) ? "document.closed-access" : "document.closed-change"))
+            row.GetProperty("ReceiverRole").GetString() != (condition ? "None" : "Field") || row.GetProperty("ResultRuleId").GetString() != rule)
             throw CatalogValidator.Invalid("JSON model access requires the exact JSON/JSONB field overload and receiver routes.");
         return ReadRoutes(row, ["json", "jsonb"], kind => "model.e13." + kind + function + (replace ? ".replace-" : ".read-") + operand);
     }

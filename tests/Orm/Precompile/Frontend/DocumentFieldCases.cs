@@ -110,6 +110,9 @@ internal static class DocumentFieldCases
         Add(path + ".WithJsonValueJson(Sql.Value(j))", value.WithJsonValueJson(j));
         Add(path + ".WithJsonValuePath(Sql.Value(key, SqlTypes.Text))", value.WithJsonValuePath(text));
 
+        const string binaryLength = "Sql.JsonbArrayLength(Sql.Value(b)).WithJsonArrayLengthField(Sql.Value(b)).GetJsonArrayLengthField().AsField(Sql.GetDataType<JsonbText>())";
+        Add(binaryLength, Sql.JsonbArrayLength(b).WithJsonArrayLengthField(b).GetJsonArrayLengthField().AsField(Sql.GetDataType<JsonbText>()));
+
         var methods = cases.Select((c, i) =>
         {
             string terminal = $"Sql.Select({c.Source}).Single(s)";
@@ -144,13 +147,18 @@ internal static class DocumentFieldCases
         var selected = profiles.Select(p => p with { Opportunistic = true }).ToImmutableArray();
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(textSource.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, selected, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC003", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"]))
-            throw new InvalidOperationException("SQL/JSON options lost their unknown-descriptor or wrong-node diagnostics.");
+        var rejectedCodes = sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).ToArray();
+        if (!rejectedCodes.SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC003", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"]))
+            throw new InvalidOperationException("Unexpected SQL/JSON option diagnostics: " + string.Join(", ", rejectedCodes));
         if (sites.Length != cases.Count + 10) throw new InvalidOperationException("The compiler lost a document overload.");
         var edits = new List<SiteReplacement>();
         foreach (var (site, example) in sites.Zip(cases))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(example.Source + ": " + site.Diagnostic?.Message);
+            if (example.Source == binaryLength &&
+                plan.ScalarExpression?.SelectedMetadataOperations().ToHashSet().SetEquals(
+                    ["model.e13.jsonbarraylength.read-field", "model.e13.jsonbarraylength.replace-field"]) != true)
+                throw new InvalidOperationException("The JSONB length model selected an incorrect contextual source operation.");
             var frozen = plan.Variants.Single().Templates;
             foreach (var profile in selected)
             {

@@ -23,7 +23,7 @@ internal static class SqliteJsonPathWriter
             || pathNode.Type != SqlTypes.Text.Descriptor)
             throw Reject("path", "A literal SQL/JSON path is required.");
         if (SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps)
-            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence and item-type filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
+            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null and Boolean filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
         if (temporal is not null && !temporal.Proves(document, steps))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time or local timestamp.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);

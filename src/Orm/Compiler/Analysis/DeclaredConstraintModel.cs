@@ -58,13 +58,6 @@ internal static partial class NameInspectionLiteral
         else
         {
             var c = Known<SqlConstraint>(args[0]);
-            if (!binding.ReceiverOperations.IsEmpty)
-            {
-                var kind = ConstraintModelReceiver.Kind(c);
-                var route = binding.ReceiverOperations.SingleOrDefault(r => r.ReceiverKind == kind)
-                    ?? throw new UnprovenOperand();
-                binding = binding with { OperationId = route.OperationId, AvailabilityId = route.AvailabilityId };
-            }
             result = method.Name switch
             {
                 nameof(DdlOperations.Enforced) => c.Enforced(Flag(args[1])),
@@ -88,6 +81,13 @@ internal static partial class NameInspectionLiteral
                 nameof(DdlModel.WithDeleteRule) => c.WithDeleteRule(Rule(args[1])),
                 _ => throw new UnprovenOperand()
             };
+            if (!binding.ReceiverOperations.IsEmpty)
+            {
+                var kind = ConstraintModelReceiver.Kind(c);
+                var route = binding.ReceiverOperations.SingleOrDefault(r => r.ReceiverKind == kind)
+                    ?? throw new UnprovenOperand();
+                binding = binding with { OperationId = route.OperationId, AvailabilityId = route.AvailabilityId };
+            }
         }
         bindings.Add(binding);
         return result ?? MissingMetadataMember.Value;

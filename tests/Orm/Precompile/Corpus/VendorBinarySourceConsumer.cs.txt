@@ -1,0 +1,119 @@
+using System.Data.Common;
+using System.Security.Cryptography;
+using System.Text;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class VendorBinarySourceConsumer(DbConnection db, OrmSession session, DatabaseFamily family)
+{
+    private static readonly byte[] Message = [0x00, 0xff, 0x41];
+    private static readonly byte[] Key = [0x01, 0x02, 0x03];
+    private const string Text = "Korda-é";
+
+    internal static void VerifyServer(DbConnection db, DatabaseFamily family)
+    {
+        if (family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)) return;
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = "SELECT @@have_compress, @@session.block_encryption_mode" +
+            (family == DatabaseFamily.MariaDb ? ", @@session.old_passwords, @@session.group_concat_max_len" : "");
+        using var settings = cmd.ExecuteReader();
+        if (!settings.Read() || settings.GetString(0) != "YES" || settings.GetString(1) != "aes-128-ecb" ||
+            family == DatabaseFamily.MariaDb && (Convert.ToInt32(settings.GetValue(2)) != 0 || Convert.ToUInt64(settings.GetValue(3)) != 1048576))
+            throw new InvalidDataException("The server configuration differs from the package fixture's declared profile.");
+    }
+
+    internal void Check(string source, string operation, bool text, bool nullable, int arity,
+        Func<OrmSession,byte[],byte[],string,object?> compiled, Func<OrmSession,byte[],byte[],string,object?> ordinary)
+    {
+        bool available = operation switch
+        {
+            "BinaryMd5" => family != DatabaseFamily.Sqlite,
+            "VendorDecode" or "VendorEncode" or "VendorDesEncrypt" or "VendorDesDecrypt" or "VendorPassword" => family == DatabaseFamily.MariaDb,
+            _ => family is DatabaseFamily.MariaDb or DatabaseFamily.MySql
+        };
+        foreach (var read in new[] { ordinary, compiled })
+        {
+            if (!available)
+            {
+                string reason = operation == "BinaryMd5" ? "sqlite.digest.md5-unavailable" : operation;
+                try { read(session, Message, Key, Text); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == reason) { continue; }
+                throw new InvalidDataException($"{source} unexpectedly executed {operation} on {family}.");
+            }
+
+            if (operation == "VendorCompress")
+            {
+                if (nullable && read(session, null!, Key, Text) is not null)
+                    throw new InvalidDataException(source + " converted SQL NULL to binary data.");
+                if (read(session, [], Key, Text) is not byte[] { Length: 0 })
+                    throw new InvalidDataException(source + " lost the empty binary value.");
+            }
+
+            string desArgs = arity == 1 ? "@v" : "@v, X'010203'";
+            byte[] input = operation switch
+            {
+                "VendorAesDecrypt" => Apply("AES_ENCRYPT(@v, X'010203')", Message),
+                "VendorDesDecrypt" => Apply($"DES_ENCRYPT({desArgs})", Message),
+                "VendorDecode" => Apply("ENCODE(@v, X'010203')", Message),
+                "VendorUncompress" or "VendorUncompressedLength" => Apply("COMPRESS(@v)", Message),
+                _ => Message
+            };
+            object? result = read(session, input, Key, Text);
+            byte[] digestInput = text ? Encoding.UTF8.GetBytes(Text) : Message;
+            switch (operation)
+            {
+                case "VendorUncompressedLength":
+                    if (result is int length && length == Message.Length) continue;
+                    break;
+                case "VendorSha1":
+                case "VendorSha2":
+                case "VendorPassword":
+                    string expected = operation switch
+                    {
+                        "VendorPassword" => "*" + Convert.ToHexString(SHA1.HashData(SHA1.HashData(digestInput))),
+                        "VendorSha1" => Convert.ToHexStringLower(SHA1.HashData(digestInput)),
+                        _ => Convert.ToHexStringLower(SHA256.HashData(digestInput))
+                    };
+                    if (text ? result is string s && s == expected : result is byte[] bytes && bytes.SequenceEqual(Encoding.ASCII.GetBytes(expected))) continue;
+                    break;
+                default:
+                    if (result is not byte[] binary) break;
+                    byte[] decoded = operation switch
+                    {
+                        "VendorAesEncrypt" => Apply("AES_DECRYPT(@v, X'010203')", binary),
+                        "VendorDesEncrypt" => Apply($"DES_DECRYPT({desArgs})", binary),
+                        "VendorEncode" => Apply("DECODE(@v, X'010203')", binary),
+                        "VendorCompress" => Apply("UNCOMPRESS(@v)", binary),
+                        _ => binary
+                    };
+                    if (decoded.SequenceEqual(operation == "BinaryMd5" ? MD5.HashData(Message) : Message)) continue;
+                    break;
+            }
+            throw new InvalidDataException($"{source} returned an incorrect {operation} result on {family}.");
+        }
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Check the original statement's capture time.")]
+    internal void VerifyCapturedBuffers()
+    {
+        if (family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)) return;
+        var data = Message.ToArray();
+        var key = Key.ToArray();
+        var query = Sql.Select(Sql.VendorAesEncrypt(data, key));
+        Array.Fill<byte>(data, 0);
+        Array.Fill<byte>(key, 0);
+        if (query.Single(session) is not byte[] encoded || !Apply("AES_DECRYPT(@v, X'010203')", encoded).SequenceEqual(Message))
+            throw new InvalidDataException("AES lost the original bytes or reversed its captured operands.");
+    }
+
+    private byte[] Apply(string expression, byte[] value)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = "SELECT " + expression;
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = "@v";
+        parameter.Value = value;
+        command.Parameters.Add(parameter);
+        return (byte[])(command.ExecuteScalar() ?? throw new InvalidDataException(expression));
+    }
+}

@@ -43,23 +43,14 @@ internal static partial class StructuralWindowOperations
                 _ => throw Unknown(at)
             };
         if (args is [WindowSpec spec, ..]) return Specification(name, spec, args, at);
-        return args.FirstOrDefault() switch
-        {
-            Field<short> field => OnField(name, field, args, at),
-            Field<short?> field => OnField(name, field, args, at),
-            Field<float> field => OnField(name, field, args, at),
-            Field<float?> field => OnField(name, field, args, at),
-            Field<decimal> field => OnField(name, field, args, at),
-            Field<int> field => OnField(name, field, args, at),
-            Field<int?> field => OnField(name, field, args, at),
-            Field<long> field => OnField(name, field, args, at),
-            Field<long?> field => OnField(name, field, args, at),
-            Field<double> field => OnField(name, field, args, at),
-            Field<double?> field => OnField(name, field, args, at),
-            Field<decimal?> field => OnField(name, field, args, at),
-            Field<string> field => OnField(name, field, args, at),
-            _ => throw Unknown(at)
-        };
+        if (args.FirstOrDefault() is IField field)
+            return StructuralFieldDispatch.Visit(field, new WindowField(name, args, at), at);
+        throw Unknown(at);
+    }
+
+    private sealed record WindowField(string Name, object?[] Arguments, IOperation At) : IStructuralFieldOperation
+    {
+        public object? Run<T>(Field<T> field) => OnField(Name, field, Arguments, At);
     }
 
     private static object? Specification(string name, WindowSpec spec, object?[] args, IOperation at) => (name, args) switch

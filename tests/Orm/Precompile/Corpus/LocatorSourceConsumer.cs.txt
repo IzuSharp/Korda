@@ -1,0 +1,56 @@
+using System.Data.Common;
+using System.Globalization;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class LocatorSourceConsumer(OrmSession session, DatabaseFamily family, SqlTupleId physicalTid)
+{
+    internal static SqlTupleId Prepare(DbConnection db, DatabaseFamily family)
+    {
+        using var command = db.CreateCommand();
+        void Run(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        foreach (string table in new[] { "locator_child", "locator_parent", "locator_kept", "locator_original" })
+            Run("DROP TABLE IF EXISTS " + table);
+        Run("CREATE TABLE locator_original (n INTEGER NOT NULL)");
+        Run("CREATE TABLE locator_parent (n INTEGER NOT NULL)");
+        Run("INSERT INTO locator_parent VALUES (7)");
+        if (family == DatabaseFamily.PostgreSql)
+        {
+            Run("CREATE TABLE locator_child () INHERITS (locator_parent)");
+            Run("INSERT INTO locator_child VALUES (11),(13)");
+            command.CommandText = "SELECT COUNT(*) FROM locator_parent";
+            if (Convert.ToInt64(command.ExecuteScalar()) != 3) throw new InvalidDataException("Expected three inherited rows.");
+            Run("CREATE TABLE locator_kept (n INTEGER NOT NULL, oid oid NOT NULL)");
+            Run("INSERT INTO locator_kept VALUES (123,4294967295::oid)");
+            command.CommandText = "SELECT ctid::text FROM locator_kept";
+            string text = (string)command.ExecuteScalar()!;
+            var pair = text.Trim('(', ')').Split(',');
+            return new SqlTupleId(uint.Parse(pair[0], CultureInfo.InvariantCulture), ushort.Parse(pair[1], CultureInfo.InvariantCulture));
+        }
+        Run("CREATE TABLE locator_kept (n INTEGER NOT NULL)");
+        Run(family == DatabaseFamily.Sqlite ? "INSERT INTO locator_kept(rowid,n) VALUES (8765432109,123)" : "INSERT INTO locator_kept VALUES (123)");
+        return default;
+    }
+
+    internal void Check(string source, string form, string required, string refusal, Func<OrmSession,object> compiled, Func<OrmSession,object> ordinary)
+    {
+        foreach (var read in new[] { ordinary, compiled })
+        {
+            if (required != "all" && required != family.ToString())
+            {
+                string expectedOperation = (form, family) switch
+                {
+                    ("tid", DatabaseFamily.MySql) => "mysql.type",
+                    ("tid", DatabaseFamily.MariaDb) => "mariadb.type",
+                    _ => refusal
+                };
+                try { read(session); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == expectedOperation) { continue; }
+                throw new InvalidDataException($"{source} accepted {form} on {family}.");
+            }
+            object expected = form switch { "tid" => physicalTid, "row" => 8765432109L, "oid" => 4294967295L, "parent" or "count" => 1L, _ => throw new ArgumentException(form) };
+            object actual = read(session);
+            if (!Equals(actual, expected)) throw new InvalidDataException($"{source} returned {actual}, expected {expected}.");
+        }
+    }
+}

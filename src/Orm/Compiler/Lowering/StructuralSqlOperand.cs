@@ -173,6 +173,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadNumericModel(input, out var numericModel)) return numericModel;
         if (TryReadModelCollection(input, out var collectionPart)) return collectionPart;
         if (TryReadOperatorPosition(input, out var position)) return position;
+        if (TryReadTableRoutine(input, out var tableRoutine)) return tableRoutine;
         if (TryReadRoutine(input, out var routineValue)) return routineValue;
         if (TryReadSample(input, out var sampled)) return sampled;
         if (TryReadLocator(input, out var physical)) return physical;
@@ -319,6 +320,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 sql.Arguments is [var supplied] && Read(supplied.Value, supplied.Parameter!.Type) is IField[] dynamicFields)
             {
                 recipes.Add(operation.ReplayRecipeId);
+                IncludesStructuralQuery = true;
                 return PreserveShape(Sql.SelectDynamic(dynamicFields));
             }
             if (sql.TargetMethod.Name is nameof(Sql.Select) or nameof(Sql.SelectDistinct) && sql.Arguments.Length is >= 1 and <= 22)

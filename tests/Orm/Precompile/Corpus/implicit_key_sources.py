@@ -60,7 +60,7 @@ def write(directory, only=None):
                     else "string"
                 )
                 operand += f",columns:new {clr}[]{{}}"
-            for variant in ("Bare", "Declared") if table else ("Bare",):
+            for variant in ("Bare", "Declared", "Self") if table else ("Bare", "Self"):
                 pre = 'var child=Table.Define(Sql.Name("ddl_d07_implicit_child")); '
                 if table:
                     keys = ",".join(f'"p{i}"' for i in reversed(nums))
@@ -70,7 +70,18 @@ def write(directory, only=None):
                         else ""
                     )
                     pre += f'var parent=Table.Define(Sql.Name("ddl_d07_implicit_parent"){arg}); '
-                statement = f'Sql.CreateTable("ddl_d07_implicit_child").Columns(new[]{{{columns}}}).Constraint({fk}.References({operand})).ToCommand().Execute(session);'
+                target = operand
+                definition = f'Sql.CreateTable("ddl_d07_implicit_child").Columns(new[]{{{columns}}})'
+                if variant == "Self":
+                    # The child columns have their own competing UNIQUE key. Only the separately
+                    # declared reversed primary key is the target of an implicit self-reference.
+                    pre = pre.replace("ddl_d07_implicit_parent", "ddl_d07_implicit_child")
+                    target = target.replace("ddl_d07_implicit_parent", "ddl_d07_implicit_child")
+                    parent_columns = ",".join(f'Sql.Column(Sql.Name("p{i}"),SqlTypes.Int32)' for i in nums)
+                    primary_columns = ",".join(f'"p{i}"' for i in reversed(nums))
+                    definition = (f'Sql.CreateTable("ddl_d07_implicit_child").Columns(new[]{{{columns},{parent_columns}}})'
+                                  f'.PrimaryKey(new string[]{{{primary_columns}}}).Unique(new string[]{{{named}}})')
+                statement = f'{definition}.Constraint({fk}.References({target})).ToCommand().Execute(session);'
                 method = "Verify" + owner + r["Id"].rsplit(".", 1)[-1] + f"m{n}" + variant
                 prefix = "ImplicitKeys"
                 group = f"{prefix}{len(rows) // 12:02}"

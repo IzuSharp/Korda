@@ -42,6 +42,12 @@ internal static class ConstraintModelCases
             (setup, "(int)fk.WithUpdateRule(ReferentialAction.Cascade).GetUpdateRule()!.Value", (int)ReferentialAction.Cascade),
             (setup, "(int)fk.WithDeleteRule(ReferentialAction.Restrict).GetDeleteRule()!.Value", (int)ReferentialAction.Restrict)
         };
+        try
+        {
+            _ = Sql.Check(Sql.False()).GetFields();
+            throw new InvalidOperationException("CHECK returned key fields.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002" && e.Operation == "DDL") { }
         ClosedMetadataCases.Verify(basis, profiles, "ConstraintFacets", counts,
             ($"static int CheckFields(OrmSession s) {{ {setup} return Sql.Select(Sql.Literal(Sql.Check(Sql.False()).GetFields().Length)).Single(s); }}", "ORMPC008"),
             ($"static int WrongOwner(OrmSession s) {{ {setup} return Sql.Select(Sql.Literal(fk.WithReferencesFields(new[]{{SqlKeyColumn.From(col)}}).GetReferencesFields().Length)).Single(s); }}", "ORMPC008"),

@@ -35,7 +35,7 @@ internal sealed partial class ScalarExpressionEmitter
         DocumentScalar.Function(node.Binding.OperationId).HasValue || DocumentOption.Matches(node.Binding.OperationId) ||
         DocumentScalar.ModelRead(node.Binding.OperationId) || DocumentScalar.ModelReplace(node.Binding.OperationId) || TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarModelSlot.Replacement(node.Binding) is not null || ScalarModelSlot.Operand(node.Binding) is not null ||
-        node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
+        node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.IsUnaryPlus(node.Binding) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
         ("nested.multiset" or "nested.collect" or "query.order" or "query.seek" or "order.key" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "metadata.a01.row.field" or "model.e07.withAggregateFields" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "metadata.a01.field.as" or "select.projection-shape" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown") ||
         QueryOrderProof.Set(node.Binding.OperationId) || QueryOrderProof.Page(node.Binding.OperationId) || node.Collector is not null || FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
@@ -293,7 +293,8 @@ internal sealed partial class ScalarExpressionEmitter
             if (node.Binding.ParameterRoles[i].Role == ArgumentRole.StructuralConstant && node.DatePart is { } part &&
                 TemporalFieldRecipes.Function(node.Binding).HasValue)
             {
-                parameters.Add(Orm + "SqlDatePart " + name);
+                if (call.Arguments.Single(a => a.Parameter!.Ordinal == i).ArgumentKind != ArgumentKind.DefaultValue)
+                    parameters.Add(Orm + "SqlDatePart " + name);
                 replayOperands.Add("(" + Orm + "SqlDatePart)" + ((int)part).ToString(CultureInfo.InvariantCulture));
             }
             else if (node.Binding.ResultRuleId is "scalar.choose-fields" or "temporal.typed-extract" && node.Binding.ParameterRoles[i].Role == ArgumentRole.SqlTypeReference &&
@@ -732,8 +733,7 @@ internal sealed partial class ScalarExpressionEmitter
         else if ((node.Declaration ?? node.RangePredicate) is { } closed && !node.ConstantBindings.IsEmpty)
         {
             var supplied = node.Declaration is null ? call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value : call.Instance;
-            var declarations = node.ConstantBindings.Select(proof => proof.ReceiverOperations.IsEmpty ? proof :
-                proof with { OperationId = null, AvailabilityId = null }).Distinct();
+            var declarations = node.ConstantBindings.Select(MethodBindingCatalog.Core.DeclarationForReplay).Distinct();
             var matcher = new KnownMethodMatcher(declarations, MethodBindingCatalog.Core.Matches);
             if (call.SemanticModel is not { } model ||
                 PostgresDeclarationFactory.Resolve(supplied, matcher, model.Compilation, out var proof) != closed ||
@@ -744,8 +744,7 @@ internal sealed partial class ScalarExpressionEmitter
         {
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
             // Repeated calls share one declaration while every occurrence remains in the replay proof below.
-            var declarations = node.ConstantBindings.Select(proof => proof.ReceiverOperations.IsEmpty ? proof :
-                proof with { OperationId = null, AvailabilityId = null }).Distinct();
+            var declarations = node.ConstantBindings.Select(MethodBindingCatalog.Core.DeclarationForReplay).Distinct();
             var matcher = new KnownMethodMatcher(declarations, MethodBindingCatalog.Core.Matches);
             var metadata = StructuralMetadataLiteral.Read(argument.Value, matcher, out _);
             if (metadata is null || !metadata.Bindings.SequenceEqual(node.ConstantBindings) || !Equals(metadata.Value, node.ConstantValue) ||

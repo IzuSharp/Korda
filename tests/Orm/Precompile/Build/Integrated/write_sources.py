@@ -15,6 +15,8 @@ FAMILIES = {
     "insert_arbiters": "InsertArbiter",
     "write_limits": "WriteTail",
     "write_sets": "WriteSet",
+    "insert_inputs": "InsertInput",
+    "insert_models": "InsertModel",
 }
 
 
@@ -36,13 +38,13 @@ def verify(root, config, version, env, run, generators=FAMILIES):
         (app / "Consumer.csproj").write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>
 <TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>''')
-        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer", "InsertArbiter": "InsertArbiterConsumer", "WriteTail": "WriteLimitConsumer", "WriteSet": "WriteSetConsumer"}.get(family, "WritePredicateConsumer")
+        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer", "InsertArbiter": "InsertArbiterConsumer", "WriteTail": "WriteLimitConsumer", "WriteSet": "WriteSetConsumer", "InsertInput": "InsertInputConsumer", "InsertModel": "InsertModelConsumer"}.get(family, "WritePredicateConsumer")
         shutil.copyfile(corpus / (consumer + ".cs.txt"), app / (consumer + ".cs"))
         calls = []
         for group in sorted(counts):
             source = (cases / (group + ".cs")).read_text().replace("PostgreSqlProfile.Create()", "SqliteProfile.Create(41)")
             (app / (group + ".cs")).write_text(source)
-            calls.append(group + "Controls.Run(Check);")
+            calls.append(group + ("Controls.Run(Check, InsertInputConsumer.Read);" if family == "InsertInput" else "Controls.Run(Check);"))
         arguments = {
             "UpdateRow": "db,session,id,initial,outcome,compiled,ordinary",
             "Returning": "db,session,profile.Family,id,initial,compiled,ordinary",
@@ -55,10 +57,15 @@ await using var session=OrmSession.Borrow(db,profile,new SqliteServices(profile,
 void Check(string id,string initial,string outcome,string form,Func<OrmSession,int> compiled,Func<OrmSession,int> ordinary) =>
     {consumer}.Verify({arguments});
 ''' + "\n".join(calls))
-        run("dotnet", "run", "--project", app / "Consumer.csproj", "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", env=env)
+        warning_controls = ["-p:WarningsAsErrors=CS8619"] if family == "WriteSet" else []
+        run("dotnet", "run", "--project", app / "Consumer.csproj", "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", *warning_controls, env=env)
         pointer, = (app / "obj").rglob("KordaOrm/current.json")
         generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
         sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
+        if family == "InsertInput":
+            readers = [s for s in sites if s["source"]["logicalPath"] == "InsertInputConsumer.cs"]
+            assert len(readers) == 1 and readers[0]["classification"] == "RuntimeExplicit" and not readers[0]["templates"]
+            sites = [s for s in sites if s not in readers]
         assert len(sites) == 2 * sum(counts.values())
         for group, expected in counts.items():
             selected = [s for s in sites if s["source"]["logicalPath"] == group + ".cs"]

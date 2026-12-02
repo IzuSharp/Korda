@@ -151,7 +151,7 @@ def public(row,binding):
     raise ValueError((owner,name,args))
 
 
-def write(directory, only=None):
+def write(directory, only=None, *, profiles=FAMILIES):
     directory.mkdir(parents=True,exist_ok=True)
     path=Path(__file__).resolve().parents[4]/"src/Orm/Language/Catalog/operations/A04.json"
     manifest=[]
@@ -160,6 +160,8 @@ def write(directory, only=None):
         if row["Disposition"] in ("non-language","source-unavailable","unsupported-mode") or only is not None and row["Id"] not in only:continue
         for ordinal,binding in enumerate(row["CSharpMethods"]):
             for index,(source,scenario) in enumerate(public(row,binding)):
+                if scenario.startswith("Fragment") and scenario.removeprefix("Fragment") not in profiles:
+                    continue
                 owner=row["DeclaringType"].split(".")[-1]
                 method="Verify"+owner+row["Id"].rsplit(".",1)[-1]+f"m{ordinal}c{index}"
                 group=f"ConditionSource{len(manifest)//23:02}"

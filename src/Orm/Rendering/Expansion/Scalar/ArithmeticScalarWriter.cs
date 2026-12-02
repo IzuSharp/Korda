@@ -12,13 +12,18 @@ internal static class ArithmeticScalarWriter
             bool exactDecimal = node.Operation == ArithmeticKind.Abs && node.ResultType.Id == SqlTypes.Decimal.Descriptor.Id;
             if (exactDecimal && writer.Profile.Family == DatabaseFamily.Sqlite)
                 throw ExpansionSelect.Unsupported(writer.Profile, "sqlite.arithmetic.decimal-abs.no-exact-numeric");
-            // MySQL-family servers infer DOUBLE for an untyped prepared ABS(?) argument.
-            bool castDecimal = exactDecimal && node.Left is ParameterNode &&
-                writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+            if (node.Operation == ArithmeticKind.Negate && node.ResultType.Id == SqlTypes.Int64.Descriptor.Id &&
+                writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                // Unary minus can expose DECIMAL on the text protocol. Signed multiplication keeps BIGINT
+                // on both transports and still raises the database overflow for Int64.MinValue.
+                writer.Write("(CAST(-1 AS SIGNED) * CAST(");
+                writer.Visit(node.Left, 0);
+                writer.Write(" AS SIGNED))");
+                return;
+            }
             writer.Write(node.Operation == ArithmeticKind.Abs ? "ABS(" : "(-");
-            if (castDecimal) writer.Write("CAST(");
-            writer.Visit(node.Left, 0);
-            if (castDecimal) writer.Write(" AS DECIMAL(65,28))");
+            WriteOperand(node.Left, writer);
             writer.Write(")");
             return;
         }
@@ -45,9 +50,23 @@ internal static class ArithmeticScalarWriter
             _ => throw new KordaOrmException("KORM-QUERY-002", "Arithmetic", "Unknown arithmetic operation.")
         };
         writer.Write("(");
-        writer.Visit(node.Left, 0);
+        WriteOperand(node.Left, writer);
         writer.Write(token);
-        writer.Visit(node.Right!, 0);
+        WriteOperand(node.Right!, writer);
         writer.Write(")");
+    }
+
+    private static void WriteOperand(SqlNode operand, ISqlWriter writer)
+    {
+        // A prepared parameter or a text-protocol NULL otherwise loses its DECIMAL result metadata.
+        if (operand is ParameterNode { Type.Id.Value: "decimal" } &&
+            writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+        {
+            writer.Write("CAST(");
+            writer.Visit(operand, 0);
+            writer.Write(" AS DECIMAL(65,28))");
+            return;
+        }
+        writer.Visit(operand, 0);
     }
 }

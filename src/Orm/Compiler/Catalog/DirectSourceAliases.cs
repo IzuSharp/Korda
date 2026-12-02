@@ -22,6 +22,15 @@ internal static class DirectSourceAliases
 
     private static (string Operation, string Alias, string Rule)? FindMetadata(string id) => id switch
     {
+        "M:Korda.Orm.Sql.InsertInto(Korda.Orm.Table,Korda.Orm.IField[])" =>
+            ("insert.target", "insert.target-columns", "mutation.no-result"),
+        "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyIgnore(System.Boolean)" =>
+            ("insert.model-insert-with-on-duplicate-key-ignore", "insert.option-flags", "insert.closed-model"),
+        "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyUpdate(System.Boolean)" =>
+            ("insert.model-insert-with-on-duplicate-key-update", "insert.option-flags", "insert.closed-model"),
+        "M:Korda.Orm.RelationalOperations.OrderBy(Korda.Orm.WindowSpec,Korda.Orm.SortField[])" or
+        "M:Korda.Orm.RelationalOperations.PartitionBy(Korda.Orm.WindowSpec,Korda.Orm.IField[])" =>
+            ("window.definition", "window.specification-model", "window.closed"),
         "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)" =>
             ("metadata.a01.field.as", "atom.a01.as", "field.alias"),
         "M:Korda.Orm.Sql.Name(Korda.Orm.SqlName,Korda.Orm.SqlName[])" =>
@@ -58,7 +67,7 @@ internal static class DirectSourceAliases
     {
         if (!aliased || method.Assembly != typeof(Sql).Assembly.FullName ||
             row.GetProperty("OperationId").GetString() != expected.Operation ||
-            row.GetProperty("AvailabilityId").GetString() != (method.DocumentationId == DistinctOnFields ? "default" : expected.Operation) ||
+            row.GetProperty("AvailabilityId").GetString() != (expected.Operation is "query.distinct-on" or "window.definition" ? "default" : expected.Operation) ||
             row.GetProperty("ResultRuleId").GetString() != expected.Rule ||
             row.GetProperty("SourceAliases").EnumerateArray().Select(CatalogValidator.Text).ToArray() is not [var alias] ||
             alias != expected.Alias)

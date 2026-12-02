@@ -23,7 +23,12 @@ internal static partial class NameInspectionLiteral
             else if (method.Parameters[1].Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
                 result = Sql.InsertInto(table).Columns(Fields()).AsInsert();
             else
-                result = Sql.InsertInto(table, Fields());
+            {
+                var columns = Fields();
+                if (columns.Length != 0 && binding.SourceAliases.Contains("insert.target-columns"))
+                    binding = binding with { OperationId = "insert.target-columns", AvailabilityId = "insert.target-columns" };
+                result = Sql.InsertInto(table, columns);
+            }
         }
         else if (receiver is InsertBuilder insert)
         {

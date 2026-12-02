@@ -1,0 +1,42 @@
+using System;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class DocumentFunctionEvaluation
+{
+    private static string? Named(OrmSession session, Func<JsonText> document, Func<string> key) =>
+        Sql.Select(Sql.JsonGetAttributeAsText(key: key(), document: Sql.Value(document()))).Single(session);
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare the original named JSON input order.")]
+    private static string? Original(OrmSession session, Func<JsonText> document, Func<string> key) =>
+        Sql.Select(Sql.JsonGetAttributeAsText(key: key(), document: Sql.Value(document()))).Single(session);
+
+    internal static void Verify(OrmSession session)
+    {
+        foreach (var query in new Func<OrmSession, Func<JsonText>, Func<string>, string?>[] { Named, Original })
+        {
+            foreach (var fault in new[] { "", "k", "d" })
+            {
+                string order = "";
+                string Key()
+                {
+                    order += "k";
+                    return fault == "k" ? throw new ApplicationException("k") : "key";
+                }
+                JsonText Document()
+                {
+                    order += "d";
+                    return fault == "d" ? throw new ApplicationException("d") : JsonText.Parse("{\"key\":3}");
+                }
+                try
+                {
+                    string? result = query(session, Document, Key);
+                    if (fault.Length != 0 || result != "3") throw new InvalidOperationException("Incorrect document result.");
+                }
+                catch (ApplicationException e) when (e.Message == fault) { }
+                if (order != (fault == "k" ? "k" : "kd"))
+                    throw new InvalidOperationException("The named document and key evaluated in order " + order);
+            }
+        }
+    }
+}

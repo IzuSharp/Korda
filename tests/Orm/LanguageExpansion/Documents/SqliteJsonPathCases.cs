@@ -175,6 +175,14 @@ internal static class SqliteJsonPathCases
             ("strict-has-a", "strict $ ? (exists (@.a))"), ("strict-missing-a", "strict $ ? (!exists (@.a))"),
             ("filtered-value", "$[*] ? (exists (@.\"a.b\")).\"a.b\""),
             ("numeric-filter", "$ ? (@.type() == \"number\")"), ("filter-chain", "$ ? (@.type() <> \"number\") ? (((exists (@.a))))"),
+            ("filter-null", "$ ? (@ == null)"), ("filter-present", "$ ? (@ != null)"),
+            ("filter-true", "$ ? (@ == true)"), ("filter-unequal", "$ ? (@ != true)"),
+            ("filter-negated", "$ ? (!(@ == true))"), ("filter-unknown", "$ ? ((@ == true) is unknown)"),
+            ("strict-filter-unknown", "strict $ ? ((@ == true) IS UNKNOWN)"),
+            ("known-bool", "$ ? (!((@ == true) is unknown))"),
+            ("strict-known-member", "strict $ ? (!((exists (@.a)) is unknown))"),
+            ("unknown-negated", "strict $ ? ((!exists (@.a)) is unknown)"),
+            ("strict-unknown-member", "strict $ ? ((exists (@.a)) is unknown)"),
             ("filter-int", "$ ? (exists (@.a)).a.integer()"),
             ("strict-array-filter", "strict $ ? (@.type() == \"array\")") })
         {
@@ -187,7 +195,7 @@ internal static class SqliteJsonPathCases
         }
         Emit("absolute-number-spelling", Sql.JsonValue(input, Sql.Literal("$.abs()", SqlTypes.Text))
             .Returning(SqlTypes.NullableText), doc);
-        foreach (var invalid in new[] { "$ ? (exists(@.1))", "$ ? (@.type() == \"a\\u0000b\")", "$ ? (exists(@.a)", "$ ? (@.type() = 0)", "$.integer(3)", "$.boolean(1)", "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
+        foreach (var invalid in new[] { "$ ? (@ == TRUE)", "$ ? (!@ == true)", "$ ? (@ == true is unknown)", "$ ? ((@ == true) isunknown)", "$ ? (exists(@.1))", "$ ? (@.type() == \"a\\u0000b\")", "$ ? (exists(@.a)", "$ ? (@.type() = 0)", "$.integer(3)", "$.boolean(1)", "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");

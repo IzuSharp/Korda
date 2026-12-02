@@ -37,6 +37,31 @@ internal static partial class Program
             throw new Exception("A supplied nonzero offset cannot be preserved by PostgreSQL timestamptz.");
         }
         catch (KordaOrmException e) when (e.Code == "KORM-BIND-005") { }
+        var defaultProfile = PostgreSqlProfile.Create();
+        var utc = defaultProfile with { Settings = defaultProfile.Settings.Add("TimeZone", "UTC") };
+        var services = new PostgreSqlServices(utc, PostgreSqlServices.DefaultCodecs);
+        try
+        {
+            await using var mismatch = OrmSession.Borrow(connection, utc, services, transaction);
+            throw new Exception("A UTC profile accepted the Tokyo session.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-EXEC-001" && e.Operation == "Execute") { }
+        command.CommandText = "SET LOCAL TIME ZONE 'UTC'";
+        await command.ExecuteNonQueryAsync();
+        await using var scoped = OrmSession.Borrow(connection, utc, services, transaction);
+        var extract = Sql.Select(Sql.Extract(new DateTimeOffset(2024, 2, 29, 23, 0, 0, TimeSpan.Zero), SqlDatePart.Day));
+        Check(await extract.SingleAsync(scoped) == 29);
+        command.CommandText = "SET LOCAL TIME ZONE 'Asia/Tokyo'";
+        await command.ExecuteNonQueryAsync();
+        try
+        {
+            await extract.SingleAsync(scoped);
+            throw new Exception("An existing UTC session read a day from a different time zone.");
+        }
+        catch (KordaOrmException e) when (e.Code == "KORM-EXEC-001" && e.Operation == "Execute") { }
+        command.CommandText = "SET LOCAL TIME ZONE 'UTC'";
+        await command.ExecuteNonQueryAsync();
+        Check(await extract.SingleAsync(scoped) == 29);
         await transaction.RollbackAsync();
     }
 }

@@ -258,6 +258,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     private TResult VisitField<TResult>(ScalarExpressionPlan operand, ScalarValueType type, IFieldReader<TResult> reader)
     {
+        // The registered UnaryPlus returns the same field, including its descriptor and capture slots.
+        if (ArithmeticRecipe.IsUnaryPlus(operand.Binding)) return VisitField(operand.Operands.Single(), type, reader);
         TResult Project<T>(Func<ScalarExpressionPlan, Field<T>> makeField)
         {
             if (operand.Declaration is { DomainName: { } name } domain)
@@ -399,7 +401,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             {
                 _ when expression.ConstantValue is ScalarFieldModel => (SqlFieldOperand)ReadConditionalModel(expression),
                 _ when DocumentScalar.ModelRead(expression.Binding.OperationId) => ReadDocumentModel(expression),
-                "model.e13.isjson.read-field" => Predicate(operand).GetIsJsonField(),
+                "model.e13.isjson.read-field" or "model.e13.isnotjson.read-field" => Predicate(operand).GetIsJsonField(),
                 "model.a06.patternmodel.getpattern" => Predicate(operand).GetPattern(),
                 "model.a06.patternmodel.getpatternvalue" => Predicate(operand).GetPatternValue(),
                 "model.a03.castmodel.getcastfield" => new SqlFieldOperand(global::Korda.Orm.CastModel.Source(
@@ -502,11 +504,14 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
             case "model.a04.conditionoperations.and.template": return ConditionOperand(operands[0]).And(Fragment(operands[1]));
             case "model.a04.conditionoperations.or.template": return ConditionOperand(operands[0]).Or(Fragment(operands[1]));
             case "model.a04.conditionoperations.xor.template": return ConditionOperand(operands[0]).Xor(Fragment(operands[1]));
+            case "model.e13.jsonbkeyexists.replace-key":
+            case "model.e13.jsonbkeyexists.replace-json":
             case "model.e13.jsonkeyexists.replace-key":
             case "model.e13.jsonkeyexists.replace-json": return ReplaceDocumentKeyTest(expression);
             case "document.is-json":
             case "document.is-not-json":
-            case "model.e13.isjson.replace-field": return DocumentTest(expression);
+            case "model.e13.isjson.replace-field":
+            case "model.e13.isnotjson.replace-field": return DocumentTest(expression);
             case "pg-type.range-contains": return PostgresRangeContains(expression);
             case "model.operator-converse":
                 try { return Predicate(operands.Single()).Converse(); }

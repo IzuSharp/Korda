@@ -193,6 +193,30 @@ def verify():
             assert apply_source["Id"] in str(error) and "join.cross-apply/table-function" in str(error)
         else:
             raise AssertionError("Accepted a general APPLY table despite its incomplete table-function profile.")
+        # The source receiver fixes the renderer shape even though the CLR field
+        # method also serves JSON path extraction with independent profile gaps.
+        e13 = source_catalog.read(root / "operations/E13.json")[0]["Signatures"]
+        json_binding = next(row for row in bindings["Bindings"] if row["DeclaringType"] == "Korda.Orm.Sql"
+                            and row["MethodName"] == "Returning" and row["GenericArity"] == 2)
+        for name, kind, shape in (("JSONArray", "jsonarray", "constructed-document"),
+                                  ("JSONObjectAgg", "jsonobjectagg", "aggregate-document")):
+            source = next(s for s in e13 if s["DeclaringType"] == f"org.jooq.{name}ReturningStep" and
+                          s["OperationId"] == "document.returning")
+            model = f"model.e13.{kind}.replace-returning"
+            cells = {("document.returning", "default"): "Unimplemented",
+                     ("document.returning", shape): "Emulated", (model, model): "Native"}
+            routes = {binding_key(json_binding): json_binding}
+            profiles = {profile: cells.copy() for profile in source_catalog.RULE_SETS}
+            verify_admitted_signatures([source], routes, profiles)
+            for key in ((model, model), ("document.returning", shape)):
+                profiles["sqlite-3.45"][key] = "Unimplemented"
+                try:
+                    verify_admitted_signatures([source], routes, profiles)
+                except ValueError as error:
+                    assert source["Id"] in str(error) and "sqlite-3.45" in str(error) and key[1] in str(error)
+                else:
+                    raise AssertionError(f"Admitted {name} without its {key[1]} profile")
+                profiles["sqlite-3.45"][key] = cells[key]
         hint = next(row for row in bindings["Bindings"] if row["OperationId"] == "join.model-hint")
         hint_source = next(row for row in source_catalog.read(root / "operations/Q02.json")[0]["Signatures"]
                            if row["OperationId"] == "join.model-hint")

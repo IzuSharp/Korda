@@ -27,6 +27,8 @@ await using (var settings = db.CreateCommand())
 }
 var services = new MySqlServices(profile,MySqlServices.DefaultCodecs(family));
 await JsonSingleTests.Run(session, family);
+JsonSequenceColumnTests.Prepare(db);
+JsonSequenceColumnTests.Run(session);
 if (family == DatabaseFamily.MariaDb)
 {
     await JsonDecimalTests.Run(session);

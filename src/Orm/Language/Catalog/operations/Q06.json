@@ -75,7 +75,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -174,7 +177,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -235,7 +241,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -311,7 +320,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -348,7 +360,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -394,7 +409,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -440,7 +458,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -485,7 +506,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -538,7 +562,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -599,7 +626,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -652,7 +682,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     },
     {
@@ -729,7 +762,10 @@
       ],
       "Fixtures": [
         "Grouping/Program.cs",
-        "verify_grouping.py"
+        "verify_grouping.py",
+        "tests/Orm/Precompile/Corpus/grouping_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/grouping_declarations.py#verify"
       ]
     }
   ],
@@ -765,7 +801,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.$groupBy.cee0c9249b35f973b96f33aa",
@@ -791,7 +827,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IGroupField>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.$groupByDistinct.0ad1011193edf093f5db0094",
@@ -824,7 +860,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Select.$groupByDistinct.ec676a9ddac674ac3f5c4b5c",
@@ -850,7 +886,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectGroupByStep.groupBy.18972618d890b9aa2641b5c1",
@@ -906,7 +942,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectQueryImpl forwards the exact ordered field array using Arrays.asList to org.jooq.SelectGroupByStep.groupBy.74f36e712913ac143d881807."
     },
     {
       "Id": "org.jooq.SelectGroupByStep.groupBy.74f36e712913ac143d881807",
@@ -939,7 +976,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectGroupByStep.groupByDistinct.10223ce14ebf2a5cea75bad7",
@@ -972,7 +1009,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectQueryImpl forwards the exact ordered field array using Arrays.asList to org.jooq.SelectGroupByStep.groupByDistinct.781ae2fea438719ac26f1227."
     },
     {
       "Id": "org.jooq.SelectGroupByStep.groupByDistinct.781ae2fea438719ac26f1227",
@@ -1005,7 +1043,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addGroupBy.5ad1325832d1cba2044241ed",
@@ -1038,7 +1076,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectQuery.addGroupBy.5cd498b6d8a705086ad15892",
@@ -1071,7 +1109,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SelectQueryImpl forwards the exact ordered field array using Arrays.asList to org.jooq.SelectQuery.addGroupBy.5ad1325832d1cba2044241ed."
     },
     {
       "Id": "org.jooq.SelectQuery.setGroupByDistinct.93e49fd1ad46945a3a0f29ec",
@@ -1104,7 +1143,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.cube.20cba47613caf9541d7ca08e",
@@ -1130,7 +1169,8 @@
           "ReturnType": "Korda.Orm.GroupField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "DSL directly routes the scalar keys through the FieldOrRow overload org.jooq.impl.DSL.cube.7c3b8af4801d4061054a87c1."
     },
     {
       "Id": "org.jooq.impl.DSL.cube.7c3b8af4801d4061054a87c1",
@@ -1156,7 +1196,7 @@
           "ReturnType": "Korda.Orm.GroupField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.emptyGroupingSet.3394db67c1f773a9ba018787",
@@ -1174,7 +1214,7 @@
           "ReturnType": "Korda.Orm.GroupField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.grouping.c7921b74bdc0d497b7966191",
@@ -1200,7 +1240,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.groupingSets.6f60f7ab9a9eeda5ffe56ecd",
@@ -1226,7 +1266,7 @@
           "ReturnType": "Korda.Orm.GroupField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.groupingSets.6ffe73fb2a214ffca9e86db9",
@@ -1252,7 +1292,7 @@
           "ReturnType": "Korda.Orm.GroupField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.groupingSets.e479ea27dab9313edd9fdfc0",
@@ -1278,7 +1318,8 @@
           "ReturnType": "Korda.Orm.GroupField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "DSL converts each field array to the corresponding ordered list and forwards the resulting sets to org.jooq.impl.DSL.groupingSets.6ffe73fb2a214ffca9e86db9."
     },
     {
       "Id": "org.jooq.impl.DSL.rollup.12566422f500e1652409b917",
@@ -1304,7 +1345,8 @@
           "ReturnType": "Korda.Orm.GroupField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "DSL directly routes the scalar keys through the FieldOrRow overload org.jooq.impl.DSL.rollup.365cf0a3c029a9d3353b61e9."
     },
     {
       "Id": "org.jooq.impl.DSL.rollup.365cf0a3c029a9d3353b61e9",
@@ -1330,7 +1372,7 @@
           "ReturnType": "Korda.Orm.GroupField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     }
   ],
   "SourceEntries": [
