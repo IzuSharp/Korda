@@ -19,7 +19,7 @@ internal static partial class PathPolicyChecks
         """{"items":[1]}""", """{"items":[[{"v":null},{"other":2}]]}"""
     ];
 
-    internal static void Run(DbConnection db, OrmSession session, DatabaseFamily family)
+    internal static void Run(DbConnection db, OrmSession session, DatabaseFamily family, string record = "policy")
     {
         if (family == DatabaseFamily.PostgreSql)
             Reference(db);
@@ -40,15 +40,20 @@ internal static partial class PathPolicyChecks
                 }
                 catch (KordaOrmException error) { result = "korda/" + error.Code + "/" + error.Operation; }
                 catch (MySqlConnector.MySqlException error) { result = $"db/{error.SqlState}/{error.Number}"; }
+                catch (Microsoft.Data.Sqlite.SqliteException error) when (error.SqliteErrorCode == 1 &&
+                    error.SqliteExtendedErrorCode == 1 && error.Message.Contains("malformed JSON", StringComparison.Ordinal))
+                {
+                    result = "db/sqlite/1/malformed-json";
+                }
                 catch (DbException error) { result = "db/" + error.SqlState; }
                 if (!events.SequenceEqual(path.Source == "Runtime" ? ["doc", "path", "session"] : ["doc", "session"]))
                     throw new InvalidDataException("The document and path getters moved for " + path);
                 if (original is not null && result != original) throw new InvalidDataException($"Original {original}, Auto {result} for {path} document {index}.");
                 original = result;
             }
-            Console.WriteLine($"policy\t{path.Receiver}\t{path.Policy}\t{path.Source}\t{index}\t{original}");
+            Console.WriteLine($"{record}\t{path.Receiver}\t{path.Policy}\t{path.Source}\t{index}\t{original}");
         }
-        if (family != DatabaseFamily.PostgreSql) PreparePath(db, family);
+        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) PreparePath(db, family);
     }
 
     private static string Observed(string? value, string receiver)

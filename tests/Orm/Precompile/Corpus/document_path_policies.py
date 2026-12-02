@@ -95,7 +95,7 @@ def check_manifest(manifest, sources, catalog):
     compiled = {s["source"]["startLine"]: s for s in data["sites"]
                 if s["source"]["logicalPath"] == "CompiledPathPolicies.cs"}
     profile_ids = {name: "catalog:" + hashlib.sha256((catalog / (name + ".json")).read_bytes()).hexdigest()
-                   for name in ("mysql-8.4", "mariadb-11.8", "postgresql-18")}
+                   for name in ("mysql-8.4", "mariadb-11.8", "postgresql-18", "sqlite-3.45")}
     names = {(receiver + policy + path): (receiver, policy, path)
              for receiver in RECEIVERS for policy in POLICIES for path in PATHS}
     identities = operations(Path(__file__).resolve().parents[4] / "src/Orm/Language/Catalog")
@@ -110,8 +110,8 @@ def check_manifest(manifest, sources, catalog):
         templates = {t["profileIdentity"] for t in site["templates"]}
         for profile, provenance in profile_ids.items():
             candidates = [c for c in site["candidates"] if c["provenance"] == provenance]
-            assert len(candidates) == (1 if profile == "postgresql-18" else 3), (name, profile)
-            reason = None if profile == "postgresql-18" or path in AVAILABLE else (
+            assert len(candidates) == (3 if profile in ("mysql-8.4", "mariadb-11.8") else 1), (name, profile)
+            reason = None if profile in ("postgresql-18", "sqlite-3.45") or path in AVAILABLE else (
                 JSON_TABLE + ("path-parameter" if path == "Runtime" else "path-cardinality"))
             assert all(c["rejectionReason"] == reason and
                        ((c["profileIdentity"] in templates) == (reason is None)) for c in candidates), (name, profile)
@@ -161,9 +161,14 @@ def check_database(pg, log, family):
         errors.update({("db/22035/3665", "db/22035"), ("db/2203F/3666", "db/2203F"), ("db/2203F/3666", "db/22034")})
     elif family == "MariaDb":
         errors.update({("db/HY000/4176", "db/22035"), ("db/HY000/4178", "db/2203F"), ("db/HY000/4178", "db/22034")})
+    elif family == "Sqlite":
+        errors.update(("db/sqlite/1/malformed-json", code) for code in
+                      ("db/22033", "db/22034", "db/22035", "db/22039", "db/2203A", "db/2203F"))
+        replay, _ = outcomes(log, "replay")
+        assert replay == actual, "Changing the SQLite profile changed the observable results."
     elif family != "PostgreSql":
         raise ValueError(family)
-    if family == "PostgreSql":
+    if family in ("PostgreSql", "Sqlite"):
         assert not prepared
     else:
         failure = "prepare/42000/1064"
@@ -182,7 +187,7 @@ def check_database(pg, log, family):
     assert actual.keys() == pg.keys()
     for key, result in actual.items():
         expected, path = pg[key], key[2]
-        if result.startswith("korda/") and family != "PostgreSql" and path not in AVAILABLE:
+        if result.startswith("korda/") and family in ("MySql", "MariaDb") and path not in AVAILABLE:
             refusal = "path-parameter" if path == "Runtime" else "path-cardinality"
             assert result == "korda/KORM-DIALECT-001/" + JSON_TABLE + refusal, (key, result)
             counts[refusal] += 1
@@ -204,7 +209,7 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", type=Path, help="Write standalone package-consumer sources into this directory")
-    parser.add_argument("--check-logs", type=Path, help="Directory containing PostgreSql.log, MySql.log and MariaDb.log")
+    parser.add_argument("--check-logs", type=Path, help="Directory containing logs from each of the four database engines")
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--sources", type=Path, help="Original CompiledPathPolicies.cs source used by the manifest")
     parser.add_argument("--profiles", type=Path, help="Installed catalog/profiles directory")
@@ -222,7 +227,7 @@ if __name__ == "__main__":
         assert not equivalent_value("json/9007199254740992.0", "json/9007199254740993.0")
         pg, _ = outcomes(args.check_logs / "PostgreSql.log", "reference")
         differences = []
-        for family in ("PostgreSql", "MySql", "MariaDb"):
+        for family in ("PostgreSql", "Sqlite", "MySql", "MariaDb"):
             counts, different, prepared = check_database(pg, args.check_logs / (family + ".log"), family)
             print(family, dict(counts), "different", len(different), "prepared", sorted(prepared))
             for diff in different:
