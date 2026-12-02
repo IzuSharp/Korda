@@ -61,7 +61,7 @@ def verify(directory):
     manifest = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"] / "manifest.json"
     data = json.loads(manifest.read_bytes())
     accepted = [s for s in data["sites"] if s["classification"] == "Compiled"]
-    assert len(accepted) == sum(s["classification"] == "RuntimeExplicit" for s in data["sites"]) == 48
+    assert len(accepted) == sum(s["classification"] == "RuntimeExplicit" for s in data["sites"]) == len(AVAILABLE) * len(RECEIVERS) * len(POLICIES)
     assert all(len(s["templates"]) == len(s["candidates"]) == 1 and
                s["candidates"][0]["rejectionReason"] is None for s in accepted)
     print(directory.name, "Require", len(accepted), "selected templates")
