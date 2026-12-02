@@ -283,7 +283,8 @@ internal static class JsonFunctionWriter
         }
         void ReturnType(SqlTypeDescriptor type)
         {
-            string name = op is FunctionId.JsonValue or FunctionId.JsonbValue ? ValueReturningType(type) : ReturningType(type);
+            bool temporal = type.Id.Value is "date" or "time" or "timestamp";
+            string name = temporal || op is FunctionId.JsonValue or FunctionId.JsonbValue ? ValueReturningType(type) : ReturningType(type);
             writer.Write(" RETURNING " + name);
         }
         KordaOrmException Unsupported(string reason) => new("KORM-DIALECT-001", reason,

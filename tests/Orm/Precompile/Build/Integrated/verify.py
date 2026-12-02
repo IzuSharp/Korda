@@ -21,6 +21,7 @@ import failed_host
 import generated_input
 import missing_binding_modes
 import schema_projection
+import sqlite_json_temporal_results
 import schema_diagnostic_sites
 import schema_profile_selection
 import physical_parameters
@@ -253,6 +254,7 @@ def verify(root):
         run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
     check_pdb()
     missing_binding_modes.verify(root, app / "NuGet.Config", VERSION, run)
+    sqlite_json_temporal_results.verify(root, app / "NuGet.Config", VERSION, env, run)
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
     schema_diagnostic_sites.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     site_input_changes.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
