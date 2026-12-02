@@ -219,6 +219,11 @@ internal static class MySqlDocumentPathCases
                 ("type", "$.type()"), ("upper-type", "$.TYPE()"), ("mixed-size-method", "$.SiZe()"), ("size", "$.size()"), ("size-strict", "strict $.size()"),
                 ("wildcard", "$.items[*].v"), ("wildcard-strict", "strict $.items[*].v"),
                 ("double-wildcard", "$[*][*]"), ("wildcard-type", "$.items[*].type()"),
+                ("member-filter", "$.items[*] ? (@.ok == true).v"),
+                ("member-filter-strict", "strict $.items[*] ? (@.ok == true).v"),
+                ("current-boolean", "$ ? (@ == true)"), ("current-not-boolean", "$ ? (@ != true)"),
+                ("strict-boolean", "strict $ ? (@ == true)"), ("not-null", "$ ? (@ != null)"),
+                ("null-member", "$ ? (@.n == null)"), ("different-member", "$ ? (@.n != false)"),
                 ("mixed-type", "$.items[0].v.type()"), ("mixed-size", "strict $.items[0].v.size()"), ("quoted", "lax $.\"a.b\".\"é\"") })
             {
                 var field = Sql.Literal(pathText);

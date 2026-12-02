@@ -120,6 +120,16 @@ def verify(client, family, directory, env=None):
         assert not caught.returncode and caught.stdout.strip() == expected, (family, caught)
 
     for name, document, value, query in (
+        ("member-filter", '{"items":[{"ok":false,"v":"x"},{"ok":true,"v":"a"},{"ok":[false,true],"v":"b"}]}', "invalid", '["a","b"]'),
+        ("member-filter", '{"items":[{"ok":true,"ok":false,"v":"x"},{"ok":false,"ok":true,"v":"last"}]}', "last", '"last"'),
+        ("member-filter-strict", '{"items":[{"ok":[true],"v":"array"},{"ok":true,"v":4}]}', "4", "4"),
+        ("member-filter-strict", '{"items":[{"ok":true},{"ok":true,"v":4}]}', "invalid", "invalid"),
+        ("current-boolean", '[false,{},[true,false]]', "invalid", '[true,false]'),
+        ("current-not-boolean", '[true,3,null,false]', "invalid", '[null,false]'),
+        ("strict-boolean", '[true]', "missing", "missing"),
+        ("not-null", '[null,2,false]', "invalid", '[2,false]'),
+        ("null-member", '[{},{"n":null,"v":3}]', "invalid", '{"n":null,"v":3}'),
+        ("different-member", '[{"n":[false,true]}]', "invalid", '{"n":[false,true]}'),
         ("wildcard", '{"items":[[{"v":1},{"v":2}],{"v":3}]}', "invalid", "[1,2,3]"),
         ("wildcard-strict", '{"items":[]}', "missing", "missing"),
         ("wildcard-strict", '{"items":[null]}', "invalid", "invalid"),
