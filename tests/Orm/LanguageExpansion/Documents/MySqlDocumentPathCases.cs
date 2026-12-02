@@ -200,7 +200,12 @@ internal static class MySqlDocumentPathCases
                 Emit("text-default", text.DefaultOnEmpty(Sql.Literal("missing's", SqlTypes.NullableText)).DefaultOnError(Sql.Literal("bad", SqlTypes.NullableText)));
                 Emit("type-error", text.ErrorOnError());
                 Emit("missing-error", text.ErrorOnEmpty());
-                Emit("text-captured-missing", text.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)));
+                var fallback = Sql.Param("fallback_text", SqlTypes.NullableText);
+                slots.Clear();
+                var captured = new TestWriter(profile, p => slots.Add(p.Slot)).Render(text.DefaultOnEmpty(Sql.Value(fallback)).Node);
+                if (!slots.SequenceEqual(new[] { fallback.Id, document.Id }))
+                    throw new Exception("The text fallback and document must each be bound once in SQL order.");
+                File.WriteAllText(Path.Combine(directory, family + "-path-text-captured-missing.sql"), "SELECT " + captured);
                 var nestedText = Sql.JsonValue(input, Sql.Literal("$.nested.n")).Returning(SqlTypes.NullableText);
                 Reject(nestedText.DefaultOnEmpty(Sql.Value("dynamic", SqlTypes.NullableText)), "document.json-table-path.default");
                 if (family == DatabaseFamily.MariaDb)

@@ -45,23 +45,27 @@ internal static class MySqlJsonMemberWriter
         writer.Write("(WITH d AS (SELECT j.v FROM JSON_TABLE(");
         writer.Visit(document, 0);
         writer.Write(", '$' COLUMNS(v JSON PATH '$')) AS j), m AS (SELECT e.i,k.v, " +
-            "ROW_NUMBER() OVER (PARTITION BY e.i ORDER BY k.j DESC) AS r FROM d " +
+            "COUNT(*) OVER (PARTITION BY e.i) AS copies, ROW_NUMBER() OVER (PARTITION BY e.i ORDER BY k.j DESC) AS r FROM d " +
             "JOIN JSON_TABLE(CASE WHEN JSON_TYPE(d.v)='ARRAY' THEN d.v ELSE JSON_ARRAY(JSON_EXTRACT(d.v,'$')) END," +
             " '$[*]' COLUMNS(i FOR ORDINALITY, item JSON PATH '$')) AS e " +
             "JOIN JSON_TABLE(CASE WHEN JSON_TYPE(e.item)='OBJECT' THEN JSON_OBJECT_TO_ARRAY(e.item) ELSE JSON_ARRAY() END," +
             " '$[*]' COLUMNS(j FOR ORDINALITY, name LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
-            "ON BINARY k.name=BINARY '" + member.Name + "'), hits AS (SELECT COUNT(*) AS n, MAX(v) AS one_v");
+            "ON BINARY k.name=BINARY '" + member.Name + "'), hits AS (SELECT COUNT(*) AS n, MAX(v) AS one_v, MAX(copies) AS copies FROM m WHERE r=1)");
         if (wrapMultiple)
-            writer.Write(",SUM(OCTET_LENGTH(JSON_COMPACT(COALESCE(v,'null'))))+COUNT(*)+1 AS needed, " +
-                "JSON_ARRAYAGG(JSON_EXTRACT(COALESCE(v,'null'),'$') ORDER BY i) AS all_v");
-        writer.Write(" FROM m WHERE r=1) SELECT CASE ");
+            writer.Write(", packed AS (SELECT SUM(OCTET_LENGTH(JSON_COMPACT(COALESCE(v,'null'))))+COUNT(*)+1 AS needed, " +
+                "JSON_ARRAYAGG(JSON_EXTRACT(COALESCE(v,'null'),'$') ORDER BY i) AS all_v " +
+                "FROM m CROSS JOIN hits WHERE r=1 AND hits.n>1 AND hits.copies>1)");
+        writer.Write(" SELECT CASE ");
         if (member.Strict) StrictError(member, writer);
         writer.Write("WHEN hits.n=0 THEN JSON_ARRAY() WHEN hits.n=1 THEN JSON_ARRAY(JSON_EXTRACT(COALESCE(hits.one_v,'null'),'$')) ");
         if (wrapMultiple)
-            writer.Write("WHEN hits.needed>LEAST(@@group_concat_max_len,@@max_allowed_packet) OR " +
-                "COALESCE(JSON_LENGTH(hits.all_v),0)<>hits.n THEN " +
-                "(SELECT NULL FROM (SELECT 1 UNION ALL SELECT 2) AS oversize WHERE hits.n>1) ELSE hits.all_v ");
+            writer.Write("WHEN hits.copies=1 THEN JSON_EXTRACT(d.v,'$[*]." + member.Name + "') " +
+                "WHEN packed.needed>LEAST(@@group_concat_max_len,@@max_allowed_packet) OR " +
+                "COALESCE(JSON_LENGTH(packed.all_v),0)<>hits.n THEN " +
+                "(SELECT NULL FROM (SELECT 1 UNION ALL SELECT 2) AS oversize WHERE hits.n>1) ELSE packed.all_v ");
         else writer.Write("ELSE JSON_ARRAY(NULL,NULL) ");
-        writer.Write("END FROM d CROSS JOIN hits)");
+        writer.Write("END FROM d CROSS JOIN hits");
+        if (wrapMultiple) writer.Write(" CROSS JOIN packed");
+        writer.Write(")");
     }
 }
