@@ -13,7 +13,13 @@ def verify(root, config, version, env, run):
     shutil.copyfile(Path(__file__).with_name("SeekWriterConsumer.cs.txt"), app / "SeekWriterConsumer.cs")
     prepare_cte(app)
     selected = query_degrees.prepare(app, root)
-    degree_calls = "\n".join(f"    {Path(name).stem}Controls.Run(Check);" for name in selected)
+    calls = []
+    for filename in selected:
+        controls = Path(filename).stem + "Controls"
+        if "internal static DynamicRecord[] NavigationValues" in (app / filename).read_text():
+            calls.append(f"{controls}.NavigationValues = navigationValues;")
+        calls.append(f"{controls}.Run(Check);")
+    degree_calls = "\n".join(calls)
     project = app / "Seek.csproj"
     project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework>
 <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup><ItemGroup>
@@ -26,6 +32,7 @@ foreach (int limit in new[] { 32766, 41 }) {
     var services = new SqliteServices(profile, SqliteServices.DefaultCodecs);
     var cteSession = Korda.Orm.Execution.OrmSession.Borrow(connection, profile, services);
     CteCaptureConsumer.Verify(cteSession);
+    var navigationValues = RelationalMetadataConsumer.Prepare(connection, cteSession);
     void Check(string id, int expected, bool hint, System.Func<Korda.Orm.Execution.OrmSession, int> compiled,
         System.Func<Korda.Orm.Execution.OrmSession, int> ordinary) =>
         CteDegreeConsumer.Verify(cteSession, profile.Family, id, expected, hint, compiled, ordinary);

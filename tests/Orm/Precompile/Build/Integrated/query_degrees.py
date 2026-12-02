@@ -10,8 +10,11 @@ def prepare(app, root):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     cases = root / "query-degree-sources"
     shutil.copyfile(corpus / "CteDegreeConsumer.cs.txt", app / "CteDegreeConsumer.cs")
+    shutil.copyfile(corpus / "RelationalMetadataConsumer.cs.txt", app / "RelationalMetadataConsumer.cs")
     selected = {}
     for generator, manifest, groups in (
+        ("field_metadata", "field-metadata", ("FieldMetadata00", "FieldMetadata10")),
+        ("relational_metadata", "relational-metadata", ("RelationalMetadata07", "RelationalMetadata09")),
         ("cte_degrees", "cte-degrees", ("CteDegree02", "CteDegree22")),
         ("cte_queries", "cte-prefix-queries", ("CteQuery01", "CteQuery22")),
         ("select_degrees", "select-degrees", ("SelectDegree01", "SelectDegree03", "SelectDegree22")),
