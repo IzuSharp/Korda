@@ -2,7 +2,8 @@ namespace Korda.Orm;
 
 internal static class MySqlJsonScalarOutcomeWriter
 {
-    internal static void Write(JsonConstructionNode node, SqlNode document, string path, string store, JsonNumberTarget? bounded, ISqlWriter writer)
+    internal static void Write(JsonConstructionNode node, SqlNode document, string path, string store, JsonNumberTarget? bounded, ISqlWriter writer,
+        MySqlJsonMemberChain? chain = null)
     {
         string prefix = MySqlJsonScalarScope.Prefix(node, writer, Unsupported);
         string extracted = prefix + "s", converted = prefix + "j";
@@ -42,10 +43,16 @@ internal static class MySqlJsonScalarOutcomeWriter
         writer.Write(" AS w");
         if (wideTemporal is not null)
             writer.Write(", JSON_VALUE(" + extracted + ".v, '$' RETURNING " + wideTemporal + " NULL ON EMPTY NULL ON ERROR) AS full_value");
-        writer.Write(" FROM JSON_TABLE(CAST(");
-        writer.Visit(document, 0);
-        writer.Write(" AS JSON), '$' COLUMNS(present INT EXISTS PATH " + literal + ", v JSON PATH " + literal +
-            " NULL ON EMPTY NULL ON ERROR)) AS " + extracted + " LIMIT 1) AS " + converted + ")");
+        writer.Write(" FROM ");
+        if (chain is not null) chain.WriteScalarInput(document, writer);
+        else
+        {
+            writer.Write("JSON_TABLE(CAST(");
+            writer.Visit(document, 0);
+            writer.Write(" AS JSON), '$' COLUMNS(present INT EXISTS PATH " + literal + ", v JSON PATH " + literal +
+                " NULL ON EMPTY NULL ON ERROR))");
+        }
+        writer.Write(" AS " + extracted + " LIMIT 1) AS " + converted + ")");
 
         string? Outcome(DocumentOutcome outcome, bool empty)
         {
