@@ -81,7 +81,11 @@ def example(row, method):
             proposed = "Sql.Excluded(Sql.Excluded(val).GetExcludedField())"
         elif name == "WithExcludedField":
             proposed = "Sql.Excluded(slot).WithExcludedField(val)"
-        command = base + f".OnConflict(id).BeginUpdate().Set(val,{proposed}).AsInsert()"
+        if row["DeclaringType"] == "org.jooq.util.mysql.MySQLDSL":
+            mode = "AnyUpdate"
+            command = base + f".OnDuplicateKeyUpdate().Set(val,{proposed}).AsInsert()"
+        else:
+            command = base + f".OnConflict(id).BeginUpdate().Set(val,{proposed}).AsInsert()"
     else:
         return None
     return setup + "return " + command + ".Execute(session);", mode, result, "Foreign" if foreign else "Portable"

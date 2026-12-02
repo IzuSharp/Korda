@@ -13,7 +13,8 @@ internal static class InsertArbiterConsumer
         if (family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite)
         {
             Run("CREATE UNIQUE INDEX IF NOT EXISTS arbiter_only_active ON write_arbiter_partial(slot) WHERE active");
-            Run("CREATE UNIQUE INDEX IF NOT EXISTS arbiter_active_equals_true ON write_arbiter_partial(slot) WHERE active = TRUE");
+            string boolean = family == DatabaseFamily.Sqlite ? "1" : "TRUE";
+            Run($"CREATE UNIQUE INDEX IF NOT EXISTS arbiter_active_equals_true ON write_arbiter_partial(slot) WHERE active = {boolean}");
         }
     }
 
