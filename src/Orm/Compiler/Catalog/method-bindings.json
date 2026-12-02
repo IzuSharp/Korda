@@ -445137,7 +445137,7 @@
       "ResultRuleId": "relation.closed-source",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "unit-step"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -445185,7 +445185,7 @@
       "ResultRuleId": "relation.closed-source",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -535710,7 +535710,7 @@
       "ResultRuleId": "relation.captured-series",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -535749,7 +535749,7 @@
       "ResultRuleId": "relation.captured-series",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "unit-step"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -535797,7 +535797,7 @@
       "ResultRuleId": "relation.captured-series",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -535845,7 +535845,7 @@
       "ResultRuleId": "relation.captured-series",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -535884,7 +535884,7 @@
       "ResultRuleId": "relation.captured-series",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "unit-step"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -535932,7 +535932,7 @@
       "ResultRuleId": "relation.captured-series",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -535980,7 +535980,7 @@
       "ResultRuleId": "relation.captured-series",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -536019,7 +536019,7 @@
       "ResultRuleId": "relation.captured-series",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "unit-step"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -536067,7 +536067,7 @@
       "ResultRuleId": "relation.captured-series",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -536115,7 +536115,7 @@
       "ResultRuleId": "relation.captured-series",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.Sql.GenerateSeries",
-      "AvailabilityId": "relation.generate-series"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -541699,6 +541699,141 @@
       "EvaluationRecipeId": "capture-value",
       "ReplayRecipeId": "Korda.Orm.Sql.StringAggDistinct",
       "AvailabilityId": "aggregate.stringAggDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableFunction.Column``1(System.String,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.TableFunction",
+      "MethodName": "Column",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "relation.output-field",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "output-column.name"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TableFunction.Column",
+      "ResultRuleId": "relation.function-output",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableFunction.Column",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TableFunction.get_Shape",
+      "DeclaringType": "Korda.Orm.TableFunction",
+      "MethodName": "get_Shape",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.ResultShape",
+      "OperationId": "relation.output-shape",
+      "ReceiverRole": "Table",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.TableFunction.get_Shape",
+      "ResultRuleId": "relation.function-output",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.TableFunction.get_Shape",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonEach``1(Korda.Orm.Field{``0},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonEach",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.TableFunction",
+      "OperationId": "sqlite.json_each",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonEach",
+      "ResultRuleId": "relation.closed-source",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonEach",
+      "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.JsonTree``1(Korda.Orm.Field{``0},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "JsonTree",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.TableFunction",
+      "OperationId": "sqlite.json_tree",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 0,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.JsonTree",
+      "ResultRuleId": "relation.closed-source",
+      "EvaluationRecipeId": "structural.table-source",
+      "ReplayRecipeId": "Korda.Orm.Sql.JsonTree",
+      "AvailabilityId": "default"
     }
   ]
 }

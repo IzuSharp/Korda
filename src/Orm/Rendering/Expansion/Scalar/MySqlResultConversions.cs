@@ -114,7 +114,9 @@ internal static class MySqlResultConversions
                     visited ??= new(ReferenceEqualityComparer.Instance);
                     if (!visited.Add(column)) return false;
                     origins ??= Collect(root);
-                    return origins.Column(column.Relation, column.Name.Segments[^1], visited, Carries);
+                    return origins.Column(column.Relation, column.Name.Segments[^1], visited, Carries,
+                        (function, ordinal) => function.Operation == TableFunctionKind.GenerateSeries &&
+                            (ordinal == 0 && typeId == "int32" || ordinal == 1 && function.WithOrdinality && typeId == "int64"));
                 default:
                     return false;
             }

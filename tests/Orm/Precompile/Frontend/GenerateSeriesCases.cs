@@ -53,6 +53,9 @@ internal static class GenerateSeriesCases
         var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error);
         if (errors.Any()) throw new InvalidDataException(string.Join("\n", errors));
         var catalog = MethodBindingCatalog.Core;
+        var bindings = catalog.Bindings.Where(b => b.OperationId == "relation.generate-series").ToArray();
+        if (bindings.Length != 12 || bindings.Any(b => b.AvailabilityId != (b.ParameterRoles.Length == 2 ? "unit-step" : "default")))
+            throw new InvalidDataException("Every series signature must resolve the availability of its actual step.");
         foreach (var profile in profiles)
         {
             var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),

@@ -256,6 +256,17 @@ internal static class ScalarTests
         }
     }
 
+    internal static async Task GeneratedSeries(OrmSession session)
+    {
+        var upper = Sql.GenerateSeries(Sql.Literal(int.MaxValue - 2), Sql.Literal(int.MaxValue), Sql.Two()).As("s", "n");
+        var values = await Sql.Select(upper.Column("n", SqlTypes.Int32)).From(upper).ToListAsync(session);
+        if (!values.SequenceEqual([int.MaxValue - 2, int.MaxValue])) throw new Exception("The recursive series lost its signed Int32 output.");
+
+        var lower = Sql.GenerateSeries(Sql.Literal(int.MinValue), Sql.Literal(int.MinValue + 2), Sql.Two()).WithOrdinality("pos");
+        var numbered = await Sql.Select(lower.Column("pos", SqlTypes.Int64)).From(lower).ToListAsync(session);
+        if (!numbered.SequenceEqual([1L, 2L])) throw new Exception("The recursive series lost its one-based Int64 ordinality.");
+    }
+
     internal static async Task WidthBuckets(OrmSession session)
     {
         foreach (var (value, expected) in new (double?, int?)[] { (-1, 0), (9, 3), (16, 5), (null, null) })

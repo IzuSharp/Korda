@@ -367,7 +367,11 @@ static class LoweringTests
         Reject(() => TableFunctionWriter.TryWrite(tree.Node, new SeriesWriter(Pg)), "KORM-DIALECT-001");
         var jsonColumn = Book.Column("document", SqlTypes.Text);
         var each = Sql.JsonEach(jsonColumn).As("entry");
-        QueryValidator.Validate(Sql.Select(each.Column("type", SqlTypes.Text)).From(Book).CrossJoin(each).Node);
+        var correlated = Sql.Select(each.Column("type", SqlTypes.Text)).From(Book).CrossJoin(each);
+        QueryValidator.Validate(correlated.Node);
+        var relationSql = SqlRenderer.Render(correlated, Sqlite).Sql;
+        Expect(relationSql.Contains("json_each(", StringComparison.Ordinal) && !relationSql.Contains("LATERAL", StringComparison.Ordinal),
+            "SQLite JSON table functions must retain their implicit correlation through the complete renderer.");
         var sibling = new SeriesWriter(Sqlite);
         TableFunctionWriter.TryWrite(each.Node, sibling);
         if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_SQLITE_TABLES") is { } directory)
