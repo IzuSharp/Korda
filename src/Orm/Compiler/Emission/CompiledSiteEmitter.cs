@@ -50,7 +50,7 @@ internal static class CompiledSiteEmitter
         ScalarTerminal? terminal = null;
         if (!plan.IsNonQuery)
         {
-            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !(terminal.IsDynamicRecord && plan.StructuralQuery is not null) && plan.ScalarExpression?.Declaration?.EnumName is null && plan.DtoProjection is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !(terminal.IsDynamicRecord && plan.StructuralQuery is not null) && plan.ScalarExpression?.Declaration?.EnumName is null && plan.DtoProjection is null && plan.StructuralInputQuery?.DtoResultType is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
         else if (!(plan.DeclaredCommand is not null ? DeclaredCommandCompiler.IsTerminal(call, boundary.Operation.BindingId) :
@@ -180,7 +180,7 @@ internal static class CompiledSiteEmitter
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
         string resultType = terminal?.IsDynamicRecord is true || plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
             ? terminal!.RowType.ToDisplayString(rowFormat)
-            : plan.DtoProjection?.ResultTypeName ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
+            : plan.DtoProjection?.ResultTypeName ?? plan.StructuralInputQuery?.DtoResultType ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
         string helpers, replayQuery;
         if (plan.FixedCte is { } fixedCte)
@@ -266,7 +266,7 @@ internal static class CompiledSiteEmitter
                 }
                 else
                 {
-                    string? columnType = resultType == Orm + nameof(DynamicRecord) || plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null
+                    string? columnType = resultType == Orm + nameof(DynamicRecord) || plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null || plan.StructuralInputQuery?.DtoResultType is not null
                         ? null : resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType;
                     string initializer = plan.DtoProjection is { } dto && dto.OutputFields.Any(field => field.Member.Nested is not null)
                         ? StaticTemplateEmitter.Nested(template, profile, resultType, dto) : StaticTemplateEmitter.Flat(template, profile, resultType, columnType,

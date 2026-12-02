@@ -1,0 +1,13 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class OrderedDtoQueries
+{
+    internal static OrderedPerson Row(Func<int> age, Func<OrmSession> session)
+    {
+        var people = Table.Define(Sql.Name("pcf_ordered_people"));
+        var peopleAge = people.Column("age", SqlTypes.Int32);
+        return Sql.Select(Sql.Project<OrderedPerson>(peopleAge.As("Age"))).From(people)
+            .Where(peopleAge.Ge(Sql.Value(age()))).OrderBy(peopleAge.Asc()).First(session());
+    }
+}

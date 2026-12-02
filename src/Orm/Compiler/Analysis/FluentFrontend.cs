@@ -175,6 +175,21 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
+        if (OrderedDtoQuery.Mapping(select, scalarTerminal.RowType, model, matcher) is { } orderedDto)
+        {
+            if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            var values = select.Descendants().OfType<IInvocationOperation>().Where(c => matcher.Match(c.TargetMethod).Binding is
+                { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" }).ToImmutableArray();
+            if (!values.IsEmpty)
+            {
+                var ordered = RoutineValueInputs.Prove(select, values, matcher, model, site, token, out var problem, orderedDto);
+                if (ordered is null) return Reject(site, problem!.Origin, problem.Code, problem.Reason);
+                return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                    ordered, matcher, profiles, rejected, token), select);
+            }
+        }
         bool structuralQuery = StructuralQueryCompiler.IsStructural(select, projection!, matcher, out var capturedCalls);
         if (capturedCalls.Length != 0)
         {

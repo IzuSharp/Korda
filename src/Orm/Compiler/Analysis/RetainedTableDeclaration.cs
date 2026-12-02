@@ -16,6 +16,14 @@ internal static partial class NameInspectionLiteral
         catch (UnprovenOperand) { return null; }
     }
 
+    internal static IField? ReadRetainedPhysicalColumn(ILocalReferenceOperation local, KnownMethodMatcher matcher,
+        ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        if (UnchangedLocalInitializer(local) is not IInvocationOperation column) return null;
+        try { return PhysicalColumn(column, matcher, bindings); }
+        catch (UnprovenOperand) { return null; }
+    }
+
     internal static IOperation? UnchangedLocalInitializer(ILocalReferenceOperation local, IMethodSymbol? readOnlyMethod = null)
     {
         if (local.SemanticModel is not { } model || local.Local.RefKind != RefKind.None ||
