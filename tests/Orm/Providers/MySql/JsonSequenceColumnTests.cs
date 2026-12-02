@@ -8,9 +8,13 @@ internal static class JsonSequenceColumnTests
     internal static void Prepare(DbConnection db)
     {
         using var command = db.CreateCommand();
-        command.CommandText = "CREATE TEMPORARY TABLE json_sequence_columns (empty_text varchar(60), error_text varchar(60), empty_json json, error_json json)";
+        command.CommandText = "CREATE TEMPORARY TABLE json_sequence_columns (empty_text varchar(60), empty_json json)";
         command.ExecuteNonQuery();
-        command.CommandText = """INSERT INTO json_sequence_columns VALUES ('empty-row','error-row','{"from":"empty"}','["from-error"]')""";
+        command.CommandText = """INSERT INTO json_sequence_columns VALUES ('empty-row','{"from":"empty"}')""";
+        command.ExecuteNonQuery();
+        command.CommandText = "CREATE TEMPORARY TABLE json_sequence_errors (error_text varchar(60), error_json json)";
+        command.ExecuteNonQuery();
+        command.CommandText = """INSERT INTO json_sequence_errors VALUES ('error-row','["from-error"]')""";
         command.ExecuteNonQuery();
     }
 
@@ -27,12 +31,38 @@ internal static class JsonSequenceColumnTests
         void Check(string? text, string? expectedText, string? expectedJson, string? expectedArray)
         {
             JsonText? input = text is null ? null : JsonText.Parse(text);
-            string? value = ScalarText(session, input);
+            int reads = 0;
+            JsonText? Read()
+            {
+                reads++;
+                return input;
+            }
+            string? value = ScalarText(session, Read);
             if (value != expectedText)
                 throw new Exception($"JSON_VALUE changed its outer text default at {text}: {value}.");
-            Equal(ScalarJson(session, input), expectedJson);
-            Equal(WrappedJson(session, input), expectedArray);
+            Equal(ScalarJson(session, Read), expectedJson);
+            Equal(WrappedJson(session, Read), expectedArray);
+            if (reads != 3) throw new Exception($"The three queries read the input {reads} times.");
         }
+
+        var expected = new InvalidOperationException("document input");
+        int failures = 0;
+        JsonText? Fail()
+        {
+            failures++;
+            throw expected;
+        }
+        foreach (Action query in new Action[] {
+            () => ScalarText(session, Fail), () => ScalarJson(session, Fail), () => WrappedJson(session, Fail) })
+        {
+            try
+            {
+                query();
+                throw new Exception("The document read completed after its input failed.");
+            }
+            catch (InvalidOperationException caught) when (ReferenceEquals(caught, expected)) { }
+        }
+        if (failures != 3) throw new Exception($"The three failing inputs were read {failures} times.");
 
         static void Equal(JsonText? result, string? expected)
         {
@@ -42,32 +72,35 @@ internal static class JsonSequenceColumnTests
         }
     }
 
-    private static string? ScalarText(OrmSession session, JsonText? input)
+    private static string? ScalarText(OrmSession session, Func<JsonText?> input)
     {
         var source = Table.Define(Sql.Name("json_sequence_columns"));
         var empty = source.As("j");
-        var error = source.As("q0f");
-        return Sql.Select(Sql.JsonValue(Sql.Value(input), Sql.Literal("$.items[*]")).Returning(SqlTypes.NullableText)
+        var errors = Table.Define(Sql.Name("json_sequence_errors"));
+        var error = errors.As("q0f");
+        return Sql.Select(Sql.JsonValue(Sql.Value(input()), Sql.Literal("$.items[*]")).Returning(SqlTypes.NullableText)
             .DefaultOnEmpty(empty.Column("empty_text", SqlTypes.NullableText))
             .DefaultOnError(error.Column("error_text", SqlTypes.NullableText))).From(empty).CrossJoin(error).Single(session);
     }
 
-    private static JsonText? ScalarJson(OrmSession session, JsonText? input)
+    private static JsonText? ScalarJson(OrmSession session, Func<JsonText?> input)
     {
         var source = Table.Define(Sql.Name("json_sequence_columns"));
         var empty = source.As("f");
-        var error = source.As("q0j");
-        return Sql.Select(Sql.JsonValue(Sql.Value(input), Sql.Literal("$.items[*]")).Returning(Sql.GetDataType<JsonText?>())
+        var errors = Table.Define(Sql.Name("json_sequence_errors"));
+        var error = errors.As("q0j");
+        return Sql.Select(Sql.JsonValue(Sql.Value(input()), Sql.Literal("$.items[*]")).Returning(Sql.GetDataType<JsonText?>())
             .DefaultOnEmpty(empty.Column("empty_json", Sql.GetDataType<JsonText?>()))
             .DefaultOnError(error.Column("error_json", Sql.GetDataType<JsonText?>()))).From(empty).CrossJoin(error).Single(session);
     }
 
-    private static JsonText? WrappedJson(OrmSession session, JsonText? input)
+    private static JsonText? WrappedJson(OrmSession session, Func<JsonText?> input)
     {
         var source = Table.Define(Sql.Name("json_sequence_columns"));
         var empty = source.As("j");
-        var error = source.As("f");
-        return Sql.Select(Sql.JsonQuery(Sql.Value(input), Sql.Literal("$.items[*]")).Returning(Sql.GetDataType<JsonText?>())
+        var errors = Table.Define(Sql.Name("json_sequence_errors"));
+        var error = errors.As("f");
+        return Sql.Select(Sql.JsonQuery(Sql.Value(input()), Sql.Literal("$.items[*]")).Returning(Sql.GetDataType<JsonText?>())
             .WithUnconditionalWrapper().DefaultOnEmpty(empty.Column("empty_json", Sql.GetDataType<JsonText?>()))
             .DefaultOnError(error.Column("error_json", Sql.GetDataType<JsonText?>()))).From(empty).CrossJoin(error).Single(session);
     }
