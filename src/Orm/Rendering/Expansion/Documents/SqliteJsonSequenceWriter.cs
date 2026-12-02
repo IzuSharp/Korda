@@ -125,10 +125,10 @@ internal static class SqliteJsonSequenceWriter
             }
         }
         bool members = steps.Any(step => step.Kind == 'o');
-        bool filters = steps.Any(SqliteJsonFilter.IsFilter);
+        string filterRows = SqliteJsonFilter.Rows(steps, strict, !strict && methods.NeedsErrors);
         if (strict)
         {
-            SqliteStrictJsonSequence.Write(steps.Count, wrapMultiple, members, filters, methods, writer);
+            SqliteStrictJsonSequence.Write(steps.Count, wrapMultiple, members, filterRows, methods, writer);
             return;
         }
         const string candidate = "CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END";
@@ -157,10 +157,10 @@ internal static class SqliteJsonSequenceWriter
                 w.ord || printf('%010d%010d',s.part,a.key){{(members ? " || printf('%010d',m.key)" : "")}}{{(checkedItems ? "," + SqliteJsonItemMethods.Predicate : "")}}
               FROM walk w JOIN steps s ON s.i=w.i
               JOIN json_each(CASE WHEN s.op IN ('.','*','r'{{(members ? ",'o'" : "")}}{{itemOps}}) AND json_type(w.item)='array' THEN w.item ELSE '[0]' END) a{{memberJoin}}
-              WHERE w.item IS NOT NULL {{(filters ? "AND s.op NOT IN (" + SqliteJsonFilter.Operators + ")" : "")}} AND (s.op <> 'r' OR a.key BETWEEN
+              WHERE w.item IS NOT NULL {{(filterRows.Length != 0 ? "AND s.op NOT IN (" + SqliteJsonFilter.Operators + ")" : "")}} AND (s.op <> 'r' OR a.key BETWEEN
                 s.first + s.start_last * (CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item)-1 ELSE 0 END) AND
                 s.final + s.end_last * (CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item)-1 ELSE 0 END))
-              {{(filters ? SqliteJsonFilter.Rows(false, checkedItems) : "")}}
+              {{filterRows}}
             )
             """);
         if (checkedItems)
