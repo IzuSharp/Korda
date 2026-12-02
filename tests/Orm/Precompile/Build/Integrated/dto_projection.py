@@ -53,7 +53,7 @@ def verify_rebound_queries(manifest):
     for filename, classification in (("ReboundQueries.cs", "Compiled"), ("OrdinaryReboundQueries.cs", "RuntimeExplicit")):
         entries = [site for site in manifest["sites"] if site["source"]["logicalPath"] == filename]
         assert len(entries) == 2 and all(site["classification"] == classification and
-            site["bindingIds"][0] == "execution.single" for site in entries), entries
+            site["bindingIds"] == (["select.projection", "atom.a02.value", "execution.single"] if classification == "Compiled" else ["execution.single"]) for site in entries), entries
 
 
 def verify_frontend_captures(manifest):
