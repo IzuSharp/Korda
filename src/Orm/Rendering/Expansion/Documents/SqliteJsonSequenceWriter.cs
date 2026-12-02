@@ -6,6 +6,13 @@ internal static class SqliteJsonSequenceWriter
 {
     internal readonly record struct Step(char Kind, string Path, IReadOnlyList<SqliteJsonSubscripts.Range>? Ranges = null);
 
+    // JSON1 distinguishes its SQL text representation from the SQL/JSON item type.
+    internal const string ItemType = """
+        json_quote(CASE json_type(w.item)
+          WHEN 'integer' THEN 'number' WHEN 'real' THEN 'number' WHEN 'text' THEN 'string'
+          WHEN 'true' THEN 'boolean' WHEN 'false' THEN 'boolean' ELSE json_type(w.item) END)
+        """;
+
     // SQL/JSON lax member access unwraps one array level. Numeric access wraps a
     // non-array as a singleton. An explicit wildcard consumes one array level.
     internal static List<Step>? Parse(string path, out bool strict)
@@ -33,7 +40,17 @@ internal static class SqliteJsonSequenceWriter
                     if (i >= path.Length) return null;
                     i++;
                 }
-                else while (i < path.Length && path[i] is not ('.' or '[')) i++;
+                else
+                {
+                    while (i < path.Length && path[i] is not ('.' or '[')) i++;
+                    var member = path.AsSpan(start + 1, i - start - 1);
+                    if (member.Equals("size()", StringComparison.OrdinalIgnoreCase) ||
+                        member.Equals("type()", StringComparison.OrdinalIgnoreCase))
+                    {
+                        steps.Add(new(char.ToLowerInvariant(member[0]), ""));
+                        continue;
+                    }
+                }
             }
             else if (path[start] == '[')
             {
@@ -95,7 +112,7 @@ internal static class SqliteJsonSequenceWriter
         }
         // Duplicate object names follow the last matching member. Removing an
         // earlier match preserves both the next member and its original JSON number.
-        writer.Write("""
+        writer.Write($$"""
             ), walk(i, item, ord) AS (
               SELECT 0,d,''
               UNION ALL
@@ -104,6 +121,8 @@ internal static class SqliteJsonSequenceWriter
                   SELECT CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END,0
                   UNION ALL SELECT json_remove(doc,s.p),n+1 FROM member WHERE json_remove(doc,s.p) -> s.p IS NOT NULL
                 ) SELECT doc -> s.p FROM member ORDER BY n DESC LIMIT 1)
+                WHEN 't' THEN {{ItemType}}
+                WHEN 's' THEN CAST(CASE WHEN json_type(w.item)='array' THEN json_array_length(w.item) ELSE 1 END AS TEXT)
                 WHEN '[' THEN CASE WHEN json_type(w.item)='array' THEN w.item -> s.p WHEN s.p IN ('$[0]','$[#-1]') THEN w.item END
                 ELSE CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END END,
                 w.ord || printf('%010d%010d',s.part,a.key)
