@@ -1,0 +1,87 @@
+using Korda.Orm.Compiler.Model;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal sealed partial class StructuralSqlOperand
+{
+    private bool TryReadCase(IOperation input, out object? value)
+    {
+        value = null;
+        if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding) return false;
+        var method = call.TargetMethod;
+        string name = method.Name;
+        var rule = binding.ResultRuleId;
+        if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != "Korda.Orm." + method.ContainingType.MetadataName + "." + name) return false;
+        if (rule == "conditional.captured" && ReferenceEquals(call, CapturedCall))
+        {
+            value = CaptureCase(call, binding);
+            return true;
+        }
+        if (rule is not ("case.staged" or "conditional.closed-model" or "conditional.parameter" or "conditional.mixed")) return false;
+        if (rule is "conditional.parameter" or "conditional.mixed" && windowHandles is null) return false;
+        var args = new object?[method.Parameters.Length];
+        var receiver = call.Instance is { } original ? Read(original, original.Type!) : null;
+        foreach (var argument in call.Arguments)
+        {
+            var parameter = argument.Parameter!;
+            if (parameter.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T } collection)
+                args[parameter.Ordinal] = collection.TypeArguments[0] is INamedTypeSymbol { Name: "KeyValuePair" }
+                    ? ReadCasePairs(argument.Value) : CollectionElements(argument.Value);
+            else if (parameter.Type is IArrayTypeSymbol { ElementType: INamedTypeSymbol { IsTupleType: true } })
+                args[parameter.Ordinal] = ReadCasePairs(argument.Value);
+            else args[parameter.Ordinal] = ReadOperatorOperand(argument.Value, parameter.Type);
+        }
+        if (method.ContainingType.Name == nameof(CaseModel) && args[0] is IField body)
+            value = StructuralFieldDispatch.Visit(body, new StructuralCase.BranchModel(name, args.ElementAtOrDefault(1), input), input);
+        else if (method.ContainingType.Name == nameof(FieldOperations) && args is [IField first, IField second])
+            value = StructuralCase.NullFunction(name, first, second, input);
+        else if (method.ContainingType.Name == nameof(CaseOperations) && args[0] is StructuralCase.IStage stage)
+            value = stage.Advance(name, args[1..], input);
+        else if (method.ContainingType.Name == "CaseValueStep" && receiver is IField operand && args is [StructuralCase.Pairs fields] &&
+            name == nameof(CaseValueStep<int>.MapFields) && fields.Items.FirstOrDefault().Second is IField result)
+            value = StructuralCase.FirstMap(operand, fields, result.TypeDescriptor, input);
+        else value = (method.ContainingType.Name, name, args) switch
+        {
+            (nameof(Sql), nameof(Sql.Case), [SqlTypeDescriptor type]) => StructuralCase.Start(type, null, input),
+            (nameof(Sql), nameof(Sql.Case), [IField field, SqlTypeDescriptor type]) => StructuralCase.Start(type, field, input),
+            (nameof(Sql), nameof(Sql.Case) or nameof(Sql.Choose), [IField field]) => field,
+            (nameof(Sql), nameof(Sql.When), [Condition predicate, IField field]) =>
+                ((StructuralCase.IStage)StructuralCase.Start(field.TypeDescriptor, null, input)).Advance(name, [predicate, field], input),
+            (nameof(Sql), nameof(Sql.Decode), [IField field, IField alternative, StructuralCase.Pairs branches]) =>
+                StructuralFieldDispatch.Visit(alternative, new StructuralCase.DecodeResult(field, branches, input), input),
+            _ => throw StructuralCase.Unknown(input)
+        };
+        IncludesStructuralQuery |= rule != "case.staged";
+        recipes.Add(binding.ReplayRecipeId);
+        return true;
+    }
+
+    private StructuralCase.Pairs ReadCasePairs(IOperation value)
+    {
+        while (value is IConversionOperation { OperatorMethod: null } conversion) value = conversion.Operand;
+        var pairs = value switch
+        {
+            IArrayCreationOperation { Initializer: { } array } => array.ElementValues,
+            ICollectionExpressionOperation { ConstructMethod: null } list when list.Elements.All(e => e is not ISpreadOperation) => list.Elements,
+            _ => throw StructuralCase.Unknown(value)
+        };
+        return new([.. pairs.Select(ReadPair)]);
+        (object?,object?) ReadPair(IOperation pair)
+        {
+            if (pair is IConversionOperation { OperatorMethod: null } conversion) pair = conversion.Operand;
+            if (pair is ITupleOperation { Elements: [var key, var result] })
+                return (ReadOperatorOperand(key, key.Type!), ReadOperatorOperand(result, result.Type!));
+            if (pair is IObjectCreationOperation { Type: INamedTypeSymbol type, Arguments.Length: 2, Initializer: null } creation &&
+                type.OriginalDefinition.ToDisplayString() == "System.Collections.Generic.KeyValuePair<TKey, TValue>" &&
+                type.ContainingAssembly.Identity.IsStrongName && type.ContainingAssembly.Name is "System.Runtime" or "System.Private.CoreLib" or "mscorlib")
+            {
+                var fields = new object?[2];
+                foreach (var arg in creation.Arguments) fields[arg.Parameter!.Ordinal] = ReadOperatorOperand(arg.Value, arg.Parameter.Type);
+                return (fields[0], fields[1]);
+            }
+            throw StructuralCase.Unknown(pair);
+        }
+    }
+}

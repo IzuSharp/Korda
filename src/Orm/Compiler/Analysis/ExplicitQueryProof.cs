@@ -15,7 +15,7 @@ internal static class ExplicitQueryProof
     {
         var mixedCalls = query.Descendants().OfType<IInvocationOperation>()
             .Select(call => (Call: call, Binding: matcher.Match(call.TargetMethod).Binding))
-            .Where(pair => pair.Binding?.ResultRuleId is "window.mixed" or "comparison.mixed").ToArray();
+            .Where(pair => pair.Binding?.ResultRuleId is "window.mixed" or "comparison.mixed" or "conditional.mixed").ToArray();
         bool combined = ReferenceEquals(render, bind);
         if (mixedCalls.Length > 1) return null;
         bool mixed = mixedCalls.Length == 1;
@@ -78,9 +78,17 @@ internal static class ExplicitQueryProof
             var call = mixedCalls[0].Call;
             var fieldReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>(), known);
             if (ScalarValueType.Find(rawArgument.Parameter!.Type) is not { } carrier ||
-                !fieldReader.TryRead(call.Arguments.Single(a => a.Parameter!.Ordinal == 0), out var value, out _) || value is not IField source)
+                !fieldReader.TryRead(call.Arguments.Single(a => a.Parameter!.Ordinal == 0), out var value, out _))
                 return null;
-            var type = mixedCalls[0].Binding!.ResultRuleId == "comparison.mixed" || rawArgument.Parameter.Ordinal == 2 ? source.TypeDescriptor : SqlTypes.Int32.Descriptor;
+            var type = value switch
+            {
+                StructuralCase.IStage stage when mixedCalls[0].Binding!.ResultRuleId == "conditional.mixed" =>
+                    rawArgument.Parameter.Name == "match" ? stage.OperandType : stage.ResultType,
+                IField source when mixedCalls[0].Binding!.ResultRuleId == "comparison.mixed" || rawArgument.Parameter.Ordinal == 2 => source.TypeDescriptor,
+                IField => SqlTypes.Int32.Descriptor,
+                _ => null
+            };
+            if (type is null) return null;
             if (type != carrier.Descriptor && !(type == SqlTypes.NullableText.Descriptor && carrier.Descriptor == SqlTypes.Text.Descriptor)) return null;
             var placeholder = SqlSemanticBuilder.Parameter(new SlotId(1), type);
             var frozen = StructuralArrayModel.RecoverField(new SqlFieldOperand(placeholder, ParameterValues.Empty, type), type, rawArgument);
