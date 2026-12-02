@@ -5,7 +5,7 @@ import sqlite3
 
 def verify(db, directory):
     calls = []
-    for name in ("doc", "empty", "error"):
+    for name in ("doc", "empty", "error", "first", "next", "inner"):
         def tick(value, label=name):
             calls.append(label)
             return value
@@ -19,6 +19,15 @@ def verify(db, directory):
         value = db.execute(sql(case), params).fetchone()[0]
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
+
+    check("composed-case", ('{}', 1, "left", "right", "bad"), "left", ("doc", "first"))
+    check("composed-case", ('{}', 0, "left", "right", "bad"), "right", ("doc", "next"))
+    check("composed-case", ('{"n":"present"}', 0, "left", "right", "bad"), "present")
+    check("composed-case", ('invalid', 0, "left", "right", "bad"), "bad", ("doc", "error"))
+    check("composed-coalesce", ('{}', "left", "right"), "left", ("doc", "first"))
+    check("composed-coalesce", ('{}', None, "right"), "right", ("doc", "first", "next"))
+    check("composed-coalesce", ('{"n":null}', None, "right"), None)
+    check("nested-volatile", ('{"n":"outer"}',), "outer", ("inner", "doc"))
 
     for case in ("boolean", "boolean-sequence"):
         sequence = case.endswith("sequence")
@@ -153,6 +162,28 @@ def verify(db, directory):
                 else:
                     raise AssertionError((base, invalid, "selected incompatible container outcome"))
 
+    for label, document, serialized, scalar in (
+        ("members", '[{"n":4},{"n":3}]', "[4,3]", 19),
+        ("members", '[{},{"n":null}]', "null", None),
+        ("members", '[[{"n":7}]]', None, 17),
+        ("members", '{"n":1,"\\u006e":3.200e1}', "3.200e1", 19),
+        ("members", '{"n":1,"n":2,"n":null}', "null", None),
+        ("wildcard-members", '[{"n":1.200e+2},{"n":9007199254740993001}]', "[1.200e+2,9007199254740993001]", 19),
+        ("nested-member", '[{"n":[{"v":5}]},{"n":{"v":7}}]', "[5,7]", 19),
+        ("first", '{"n":"37"}', '"37"', 37),
+        ("last", '{"n":null}', 'null', None),
+        ("prior", '{"n":1}', None, 17),
+        ("mixed", '{"n":[{"v":7},{"v":1},{"z":0}]}', "[7,1]", 19),
+        ("nested-arrays", '{"n":[[{"v":2},{"v":1}],[{"v":3}]]}', "[2,1,3]", 19),
+    ):
+        check("lax-" + label, (document,), serialized)
+        check("lax-scalar-" + label, (document,), scalar)
+
+    many = list(range(12, -1, -1))
+    grouped = json.dumps([{"n": value} for value in many])
+    check("lax-wildcard-members", (grouped,), json.dumps(many, separators=(",", ":")))
+    check("lax-scalar-wildcard-members", (grouped,), 19)
+
     for label, results in (
         ("plain", ("\"hi\"", "null", "[1,2]", "error")),
         ("conditional", ("\"hi\"", "null", "[1,2]", "[null,12,\"λ\",{}]")),
@@ -264,3 +295,7 @@ def verify(db, directory):
     result = db.execute(sql("correlated") + " FROM outer_rows ORDER BY rowid").fetchall()
     assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
     assert calls == ["doc", "doc", "empty", "doc", "empty", "doc"], calls
+    calls.clear()
+    result = db.execute(sql("correlated-nested") + " FROM outer_rows ORDER BY rowid").fetchall()
+    assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
+    assert calls == ["inner", "doc", "inner", "doc", "empty", "inner", "doc", "empty", "inner", "doc"], calls

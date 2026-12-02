@@ -77,6 +77,13 @@ internal static class SqliteJsonPathCases
                 Emit("query-" + label + "-containers", result.WithJsonOnEmpty(JsonPathOutcome.EmptyArray).WithJsonOnError(JsonPathOutcome.EmptyObject), doc);
             }
         }
+        var pick = Sql.Value(Sql.Param("pick", SqlTypes.Int32));
+        var first = Tick("tick_first", emptyText);
+        var next = Tick("tick_next", errorText);
+        var choice = Sql.Case().When(pick.Gt(Sql.Literal(0)), first).Else(next);
+        Emit("composed-case", text.DefaultOnEmpty(choice).DefaultOnError(Tick("tick_error", errorText)), doc, pick, emptyText, errorText, errorText);
+        Emit("composed-coalesce", text.DefaultOnEmpty(Sql.Coalesce(first, next).Cast(SqlTypes.NullableText)), doc, emptyText, errorText);
+        Emit("nested-volatile", Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", vector)), path).Returning(SqlTypes.NullableText), doc);
         var serialized = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableText);
         Emit("serialized-defaults", serialized.DefaultOnEmpty(Tick("tick_empty", emptyText)).DefaultOnError(Tick("tick_error", errorText)),
             doc, emptyText, errorText);
@@ -118,8 +125,21 @@ internal static class SqliteJsonPathCases
         var j = outer.Column("j", type);
         Emit("bound", Sql.JsonQuery(doc, path).WithUnconditionalWrapper(), doc);
         Emit("correlated", Sql.JsonValue(Tick("tick_doc", d), path).DefaultOnEmpty(Tick("tick_empty", j)));
+        Emit("correlated-nested", Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", d)), path)
+            .Returning(SqlTypes.NullableText).DefaultOnEmpty(Tick("tick_empty", outer.Column("j", SqlTypes.NullableText))));
 
-        foreach (var invalid in new[] { "$.items[*].x", "$[*][*]", "$.*", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483647]", "$[#-1]", "$[last to 3]" })
+        foreach (var (label, expression) in new[] {
+            ("members", "$.n"), ("nested-member", "$.n.v"), ("wildcard-members", "$[*].n"),
+            ("mixed", "$.n[*].v"), ("nested-arrays", "$.n[*][*].v"),
+            ("first", "$.n[0]"), ("last", "$.n[last]"), ("prior", "$.n[last-1]") })
+        {
+            var source = Sql.Literal(expression, SqlTypes.Text);
+            Emit("lax-" + label, Sql.JsonQuery(input, source).WithConditionalWrapper().Returning(type), doc);
+            Emit("lax-scalar-" + label, Sql.JsonValue(input, source).Returning(SqlTypes.NullableInt32)
+                .DefaultOnEmpty(Sql.Literal((int?)17, SqlTypes.NullableInt32))
+                .DefaultOnError(Sql.Literal((int?)19, SqlTypes.NullableInt32)), doc);
+        }
+        foreach (var invalid in new[] { "$.*", "$[*].*", "$[**]", "$.n[*].", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483647]", "$[#-1]", "$[last to 3]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
@@ -131,12 +151,14 @@ internal static class SqliteJsonPathCases
         var aggregate = Sql.Aggregate(new SqlFunctionSignature<JsonText?>(Sql.Name("group_json"), type, "fixture.tick",
             RoutineVolatility.Volatile, type.Descriptor), doc);
         Reject(value.DefaultOnError(aggregate), "default");
+        Reject(value.DefaultOnError(Sql.Coalesce(aggregate, empty)), "default");
+        Reject(Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", doc)), path).Returning(type), "evaluation");
         Reject(value, "profile", profile with { MinimumVersion = new Version(3, 40) });
         var caps = ExpansionCatalog.Describe(profile);
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
-            foreach (string pathScope in new[] { "single-target", "terminal-array" })
+            foreach (string pathScope in new[] { "single-target", "terminal-array", "array-steps" })
             {
                 if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||
                     id != "document.json-value" && new[] { "text", "boolean", "int16", "int32", "int64", "uuid" }.Any(typeId =>
@@ -152,7 +174,7 @@ internal static class SqliteJsonPathCases
         {
             var slots = new List<ParameterNode>();
             var writer = new TestWriter(profile, slots.Add);
-            bool useVector = label is not ("correlated" or "bound");
+            bool useVector = label is not ("correlated" or "correlated-nested" or "bound");
             var sql = useVector
                 ? "WITH input_rows(v) AS (SELECT " + writer.Render(doc.Node) + ") SELECT " + writer.Render(field.Node) + " FROM input_rows"
                 : "SELECT " + writer.Render(field.Node);

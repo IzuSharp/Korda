@@ -4,8 +4,8 @@ using System.Text.Json;
 
 namespace Korda.Orm;
 
-// This grammar admits at most one item. Keep quoted member tokens intact on
-// MySQL/MariaDB and express the same subscript in each engine's path dialect.
+// Normalize fixed member names and array subscripts. Preserve quoted member tokens
+// on MySQL/MariaDB and express a relative subscript in the engine's path dialect.
 internal static class SingleTargetJsonPath
 {
     internal static string? Normalize(string path, DatabaseFamily family)

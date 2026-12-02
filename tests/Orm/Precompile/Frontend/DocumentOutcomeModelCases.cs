@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Text;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using Korda.Orm;
 using Korda.Orm.Compiler.Model;
@@ -73,6 +74,26 @@ internal static partial class ArrayQueryCases
         if (uuid.Plan is null || uuid.Plan.Variants.Single().Templates.Count != 1 ||
             !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(uuidCompilation, uuid.Plan, out _, out _))
             throw new InvalidDataException("A captured nullable UUID default must retain its SQL/JSON result and wrapper: " + uuid.Diagnostic);
+        const string composed = """
+            #nullable enable
+            using Korda.Orm; using Korda.Orm.Execution;
+            class TextOutcome {
+                string? Read(OrmSession session, JsonText? document, string? first, string? second) =>
+                    Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableText)
+                        .DefaultOnEmpty(Sql.Coalesce(Sql.Value(first, SqlTypes.NullableText), Sql.Value(second, SqlTypes.NullableText))
+                            .Cast(SqlTypes.NullableText))).Single(session);
+            }
+            """;
+        var textSource = SourceText.From(composed, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var textTree = CSharpSyntaxTree.ParseText(textSource, path: Path.GetFullPath("TextOutcome.cs"));
+        var textCompilation = basis.WithOptions(basis.Options.WithSpecificDiagnosticOptions(
+            basis.Options.SpecificDiagnosticOptions.SetItem("CS8620", ReportDiagnostic.Error))).AddSyntaxTrees(textTree);
+        var typed = FluentFrontend.Analyze(textCompilation, textTree, textTree.FilePath,
+            Convert.ToHexStringLower(textSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, [sqlite],
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).Single();
+        if (typed.Plan is null || !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(textCompilation, typed.Plan, out var typedEdit, out _))
+            throw new InvalidDataException("A nullable text fallback must retain its cast: " + typed.Diagnostic);
+        Korda.Orm.Compiler.Rewrite.RewriteVerifier.Apply(textCompilation, [typedEdit]);
         const string rejected = """
             using Korda.Orm; using Korda.Orm.Execution;
             class BadOutcome {
