@@ -25,6 +25,16 @@ def verify(db, directory):
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
 
+    for number in (0, 1, -1, 9007199254740993, -(2**63), 2**63-1, None):
+        # A REAL fallback of 0 or 1 must remain distinct from the null/error markers.
+        for fallback in (None, 0.0, -0.0, 1.0, -0.25, 1.0000000000000002, float("-inf"), float("inf")):
+            result = float(number) if number is not None else None
+            check("independent-float-value", (number, fallback), result, ())
+            check("independent-float-query", (number, fallback), result if number is not None else fallback, ())
+            check("independent-float-wrapped", (number, fallback), fallback, ())
+            check("independent-float-absent", (fallback,), fallback, ())
+    check("independent-float-literal", (), 0.5, ())
+
     for shape in ("index", "last", "query-index", "query-last"):
         for raw, expected in ((None, None), ("2024-02-29T23:59:59.999999", "2024-03-01T00:00:00.000000"),
                               ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000")):
