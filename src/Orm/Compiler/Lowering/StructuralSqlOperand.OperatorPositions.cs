@@ -63,6 +63,11 @@ internal sealed partial class StructuralSqlOperand
             ImmutableArray<object?> elements;
             if (tuple is ITupleOperation terms)
                 elements = [.. terms.Elements.Select(t => ReadOperatorOperand(t, t.Type!))];
+            else if (constructor.Model.Count == 1 && tuple is IInvocationOperation
+                { TargetMethod: { IsStatic: true, Arity: 1, Name: "Create" } create, Arguments: [var one] } &&
+                create.ContainingType.ToDisplayString() == "System.ValueTuple" &&
+                create.ContainingAssembly.Identity.Equals(create.ReturnType.BaseType?.ContainingAssembly.Identity))
+                elements = [ReadOperatorOperand(one.Value, one.Parameter!.Type)];
             else if (tuple is IDefaultValueOperation && constructor.Model.Count == 0) elements = [];
             else throw StructuralOperatorView.Unproved(argument);
             result = constructor.Model.Construct(elements, input);

@@ -10,6 +10,9 @@ def verify(root, config, version, env, run):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     sys.path.insert(0, str(corpus))
     try:
+        from operator_model_sources import write as write_operators
+        from declared_fragment_sources import write as write_fragments
+        from operator_fragment_consumer import prepare as prepare_operators_and_fragments
         from aggregate_factories import write as write_aggregates
         from aggregate_factory_consumer import prepare as prepare_aggregates
         from value_cast_consumer import prepare
@@ -111,6 +114,17 @@ def verify(root, config, version, env, run):
     windows = [row for path in ("window-frame-sources.json", "e00-analytic-sources.json", "e10-analytic-sources.json")
                for row in json.loads((sources / path).read_bytes())]
     prepare_windows(sources, app, sorted({r["group"] for r in windows}))
+    write_operators(sources, only={
+        "org.jooq.impl.QOM.UOperator1.$constructor.ae522cfac20fbb40bc0e81f5",
+        "org.jooq.impl.QOM.UOperator8.$constructor.da6a7292684f01061e988a9e",
+    })
+    write_fragments(sources, only_families=("Sqlite",), only={
+        "org.jooq.CreateTableStorageStep.storage.597c4ea9e043f010b82f532f",
+        "org.jooq.impl.DSL.list.188e0e9b38f4afa12cdba3a8",
+        "org.jooq.impl.DSL.raw.d40ad2566896675fcd9d1a14",
+    })
+    declared_models = prepare_operators_and_fragments(sources, app)
+    assert len(declared_models) == 5
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
@@ -136,6 +150,7 @@ foreach (int limit in new[] {32766, 41})
     DocumentOperandChecks.Verify(session, profile.Family);
     DocumentFunctionChecks.Verify(session, profile.Family);
     WindowSourceConsumer.Run(connection, session, profile.Family, limit == 41);
+    OperatorFragmentSourceChecks.Run(connection, session, profile.Family, limit == 41);
 }
 """)
     run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Auto", env=env)
@@ -145,7 +160,7 @@ foreach (int limit in new[] {32766, 41})
     seed, = [site for site in sites if Path(site["source"]["logicalPath"]).name == "ConditionConsumer.cs"]
     assert seed["classification"] == "RuntimeExplicit"
     declarations = [site for site in sites if site is not seed]
-    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + len(windows) + 1
+    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + len(windows) + len(declared_models) + 1
     rejected = [site for site in declarations if site["classification"] == "RuntimeProfileUnknown"]
     rejected_names = set()
     for site in rejected:

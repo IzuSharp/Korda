@@ -43,6 +43,8 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/pattern_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/case_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/condition_sources.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/declared_fragment_sources.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/operator_model_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/routine_composite_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/array_declarations.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/xml_declarations.py", row_fields], check=True)
