@@ -43,6 +43,19 @@ internal static partial class MariaJsonColumnMembers
         for (int index = 0; index < chain.Steps.Count; index++)
         {
             string i = (index + 1).ToString(CultureInfo.InvariantCulture);
+            if (chain.Steps[index] is MySqlJsonMemberChain.Filter filter)
+            {
+                string expand = chain.Strict ? "FALSE" : "JSON_TYPE(" + previous + ")='ARRAY'";
+                string candidate = "CASE WHEN " + expand + " THEN e" + i + ".v ELSE " + previous + " END";
+                writer.Write(" LEFT JOIN JSON_TABLE(CASE WHEN " + expand + " THEN " + previous +
+                    " ELSE '[0]' END,'$[*]' COLUMNS(n FOR ORDINALITY,v JSON PATH '$')) AS e" + i +
+                    " ON (" + found + ") LEFT JOIN JSON_TABLE(COALESCE(" + candidate +
+                    ",'null'),'$' COLUMNS(n FOR ORDINALITY,v JSON PATH '$')) AS a" + i + " ON e" + i + ".n IS NOT NULL AND ");
+                filter.Predicate.WritePredicate(candidate, chain.Strict, false, writer);
+                previous = Item(i, true);
+                found = Found(i, true);
+                continue;
+            }
             if (chain.Steps[index] is MySqlJsonMemberChain.ArrayElements)
             {
                 string isArray = "COALESCE(JSON_TYPE(" + previous + "),'NULL')='ARRAY'";
@@ -113,11 +126,13 @@ internal static partial class MariaJsonColumnMembers
             string invalid = step is MySqlJsonMemberChain.ArrayElements
                 ? "COALESCE(JSON_TYPE(" + input + "),'NULL')<>'ARRAY'"
                 : "NOT COALESCE(" + found + ",FALSE)";
-            errors.Add("(" + active + " AND " + invalid + ")");
+            // A false or unknown filter removes the candidate even in strict mode.
+            if (step is not MySqlJsonMemberChain.Filter)
+                errors.Add("(" + active + " AND " + invalid + ")");
             active = found;
             input = Item(i, direct);
         }
-        return "MAX(" + string.Join(" OR ", errors) + ")";
+        return errors.Count == 0 ? "FALSE" : "MAX(" + string.Join(" OR ", errors) + ")";
     }
 
     private static string Found(string i, bool subscript) => subscript ? "a" + i + ".n IS NOT NULL" :
