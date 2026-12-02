@@ -66,7 +66,7 @@ internal static class StructuralQueryCompiler
     private static IOperation Unwrap(IOperation value) =>
         value is IConversionOperation { OperatorMethod: null, Conversion.IsReference: true } cast ? cast.Operand : value;
 
-    internal static StructuralQuery? Prove(IInvocationOperation source, KnownMethodMatcher matcher, out ScalarProblem? problem)
+    internal static StructuralQuery? Prove(IOperation source, KnownMethodMatcher matcher, out ScalarProblem? problem)
     {
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
