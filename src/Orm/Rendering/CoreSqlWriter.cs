@@ -36,12 +36,20 @@ internal static class CoreSqlWriter
                 WriteLiteral(literal, w);
                 break;
             case ColumnNode column:
+                string? ordinalType = (column.DocumentOrdinality, w.Profile.Family) switch
+                {
+                    (DocumentOrdinalitySource.XmlTable, DatabaseFamily.PostgreSql) => "bigint",
+                    (DocumentOrdinalitySource.JsonTable, DatabaseFamily.MariaDb) => "SIGNED",
+                    _ => null
+                };
+                if (ordinalType != null) w.Write("CAST(");
                 if (w.Scope.UnqualifiedTarget != column.Relation)
                 {
                     w.Write(w.Identifier(w.Scope.Relation(column.Relation)));
                     w.Write(".");
                 }
                 w.Write(w.Identifier(column.Name));
+                if (ordinalType != null) w.Write(" AS " + ordinalType + ")");
                 break;
             case TableNode table:
                 w.Write(w.Identifier(table.Name));

@@ -357,6 +357,7 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
                 return;
             case ColumnNode n:
                 Fields(n.Relation, n.Name, n.Type, n.ConversionId);
+                if (n.DocumentOrdinality is { } source) Fields(nameof(n.DocumentOrdinality), source);
                 return;
             case CommentOn n:
                 Fields(nameof(CommentOn), n.Target, n.HasValue, n.Comment, n.ModelTargets,
