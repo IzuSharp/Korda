@@ -5,8 +5,8 @@ import json
 def write(directory):
     directory.mkdir(parents=True, exist_ok=True)
     groups = [('Date', 'DateOnly', 'NullableDate', (6,)),
-              ('Time', 'TimeOnly', 'NullableTime', (0, 3, 6)),
-              ('Stamp', 'DateTime', 'NullableTimestamp', (0, 3, 6))]
+              ('Time', 'TimeOnly', 'NullableTime', range(7)),
+              ('Stamp', 'DateTime', 'NullableTimestamp', range(7))]
     methods, cases = [], []
     for kind, carrier, prop, precisions in groups:
         for p in precisions:
@@ -43,8 +43,8 @@ def write(directory):
         TimeOnly? TimeResult(TimeOnly? value, int p) => value is null ? null : new TimeOnly(RoundTicks(value.Value.Ticks, p));
         DateTime? StampResult(DateTime? value, int p) => value is null ? null : new DateTime(RoundTicks(value.Value.Ticks, p), DateTimeKind.Unspecified);
         DateOnly?[] dates = [null, new(2000,2,29), new(2024,3,1), new(1900,3,1)];
-        TimeOnly?[] times = [null, new(0,0), new(9,10,11,123,499), new(9,10,11,123,500), new(9,59,59,999,999)];
-        DateTime?[] stamps = [null, new(2000,2,29), new(2024,2,29,23,59,59,999,999), new(2024,12,31,23,59,59,999,999), new(2024,3,1,0,0,0,0,500)];
+        TimeOnly?[] times = [null, new(9,10,11,555,555), new(9,10,11,444,444), new(0,0), new(9,10,11,123,499), new(9,10,11,123,500), new(9,59,59,999,999)];
+        DateTime?[] stamps = [null, new(2024,2,29,9,10,11,555,555), new(2024,2,29,9,10,11,444,444), new(2000,2,29), new(2024,2,29,23,59,59,999,999), new(2024,12,31,23,59,59,999,999), new(2024,3,1,0,0,0,0,500)];
         void Check<T>(T?[] samples, Func<T?,int,T?> round, int p, bool jsonQuery, params Func<OrmSession,T?,T?,T?>[] readers) where T : struct
         {
             foreach (var read in readers)
