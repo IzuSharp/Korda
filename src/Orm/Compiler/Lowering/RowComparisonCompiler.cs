@@ -416,8 +416,10 @@ internal sealed partial class ScalarFieldCompiler
         {
             var schema = expression.ConstantValue is RetainedRecordSource retained ? retained.Columns.ToArray() : RowFields(expression.Operands.Single());
             if (expression.RecordRowProperty?.OperationId != "model.n01.record.read-valuesrow") return schema;
-            return [.. expression.RawOperands.Select((cell, index) => QueryProjection.Payload(schema[index])
+            IField[] capturedFields = [.. expression.RawOperands.Select((cell, index) => QueryProjection.Payload(schema[index])
                 .WithExpression(Captured(cell.CaptureOrdinal, schema[index].TypeDescriptor), ParameterValues.Empty))];
+            return expression.ConstantValue is RetainedRecordSource { KeyPositions.IsDefault: false } key ?
+                [.. key.KeyPositions.Select(index => capturedFields[index])] : capturedFields;
         }
         if (expression.Binding.OperationId != "row.constructor")
             throw new InvalidOperationException("A fixed row requires a proved constructor.");

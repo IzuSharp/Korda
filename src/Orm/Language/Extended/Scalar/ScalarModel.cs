@@ -58,7 +58,7 @@ internal static class ScalarModel
         return Rebuild(model, node.Function, args.ToImmutable(), captures);
     }
 
-    internal static SqlDatePart? DatePart<TResult>(Field<TResult> model, FunctionId operation)
+    internal static SqlDatePart? DatePart(IField model, FunctionId operation)
     {
         var node = Require(model, operation);
         if (operation == FunctionId.Extract && CompactPart(node.Function) is { } compact) return compact;
@@ -137,7 +137,7 @@ internal static class ScalarModel
         return matches ? node : throw Invalid();
     }
 
-    private static SqlDatePart? CompactPart(FunctionId operation) => operation switch
+    internal static SqlDatePart? CompactPart(FunctionId operation) => operation switch
     {
         FunctionId.Year => SqlDatePart.Year, FunctionId.Month => SqlDatePart.Month, FunctionId.Day => SqlDatePart.Day,
         FunctionId.Hour => SqlDatePart.Hour, FunctionId.Minute => SqlDatePart.Minute, FunctionId.Second => SqlDatePart.Second,

@@ -284,26 +284,11 @@ internal sealed class BoundList<T> : ParameterCell
     internal BoundList(ListParam<T> slot, ImmutableArray<CapturedParameter<T>> tokens)
         : base(slot.Id, slot.ElementType.Descriptor)
     {
-        if (tokens.IsDefault)
-            throw Diagnostics.Missing();
-        Tokens = ImmutableArray.Create(tokens.AsSpan());
-        foreach (var token in Tokens)
-        {
-            if (!token.IsInitialized)
-                throw Diagnostics.Missing();
-            if (token.Type.Descriptor != Type)
-                throw Diagnostics.Conflict();
-        }
+        Tokens = ParameterCapture.FreezeList(slot.ElementType, tokens);
     }
 
-    internal static BoundList<T> Capture(ListParam<T> slot, IEnumerable<T> values)
-    {
-        ArgumentNullException.ThrowIfNull(values);
-        var tokens = ImmutableArray.CreateBuilder<CapturedParameter<T>>();
-        foreach (var item in values)
-            tokens.Add(ParameterCapture.Capture(slot.ElementType, item));
-        return new BoundList<T>(slot, tokens.DrainToImmutable());
-    }
+    internal static BoundList<T> Capture(ListParam<T> slot, IEnumerable<T> values) =>
+        new(slot, ParameterCapture.CaptureList(slot.ElementType, values));
 
     internal override void Accept(ParameterOccurrence occurrence, IParameterValueVisitor visitor)
     {

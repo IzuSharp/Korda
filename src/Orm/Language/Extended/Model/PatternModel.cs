@@ -126,9 +126,14 @@ internal static class OperandQueries
     internal static Query<T> Scalar<T>(QueryNode query,SqlType<T> type,ParameterValues captures)
     {
         ArgumentNullException.ThrowIfNull(type);
-        var items=KeyedMergeSemantics.Output(query);
-        if(items is not [var item] || item.Type!=type.Descriptor) throw SqlSemanticBuilder.TypeMismatch("QueryOperand");
+        var item = ScalarItem(query, type.Descriptor);
         var projection=Sql.Project<T>(new Field<T>(type,new AliasNode(item.Expression,item.Alias),ModelCaptures.From(captures,[item.Expression])));
         return new(projection,query,ModelCaptures.From(captures,[query]));
+    }
+
+    internal static ProjectionItem ScalarItem(QueryNode query, SqlTypeDescriptor type)
+    {
+        var items = KeyedMergeSemantics.Output(query);
+        return items is [var item] && item.Type == type ? item : throw SqlSemanticBuilder.TypeMismatch("QueryOperand");
     }
 }

@@ -3,14 +3,19 @@ using D = Korda.Orm.Ddl;
 namespace Korda.Orm.Compiler.Lowering;
 
 // Dispatch only catalogue-bound, closed overloads to the ordinary fluent builders.
-internal sealed partial record StructuralDdlBuilder(object Receiver, Func<DdlCommand> Complete)
+internal sealed partial record StructuralDdlBuilder(object Receiver, Func<DdlCommand> Complete, DdlCommandNode Node,
+    Func<string, object?[], object?> InvokeModelMember)
 {
     private static StructuralDdlBuilder Bind<V, O>(DdlBuilder<V, O> builder) =>
-        new(builder, builder.ToCommand);
+        new(builder, builder.ToCommand, builder.Node, (method, values) => Model(builder, method, values));
+
+    internal string ModelKind => Node.Verb.ToString().ToLowerInvariant() +
+        (Node.Object switch { DdlObject.MaterializedView => "view", DdlObject.PrivilegeTarget => "", _ => Node.Object.ToString().ToLowerInvariant() });
 
     internal static StructuralDdlBuilder? Start(string operation, object?[] args) =>
         (operation, args) switch
         {
+            (_, [ISqlSequenceDeclaration sequence]) => StartSequence(operation, sequence),
             ("d02.entry.alter-database", [SqlName name]) => Bind(Sql.AlterDatabase(name)),
             ("d02.entry.alter-database", [string name]) => Bind(Sql.AlterDatabase(name)),
             ("d02.entry.alter-database-if-exists", [SqlName name]) => Bind(Sql.AlterDatabaseIfExists(name)),
@@ -130,6 +135,7 @@ internal sealed partial record StructuralDdlBuilder(object Receiver, Func<DdlCom
     internal StructuralDdlBuilder? Apply(string operation, object?[] args) =>
         (operation, Receiver, args) switch
         {
+            (_, _, [SequenceParameter parameter]) => parameter.Apply(operation, Receiver),
             ("d03.alter-type.add-value", DdlBuilder<D.Alter, D.Type> parent, [string name]) => Bind(parent.AddValue(name)),
             ("public.d02.schema.authorization", DdlBuilder<D.Create, D.Schema> parent, [SqlName name]) => Bind(parent.Authorization(name)),
             ("d03.alter-domain-drop-constraint-cascade.cascade", DdlBuilder<D.Alter, D.Domain> parent, []) => Bind(parent.Cascade()),

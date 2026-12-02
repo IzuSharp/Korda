@@ -94,6 +94,10 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
         ImmutableArray<MethodBinding>.Builder bindings, out string? diagnostic)
     {
         diagnostic = null;
+        if (input is IPropertyReferenceOperation { Property.GetMethod: { } getter } routineMember &&
+            matcher.Match(getter).Binding is { ResultRuleId: "metadata.routine" } binding &&
+            routineMember.Property.Name == nameof(RoutineParameterMetadata.Type))
+            return NameInspectionLiteral.RoutineDescriptor(routineMember, binding, matcher, bindings, out diagnostic);
         if (input is IPropertyReferenceOperation { Instance: null } property)
         {
             var member = property.Property;

@@ -46,6 +46,15 @@ internal static partial class ArrayQueryCases
         cases.Add(Case(() => Sql.Select(Sql.Literal((int)Sql.JsonValue(Sql.JsonArray(Sql.One()), Sql.Literal("$"))
             .Returning(SqlTypes.NullableInt32).Default(Sql.Literal((int?)3)).OnError().GetJsonOnError()))), ["model.e13.jsonvalue.read-onerror"]);
         VerifyCases(basis, profiles, cases.Keys, ["document.closed-outcome"], "JsonOutcomeModels", receiverRoutes: cases);
+        var ordered = new Dictionary<ArrayCase, string[]>
+        {
+            [Case(() => Sql.Select(Sql.JsonArrayAgg(Sql.Literal((int?)4)).OrderBy((IEnumerable<SortField>)[
+                Sql.One().Asc(), Sql.Two().Desc(NullOrder.Last)])))] = ["document.aggregate-order"],
+            [Case(() => Sql.Select(Sql.JsonArrayAggDistinct(Sql.Literal((int?)4)).OrderBy(Sql.Literal((int?)4).Desc(NullOrder.Last))))] = ["document.aggregate-order"],
+            [Case(() => Sql.Select(Sql.JsonbArrayAgg(Sql.Literal((int?)4)).OrderBy((IEnumerable<SortField>)[
+                Sql.One().Desc(), Sql.Two().Asc(NullOrder.First)])))] = ["document.aggregate-order"]
+        };
+        VerifyCases(basis, profiles, ordered.Keys, [], "JsonAggregateOrder", receiverRoutes: ordered);
         const string rejected = """
             using Korda.Orm; using Korda.Orm.Execution;
             class BadOutcome {
@@ -55,6 +64,8 @@ internal static partial class ArrayQueryCases
                 object Missing(OrmSession s) => Sql.Select(Sql.JsonValue(Sql.JsonArray(Sql.One()), Sql.Literal("$")).WithJsonOnEmpty(JsonPathOutcome.Value)).Single(s);
                 object WrongBase(OrmSession s) => Sql.Select(Sql.JsonArray(Sql.One()).Returning(SqlTypes.NullableText)
                     .WithoutJsonReturning(SqlTypes.Int32)).Single(s);
+                object? ObjectOrder(OrmSession s) => Sql.Select(Sql.JsonObjectAgg(Sql.Literal("k"), Sql.One())
+                    .OrderBy(Sql.Two().Asc())).Single(s);
             }
             """;
         var source = SourceText.From(rejected, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -64,7 +75,7 @@ internal static partial class ArrayQueryCases
         {
             var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
                 Convert.ToHexStringLower(source.GetChecksum().AsSpan()), policy, profiles, bindings.Bindings, bindings.Matches, default);
-            if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008"]))
+            if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"]))
                 throw new InvalidDataException($"Unexpected JSON outcome boundary for {policy}: {string.Join(", ", sites.Select(s => s.Diagnostic?.Code))}");
         }
     }

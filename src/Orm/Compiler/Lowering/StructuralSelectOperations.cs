@@ -2,6 +2,33 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class StructuralSelectOperations
 {
+    internal static Query<object>? ApplyLock(string method, object?[] operands) =>
+        (method, operands) switch
+        {
+            (nameof(ExtendedRelationalOperations.ForKeyShare), [Query<object> query, TableLike[] tables]) => query.ForKeyShare(tables),
+            (nameof(ExtendedRelationalOperations.ForKeyShareOfFields), [Query<object> query, IField[] fields]) => query.ForKeyShareOfFields(fields),
+            (nameof(ExtendedRelationalOperations.ForNoKeyUpdate), [Query<object> query, TableLike[] tables]) => query.ForNoKeyUpdate(tables),
+            (nameof(ExtendedRelationalOperations.ForNoKeyUpdateOfFields), [Query<object> query, IField[] fields]) => query.ForNoKeyUpdateOfFields(fields),
+            (nameof(ExtendedRelationalOperations.ForShareOfFields), [Query<object> query, IField[] fields]) => query.ForShareOfFields(fields),
+            (nameof(ExtendedRelationalOperations.ForUpdateOfFields), [Query<object> query, IField[] fields]) => query.ForUpdateOfFields(fields),
+            (nameof(ExtendedRelationalOperations.Of), [Query<object> query]) => query.Of(),
+            (nameof(ExtendedRelationalOperations.Of), [Query<object> query, IField[] fields]) => query.Of(fields),
+            (nameof(ExtendedRelationalOperations.Of), [Query<object> query, TableLike[] tables]) => query.Of(tables),
+            (nameof(ExtendedRelationalOperations.Of), [Query<object> query, System.Collections.ObjectModel.ReadOnlyCollection<IField> fields]) => query.Of(fields),
+            (nameof(ExtendedRelationalOperations.SetForKeyShare), [Query<object> query, bool enabled]) => query.SetForKeyShare(enabled),
+            (nameof(ExtendedRelationalOperations.SetForNoKeyUpdate), [Query<object> query, bool enabled]) => query.SetForNoKeyUpdate(enabled),
+            (nameof(ExtendedRelationalOperations.SetForShare), [Query<object> query, bool enabled]) => query.SetForShare(enabled),
+            (nameof(ExtendedRelationalOperations.SetForUpdate), [Query<object> query, bool enabled]) => query.SetForUpdate(enabled),
+            (nameof(ExtendedRelationalOperations.WaitFor), [Query<object> query, int seconds]) => query.WaitFor(seconds),
+            (nameof(ExtendedRelationalOperations.WithCheckOption), [Query<object> query]) => query.WithCheckOption(),
+            (nameof(ExtendedRelationalOperations.WithReadOnly), [Query<object> query]) => query.WithReadOnly(),
+            (nameof(QueryOperations.ForShare), [Query<object> query, TableLike[] tables]) => query.ForShare(tables),
+            (nameof(QueryOperations.ForUpdate), [Query<object> query, TableLike[] tables]) => query.ForUpdate(tables),
+            (nameof(QueryOperations.NoWait), [Query<object> query]) => query.NoWait(),
+            (nameof(QueryOperations.SkipLocked), [Query<object> query]) => query.SkipLocked(),
+            _ => null
+        };
+
     internal static object? Apply(string owner, string method, object?[] operands) =>
         (owner, method, operands) switch
         {
@@ -134,17 +161,4 @@ internal static class StructuralSelectOperations
             (nameof(QueryOperations), nameof(QueryOperations.GroupBy), [Query<object> query, IField[] fields]) => QueryOperations.GroupBy(query, fields),
             _ => throw new ArgumentException("Invalid operands for a structural SELECT clause.")
         };
-
-    internal static SortField? Order(IField field, NullOrder nulls, bool descending) => field switch
-    {
-        Field<short> value => Sort(value, nulls, descending),
-        Field<int> value => Sort(value, nulls, descending),
-        Field<long> value => Sort(value, nulls, descending),
-        Field<bool> value => Sort(value, nulls, descending),
-        Field<string> value => Sort(value, nulls, descending),
-        _ => null
-    };
-
-    private static SortField Sort<T>(Field<T> field, NullOrder nulls, bool descending) =>
-        descending ? field.Desc(nulls) : field.Asc(nulls);
 }

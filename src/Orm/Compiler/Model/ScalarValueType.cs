@@ -5,6 +5,8 @@ namespace Korda.Orm.Compiler.Model;
 // The compiler knows these provider-independent scalar capture contracts without loading application types.
 internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, string Member, SqlTypeDescriptor Descriptor)
 {
+    internal static readonly ScalarValueType UInt64 = new(SpecialType.System_UInt64, "ulong", nameof(SqlTypes.UInt64), SqlTypes.UInt64.Descriptor);
+    internal static readonly ScalarValueType TupleId = new(SpecialType.None, "global::Korda.Orm.SqlTupleId", nameof(SqlTypes.TupleId), SqlTypes.TupleId.Descriptor);
     internal static readonly ScalarValueType Xml = new(SpecialType.None, "global::Korda.Orm.SqlXml", nameof(SqlXml.Type), SqlXml.Type.Descriptor);
 
     private static readonly ScalarValueType Binary = new(SpecialType.System_Array, "byte[]", nameof(SqlTypes.Binary), SqlTypes.Binary.Descriptor);
@@ -21,6 +23,8 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
         new(SpecialType.System_UInt16, "ushort?", nameof(SqlTypes.NullableUInt16), SqlTypes.NullableUInt16.Descriptor),
         new(SpecialType.System_UInt32, "uint", nameof(SqlTypes.UInt32), SqlTypes.UInt32.Descriptor),
         new(SpecialType.System_UInt32, "uint?", nameof(SqlTypes.NullableUInt32), SqlTypes.NullableUInt32.Descriptor),
+        new(SpecialType.System_UInt64, "ulong", nameof(SqlTypes.UInt64), SqlTypes.UInt64.Descriptor),
+        new(SpecialType.System_UInt64, "ulong?", nameof(SqlTypes.NullableUInt64), SqlTypes.NullableUInt64.Descriptor),
         new(SpecialType.None, "global::System.Numerics.BigInteger", nameof(SqlTypes.DecimalInteger), SqlTypes.DecimalInteger.Descriptor),
         new(SpecialType.None, "global::System.Numerics.BigInteger?", nameof(SqlTypes.NullableDecimalInteger), SqlTypes.NullableDecimalInteger.Descriptor),
         new(SpecialType.System_Int32, "int", nameof(SqlTypes.Int32), SqlTypes.Int32.Descriptor),
@@ -73,7 +77,10 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
         method.TypeArguments is [{ SpecialType: SpecialType.System_String }] && UsesInferredReference(binding, method);
 
-    internal static string CaptureKeyword(CaptureSlot slot) => ArrayCaptureCarrier.Keyword(slot.Descriptor) is not null
+    internal static bool IsNamedEnum(ITypeSymbol type, SqlTypeDescriptor descriptor) =>
+        type.TypeKind == TypeKind.Enum && descriptor.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal);
+
+    internal static string CaptureKeyword(CaptureSlot slot) => ArrayCaptureCarrier.Keyword(slot.Descriptor) is not null || IsNamedEnum(slot.ValueType, slot.Descriptor)
         ? slot.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
             .WithMiscellaneousOptions(SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier))
         : Of(slot.Descriptor).SourceKeyword(slot.ValueType);
@@ -120,6 +127,8 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     }
 
     internal static ScalarValueType Of(SqlTypeDescriptor descriptor) =>
+        (descriptor == SqlTypes.UInt64.Descriptor ? UInt64 : null) ??
+        (descriptor == SqlTypes.TupleId.Descriptor ? TupleId : null) ??
         Array.Find(PostgresDeclarationRecipe.Closed, recipe => recipe.ValueType.Descriptor == descriptor)?.ValueType ??
         (descriptor.Id.Value == "xml" && descriptor.ClrIdentity == SqlXml.Type.Descriptor.ClrIdentity ? Xml : null) ??
         Array.Find(DocumentScalar.Carriers, entry => entry.Descriptor == descriptor) ??

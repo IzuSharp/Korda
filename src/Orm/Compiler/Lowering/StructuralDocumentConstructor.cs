@@ -148,7 +148,7 @@ internal static partial class StructuralDocumentConstructor
         }
     }
 
-    private interface ITypeOperation { object Run<T>(SqlType<T> type); }
+    internal interface ITypeOperation { object Run<T>(SqlType<T> type); }
 
     private sealed record SubqueryEntry<TSource>(string Name, Query<TSource> Query, object? Key, IOperation At) : ITypeOperation
     {
@@ -177,7 +177,7 @@ internal static partial class StructuralDocumentConstructor
         public object Run<T>(SqlType<T> type) => Source.WithJsonBaseType(type);
     }
 
-    private static object WithType(SqlTypeDescriptor descriptor, ITypeOperation operation, IOperation at)
+    internal static object WithType(SqlTypeDescriptor descriptor, ITypeOperation operation, IOperation at)
     {
         object Apply<T>(SqlType<T> basis) => operation.Run(SqlTypes.Define(descriptor, basis));
         return (descriptor.Id.Value, descriptor.Nullability) switch

@@ -15,7 +15,10 @@ using Microsoft.CodeAnalysis.Text;
 internal static partial class ArrayQueryCases
 {
     private sealed record ArrayCase(string Source, Func<SqlProfile, Rendered> Render);
-    private sealed record Rendered(TemplateId Id, string Sql, ResultShape Shape, ImmutableArray<ParameterOccurrence> Parameters);
+    private sealed record Rendered(TemplateId Id, string Sql, ResultShape Shape, ImmutableArray<ParameterOccurrence> Parameters)
+    {
+        internal ImmutableArray<ListParameterShape> Lists { get; init; } = [];
+    }
 
     private static SqlArrayType<SqlArray<int>, int> Integers => Sql.ArrayType(SqlTypes.Int32);
     private static SqlArrayType<SqlArray<string?>, string?> Strings => Sql.ArrayType(SqlTypes.NullableText);
@@ -63,13 +66,13 @@ internal static partial class ArrayQueryCases
     }
 
     private static void VerifyCases(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, IEnumerable<ArrayCase> examples,
-        string[] resultRules, string fixtureName, string arguments = "", IReadOnlyDictionary<ArrayCase, string[]>? receiverRoutes = null)
+        string[] resultRules, string fixtureName, string arguments = "", IReadOnlyDictionary<ArrayCase, string[]>? receiverRoutes = null, string declarations = "")
     {
         var catalog = MethodBindingCatalog.Core;
         var uncovered = catalog.Bindings.Where(b => resultRules.Contains(b.ResultRuleId)).Select(b => b.DocumentationId).ToHashSet();
         foreach (var cases in examples.Chunk(16))
         {
-            var methods = cases.Select((example, i) => $"object? M{i}(OrmSession s{arguments}) => {example.Source}.FirstOrDefault(s);");
+            var methods = cases.Select((example, i) => $"object? M{i}(OrmSession s{arguments}) {{ {declarations} return {example.Source}.FirstOrDefault(s); }}");
             var text = SourceText.From("#nullable enable\nusing System.Collections.Generic; using Korda.Orm; using Korda.Orm.Execution; class Test {" +
                 string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
             var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath(fixtureName + ".cs"));
@@ -99,6 +102,7 @@ internal static partial class ArrayQueryCases
                     if (!plan.Variants.Single().Templates.TryGetValue(profile.Name, out var actual) ||
                         actual.Sql != expected.Sql || actual.TemplateId != expected.Id || actual.Result is null ||
                         !actual.Result.Columns.SequenceEqual(expected.Shape.Columns) || !actual.Result.Members.SequenceEqual(expected.Shape.Members) ||
+                        !actual.ListParameters.Select(l => (l.ElementType, l.Count)).SequenceEqual(expected.Lists.Select(l => (l.ElementType, l.Count))) ||
                         !Occurrences(actual.Parameters).SequenceEqual(Occurrences(expected.Parameters))) throw new InvalidDataException($"{profile.Name}: {fixture.Source}");
                 }
                 foreach (var call in site.Site.Root.Syntax.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>())
@@ -107,6 +111,9 @@ internal static partial class ArrayQueryCases
                 foreach (var member in site.Site.Root.Syntax.DescendantNodes().OfType<MemberAccessExpressionSyntax>())
                     if (model.GetSymbolInfo(member).Symbol is IPropertySymbol { GetMethod: { } getter })
                         uncovered.Remove(getter.OriginalDefinition.GetDocumentationCommentId()!);
+                foreach (var index in site.Site.Root.Syntax.DescendantNodes().OfType<ElementAccessExpressionSyntax>())
+                    if (model.GetSymbolInfo(index).Symbol is IPropertySymbol { GetMethod: { } indexer })
+                        uncovered.Remove(indexer.OriginalDefinition.GetDocumentationCommentId()!);
                 if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var failure)) throw new InvalidDataException(failure);
                 replacements.Add(replacement);
             }

@@ -1,0 +1,36 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CompiledTextPatterns
+{
+    internal static string? Joined(Func<string?> separator, Func<string?> first, Func<string?> last, Func<OrmSession> session) =>
+        Sql.Select(Sql.ConcatWs(separator(), new string?[] { first(), null, last() })).First(session());
+    internal static string? Empty(OrmSession session) => Sql.Select(Sql.Concat()).First(session);
+    internal static string? NullJoined(OrmSession session) =>
+        Sql.Select(Sql.ConcatWs((string?)null, new Field<string?>[] { Sql.Literal<string?>("x") })).First(session);
+    internal static string? NullConcat(OrmSession session, string? suffix) =>
+        Sql.Select(TextFields.ConcatNullable(Sql.Literal<string?>(null), suffix)).First(session);
+    internal static string CharSuffix(Func<char[]> suffix, Func<OrmSession> session) =>
+        Sql.Select(Sql.Concat(Sql.Literal("x"), suffix())).First(session());
+    internal static string Separator(OrmSession session) =>
+        Sql.Select(Sql.ConcatWs(Sql.Literal<string?>("|"), new Field<string?>[] { Sql.Literal<string?>("x") })
+            .WithConcatWsSeparator(Sql.Literal(":")).GetConcatWsSeparator().AsField(SqlTypes.Text)).First(session);
+    internal static string? Value(OrmSession session) =>
+        Sql.Select(Sql.ConcatWs(Sql.Literal<string?>("|"), new Field<string?>[] { Sql.Literal<string?>("x") })
+            .WithConcatWsValues([Sql.Literal<string?>("first"), Sql.Literal<string?>("second")]).GetConcatWsValues()[1].AsField(SqlTypes.NullableText)).First(session);
+    internal static long CharLength(OrmSession session) =>
+        Sql.Select(TextFields.Length(TextFields.Upper(TextFields.Lower(Sql.Literal("AbC"))))).First(session);
+    internal static bool? Binary(Func<byte[]> bytes, Func<OrmSession> session) =>
+        Sql.Select(Sql.Field(Sql.Literal(new byte[] { 97, 98 }).BinaryLike(bytes()))).First(session());
+    internal static bool? QuantifiedBinary(OrmSession session) =>
+        Sql.Select(Sql.Field(Sql.Literal(new byte[] { 97, 98 }).NotBinaryLike(Sql.Any(Sql.Select(Sql.Literal(new byte[] { 120, 37 })))))).First(session);
+    internal static bool? ReplaceQuantifier(OrmSession session) =>
+        Sql.Select(Sql.Field(Sql.Literal("ab").Like(Sql.Any(Sql.Select(Sql.Literal("z%"))))
+            .WithQuantifiedPattern(Sql.All(Sql.Select(Sql.Literal("a%")))))).First(session);
+    internal static int ReadQuantifier(OrmSession session) =>
+        Sql.Select(Sql.Literal((int)Sql.Literal("ab").Like(Sql.All(Sql.Select(Sql.Literal("a%")))).GetQuantifiedPattern(SqlTypes.Text).GetQuantifier())).First(session);
+    internal static bool Escaped(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.Literal("a_b").Like(Sql.Literal("a!_b")).Escape('!').GetPatternEscape() is '!')).First(session);
+    internal static bool ReadEscape(OrmSession session) =>
+        Sql.Select(Sql.Literal(Sql.Literal("ab").Like(Sql.Literal("a%")).GetPatternEscape() is null)).First(session);
+}

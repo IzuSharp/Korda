@@ -26,7 +26,8 @@ internal static class StructuralInputQueryCompiler
         var accepted = ProfileLowering.Render(profiles, SessionProfileFacts.ExactProfile(terminal, model, token), p =>
         {
             using var renderRelations = RelationId.AllocationScope.CountAllocations();
-            var template = SqlRenderer.Compile(source.Query, p, null);
+            var shape = source.MembershipList is { } list ? RenderShape.Empty.WithList(list.Slot, list.ElementType, list.Count) : null;
+            var template = SqlRenderer.Compile(source.Query, p, shape);
             return (template, renderRelations.Used);
         }, rejected, token);
 
@@ -35,11 +36,13 @@ internal static class StructuralInputQueryCompiler
             var mappings = ImmutableArray.CreateBuilder<OccurrenceTokenBinding>();
             foreach (var occurrence in template.Parameters)
             {
-                long index = occurrence.Slot.Value - 1;
-                if (index < 0 || index >= slots.Length || occurrence.ElementIndex != -1 || slots[(int)index].Descriptor != occurrence.Type)
+                bool listElement = source.MembershipList?.Slot == occurrence.Slot;
+                long index = listElement ? occurrence.ElementIndex : occurrence.Slot.Value - 1;
+                if (index < 0 || index >= slots.Length || !listElement && occurrence.ElementIndex != -1 || slots[(int)index].Descriptor != occurrence.Type)
                     throw new InvalidOperationException("The structural SQL template refers to an unknown scalar origin.");
                 var capture = slots[(int)index];
-                mappings.Add(new(occurrence.Ordinal, capture.Ordinal, -1, TokenSourceKind.CaptureSlot, capture.Ordinal, capture.ResultOrdinal));
+                mappings.Add(new(occurrence.Ordinal, checked((int)(occurrence.Slot.Value - 1)), occurrence.ElementIndex,
+                    TokenSourceKind.CaptureSlot, capture.Ordinal, capture.ResultOrdinal));
             }
             layouts.Add(new(0, candidate.Name), new([], mappings.ToImmutable()));
             templates.Add(candidate.Name, new(template.Id, template.Sql, candidate.Profile, template.Parameters, template.Lists, template.Result)
@@ -54,8 +57,10 @@ internal static class StructuralInputQueryCompiler
             RuntimeValuePlanner.Describe(terminal, endpoint, model, token), terminal.Syntax.Span, dependencies, bind, null, -1, [],
             layouts.ToImmutable(), 0, source.Root.Syntax.Span, site.SiteId, OwnershipProof.SingleUseRegion, false);
         string row = ClrIdentityBuilder.FromSymbol(result.RowType, model.Compilation).CanonicalName;
+        var listShape = source.MembershipList;
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, source.Recipes,
-            [.. slots.Select(s => new ReplayBinding(s.Ordinal, s.Ordinal, null, null))], [], [], [boundary], [.. dependencies, bind], [], row);
+            [.. slots.Select(s => listShape is null ? new ReplayBinding(s.Ordinal, s.Ordinal, null, null) : new(0, s.Ordinal, s.Ordinal, listShape.Count))],
+            [], listShape is null ? [] : [new(0, 0, null, listShape.Count)], [boundary], [.. dependencies, bind], [], row);
         var used = layouts.Values.SelectMany(l => l.OccurrenceTokenMap).Select(mapping => mapping.SourceId).Distinct().Order();
         return new(site, slots, steps.ToImmutable(), planner.Groups, [], [boundary],
             [new([], 0, source.Query.Node, [.. used], templates.ToImmutable())], "Args_" + site.SiteId,

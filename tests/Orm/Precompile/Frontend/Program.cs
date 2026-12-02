@@ -79,6 +79,8 @@ void Check(bool value, string reason)
 }
 var suite = args.SingleOrDefault() ?? "all";
 var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
+if (suite == "ddl-declarations") StructuralDdlCases.VerifyDeclarations(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite == "ddl-model") StructuralDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "binding")
 {
     Check(sites.Length == 17, "Unrelated lookalike should be ignored.");
@@ -146,6 +148,34 @@ if (suite is "all" or "semantics" or "filters")
 if (suite is "all" or "semantics" or "sources")
     StructuralJoinCases.VerifySources(compilation.RemoveAllSyntaxTrees(), profiles);
 
+if (suite is "all" or "semantics" or "routines")
+    RoutineMetadataCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "function-outputs")
+    TableFunctionOutputCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite == "bit-positions") ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles, bitPositionsOnly: true);
+if (suite is "all" or "semantics" or "series")
+    GenerateSeriesCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "sampling")
+    TableSamplingCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "locks")
+    StructuralJoinCases.VerifyLocks(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "subqueries")
+    StructuralJoinCases.VerifySubqueries(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "cte-queries")
+    StructuralJoinCases.VerifyCteQueries(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "locators")
+    PhysicalLocatorCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "percentiles")
+    PercentileCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+
+if (suite is "all" or "semantics" or "postgres")
+{
+    PostgresDeclarationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    PostgresRangePredicateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    PostgresFactoryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    PostgresEnumCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    PostgresDomainStoreCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+}
 if (suite is "all" or "semantics" or "session-control")
 {
     StaticBlockCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
@@ -186,15 +216,26 @@ if (suite is "all" or "semantics")
     WindowQueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentConstructors(compilation.RemoveAllSyntaxTrees(), profiles);
+    ArrayQueryCases.VerifyDocumentTables(compilation.RemoveAllSyntaxTrees(), profiles);
+    ArrayQueryCases.VerifyScalarComparisons(compilation.RemoveAllSyntaxTrees(), profiles);
+ExplicitListCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    ArrayQueryCases.VerifySetAggregates(compilation.RemoveAllSyntaxTrees(), profiles);
+    ArrayQueryCases.VerifyAggregateSeparators(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentAccess(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyXml(compilation.RemoveAllSyntaxTrees(), profiles);
+    ArrayQueryCases.VerifyComposite(compilation.RemoveAllSyntaxTrees(), profiles);
+    ArrayQueryCases.VerifyTemporal(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyRoutines(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyOperators(compilation.RemoveAllSyntaxTrees(), profiles);
+WindowQueryCases.VerifyTextParameters(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyTextPatterns(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyModelCollections(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentInputs(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PromotedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     LiftedArithmeticCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    WindowQueryCases.VerifyDeclaredArithmetic(compilation.RemoveAllSyntaxTrees(), profiles);
     ScalarValueCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
-    PostgresDeclarationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
-    PostgresRangePredicateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     NestedProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     RowOperandReadCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

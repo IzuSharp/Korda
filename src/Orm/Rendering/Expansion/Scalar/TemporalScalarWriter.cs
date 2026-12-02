@@ -17,7 +17,15 @@ internal static class TemporalScalarWriter
 
         switch (node.Function)
         {
-            // These constructors already carry a value of the requested SQL identity.
+            // In the MySQL text protocol an isolated DATE parameter may expose DATETIME, and
+            // a reused prepared marker can retain an unrelated temporal type. Declare the parser output.
+            case FunctionId.Date or FunctionId.LocalDate or FunctionId.Time or FunctionId.LocalTime
+                when mysql && node.Arguments is [ParameterNode]:
+                Wrap("CAST(", node.Function is FunctionId.Date or FunctionId.LocalDate ? " AS DATE)" : " AS TIME(6))");
+                return true;
+            case FunctionId.Instant when mysql && node.Arguments is [ParameterNode]:
+                Wrap("CAST(", " AS DATETIME(6))");
+                return true;
             case FunctionId.Date or FunctionId.LocalDate or FunctionId.Time or FunctionId.LocalTime
                 or FunctionId.Timestamp or FunctionId.LocalDateTime or FunctionId.Instant:
                 Argument();

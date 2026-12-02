@@ -8,6 +8,8 @@ public sealed class BetweenAndStep<T>
     private readonly Field<T> value, lower;
     private readonly bool symmetric, negated;
 
+    internal SqlType<T> OperandType => value.Type;
+
     internal BetweenAndStep(Field<T> value, Field<T> lower, bool symmetric, bool negated) =>
         (this.value, this.lower, this.symmetric, this.negated) = (value, lower, symmetric, negated);
 

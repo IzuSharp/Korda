@@ -13,6 +13,8 @@ internal static class ExplicitScalarCompiler
         ExplicitScalarBinding source, KnownMethodMatcher matcher, ImmutableArray<ProfileCandidate> profiles,
         ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
+        if (source.Membership is { } membership)
+            return ExplicitListCompiler.Compile(model, site, terminal, source, membership, profiles, rejected, token);
         var row = source.Setting.HasValue ? ((INamedTypeSymbol)source.Handles[0].Type!).TypeArguments.Single() : terminal.TargetMethod.TypeArguments.Single();
         var identity = ClrIdentityBuilder.FromSymbol(row, model.Compilation);
         var runtimeType = source.ValueType.Descriptor;
@@ -93,7 +95,7 @@ internal static class ExplicitScalarCompiler
             groups.Single().Inputs.Single(input => input.SourceSpan.Contains(h.Syntax.Span)).EvaluationStepOrdinal).ToArray();
         int profileStep = Step(EvaluationStepKind.Value, source.Profile, [.. frozen.Select(c => c.EvaluationStepOrdinal)]);
         int renderStep, valuesStep;
-        if (raw is null)
+        if (!source.Combined)
         {
             renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. handleSteps, profileStep]);
             valuesStep = Step(EvaluationStepKind.Value, source.Values, renderStep);
@@ -115,7 +117,7 @@ internal static class ExplicitScalarCompiler
             inputs.Add(new(i, 0, ExplicitInputKind.Scalar, i + capturesCount, source.Window?.Parameters[i].Carrier ?? row, descriptors[i + capturesCount], handle,
                 handle.Syntax.Span, handleSteps[read], source.Values, source.Values.Syntax.Span, valuesStep, -1, null, i + capturesCount));
         }
-        var boundary = new BindingBoundaryPlan(0, raw is null ? BindingBoundaryKind.ExplicitBind : BindingBoundaryKind.ExplicitRenderAndBind,
+        var boundary = new BindingBoundaryPlan(0, source.Combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind,
             RuntimeValuePlanner.Describe(source.Bind, source.BindMethod, model, token), source.Bind.Syntax.Span,
             [renderStep, valuesStep], bindStep, profileStep, valuesStep, [.. inputs.Select(i => i.InputId)], layouts.ToImmutable(), 0, site.SourceSpan,
             site.SiteId, OwnershipProof.SingleUseRegion, false);

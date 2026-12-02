@@ -7,6 +7,24 @@ internal sealed partial record StructuralDdlBuilder
     private static StructuralDdlBuilder? StartAdditional(string operation, object?[] args) =>
         (operation, args) switch
         {
+            ("d05.entry.create-view", [string view, Func<IField, string> names]) => Bind(Sql.CreateView(view, names)),
+            ("d05.entry.create-view", [string view, Func<IField, int, string> names]) => Bind(Sql.CreateView(view, names)),
+            ("d05.entry.create-view", [SqlName view, Func<IField, SqlName> names]) => Bind(Sql.CreateView(view, names)),
+            ("d05.entry.create-view", [SqlName view, Func<IField, int, SqlName> names]) => Bind(Sql.CreateView(view, names)),
+            ("d05.entry.create-view", [Table view, Func<IField, IField> names]) => Bind(Sql.CreateView(view, names)),
+            ("d05.entry.create-view", [Table view, Func<IField, int, IField> names]) => Bind(Sql.CreateView(view, names)),
+            ("d05.entry.create-view-if-not-exists", [string view, Func<IField, string> names]) => Bind(Sql.CreateViewIfNotExists(view, names)),
+            ("d05.entry.create-view-if-not-exists", [string view, Func<IField, int, string> names]) => Bind(Sql.CreateViewIfNotExists(view, names)),
+            ("d05.entry.create-view-if-not-exists", [SqlName view, Func<IField, SqlName> names]) => Bind(Sql.CreateViewIfNotExists(view, names)),
+            ("d05.entry.create-view-if-not-exists", [SqlName view, Func<IField, int, SqlName> names]) => Bind(Sql.CreateViewIfNotExists(view, names)),
+            ("d05.entry.create-view-if-not-exists", [Table view, Func<IField, IField> names]) => Bind(Sql.CreateViewIfNotExists(view, names)),
+            ("d05.entry.create-view-if-not-exists", [Table view, Func<IField, int, IField> names]) => Bind(Sql.CreateViewIfNotExists(view, names)),
+            ("d05.entry.create-or-replace-view", [string view, Func<IField, string> names]) => Bind(Sql.CreateOrReplaceView(view, names)),
+            ("d05.entry.create-or-replace-view", [string view, Func<IField, int, string> names]) => Bind(Sql.CreateOrReplaceView(view, names)),
+            ("d05.entry.create-or-replace-view", [SqlName view, Func<IField, SqlName> names]) => Bind(Sql.CreateOrReplaceView(view, names)),
+            ("d05.entry.create-or-replace-view", [SqlName view, Func<IField, int, SqlName> names]) => Bind(Sql.CreateOrReplaceView(view, names)),
+            ("d05.entry.create-or-replace-view", [Table view, Func<IField, IField> names]) => Bind(Sql.CreateOrReplaceView(view, names)),
+            ("d05.entry.create-or-replace-view", [Table view, Func<IField, int, IField> names]) => Bind(Sql.CreateOrReplaceView(view, names)),
             ("d05.entry.alter-view", [Table value0, IField[] value1]) => Bind(Sql.AlterView(value0, value1)),
             ("d05.entry.alter-view", [Table value0, System.Collections.ObjectModel.ReadOnlyCollection<IField> value1]) => Bind(Sql.AlterView(value0, (IEnumerable<IField>)value1)),
             ("d08.entry.comment-on-column", [IField value0]) => Bind(Sql.CommentOnColumn(value0)),
@@ -68,6 +86,9 @@ internal sealed partial record StructuralDdlBuilder
     private StructuralDdlBuilder? ApplyAdditional(string operation, object?[] args) =>
         (operation, Receiver, args) switch
         {
+            ("d01.create-table-element-list.index", DdlBuilder<D.Create, D.Table> table, [DdlBuilder<D.Create, D.Index> index]) => Bind(table.Index(index)),
+            ("model.d01.createtable.WithStorage", DdlBuilder<D.Create, D.Table> table, [SqlFragment or null]) => Bind(table.WithStorage((SqlFragment?)args[0])),
+            ("model.d04.createindex.WithOn", DdlBuilder<D.Create, D.Index> index, [IEnumerable<SqlIndexKey> keys]) => Bind(index.WithOn(keys)),
             ("model.d05.alterview.WithAs", DdlBuilder<D.Alter, D.MaterializedView> parent, [Query<object> value0]) => Bind(parent.WithAs(value0)),
             ("model.d05.alterview.WithAs", DdlBuilder<D.Alter, D.View> parent, [Query<object> value0]) => Bind(parent.WithAs(value0)),
             ("model.d06.altersequence.WithCache", DdlBuilder<D.Alter, D.Sequence> parent, [IField value0]) => Bind(parent.WithCache(value0)),
@@ -198,6 +219,18 @@ internal sealed partial record StructuralDdlBuilder
             ("d01.create-table-with-data.with-data", DdlBuilder<D.Create, D.Table> parent, []) => Bind(parent.WithData()),
             ("public.d05.materialized.with-no-data", DdlBuilder<D.Create, D.MaterializedView> parent, []) => Bind(parent.WithNoData()),
             ("d01.create-table-with-data.with-no-data", DdlBuilder<D.Create, D.Table> parent, []) => Bind(parent.WithNoData()),
+            ("d04.create-index.on", DdlBuilder<D.Create, D.Index> index, [Table table, SortField[] keys]) => Bind(index.On(table, keys)),
+            ("d04.create-index.on", DdlBuilder<D.Create, D.Index> index, [Table table, System.Collections.ObjectModel.ReadOnlyCollection<SortField> keys]) => Bind(index.On(table, (IEnumerable<SortField>)keys)),
+            ("d04.create-index-where.where", DdlBuilder<D.Create, D.Index> index, [Field<bool?> predicate]) => Bind(index.Where(predicate)),
+            ("d04.create-index-where.where", DdlBuilder<D.Create, D.Index> index, [SqlFragment predicate]) => Bind(index.Where(predicate)),
+            ("d04.create-index-where.where", DdlBuilder<D.Create, D.Index> index, [SqlProfile profile, string text, SqlTemplatePart[] parts]) => Bind(index.Where(profile, text, parts)),
+            ("d01.create-table-element-list.indexes", DdlBuilder<D.Create, D.Table> table, [DdlBuilder<D.Create, D.Index>[] indexes]) => Bind(table.Indexes(indexes)),
+            ("d01.create-table-element-list.indexes", DdlBuilder<D.Create, D.Table> table, [System.Collections.ObjectModel.ReadOnlyCollection<DdlBuilder<D.Create, D.Index>> indexes]) => Bind(table.Indexes((IEnumerable<DdlBuilder<D.Create, D.Index>>)indexes)),
+            ("d03.create-type.as-enum", DdlBuilder<D.Create, D.Type> type, [Field<string> first, Field<string>[] rest]) => Bind(type.AsEnum(first, rest)),
+            ("d05.create-view-as.as", DdlBuilder<D.Create, D.View> view, [SqlFragment fragment, Projection<object> projection]) => Bind(view.As(fragment, projection)),
+            ("d05.create-view-as.as", DdlBuilder<D.Create, D.View> view, [SqlProfile profile, string text, Projection<object> projection, SqlTemplatePart[] parts]) => Bind(view.As(profile, text, projection, parts)),
+            ("d05.create-view-as.as", DdlBuilder<D.Create, D.MaterializedView> view, [SqlFragment fragment, Projection<object> projection]) => Bind(view.As(fragment, projection)),
+            ("d05.create-view-as.as", DdlBuilder<D.Create, D.MaterializedView> view, [SqlProfile profile, string text, Projection<object> projection, SqlTemplatePart[] parts]) => Bind(view.As(profile, text, projection, parts)),
             _ => ApplyModel(operation, args)
         };
 }
