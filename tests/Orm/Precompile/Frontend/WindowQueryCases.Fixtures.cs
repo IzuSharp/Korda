@@ -25,6 +25,8 @@ internal static partial class WindowQueryCases
         Case(() => Sql.Select(Sql.Literal(Sql.Window().OrderBy(Sql.One().Asc()).PartitionBy(Sql.One()).GetPartitionBy().Length))),
         Case(() => Sql.Select(Sql.Literal(Sql.FirstValue(Sql.One()).GetWindowField() is not null))),
         Case(() => Sql.Select(Sql.Literal(Sql.Lag(Sql.One(), Sql.One(), Sql.Zero()).GetWindowDefault() is not null))),
+        Case(() => Sql.Select(Sql.RowNumber().Over("w")).Window(Sql.Name("w").As())),
+        Case(() => Sql.Select(Sql.RowNumber().Over("w")).Window(Sql.Name("w").As(Sql.Window().OrderBy(Sql.One().Desc())))),
         Case(() => Sql.Select(Sql.RowNumber().Over(Sql.Window().OrderBy(Sql.One().Asc()).As("w"))).Window(Sql.Window().OrderBy(Sql.One().Asc()).As("w"))),
         Case(() => Sql.Select(Sql.RowNumber().Over(Sql.Window().OrderBy(Sql.One().Asc()).As("w").GetName())).Window(Sql.Window().OrderBy(Sql.One().Asc()).As("w"))),
         Case(() => Sql.Select(Sql.RowNumber().Over("w")).WithWindows(Sql.Select(Sql.One()).Window(Sql.Window().OrderBy(Sql.One().Asc()).As("w")).GetWindows())),

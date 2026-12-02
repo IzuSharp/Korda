@@ -18,6 +18,7 @@ internal sealed partial class StructuralSqlOperand
         {
             nameof(Sql.Decode) or nameof(Sql.DecodeReference) => Decode(),
             nameof(Sql.Choose) => Choose(),
+            nameof(Sql.Field) => Position(),
             "MapValues" => MapValues(),
             _ => throw StructuralCase.Unknown(call)
         };
@@ -76,6 +77,13 @@ internal sealed partial class StructuralSqlOperand
                 }
             }
             return StructuralFieldDispatch.Visit(value, new StructuralCase.RawDecode(search, field, more, call), call)!;
+        }
+
+        object Position()
+        {
+            var needle = ReadOperatorOperand(ordered[0].Value, ordered[0].Parameter!.Type) as IField ?? throw StructuralCase.Unknown(call);
+            var values = Elements(ordered[1]).Select((_, i) => Freeze(ordered[1], needle.TypeDescriptor, method.TypeArguments[0], i)).ToArray();
+            return StructuralFieldDispatch.Visit(needle, new FindFieldPosition(values, call), call)!;
         }
 
         object Choose()

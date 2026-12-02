@@ -93,9 +93,11 @@ internal static partial class NameInspectionLiteral
             foreach (var item in Elements(values[2], "Korda.Orm.SqlTemplatePart"))
             {
                 if (item is not IInvocationOperation { Arguments: [var child] } part || matcher.Match(part.TargetMethod).Binding is not
-                    { OperationId: "declared.template-child" } from) throw new UnprovenOperand();
+                    { OperationId: "declared.template-child" or "identifier.keyword-part" or "identifier.template-part" } from) throw new UnprovenOperand();
                 parts.Add(from.DocumentationId switch
                 {
+                    "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.SqlName)" when Name(child.Value, matcher, bindings) is { } name => SqlTemplatePart.From(name),
+                    "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.SqlKeyword)" when Declaration(child.Value, matcher, bindings) is SqlKeyword keyword => SqlTemplatePart.From(keyword),
                     "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.IField)" => SqlTemplatePart.From(ClosedField(child.Value, matcher, bindings)),
                     "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.Condition)" => SqlTemplatePart.From(ClosedCondition(child.Value, matcher, bindings)),
                     _ => throw new UnprovenOperand()

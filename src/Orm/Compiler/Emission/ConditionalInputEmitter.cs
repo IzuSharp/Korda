@@ -47,7 +47,7 @@ internal static class ConditionalInputEmitter
                 throw RewriteVerifier.Invalid("The conditional capture changed type or position.");
             string carrier = ScalarValueType.CaptureKeyword(capture);
             string descriptor = ScalarValueType.Of(slot.Descriptor).DescriptorMember(slot.Descriptor);
-            string type = $"{Orm}SqlTypes.Define<{carrier}>({Orm}SqlTypes.{descriptor}.Descriptor)";
+            string type = input.Call.TargetMethod.Name == nameof(Sql.Field) ? "a0.Type" : $"{Orm}SqlTypes.Define<{carrier}>({Orm}SqlTypes.{descriptor}.Descriptor)";
             string raw = "a" + slot.Argument.Parameter.Ordinal;
             if (slot.ElementIndex is { } index)
             {
@@ -89,6 +89,7 @@ internal static class ConditionalInputEmitter
         string target = Orm + "Sql." + method.Name + "<" + string.Join(", ", types) + ">";
         string body = method.Name switch
         {
+            nameof(Sql.Field) => $"{target}({A(0)}, new {Orm}Field<{types[0]}>[] {{ {Joined(1)} }})",
             nameof(Sql.Choose) => $"{target}({Scalar(0)}, {A(2)}, new {Orm}Field<{types[0]}>[] {{ {Joined(3)} }})",
             nameof(Sql.Decode) when input.Arguments.Length == 5 => $"{target}({Scalar(0)}, {Scalar(2)}, {Pairs(4, true)})",
             nameof(Sql.Decode) or nameof(Sql.DecodeReference) when input.Arguments.Length == 3 => $"{target}({Scalar(0)}, {Scalar(1)}, {Scalar(2)})",

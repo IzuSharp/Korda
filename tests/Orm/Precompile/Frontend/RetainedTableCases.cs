@@ -20,11 +20,18 @@ internal static class RetainedTableCases
             var id = table.Column("id", SqlTypes.Int32);
             var tag = table.Column("tag", SqlTypes.NullableInt32);
             var star = table.Asterisk(id,tag);
+            var embedded = Sql.SelectDynamic(id,tag).Projection.AsEmbeddable();
+            var labels = Sql.EnumLabels(Sql.Name("status"), Sql.Schema("tenant"), (Status.First,"one"), (Status.Last,"Last"));
             var row = Sql.TableRow(table, Sql.Select(id,tag).Projection);
             var primary = Sql.PrimaryKey(id).WithName(Sql.Name("pk"));
             var unique = Sql.Unique((System.Collections.Generic.IEnumerable<IField>)new IField[]{tag}).WithName(Sql.Name("uk")).WithEnforced(false);
             var info = row.Describe(constraints: new[] { primary, unique }, identity: id, recordVersion: tag, comment: "retained");
             var schema = Sql.Schema("s").WithContents(tables: new[]{ info });
+            var indexInfo = row.Describe(constraints: new[] { Sql.Check(Sql.True()), Sql.Check(Sql.False()) },
+                indexes: new[] { Sql.CreateIndex(Sql.Name("tenant","idx")).On(table, new IField[] { id }),
+                    Sql.CreateUniqueIndex("idx").On(table, new IField[] { tag }) });
+            var indexedSchema = Sql.Schema("tenant").WithContents(tables: new[] { indexInfo },
+                udts: new SqlCompositeDeclaration[] { Sql.Composite<int>(Sql.Name("tenant","record"), static x => x, Sql.CompositeAttribute("n",SqlTypes.Int32)) });
             """;
         (string Source,object Expected)[] examples = [
             ("Sql.Name(\"a\",\"b\").Equals(Sql.Name(\"a\",\"b\"))",true),
@@ -38,6 +45,24 @@ internal static class RetainedTableCases
             ("star.Except(Sql.Name(\"items\",\"tag\")).ExcludedFields.Length",1),
             ("star.Except(id).Fields.Length",1),
             ("star.Except((System.Collections.Generic.IEnumerable<IField>)new IField[]{tag}).ExcludedFields.Length",1),
+            ("Sql.Name(\"q\").Fields(_ => \"only\").As(Sql.Select(Sql.Literal(1))).GetDerivedColumnList().GetColumnNames()[0].Last()","only"),
+            ("Sql.Name(\"q\").Fields((field, index) => index == 0 ? \"first\" : \"last\").As(Sql.Select(Sql.Literal(1),Sql.Literal(2))).GetDerivedColumnList().GetColumnNames()[1].Last()","last"),
+            ("embedded.IsEmbeddable()",true), ("SqlTypes.Int32.IsEmbeddable()",false),
+            ("embedded.Projection.Fields().Length",2), ("embedded.Select().Projection.DataType(1).Id.Value","int32"),
+            ("Sql.Select(star.Except(\"tag\")).Projection.Fields().Length",1),
+            ("Sql.RecordType(id,tag).GetRow().Degree",2),
+            ("labels.LookupLiteral(\"Last\")!.Value == Status.Last",true), ("labels.LookupLiteral(\"one\")!.Value != Status.First",false),
+            ("labels.LookupLiteral(\"last\") is null",true), ("labels.LookupLiteral((string?)null) is null",true),
+            ("labels.LookupLiteral(\"one\")!.Literal","one"), ("labels.LookupLiteral(\"one\")!.GetName()!","status"),
+            ("labels.LookupLiteral(\"one\")!.GetCatalog() is null",true), ("labels.LookupLiteral(\"one\")!.GetSchema()!.GetName()","tenant"),
+            ("table.Identity(id).Table is not null",true), ("table.Identity(tag).Field.TypeDescriptor.Id.Value","int32"),
+            ("indexInfo.GetChecks().Length",2), ("indexInfo.GetChecks()[0].Condition() is not null",true),
+            ("indexInfo.GetIndexes().Length",2), ("indexedSchema.GetIndexes().Length",2),
+            ("indexedSchema.GetIndexes(\"idx\").Length",2), ("indexedSchema.GetIndexes(Sql.Name(\"tenant\",\"idx\")).Length",1),
+            ("indexedSchema.GetIndexes(\"missing\").Length",0), ("indexedSchema.IndexStream().Count()",2),
+            ("indexedSchema.GetUdts().Length",1), ("indexedSchema.GetUdt(\"record\") is not null",true),
+            ("indexedSchema.GetUdt(Sql.Name(\"tenant\",\"record\")) is not null",true), ("indexedSchema.GetUdt(\"absent\") is null",true),
+            ("indexedSchema.UdtStream().Count()",1),
             ("schema.GetTables().Length",1), ("schema.TableStream().Count()",1),
             ("schema.GetTable(\"items\")!.GetComment()","retained"), ("schema.GetTable(Sql.Name(\"tenant\", \"items\"))!.GetName()","items"),
             ("schema.GetTable(\"absent\") is null",true), ("schema.GetPrimaryKeys().Length",1),
@@ -69,6 +94,16 @@ internal static class RetainedTableCases
                 var id = other.Column("id", SqlTypes.Int32);
                 return Sql.Select(Sql.Literal(t.Asterisk(id).Fields.Length)).Single(s);
             }
+            object DuplicateLabels(OrmSession s) =>
+                Sql.Select(Sql.Literal(Sql.EnumLabels(Sql.Name("codes"), null, (Status.First,"same"), (Status.Last,"same")).LookupLiteral("same") is null)).Single(s);
+            object OpenLabels(OrmSession s, string runtimeLabel) =>
+                Sql.Select(Sql.Literal(Sql.EnumLabels(Sql.Name("codes"), null, (Status.First, runtimeLabel)).LookupLiteral("same") is null)).Single(s);
+            object OpaqueMapper(OrmSession s, System.Func<IField,string> mapper) =>
+                Sql.Select(Sql.Literal(Sql.Name("alias").Fields(mapper).As(Sql.Select(Sql.Literal(1))).GetDerivedColumnList().GetColumnNames().Length)).Single(s);
+            object WrongIdentity(OrmSession s) {
+                var t = Table.Define(Sql.Name("same")); var other = Table.Define(Sql.Name("same"));
+                return Sql.Select(Sql.Literal(t.Identity(other.Column("id", SqlTypes.Int32)).Table is not null)).Single(s);
+            }
             object Reassigned(OrmSession s,bool conditional) {
                 var t = Table.Define(Sql.Name("first")); if(conditional)t=Table.Define(Sql.Name("second"));
                 return Sql.Select(Sql.Literal(t.Asterisk(t.Column("id",SqlTypes.Int32)).Fields.Length)).Single(s);
@@ -79,7 +114,7 @@ internal static class RetainedTableCases
                 return Sql.Select(Sql.Literal(t.Asterisk(id).Except("absent").Fields.Length)).Single(s);
             }
             """;
-        var source = "using System.Linq; using Korda.Orm; using Korda.Orm.Execution; class Metadata {" + string.Join("\n", methods) + controls + "}";
+        var source = "using System.Linq; using Korda.Orm; using Korda.Orm.Execution; enum Status : long { First=-3, Last=long.MaxValue } class Metadata {" + string.Join("\n", methods) + controls + "}";
         var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("RetainedTable.cs"));
         var compilation = basis.AddSyntaxTrees(tree).WithAssemblyName("RetainedTableMetadataOracle");
@@ -93,8 +128,8 @@ internal static class RetainedTableCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != examples.Length + 4 ||
-            !sites.Skip(examples.Length).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008"]))
+        if (sites.Length != examples.Length + 8 ||
+            !sites.Skip(examples.Length).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008"]))
             throw new InvalidOperationException("Unexpected retained table controls: " + string.Join(",", sites.Skip(examples.Length).Select(s => s.Diagnostic?.Code)));
         var replacements = new List<SiteReplacement>();
         for (int i = 0; i < examples.Length; i++)

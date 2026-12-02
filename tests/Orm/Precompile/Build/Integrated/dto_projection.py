@@ -8,6 +8,7 @@ import subprocess
 
 import operator_positions
 import conditionals
+import schema_members
 import text_patterns
 
 
@@ -48,6 +49,7 @@ def verify(root, config, version, env, run):
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary membership control.")]\ninternal static class OrdinaryMembershipQueries'))
     operator_positions.prepare(app)
     conditionals.prepare(app)
+    schema_members.prepare(app)
     text_patterns.prepare(app)
     project = app / "App.csproj"
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
@@ -101,6 +103,7 @@ def verify_published(app, env):
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     operator_positions.verify_manifest(app, manifest, 1)
     conditionals.verify_manifest(app, manifest)
+    schema_members.verify_manifest(app, manifest)
     text_patterns.verify_manifest(app, manifest)
     source = (app / "CompiledRows.cs").read_text().splitlines()
     fallbacks = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "CompiledRows.cs"
