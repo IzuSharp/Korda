@@ -558299,7 +558299,7 @@
       "ResultRuleId": "parameter.descriptor",
       "EvaluationRecipeId": "parameter.handle",
       "ReplayRecipeId": "Korda.Orm.Sql.ListParam",
-      "AvailabilityId": "atom.list-parameter"
+      "AvailabilityId": "default"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
