@@ -1,5 +1,7 @@
 """Build and execute closed query branches and check source-specific variant budgets."""
+from collections import Counter
 import json
+import re
 from pathlib import Path
 import shutil
 
@@ -48,5 +50,12 @@ def verify_budgets(root, config, version, env, run):
             helper, = generation.glob("Site_*.g.cs")
             code = helper.read_text(encoding="utf-8-sig")
             plans = [line for line in code.splitlines() if "static readonly" in line and "CompiledQuery<Args,int> Plan" in line]
-            assert len(plans) == len(site["templates"]) and all(" = new(" in line for line in plans)
+            assert len(plans) == len(site["templates"]), plans
+            guarded_ids = []
+            for index, line in enumerate(plans):
+                guard = re.search(rf' Plan{index} = Template{index}\.Id\.Value != "([0-9a-f]{{64}})"', line)
+                assert guard and 'KordaOrmException("ORMPC022", "CompiledDispatch"' in line, line
+                assert line.endswith(f": new(Template{index}, Validate{index}, static s => new Factory{index}(s));"), line
+                guarded_ids.append(guard[1])
+            assert Counter(guarded_ids) == Counter(template["templateId"] for template in site["templates"]), site
             assert "GetOrAdd" not in code and ".Dictionary<" not in code and "ConcurrentDictionary<" not in code, site
