@@ -1,0 +1,141 @@
+using System.Data.Common;
+using System.Diagnostics.Metrics;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Microsoft.Data.Sqlite;
+
+internal static class RoutineDispatchCases
+{
+    // The counter survives a failed statement. Its delta is the number of calls the database actually attempted.
+    internal static Func<long> Install(DbConnection db, DatabaseFamily family)
+    {
+        if (db is SqliteConnection sqlite)
+        {
+            long calls = 0;
+            sqlite.CreateFunction<int,int,int>("korda_fixture_pair", (a,b) =>
+            {
+                calls++;
+                return a == -91 ? throw new InvalidOperationException("dispatch probe") : 10 * a + b;
+            });
+            return () => calls;
+        }
+        using var command = db.CreateCommand();
+        void Execute(string text) { command.CommandText = text; command.ExecuteNonQuery(); }
+        string read;
+        if (family == DatabaseFamily.PostgreSql)
+        {
+            Execute("CREATE TEMP SEQUENCE korda_dispatch_calls");
+            Execute("""
+                CREATE OR REPLACE FUNCTION korda_fixture_pair(a integer, b integer) RETURNS integer LANGUAGE plpgsql AS $$
+                BEGIN
+                  PERFORM nextval('pg_temp.korda_dispatch_calls');
+                  IF a = -91 THEN RAISE EXCEPTION 'dispatch probe' USING ERRCODE = '22012'; END IF;
+                  RETURN 10 * a + b;
+                END $$
+                """);
+            read = "SELECT CASE WHEN is_called THEN last_value ELSE 0 END FROM pg_temp.korda_dispatch_calls";
+        }
+        else
+        {
+            Execute("CREATE TEMPORARY TABLE korda_dispatch_calls (calls BIGINT NOT NULL) ENGINE=MEMORY");
+            Execute("INSERT INTO korda_dispatch_calls VALUES (0)");
+            Execute("DROP FUNCTION IF EXISTS korda_fixture_pair");
+            Execute("""
+                CREATE FUNCTION korda_fixture_pair(a INT, b INT) RETURNS INT DETERMINISTIC MODIFIES SQL DATA
+                BEGIN
+                  UPDATE korda_dispatch_calls SET calls = calls + 1;
+                  IF a = -91 THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'dispatch probe'; END IF;
+                  RETURN 10 * a + b;
+                END
+                """);
+            read = "SELECT calls FROM korda_dispatch_calls";
+        }
+        return () =>
+        {
+            using var count = db.CreateCommand();
+            count.CommandText = read;
+            return Convert.ToInt64(count.ExecuteScalar());
+        };
+    }
+
+    internal static void Verify(OrmSession session, bool declared, bool exact, Func<long> physicalCalls)
+    {
+        int hits = 0, misses = 0;
+        var startCalls = physicalCalls();
+        var events = new List<string>();
+        string? atDispatch = null;
+        using var listener = new MeterListener();
+        listener.InstrumentPublished = (instrument, owner) =>
+        {
+            if (instrument.Meter.Name == "Korda.Orm" && instrument.Name == "korda.orm.precompile.dispatches")
+                owner.EnableMeasurementEvents(instrument);
+        };
+        listener.SetMeasurementEventCallback<long>((_, value, tags, _) =>
+        {
+            foreach (var tag in tags)
+            {
+                if (tag.Key != "korda.orm.precompile.disposition" || value != 1) continue;
+                if (tag.Value is "CompiledHit") hits++;
+                if (tag.Value is "RuntimeProfileMiss") misses++;
+                atDispatch = string.Join(",", events);
+            }
+        });
+        listener.Start();
+        foreach (var (input, operandFailure) in new[] { (3, false), (-91, false), (3, true) })
+        {
+            var original = Invoke(false, input, operandFailure);
+            var compiled = Invoke(true, input, operandFailure);
+            if (original != compiled)
+                throw new Exception($"Dispatch changed the observed result or error: {original} / {compiled}.");
+        }
+
+        Console.WriteLine($"Declared={declared}, exact={exact}: CompiledHit={hits}, RuntimeProfileMiss={misses}, physical calls={physicalCalls() - startCalls}.");
+        if (exact)
+        {
+            using var failing = new MeterListener { InstrumentPublished = listener.InstrumentPublished };
+            failing.SetMeasurementEventCallback<long>((_, _, _, _) => throw new InvalidOperationException("consumer listener"));
+            failing.Start();
+            long before = physicalCalls();
+            if (CompiledRoutineQueries.Captured(() => 3, () => 7, () => session) != 37 || physicalCalls() != before + 1)
+                throw new Exception("A consumer metrics callback changed SQL execution.");
+        }
+
+        (int? Value, Type? Error, string? Code) Invoke(bool rewritten, int input, bool operandFailure)
+        {
+            int beforeHits = hits, beforeMisses = misses, current = input;
+            long beforeCalls = physicalCalls();
+            atDispatch = null;
+            events.Clear();
+            var marker = new FormatException("early operand");
+            int First() { events.Add("first"); return current; }
+            int Second() { events.Add("second"); return operandFailure ? throw marker : 7; }
+            OrmSession Open() { events.Add("session"); current = 19; return session; }
+            int? result = null;
+            Exception? error = null;
+            try { result = rewritten ? CompiledRoutineQueries.Captured(First,Second,Open) : OrdinaryRoutineQueries.Captured(First,Second,Open); }
+            catch (Exception caught) { error = caught; }
+            string trace = string.Join(",",events);
+            if (trace != (operandFailure ? "first,second" : "first,second,session") ||
+                atDispatch != (rewritten && !operandFailure ? trace : null) ||
+                hits - beforeHits != (rewritten && !operandFailure && exact ? 1 : 0) ||
+                misses - beforeMisses != (rewritten && !operandFailure && !exact ? 1 : 0) ||
+                physicalCalls() - beforeCalls != (declared && !operandFailure ? 1 : 0))
+                throw new Exception($"Wrong dispatch or physical count: {rewritten}/{input}/{trace}/{atDispatch}/{hits-beforeHits}/{misses-beforeMisses}.");
+            if (operandFailure)
+            {
+                if (!ReferenceEquals(marker,error)) throw new Exception("The original throwing capture was not preserved.");
+            }
+            else if (!declared)
+            {
+                if (error is not KordaOrmException { Code: "KORM-DIALECT-001", Operation: "function.scalar" })
+                    throw new Exception("Unsupported actual routine reached the database.", error);
+            }
+            else if (input == -91)
+            {
+                if (error is not DbException) throw new Exception("The original driver error was lost.", error);
+            }
+            else if (error != null || result != 37) throw new Exception("The frozen operands changed.", error);
+            return (result, error?.GetType(), error is DbException db ? db.SqlState : (error as KordaOrmException)?.Code);
+        }
+    }
+}

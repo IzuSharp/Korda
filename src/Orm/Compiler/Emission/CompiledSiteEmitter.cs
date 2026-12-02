@@ -264,14 +264,14 @@ internal static class CompiledSiteEmitter
             localReplacement = localReplacement! with { OtherDefinitions = discarded.ToImmutable() };
             helpers += $"\n    internal static Args Discard<T>({Orm}CapturedParameter<T> value) => default;\n";
         }
-        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync", terminal?.IsTypedRow == true);
+        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync", terminal?.IsTypedRow == true, DispatchInstrumentation.For(compilation));
         output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, PureDeclarations = plan.FixedCte is { } prefix ? [prefix.Definition,prefix.Reference] : [] };
         missReason = null;
         return true;
     }
 
     private static string EmitClass(string name, CompiledSitePlan plan,
-        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string returnType, string terminal, bool isAsync, bool positionalRow)
+        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string returnType, string terminal, bool isAsync, bool positionalRow, DispatchInstrumentation metrics)
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
@@ -316,7 +316,7 @@ internal static class CompiledSiteEmitter
                 if (plan.FiniteQuery is { } branch)
                     matches = $"field.Path == {variant.VariantIndex} && field.Definition == {branch.SelectedDefinition[variant.VariantIndex]} && " + matches;
                 if (plan.Conditional != null) matches = (variant.VariantIndex == 0 ? "field.First" : "!field.First") + " && " + matches;
-                dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");
+                dispatch.AppendLine($"        if ({matches}) {{ {metrics.Hit} return Plan{index}.{terminal}({actual}, field{tokenArgument}); }}");
                 index++;
             }
         }
@@ -337,6 +337,7 @@ internal static class CompiledSiteEmitter
                 internal static {{returnType}} Run(Args field, {{sessionType}} session{{tokenParameter}})
                 {
             {{dispatch}}
+                    {{metrics.Miss}}
                     return {{Exec}}{{fallback}}.{{terminal}}({{replayQuery}}, {{actual}}{{tokenArgument}});
                 }
             }

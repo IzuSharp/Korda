@@ -11,13 +11,13 @@ namespace Korda.Orm.Compiler.Emission;
 internal static partial class ExplicitScalarEmitter
 {
     private static string RetainedRenderMethods(RetainedTemplate source, string row, string templateType,
-        string handleType, int profileCount)
+        string handleType, int profileCount, DispatchInstrumentation metrics)
     {
         var uses = new StringBuilder();
         var constructors = new StringBuilder();
         for (int i = 0; i < profileCount; i++)
         {
-            uses.AppendLine($"        if (template.Profile == Profile{i} && template.Id == Template{i}.Id) return new(handle, {i}, null);");
+            uses.AppendLine($"        if (template.Profile == Profile{i} && template.Id == Template{i}.Id) {{ {metrics.Hit} return new(handle, {i}, null); }}");
             if (source.FirstUse)
                 constructors.AppendLine($"        if (profile == Profile{i}) return Restore(Template{i}, handle, profile);");
         }
@@ -37,6 +37,7 @@ internal static partial class ExplicitScalarEmitter
             internal static Rendered UseTemplate({{templateType}} template, {{handleType}} handle)
             {
             {{uses}}
+                {{metrics.Miss}}
                 return new(handle, -1, template);
             }
             """;
