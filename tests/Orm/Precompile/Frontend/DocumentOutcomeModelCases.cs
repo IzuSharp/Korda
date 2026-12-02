@@ -105,6 +105,12 @@ internal static partial class ArrayQueryCases
                     .WithoutJsonReturning(SqlTypes.Int32)).Single(s);
                 object? ObjectOrder(OrmSession s) => Sql.Select(Sql.JsonObjectAgg(Sql.Literal("k"), Sql.One())
                     .OrderBy(Sql.Two().Asc())).Single(s);
+                object Descriptor(OrmSession s, JsonText? document, System.Func<SqlType<int>> type, System.Func<int> key) {
+                    var t = Table.Define(Sql.Name("parent"));
+                    return Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.items")).Returning(SqlTypes.NullableText)
+                        .DefaultOnEmpty(Sql.Case(SqlTypes.NullableText).When(t.Column("id", type()).Eq(key()), Sql.Literal("yes", SqlTypes.NullableText))
+                            .Else(Sql.Literal("no", SqlTypes.NullableText)))).From(t).ToList(s);
+                }
             }
             """;
         var source = SourceText.From(rejected, Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -114,7 +120,10 @@ internal static partial class ArrayQueryCases
         {
             var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath,
                 Convert.ToHexStringLower(source.GetChecksum().AsSpan()), policy, profiles, bindings.Bindings, bindings.Matches, default);
-            if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"]))
+            var descriptor = sites[^1].Diagnostic?.Source;
+            if (descriptor is null || rejected.Substring(descriptor.Start, descriptor.Length) != "t.Column(\"id\", type()).Eq(key())")
+                throw new InvalidDataException($"The custom SQL type must be retained on the original comparison: {sites[^1].Diagnostic}");
+            if (sites.Any(site => site.Plan is not null) || !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004"]))
                 throw new InvalidDataException($"Unexpected JSON outcome boundary for {policy}: {string.Join(", ", sites.Select(s => s.Diagnostic?.Code))}");
         }
     }

@@ -1,0 +1,37 @@
+using System.Text.Json;
+using Korda.Orm.Execution;
+
+internal static class RawComparisonChecks
+{
+    private delegate string? Read(Func<string?> text, Func<long> bound, Func<OrmSession> session);
+
+    internal static void Run(OrmSession session)
+    {
+        foreach (Read query in new Read[] { CompiledRawComparisonQueries.Equal, OriginalRawComparisonQueries.Equal,
+            CompiledRawComparisonQueries.Reordered, OriginalRawComparisonQueries.Reordered })
+        {
+            var calls = new List<string>();
+            string? Text(string? value) { calls.Add("text"); return value; }
+            long Bound(long value) { calls.Add("bound"); return value; }
+            OrmSession Session() { calls.Add("session"); return session; }
+            foreach (var (input, bound, degree) in new (string?, long, int)[] { ("quoted \"value\"", 0, 1), (null, 0, 1), ("absent", 1, 0) })
+            {
+                calls.Clear();
+                using var json = JsonDocument.Parse(query(() => Text(input), () => Bound(bound), Session)!);
+                var array = json.RootElement;
+                if (array.GetArrayLength() != degree || degree != 0 && array[0].GetString() != input ||
+                    !calls.SequenceEqual(new[] { "text", "bound", "session" }))
+                    throw new InvalidOperationException("The raw comparison changed the captured JSON row or its evaluation order.");
+            }
+            calls.Clear();
+            try { query(() => { Text("first"); throw new FormatException(); }, () => Bound(0), Session); }
+            catch (FormatException) when (calls.SequenceEqual(new[] { "text" }))
+            {
+                calls.Clear();
+                try { query(() => Text("before overflow"), () => Bound(long.MaxValue), Session); }
+                catch (OverflowException) when (calls.SequenceEqual(new[] { "text", "bound" })) { continue; }
+            }
+            throw new InvalidOperationException("The operand exception changed or the session was evaluated after it.");
+        }
+    }
+}

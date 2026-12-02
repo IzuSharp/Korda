@@ -35,6 +35,8 @@ def verify(directory, run):
                     sql = "SET DateStyle='SQL, DMY'; SET timezone='Europe/Paris'; " + ";".join(controls)
                     assert run(sql).splitlines() == ["0"] * len(controls), (storage, result, path, wrapper)
 
+    verify_typed_values(directory, run, paths, documents, literal)
+
     expression = (directory / "postgres-correlated-calls.sql").read_text()
     setup = "CREATE TEMP TABLE ticks(outcome text);\n"
     for name in ("empty", "error"):
@@ -73,3 +75,37 @@ def verify(directory, run):
                 expected = literal(f"SELECT ({reference})::text" + source)
                 comparisons.append(f"SELECT pg_temp.observed({observed}) = pg_temp.observed({expected})")
     assert run(setup + ";".join(comparisons)).splitlines() == ["t"] * len(comparisons)
+
+
+def verify_typed_values(directory, run, paths, documents, literal):
+    types = [
+        ("bool", "boolean", "true", "false"),
+        ("i16", "smallint", "-97", "0"), ("i32", "integer", "-97", "0"), ("i64", "bigint", "-97", "0"),
+        ("f32", "real", "-0.7333333", "0"), ("f64", "double precision", "-0.73333333333333339", "0"),
+        ("uuid", "uuid", "3631eff1-06fa-4990-a944-afc2c66e11b6", "00000000-0000-0000-0000-000000000000"),
+        ("date", "date", "2024-02-29", "2000-01-01"),
+    ]
+    for p in range(7):
+        types.extend([(f"time{p}", f"time({p})", "23:59:59.555555", "12:00:00"),
+                      (f"timetz{p}", f"time({p}) with time zone", "23:59:59.555555-03", "12:00:00+00"),
+                      (f"stamp{p}", f"timestamp({p})", "2024-12-31 23:59:59.555555", "2000-01-01 12:00:00"),
+                      (f"stamptz{p}", f"timestamp({p}) with time zone", "2024-12-31 23:59:59.555555-03", "2000-01-01 12:00:00+00")])
+    additional = [0, False, -32769, 32767, 2147483648, 9223372036854775808, 0.7333333333333334,
+                  "NaN", "Infinity", "00:00:00.444444", "23:59:59.999999-09", "00000000-0000-0000-0000-000000000000"]
+    controls = documents + [json.dumps({"n": v}) for v in additional]
+    for name, target, e, r in types:
+        for storage in ("json", "jsonb"):
+            queries, identities = [], []
+            for i, path in enumerate(paths):
+                expression = (directory / f"postgres-correlated-typed-{storage}-{name}-{i}.sql").read_text()
+                rows = ",".join(f"({literal(d)}::{storage})" for d in controls)
+                for empty, error in ((e, r), (None, e)):
+                    ef, rf = f"{literal(empty)}::{target}", f"{literal(error)}::{target}"
+                    native = f"JSON_VALUE(d,{literal(path)} RETURNING {target} DEFAULT {ef} ON EMPTY DEFAULT {rf} ON ERROR)"
+                    queries.append(f"SELECT count(*) FROM (VALUES {rows}) docs(d) CROSS JOIN (SELECT {ef} AS e,{rf} AS r) defaults "
+                                   f"WHERE ({expression}) IS DISTINCT FROM ({native})")
+                    identities.append((path, empty, error))
+            result = run("SET DateStyle='SQL, DMY'; SET timezone='Europe/Paris'; SET extra_float_digits=-2; " + ";".join(queries)).splitlines()
+            assert len(result) == len(queries)
+            for count, identity in zip(result, identities, strict=True):
+                assert count == "0", (storage, target, identity, count)
