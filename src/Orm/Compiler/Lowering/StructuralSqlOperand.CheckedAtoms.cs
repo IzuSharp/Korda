@@ -15,7 +15,7 @@ internal sealed partial class StructuralSqlOperand
             { ResultRuleId: "atom.erased-literal" or "atom.erased-value" or "atom.frozen-value" } binding) return false;
         var raw = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
         var carrier = call.TargetMethod.TypeArguments[0];
-        var declaration = binding.ResultRuleId == "atom.frozen-value" ? FrozenDeclaration(raw.Value) :
+        var declaration = binding.ResultRuleId == "atom.frozen-value" ? FrozenDeclaration(raw.Value, call.TargetMethod) :
             call.Arguments.Single(a => a.Parameter!.Ordinal == 1);
         if (declaration is null || Read(declaration.Value, declaration.Parameter!.Type) is not SqlTypeDescriptor type ||
             ScalarValueType.Find(carrier) is null || call.SemanticModel is not { } model ||
@@ -41,10 +41,10 @@ internal sealed partial class StructuralSqlOperand
         return true;
     }
 
-    private static IArgumentOperation? FrozenDeclaration(IOperation source)
+    private static IArgumentOperation? FrozenDeclaration(IOperation source, IMethodSymbol readOnlyMethod)
     {
-        if (source is ILocalReferenceOperation local && NameInspectionLiteral.UnchangedLocalInitializer(local) is { } initializer)
-            return FrozenDeclaration(initializer);
+        if (source is ILocalReferenceOperation local && NameInspectionLiteral.UnchangedLocalInitializer(local, readOnlyMethod) is { } initializer)
+            return FrozenDeclaration(initializer, readOnlyMethod);
         if (source is IInvocationOperation factory && factory.TargetMethod.OriginalDefinition.GetDocumentationCommentId() ==
             "M:Korda.Orm.ParameterCapture.Capture``1(Korda.Orm.SqlType{``0},``0)" &&
             factory.TargetMethod.ContainingAssembly.Name == "Korda.Orm.Contracts")

@@ -15,7 +15,7 @@ internal static partial class NameInspectionLiteral
         catch (UnprovenOperand) { return null; }
     }
 
-    internal static IOperation? UnchangedLocalInitializer(ILocalReferenceOperation local)
+    internal static IOperation? UnchangedLocalInitializer(ILocalReferenceOperation local, IMethodSymbol? readOnlyMethod = null)
     {
         if (local.SemanticModel is not { } model || local.Local.RefKind != RefKind.None ||
             local.Local.DeclaringSyntaxReferences is not [var reference] || reference.SyntaxTree != local.Syntax.SyntaxTree ||
@@ -30,6 +30,8 @@ internal static partial class NameInspectionLiteral
             IOperation read = use;
             while (read.Parent is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } conversion) read = conversion;
             if (read.Parent is IArgumentOperation { Parameter.RefKind: RefKind.None } ||
+                readOnlyMethod is not null && read.Parent is IArgumentOperation { Parameter.RefKind: RefKind.In, Parent: IInvocationOperation caller } &&
+                    SymbolEqualityComparer.Default.Equals(caller.TargetMethod.OriginalDefinition, readOnlyMethod.OriginalDefinition) ||
                 read.Parent is IInvocationOperation { Instance: { } receiver } && receiver == read ||
                 read.Parent is IPropertyReferenceOperation { Instance: { } owner } && owner == read ||
                 read.Parent is IArrayInitializerOperation or ICollectionExpressionOperation) continue;
