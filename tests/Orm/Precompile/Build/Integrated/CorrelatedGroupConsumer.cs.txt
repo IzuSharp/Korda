@@ -12,8 +12,8 @@ internal static class CorrelatedGroupConsumer
             command.ExecuteNonQuery();
         }
 
-        Execute("CREATE TEMPORARY TABLE people (id integer NOT NULL)");
-        Execute("CREATE TEMPORARY TABLE tags (owner integer NOT NULL, enabled integer NOT NULL)");
+        Execute("CREATE TABLE people (id integer NOT NULL)");
+        Execute("CREATE TABLE tags (owner integer NOT NULL, enabled integer NOT NULL)");
         try
         {
             Execute("INSERT INTO people VALUES (1), (2), (3), (4)");
