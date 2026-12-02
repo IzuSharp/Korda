@@ -56,6 +56,7 @@ internal static class JsonFunctionWriter
             SqliteJsonPathWriter.Write(node, writer);
             return;
         }
+        if (pg && options && PostgresJsonValueDefaults.TryWrite(node, writer)) return;
         var pathResult = node.Returning ?? node.ResultType;
         if (options && mysql && op == FunctionId.JsonValue &&
             pathResult != Sql.NullableJsonType.Descriptor && pathResult != SqlTypes.NullableText.Descriptor)
