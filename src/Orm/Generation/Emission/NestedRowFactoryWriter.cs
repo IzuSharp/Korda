@@ -197,6 +197,12 @@ internal static class NestedRowFactoryWriter
         private string EmitJsonRow(NestedMemberPlan plan)
         {
             string name = "JsonRow" + serial++;
+            if (plan.VariableRecord)
+            {
+                Line($"    private static void Validate{name}(NestedShapeDescriptor shape, ProviderServices services) => NestedDynamicRecords.Validate(shape, services.Profile);");
+                Line($"    private static DynamicRecord {name}(ref global::System.Text.Json.Utf8JsonReader r, NestedReadContext ctx) => NestedDynamicRecords.Read(ref r, ctx);");
+                return name;
+            }
             var row = plan.Row;
             var members = row?.Members;
             int count = members?.Length ?? 1;

@@ -7809,7 +7809,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Nested/verify.py",
         "tests/Orm/Precompile/Corpus/nested_row_results.py#declarations",
-        "tests/Orm/Precompile/Coverage/NestedCollectionCases.cs#Verify"
+        "tests/Orm/Precompile/Coverage/NestedCollectionCases.cs#Verify",
+        "tests/Orm/Nested/DynamicRecordTests.cs#Run"
       ]
     },
     {
@@ -9872,7 +9873,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Nested/verify.py",
         "tests/Orm/Precompile/Corpus/nested_row_results.py#declarations",
-        "tests/Orm/Precompile/Coverage/NestedCollectionCases.cs#Verify"
+        "tests/Orm/Precompile/Coverage/NestedCollectionCases.cs#Verify",
+        "tests/Orm/Nested/DynamicRecordTests.cs#Run"
       ]
     },
     {
@@ -308316,7 +308318,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.23f3f47e9b1ad5dea23b2cd0",
@@ -309104,7 +309107,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.80300c9e6a4e2e7b92f7af2b",
@@ -310330,7 +310334,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.e7f560e5a5a60e62b855f2ab",
@@ -311908,7 +311913,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.7c3d5d4ed98dae132fec3e7d",
@@ -312052,7 +312058,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.99db895bf2cb26fe5c654759",
@@ -312105,7 +312112,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.b7a5cd1dee6510ddf34e7c3f",
