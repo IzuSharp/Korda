@@ -317,7 +317,12 @@ internal static class SqliteJsonPathCases
         var half = Sql.JsonValue(Sql.JsonArray(Sql.Literal(0.5)), Sql.Literal("$[0]")).Returning(SqlTypes.NullableFloat64);
         Emit("independent-float-literal", half);
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
-        Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat64), "floating-domain");
+        var stored = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat64);
+        Emit("float-stored", stored.DefaultOnError(fallbackReal), doc, fallbackReal);
+        Emit("float-stored-wrapped", stored.WithUnconditionalWrapper().DefaultOnError(fallbackReal), doc, fallbackReal);
+        Emit("independent-float-root", Sql.JsonQuery(doc, Sql.Literal("$")).Returning(SqlTypes.NullableFloat64)
+            .DefaultOnError(fallbackReal), doc, fallbackReal);
+        Reject(Sql.JsonQuery(Tick("tick_doc", doc), path).Returning(SqlTypes.NullableFloat64), "evaluation");
         Reject(Sql.JsonValue(Sql.JsonArray(Sql.Literal(1.0000000000000002)), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableFloat64), "floating-domain");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "returning");
@@ -340,6 +345,9 @@ internal static class SqliteJsonPathCases
             if (id != "document.json-value" && caps.Require(id, "sqlite.json-query.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated ||
                 id != "document.json-query" && caps.Require(id, "sqlite.json-value.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated)
                 throw new InvalidOperationException("Missing bound SQLite JSON path capability for " + id);
+            if (id != "document.json-value" && new[] { "stored-single-target", "stored-bound-member-index" }.Any(scope =>
+                caps.Require(id, "sqlite.json-query." + scope + ".nullable-float64").State != SqlCapabilityState.Emulated))
+                throw new InvalidOperationException("Missing SQLite stored JSON floating result capability for " + id);
             foreach (string pathScope in new[] { "single-target", "terminal-array", "array-steps", "array-subscripts", "strict-steps" })
             {
                 if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||
