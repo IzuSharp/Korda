@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 
 namespace Korda.Orm;
@@ -41,6 +42,10 @@ internal static class SqliteJsonFilter
             char comparison;
             if (Take(ref input, "==")) comparison = '=';
             else if (Take(ref input, "!=") || Take(ref input, "<>")) comparison = '!';
+            else if (!type && Take(ref input, "<=")) comparison = 'L';
+            else if (!type && Take(ref input, ">=")) comparison = 'G';
+            else if (!type && Take(ref input, "<")) comparison = '<';
+            else if (!type && Take(ref input, ">")) comparison = '>';
             else return null;
             if (type)
             {
@@ -50,10 +55,7 @@ internal static class SqliteJsonFilter
             }
             else
             {
-                // JSON null and Boolean literal tokens are case-sensitive.
-                var value = Take(ref input, "null", StringComparison.Ordinal) ? "null" :
-                    Take(ref input, "true", StringComparison.Ordinal) ? "true" :
-                    Take(ref input, "false", StringComparison.Ordinal) ? "false" : null;
+                var value = CompareLiteral(ref input, comparison);
                 if (value is null) return null;
                 step = new(negative ? 'n' : 'p', comparison + value);
             }
@@ -78,6 +80,54 @@ internal static class SqliteJsonFilter
             if (!Take(ref input, ")")) return null;
         position = path.Length - input.Length;
         return step;
+    }
+
+    private static string? CompareLiteral(ref ReadOnlySpan<char> input, char comparison)
+    {
+        input = SqliteJsonSubscripts.TrimStart(input);
+        if (input.IsEmpty) return null;
+        if (input[0] == '"')
+        {
+            var token = StringToken(ref input);
+            return token is not null && StringValue(token) is not null ? token : null;
+        }
+        if (char.IsAsciiDigit(input[0]) || input[0] == '-')
+        {
+            int length = 0;
+            while (length < input.Length && (char.IsAsciiDigit(input[length]) || input[length] is '.' or '+' or '-' or 'e' or 'E')) length++;
+            var token = input[..length];
+            if (!FiniteJsonNumber(token)) return null;
+            input = input[length..];
+            return token.ToString();
+        }
+        // JSON null and Boolean literal tokens are case-sensitive.
+        if (comparison is not ('=' or '!')) return null;
+        if (Take(ref input, "null", StringComparison.Ordinal)) return "null";
+        if (Take(ref input, "true", StringComparison.Ordinal)) return "true";
+        return Take(ref input, "false", StringComparison.Ordinal) ? "false" : null;
+    }
+
+    private static bool FiniteJsonNumber(ReadOnlySpan<char> token)
+    {
+        try
+        {
+            using var json = JsonDocument.Parse(token.ToString());
+            if (json.RootElement.ValueKind != JsonValueKind.Number) return false;
+        }
+        catch (JsonException) { return false; }
+        int marker = token.IndexOfAny('e', 'E');
+        int exponent = 0;
+        if (marker >= 0 && !int.TryParse(token[(marker + 1)..], NumberStyles.AllowLeadingSign,
+            CultureInfo.InvariantCulture, out exponent)) return false;
+        var mantissa = marker < 0 ? token : token[..marker];
+        if (mantissa[0] == '-') mantissa = mantissa[1..];
+        int dot = mantissa.IndexOf('.');
+        int fraction = dot < 0 ? 0 : mantissa.Length - dot - 1;
+        int digits = 0;
+        foreach (char digit in mantissa)
+            if (digit != '.' && (digits != 0 || digit != '0')) digits++;
+        return exponent >= fraction - 16383 && exponent <= 1073741823 &&
+            (digits == 0 || (long)digits + exponent - fraction <= 131072);
     }
 
     private static string? Member(ref ReadOnlySpan<char> input)
@@ -135,6 +185,11 @@ internal static class SqliteJsonFilter
         return true;
     }
 
+    private static bool IsBooleanOrNull(SqliteJsonSequenceWriter.Step step) => step.Path[1] is 't' or 'f' or 'n';
+
+    private static string KeepComparison(string state) => "CASE " + state +
+        " WHEN 2 THEN s.op IN ('p','k') WHEN 1 THEN s.op='u' ELSE s.op IN ('n','k') END";
+
     internal static string Rows(IReadOnlyList<SqliteJsonSequenceWriter.Step> steps, bool strict, bool checkedItems)
     {
         if (!steps.Any(IsFilter)) return "";
@@ -153,10 +208,18 @@ internal static class SqliteJsonFilter
         string membership = strict ? "s.op='e' AND " + exists : "(s.op='e') = (" + exists + ")";
         string type = SqliteJsonSequenceWriter.TypeName(item);
         string unknownMember = strict ? "json_type(" + item + ",s.p) IS NULL" : "0";
-        string comparison = steps.Any(step => step.Kind is 'p' or 'n' or 'u' or 'k')
-            ? "WHEN s.op IN ('p','n','u','k') THEN CASE " + SqliteJsonFilterComparison.State(item, strict) +
-                " WHEN 2 THEN s.op IN ('p','k') WHEN 1 THEN s.op='u' ELSE s.op IN ('n','k') END"
-            : "";
+        var valueComparisons = steps.Where(step => step.Kind is 'p' or 'n' or 'u' or 'k').ToArray();
+        bool ordered = valueComparisons.Any(step => !IsBooleanOrNull(step));
+        bool simple = valueComparisons.Any(IsBooleanOrNull);
+        string comparison = "";
+        if (simple)
+        {
+            string guard = ordered ? " AND substr(s.p,2,1) IN ('n','t','f')" : "";
+            comparison = "WHEN s.op IN ('p','n','u','k')" + guard + " THEN " +
+                KeepComparison(SqliteJsonFilterComparison.State(item, strict));
+        }
+        if (ordered)
+            comparison += " WHEN s.op IN ('p','n','u','k') THEN " + KeepComparison(SqliteJsonOrderedComparison.State(item, strict));
         return $$"""
             UNION ALL
             SELECT w.i + 1,{{item}},{{order}}{{(checkedItems ? ",0" : "")}}
