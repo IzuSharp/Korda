@@ -20,6 +20,7 @@ internal static class StructuralQueryCompiler
             var nested = matcher.Match(call.TargetMethod).Binding;
             var rule = nested?.ResultRuleId;
 
+            if (rule == "atom.typed-field") structuralField = true;
             if (rule == "operator.closed") operatorModel = true;
             if (rule == "routine.closed") routine = true;
             if (rule == "window.captured") capturedWindow = true;
@@ -79,7 +80,7 @@ internal static class StructuralQueryCompiler
         {
             if (reader.Read(source, source.Type!) is Query<object> query && reader.IncludesStructuralQuery)
             {
-                if (reader.IncludesArrayLambda) QueryValidator.Validate(query.Node);
+                if (reader.IncludesArrayLambda || reader.IncludesTypedAtom) QueryValidator.Validate(query.Node);
                 problem = null;
                 return new(source, query, recipes.ToImmutable(), ids.Used, [.. reader.TableReads]) { ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
             }

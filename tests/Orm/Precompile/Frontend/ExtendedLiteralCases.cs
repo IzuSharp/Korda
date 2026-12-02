@@ -21,6 +21,15 @@ internal static class ExtendedLiteralCases
         void Reject(string source, string code) => cases.Add((source, null, 0, code));
 
         Add(Sql.Literal('\''));
+        Add(Sql.CastNull<int>());
+        Add(Sql.CastNull<DateOnly>());
+        Add(Sql.CastNullReference<string>());
+        Add(Sql.CastNull(SqlTypes.NullableInt64));
+        Add(Sql.CastNull(Sql.Literal((int?)42)));
+        Reject("Sql.CastNull(SqlTypes.Int32)", "ORMPC008");
+        Reject("Sql.CastNull(Sql.Value(opaque))", "ORMPC004");
+        Reject("Sql.DefaultValue<int>()", "ORMPC008");
+        Reject("Sql.Value(SqlTypes.Int32)", "ORMPC008");
         Add(Sql.Literal(ulong.MaxValue));
         Add(Sql.Literal((ulong?)17));
         Add(Sql.Literal((ulong?)null));

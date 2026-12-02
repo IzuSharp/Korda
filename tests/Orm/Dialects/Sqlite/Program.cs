@@ -27,6 +27,8 @@ Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { Minimum
 Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { MaximumExclusive = new(4,0,1) }));
 Reject("KORM-DIALECT-003", () => SqlRenderer.Render(rows, profile with { Settings = profile.Settings.SetItem("double_quoted_string_literals", "on") }));
 Reject("KORM-DIALECT-001", () => SqlRenderer.Render(rows, repeated.Profile));
+try { SqlRenderer.Render(Sql.Select(Sql.CastNull<DateOnly>()), profile); throw new Exception("Missing SQLite CAST target."); }
+catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "sqlite.cast") { }
 var small = SqliteProfile.Create(2);
 Check(SqlRenderer.Render(repeat, small).Parameters.Length == 2, "reduced limit");
 var list = Sql.ListParam("keys", SqlTypes.Int64);
