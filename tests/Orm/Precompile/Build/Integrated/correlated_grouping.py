@@ -61,7 +61,7 @@ foreach (int limit in new[] { 32766, 41 }) {
     manifest = json.loads((folder / "manifest.json").read_bytes())
     check_manifest(manifest)
     stable = [site for site in manifest["sites"] if site["source"]["logicalPath"] == "StableSqliteDefaultQueries.cs"]
-    assert len(stable) == 3 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
+    assert len(stable) == 5 and all(site["classification"] == "Compiled" and site["templates"] for site in stable), stable
     prepare_json(app)
     program = app / "Program.cs"
     program.write_text(program.read_text().replace("connection.Open();", "connection.Open(); CorrelatedJsonConsumer.Prepare(connection);")

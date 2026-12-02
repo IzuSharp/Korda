@@ -42,5 +42,21 @@ internal static class StableSqliteDefaultConsumer
             (many,null,null), (actual,"unused","\"actual\""), (nullItem,"unused","null") })
             Equal(result, StableSqliteDefaultQueries.QueryValue(session, document, fallback),
                 OrdinaryStableSqliteDefaultQueries.QueryValue(session, document, fallback));
+        foreach (var (path, first, second) in new[] {
+            ("$.items[0]", "one", "\"one\""), ("$.items[1]", "two", "\"two\""),
+            ("$.absent", "fallback", (string?)null), ("strict $.absent", (string?)null, "fallback") })
+        {
+            string? Run(Func<OrmSession, Func<JsonText?>, Func<string>, Func<string?>, string?> read)
+            {
+                var calls = new List<string>();
+                var actual = read(session, () => { calls.Add("document"); return Sql.Json("""{"items":["one","two"]}"""); },
+                    () => { calls.Add("path"); return path; }, () => { calls.Add("fallback"); return "fallback"; });
+                if (!calls.SequenceEqual(["document", "path", "fallback"]))
+                    throw new InvalidOperationException("The bound path changed C# argument evaluation.");
+                return actual;
+            }
+            Equal(first, Run(StableSqliteDefaultQueries.BoundValue), Run(OrdinaryStableSqliteDefaultQueries.BoundValue));
+            Equal(second, Run(StableSqliteDefaultQueries.BoundQuery), Run(OrdinaryStableSqliteDefaultQueries.BoundQuery));
+        }
     }
 }

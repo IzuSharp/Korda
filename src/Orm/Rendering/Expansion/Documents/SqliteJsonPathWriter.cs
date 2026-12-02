@@ -19,12 +19,18 @@ internal static class SqliteJsonPathWriter
         bool typedScalar = integral || uuid || temporal is not null;
         if (!text && !typedScalar && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
-        if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
-            || pathNode.Type != SqlTypes.Text.Descriptor)
-            throw Reject("path", "A literal SQL/JSON path is required.");
-        if (SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps)
-            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null, Boolean, numeric and text filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
-        if (temporal is not null && !temporal.Proves(document, steps))
+        if (node.Arguments is not [var document, var path] || SqlSemanticBuilder.RelationalFieldType(path) != SqlTypes.Text.Descriptor)
+            throw Reject("path", "The SQL/JSON path requires a non-null text operand.");
+        var pathNode = path as LiteralNode;
+        var boundPath = path as ParameterNode;
+        bool strict = false;
+        IReadOnlyList<SqliteJsonSequenceWriter.Step> steps = [];
+        if (pathNode?.Value is TypedLiteral.TextValue literal)
+            steps = SqliteJsonSequenceWriter.Parse(literal.Value, out strict) ??
+                throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null, Boolean, numeric and text filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
+        else if (boundPath is null)
+            throw Reject("path", "The SQLite SQL/JSON path requires a literal or a bound text parameter.");
+        if (temporal is not null && (boundPath is not null || !temporal.Proves(document, steps)))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time or local timestamp.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
@@ -52,7 +58,7 @@ internal static class SqliteJsonPathWriter
             "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN 1 ELSE (SELECT ");
         bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
         var methods = SqliteJsonItemMethods.For(steps);
-        writer.Write(strict || methods.NeedsErrors ? "CASE WHEN failed THEN 1 " : "CASE ");
+        writer.Write(boundPath is not null || strict || methods.NeedsErrors ? "CASE WHEN failed THEN 1 " : "CASE ");
         writer.Write(wrapsMany ? "WHEN many IS NOT NULL THEN many ELSE " : "WHEN many IS NOT NULL THEN 1 ELSE ");
         if (query && !typedScalar)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
@@ -78,10 +84,18 @@ internal static class SqliteJsonPathWriter
         // OFFSET prevents flattening: the document and extracted item each evaluate once.
         // The derived-table aliases aren't in scope inside their input SELECTs.
         writer.Write(" END FROM (");
-        SqliteJsonSequenceWriter.Write(steps, pathNode, strict, methods, wrapsMany, writer);
+        if (boundPath is null) SqliteJsonSequenceWriter.Write(steps, pathNode!, strict, methods, wrapsMany, writer);
+        else SqliteJsonBoundSequence.Write(wrapsMany, writer);
         writer.Write(")) END FROM (SELECT ");
         writer.Visit(document, 0);
-        writer.Write(" AS d LIMIT 1 OFFSET 0)), coalesce(");
+        writer.Write(" AS d");
+        if (boundPath is not null)
+        {
+            writer.Write(", ");
+            writer.Visit(boundPath with { Constraint = ParameterValueConstraint.SqliteJsonMemberIndexPath }, 0);
+            writer.Write(" AS bound_path");
+        }
+        writer.Write(" LIMIT 1 OFFSET 0)), coalesce(");
         Outcome(node.OnEmpty, "empty");
         writer.Write(", 0)), 1), ");
         Outcome(node.OnError, "error");

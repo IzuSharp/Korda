@@ -11,8 +11,8 @@ internal static class SqliteJsonObjectMembers
     // A UTF-16 database stores text-to-BLOB casts in its own byte order. Compute
     // equivalent UTF-8 lengths and code-point sort keys in that case, including
     // embedded NULs and supplementary characters. UTF-8 uses the original bytes.
-    internal static string Values(string item) => $$"""
-        (WITH RECURSIVE object_input(doc,unit) AS MATERIALIZED (SELECT CAST(json({{item}}) AS BLOB),length(CAST('a' AS BLOB))),
+    private static string ReadMembers(string item) => $$"""
+        WITH RECURSIVE object_input(doc,unit) AS MATERIALIZED (SELECT CAST(json({{item}}) AS BLOB),length(CAST('a' AS BLOB))),
         scan(pos,depth,quoted,escaped) AS (
           SELECT 1+unit,1,0,0 FROM object_input UNION ALL
           SELECT pos+unit, depth+CASE WHEN quoted THEN 0 WHEN substr(doc,pos,unit) IN (CAST('{' AS BLOB),CAST('[' AS BLOB)) THEN 1
@@ -29,7 +29,14 @@ internal static class SqliteJsonObjectMembers
           SELECT pos,json_extract(CAST(substr(doc,before+unit,pos-before-unit) AS TEXT),'$'),
             CAST(substr(doc,pos+unit,after-pos-unit) AS TEXT)
           FROM span,object_input WHERE op=':'
-        ), latest(label,raw,choice) AS (
+        )
+        """;
+
+    internal static string Lookup(string item, string key) =>
+        "(" + ReadMembers(item) + " SELECT raw FROM member WHERE label = " + key + " COLLATE BINARY ORDER BY pos DESC LIMIT 1)";
+
+    internal static string Values(string item) => "(" + ReadMembers(item) + """
+        , latest(label,raw,choice) AS (
           SELECT label,raw,row_number() OVER(PARTITION BY label ORDER BY pos DESC) FROM member
         ), wide(raw,bytes,pos,cp,sort,width) AS (
           SELECT raw,CAST(label AS BLOB),1,coalesce(unicode(label),0),'',0 FROM latest,object_input WHERE choice=1 AND unit=2

@@ -243,9 +243,18 @@ internal static class FluentFrontend
             var inputs = capturedCalls.All(call => RoutineValueInputs.IsInput(call, matcher))
                 ? RoutineValueInputs.Prove(select, capturedCalls, matcher, model, site, token, out var problem)
                 : StructuralInputPlanner.Prove(select, capturedCalls, matcher, model, out problem);
-            if (inputs is null) return Reject(site, problem!.Origin, problem.Code, problem.Reason);
-            return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
-                inputs, matcher, profiles, rejected, token), select);
+            if (inputs is not null)
+                return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                    inputs, matcher, profiles, rejected, token), select);
+            // A string path is captured by the public document call itself. Its
+            // document and DEFAULT operand can have distinct, ordered captures.
+            // The scalar planner checks every argument at its own C# evaluation site.
+            if (projection!.OperationId != "select.projection" || select.Arguments.Length != 1 ||
+                !select.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding is
+                    { OperationId: "document.json-value" or "document.json-query" or "document.jsonb-value" or "document.jsonb-query",
+                      ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.RuntimeValue }] }))
+                return Reject(site, problem!.Origin, problem.Code, problem.Reason);
+            structuralQuery = false;
         }
         if (structuralQuery) return LowerStructural(select);
         if (projection!.OperationId == "cte.append")
