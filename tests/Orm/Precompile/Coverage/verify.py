@@ -64,6 +64,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/page_declaration_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/order_metadata_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/sort_key_sources.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/with_mutation_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/insert_degrees.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/join_model_sources.py", row_fields / "join-models"], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/select_filter_sources.py", row_fields / "select-filters", "Sqlite"], check=True)
