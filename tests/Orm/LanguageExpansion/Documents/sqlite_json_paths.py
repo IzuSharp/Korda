@@ -424,3 +424,16 @@ def verify(db, directory):
     result = db.execute(sql("correlated-nested") + " FROM outer_rows ORDER BY rowid").fetchall()
     assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
     assert calls == ["inner", "doc", "inner", "doc", "empty", "inner", "doc", "empty", "inner", "doc"], calls
+
+    calls.clear()
+    db.create_function("tick_child", 1, lambda word: calls.append(word) or word)
+    db.execute("CREATE TABLE default_parent(parent_key INTEGER,parent_doc TEXT)")
+    db.execute("CREATE TABLE default_child(child_key INTEGER,child_word TEXT)")
+    db.executemany("INSERT INTO default_parent VALUES (?,?)", [
+        (0, '{}'), (1, '{}'), (3, '{}'), (0, '{"n":"actual"}'),
+        (0, '{"n":null}'), (0, '{"n":[]}'), (0, None)])
+    db.executemany("INSERT INTO default_child VALUES (?,?)", [(1, 'first'), (2, 'next')])
+    db.execute("CREATE INDEX child_key_order ON default_child(child_key)")
+    rows = db.execute(sql("correlated-scalar") + " FROM default_parent ORDER BY rowid").fetchall()
+    assert rows == [('first',), ('next',), (None,), ('actual',), (None,), ('invalid',), (None,)], rows
+    assert calls == ['first', 'next'], calls

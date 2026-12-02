@@ -179,6 +179,13 @@ internal static class SqliteJsonPathWriter
             FunctionId.Trim or FunctionId.Replace or FunctionId.CharLength } call =>
             call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
+        // A qualified outer predicate keeps the child SELECT correlated when the
+        // selected outcome runs. Preserve SQLite's standard scalar cardinality proof.
+        ScalarSubqueryNode { Query: SelectNode { From: TableNode, Where: { } predicate, Projection.Length: 1,
+            GroupBy.IsEmpty: true, Having: null, Windows.IsEmpty: true } query } =>
+            RelationalValidator.ProvesAtMostOne(query, requireNonNullKeyValues: true) &&
+            QuantifiedComparisons.OuterReferences(query).Overlaps(QuantifiedComparisons.OuterReferences(predicate)) &&
+            QueryExpressions.Children(query).All(child => ReferenceEquals(child, query.From) || Scalar(child)),
         JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>
             json.Arguments.All(Scalar) && json.Members.All(m => Scalar(m.Key!) && Scalar(m.Value)),
         _ => false

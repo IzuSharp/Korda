@@ -130,6 +130,18 @@ internal static class SqliteJsonPathCases
         var d = outer.Column("d", type);
         var j = outer.Column("j", type);
         Emit("bound", Sql.JsonQuery(doc, path).WithUnconditionalWrapper(), doc);
+        var parent = Table.Define(Sql.Name("default_parent"));
+        var child = Table.Define(Sql.Name("default_child"));
+        var threshold = parent.Column("parent_key", SqlTypes.Int32);
+        var key = child.Column("child_key", SqlTypes.Int32);
+        var childText = child.Column("child_word", SqlTypes.NullableText);
+        var selected = Sql.Select(Tick("tick_child", childText)).From(child).Where(key.Gt(threshold))
+            .OrderBy(key.Asc()).LimitLiteral(1);
+        var parentValue = Sql.JsonValue(parent.Column("parent_doc", type), path).Returning(SqlTypes.NullableText);
+        Emit("correlated-scalar", parentValue.DefaultOnEmpty(Sql.ScalarReference(selected))
+            .DefaultOnError(Sql.Literal((string?)"invalid", SqlTypes.NullableText)));
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(Tick("tick_child", childText))
+            .From(child).OrderBy(key.Asc()).LimitLiteral(1))), "default");
         Emit("correlated", Sql.JsonValue(Tick("tick_doc", d), path).DefaultOnEmpty(Tick("tick_empty", j)));
         Emit("correlated-nested", Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", d)), path)
             .Returning(SqlTypes.NullableText).DefaultOnEmpty(Tick("tick_empty", outer.Column("j", SqlTypes.NullableText))));
@@ -232,7 +244,7 @@ internal static class SqliteJsonPathCases
         {
             var slots = new List<ParameterNode>();
             var writer = new TestWriter(profile, slots.Add);
-            bool useVector = label is not ("correlated" or "correlated-nested" or "bound");
+            bool useVector = label is not ("correlated" or "correlated-nested" or "correlated-scalar" or "bound");
             var sql = useVector
                 ? "WITH input_rows(v) AS (SELECT " + writer.Render(doc.Node) + ") SELECT " + writer.Render(field.Node) + " FROM input_rows"
                 : "SELECT " + writer.Render(field.Node);
