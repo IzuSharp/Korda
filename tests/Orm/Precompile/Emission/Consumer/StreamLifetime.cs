@@ -10,32 +10,34 @@ using Microsoft.Data.Sqlite;
 
 internal static partial class Program
 {
-    private sealed class StreamConnection() : SqliteConnection("Data Source=:memory:")
+    private sealed class TrackedConnection() : SqliteConnection("Data Source=:memory:")
     {
         internal int Created;
         internal int Released;
         internal Action? OnCreate;
+        internal Exception? DisposeFailure;
 
         protected override DbCommand CreateDbCommand()
         {
             Created++;
             OnCreate?.Invoke();
-            return new StreamCommand(this);
+            return new TrackedCommand(this);
         }
 
-        private sealed class StreamCommand(StreamConnection owner) : SqliteCommand("", owner)
+        private sealed class TrackedCommand(TrackedConnection owner) : SqliteCommand("", owner)
         {
             protected override void Dispose(bool disposing)
             {
                 if (disposing) owner.Released++;
                 base.Dispose(disposing);
+                if (disposing && owner.DisposeFailure is { } failure) throw failure;
             }
         }
     }
 
     private static void CheckStreamLifetime()
     {
-        using var connection = new StreamConnection();
+        using var connection = new TrackedConnection();
         connection.Open();
         foreach (int limit in new[] { 32766, 41 })
         {

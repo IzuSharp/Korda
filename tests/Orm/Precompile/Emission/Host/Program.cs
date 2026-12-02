@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow" or "StreamRows" or "BoundStreamRows")
+    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow" or "StreamRows" or "BoundStreamRows" or "AwaitCapture")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
@@ -37,7 +37,9 @@ var entryPath = Path.Combine(Path.GetDirectoryName(args[0])!, "BoundEntries.cs")
 var entries = CSharpSyntaxTree.ParseText(File.ReadAllText(entryPath), path: entryPath, encoding: Encoding.UTF8);
 var streamPath = Path.Combine(Path.GetDirectoryName(args[0])!, "StreamLifetime.cs");
 var streams = CSharpSyntaxTree.ParseText(File.ReadAllText(streamPath), path: streamPath, encoding: Encoding.UTF8);
-var compilation = CSharpCompilation.Create("IndependentConsumer", [tree, oracle, probes, entries, streams], references,
+var faultPath = Path.Combine(Path.GetDirectoryName(args[0])!, "FactoryFaults.cs");
+var faults = CSharpSyntaxTree.ParseText(File.ReadAllText(faultPath), path: faultPath, encoding: Encoding.UTF8);
+var compilation = CSharpCompilation.Create("IndependentConsumer", [tree, oracle, probes, entries, streams, faults], references,
     new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable));
 var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
@@ -60,6 +62,7 @@ if (terminalSpans.Count == 0 || sites.Length != terminalSpans.Count ||
     throw new Exception("The compiler did not locate exactly the bound execution terminals in the original consumer.");
 var replacements = new List<SiteReplacement>();
 var corruptTargets = new HashSet<string>(StringComparer.Ordinal);
+var invalidTokens = new Dictionary<string, string>(StringComparer.Ordinal);
 foreach (var site in sites)
 {
     if (site.Plan is not { } plan) throw new Exception(site.Diagnostic?.Message);
@@ -76,6 +79,8 @@ foreach (var site in sites)
         throw new Exception("Emission changed across identical inputs.");
     if (originalModel.GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name is "IntegrityQuery" or "IntegrityMutation")
         corruptTargets.Add(replacement.GeneratedPath);
+    if (originalModel.GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name is { } method && method is "DefaultToken" or "CrossedToken")
+        invalidTokens.Add(replacement.GeneratedPath, method);
     replacements.Add(replacement);
     Reject(() => CompiledSiteEmitter.TryEmit(compilation, plan with { Site = site.Site with { SourceChecksum = "" } }, out _, out _));
 }
@@ -121,6 +126,7 @@ foreach (var replacement in replacements)
         throw new Exception($"The {expected.Name} site lost a compiled dispatch or replayed {replay.Name}.");
 }
 if (corruptTargets.Count != 2) throw new InvalidDataException("Both fault-injection sites must have a generated helper.");
+if (invalidTokens.Count != 2) throw new InvalidDataException("The faulty tokens need both generated validators.");
 foreach (var document in output.SyntaxTrees)
 {
     var root = document.GetRoot();
@@ -133,6 +139,17 @@ foreach (var document in output.SyntaxTrees)
         var originalId = ((LiteralExpressionSyntax)id).Token.ValueText;
         string alteredId = (originalId[0] == '0' ? "1" : "0") + originalId[1..];
         root = root.ReplaceNode(id, SyntaxFactory.LiteralExpression(SyntaxKind.StringLiteralExpression, SyntaxFactory.Literal(alteredId)));
+    }
+    if (invalidTokens.TryGetValue(document.FilePath, out var fault))
+    {
+        // Pass the wrong frozen token through the real generated pure validator before provider admission.
+        var validator = root.DescendantNodes().OfType<MethodDeclarationSyntax>().Single(m => m.Identifier.ValueText == "Validate0");
+        var call = validator.DescendantNodes().OfType<InvocationExpressionSyntax>().Single();
+        var captured = fault == "DefaultToken"
+            ? "default(global::Korda.Orm.CapturedParameter<int>)"
+            : "global::Korda.Orm.ParameterCapture.Capture(global::Korda.Orm.SqlTypes.Define<int>(" +
+              "global::Korda.Orm.SqlTypes.Int32.Descriptor with { Id = new global::Korda.Orm.SqlTypeId(\"other-int\") }), 7)";
+        root = root.ReplaceNode(call.ArgumentList.Arguments[0], SyntaxFactory.Argument(SyntaxFactory.ParseExpression(captured)));
     }
     File.WriteAllText(Path.Combine(args[1], Path.GetFileName(document.FilePath)), root.ToFullString());
 }

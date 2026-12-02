@@ -1132,6 +1132,21 @@ internal static partial class Program
             EntryValues(n, value, missing)).AsCommand(Read(options, "options"));
     }
 
+    private static async Task<int> AwaitCapture(OrmSession session, Task<int> gate) =>
+        Sql.Select(Sql.Value(await SuspendedValue(gate), SqlTypes.Int32)).Single(Read(session, "session"));
+
+    private static int DefaultToken(OrmSession session) =>
+        Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Int32)).First(Read(session, "session"));
+
+    private static int CrossedToken(OrmSession session) =>
+        Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Int32)).First(Read(session, "session"));
+
+    private static int WriterFault(OrmSession session)
+    {
+        var table = Table.Define(Sql.Name("writer_fault"));
+        return Sql.InsertInto(table).Columns(table.Column("v", SqlTypes.Int32)).Values(Read(7, "value")).Execute(Read(session, "session"));
+    }
+
     private static int IntegrityQuery(OrmSession session) =>
         Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Int32)).First(Read(session, "session"));
 
@@ -1167,6 +1182,7 @@ internal static partial class Program
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
         CheckStreamLifetime();
+        CheckFactoryFaults();
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
         foreach (int limit in new[] { 32766, 41 })
