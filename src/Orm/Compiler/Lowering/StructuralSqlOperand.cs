@@ -255,6 +255,12 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 recipes.Add(operation.ReplayRecipeId);
                 return operation.OperationId == "atom.a02.one" ? Sql.One() : operation.OperationId == "atom.a02.two" ? Sql.Two() : Sql.Zero();
             }
+            if (operation.ResultRuleId == "projection.dynamic-record" && sql.TargetMethod.Name == nameof(Sql.SelectDynamic) &&
+                sql.Arguments is [var supplied] && Read(supplied.Value, supplied.Parameter!.Type) is IField[] dynamicFields)
+            {
+                recipes.Add(operation.ReplayRecipeId);
+                return PreserveShape(Sql.SelectDynamic(dynamicFields));
+            }
             if (sql.TargetMethod.Name == nameof(Sql.Select) && sql.Arguments.Length is 1 or 2)
             {
                 var fields = sql.Arguments.OrderBy(a => a.Parameter!.Ordinal)
