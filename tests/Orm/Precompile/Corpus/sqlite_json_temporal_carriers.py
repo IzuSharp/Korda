@@ -32,15 +32,16 @@ def write(directory):
         lines += ['internal static class ' + ('Original' if ordinary else '') + 'TemporalCarriers', '{', *methods, '}']
     lines += ['internal static class TemporalCarrierChecks', '{', '''    internal static void Run(OrmSession session, DatabaseFamily family)
     {
-        static long RoundTicks(long ticks, int precision)
+        long RoundTicks(long ticks, int precision)
         {
             long step = TimeSpan.TicksPerSecond;
             for (int i = 0; i < precision; i++) step /= 10;
-            return (ticks + step / 2) / step * step;
+            bool rounds = family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite;
+            return (ticks + (rounds ? step / 2 : 0)) / step * step;
         }
         static DateOnly? DateResult(DateOnly? value, int p) => value;
-        static TimeOnly? TimeResult(TimeOnly? value, int p) => value is null ? null : new TimeOnly(RoundTicks(value.Value.Ticks, p));
-        static DateTime? StampResult(DateTime? value, int p) => value is null ? null : new DateTime(RoundTicks(value.Value.Ticks, p), DateTimeKind.Unspecified);
+        TimeOnly? TimeResult(TimeOnly? value, int p) => value is null ? null : new TimeOnly(RoundTicks(value.Value.Ticks, p));
+        DateTime? StampResult(DateTime? value, int p) => value is null ? null : new DateTime(RoundTicks(value.Value.Ticks, p), DateTimeKind.Unspecified);
         DateOnly?[] dates = [null, new(2000,2,29), new(2024,3,1), new(1900,3,1)];
         TimeOnly?[] times = [null, new(0,0), new(9,10,11,123,499), new(9,10,11,123,500), new(9,59,59,999,999)];
         DateTime?[] stamps = [null, new(2000,2,29), new(2024,2,29,23,59,59,999,999), new(2024,12,31,23,59,59,999,999), new(2024,3,1,0,0,0,0,500)];
