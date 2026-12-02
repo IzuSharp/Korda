@@ -4289,7 +4289,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -9858,8 +9860,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The bound scalar comparison swaps the two original operands and selects the converse operator. Compiled and ordinary scalar truth values are compared for smaller, equal and larger operands on each engine."
     },
     {
       "Id": "org.jooq.impl.QOM.Gt.$converse.91b5115e65f76b525760111d",
@@ -9885,8 +9887,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The bound scalar comparison swaps the two original operands and selects the converse operator. Compiled and ordinary scalar truth values are compared for smaller, equal and larger operands on each engine."
     },
     {
       "Id": "org.jooq.impl.QOM.InList.$field.37df79a8dbc763158e66abab",
@@ -10088,8 +10090,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The bound scalar comparison swaps the two original operands and selects the converse operator. Compiled and ordinary scalar truth values are compared for smaller, equal and larger operands on each engine."
     },
     {
       "Id": "org.jooq.impl.QOM.Lt.$converse.4f3345e204b667953c2cdfa3",
@@ -10115,8 +10117,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The bound scalar comparison swaps the two original operands and selects the converse operator. Compiled and ordinary scalar truth values are compared for smaller, equal and larger operands on each engine."
     },
     {
       "Id": "org.jooq.impl.QOM.NotInList.$field.37df79a8dbc763158e66abab",
