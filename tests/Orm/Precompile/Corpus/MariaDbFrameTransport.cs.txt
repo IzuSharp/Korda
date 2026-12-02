@@ -1,0 +1,17 @@
+using System.Collections.Generic;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class MariaDbFrameTransport
+{
+    internal static List<int?> Read(OrmSession session, long amount)
+    {
+        var book = Table.Define(Sql.Name("pcov_frame_books"));
+        var distance = Sql.Param("distance", SqlTypes.Int64);
+        return SqlRenderer.Render(Sql.Select(Sql.FirstValue(book.Column("id", SqlTypes.Int32))
+                .Over(Sql.Window().OrderBy(book.Column("id", SqlTypes.Int32).Asc())
+                    .RowsBetween(WindowBound.Preceding(distance), WindowBound.CurrentRow)))
+                .From(book).OrderBy(book.Column("id", SqlTypes.Int32).Asc()), MariaDbProfile.Create(0))
+            .Bind(ParameterValues.Empty.With(distance, amount)).ToList(session);
+    }
+}

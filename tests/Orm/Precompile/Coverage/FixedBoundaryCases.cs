@@ -14,6 +14,7 @@ internal static class FixedBoundaryCases
 {
     internal static void Verify(CSharpCompilation basis, string corpus, MethodBindingCatalog catalog)
     {
+        VerifyFrameTransport(basis, corpus, catalog);
         string path = Path.Combine(corpus, "LockMergeDocumentBoundary.cs.txt");
         var text = SourceText.From(File.ReadAllText(path), Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: path);
@@ -65,6 +66,38 @@ internal static class FixedBoundaryCases
             }
             try { RewriteVerifier.Apply(compilation, replacements); }
             catch (RebindException e) { throw new InvalidDataException(e.Diagnostic.ToString(), e); }
+        }
+    }
+
+    private static void VerifyFrameTransport(CSharpCompilation basis, string corpus, MethodBindingCatalog catalog)
+    {
+        string path = Path.Combine(corpus, "MariaDbFrameTransport.cs.txt");
+        var source = File.ReadAllText(path);
+        var (compilation, sites) = Analyze(source);
+        var site = sites.Single();
+        var plan = site.Plan ?? throw new InvalidDataException(site.Diagnostic?.Message);
+        var template = plan.Variants.Single().Templates.Single().Value;
+        if (template.Profile.Settings.GetValueOrDefault("command_transport") != "mysqlconnector.text" ||
+            template.Parameters is not [{ Name: var name, Constraint: ParameterValueConstraint.NonNegativeInt64 }] ||
+            !template.Sql.Contains($"ROWS BETWEEN @{name} PRECEDING AND CURRENT ROW", StringComparison.Ordinal))
+            throw new InvalidDataException("A direct frame parameter lost the MariaDB text profile, slot or constraint: " + template.Sql);
+        if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var failure))
+            throw new InvalidDataException(failure);
+        RewriteVerifier.Apply(compilation, [replacement]);
+
+        var (_, dynamicSites) = Analyze(source.Replace("\"pcov_frame_books\"", "System.Environment.MachineName", StringComparison.Ordinal));
+        var dynamicQuery = dynamicSites.Single(s => s.Site.Root is Microsoft.CodeAnalysis.Operations.IInvocationOperation { TargetMethod.Name: "ToList" });
+        if (dynamicQuery.Plan is not null || dynamicQuery.Diagnostic?.Code != "ORMPC003")
+            throw new InvalidDataException("A runtime table name entered a fixed explicit window plan.");
+
+        (CSharpCompilation, System.Collections.Immutable.ImmutableArray<FrontendSite>) Analyze(string input)
+        {
+            var text = SourceText.From(input, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+            var tree = CSharpSyntaxTree.ParseText(text, path: path);
+            var candidate = basis.RemoveAllSyntaxTrees().AddSyntaxTrees(tree);
+            var sites = FluentFrontend.Analyze(candidate, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                SqlPrecompilePolicy.Require, [new("maria", MariaDbProfile.Create(0), "fixture")], catalog.Bindings, catalog.Matches, default);
+            return (candidate, sites);
         }
     }
 }

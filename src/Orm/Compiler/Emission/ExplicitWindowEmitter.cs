@@ -24,9 +24,8 @@ internal static partial class ExplicitScalarEmitter
                 throw RewriteVerifier.Invalid("The window replay references a different parameter declaration.");
             return new TextChange(new(handle.Syntax.SpanStart - query.SpanStart, handle.Syntax.Span.Length), input + ".H" + slot);
         });
-        if (window is BoundMutationHandles mutation)
-            edits = edits.Concat(mutation.Declarations.Select((read, i) => new TextChange(
-                new(read.Syntax.SpanStart - query.SpanStart, read.Syntax.Span.Length), input + ".D" + i)));
+        edits = edits.Concat(window.Declarations.Select((read, i) => new TextChange(
+            new(read.Syntax.SpanStart - query.SpanStart, read.Syntax.Span.Length), input + ".D" + i)));
         if (window.Raw is { } raw)
         {
             var span = raw.Argument.Value.Syntax.Span;
@@ -52,15 +51,12 @@ internal static partial class ExplicitScalarEmitter
         var handles = types.Select((type, i) => $"{Orm}Param<{type}> H{i}").ToList();
         var reads = window.Inputs.Select((slot, i) => (Start: binding.Handles[i].Syntax.SpanStart, Text: $"{Orm}Param<{types[slot]}> handle{i}")).ToList();
         var firstReads = types.Select((_, i) => "handle" + window.Inputs.IndexOf(i)).ToList();
-        if (window is BoundMutationHandles mutation)
+        foreach (var (read, i) in window.Declarations.Select((value, index) => (value, index)))
         {
-            foreach (var (read, i) in mutation.Declarations.Select((value, index) => (value, index)))
-            {
-                string type = read.Local.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
-                handles.Add($"{type} D{i}");
-                reads.Add((read.Syntax.SpanStart, $"{type} declared{i}"));
-                firstReads.Add($"declared{i}");
-            }
+            string type = read.Local.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            handles.Add($"{type} D{i}");
+            reads.Add((read.Syntax.SpanStart, $"{type} declared{i}"));
+            firstReads.Add($"declared{i}");
         }
         if (raw is not null)
         {

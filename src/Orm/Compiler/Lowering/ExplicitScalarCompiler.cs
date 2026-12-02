@@ -97,7 +97,7 @@ internal static class ExplicitScalarCompiler
             return index;
         }
         int[] receiverSteps = source.Receiver is { } receiver ? [Step(EvaluationStepKind.Value, receiver)] : [];
-        var reads = source.Handles.Concat(source.Mutation?.Declarations ?? []).OrderBy(r => r.Syntax.SpanStart);
+        var reads = source.Handles.Concat(source.ParameterGroup?.Declarations ?? []).OrderBy(r => r.Syntax.SpanStart);
         var readSteps = reads.ToDictionary(r => r.Syntax.Span, r => raw is null ? Step(EvaluationStepKind.Value, r, receiverSteps) :
             groups.Single().Inputs.Single(input => input.SourceSpan.Contains(r.Syntax.Span)).EvaluationStepOrdinal);
         var handleSteps = source.Handles.Select(h => readSteps[h.Syntax.Span]).ToArray();
