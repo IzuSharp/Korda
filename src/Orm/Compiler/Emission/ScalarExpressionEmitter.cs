@@ -807,9 +807,9 @@ internal sealed partial class ScalarExpressionEmitter
             _ when node.ConstantValue is ScalarConditional && node.Binding.OperationId == "atom.a07.nullIf" =>
                 Orm + "FieldOperations." + method.Name + "(" + string.Join(", ", replayOperands) + ")",
             _ when node.ConstantValue is ScalarConversion { RawMember: not null } && method.Parameters.Length == 1 =>
-                "global::" + recipe + "<" + ScalarValueType.Find(method.TypeArguments[^1])!.Keyword + ">(" + replayOperands.Single() + ")",
+                "global::" + recipe + "<" + ScalarValueType.Find(method.TypeArguments[^1])!.SourceKeyword(method.TypeArguments[^1]) + ">(" + replayOperands.Single() + ")",
             _ when node.ConstantValue is ScalarConversion or ScalarCastModel && recipe == method.ContainingType.ToDisplayString() + "." + method.Name =>
-                "global::" + recipe + "<" + string.Join(", ", method.TypeArguments.Select(t => ScalarValueType.Find(t)!.Keyword)) +
+                "global::" + recipe + "<" + string.Join(", ", method.TypeArguments.Select(t => ScalarValueType.Find(t)!.SourceKeyword(t))) +
                 ">(" + string.Join(", ", replayOperands) + ")",
             "select.projection-shape" when recipe == "Korda.Orm.Sql.Project" && method.TypeArguments is [var projected] =>
                 Orm + "Sql.Project<" + projected.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + ">(" + replayOperands.Single() + ")",
