@@ -161,9 +161,11 @@ if (suite is "all" or "semantics" or "routines")
 if (suite is "all" or "semantics" or "function-outputs")
     TableFunctionOutputCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "typed-atoms") StructuralDdlCases.VerifyTypedAtoms(compilation.RemoveAllSyntaxTrees(), profiles);
-if (suite is "all" or "semantics" or "extended-literals" or "typed-atoms") ExtendedLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "extended-literals" or "typed-atoms" or "parameter-atoms") ExtendedLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "insert-text") ScalarFunctionCases.VerifyInsertText(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "array-values") ArrayQueryCases.VerifyArrayValues(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "parameter-atoms") ParameterHandleCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite == "parameter-atoms") ExplicitListCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "bit-positions") ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles, bitPositionsOnly: true);
 if (suite is "all" or "semantics" or "series")
     GenerateSeriesCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

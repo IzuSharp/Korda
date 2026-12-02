@@ -31,7 +31,7 @@ internal sealed partial class ScalarExpressionEmitter
     internal string Helpers => helpers.ToString();
     internal string Replay { get; private set; } = "";
 
-    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is ScopedTableRowQuery or ConstantPreference or WindowValueCall || node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || ConditionalFieldRecipe.Matches(node.Binding) || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
+    internal static bool Supports(ScalarExpressionPlan node) => (node.ConstantValue is ScopedTableRowQuery or ConstantPreference or WindowValueCall || node.NamedParameter.HasValue || node.Declaration is not null || node.RangePredicate is not null || node.ConstantValue is RecordPredicate or ScalarFieldModel or ScalarConversion or ScalarCastModel or ScalarPattern or ScalarConditional or ScalarCaseStage || ConditionalFieldRecipe.Matches(node.Binding) || BooleanRecipe.IsFold(node.Binding) || BooleanRecipe.IsDeclaredText(node.Binding.OperationId) || BooleanRecipe.Arity(node.Binding.OperationId) is not null || ScalarFunctionRecipes.TryGet(node.Binding, out _) ||
         DocumentScalar.Function(node.Binding.OperationId).HasValue || DocumentOption.Matches(node.Binding.OperationId) ||
         DocumentScalar.ModelRead(node.Binding.OperationId) || DocumentScalar.ModelReplace(node.Binding.OperationId) || TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarModelSlot.Replacement(node.Binding) is not null || ScalarModelSlot.Operand(node.Binding) is not null ||
@@ -427,6 +427,12 @@ internal sealed partial class ScalarExpressionEmitter
                 parameters.Add("string " + name);
                 replayOperands.Add(Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(alias, true));
             }
+            else if (node.NamedParameter is { } named && i == 0)
+            {
+                if (call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value.ConstantValue.Value as string != named.Name)
+                    throw RewriteVerifier.Invalid("The captured parameter name changed.");
+                parameters.Add("string " + name);
+            }
             else if (node.Binding.ResultRuleId == "literal.char-text" && parameter.Type.SpecialType == SpecialType.System_Char)
                 parameters.Add("char " + name);
             else if ((declaration?.ValueType ?? ScalarValueType.Find(parameter.Type) ??
@@ -459,7 +465,7 @@ internal sealed partial class ScalarExpressionEmitter
                         node.ConstantValue is ScalarCaseStage && slot.Descriptor == SqlTypes.NullableText.Descriptor;
                     var referenceType = ScalarFunctionRecipes.ReferenceCapture(node.Binding, method, parameter) ??
                         (inferredText ? SqlTypes.NullableText.Descriptor : null);
-                    var expectedDescriptor = node.AtomWitness?.Descriptor ?? referenceType ?? scalar.Descriptor;
+                    var expectedDescriptor = node.AtomWitness?.Descriptor ?? node.NamedParameter?.Type ?? referenceType ?? scalar.Descriptor;
                     if (slot.CaptureGuard is not null ||
                         slot.ParameterOrdinal != i || (declaration is null ? (ScalarValueType.Find(slot.ValueType) ?? ScalarValueType.DocumentAtom(slot.ValueType)) != scalar :
                             !SymbolEqualityComparer.Default.Equals(slot.ValueType, parameter.Type)) ||
@@ -471,6 +477,7 @@ internal sealed partial class ScalarExpressionEmitter
                         node.ConstantValue is ScalarConversion { RawMember: { } sourceMember } ? Orm + "SqlTypes." + sourceMember :
                         node.AtomWitness is not null ? "@type.Type" :
                         method.Parameters.Any(p => p.Name == "type") ? "@type" :
+                        node.NamedParameter is not null ? Orm + "Sql.GetDataType<" + keyword + ">()" :
                         scalar == ScalarValueType.NullableXml ? Orm + "SqlTypes.NullableReference(" + Orm + "SqlXml.Type)" :
                         referenceType is not null || DocumentScalar.IsDocument(scalar) ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + scalar.Member;
                     if (node.ConstantValue is ScalarCaseStage)
@@ -652,6 +659,23 @@ internal sealed partial class ScalarExpressionEmitter
             if (used is not null) recipes.Add(used.ReplayRecipeId!);
             keywordLiteral = ReplayLiteral(verified.Value, documentCarrier);
         }
+        else if (node.ParameterInspection is { } inspection)
+        {
+            var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+            var matcher = new KnownMethodMatcher(inspection.Bindings.Distinct(), MethodBindingCatalog.Core.Matches);
+            var proved = ParameterInspectionLiteral.Read(argument.Value, matcher, out var failure);
+            if (failure is not null || proved is null || !Equals(proved.Value, node.ConstantValue) || !proved.Bindings.SequenceEqual(inspection.Bindings) ||
+                !proved.Snapshots.SequenceEqual(inspection.Snapshots))
+                throw RewriteVerifier.Invalid("The original parameter inspection changed.");
+            var carrier = ScalarValueType.Find(method.Parameters[0].Type)!;
+            string sqlType = ScalarValueType.UsesInferredReference(node.Binding, method) ? Orm + "Sql.GetDataType<" + carrier.Keyword + ">()" : Orm + "SqlTypes." + carrier.Member;
+            string literal = proved.Value is null ? "(" + carrier.Keyword + "?)null" : LiteralOperand(proved.Value);
+            string input = literal;
+            for (int i = proved.Snapshots.Length - 1; i >= 0; i--) input = "(" + proved.Snapshots[i] + ", " + input + ").Item2";
+            edits.Add(new(RuntimeValuePlanner.SourceExpression(argument).Span, input));
+            keywordLiteral = Orm + "Sql.Literal(" + literal + ", " + sqlType + ")";
+            recipes.AddRange(inspection.Bindings.Select(b => b.ReplayRecipeId!));
+        }
         else if (witness && node.ConstantBindings is [var documentType])
         {
             var descriptor = call.Arguments.Single().Value as IInvocationOperation;
@@ -704,6 +728,7 @@ internal sealed partial class ScalarExpressionEmitter
                 count.Type.SpecialType == SpecialType.System_Int32 && node.RawOperands is [var page] =>
                 "global::" + recipe + "(" + replayOperands[0] + ", in field.C" + page.CaptureOrdinal + ")",
             _ when declaration is not null && recipe == FrozenDeclaration && node.CaptureOrdinal.HasValue => replayOperands.Single(),
+            "atom.a02.param" when recipe == Frozen && node.NamedParameter.HasValue && node.CaptureOrdinal.HasValue => replayOperands.Single(),
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredReference(node.Binding, method) &&
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>

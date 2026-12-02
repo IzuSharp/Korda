@@ -95,6 +95,8 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     object? ConstantValue, int? CaptureOrdinal, ImmutableArray<ScalarExpressionPlan> Operands, ImmutableArray<RawOperandCapture> RawOperands)
 {
     internal AtomTypeWitness? AtomWitness { get; init; }
+    internal (string Name, SqlTypeDescriptor Type)? NamedParameter { get; init; }
+    internal Korda.Orm.Compiler.Analysis.ParameterInspectionLiteral? ParameterInspection { get; init; }
     internal SqlDatePart? DatePart { get; init; }
     internal SqlTypeDescriptor? ConditionalResult { get; init; }
 
@@ -132,6 +134,8 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
                 yield return recipe;
         if (AtomWitness is { } witness)
             foreach (var binding in witness.Bindings) yield return binding.ReplayRecipeId!;
+        if (ParameterInspection is { } inspection)
+            foreach (var binding in inspection.Bindings) yield return binding.ReplayRecipeId!;
         foreach (var constant in ConstantBindings) yield return constant.ReplayRecipeId!;
         if (ConstantValue is RetainedTableBag bag)
             foreach (var method in bag.AliasBindings) yield return method.ReplayRecipeId!;
