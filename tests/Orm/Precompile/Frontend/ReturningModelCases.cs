@@ -45,6 +45,8 @@ internal static class ReturningModelCases
             Case((t, src) => Sql.MergeInto(t).Using(src).On(t.Column("id", SqlTypes.Int32).Eq(src.Column("id", SqlTypes.Int32))).WhenMatched().ThenUpdate(Sql.Set(t.Column("v", SqlTypes.Int32), Sql.Literal(29))).Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection).WithMerge(Sql.MergeInto(t).Using(src).On(t.Column("id", SqlTypes.Int32).Eq(src.Column("id", SqlTypes.Int32))).WhenMatched().ThenUpdate(Sql.Set(t.Column("v", SqlTypes.Int32), Sql.Literal(29))).Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection).GetMerge())),
             Case((t, src) => Sql.InsertInto(t).NewRecord().Set(t.Column("id", SqlTypes.Int32), Sql.Literal(17)).Set(t.Column("v", SqlTypes.Int32), Sql.Literal(10)).Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection)),
             Case((t, src) => Sql.InsertInto(t, new IField[] { t.Column("id", SqlTypes.Int32), t.Column("v", SqlTypes.Int32) }).Values(new IField[] { Sql.Literal(17), Sql.Literal(10) }).OnConflict(new IField[] { t.Column("id", SqlTypes.Int32) }).BeginUpdate().Set(t.Column("v", SqlTypes.Int32), Sql.Literal(26)).Returning(Sql.Select(t.Column("id", SqlTypes.Int32)).Projection)),
+            Case((t, src) => Sql.InsertInto(t, new IField[] { t.Column("id", SqlTypes.Int32), t.Column("v", SqlTypes.Int32) }).Values(new IField[] { Sql.Literal(17), Sql.Literal(10) }).Returning(Sql.Asterisk())),
+            Case((t, src) => Sql.InsertInto(t, new IField[] { t.Column("id", SqlTypes.Int32), t.Column("v", SqlTypes.Int32) }).Values(new IField[] { Sql.Literal(17), Sql.Literal(10) }).ReturningResult(new IFieldOrAsterisk[] { t.Column("id", SqlTypes.Int32) })),
         ];
         const string tables = """
             var root = Table.Define(Sql.Name("return_rows"));
@@ -74,7 +76,12 @@ internal static class ReturningModelCases
             {
                 try
                 {
-                    var ordinary = SqlRenderer.Compile(part, profile.Profile, null);
+                    var ordinary = part switch
+                    {
+                        ReturningMutation<int> scalar => Read(scalar, profile.Profile),
+                        ReturningMutation<DynamicRecord> record => Read(record, profile.Profile),
+                        _ => throw new InvalidDataException("Unexpected RETURNING fixture result type.")
+                    };
                     var compiled = plan.Variants.Single().Templates[profile.Name];
                     if (compiled.TemplateId != ordinary.Id || compiled.Sql != ordinary.Sql || !compiled.Result!.Columns.SequenceEqual(ordinary.Result!.Columns) ||
                         !compiled.Result.Members.SequenceEqual(ordinary.Result.Members) || !compiled.Parameters.SequenceEqual(ordinary.Parameters))
@@ -90,5 +97,36 @@ internal static class ReturningModelCases
             edits.Add(edit);
         }
         RewriteVerifier.Apply(compilation, edits);
+
+        const string invalid = """
+            using System.Collections.Generic; using Korda.Orm; using Korda.Orm.Execution;
+            class InvalidReturning {
+                DynamicRecord Unknown(OrmSession s, IEnumerable<IFieldOrAsterisk> fields) {
+                    var t = Table.Define(Sql.Name("target"));
+                    return Sql.DeleteFrom(t).AllRows().Returning(fields).Single(s);
+                }
+                DynamicRecord UnknownShape(OrmSession s) {
+                    var t = Table.Define(Sql.Name("target"));
+                    return Sql.DeleteFrom(t).AllRows().Returning().Single(s);
+                }
+                DynamicRecord Foreign(OrmSession s) {
+                    var t = Table.Define(Sql.Name("target"));
+                    var other = Table.Define(Sql.Name("another"));
+                    return Sql.DeleteFrom(t).AllRows().Returning(other.Asterisk()).Single(s);
+                }
+            }
+            """;
+        var invalidText = SourceText.From(invalid, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var invalidTree = CSharpSyntaxTree.ParseText(invalidText, path: Path.GetFullPath("InvalidReturning.cs"));
+        var failures = FluentFrontend.Analyze(basis.AddSyntaxTrees(invalidTree), invalidTree, invalidTree.FilePath,
+            Convert.ToHexStringLower(invalidText.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+        if (!failures.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008"]))
+            throw new InvalidDataException("Incorrect RETURNING refusals: " + string.Join(", ", failures.Select(site => site.Diagnostic?.Code)));
+
+        static (TemplateId Id, string Sql, ResultShape Result, ImmutableArray<ParameterOccurrence> Parameters) Read<T>(ReturningMutation<T> mutation, SqlProfile profile)
+        {
+            var ordinary = SqlRenderer.Render(mutation, profile);
+            return (ordinary.Id, ordinary.Sql, ordinary.Result, ordinary.Parameters);
+        }
     }
 }
