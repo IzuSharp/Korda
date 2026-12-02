@@ -41,6 +41,8 @@ def declarations():
             seen.append(tuple(p["Type"] for p in mapped["Parameters"]))
         if sorted(seen) != sorted(expected):
             raise ValueError("Wrong complete membership operand set " + row["Id"])
+        if row["Disposition"] != "accepted":
+            raise ValueError("Missing fixed membership disposition for " + row["Id"])
         yield degree, method, shape, row["Id"]
 
 
