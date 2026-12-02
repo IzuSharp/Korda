@@ -66,7 +66,15 @@ internal static class RoutineValueEmitter
         parameters.Add(callback + " replay");
         arguments.Add((int.MaxValue, $"replay: static {state} => {replay}"));
         fields.Add($"private readonly {callback} replay;");
-        fields.Add($"internal {Orm}Query<{row}> Replay() => replay(this);");
+        if (input.RelationCount == 0)
+            fields.Add($"internal {Orm}Query<{row}> Replay() => replay(this);");
+        else
+        {
+            // The input proof observed every capture before the first query-local relation allocation.
+            fields.Add($"private readonly {Orm}Execution.CompiledRelationCapture ids;");
+            assignments.Add($"ids = new({input.RelationCount});");
+            fields.Add($"internal {Orm}Query<{row}> Replay() => ids.Replay(this, replay);");
+        }
         assignments.Add("this.replay = replay;");
         string helpers = "internal readonly struct Args {\n" + string.Join("\n", fields) + "\ninternal Args(" +
             string.Join(", ", parameters) + ") {\n" + string.Join("\n", assignments) + "\n}\n}";

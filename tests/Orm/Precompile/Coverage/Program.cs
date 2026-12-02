@@ -62,6 +62,11 @@ if (args is [_, _, "insert-degrees", var insertDegrees])
     DegreeSourceCases.Verify(insertDegrees, "insert-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "qualified-joins", var joins])
+{
+    DegreeSourceCases.Verify(joins, "qualified-joins.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "select-degrees", var selectDegrees])
 {
     DegreeSourceCases.Verify(selectDegrees, "select-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);

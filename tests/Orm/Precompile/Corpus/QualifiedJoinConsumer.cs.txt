@@ -1,0 +1,68 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class QualifiedJoinConsumer(DbConnection connection, OrmSession session, DatabaseFamily family, bool exactProfile)
+{
+    private int[] left = [];
+    private int[] right = [];
+
+    internal void Prepare()
+    {
+        foreach (var name in new[] { "left_rows", "right_rows" })
+        {
+            Execute("DROP TABLE IF EXISTS " + name);
+            Execute("CREATE TABLE " + name + " (id INTEGER NOT NULL)");
+        }
+    }
+
+    internal void Populate(bool includeLeft, bool includeRight)
+    {
+        left = includeLeft ? [1, 2] : [];
+        right = includeRight ? [2, 2, 4] : [];
+        Execute("DELETE FROM left_rows");
+        Execute("DELETE FROM right_rows");
+        if (includeLeft) Execute("INSERT INTO left_rows VALUES (1), (2)");
+        if (includeRight) Execute("INSERT INTO right_rows VALUES (2), (2), (4)");
+    }
+
+    internal void Check(string source, string kind, string threshold,
+        Func<OrmSession, int, List<int>> compiled, Func<OrmSession, int, List<int>> ordinary)
+    {
+        string? unsupported = !exactProfile && threshold != "None" ? "Sql.Fragment" : kind switch
+        {
+            "Full" or "NaturalFull" when family is DatabaseFamily.MySql or DatabaseFamily.MariaDb => "join.full",
+            "Straight" when family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite => "join.straight",
+            _ => null
+        };
+        foreach (var run in new[] { ordinary, compiled })
+        foreach (int gate in threshold == "Capture" ? new[] { 1, 2 } : new[] { 1 })
+        {
+            if (unsupported is not null)
+            {
+                try { run(session, gate); }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == unsupported) { continue; }
+                throw new InvalidDataException($"{source} must report {unsupported} on {family}.");
+            }
+            var limit = threshold switch { "Capture" => gate, "Constant" => 2, "Plain" => 1, _ => int.MinValue };
+            var filtered = right.Where(r => r > limit).ToArray();
+            bool natural = kind.StartsWith("Natural", StringComparison.Ordinal);
+            bool Matches(int a, int b) => !natural || a == b;
+            int expected = left.Sum(a => filtered.Count(b => Matches(a, b)));
+            if (kind is "Left" or "Full" or "NaturalLeft" or "NaturalFull")
+                expected += left.Count(a => !filtered.Any(b => Matches(a, b)));
+            if (kind is "Right" or "Full" or "NaturalRight" or "NaturalFull")
+                expected += filtered.Count(b => !left.Any(a => Matches(a, b)));
+            var actual = run(session, gate);
+            if (actual.Count != expected || actual.Any(value => value != 1))
+                throw new InvalidDataException($"{source} on {family} expected {expected} rows, read {actual.Count}, gate {gate}.");
+        }
+    }
+
+    private void Execute(string sql)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        command.ExecuteNonQuery();
+    }
+}
