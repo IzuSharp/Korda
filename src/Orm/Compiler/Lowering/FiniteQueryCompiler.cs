@@ -76,7 +76,7 @@ internal static class FiniteQueryCompiler
                         throw new InvalidOperationException("A finite query template lost its source capture.");
                     occurrences.Add(new(occurrence.Ordinal, origin, -1, TokenSourceKind.CaptureSlot, origin, captures[origin].ResultOrdinal));
                 }
-                layouts.Add(new(path,name), new([], occurrences.ToImmutable()));
+                layouts.Add(new(path, name), new(template.TemplateId, [], occurrences.ToImmutable()));
             }
             variants.Add(new(steps.ToImmutable(),path,bodies[final].StatementNode,slot is int id ? [id] : [],subset));
         }
