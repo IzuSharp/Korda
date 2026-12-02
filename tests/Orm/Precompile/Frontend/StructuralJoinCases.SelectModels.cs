@@ -33,6 +33,11 @@ internal static partial class StructuralJoinCases
             if (sites.Length != 3 || sites.Any(site => site.Plan is not null || site.Diagnostic?.Code != "ORMPC004"))
                 throw new InvalidDataException("A runtime hint, option or user field enumerable was accepted as a fixed projection.");
         }
+        VerifyCases(basis, profiles, [
+            Case((left, right) => Sql.Select(Sql.One()).Where(Sql.Exists(
+                ResultCoercions.Coerce(Sql.Select(left.Column("id", SqlTypes.Int32)).From(left),
+                    right.WithColumns(right.Column("mapped", SqlTypes.Int32)))))),
+        ], "query.table-coercion");
         StructuralDdlCases.VerifySelectInto(basis, profiles);
         VerifyCases(basis, profiles, [
             Case((left, right) => Sql.SelectOne()),

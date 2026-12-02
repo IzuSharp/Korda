@@ -550330,6 +550330,45 @@
       "EvaluationRecipeId": "structural.select-operands",
       "ReplayRecipeId": "Korda.Orm.Sql.Rollup",
       "AvailabilityId": "grouping.rollup"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ResultCoercions.Coerce``1(Korda.Orm.Query{``0},Korda.Orm.Table)",
+      "DeclaringType": "Korda.Orm.ResultCoercions",
+      "MethodName": "Coerce",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<!!0>",
+        "Korda.Orm.Table"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "model.a03.resultcoercions.coerce",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ResultCoercions.Coerce",
+      "ResultRuleId": "query.table-coercion",
+      "EvaluationRecipeId": "structural.select-operands",
+      "ReplayRecipeId": "Korda.Orm.ResultCoercions.Coerce",
+      "AvailabilityId": "model.a03.resultcoercions.coerce"
     }
   ]
 }

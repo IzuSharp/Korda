@@ -35,7 +35,7 @@ internal sealed partial class StructuralSqlOperand
             result = physical.WithColumns(declaredFields);
             return true;
         }
-        if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "query.select-model" or "query.select-command" } method ||
+        if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "query.select-model" or "query.select-command" or "query.table-coercion" } method ||
             method.ReplayRecipeId != method.SemanticRecipeId ||
             method.ReplayRecipeId != $"Korda.Orm.{call.TargetMethod.ContainingType.Name}.{call.TargetMethod.Name}") return false;
         var instance = call.Instance is { } receiver ? Read(receiver, receiver.Type!) : null;
@@ -65,6 +65,7 @@ internal sealed partial class StructuralSqlOperand
             (nameof(SelectQueryStart.From), SelectQueryStart start, [Table table]) => PreserveShape(start.From(table)),
             (nameof(SelectQueryStart.From), SelectQueryStart start, [TableLike table, IField[] fields]) => PreserveShape(start.From(table, fields)),
             (nameof(SelectQueryStart.AddSelect), SelectQueryStart start, [ISelectFieldOrAsterisk[] fields]) => PreserveShape(start.AddSelect(fields)),
+            (nameof(ResultCoercions.Coerce), null, [Query<object> query, Table schema]) => PreserveShape(query.Coerce(schema)),
             (nameof(SelectListOperations.GetQuery), null, [Query<object> query]) => query.GetQuery(),
             (nameof(SelectListOperations.GetSelect), null, [Query<object> query]) => query.GetSelect(),
             (nameof(SelectListOperations.WithSelect), null, [Query<object> query, Projection<object> output]) => query.WithSelect(output),
