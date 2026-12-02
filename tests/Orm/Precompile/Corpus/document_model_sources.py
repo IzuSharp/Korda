@@ -161,6 +161,8 @@ def factory_case(row, method):
         return document(f"Sql.JsonObject(Sql.JsonEntry({args}))", {"n": 1})
     if op not in {"Array", "ArrayAgg", "ArrayAggDistinct", "Object", "ObjectAgg"}:
         return None
+    if op == "Object" and row["Signature"].endswith("()"):
+        return document(f"Sql.{name}(new SqlJsonEntry[] {{ }})", {}, binary)
     if op.startswith("Array"):
         if op != "Array":
             args = "Sql.One()"
