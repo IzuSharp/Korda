@@ -7,31 +7,7 @@ internal static class SqliteJsonOrderedComparison
     // binary collation follows the database byte representation.
     internal static string State(string item, bool strict, bool member = false)
     {
-        string arguments = strict ? "SELECT 0," + item :
-            "SELECT c.key,CASE WHEN json_type(" + item + ")='array' THEN (" + item +
-            ") -> CAST(c.key AS INTEGER) ELSE " + item +
-            " END FROM json_each(CASE WHEN json_type(" + item + ")='array' THEN " + item + " ELSE '[0]' END) c";
-        string members = "";
-        if (member)
-        {
-            // Lax member access unwraps a parent array, then comparison unwraps its
-            // projected values. A missing strict member is unknown. A missing lax
-            // member contributes no pair. Keep the last member for duplicate names.
-            members = $$"""
-                objects(idx,obj) AS (
-                  {{arguments}} UNION ALL SELECT idx,json_remove(obj,s.member_path) FROM objects
-                  WHERE json_remove(obj,s.member_path) -> s.member_path IS NOT NULL
-                ), projected(j) AS MATERIALIZED (
-                  SELECT obj -> s.member_path FROM objects
-                  WHERE obj -> s.member_path IS NULL OR json_remove(obj,s.member_path) -> s.member_path IS NULL
-                ),
-                """;
-            arguments = strict ? "SELECT row_number() OVER(), j FROM projected" : """
-                SELECT row_number() OVER(),CASE WHEN json_type(j)='array' THEN j -> CAST(c.key AS INTEGER) ELSE j END
-                FROM projected JOIN json_each(CASE WHEN json_type(j)='array' THEN j ELSE '[0]' END) c
-                WHERE j IS NOT NULL
-                """;
-        }
+        string arguments = Operands(item, strict, member, out string members);
         string literalKinds = member ? """
             WHEN kind IS NULL THEN 1
             WHEN kind='null' OR substr(s.p,2)='null' OR kind IN ('true','false') AND substr(s.p,2) IN ('true','false')
@@ -84,4 +60,35 @@ internal static class SqliteJsonOrderedComparison
              FROM pair)
             """;
     }
+
+    internal static string Operands(string item, bool strict, bool member, out string members)
+    {
+        string arguments = strict ? "SELECT 0," + item :
+            "SELECT c.key,CASE WHEN json_type(" + item + ")='array' THEN (" + item +
+            ") -> CAST(c.key AS INTEGER) ELSE " + item +
+            " END FROM json_each(CASE WHEN json_type(" + item + ")='array' THEN " + item + " ELSE '[0]' END) c";
+        members = "";
+        if (member)
+        {
+            // Lax member access unwraps a parent array, then comparison unwraps its
+            // projected values. A missing strict member is unknown. A missing lax
+            // member contributes no pair. Keep the last member for duplicate names.
+            members = $$"""
+                objects(idx,obj) AS (
+                  {{arguments}} UNION ALL SELECT idx,json_remove(obj,s.member_path) FROM objects
+                  WHERE json_remove(obj,s.member_path) -> s.member_path IS NOT NULL
+                ), projected(j) AS MATERIALIZED (
+                  SELECT obj -> s.member_path FROM objects
+                  WHERE obj -> s.member_path IS NULL OR json_remove(obj,s.member_path) -> s.member_path IS NULL
+                ),
+                """;
+            arguments = strict ? "SELECT row_number() OVER(), j FROM projected" : """
+                SELECT row_number() OVER(),CASE WHEN json_type(j)='array' THEN j -> CAST(c.key AS INTEGER) ELSE j END
+                FROM projected JOIN json_each(CASE WHEN json_type(j)='array' THEN j ELSE '[0]' END) c
+                WHERE j IS NOT NULL
+                """;
+        }
+        return arguments;
+    }
+
 }

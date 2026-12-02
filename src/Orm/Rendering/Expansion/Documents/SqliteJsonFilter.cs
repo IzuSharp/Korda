@@ -51,25 +51,40 @@ internal static class SqliteJsonFilter
                 else if ((member = SingleTargetJsonPath.Normalize("$." + token, DatabaseFamily.Sqlite)) is null)
                     return null;
             }
-            char comparison;
-            if (Take(ref input, "==")) comparison = '=';
-            else if (Take(ref input, "!=") || Take(ref input, "<>")) comparison = '!';
-            else if (!type && Take(ref input, "<=")) comparison = 'L';
-            else if (!type && Take(ref input, ">=")) comparison = 'G';
-            else if (!type && Take(ref input, "<")) comparison = '<';
-            else if (!type && Take(ref input, ">")) comparison = '>';
-            else return null;
-            if (type)
+            if (!type && Take(ref input, "like_regex"))
             {
-                if (StringToken(ref input) is not { } literal || StringValue(literal) is not { } name) return null;
-                bool equal = comparison == '=';
-                step = new(equal != negative ? '=' : '!', name);
+                if (StringToken(ref input) is not { } expression || StringValue(expression) is not { } pattern) return null;
+                string flags = "";
+                if (Take(ref input, "flag"))
+                {
+                    if (StringToken(ref input) is not { } token || StringValue(token) is not { } value) return null;
+                    flags = value;
+                }
+                if (SqliteJsonRegex.Parse(pattern, flags) is not { } match) return null;
+                step = new(negative ? 'n' : 'p', match, FilterMember: member);
             }
             else
             {
-                var value = CompareLiteral(ref input, comparison);
-                if (value is null) return null;
-                step = new(negative ? 'n' : 'p', comparison + value, FilterMember: member);
+                char comparison;
+                if (Take(ref input, "==")) comparison = '=';
+                else if (Take(ref input, "!=") || Take(ref input, "<>")) comparison = '!';
+                else if (!type && Take(ref input, "<=")) comparison = 'L';
+                else if (!type && Take(ref input, ">=")) comparison = 'G';
+                else if (!type && Take(ref input, "<")) comparison = '<';
+                else if (!type && Take(ref input, ">")) comparison = '>';
+                else return null;
+                if (type)
+                {
+                    if (StringToken(ref input) is not { } literal || StringValue(literal) is not { } name) return null;
+                    bool equal = comparison == '=';
+                    step = new(equal != negative ? '=' : '!', name);
+                }
+                else
+                {
+                    var value = CompareLiteral(ref input, comparison);
+                    if (value is null) return null;
+                    step = new(negative ? 'n' : 'p', comparison + value, FilterMember: member);
+                }
             }
         }
         int remaining = groups + operandGroups;
@@ -221,14 +236,27 @@ internal static class SqliteJsonFilter
         string type = SqliteJsonSequenceWriter.TypeName(item);
         string unknownMember = strict ? "json_type(" + item + ",s.p) IS NULL" : "0";
         var valueComparisons = steps.Where(step => step.Kind is 'p' or 'n' or 'u' or 'k').ToArray();
+        var regex = valueComparisons.Where(step => SqliteJsonRegex.IsMatch(step.Path)).ToArray();
+        valueComparisons = valueComparisons.Where(step => !SqliteJsonRegex.IsMatch(step.Path)).ToArray();
         var direct = valueComparisons.Where(step => step.FilterMember is null).ToArray();
         bool ordered = direct.Any(step => !IsBooleanOrNull(step));
         bool simple = direct.Any(IsBooleanOrNull);
         string comparison = "";
+        if (regex.Length > 0)
+        {
+            const string pattern = " WHEN s.op IN ('p','n','u','k') AND substr(s.p,1,1) IN ('^','$','#','~')";
+            bool withMember = regex.Any(step => step.FilterMember is not null);
+            bool withoutMember = regex.Any(step => step.FilterMember is null);
+            if (withMember)
+                comparison += pattern + (withoutMember ? " AND s.member_path IS NOT NULL" : "") + " THEN " +
+                    KeepComparison(SqliteJsonRegex.State(item, strict, member: true));
+            if (withoutMember)
+                comparison += pattern + " THEN " + KeepComparison(SqliteJsonRegex.State(item, strict, member: false));
+        }
         if (direct.Length != valueComparisons.Length)
         {
             string guard = direct.Length == 0 ? "" : " AND s.member_path IS NOT NULL";
-            comparison = "WHEN s.op IN ('p','n','u','k')" + guard + " THEN " +
+            comparison += " WHEN s.op IN ('p','n','u','k')" + guard + " THEN " +
                 KeepComparison(SqliteJsonOrderedComparison.State(item, strict, member: true));
         }
         if (simple)
