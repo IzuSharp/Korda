@@ -78,6 +78,7 @@ internal static class MembershipConsumer
                 }
                 catch (KordaOrmException e) when (e.Code == (absent ? "KORM-BIND-001" : "KORM-BIND-003") && string.Join(",", trace) == "bind") { }
             }
+            VerifyNestedLists(compiled, session, profile);
             if ((compiled ? CompiledMembershipQueries.PhysicalRecord(session) : OrdinaryMembershipQueries.PhysicalRecord(session)) != true ||
                 (compiled ? CompiledMembershipQueries.NoRecords(session) : OrdinaryMembershipQueries.NoRecords(session)) != true)
                 throw new Exception("Physical or empty record membership failed.");
@@ -96,4 +97,40 @@ internal static class MembershipConsumer
                 throw new Exception("Membership lost its null, match or empty-list semantics.");
         }
     }
+    internal static void VerifyNestedLists(bool compiled, OrmSession session, SqlProfile profile)
+    {
+        string trace = "";
+        OrmSession Open() { trace += "s"; return session; }
+        for (int mode = 0; mode <= 4; mode++)
+        {
+            trace = "";
+            ParameterValues Supply(ListParam<int> ids, ListParam<bool?> booleans)
+            {
+                trace += "b";
+                var values = ParameterValues.Empty;
+                if (mode != 1) values = values.WithList(ids, mode == 3 ? [1] : [1, 2]);
+                if (mode != 2 && mode != 3) values = values.WithList(booleans, mode == 4 ? [true] : []);
+                return values;
+            }
+            try
+            {
+                var result = compiled ? CompiledMembershipQueries.NestedEmpty(profile, Supply, Open)
+                    : OrdinaryMembershipQueries.NestedEmpty(profile, Supply, Open);
+                if (mode != 0 || result != false || trace != "bs")
+                    throw new InvalidDataException("An empty outer list changed a bind or session boundary.");
+            }
+            catch (KordaOrmException e) when (mode > 0 && e.Code == (mode <= 2 ? "KORM-BIND-001" : "KORM-BIND-003") && trace == "b") { }
+        }
+        foreach (var (id, truth, expected) in new (int, bool?, bool?)[] { (1, true, true), (3, true, false), (1, null, null) })
+        {
+            trace = "";
+            bool? Outer() { trace += "o"; return truth; }
+            int Inner() { trace += "i"; return id; }
+            var result = compiled ? CompiledMembershipQueries.NestedValues(profile, Outer, Inner, Open)
+                : OrdinaryMembershipQueries.NestedValues(profile, Outer, Inner, Open);
+            if (result != expected || trace != "ois")
+                throw new InvalidDataException("Logical list order changed the physical cells or C# capture order.");
+        }
+    }
+
 }

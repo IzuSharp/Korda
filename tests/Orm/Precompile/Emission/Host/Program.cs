@@ -115,7 +115,7 @@ foreach (var replacement in replacements)
     if (site.Plan!.ExplicitScalar is { } explicitBinding)
     {
         var layout = site.Plan.BindingBoundaries.Single().Layouts[new(0, "sqlite")];
-        if (explicitBinding.Membership is { Count: var length })
+        if (explicitBinding.Membership is { Lists: [{ Shape.Count: var length }] })
         {
             if (layout.OccurrenceTokenMap.Length != length || layout.ListShapeInputIds.Length != 1 ||
                 methods.Count(method => method.Name == "GetCapturedElement") != length || methods.Count(method => method.Name == "ValidateCapturedList") != 1)

@@ -24,10 +24,51 @@ internal static partial class ExplicitBindingProof
                 [{ Value: IInvocationOperation query }, var profile, var shape]) return null;
         var calls = query.Descendants().OfType<IInvocationOperation>().Where(c => matcher.Match(c.TargetMethod).Binding?.ResultRuleId == "comparison.declared-list").ToArray();
         if (calls.Length == 0) return null;
-        problem = new(query, "ORMPC004", "The explicit list requires one immutable typed handle and a fixed arity at its binding boundary.");
-        if (calls is not [var membership] || !Positional(membership) ||
-            membership.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value is not ILocalReferenceOperation handle ||
-            handle.Local.RefKind != RefKind.None || handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
+        problem = new(query, "ORMPC004", "Explicit membership needs immutable typed list handles and a fixed arity for each list.");
+        var handles = new List<ILocalReferenceOperation>();
+        foreach (var use in calls)
+        {
+            if (!Positional(use) || use.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value is not ILocalReferenceOperation handle)
+                return null;
+            handles.Add(handle);
+        }
+        handles.Sort((a, b) => a.Syntax.SpanStart.CompareTo(b.Syntax.SpanStart));
+        var counts = FixedListCounts(shape.Value, combined, model.Compilation);
+        if (counts is null) return null;
+        var lists = ImmutableArray.CreateBuilder<BoundListHandle>();
+        var declarations = new Dictionary<ILocalSymbol, ListParameterShape>(SymbolEqualityComparer.Default);
+        foreach (var handle in handles)
+        {
+            if (declarations.ContainsKey(handle.Local)) continue;
+            if (!counts.TryGetValue(handle.Local, out var count) ||
+                ProveListHandle(handle, terminal, model, matcher, token, new SlotId(lists.Count + 1), count) is not { } list) return null;
+            lists.Add(list);
+            declarations.Add(handle.Local, list.Shape);
+        }
+        var recipes = ImmutableArray.CreateBuilder<string>();
+        var reader = new StructuralSqlOperand(matcher, recipes) { DeclaredLists = declarations, ReadProjectedColumns = true };
+        using var ids = new RelationId.AllocationScope();
+        try
+        {
+            if (reader.Read(query, query.Type!) is not Query<object> body || !reader.IncludesStructuralQuery ||
+                reader.TableReads.Any(r => !query.Syntax.Span.Contains(r.Syntax.Span)) ||
+                reader.IncludesArrayLambda || ids.Used != 0 || !ReferenceEquals(body.Captured, ParameterValues.Empty)) return null;
+            recipes.Add(renderer!.ReplayRecipeId!);
+            if (!combined) recipes.Add(binder.ReplayRecipeId!);
+            var methods = recipes.ToImmutable();
+            problem = null;
+            return new(render, bind, query, [.. handles], profile.Value, combined ? shape.Value : bind.Arguments[1].Value, binder, row, methods)
+                { Membership = new(body, lists.ToImmutable(), [.. handles.Concat(reader.TableReads).OrderBy(r => r.Syntax.SpanStart)], shape.Value) };
+        }
+        catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }
+        catch (Exception error) when (error is ArgumentException or KordaOrmException) { problem = new(query, "ORMPC008", error.Message); }
+        return null;
+    }
+    private static BoundListHandle? ProveListHandle(ILocalReferenceOperation handle, IInvocationOperation terminal,
+        SemanticModel model, KnownMethodMatcher matcher, CancellationToken token, SlotId slot, int count)
+    {
+        if (handle.Local.RefKind != RefKind.None ||
+            handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
             variable.Initializer?.Value is not { } initializer || model.GetOperation(initializer, token) is not IInvocationOperation factory ||
             matcher.Match(factory.TargetMethod).Binding is not { OperationId: "atom.list-parameter", EvaluationRecipeId: "parameter.handle" } ||
             !SymbolEqualityComparer.Default.Equals(factory.TargetMethod.ContainingType, model.Compilation.GetTypeByMetadataName("Korda.Orm.Sql")) ||
@@ -37,47 +78,36 @@ internal static partial class ExplicitBindingProof
             HasWrite(block, handle.Local, model, token)) return null;
         bool optionalText = scalar.Member == nameof(SqlTypes.Text) && ScalarExpressionPlanner.UsesFixedDescriptor(model, type.Value, nameof(SqlTypes.NullableText));
         if (!optionalText && !ScalarExpressionPlanner.UsesFixedDescriptor(model, type.Value, scalar.Member)) return null;
-        var descriptor = optionalText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor;
+        return new(handle, carrier, new(slot, optionalText ? SqlTypes.NullableText.Descriptor : scalar.Descriptor, count));
+    }
 
-        if (shape.Value is not IInvocationOperation evidence || evidence.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray() is not
-            [{ Value: ILocalReferenceOperation same }, var extent] || !SymbolEqualityComparer.Default.Equals(same.Local, handle.Local) ||
-            !SymbolEqualityComparer.Default.Equals(evidence.TargetMethod.ContainingType, model.Compilation.GetTypeByMetadataName(
-                combined ? "Korda.Orm.ParameterValues" : "Korda.Orm.RenderShape")) || evidence.TargetMethod.Name != "WithList") return null;
-        int? count;
-        if (combined)
+    private static Dictionary<ILocalSymbol, int>? FixedListCounts(IOperation source, bool combined, Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        var owner = compilation.GetTypeByMetadataName(combined ? "Korda.Orm.ParameterValues" : "Korda.Orm.RenderShape");
+        var counts = new Dictionary<ILocalSymbol, int>(SymbolEqualityComparer.Default);
+        while (source is IInvocationOperation call && call.TargetMethod.Name == "WithList" &&
+            SymbolEqualityComparer.Default.Equals(call.TargetMethod.ContainingType, owner) && call.Instance is { } previous &&
+            call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray() is [{ Value: ILocalReferenceOperation handle }, var extent])
         {
-            IOperation finite = extent.Value;
-            while (finite is IConversionOperation { OperatorMethod: null } conversion) finite = conversion.Operand;
-            count = finite switch
-            {
-                IArrayCreationOperation { Initializer: { } array, Type: IArrayTypeSymbol { Rank: 1 } } => array.ElementValues.Length,
-                ICollectionExpressionOperation { ConstructMethod: null } list when list.Elements.All(e => e is not ISpreadOperation) => list.Elements.Length,
-                _ => null
-            };
+            int? count = combined ? FixedValues(extent.Value) :
+                extent.Value.ConstantValue is { HasValue: true, Value: int n } && n >= 0 ? n : null;
+            if (count is null) return null;
+            // Walking outwards to inwards encounters the final assignment first.
+            counts.TryAdd(handle.Local, count.Value);
+            source = previous;
         }
-        else
+        return combined || source is IPropertyReferenceOperation { Property: { IsStatic: true, Name: "Empty" } } empty &&
+            SymbolEqualityComparer.Default.Equals(empty.Property.ContainingType, owner) ? counts : null;
+    }
+
+    private static int? FixedValues(IOperation value)
+    {
+        while (value is IConversionOperation { OperatorMethod: null } conversion) value = conversion.Operand;
+        return value switch
         {
-            if (evidence.Instance is not IPropertyReferenceOperation { Property: { IsStatic: true, Name: "Empty" } } empty ||
-                !SymbolEqualityComparer.Default.Equals(empty.Property.ContainingType, evidence.TargetMethod.ContainingType)) return null;
-            count = extent.Value.ConstantValue is { HasValue: true, Value: int n } && n >= 0 ? n : null;
-        }
-        if (count is null) return null;
-        var recipes = ImmutableArray.CreateBuilder<string>();
-        var reader = new StructuralSqlOperand(matcher, recipes) { DeclaredList = (handle.Local, descriptor) };
-        using var ids = new RelationId.AllocationScope();
-        try
-        {
-            if (reader.Read(query, query.Type!) is not Query<object> body || !reader.IncludesStructuralQuery || reader.TableReads.Count != 0 ||
-                reader.IncludesArrayLambda || ids.Used != 0 || !ReferenceEquals(body.Captured, ParameterValues.Empty)) return null;
-            recipes.Add(renderer!.ReplayRecipeId!);
-            if (!combined) recipes.Add(binder.ReplayRecipeId!);
-            var methods = recipes.ToImmutable();
-            problem = null;
-            return new(render, bind, query, [handle], profile.Value, combined ? shape.Value : bind.Arguments[1].Value, binder, row, methods)
-                { Membership = new(body, carrier, descriptor, count.Value, shape.Value) };
-        }
-        catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }
-        catch (Exception error) when (error is ArgumentException or KordaOrmException) { problem = new(query, "ORMPC008", error.Message); }
-        return null;
+            IArrayCreationOperation { Initializer: { } array, Type: IArrayTypeSymbol { Rank: 1 } } => array.ElementValues.Length,
+            ICollectionExpressionOperation { ConstructMethod: null } list when list.Elements.All(e => e is not ISpreadOperation) => list.Elements.Length,
+            _ => null
+        };
     }
 }

@@ -6,8 +6,9 @@ namespace Korda.Orm.Compiler.Model;
 
 internal sealed record WindowHandle(ILocalSymbol Local, ITypeSymbol Carrier, string SourceType, SqlTypeDescriptor Descriptor, IField Field);
 internal sealed record WindowRawInput(IInvocationOperation Call, MethodBinding Method, IArgumentOperation Argument, ScalarValueType Carrier, SqlTypeDescriptor Descriptor);
-internal sealed record BoundMembership(Query<object> Body, ITypeSymbol Carrier, SqlTypeDescriptor Descriptor,
-    int Count, IOperation ShapeSource);
+internal sealed record BoundListHandle(ILocalReferenceOperation Reference, ITypeSymbol Carrier, ListParameterShape Shape);
+internal sealed record BoundMembership(Query<object> Body, ImmutableArray<BoundListHandle> Lists,
+    ImmutableArray<ILocalReferenceOperation> SourceReads, IOperation ShapeSource);
 internal abstract record BoundHandles(ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw)
 {
     internal ImmutableArray<ILocalReferenceOperation> Declarations { get; init; } = [];

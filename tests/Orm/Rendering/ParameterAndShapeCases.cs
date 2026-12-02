@@ -10,6 +10,7 @@ internal static class ParameterAndShapeCases
         Correlation(pg);
         Frame(pg);
         FinalListShape();
+        NestedListShapes(pg);
         Temporal(pg);
         Durations();
         Transport();
@@ -127,6 +128,42 @@ internal static class ParameterAndShapeCases
         Expect(introduced.ListParameters is [{ Count: 0, Slot: var slot }] && slot == ids.Id,
             "A new empty list survives lowering as required metadata");
         Reject("KORM-BIND-001", () => introduced.Bind(ParameterValues.Empty));
+    }
+
+    private static void NestedListShapes(SqlProfile profile)
+    {
+        var a = Sql.ListParam("input", SqlTypes.Int32);
+        var b = Sql.ListParam("truth", SqlTypes.NullableBoolean);
+        var table = Table.Define(Sql.Name("membership_records"));
+        var id = table.Column("n", SqlTypes.Int32);
+        var query = Sql.Select(Sql.Field(Sql.Field(id.In(a)).In(b))).From(table);
+        var shape = RenderShape.Empty.WithList(b, 0).WithList(a, 2);
+        var template = SqlRenderer.Render(query, profile, shape);
+        Expect(template.Parameters.IsEmpty && template.ListParameters.SequenceEqual(new ListParameterShape[]
+            { new(a.Id, a.ElementType.Descriptor, 2), new(b.Id, b.ElementType.Descriptor, 0) }),
+            "The empty outer predicate retains both logical lists in operand order.");
+        var restored = SqlTemplates.FromCompiled<bool?>(template.Id, template.Sql, template.Profile, template.Parameters,
+            template.ListParameters, template.Result, "0.4.0");
+        var innerOnly = ParameterValues.Empty.WithList(a, [1, 2]);
+        var outerOnly = ParameterValues.Empty.WithList(b, Array.Empty<bool?>());
+        foreach (var tested in new[] { template, restored })
+        {
+            Reject("KORM-BIND-001", () => tested.Bind(innerOnly));
+            Reject("KORM-BIND-001", () => tested.Bind(outerOnly));
+            Reject("KORM-BIND-003", () => tested.Bind(ParameterValues.Empty.WithList(a, [1])));
+            Reject("KORM-BIND-003", () => tested.Bind(innerOnly.WithList(b, new bool?[] { true })));
+            Expect(tested.Bind(innerOnly.WithList(b, Array.Empty<bool?>())).Template == tested,
+                "Both frozen lists remain mandatory even though SQL has no placeholders.");
+        }
+        var typed = template.ListParameters.SetItem(0, new(a.Id, b.ElementType.Descriptor, 2));
+        var changed = SqlTemplates.Declare<bool?>(template.Sql, profile, [], typed, template.Result);
+        Reject("KORM-BIND-002", () => changed.Bind(innerOnly.WithList(b, Array.Empty<bool?>())));
+        var declared = SqlTemplates.Declare<bool?>(template.Sql, profile, [], template.ListParameters, template.Result);
+        var otherCount = template.ListParameters.SetItem(0, template.ListParameters[0] with { Count = 1 });
+        Expect(changed.Id != declared.Id && SqlTemplates.Declare<bool?>(template.Sql, profile, [], otherCount, template.Result).Id != declared.Id,
+            "Both the descriptor and count of an erased list participate in the shape fingerprint.");
+        Reject("KORM-BIND-002", () => SqlTemplates.FromCompiled<bool?>(template.Id, template.Sql, profile, [],
+            [template.ListParameters[0], template.ListParameters[0]], template.Result, "0.4.0"));
     }
 
     private static void Temporal(SqlProfile pg)

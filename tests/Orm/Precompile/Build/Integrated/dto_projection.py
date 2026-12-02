@@ -133,6 +133,7 @@ def verify_membership(app, sites, profiles):
         "Declared": "atom.a05.in", "DeclaredEmpty": "atom.a05.notIn", "Combined": "atom.a05.notIn",
         "PhysicalRecord": "model.a05.fieldoperations.in", "LiteralRecord": "model.a05.fieldoperations.notin",
         "NoRecords": "model.a05.fieldoperations.notin",
+        "NestedEmpty": "atom.a05.in", "NestedValues": "atom.a05.in",
     }
     found = []
     for site in sites:

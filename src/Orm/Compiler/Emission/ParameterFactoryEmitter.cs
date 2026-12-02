@@ -27,7 +27,7 @@ internal static class ParameterFactoryEmitter
                 explicitInputs.IsDefault || (uint)id >= (uint)explicitInputs.Length || explicitInputs[id].SourceKind != ExplicitInputKind.ListShape))
             throw new ProtocolException("ORMPC022", "The generated factory has an inconsistent capture layout.");
         // An explicit empty binding still has a shape obligation even though it has no writer tokens.
-        if (!layout.ListShapeInputIds.IsEmpty && explicitInputs.All(input => input.SourceKind == ExplicitInputKind.ListShape))
+        if (!layout.ListShapeInputIds.IsEmpty && plan.Parameters.IsEmpty)
             pure.AppendLine("        args.ValidateBinding();");
         foreach (var occurrence in plan.Parameters)
         {
