@@ -69,6 +69,18 @@ def expression(operation, binding):
     return result, width, hint != "As"
 
 
+def write_groups(directory, groups):
+    for group, rows in groups.items():
+        methods = "\n".join(f"    internal static int {name}(OrmSession session) => {expr};" for name, expr, _, _ in rows)
+        checks = "\n".join(f'        check("{name}", {expected}, {str(hint).lower()}, {group}.{name}, Ordinary{group}.{name});' for name, _, expected, hint in rows)
+        imports = "using Korda.Orm;\nusing Korda.Orm.Execution;\n"
+        body = "\n{\n" + methods + "\n}\n"
+        control = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare ordinary CTE results on the real provider.")]\n'
+        output = (imports + "internal static class " + group + body + control + "internal static class Ordinary" + group + body +
+                  f"internal static class {group}Controls\n{{\n    internal static void Run(System.Action<string, int, bool, System.Func<OrmSession, int>, System.Func<OrmSession, int>> check)\n    {{\n" + checks + "\n    }\n}\n")
+        (directory / (group + ".cs")).write_text(output)
+
+
 def write(directory):
     directory.mkdir(parents=True, exist_ok=True)
     root = Path(__file__).resolve().parents[4]
@@ -92,15 +104,7 @@ def write(directory):
                               appended=row["OperationId"] == "cte.header-append"))
     if len({row["source"] for row in cases}) != 396 or len(cases) != 402:
         raise ValueError("Unexpected pinned CTE header and materialization inventory")
-    for group, rows in groups.items():
-        methods = "\n".join(f"    internal static int {name}(OrmSession session) => {expr};" for name, expr, _, _ in rows)
-        checks = "\n".join(f'        check("{name}", {expected}, {str(hint).lower()}, {group}.{name}, Ordinary{group}.{name});' for name, _, expected, hint in rows)
-        imports = "using Korda.Orm;\nusing Korda.Orm.Execution;\n"
-        body = "\n{\n" + methods + "\n}\n"
-        control = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare ordinary CTE results on the real provider.")]\n'
-        output = (imports + "internal static class " + group + body + control + "internal static class Ordinary" + group + body +
-                  f"internal static class {group}Controls\n{{\n    internal static void Run(System.Action<string, int, bool, System.Func<OrmSession, int>, System.Func<OrmSession, int>> check)\n    {{\n" + checks + "\n    }\n}\n")
-        (directory / (group + ".cs")).write_text(output)
+    write_groups(directory, groups)
     (directory / "cte-degrees.json").write_text(json.dumps(cases, indent=2) + "\n")
 
 

@@ -93,6 +93,11 @@ internal sealed partial class StructuralSqlOperand
                 (nameof(WithClause.With), [string name, Func<IField, int, string> map]) => prefix.With(name, map),
                 (nameof(WithClause.With), [Cte[] definitions]) => prefix.With(definitions),
                 (nameof(WithClause.With), [Cte<object> definition]) => prefix.With(definition),
+                (nameof(WithClause.With), [IReadOnlyCollection<Cte> list]) => prefix.With(list),
+                (nameof(WithClause.WithCommonTableExpressions), [IReadOnlyCollection<Cte> list]) => prefix.WithCommonTableExpressions(list),
+                (nameof(WithClause.Select) or nameof(WithClause.SelectDistinct), _) when
+                    method.Arity == args.Length && args.Length is >= 1 and <= 22 && args.All(field => field is IField) =>
+                    FixedSelection(prefix, args, method.Name == nameof(WithClause.SelectDistinct)),
                 (nameof(WithClause.SelectCount), []) => PreserveShape(prefix.SelectCount()),
                 (nameof(WithClause.SelectOne), []) => PreserveShape(prefix.SelectOne()),
                 (nameof(WithClause.SelectZero), []) => PreserveShape(prefix.SelectZero()),
@@ -126,6 +131,13 @@ internal sealed partial class StructuralSqlOperand
         recipes.Add(binding.ReplayRecipeId);
         IncludesStructuralQuery = true;
         return true;
+    }
+
+    private static Query<object> FixedSelection(WithClause prefix, object?[] fields, bool distinct)
+    {
+        var projection = QueryProjection.Create<object>([.. fields.Cast<IField>()], ordinalAliases: fields.Length > 1);
+        var query = prefix.Select(projection);
+        return distinct ? query.Distinct() : query;
     }
 
     private static bool TryCteNames(object?[] inputs, out SqlName name, out SqlName[] columns)
