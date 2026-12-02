@@ -30,11 +30,11 @@ internal static class StaticDdlCompiler
         if (finishError is not null) { problem = new(completion, finishError, "The DDL completion needs an exact binding."); return null; }
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var relations = new RelationId.AllocationScope();
-        var operands = new StructuralSqlOperand(matcher, recipes);
+        var operands = new StructuralSqlOperand(matcher, recipes) { CaptureDdlParameters = true };
         if (finish!.ResultRuleId == "statement.part")
         {
             var statement = operands.ProveStatement(completion, out problem);
-            return statement is null ? null : new(completion, statement, recipes.ToImmutable(), relations.Used, [.. operands.TableReads]);
+            return statement is null ? null : new(completion, statement, recipes.ToImmutable(), relations.Used, [.. operands.TableReads]) { InlineParameters = [.. operands.InlineParameters] };
         }
         if (finish.OperationId != "public.d01.complete-command" || finish.ReplayRecipeId != "Korda.Orm.DdlOperations.ToCommand" ||
             completion.Arguments is not [{ Value: IInvocationOperation builder }]) return null;
@@ -46,7 +46,7 @@ internal static class StaticDdlCompiler
             var command = result.Complete();
             recipes.Add(finish.ReplayRecipeId);
             return new(completion, command, recipes.ToImmutable(), relations.Used, [.. operands.TableReads])
-                { ReceiverOperations = operands.ReceiverOperations.ToImmutable() };
+                { ReceiverOperations = operands.ReceiverOperations.ToImmutable(), InlineParameters = [.. operands.InlineParameters] };
         }
         catch (KordaOrmException error)
         {
@@ -60,7 +60,7 @@ internal static class StaticDdlCompiler
     {
         var (binding, diagnostic) = matcher.Match(call.TargetMethod);
         problem = new(call, diagnostic ?? "ORMPC003", "The DDL builder needs a proved structural recipe.");
-        if (diagnostic is not null || binding is not { ResultRuleId: "ddl.builder" or "ddl.typed-builder" or "ddl.mapped-view" } ||
+        if (diagnostic is not null || binding is not { ResultRuleId: "ddl.builder" or "ddl.typed-builder" or "ddl.mapped-view" or "ddl.sequence-parameter" } ||
             binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != call.TargetMethod.ContainingType.ToDisplayString() + "." + call.TargetMethod.Name) return null;
         bool entry = binding.ReceiverRole == ReceiverRole.None;
