@@ -25,7 +25,7 @@ internal static class MetadataReaderResolver
         DatabaseFamily.PostgreSql => (new PostgreSqlCatalogReader(),
             await PostgreSql.ServerProfile.ReadAsync((NpgsqlConnection)connection, null, token)),
         DatabaseFamily.Sqlite => (new SqliteCatalogReader(),
-            Sqlite.ServerProfile.Verify((SqliteConnection)connection, null, true, token)),
+            Sqlite.ServerProfile.Verify((SqliteConnection)connection, null, true, null, token)),
         DatabaseFamily.MySql or DatabaseFamily.MariaDb => (new MySqlCatalogReader(),
             (await MySql.ServerProfile.ReadAsync((MySqlConnection)connection, family, null, null, token)).Profile),
         _ => throw new ArgumentException()
