@@ -8254,7 +8254,7 @@
       "ConversionRule": "Keep aliases, conversion IDs and nullable descriptors of surviving fields.",
       "ScopeRule": "FROM relations bind by identity; each predicate belongs to its own SELECT clause.",
       "ResultShapeRule": "Projection replacement creates a new ordered shape. Other operations keep the previous shape.",
-      "SemanticConstructor": "Korda.Orm.SelectListOperations.GetSelect",
+      "SemanticConstructor": "Korda.Orm.SelectListOperations.GetSelect|Korda.Orm.SelectListOperations.GetSelectParts",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "select.read-fields",
       "ValidatorIds": [

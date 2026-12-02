@@ -23469,7 +23469,7 @@
       "ConversionRule": "Retain the operands' declared SQL descriptors and read conversions.",
       "ScopeRule": "Preserve lexical relation identity and declared projection aliases.",
       "ResultShapeRule": "Fixed projection preserves declaration order, SQL types and captures. An unresolved star cannot produce a typed row.",
-      "SemanticConstructor": "Korda.Orm.Sql.Asterisk|Korda.Orm.AsteriskOperations.Create|Korda.Orm.Sql.SelectDynamic|Korda.Orm.Asterisk.Except",
+      "SemanticConstructor": "Korda.Orm.Sql.Asterisk|Korda.Orm.AsteriskOperations.Create|Korda.Orm.Sql.DynamicProjection|Korda.Orm.Asterisk.Except",
       "Renderer": "Korda.Orm.Sql.Select",
       "AvailabilityId": "default",
       "ValidatorIds": [
