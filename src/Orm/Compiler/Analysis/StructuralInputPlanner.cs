@@ -35,7 +35,9 @@ internal static class StructuralInputPlanner
             if (reader.Read(root, root.Type!) is not Query<object> query || !reader.IncludesStructuralQuery ||
                 reader.CapturedSlots.IsDefault || !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
             bool sampling = binding.ResultRuleId is "relation.captured-sample" or "relation.captured-seed";
-            if (!sampling && reader.TableReads.Count != 0) return null;
+            if (!sampling && reader.TableReads.Count != 0 &&
+                (binding.ResultRuleId != "relation.record-column" || call.Instance is not ILocalReferenceOperation retained ||
+                 reader.TableReads.Any(read => !SymbolEqualityComparer.Default.Equals(read.Local, retained.Local)))) return null;
             if (sampling)
             {
                 // The receiver runs in its original source position on a hit. It owns any relation IDs
