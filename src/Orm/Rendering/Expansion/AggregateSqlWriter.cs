@@ -25,6 +25,12 @@ internal static class AggregateSqlWriter
         }
         if (node is OverNode { Function: AggregateCallNode aggregate } windowed)
         {
+            if (writer.Profile.Family == DatabaseFamily.Sqlite &&
+                aggregate.Operation is AggregateId.JsonArrayAgg or AggregateId.JsonObjectAgg)
+            {
+                DocumentAggregateWriter.Write(aggregate, writer, windowed);
+                return true;
+            }
             if (writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
                 SqlSemanticBuilder.Concatenating(aggregate.Operation))
                 throw Unsupported(aggregate.Operation,writer,"group-concat.window");
