@@ -371,7 +371,7 @@ internal sealed partial class ScalarExpressionEmitter
                     input.ParameterOrdinal == i && input.Kind == EvaluationInputKind.Barrier && input.SourceSpan == RuntimeValuePlanner.SourceExpression(descriptor).Span)))
                     throw RewriteVerifier.Invalid("The range predicate lost its original declaration evaluation.");
                 parameters.Add(Orm + "PostgresTypeDeclaration<" + range.ValueType.Keyword + "> " + name);
-                replayOperands.Add(Orm + "AdvancedTypeCatalog." + range.Member);
+                replayOperands.Add(StaticTemplateEmitter.DeclarationReference(range));
             }
             else if (QueryOrderProof.ErasedCursor(method) && parameter.Ordinal == 1)
             {
