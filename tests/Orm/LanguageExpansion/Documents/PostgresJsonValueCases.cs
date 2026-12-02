@@ -17,13 +17,27 @@ internal static class PostgresJsonValueCases
             var binary = Sql.JsonbValue(rows.Column("d", Sql.NullableJsonbType), path).Returning(SqlTypes.NullableText);
             Save("json-" + i, text.DefaultOnEmpty(empty).DefaultOnError(error));
             Save("jsonb-" + i, binary.DefaultOnEmpty(empty).DefaultOnError(error));
+            var jsonQuery = Sql.JsonQuery(rows.Column("d", Sql.NullableJsonType), path);
+            var jsonbQuery = Sql.JsonbQuery(rows.Column("d", Sql.NullableJsonbType), path);
+            SaveQueries("json-json-" + i, jsonQuery.Returning(Sql.NullableJsonType), Sql.NullableJsonType);
+            SaveQueries("json-jsonb-" + i, jsonQuery.Returning(Sql.NullableJsonbType), Sql.NullableJsonbType);
+            SaveQueries("jsonb-json-" + i, jsonbQuery.Returning(Sql.NullableJsonType), Sql.NullableJsonType);
+            SaveQueries("jsonb-jsonb-" + i, jsonbQuery.Returning(Sql.NullableJsonbType), Sql.NullableJsonbType);
             if (i == 0) Save("calls", text.DefaultOnEmpty(Observe("empty_tick", empty)).DefaultOnError(Observe("error_tick", error)));
+        }
+
+        void SaveQueries<T>(string name, Field<T> query, SqlType<T> type)
+        {
+            var selected = query.DefaultOnEmpty(rows.Column("e", type)).DefaultOnError(rows.Column("r", type));
+            Save(name + "-without", selected.WithoutWrapper());
+            Save(name + "-conditional", selected.WithConditionalWrapper());
+            Save(name + "-unconditional", selected.WithUnconditionalWrapper());
         }
 
         Field<string?> Observe(string name, Field<string?> value) =>
             Sql.Function(new SqlFunctionSignature<string?>(Sql.Name("pg_temp", name), SqlTypes.NullableText,
                 "fixture.tick", RoutineVolatility.Volatile, SqlTypes.NullableText.Descriptor), value);
-        void Save(string name, Field<string?> field) =>
+        void Save<T>(string name, Field<T> field) =>
             File.WriteAllText(Path.Combine(directory, "postgres-correlated-" + name + ".sql"), writer.Render(field.Node));
     }
 }

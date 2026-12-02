@@ -22,6 +22,19 @@ def verify(directory, run):
                               f"SELECT count(*) FROM (VALUES {rows}) input(d,e,r) WHERE ({expression}) IS DISTINCT FROM {reference}")
                 assert run(comparison) == "0", (storage, path, empty, error)
 
+            for result in ("json", "jsonb"):
+                for mode, wrapper in (("without", "WITHOUT WRAPPER"), ("conditional", "WITH CONDITIONAL WRAPPER"),
+                                      ("unconditional", "WITH UNCONDITIONAL WRAPPER")):
+                    expression = (directory / f"postgres-correlated-{storage}-{result}-{i}-{mode}.sql").read_text()
+                    controls = []
+                    for empty, error in ((None, None), ("[]", "{}"), ("null", "[2,1,2]")):
+                        rows = ",".join(f"({literal(d)}::{storage},{literal(empty)}::{result},{literal(error)}::{result})" for d in documents)
+                        reference = (f"JSON_QUERY(d,{literal(path)} RETURNING {result} {wrapper} "
+                                     f"DEFAULT {literal(empty)}::{result} ON EMPTY DEFAULT {literal(error)}::{result} ON ERROR)")
+                        controls.append(f"SELECT count(*) FROM (VALUES {rows}) input(d,e,r) WHERE ({expression})::text IS DISTINCT FROM ({reference})::text")
+                    sql = "SET DateStyle='SQL, DMY'; SET timezone='Europe/Paris'; " + ";".join(controls)
+                    assert run(sql).splitlines() == ["0"] * len(controls), (storage, result, path, wrapper)
+
     expression = (directory / "postgres-correlated-calls.sql").read_text()
     setup = "CREATE TEMP TABLE ticks(outcome text);\n"
     for name in ("empty", "error"):
