@@ -49,6 +49,9 @@ internal static partial class StructuralDdlCases
                 static string LocalName(IField field) => "output";
                 int Getter(OrmSession session) => Sql.CreateView("v", field => CallerName).As(Sql.Select(Sql.One())).ToCommand().Execute(session);
                 int Duplicated(OrmSession session) => Sql.Grant(SqlPrivilege.Delete).WithPrivileges(new SqlPrivilege[] { SqlPrivilege.Insert, SqlPrivilege.Insert }).On("t").ToPublic().ToCommand().Execute(session);
+                int UnknownIndex(OrmSession session, SqlInlineIndex supplied) => Sql.DropView("v").WithIfExists(supplied.Index.GetUnique()).ToCommand().Execute(session);
+                int InvalidDomain(OrmSession session) => Sql.DropView("v").WithIfExists(Sql.Domain("d", SqlTypes.Int32)
+                    .WithChecks(Sql.PrimaryKey(Sql.Name("id"))).GetChecks().IsEmpty).ToCommand().Execute(session);
                 int Method(OrmSession session) => Sql.CreateView("v", LocalName).As(Sql.Select(Sql.One())).ToCommand().Execute(session);
             }
             """;
@@ -59,7 +62,7 @@ internal static partial class StructuralDdlCases
             Convert.ToHexStringLower(text.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, profiles,
             catalog.Bindings, catalog.Matches, default);
         if (sites.Any(site => site.Plan is not null) ||
-            !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(new[] { "ORMPC004", "ORMPC008", "ORMPC004" }))
+            !sites.Select(site => site.Diagnostic?.Code).SequenceEqual(new[] { "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004" }))
             throw new Exception("Naming callback misses and invalid duplicate privilege lists must retain their own diagnostics.");
     }
 }

@@ -304,6 +304,27 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     row["ReceiverRole"] != "DdlBuilder" or any((op, op) not in cells for cells in profile_cells.values() for op in model_ops)):
                 raise ValueError(f"ORMPC026 incorrect DDL model receiver table {row['DocumentationId']}")
             continue
+        if (row["DeclaringType"] == "Korda.Orm.DdlModel" and row["MethodName"] in {"GetOn", "GetTable", "GetUnique", "GetWhere"}
+                and row["ParameterTypes"] == ["Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"]):
+            name = row["MethodName"]
+            metadata = "metadata.index." + ("getfields" if name == "GetOn" else name.lower())
+            routes = [("ddl", "model.d04.createindex." + name), ("metadata", metadata)]
+            if name == "GetTable":
+                routes.append(("model", "metadata.index.model-table"))
+            arms = [{"ReceiverKind": use, "OperationId": op, "AvailabilityId": op} for use, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ResultRuleId"] != "ddl.index-inspection" or {op for _, op in routes} != operations.get(key) or
+                    any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError("ORMPC026 invalid create-index inspection routes " + row["DocumentationId"])
+            continue
+        if row["DocumentationId"] == "M:Korda.Orm.SqlDomain`1.WithChecks(Korda.Orm.SqlConstraint[])":
+            routes = [("ddl", "public.d03.domain.checks"), ("metadata", "metadata.domain.replace-checks")]
+            arms = [{"ReceiverKind": use, "OperationId": op, "AvailabilityId": op} for use, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["ResultRuleId"] != "domain.closed-checks" or
+                    row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    operations.get(key) != {op for _, op in routes} or any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError("ORMPC026 invalid typed domain check routes")
+            continue
         set_column = row["DocumentationId"] == set_id
         rename = row["DocumentationId"] in rename_ids
         if set_column or rename:

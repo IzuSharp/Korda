@@ -144,6 +144,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             naming.Parent is IArgumentOperation { Parameter.Ordinal: 1, Parent: IInvocationOperation view } &&
             matcher.Match(view.TargetMethod).Binding is { ResultRuleId: "ddl.mapped-view" })
             return ReadProjectionName(naming);
+        if (TryReadDomainChecks(input, out var domainValue)) return domainValue;
         if (TryReadDdlDeclaration(input, out var declarationValue)) return declarationValue;
         if (TryInspect(input, out var inspected)) return inspected;
         if (input is IInvocationOperation operationCall && TryReadRelational(operationCall, out var relational))
@@ -172,6 +173,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                     ImmutableArray<SqlJsonEntry> entries => Array.AsReadOnly(entries.ToArray()),
                     ImmutableArray<NamedWindow> windows => Array.AsReadOnly(windows.ToArray()),
                     ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
+                    ImmutableArray<SqlConstraint> constraints => Array.AsReadOnly(constraints.ToArray()),
+                    ImmutableArray<SqlIndexKey> keys => Array.AsReadOnly(keys.ToArray()),
                     ImmutableArray<SqlPrivilege> privileges => Array.AsReadOnly(privileges.ToArray()),
                     ImmutableArray<SqlViewField> fields => Array.AsReadOnly(fields.ToArray()),
                     ImmutableArray<SqlKeyColumn> columns => Array.AsReadOnly(columns.ToArray()),

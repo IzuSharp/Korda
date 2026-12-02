@@ -55,6 +55,8 @@ internal sealed class MethodBindingCatalog
                 bool declaredValue = PostgresValueBinding.IsValue(signature);
                 bool ddl = DdlReceiverBinding.NeedsReceivers(signature.DocumentationId);
                 bool ddlModel = DdlModelBinding.Requires(signature.DocumentationId);
+                bool indexInspection = IndexInspectionBinding.Requires(signature);
+                bool domainChecks = DomainChecksBinding.Requires(signature);
                 bool control = ControlNameBinding.NeedsReceivers(signature.DocumentationId);
                 bool jsonAccess = JsonAccessBinding.NeedsReceivers(signature);
                 bool wrapper = JsonWrapperBinding.NeedsReceivers(signature);
@@ -65,10 +67,10 @@ internal sealed class MethodBindingCatalog
                 bool sequenceOptions = SequenceOptionsBinding.Requires(signature);
                 bool compositeQualifier = CompositeQualifierBinding.Requires(signature);
                 bool xmlModel = XmlDocumentBinding.NeedsReceivers(signature);
-                if (!contextual && (documentTable || sequenceOptions || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || ddlModel || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningBinding.IsFixed(signature)))
+                if (!contextual && (documentTable || sequenceOptions || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || ddlModel || indexInspection || domainChecks || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningBinding.IsFixed(signature)))
                     throw CatalogValidator.Invalid("The operation requires its receiver table.");
                 var receivers = !contextual ? [] : declaredValue ? PostgresValueBinding.Read(row, signature) :
-                    ddl ? DdlReceiverBinding.Read(row, signature) : ddlModel ? DdlModelBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) :
+                    ddl ? DdlReceiverBinding.Read(row, signature) : ddlModel ? DdlModelBinding.Read(row, signature) : indexInspection ? IndexInspectionBinding.Read(row, signature) : domainChecks ? DomainChecksBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) :
                     documentTable ? DocumentTableBinding.Read(row, signature) : wrapper ? JsonWrapperBinding.Read(row, signature) : sequenceOptions ? SequenceOptionsBinding.Read(row, signature) : compositeQualifier ? CompositeQualifierBinding.Read(row, signature) : sharedData ? SharedDataBinding.Read(row, signature) : xmlModel ? XmlDocumentBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) :
                     jsonOutcome ? JsonOutcomeBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
                 entries.Add((new(contextual ? null : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,

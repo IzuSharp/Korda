@@ -9,6 +9,7 @@ internal sealed partial class StructuralSqlOperand
     private bool TryInspect(IOperation input, out object? result)
     {
         if (TryReadJsonQuery(input, out result)) return true;
+        if (TryReadIndexInspection(input, out result)) return true;
         if (input is IPropertyReferenceOperation { Property.Name: nameof(SqlTypeId.Value), Instance: IPropertyReferenceOperation
               { Property.Name: nameof(SqlTypeDescriptor.Id), Instance: { } typeSource } id } descriptorValue &&
             descriptorValue.Property.ContainingType.ToDisplayString() == typeof(SqlTypeId).FullName &&
