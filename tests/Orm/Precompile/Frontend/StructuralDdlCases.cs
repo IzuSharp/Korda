@@ -246,7 +246,7 @@ internal static partial class StructuralDdlCases
         ];
         VerifySequenceAllocations(basis, profiles);
         VerifyFixtures(basis, profiles, fixtures.Concat(OperandFixtures()).Concat(ViewAndTypeFixtures()).Concat(InspectionFixtures())
-            .Concat(ReplacementFixtures()).Concat(ModelFixtures()).Concat(DeclarationFixtures()).Concat(TypedColumnFixtures()).Concat(ProjectionNameFixtures()).Concat(SequenceParameterFixtures()));
+            .Concat(ReplacementFixtures()).Concat(ModelFixtures()).Concat(DeclarationFixtures()).Concat(TypedColumnFixtures()).Concat(ProjectionNameFixtures()).Concat(SequenceParameterFixtures()).Concat(IndexInspectionFixtures()));
     }
 
     internal static void VerifyDeclarations(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
@@ -254,7 +254,7 @@ internal static partial class StructuralDdlCases
         VerifyUnprovedDeclarations(basis, profiles);
         VerifyOpaqueProjectionNames(basis, profiles);
         VerifySequenceAllocations(basis, profiles);
-        VerifyFixtures(basis, profiles, DeclarationFixtures().Concat(TypedColumnFixtures()).Concat(ProjectionNameFixtures()).Concat(SequenceParameterFixtures()));
+        VerifyFixtures(basis, profiles, DeclarationFixtures().Concat(TypedColumnFixtures()).Concat(ProjectionNameFixtures()).Concat(SequenceParameterFixtures()).Concat(IndexInspectionFixtures()));
     }
 
     private static void VerifyFixtures(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, IEnumerable<Fixture> fixtures)

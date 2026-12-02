@@ -534674,6 +534674,221 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.BinaryListAggDistinct",
       "AvailabilityId": "aggregate.binaryListAggDistinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetOn(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetOn",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlIndexKey>",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetOn",
+      "ResultRuleId": "ddl.index-inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetOn",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "ddl",
+          "OperationId": "model.d04.createindex.GetOn",
+          "AvailabilityId": "model.d04.createindex.GetOn"
+        },
+        {
+          "ReceiverKind": "metadata",
+          "OperationId": "metadata.index.getfields",
+          "AvailabilityId": "metadata.index.getfields"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetTable(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetTable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Table",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetTable",
+      "ResultRuleId": "ddl.index-inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetTable",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "ddl",
+          "OperationId": "model.d04.createindex.GetTable",
+          "AvailabilityId": "model.d04.createindex.GetTable"
+        },
+        {
+          "ReceiverKind": "metadata",
+          "OperationId": "metadata.index.gettable",
+          "AvailabilityId": "metadata.index.gettable"
+        },
+        {
+          "ReceiverKind": "model",
+          "OperationId": "metadata.index.model-table",
+          "AvailabilityId": "metadata.index.model-table"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetUnique(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetUnique",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Boolean",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetUnique",
+      "ResultRuleId": "ddl.index-inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetUnique",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "ddl",
+          "OperationId": "model.d04.createindex.GetUnique",
+          "AvailabilityId": "model.d04.createindex.GetUnique"
+        },
+        {
+          "ReceiverKind": "metadata",
+          "OperationId": "metadata.index.getunique",
+          "AvailabilityId": "metadata.index.getunique"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DdlModel.GetWhere(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index})",
+      "DeclaringType": "Korda.Orm.DdlModel",
+      "MethodName": "GetWhere",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": null,
+      "ReceiverRole": "DdlBuilder",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DdlModel.GetWhere",
+      "ResultRuleId": "ddl.index-inspection",
+      "EvaluationRecipeId": "structural.ddl-arguments",
+      "ReplayRecipeId": "Korda.Orm.DdlModel.GetWhere",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "ddl",
+          "OperationId": "model.d04.createindex.GetWhere",
+          "AvailabilityId": "model.d04.createindex.GetWhere"
+        },
+        {
+          "ReceiverKind": "metadata",
+          "OperationId": "metadata.index.getwhere",
+          "AvailabilityId": "metadata.index.getwhere"
+        }
+      ]
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlDomain`1.WithChecks(Korda.Orm.SqlConstraint[])",
+      "DeclaringType": "Korda.Orm.SqlDomain`1",
+      "MethodName": "WithChecks",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlConstraint[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlDomain`1<!0>",
+      "OperationId": null,
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlDomain`1.WithChecks",
+      "ResultRuleId": "domain.closed-checks",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlDomain`1.WithChecks",
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "ddl",
+          "OperationId": "public.d03.domain.checks",
+          "AvailabilityId": "public.d03.domain.checks"
+        },
+        {
+          "ReceiverKind": "metadata",
+          "OperationId": "metadata.domain.replace-checks",
+          "AvailabilityId": "metadata.domain.replace-checks"
+        }
+      ]
     }
   ]
 }
