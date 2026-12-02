@@ -29,7 +29,8 @@ internal sealed class QualifiedJoinConsumer(DbConnection connection, OrmSession 
     internal void Check(string source, string kind, string threshold,
         Func<OrmSession, int, List<int>> compiled, Func<OrmSession, int, List<int>> ordinary)
     {
-        string? unsupported = !exactProfile && threshold != "None" ? "Sql.Fragment" : kind switch
+        bool opaqueLateral = kind is "CrossApply" or "OuterApply" && threshold != "None" && family is DatabaseFamily.MariaDb or DatabaseFamily.Sqlite;
+        string? unsupported = opaqueLateral ? "join.lateral-derived" : !exactProfile && threshold != "None" ? "Sql.Fragment" : kind switch
         {
             "Full" or "NaturalFull" when family is DatabaseFamily.MySql or DatabaseFamily.MariaDb => "join.full",
             "Straight" when family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite => "join.straight",
@@ -49,13 +50,67 @@ internal sealed class QualifiedJoinConsumer(DbConnection connection, OrmSession 
             bool natural = kind.StartsWith("Natural", StringComparison.Ordinal);
             bool Matches(int a, int b) => !natural || a == b;
             int expected = left.Sum(a => filtered.Count(b => Matches(a, b)));
-            if (kind is "Left" or "Full" or "NaturalLeft" or "NaturalFull")
+            if (kind is "Semi" or "Anti") expected = (filtered.Length != 0) == (kind == "Semi") ? left.Length : 0;
+            if (kind is "Left" or "Full" or "NaturalLeft" or "NaturalFull" or "OuterApply")
                 expected += left.Count(a => !filtered.Any(b => Matches(a, b)));
             if (kind is "Right" or "Full" or "NaturalRight" or "NaturalFull")
                 expected += filtered.Count(b => !left.Any(a => Matches(a, b)));
             var actual = run(session, gate);
             if (actual.Count != expected || actual.Any(value => value != 1))
                 throw new InvalidDataException($"{source} on {family} expected {expected} rows, read {actual.Count}, gate {gate}.");
+        }
+    }
+
+    private bool hasWitness;
+
+    internal void SetWitness(bool present)
+    {
+        Execute("DROP TABLE IF EXISTS join_witness");
+        Execute("CREATE TABLE join_witness (id INTEGER NOT NULL)");
+        if (present) Execute("INSERT INTO join_witness VALUES (9)");
+        hasWitness = present;
+    }
+
+    internal void CheckPredicate(string source, string rule, string combine, bool raw,
+        Func<OrmSession, int, List<int>> compiled, Func<OrmSession, int, List<int>> ordinary)
+    {
+        if (combine is "CrossApply" or "OuterApply" or "Semi" or "Anti")
+        {
+            Check(source, combine, rule, compiled, ordinary);
+            return;
+        }
+        foreach (var execute in new[] { ordinary, compiled })
+        foreach (int gate in new[] { 0, 3 })
+        {
+            if (raw && !exactProfile)
+            {
+                try { execute(session, gate); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "Sql.Fragment") { continue; }
+                throw new InvalidDataException($"{source} accepted a fragment from another profile.");
+            }
+            int expected = 0;
+            foreach (int l in left)
+            foreach (int r in right)
+            {
+                bool? predicate = rule switch
+                {
+                    "Equal" => l == r, "Two" => r == 2, "False" => false, "Null" => null,
+                    "Gate" => r > gate, "OverTwo" => r > 2, "OverOne" => r > 1, "Exists" => hasWitness,
+                    _ => throw new InvalidDataException(rule)
+                };
+                if (combine.Contains("Not", StringComparison.Ordinal)) predicate = !predicate;
+                bool? accepted = combine switch
+                {
+                    "On" => predicate,
+                    "And" or "AndNot" or "AndExists" or "AndNotExists" => (l == r) & predicate,
+                    "Or" or "OrNot" or "OrExists" or "OrNotExists" => (l == r) | predicate,
+                    _ => throw new InvalidDataException(combine)
+                };
+                if (accepted == true) expected++;
+            }
+            var rows = execute(session, gate);
+            if (rows.Count != expected || rows.Any(x => x != 1))
+                throw new InvalidDataException($"{source} on {family} with witness {hasWitness} and gate {gate} expected {expected}, received {rows.Count}.");
         }
     }
 

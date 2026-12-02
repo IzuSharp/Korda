@@ -53,6 +53,11 @@ foreach (bool right in new[] { false, true })
 {
     joins.Populate(left, right);
     QualifiedJoinInnerControls.Run(joins.Check);
+    foreach (bool witness in new[] { false, true })
+    {
+        joins.SetWitness(witness);
+        PredicateExtendPredicateControls.Run(joins.CheckPredicate);
+    }
 }
 JoinCaptureOrder.Verify(session);
 ''')

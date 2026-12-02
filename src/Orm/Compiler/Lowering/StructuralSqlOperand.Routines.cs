@@ -10,7 +10,7 @@ internal sealed partial class StructuralSqlOperand
     private Dictionary<TextSpan, (IInvocationOperation Call, IField Field)>? routineValues;
     private HashSet<TextSpan>? readRoutineValues;
     internal RelationId.AllocationScope? RoutineRelationScope { get; init; }
-    internal bool AllocatedBeforeRoutineValue { get; private set; }
+    internal int RelationsBeforeRoutineValue { get; private set; }
     internal void AddRoutineValue(IInvocationOperation value, IField field) => (routineValues ??= []).Add(value.Syntax.Span, (value, field));
     internal bool ReadAllRoutineValues => readRoutineValues?.Count == routineValues?.Count;
 
