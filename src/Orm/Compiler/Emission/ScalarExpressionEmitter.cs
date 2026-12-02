@@ -707,7 +707,9 @@ internal sealed partial class ScalarExpressionEmitter
         else if ((node.Declaration ?? node.RangePredicate) is { } closed && !node.ConstantBindings.IsEmpty)
         {
             var supplied = node.Declaration is null ? call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value : call.Instance;
-            var matcher = new KnownMethodMatcher(node.ConstantBindings.Distinct(), MethodBindingCatalog.Core.Matches);
+            var declarations = node.ConstantBindings.Select(proof => proof.ReceiverOperations.IsEmpty ? proof :
+                proof with { OperationId = null, AvailabilityId = null }).Distinct();
+            var matcher = new KnownMethodMatcher(declarations, MethodBindingCatalog.Core.Matches);
             if (call.SemanticModel is not { } model ||
                 PostgresDeclarationFactory.Resolve(supplied, matcher, model.Compilation, out var proof) != closed ||
                 !proof.SequenceEqual(node.ConstantBindings)) throw RewriteVerifier.Invalid("The PostgreSQL declaration factory changed.");
@@ -717,7 +719,9 @@ internal sealed partial class ScalarExpressionEmitter
         {
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
             // Repeated calls share one declaration while every occurrence remains in the replay proof below.
-            var matcher = new KnownMethodMatcher(node.ConstantBindings.Distinct(), MethodBindingCatalog.Core.Matches);
+            var declarations = node.ConstantBindings.Select(proof => proof.ReceiverOperations.IsEmpty ? proof :
+                proof with { OperationId = null, AvailabilityId = null }).Distinct();
+            var matcher = new KnownMethodMatcher(declarations, MethodBindingCatalog.Core.Matches);
             var metadata = StructuralMetadataLiteral.Read(argument.Value, matcher, out _);
             if (metadata is null || !metadata.Bindings.SequenceEqual(node.ConstantBindings) || !Equals(metadata.Value, node.ConstantValue) ||
                 recipe != "Korda.Orm.Sql.Literal")
