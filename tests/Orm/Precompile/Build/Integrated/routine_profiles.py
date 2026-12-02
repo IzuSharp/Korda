@@ -34,6 +34,11 @@ def write_sources(app):
     suite = Path(__file__).parent
     shutil.copyfile(suite / "RoutineConsumer.cs.txt", app / "RoutineConsumer.cs")
     shutil.copyfile(suite / "RoutineDispatchCases.cs.txt", app / "RoutineDispatchCases.cs")
+    shutil.copyfile(suite / "RawComparisonChecks.cs.txt", app / "RawComparisonChecks.cs")
+    comparisons = (suite / "RawComparisonQueries.cs.txt").read_text()
+    (app / "CompiledRawComparisonQueries.cs").write_text(comparisons)
+    (app / "OriginalRawComparisonQueries.cs").write_text(comparisons.replace("internal static class CompiledRawComparisonQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare raw operand evaluation and original SQL rows.")]\ninternal static class OriginalRawComparisonQueries'))
     queries = (suite / "RoutineQueries.cs.txt").read_text()
     (app / "CompiledRoutineQueries.cs").write_text(queries)
     (app / "OrdinaryRoutineQueries.cs").write_text(queries.replace("internal static class CompiledRoutineQueries",
@@ -50,6 +55,11 @@ def inspect_manifest(app, profile_count):
     assert sum("function.scalar.read-arguments" in s["bindingIds"] for s in routes) == 1
     assert sum("function.aggregate" in s["bindingIds"] for s in routes) == 1
     assert sum("function.aggregate-distinct" in s["bindingIds"] for s in routes) == 1
+    predicates = [site for site in sites if site["source"]["logicalPath"] == "CompiledRawComparisonQueries.cs"]
+    controls = [site for site in sites if site["source"]["logicalPath"] == "OriginalRawComparisonQueries.cs"]
+    assert len(predicates) == len(controls) == 2 and all(site["classification"] == "RuntimeExplicit" for site in controls)
+    assert all(site["classification"] == "Compiled" and len(site["templates"]) == profile_count for site in predicates)
+    assert {operation for site in predicates for operation in site["bindingIds"] if operation in ("atom.a05.ne", "atom.a05.eq")} == {"atom.a05.eq", "atom.a05.ne"}
     return routes
 
 
@@ -90,6 +100,7 @@ foreach (var profile in new[] { RoutineConsumer.Register(standard), RoutineConsu
 {
     var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     RoutineConsumer.Verify(session, profile != standard, profile == RoutineConsumer.Register(standard));
+    RawComparisonChecks.Run(session);
     RoutineDispatchCases.Verify(session, profile != standard, profile == RoutineConsumer.Register(standard), physicalCalls);
     RegisteredValueChecks.Run(db, session, profile.Family, profile != standard);
     session.DisposeAsync().GetAwaiter().GetResult();
