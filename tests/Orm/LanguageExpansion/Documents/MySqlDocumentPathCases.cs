@@ -132,6 +132,33 @@ internal static class MySqlDocumentPathCases
                 Emit("member-json-value-error-" + label, jsonValue.ErrorOnEmpty().ErrorOnError());
                 Emit("member-json-query-error-" + label, jsonQuery.WithoutWrapper().ErrorOnEmpty().ErrorOnError());
             }
+            foreach (string shape in new[] { "root-quoted-member", "strict-root-quoted-member" })
+                foreach (string operation in new[] { "json-query", "json-value" })
+                    foreach (string role in new[] { operation, "returning", "default-on-empty", "default-on-error" })
+                        if (caps.Require("document." + role, operation + "." + shape + ".bound-or-literal.nullable-text").State != SqlCapabilityState.Emulated)
+                            throw new InvalidOperationException("Missing quoted member " + operation + "/" + role);
+            foreach (var (name, token) in new[] {
+                ("empty", "\"\""),
+                ("dot", "\"a.b\""),
+                ("quote", "\"quoted\\\"name\""),
+                ("backslash", "\"reverse\\\\slash\""),
+                ("apostrophe", "\"it's\""),
+                ("accent", "\"é\""),
+                ("unicode", "\"🙂/key\""),
+                ("punct", "\"punct[0]\""),
+                ("escaped-n", "\"n\"") })
+            {
+                foreach (string mode in new[] { "lax", "strict" })
+                {
+                    var field = Sql.Literal(mode + " $." + token);
+                    var onEmpty = Sql.Literal("missing", SqlTypes.NullableText);
+                    var onError = Sql.Literal("invalid", SqlTypes.NullableText);
+                    Emit("quoted-value-" + mode + "-" + name, Sql.JsonValue(input, field).Returning(SqlTypes.NullableText)
+                        .DefaultOnEmpty(onEmpty).DefaultOnError(onError));
+                    Emit("quoted-query-" + mode + "-" + name, Sql.JsonQuery(input, field).Returning(SqlTypes.NullableText)
+                        .WithConditionalWrapper().DefaultOnEmpty(onEmpty).DefaultOnError(onError));
+                }
+            }
             Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
             Emit("nested", Sql.JsonArray(Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty())));
             var sub = Sql.Select(query.WithoutWrapper().As("payload"));

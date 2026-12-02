@@ -1,8 +1,14 @@
+using System.Text;
+using System.Text.Json;
+
 namespace Korda.Orm;
 
 internal static class MySqlJsonMemberWriter
 {
-    internal sealed record Selection(string Name, bool Strict);
+    internal sealed record Selection(string Name, string PathToken, bool Strict)
+    {
+        internal string SqlToken => PathToken.Replace("'", "''", StringComparison.Ordinal);
+    }
 
     internal static Selection? RootMember(string text)
     {
@@ -11,15 +17,31 @@ internal static class MySqlJsonMemberWriter
         bool strict = split > 0 && path[..split].Equals("strict", StringComparison.OrdinalIgnoreCase);
         if (strict || split > 0 && path[..split].Equals("lax", StringComparison.OrdinalIgnoreCase))
             path = SqlJsonSubscripts.TrimStart(path[split..]);
-        if (!path.StartsWith("$.") || path.Length < 3 || !(char.IsAsciiLetter(path[2]) || path[2] == '_')) return null;
+        if (!path.StartsWith("$.") || path.Length < 3) return null;
+        if (path[2] == '"')
+        {
+            string token = path[2..].ToString();
+            try
+            {
+                using var json = JsonDocument.Parse(token);
+                return json.RootElement.ValueKind == JsonValueKind.String
+                    ? new(json.RootElement.GetString()!, token, strict) : null;
+            }
+            catch (Exception error) when (error is JsonException or InvalidOperationException or ArgumentException)
+            {
+                return null;
+            }
+        }
+        if (!(char.IsAsciiLetter(path[2]) || path[2] == '_')) return null;
         foreach (char c in path[3..])
             if (!char.IsAsciiLetterOrDigit(c) && c != '_') return null;
-        return new(path[2..].ToString(), strict);
+        string name = path[2..].ToString();
+        return new(name, name, strict);
     }
 
     internal static void WriteMySql(SqlNode document, Selection member, ISqlWriter writer)
     {
-        string key = member.Name;
+        string key = member.SqlToken;
         writer.Write("(SELECT CASE ");
         if (member.Strict) StrictError(member, writer);
         else writer.Write("WHEN JSON_TYPE(d.v)='ARRAY' THEN COALESCE(JSON_EXTRACT(d.v,'$[*]." + key + "'),JSON_ARRAY()) ");
@@ -31,14 +53,17 @@ internal static class MySqlJsonMemberWriter
 
     private static void StrictError(Selection member, ISqlWriter writer) =>
         writer.Write("WHEN COALESCE(JSON_TYPE(d.v),'NULL')<>'OBJECT' OR COALESCE(JSON_CONTAINS_PATH(d.v,'one','$." +
-            member.Name + "'),0)=0 THEN JSON_OBJECT() ");
+            member.SqlToken + "'),0)=0 THEN JSON_OBJECT() ");
 
     internal static void WriteMariaRows(SqlNode document, Selection member, bool wrapMultiple, ISqlWriter writer)
     {
-        string key = member.Name;
+        string key = member.SqlToken;
+        string binaryName = member.Name.Length == 0 ? "''" : "0x" + Convert.ToHexString(Encoding.UTF8.GetBytes(member.Name));
         // JSON_TABLE retains the original compact value on ordinary object lookups.
         // Adding an intermediate wrapper would expand otherwise valid near-packet documents.
-        writer.Write("(WITH d AS (SELECT j.*, JSON_TYPE(j.doc)='OBJECT' AND JSON_LENGTH(j.doc)=JSON_LENGTH(JSON_KEYS(j.doc)) AS plain FROM JSON_TABLE(");
+        // JSON_KEYS can treat different escaped spellings of one key as distinct.
+        // Such documents always use the decoded names and physical ordinals below.
+        writer.Write("(WITH d AS (SELECT j.*, JSON_TYPE(j.doc)='OBJECT' AND LOCATE(CHAR(92),j.doc)=0 AND JSON_LENGTH(j.doc)=JSON_LENGTH(JSON_KEYS(j.doc)) AS plain FROM JSON_TABLE(");
         writer.Visit(document, 0);
         writer.Write(", '$' COLUMNS(doc JSON PATH '$', found INT EXISTS PATH '$." + key + "', item JSON PATH '$." + key + "')) AS j), " +
             "elements AS (SELECT 1 AS i, doc AS item FROM d WHERE NOT plain AND JSON_TYPE(doc)='OBJECT' UNION ALL " +
@@ -48,14 +73,14 @@ internal static class MySqlJsonMemberWriter
             "ROW_NUMBER() OVER (PARTITION BY e.i ORDER BY k.j DESC) AS r FROM elements e " +
             "JOIN JSON_TABLE(CASE WHEN JSON_TYPE(e.item)='OBJECT' THEN JSON_OBJECT_TO_ARRAY(e.item) ELSE JSON_ARRAY() END," +
             " '$[*]' COLUMNS(j FOR ORDINALITY, name LONGTEXT PATH '$[0]',v JSON PATH '$[1]')) AS k " +
-            "ON BINARY k.name=BINARY '" + key + "'), hits AS (SELECT COUNT(*) AS n, MAX(v) AS one_v, MAX(copies) AS copies FROM m WHERE r=1)");
+            "ON BINARY k.name=" + binaryName + "), hits AS (SELECT COUNT(*) AS n, MAX(v) AS one_v, MAX(copies) AS copies FROM m WHERE r=1)");
         if (wrapMultiple)
             writer.Write(", packed AS (SELECT SUM(OCTET_LENGTH(JSON_COMPACT(COALESCE(v,'null'))))+COUNT(*)+1 AS needed, " +
                 "JSON_ARRAYAGG(JSON_EXTRACT(COALESCE(v,'null'),'$') ORDER BY i) AS all_v " +
                 "FROM m CROSS JOIN hits WHERE r=1 AND hits.n>1 AND hits.copies>1)");
         writer.Write(" SELECT CASE ");
         if (member.Strict)
-            writer.Write("WHEN COALESCE(JSON_TYPE(d.doc),'NULL')<>'OBJECT' OR d.found=0 THEN -1 ");
+            writer.Write("WHEN COALESCE(JSON_TYPE(d.doc),'NULL')<>'OBJECT' OR (CASE WHEN d.plain THEN d.found ELSE hits.n END)=0 THEN -1 ");
         writer.Write("WHEN d.plain THEN d.found ELSE hits.n END AS present, CASE WHEN d.plain THEN d.item WHEN hits.n=1 THEN hits.one_v ");
         if (wrapMultiple)
             writer.Write("WHEN hits.n>1 AND hits.copies=1 THEN JSON_EXTRACT(d.doc,'$[*]." + key + "') " +
