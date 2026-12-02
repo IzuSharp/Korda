@@ -561326,6 +561326,588 @@
       "EvaluationRecipeId": "structural.declared-fragment",
       "ReplayRecipeId": "Korda.Orm.SqlTemplatePart.List",
       "AvailabilityId": "declared.list"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Set(Korda.Orm.InsertBuilder,System.Collections.Generic.IReadOnlyDictionary{Korda.Orm.IField,System.Object})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Set",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.InsertBuilder",
+        "System.Collections.Generic.IReadOnlyDictionary`2<Korda.Orm.IField,System.Object>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertSetRows",
+      "OperationId": "insert.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
+      "AvailabilityId": "insert.set"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Set(Korda.Orm.InsertConflictUpdate,System.Collections.Generic.IReadOnlyDictionary{Korda.Orm.IField,System.Object})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Set",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.InsertConflictUpdate",
+        "System.Collections.Generic.IReadOnlyDictionary`2<Korda.Orm.IField,System.Object>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertConflictUpdate",
+      "OperationId": "insert.update-set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
+      "AvailabilityId": "insert.update-set"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Set(Korda.Orm.InsertSetRows,System.Collections.Generic.IReadOnlyDictionary{Korda.Orm.IField,System.Object})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Set",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.InsertSetRows",
+        "System.Collections.Generic.IReadOnlyDictionary`2<Korda.Orm.IField,System.Object>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertSetRows",
+      "OperationId": "insert.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
+      "AvailabilityId": "insert.set"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Set(Korda.Orm.UpdateBuilder,System.Collections.Generic.IReadOnlyDictionary{Korda.Orm.IField,System.Object})",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Set",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.UpdateBuilder",
+        "System.Collections.Generic.IReadOnlyDictionary`2<Korda.Orm.IField,System.Object>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.UpdateBuilder",
+      "OperationId": "update.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
+      "AvailabilityId": "update.structure"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Set``1(Korda.Orm.InsertBuilder,Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Set",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.InsertBuilder",
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertSetRows",
+      "OperationId": "insert.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
+      "AvailabilityId": "insert.set"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Set``1(Korda.Orm.InsertConflictUpdate,Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Set",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.InsertConflictUpdate",
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertConflictUpdate",
+      "OperationId": "insert.update-set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
+      "AvailabilityId": "insert.update-set"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DmlOperations.Set``1(Korda.Orm.InsertSetRows,Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.DmlOperations",
+      "MethodName": "Set",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.InsertSetRows",
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertSetRows",
+      "OperationId": "insert.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DmlOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.DmlOperations.Set",
+      "AvailabilityId": "insert.set"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.InsertConflictOptions.AddValueForUpdate``1(Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.InsertConflictOptions",
+      "MethodName": "AddValueForUpdate",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertConflictOptions",
+      "OperationId": "insert.update-set",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.InsertConflictOptions.AddValueForUpdate",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.InsertConflictOptions.AddValueForUpdate",
+      "AvailabilityId": "insert.update-set"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.InsertConflictOptions.AddValuesForUpdate(System.Collections.Generic.IReadOnlyDictionary{Korda.Orm.IField,System.Object})",
+      "DeclaringType": "Korda.Orm.InsertConflictOptions",
+      "MethodName": "AddValuesForUpdate",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IReadOnlyDictionary`2<Korda.Orm.IField,System.Object>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.InsertConflictOptions",
+      "OperationId": "insert.update-set",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.InsertConflictOptions.AddValuesForUpdate",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.InsertConflictOptions.AddValuesForUpdate",
+      "AvailabilityId": "insert.update-set"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.Set(Korda.Orm.MergeAssigned,System.Collections.Generic.IReadOnlyDictionary{Korda.Orm.IField,System.Object})",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "Set",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.MergeAssigned",
+        "System.Collections.Generic.IReadOnlyDictionary`2<Korda.Orm.IField,System.Object>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeAssigned",
+      "OperationId": "merge.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.Set",
+      "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.Set(Korda.Orm.MergeAssignmentStep,System.Collections.Generic.IReadOnlyDictionary{Korda.Orm.IField,System.Object})",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "Set",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.MergeAssignmentStep",
+        "System.Collections.Generic.IReadOnlyDictionary`2<Korda.Orm.IField,System.Object>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeAssigned",
+      "OperationId": "merge.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.Set",
+      "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.Set``1(Korda.Orm.MergeAssigned,Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "Set",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.MergeAssigned",
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeAssigned",
+      "OperationId": "merge.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.Set",
+      "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.MergeOperations.Set``1(Korda.Orm.MergeAssignmentStep,Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.MergeOperations",
+      "MethodName": "Set",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.MergeAssignmentStep",
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.MergeAssigned",
+      "OperationId": "merge.set",
+      "ReceiverRole": "Mutation",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.MergeOperations.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.MergeOperations.Set",
+      "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Set``1(Korda.Orm.Field{``0},``0)",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Set",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "!!0"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Assignment",
+      "OperationId": "mutation.scalar-assignment",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Set",
+      "ResultRuleId": "mutation.captured-set",
+      "EvaluationRecipeId": "capture.after-inputs",
+      "ReplayRecipeId": "Korda.Orm.Sql.Set",
+      "AvailabilityId": "mutation.scalar-assignment"
     }
   ]
 }

@@ -121,7 +121,7 @@ internal static class FluentFrontend
             var mutation = terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
             if (mutation is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) mutation = upcast.Operand;
             if (mutation is IInvocationOperation builder && matcher.Match(builder.TargetMethod).Binding is { } recipe &&
-                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "mutation.returning-model" or "mutation.closed-source" or "cte.mutation-body" or "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.captured-limit" or "mutation.typed-values" or "insert.closed-model" or "mutation.assignment-stage" or "mutation.condition" or "mutation.guarded-write" or "mutation.write-model" ||
+                (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "mutation.returning-model" or "mutation.closed-source" or "cte.mutation-body" or "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.captured-limit" or "mutation.captured-set" or "mutation.typed-values" or "insert.closed-model" or "mutation.assignment-stage" or "mutation.condition" or "mutation.guarded-write" or "mutation.write-model" ||
                     recipe.OperationId is "delete.where" or "update.confirm-all-rows" ||
                     recipe is { ResultRuleId: "metadata.cte-mutation", OperationId: "keyed-merge.values" or "keyed-merge.select" }))
             {
@@ -136,7 +136,11 @@ internal static class FluentFrontend
                         foreach (var arg in terminal.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue))
                         {
                             if (arg.Parameter!.Ordinal != 0) planner.TerminalArgument(arg);
-                            else if (proof.Values is { } values) planner.FreezeWriteArguments(values.InputCall ?? builder, values);
+                            else
+                            {
+                                planner.FreezeAssignments(proof.AssignmentGroups);
+                                if (proof.Values is { } values) planner.FreezeWriteArguments(values.InputCall ?? builder, values);
+                            }
                         }
                         try
                         {
@@ -145,7 +149,9 @@ internal static class FluentFrontend
                         }
                         catch (KordaOrmException invalid) { throw new ScalarValidationException(builder, invalid); }
                     });
-                if (sourceMutation || recipe.OperationId is not ("insert.defaults" or "update.confirm-all-rows" or "delete.where") || recipe.ResultRuleId == "mutation.condition" || diagnostic == "ORMPC008")
+                bool capturedSet = builder.DescendantsAndSelf().OfType<IInvocationOperation>()
+                    .Any(part => matcher.Match(part.TargetMethod).Binding?.ResultRuleId == "mutation.captured-set");
+                if (sourceMutation || capturedSet || recipe.OperationId is not ("insert.defaults" or "update.confirm-all-rows" or "delete.where") || recipe.ResultRuleId == "mutation.condition" || diagnostic == "ORMPC008")
                     return Reject(site, builder, diagnostic, "This mutation requires retained relations and closed typed inputs.");
             }
             var command = SchemaCommandCompiler.Prove(mutation, matcher, schemas, out var reason);

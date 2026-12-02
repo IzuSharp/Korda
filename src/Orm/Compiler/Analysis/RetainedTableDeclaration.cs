@@ -106,7 +106,8 @@ internal static partial class NameInspectionLiteral
             descriptor.ClrType == typeof(int?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableInt32), conversion) :
             descriptor.ClrType == typeof(long) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int64), conversion) :
             descriptor.ClrType == typeof(bool) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Boolean), conversion) :
-            descriptor.ClrType == typeof(string) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Text), conversion) : throw new UnprovenOperand();
+            descriptor.ClrType == typeof(string) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Text), conversion) :
+            descriptor.ClrType == typeof(byte[]) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Binary), conversion) : throw new UnprovenOperand();
     }
 
     private static object TableMetadata(IOperation operand, MethodBinding binding, KnownMethodMatcher matcher,
