@@ -118,7 +118,11 @@ internal static class CompilerHost
                             IConversionOperation { OperatorMethod: { } conversion } => matcher.Match(conversion).Binding?.OperationId,
                             _ => null
                         })
-                        .OfType<string>().Distinct(StringComparer.Ordinal)], [.. profileEvidence], [.. templateEvidence ?? []],
+                        .OfType<string>()
+                        .Concat(sourceOperations.OfType<IPropertyReferenceOperation>()
+                            .Where(p => p.Property.GetMethod?.ContainingType.Name is nameof(SqlTableRecord<int>) or nameof(SqlCompositeConstructor<int>))
+                            .SelectMany(p => matcher.Match(p.Property.GetMethod!).Binding?.SourceAliases ?? []))
+                        .Distinct(StringComparer.Ordinal)], [.. profileEvidence], [.. templateEvidence ?? []],
                     replay is null ? null : new(replay.MethodIdentity, replay.ReplayRecipeIds,
                         JsonSerializer.Serialize(replay.RetainedEvaluationSteps), replay.ResultMappingId),
                     diagnostic is null ? [] : [diagnostic.Code], diagnostic is null ? [] : [diagnostic]));

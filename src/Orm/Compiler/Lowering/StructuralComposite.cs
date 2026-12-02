@@ -13,7 +13,7 @@ internal abstract partial class StructuralComposite
     internal abstract Constructor Inspect(IField[] fields);
     internal abstract IField Member(object? source, SqlCompositeAttribute attribute, IOperation at);
 
-    internal sealed record Constructor(SqlCompositeDeclaration Declaration, ImmutableArray<IField> Arguments, IField Field);
+    internal sealed record Constructor(StructuralComposite Declaration, ImmutableArray<IField> Arguments, IField Field);
 
     internal static StructuralComposite Create(ITypeSymbol carrier, SqlName name, bool synthetic,
         SqlCompositeAttribute[] attributes, IOperation at) => carrier.SpecialType switch
@@ -62,7 +62,7 @@ internal abstract partial class StructuralComposite
         internal override Constructor Inspect(IField[] fields)
         {
             var constructor = type.Constructor(fields);
-            return new(constructor.Declaration, constructor.Arguments, constructor.Field);
+            return new(this, constructor.Arguments, constructor.Field);
         }
         internal override IField Member(object? source, SqlCompositeAttribute attribute, IOperation at)
         {

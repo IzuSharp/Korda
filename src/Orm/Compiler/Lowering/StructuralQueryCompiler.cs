@@ -12,7 +12,7 @@ internal static class StructuralQueryCompiler
         out ImmutableArray<IInvocationOperation> capturedCalls)
     {
         bool structuralField = source.Descendants().OfType<IPropertyReferenceOperation>().Any(p =>
-            p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId == "model.collection");
+            p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId is "model.collection" or "composite.record-origin");
         bool capturedWindow = false, routine = false, operatorModel = false;
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
