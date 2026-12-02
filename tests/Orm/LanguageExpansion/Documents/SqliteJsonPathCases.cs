@@ -161,7 +161,10 @@ internal static class SqliteJsonPathCases
             ("object-members", "$.*"), ("strict-object-members", "strict $.*"),
             ("names-in-arrays", "$.n[*].*"), ("strict-names-in-arrays", "strict $.n[*].*"),
             ("absolute", "$.AbS()"), ("floor", "$.floor()"), ("ceiling", "strict $.ceiling()"),
-            ("numeric-members", "$.n.*.floor()"), ("numeric-failure", "$[*].ceiling().type()") })
+            ("numeric-members", "$.n.*.floor()"), ("numeric-failure", "$[*].ceiling().type()"),
+            ("to-string", "strict $.string()"), ("to-boolean", "strict $.boolean()"),
+            ("to-int", "strict $.integer()"), ("to-bigint", "strict $.bigint()"),
+            ("array-int", "$.integer()"), ("mixed-methods", "$[*].floor().string()") })
         {
             var source = Sql.Literal(expression, SqlTypes.Text);
             Emit("strict-" + label, Sql.JsonQuery(input, source).WithUnconditionalWrapper().Returning(type)
@@ -172,7 +175,7 @@ internal static class SqliteJsonPathCases
         }
         Emit("absolute-number-spelling", Sql.JsonValue(input, Sql.Literal("$.abs()", SqlTypes.Text))
             .Returning(SqlTypes.NullableText), doc);
-        foreach (var invalid in new[] { "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
+        foreach (var invalid in new[] { "$.integer(3)", "$.boolean(1)", "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
         Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");

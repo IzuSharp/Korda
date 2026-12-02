@@ -2,9 +2,6 @@ namespace Korda.Orm;
 
 internal static class SqliteJsonNumericStep
 {
-    internal static bool Includes(IReadOnlyList<SqliteJsonSequenceWriter.Step> steps) =>
-        steps.Any(step => step.Kind is 'a' or 'f' or 'c');
-
     // Use the JSON number's decimal spelling. SQLite REAL can round a fractional
     // input across an integer boundary or discard low digits in a large magnitude.
     // The reference numeric domain has up to 131072 integer and 16383 fractional
@@ -24,9 +21,10 @@ internal static class SqliteJsonNumericStep
                   WHEN point<0 THEN replace(hex(zeroblob(-point)),'00','0')||digits ELSE substr(digits,point+1) END
            FROM magnitude
          ), rounding(negative,whole,tail,prefix,increment) AS (
-           SELECT negative,whole,tail,rtrim(whole,'9'),rtrim(tail,'0')<>'' AND ((s.op='f')=negative) FROM split
+           SELECT negative,whole,tail,rtrim(whole,'9'),CASE WHEN s.op IN ('i','l') THEN substr(tail,1,1)>='5' ELSE rtrim(tail,'0')<>'' AND ((s.op='f')=negative) END FROM split
          )
-         SELECT CASE WHEN s.op='a' THEN whole||CASE WHEN tail='' THEN '' ELSE '.'||tail END
+         SELECT CASE WHEN s.op='b' AND tail<>'' THEN NULL
+          WHEN s.op IN ('a','q') THEN CASE WHEN s.op='q' AND negative AND (whole<>'0' OR rtrim(tail,'0')<>'') THEN '-' ELSE '' END||whole||CASE WHEN tail='' THEN '' ELSE '.'||tail END
            ELSE CASE WHEN negative AND (whole<>'0' OR increment) THEN '-' ELSE '' END ||
            CASE WHEN NOT increment THEN whole ELSE
              (CASE WHEN prefix='' THEN '1' ELSE substr(prefix,1,length(prefix)-1)||(CAST(substr(prefix,-1) AS INTEGER)+1) END)

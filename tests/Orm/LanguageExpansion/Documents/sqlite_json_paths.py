@@ -240,6 +240,21 @@ def verify(db, directory):
         ("floor", "1e131072", "{}", -17),
         ("floor", "-0e1073741823", "[0]", 0),
         ("floor", "0e1073741824", "{}", -17),
+        ("to-string", "-4.50", '["-4.50"]', -17),
+        ("to-string", "true", '["true"]', -17),
+        ("to-boolean", "81", "[true]", -17),
+        ("to-boolean", '"off"', "[false]", -17),
+        ("to-boolean", '" of "', "{}", -17),
+        ("to-boolean", "1.0", "{}", -17),
+        ("to-boolean", "2147483648", "{}", -17),
+        ("to-int", "-4.50", "[-5]", -5),
+        ("to-int", '"0x2a"', "[42]", 42),
+        ("to-int", "2147483647.50", "{}", -17),
+        ("to-bigint", "9223372036854775807", "[9223372036854775807]", -17),
+        ("to-bigint", "-9223372036854775809", "{}", -17),
+        ("array-int", '[2.5,"0b_10"]', "[3,2]", -17),
+        ("array-int", '[2.5,"bad"]', "{}", -17),
+        ("mixed-methods", "[2.7,-3.3]", '["2","-4"]', -17),
     ):
         check("strict-" + label, (document,), wrapped)
         check("strict-scalar-" + label, (document,), value)

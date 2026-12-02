@@ -26,7 +26,9 @@ internal static class SqliteJsonIntegerWriter
     // permits signed strings, digit separators and explicit binary, octal or hex prefixes.
     // Accumulating negatively admits the signed minimum without overflowing a SQLite INTEGER.
     // The bound is tested before each step and the scan admits at most 64 significant digits.
-    internal static void Write((string Minimum, string Maximum) range, ISqlWriter writer) => writer.Write($$"""
+    internal static void Write((string Minimum, string Maximum) range, ISqlWriter writer) => writer.Write(Value(range));
+
+    internal static string Value((string Minimum, string Maximum) range) => $$"""
         CASE WHEN j IS NULL THEN NULL WHEN json_type(j) = 'null' THEN 0
         WHEN json_type(j) NOT IN ('text','integer','real') THEN 1
         ELSE (WITH RECURSIVE
@@ -62,5 +64,5 @@ internal static class SqliteJsonIntegerWriter
           )
         SELECT coalesce((SELECT CAST(CASE WHEN negative THEN value ELSE -value END AS TEXT) FROM scan WHERE step > length(digits)),1))
         END
-        """);
+        """;
 }
