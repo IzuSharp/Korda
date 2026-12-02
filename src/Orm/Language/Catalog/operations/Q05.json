@@ -2770,7 +2770,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_mutation_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_mutations.py#verify"
       ]
     },
     {
@@ -18335,7 +18338,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_mutation_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_mutations.py#verify"
       ]
     },
     {
@@ -20539,7 +20545,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_mutation_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_mutations.py#verify"
       ]
     },
     {
@@ -20589,7 +20598,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_mutation_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_mutations.py#verify"
       ]
     },
     {
@@ -25848,7 +25860,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_mutation_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_mutations.py#verify"
       ]
     }
   ],
@@ -39757,7 +39772,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335",
@@ -39790,7 +39805,7 @@
           "ReturnType": "Korda.Orm.InsertRowsN"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.insertInto.12580a7db3389de5a553a325",
@@ -39942,7 +39957,8 @@
           "ReturnType": "Korda.Orm.InsertRows`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.19fb973111dd93f265ac5e89",
@@ -40010,7 +40026,8 @@
           "ReturnType": "Korda.Orm.InsertRows`6<!!0,!!1,!!2,!!3,!!4,!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.1a28a0e87292bdddeb24f345",
@@ -40190,7 +40207,8 @@
           "ReturnType": "Korda.Orm.InsertRows`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.1b8639a898a823f665343875",
@@ -40216,7 +40234,7 @@
           "ReturnType": "Korda.Orm.InsertBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.insertInto.212d67887df30d804e684c22",
@@ -40375,7 +40393,8 @@
           "ReturnType": "Korda.Orm.InsertRows`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.28deca1fbd1afa6df24438af",
@@ -40548,7 +40567,8 @@
           "ReturnType": "Korda.Orm.InsertRows`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.2eefe78af86f39473c883cd6",
@@ -40581,7 +40601,8 @@
           "ReturnType": "Korda.Orm.InsertRows`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.3863123e74437f8f69f8b5cd",
@@ -40628,7 +40649,8 @@
           "ReturnType": "Korda.Orm.InsertRows`3<!!0,!!1,!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.625d21b15bfbd7b673b0e5df",
@@ -40724,7 +40746,8 @@
           "ReturnType": "Korda.Orm.InsertRows`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.892e299e31ddf8f5ffb55874",
@@ -40757,7 +40780,8 @@
           "ReturnType": "Korda.Orm.InsertRowsN"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.8ce9e3c3e14ca8a62dc7f1d3",
@@ -40902,7 +40926,8 @@
           "ReturnType": "Korda.Orm.InsertRows`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.900d3e7de07488a6a79b88f7",
@@ -41026,7 +41051,8 @@
           "ReturnType": "Korda.Orm.InsertRows`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.a3cef744e1b03cb3f753568f",
@@ -41157,7 +41183,8 @@
           "ReturnType": "Korda.Orm.InsertRows`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.a414660d39862ff4e21d033d",
@@ -41239,7 +41266,8 @@
           "ReturnType": "Korda.Orm.InsertRows`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.aa2b97c2ab34716d817cc30d",
@@ -41328,7 +41356,8 @@
           "ReturnType": "Korda.Orm.InsertRows`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.b5fc0ea245e96420093aa850",
@@ -41466,7 +41495,8 @@
           "ReturnType": "Korda.Orm.InsertRows`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.b695f9c059b441ce89ca5dc0",
@@ -41569,7 +41599,8 @@
           "ReturnType": "Korda.Orm.InsertRows`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.bb33e26ad18418fda2399891",
@@ -41679,7 +41710,8 @@
           "ReturnType": "Korda.Orm.InsertRows`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.c6682ca867ee9e3e4d613654",
@@ -41796,7 +41828,8 @@
           "ReturnType": "Korda.Orm.InsertRows`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.c6a8ac9b9996334a0da8195e",
@@ -41871,7 +41904,8 @@
           "ReturnType": "Korda.Orm.InsertRows`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.cd97cb2cee896c0b7eb4fc3c",
@@ -41911,7 +41945,8 @@
           "ReturnType": "Korda.Orm.InsertRows`2<!!0,!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.eda6a5b72db2e78890465905",
@@ -41965,7 +42000,8 @@
           "ReturnType": "Korda.Orm.InsertRows`4<!!0,!!1,!!2,!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.ee15357b1b6e5de6b4c715d0",
@@ -42131,7 +42167,8 @@
           "ReturnType": "Korda.Orm.InsertRows`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.insertInto.f6b62a245229a0a6620360e3",
@@ -42192,7 +42229,8 @@
           "ReturnType": "Korda.Orm.InsertRows`5<!!0,!!1,!!2,!!3,!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.insertInto.034e3a4249d87500c2b44335 using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.027a191fd535a24985b62aa7",
@@ -42225,7 +42263,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumnsN"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.0693f8e60ab321231d1126fe",
@@ -42307,7 +42346,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.15741ef66440302253bc917d",
@@ -42424,7 +42464,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.1ff33d796c8345e7a38d889b",
@@ -42576,7 +42617,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.28b3d471b5177a00f9d75e84",
@@ -42651,7 +42693,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.3628a11c965a60929b81171d",
@@ -42796,7 +42839,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.3f723d1846c23018dbff7841",
@@ -42906,7 +42950,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.683a9e4ec80d2630fa08c679",
@@ -43030,7 +43075,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.7dcaf586fdaae8e3f3f0d492",
@@ -43161,7 +43207,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.83aa38e1a2b04bebb541c2a2",
@@ -43334,7 +43381,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.8891d9ec6555b92e4f6ce7d6",
@@ -43437,7 +43485,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.91926964bd181534f36ce38a",
@@ -43533,7 +43582,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.944833ce3cf894ee415cc3ea",
@@ -43713,7 +43763,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.a39b53caf9d9a9ca2ca32b34",
@@ -43739,7 +43790,7 @@
           "ReturnType": "Korda.Orm.WithMergeTarget"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.bd746af7a4e10c0c39858fe3",
@@ -43786,7 +43837,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`3<!!0,!!1,!!2>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.c1319274afebc3a72c07d16e",
@@ -43847,7 +43899,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`5<!!0,!!1,!!2,!!3,!!4>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.c6aaed8f00fd014255dfb4a7",
@@ -43901,7 +43954,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`4<!!0,!!1,!!2,!!3>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.c6b3798c08782f8399953f76",
@@ -43990,7 +44044,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.ce4dea274f7e0f0fe404ea9b",
@@ -44023,7 +44078,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.e0a63cae1f8d7620d517e351",
@@ -44182,7 +44238,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.e178c991f0631ea754984404",
@@ -44320,7 +44377,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.ed4e590fbd9bb4d90ebe1a84",
@@ -44388,7 +44446,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`6<!!0,!!1,!!2,!!3,!!4,!!5>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.f6bb7e376a260214a90e544b",
@@ -44554,7 +44613,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd",
@@ -44587,7 +44647,7 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumnsN"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.mergeInto.f9a97c9ce064b5aa94df607a",
@@ -44627,7 +44687,8 @@
           "ReturnType": "Korda.Orm.KeyedMergeColumns`2<!!0,!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "WithImpl forwards the WITH prefix, target and ordered column sequence to org.jooq.WithStep.mergeInto.f91eea4c2ffac9ab66da36dd using Arrays.asList."
     },
     {
       "Id": "org.jooq.WithStep.select.00eb8118da67861eedda71f4",
@@ -49480,7 +49541,7 @@
           "ReturnType": "Korda.Orm.UpdateBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.with.015b8b12f4896d986cec4f04",
