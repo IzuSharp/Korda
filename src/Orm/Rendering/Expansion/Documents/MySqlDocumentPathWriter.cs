@@ -33,6 +33,13 @@ internal static class MySqlDocumentPathWriter
                 "MariaDB JSON_TABLE issues conversion warnings with a substituted number instead of applying the declared ON ERROR policy.");
         if (query && !serializedText && type != Sql.NullableJsonType.Descriptor || !query && !scalarJson && number is null && temporal is null && type != SqlTypes.NullableText.Descriptor)
             throw Guard("returning", "The path requires a registered nullable JSON or SQL text result.");
+        if (node.Arguments is [LiteralNode or ParameterNode, ParameterNode boundPath] &&
+            boundPath.Type == SqlTypes.Text.Descriptor &&
+            (type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor))
+        {
+            MySqlJsonPathDefaults.Write(node, node.Arguments[0], "$", true, writer, enclosingBytes, boundPath: boundPath);
+            return;
+        }
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
         if ((type == SqlTypes.NullableText.Descriptor || type == Sql.NullableJsonType.Descriptor) &&

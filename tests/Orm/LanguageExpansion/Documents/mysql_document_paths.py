@@ -15,6 +15,53 @@ def verify(client, family, directory, env=None):
         return verify_packet(client, family, directory, env)
     executed = 0
 
+    # Rebind a single prepared statement to different paths. Its JSON_TABLE
+    # declarations remain constant even as member names, indices and mode change.
+    for shape in ("value", "wrapped"):
+        selection = (directory / f"{prefix}-path-bound-{shape}.sql").read_text()
+        doc = '{"items":[[{"v":"first"},{"v":"second"}],{"v":4}],"name":"old","name":"new","z":null}'
+        cases = [
+            (doc, "$.items[0].v", "invalid", ["first", "second"]),
+            (doc, "strict $.items[0].v", "invalid", None),
+            (doc, "lax $.items[1].v", "4", [4]),
+            (doc, "$.items[1].v[0]", "4", [4]),
+            (doc, "$.items[1].v[3]", "missing", None),
+            (doc, "strict $.items[1].v[0]", "invalid", None),
+            (doc, "$.name", "new", ["new"]),
+            (doc, "$.z", None, [None]),
+            (doc, "$.absent", "missing", None),
+            (doc, "strict $.absent", "invalid", None),
+            ("null", "$", None, [None]),
+            (None, "$.items[0].v", None, None),
+            ('{"items":[[{"v":"changed"}]]}', "$.items[0].v", "changed", ["changed"]),
+        ]
+        statement = ["SET @code=CONVERT(0x" + selection.encode().hex() + " USING utf8mb4); PREPARE q FROM @code;"]
+        for document, path, _, _ in cases:
+            arg = "NULL" if document is None else "CONVERT(0x" + document.encode().hex() + " USING utf8mb4)"
+            statement.append("SET @doc=" + arg + ", @path=CONVERT(0x" + path.encode().hex() +
+                             " USING utf8mb4); EXECUTE q USING @doc,@path;")
+        result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+                                input="\n".join(statement), text=True, capture_output=True, env=env)
+        assert result.returncode == 0, (prefix, shape, result.stderr)
+        actual = [None if v == "NULL" else json.loads(v) if shape == "wrapped" else v
+                  for v in result.stdout.splitlines()]
+        assert actual == [row[3 if shape == "wrapped" else 2] for row in cases], (prefix, shape, actual)
+        executed += len(cases)
+        limit = "cte_max_recursion_depth" if mysql else "max_recursive_iterations"
+        limited = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+                                 input="SET SESSION " + limit + "=1; " + statement[0] + statement[1],
+                                 text=True, capture_output=True, env=env)
+        assert limited.returncode and "1242" in limited.stderr, (prefix, shape, limited)
+        executed += 1
+        if not mysql and shape == "wrapped":
+            large = """[{"n":1}""" + ',{"n":1}' * 2050 + "]"
+            prepared = ("SET SESSION max_recursive_iterations=3; SET SESSION group_concat_max_len=4; " + statement[0] +
+                        "SET @doc=CONVERT(0x" + large.encode().hex() + " USING utf8mb4),@path='$.n'; EXECUTE q USING @doc,@path;")
+            result = subprocess.run([*client, "--database=mysql", "--batch", "--raw", "--skip-column-names"],
+                                    input=prepared, text=True, capture_output=True, env=env)
+            assert result.returncode == 0 and json.loads(result.stdout) == [1] * 2051, result
+            executed += 1
+
     statements = {
         "text": ["invalid", "8", "missing", "NULL"],
         "query": ["NULL", "8", "NULL", "NULL"],

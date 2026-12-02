@@ -48,7 +48,41 @@ internal static partial class PathPolicyChecks
             }
             Console.WriteLine($"policy\t{path.Receiver}\t{path.Policy}\t{path.Source}\t{index}\t{original}");
         }
+        VerifyChangingPath(session, family);
         if (family != DatabaseFamily.PostgreSql) PreparePath(db, family);
+    }
+
+    private static void VerifyChangingPath(OrmSession session, DatabaseFamily family)
+    {
+        var site = Cases.SingleOrDefault(c => c.Receiver == "Value" && c.Policy == "NullOnError" && c.Source == "Runtime");
+        if (site is null) return;
+        const string source = """{"items":[{"v":"first"},{"v":"second"}],"name":"old","name":"new"}""";
+        foreach (var read in new[] { site.Original, site.Compiled })
+        {
+            foreach (var (path, expected) in new[] { ("$.items[0].v", "first"), ("$.items[1].v", "second"),
+                ("strict $.items[2].v", null), (" lax $.name ", "new"), ("$.items[0].v", "first") })
+            {
+                var trace = new List<string>();
+                string? result = read(() => { trace.Add("doc"); return JsonText.Parse(source); },
+                    () => { trace.Add("path"); return path; }, () => { trace.Add("session"); return session; });
+                if (result != expected || !trace.SequenceEqual(["doc", "path", "session"]))
+                    throw new InvalidDataException($"Changing path {path} returned {result} on {family}.");
+            }
+            if (family is not (DatabaseFamily.MySql or DatabaseFamily.MariaDb)) continue;
+            foreach (string unsupported in new[] { "$[*]", "$.a ? (@ > 1)", "$.a.type()", "$[-1]", "$[01]",
+                "$[2147483648]", "$.\"quoted\"", "$.λ", "$.n\0tail" })
+            {
+                var trace = new List<string>();
+                try
+                {
+                    read(() => { trace.Add("doc"); return null; }, () => { trace.Add("path"); return unsupported; },
+                        () => { trace.Add("session"); return session; });
+                    throw new InvalidDataException($"A SQL NULL document hid the unsupported selector {unsupported}.");
+                }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" &&
+                    error.Operation == "document.json-table-path.path-parameter" && trace.SequenceEqual(["doc", "path", "session"])) { }
+            }
+        }
     }
 
     private static string Observed(string? value, string receiver)
