@@ -44,6 +44,7 @@ internal static class PublicInventory
                 resolved.Add(matches[0]);
             }
         }
+        ExtensionSpellingCases.Verify(resolved);
         Console.WriteLine($"Resolved {resolved.Count} distinct source-catalogue method identities in actual CLR metadata.");
     }
 }
