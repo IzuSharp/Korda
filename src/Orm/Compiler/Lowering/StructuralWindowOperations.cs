@@ -7,6 +7,13 @@ internal static partial class StructuralWindowOperations
     internal static object? Apply(string owner, string name, object? receiver, object?[] args, IOperation at)
     {
         if (owner == nameof(Sql)) return Function(name, args, at);
+        if (owner == nameof(NameOperations) && name == nameof(NameOperations.As))
+            return args switch
+            {
+                [SqlName alias] => alias.As(),
+                [SqlName alias, WindowSpec specification] => alias.As(specification),
+                _ => throw Unknown(at)
+            };
         if (owner == nameof(WindowedAggregateOperations) && args is [IField value, null or WindowSpec])
             return Aggregate(name, value, (WindowSpec?)args[1], at);
         if (owner == nameof(WindowBound))

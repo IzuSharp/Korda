@@ -14,9 +14,10 @@ internal static partial class NameInspectionLiteral
 
     private static object? RecordResult(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
+        if (operand is IBinaryOperation compare && EnumLabelComparison(compare, matcher, bindings) is { } matches) return matches;
         if (operand is IIsPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } or
                 INegatedPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } } } pattern &&
-            Declaration(pattern.Value, matcher, bindings) is { } member && member is TableLike or InsertBuilder or MutationSelect or MergeModelAction or MutationRow or MutationAssignment or MutationField or Condition or SqlName or SqlKeyColumn or SqlIdentity or SqlTableMetadata or SqlConstraint or SqlConstraintMetadata or Type or IField or SqlQueryOperand or Query<int> or string or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or Collation or Enum or SqlTypeDescriptor or SqlType<int> or ISqlSequenceDeclaration)
+            Declaration(pattern.Value, matcher, bindings) is { } member && member is TableLike or InsertBuilder or MutationSelect or MergeModelAction or MutationRow or MutationAssignment or MutationField or Condition or SqlName or SqlKeyColumn or SqlIdentity or SqlTableMetadata or SqlConstraint or SqlConstraintMetadata or Type or IField or SqlQueryOperand or Query<int> or string or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or SqlCompositeDeclaration or DeclaredLabel or Collation or Enum or SqlTypeDescriptor or SqlType<int> or ISqlSequenceDeclaration)
             return (member is MissingMetadataMember) == (pattern.Pattern is IConstantPatternOperation);
         if (operand is IPropertyReferenceOperation { Property.Name: "HasValue", Instance: { } nullable } &&
             nullable.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } &&

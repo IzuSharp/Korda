@@ -171,7 +171,19 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
             declared_variants[operation].add(variant)
     common_cells = set.intersection(*profile_cells.values())
     single_cells = {operation: variant for operation, variant in common_cells if len(declared_variants[operation]) == 1}
+    record_origins = {
+        "M:Korda.Orm.SqlCompositeConstructor`1.get_Declaration": ("model.n04.udtconstructor.read-udt", "model.n04.udtrecord.read-udt"),
+        "M:Korda.Orm.SqlTableRecord`1.get_Table": ("model.n04.tablerecord.read-gettable", "model.n04.qualifiedrecord.read-getqualifier"),
+    }
     for key, row in registered.items():
+        source_names = record_origins.get(row["DocumentationId"])
+        if source_names or "SourceAliases" in row or row["ResultRuleId"] == "composite.record-origin":
+            if (source_names is None or row["ResultRuleId"] != "composite.record-origin" or
+                    row["OperationId"] != source_names[0] or row["AvailabilityId"] != source_names[0] or
+                    row.get("SourceAliases") != [source_names[1]] or operations.get(key) != set(source_names) or
+                    any((name, name) not in cells for cells in profile_cells.values() for name in source_names)):
+                raise ValueError("ORMPC026 invalid qualified record source aliases")
+            continue
         if row["ResultRuleId"] == "query.closed-lock":
             operation = row["OperationId"]
             lock_variants = {"ForKeyShare": "key-share", "ForNoKeyUpdate": "no-key-update", "ForUpdate": "update",
@@ -380,6 +392,15 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None):
                     row.get("ReceiverOperations") != ddl or operations.get(key) != {arm["OperationId"] for arm in ddl} or
                     any((arm["OperationId"], arm["AvailabilityId"]) not in cells for cells in profile_cells.values() for arm in ddl)):
                 raise ValueError(f"ORMPC026 invalid DDL table action receivers {row['DocumentationId']}")
+            continue
+        if row["ResultRuleId"] == "mutation.returning-model" and "ReceiverOperations" in row:
+            source_ops = operations.get(key, set())
+            kinds_by_op = {op: (op.split(".")[1] if op.startswith("returning.") else op.split(".")[0]) for op in source_ops}
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op}
+                    for op, kind in sorted(kinds_by_op.items(), key=lambda pair: pair[1])]
+            if (not arms or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ReceiverOperations"] != arms or any((op, op) not in cells for op in source_ops for cells in profile_cells.values())):
+                raise ValueError(f"ORMPC026 incorrect RETURNING model receiver or availability {row['DocumentationId']}")
             continue
         if operations.get(key) == expected or "ReceiverOperations" in row:
             if (operations.get(key) != expected or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or

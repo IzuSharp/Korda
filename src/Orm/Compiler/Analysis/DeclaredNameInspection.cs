@@ -13,7 +13,7 @@ internal static partial class NameInspectionLiteral
             operand = conversion.Operand;
         if (operand is ILocalReferenceOperation local && local.Type is INamedTypeSymbol { ContainingNamespace.Name: "Orm" } carrier &&
             carrier.ContainingAssembly.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" &&
-            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(Asterisk) or
+            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or "TableIdentity" or "SqlEmbeddableType" or "SqlEnumLabels" or "SqlEnumLabel" or "DdlBuilder" or "SqlComposite" or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(Asterisk) or
                 nameof(RoutineParameter<int>) or nameof(RoutineParameterMetadata) or nameof(RoutineMetadata))
             return RetainedLocal(local, matcher, bindings);
         if (operand is IObjectCreationOperation creation && RoutineConstruction(creation, matcher, bindings) is { } routine) return routine;
@@ -26,6 +26,8 @@ internal static partial class NameInspectionLiteral
             {
                 IEnumerable<IField> fields => fields.Count(),
                 IEnumerable<SqlSchema> schemas => schemas.Count(),
+                IEnumerable<DdlBuilder<Ddl.Create, Ddl.Index>> indexes => indexes.Count(),
+                IEnumerable<SqlCompositeDeclaration> udts => udts.Count(),
                 IEnumerable<SqlDomain> domains => domains.Count(),
                 IEnumerable<SqlTableMetadata> tables => tables.Count(),
                 IEnumerable<SqlConstraintMetadata> keys => keys.Count(),
@@ -48,6 +50,8 @@ internal static partial class NameInspectionLiteral
                 ImmutableArray<Cte> definitions => ItemOrLength(definitions),
                 ImmutableArray<IField> fields => ItemOrLength(fields),
                 ImmutableArray<SqlSchema> schemas => ItemOrLength(schemas),
+                ImmutableArray<DdlBuilder<Ddl.Create, Ddl.Index>> indexes => ItemOrLength(indexes),
+                ImmutableArray<SqlCompositeDeclaration> udts => ItemOrLength(udts),
                 ImmutableArray<SqlDomain> domains => ItemOrLength(domains),
                 ImmutableArray<SqlTableMetadata> tables => ItemOrLength(tables),
                 ImmutableArray<SqlConstraintMetadata> keys => ItemOrLength(keys),
@@ -66,6 +70,11 @@ internal static partial class NameInspectionLiteral
             };
         }
         if (method is null || matcher.Match(method).Binding is not { } binding) return null;
+        if (call is not null && (binding.ResultRuleId == "composite.closed" && method.Name == nameof(Sql.Composite) ||
+            binding.OperationId == "d04.create-index.on"))
+            return SchemaMemberDeclaration(call, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.embeddable") return EmbeddableMember(operand, binding, matcher, bindings);
+        if (binding.ResultRuleId == "metadata.enum-label") return EnumLabelMember(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.routine") return RoutineMember(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.query-order") return QueryOrderMetadata(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.sort-inspection") return OrderMetadata(operand, binding, matcher, bindings);
@@ -216,6 +225,13 @@ internal static partial class NameInspectionLiteral
                 (SqlSchema schema, nameof(SqlSchema.ForeignKeyStream)) => schema.ForeignKeyStream(),
                 (SqlSchema schema, nameof(SqlSchema.GetForeignKeys)) => args.Length == 0 ? schema.GetForeignKeys() :
                     schema.GetForeignKeys(Identifier(args[0])),
+                (SqlSchema schema, nameof(SqlSchema.GetIndexes)) => args.Length == 0 ? schema.GetIndexes() :
+                    method.Parameters[0].Type.SpecialType == SpecialType.System_String ? schema.GetIndexes(Text(args[0])) : schema.GetIndexes(Identifier(args[0])),
+                (SqlSchema schema, nameof(SqlSchema.IndexStream)) => schema.IndexStream(),
+                (SqlSchema schema, nameof(SqlSchema.GetUdts)) => schema.GetUdts(),
+                (SqlSchema schema, nameof(SqlSchema.UdtStream)) => schema.UdtStream(),
+                (SqlSchema schema, nameof(SqlSchema.GetUdt)) => (object?)(method.Parameters[0].Type.SpecialType == SpecialType.System_String
+                    ? schema.GetUdt(Text(args[0])) : schema.GetUdt(Identifier(args[0]))) ?? MissingMetadataMember.Value,
                 (SqlSchema schema, nameof(SqlSchema.GetDomains)) => schema.GetDomains(),
                 (SqlSchema schema, nameof(SqlSchema.DomainStream)) => schema.DomainStream(),
                 (SqlSchema schema, nameof(SqlSchema.GetSequences)) => schema.GetSequences(),

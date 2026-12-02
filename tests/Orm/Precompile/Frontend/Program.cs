@@ -141,17 +141,28 @@ if (suite is "all" or "semantics" or "documents")
     ArrayQueryCases.VerifyDocumentOutcomeModels(compilation.RemoveAllSyntaxTrees(), profiles);
 }
 
+if (suite is "all" or "semantics" or "record-origins")
+    ArrayQueryCases.VerifyRecordOrigins(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "query-fields")
+    StructuralJoinCases.VerifyQueryFields(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "joins")
     StructuralJoinCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "filters")
     StructuralJoinCases.VerifyFilters(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "grouping")
+    StructuralJoinCases.VerifyGrouping(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "sources")
     StructuralJoinCases.VerifySources(compilation.RemoveAllSyntaxTrees(), profiles);
 
+if (suite is "all" or "semantics" or "select-models")
+    StructuralJoinCases.VerifySelections(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "routines")
     RoutineMetadataCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "function-outputs")
     TableFunctionOutputCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "typed-atoms") StructuralDdlCases.VerifyTypedAtoms(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "extended-literals" or "typed-atoms") ExtendedLiteralCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "insert-text") ScalarFunctionCases.VerifyInsertText(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "bit-positions") ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles, bitPositionsOnly: true);
 if (suite is "all" or "semantics" or "series")
     GenerateSeriesCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
@@ -161,8 +172,14 @@ if (suite is "all" or "semantics" or "locks")
     StructuralJoinCases.VerifyLocks(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "subqueries")
     StructuralJoinCases.VerifySubqueries(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "delta-images")
+    DeltaImageCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "cte-queries")
     StructuralJoinCases.VerifyCteQueries(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "write-sources")
+    WriteSourceCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "returning-models")
+    ReturningModelCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "locators")
     PhysicalLocatorCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "percentiles")
@@ -228,6 +245,8 @@ ExplicitListCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 ArrayQueryCases.VerifyRoutines(compilation.RemoveAllSyntaxTrees(), profiles);
 ArrayQueryCases.VerifyOperators(compilation.RemoveAllSyntaxTrees(), profiles);
 WindowQueryCases.VerifyTextParameters(compilation.RemoveAllSyntaxTrees(), profiles);
+ArrayQueryCases.VerifyCaseModels(compilation.RemoveAllSyntaxTrees(), profiles);
+WindowQueryCases.VerifyConditionalParameters(compilation.RemoveAllSyntaxTrees(), profiles);
 ArrayQueryCases.VerifyTextPatterns(compilation.RemoveAllSyntaxTrees(), profiles);
 ArrayQueryCases.VerifyModelCollections(compilation.RemoveAllSyntaxTrees(), profiles);
     ArrayQueryCases.VerifyDocumentInputs(compilation.RemoveAllSyntaxTrees(), profiles);

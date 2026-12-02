@@ -11,6 +11,13 @@ internal sealed partial class StructuralSqlOperand
         result = null;
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding) return false;
         var method = call.TargetMethod;
+        if (binding is { OperationId: "aggregate.count", DocumentationId: "M:Korda.Orm.Sql.Count",
+                SemanticRecipeId: "Korda.Orm.Sql.Count", ReplayRecipeId: "Korda.Orm.Sql.Count" } && call.Arguments.IsEmpty)
+        {
+            result = Sql.Count();
+            recipes.Add(binding.ReplayRecipeId);
+            return true;
+        }
         if (binding.ResultRuleId == "metadata.star" && method.Name == nameof(Sql.Asterisk) &&
             binding.ReplayRecipeId == binding.SemanticRecipeId &&
             binding.ReplayRecipeId == $"Korda.Orm.{method.ContainingType.Name}.{method.Name}")

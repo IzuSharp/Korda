@@ -257,6 +257,12 @@ internal static partial class StructuralDdlCases
         VerifyFixtures(basis, profiles, DeclarationFixtures().Concat(TypedColumnFixtures()).Concat(ProjectionNameFixtures()).Concat(SequenceParameterFixtures()).Concat(IndexInspectionFixtures()));
     }
 
+    internal static void VerifySelectInto(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles) =>
+        VerifyFixtures(basis, profiles, [
+            Case(() => Sql.SelectOne().Into(Table.Define(Sql.Name("stored_count"))).ToCommand()),
+            Case(() => Sql.SelectZero().Into(Table.Define(Sql.Name("first_target"))).WithIntoTable(Table.Define(Sql.Name("replacement"))).ToCommand())
+        ]);
+
     private static void VerifyFixtures(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles, IEnumerable<Fixture> fixtures)
     {
         foreach (var batch in fixtures.Chunk(50))

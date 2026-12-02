@@ -70,9 +70,25 @@ internal static class ScalarTests
 
     internal static async Task SignedIntegerLiterals(OrmSession session, SqlProfile profile)
     {
+        var output = Sql.Select(Sql.One().As("v")).Projection;
+        var walk = Sql.RecursiveCte<int>("literal_walk", output.Shape, self => Sql.Select(Sql.One().As("v"))
+            .UnionAll(Sql.Select(Sql.Two().As("v")).From(self).Where(self.Column("v", SqlTypes.Int32).Eq(Sql.One()))));
+        var named = Sql.WithRecursive(walk).SelectFrom(Sql.Name("literal_walk"), output);
+        if (SqlRenderer.Render(named, profile).Result.Columns[0].ConversionId != "cast.int32.checked" ||
+            !(await named.ToListAsync(session)).Order().SequenceEqual([1, 2]))
+            throw new InvalidOperationException("A named recursive CTE lost the integer conversion from its anchor.");
+        var qualified = Sql.WithRecursive(walk).SelectFrom(Sql.Name("physical_schema", "literal_walk"), output);
+        if (SqlRenderer.Render(qualified, profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("A qualified physical table inherited a CTE's result conversion.");
+
         var ordered = Sql.Select(Sql.One()).OrderBy(Sql.Value(2).Desc().NullsLast());
         if (await ordered.SingleAsync(session) != 1)
             throw new InvalidOperationException("A bound integer sort key changed the selected column.");
+
+        if (await Sql.Select(Sql.CastNull<short>()).SingleAsync(session) is not null ||
+            await Sql.Select(Sql.CastNull<int>()).SingleAsync(session) is not null ||
+            await Sql.Select(Sql.CastNull<long>()).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A signed CAST of SQL NULL must keep its logical width and null value.");
 
         foreach (long value in new long[] { -53, 53, (long)int.MaxValue + 1, long.MinValue, long.MaxValue })
         {
@@ -118,7 +134,23 @@ internal static class ScalarTests
         if (await derived.SingleAsync(session) != 1)
             throw new InvalidOperationException("An aliased derived literal lost its result reader.");
 
+        var guid = new Guid("967518a5-cf74-431b-a2df-1b7296bd8e74");
+        var elapsed = TimeSpan.FromTicks(-12345670L);
+        if (await Sql.Select(Sql.Literal(guid)).SingleAsync(session) != guid ||
+            await Sql.Select(Sql.Literal(elapsed)).SingleAsync(session) != elapsed ||
+            await Sql.Select(Sql.Literal((TimeSpan?)null)).SingleAsync(session) is not null ||
+            await Sql.Select(Sql.Literal((JsonText?)null)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A typed literal lost its value or SQL nullability on the wire.");
+
+        var unsigned = Sql.Select(Sql.Literal((ulong?)17));
+        if (await unsigned.SingleAsync(session) != 17UL ||
+            await Sql.Select(Sql.Value(ulong.MaxValue)).SingleAsync(session) != ulong.MaxValue ||
+            await Sql.Select(Sql.Literal((ulong?)null)).SingleAsync(session) is not null)
+            throw new InvalidOperationException("A projected UInt64 lost its width or SQL nullability.");
+
         var table = Table.Define(new(["physical_column"]));
+        if (SqlRenderer.Render(Sql.Select(table.Column("number", SqlTypes.UInt64)).From(table), profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("A physical BIGINT UNSIGNED column acquired an expression conversion.");
         var ordinary = Sql.Select(table.Column("number", SqlTypes.Int32)).From(table);
         if (SqlRenderer.Render(ordinary, profile).Result.Columns[0].ConversionId is not null)
             throw new InvalidOperationException("An ordinary Int32 column acquired a literal conversion.");
@@ -188,6 +220,16 @@ internal static class ScalarTests
 
         if (profile.Family != DatabaseFamily.MySql) return;
         await using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE grouping_flags_test(k INTEGER NOT NULL)";
+        await command.ExecuteNonQueryAsync();
+        command.CommandText = "INSERT INTO grouping_flags_test VALUES (1), (1), (2)";
+        await command.ExecuteNonQueryAsync();
+        var groups = Table.Define(Sql.Name("grouping_flags_test"));
+        var key = groups.Column("k", SqlTypes.Int32);
+        var indicator = Sql.Select(Sql.Grouping(key)).From(groups).GroupBy(Sql.Rollup(key));
+        if (SqlRenderer.Render(indicator, profile).Result.Columns[0].ConversionId != "cast.int32.checked" ||
+            !(await indicator.ToListAsync(session)).Order().SequenceEqual([0, 0, 1]))
+            throw new InvalidOperationException("MySQL GROUPING lost a group or subtotal mask.");
         command.CommandText = "SELECT CAST(18446744073709551615 AS UNSIGNED) AS oversized, CAST(-1 AS SIGNED) AS signed_value";
         await using var reader = await command.ExecuteReaderAsync();
         if (!await reader.ReadAsync()) throw new InvalidOperationException("Missing rank width controls.");
@@ -206,6 +248,12 @@ internal static class ScalarTests
             var replace = Sql.ReplaceNullable(Sql.Value<string?>(input), "ç", "界");
             if (await Sql.Select(Sql.SubstringNullable(replace, 2, 2)).SingleAsync(session) != expected)
                 throw new Exception("SUBSTRING of REPLACE lost its nullable character result.");
+        }
+        foreach (string? source in new string?[] { "a猫c", null })
+        {
+            var inserted = Sql.InsertTextNullable(Sql.Value<string?>(source), 2, 1, "界");
+            if (await Sql.Select(inserted).SingleAsync(session) != (source is null ? null : "a界c"))
+                throw new Exception("A nullable source changed the character result or replacement position of INSERT.");
         }
         if (await Sql.Select(Sql.SubstringNullable(Sql.Literal<string?>(null), 1, 1)).SingleAsync(session) is not null)
             throw new Exception("SUBSTRING of a typed NULL text literal returned a value.");

@@ -1,3 +1,4 @@
+using Korda.Orm.Compiler.Analysis;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -16,6 +17,25 @@ internal sealed partial class StructuralSqlOperand
         };
         if (method is null) return false;
         var binding = matcher.Match(method).Binding;
+        if (binding?.ResultRuleId == "composite.record-origin" && input is IPropertyReferenceOperation { Instance: { } receiver })
+        {
+            if (method.ContainingType.Name == nameof(SqlCompositeConstructor<int>) &&
+                Read(receiver, receiver.Type!) is StructuralComposite.Constructor constructor)
+                value = constructor.Declaration;
+            else if (receiver is ILocalReferenceOperation record &&
+                NameInspectionLiteral.UnchangedLocalInitializer(record) is IInvocationOperation { Instance: ILocalReferenceOperation schema } factory &&
+                matcher.Match(factory.TargetMethod).Binding?.DocumentationId == "M:Korda.Orm.SqlTableRow`1.Record(Korda.Orm.DynamicRecord)" &&
+                NameInspectionLiteral.ReadTableRowDeclaration(schema, matcher) is { } retained)
+            {
+                // The original record capture and its shape validation already ran before this read.
+                TableReads.Add(record);
+                value = retained.Relation;
+            }
+            else throw new Unproved(input, "ORMPC004", "The record origin requires a closed constructor or an unchanged captured table record.");
+            IncludesStructuralQuery = true;
+            recipes.Add(binding.ReplayRecipeId!);
+            return true;
+        }
         if (binding?.ResultRuleId is not ("composite.closed" or "composite.closed-path")) return false;
         if (input is IInvocationOperation invocation) value = ReadCompositeCall(invocation);
         else if (input is IPropertyReferenceOperation { Instance: { } instance })
@@ -135,7 +155,7 @@ internal sealed partial class StructuralSqlOperand
         return Sql.CompositeHierarchy(entries);
     }
 
-    private static bool IsIdentitySnapshot(IOperation argument) =>
+    internal static bool IsIdentitySnapshot(IOperation argument) =>
         argument is IDelegateCreationOperation { Target: IAnonymousFunctionOperation lambda } &&
         !lambda.Symbol.IsAsync && lambda.Symbol.Parameters is [{ RefKind: RefKind.None } parameter] &&
         lambda.Body.Operations is [IReturnOperation { ReturnedValue: IParameterReferenceOperation value }] &&

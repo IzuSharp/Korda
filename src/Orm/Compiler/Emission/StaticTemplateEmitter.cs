@@ -64,7 +64,7 @@ internal static partial class StaticTemplateEmitter
             ? "string?" : descriptor.Id.Value == "xml" && descriptor.Nullability == SqlNullability.Nullable
                 ? RuntimeType(descriptor) + "?" : RuntimeType(descriptor);
 
-    private static string Descriptor(SqlTypeDescriptor descriptor, string? type, PostgresDeclarationRecipe? declaredEnum = null)
+    internal static string Descriptor(SqlTypeDescriptor descriptor, string? type, PostgresDeclarationRecipe? declaredEnum = null)
     {
         string expected = declaredEnum?.ValueType.Descriptor == descriptor ? declaredEnum.ValueType.Keyword : RuntimeType(descriptor);
         if (type is not null && expected != type)

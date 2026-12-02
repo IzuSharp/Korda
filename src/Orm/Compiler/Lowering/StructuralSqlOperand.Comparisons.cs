@@ -30,7 +30,28 @@ internal sealed partial class StructuralSqlOperand
         if (binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
 
-        if (binding.ResultRuleId == "subquery.scalar-field" && call.Arguments is [var body] &&
+        if (binding.ResultRuleId == "subquery.field-metadata" && owner == nameof(QueryFieldMetadata))
+        {
+            var arguments = call.Arguments.OrderBy(arg => arg.Parameter!.Ordinal).ToArray();
+            var query = arguments[0];
+            if (Read(query.Value, query.Parameter!.Type) is not Query<object> declaration || declaration.Projection.Fields is not [var output])
+                throw ComparisonFailure(call);
+            var fieldResult = ScalarField(declaration, output, call);
+            result = fieldResult;
+            if (arguments.Length == 2)
+            {
+                var alias = arguments[1];
+                string resolved = alias.Value switch
+                {
+                    IDelegateCreationOperation naming when ReadProjectionName(naming) is Func<IField, string> choose => choose(fieldResult),
+                    { ConstantValue: { HasValue: true, Value: string name } } => name,
+                    _ => throw new Unproved(alias.Value, "ORMPC004", "A query field alias requires a closed string or pure naming expression.")
+                };
+                result = StructuralFieldDispatch.Visit(fieldResult, new FieldAlias(resolved), call);
+            }
+            IncludesStructuralQuery = true;
+        }
+        else if (binding.ResultRuleId == "subquery.scalar-field" && call.Arguments is [var body] &&
             Read(body.Value, body.Parameter!.Type) is Query<object> scalar && scalar.Projection.Fields is [var column])
         {
             result = ScalarField(scalar, column, call);

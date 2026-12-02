@@ -33,6 +33,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
 
     internal Field<T> Leaf<T>(ScalarExpressionPlan expression, SqlType<T> type)
     {
+        if (expression.AtomWitness is { } atomWitness) type = SqlTypes.Define(atomWitness.Descriptor, type);
         if (DocumentScalar.ModelReplace(expression.Binding.OperationId)) return ReplaceDocumentModel<T>(expression);
         if (expression.ConstantValue is DocumentOption option) return ApplyDocumentOption(expression, type, option);
         if (DocumentScalar.Function(expression.Binding.OperationId) is { } document)
@@ -139,6 +140,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
     }
 
     internal static SqlType<string> TextType(ScalarExpressionPlan expression) =>
+        expression.AtomWitness is { } witness ? SqlTypes.Define(witness.Descriptor, SqlTypes.Text) :
         expression.ConditionalResult is { } conditional ? new(conditional) :
         expression.ConstantValue is ScalarFieldModel or DocumentOption { TargetMember: null } || DocumentScalar.ModelReplace(expression.Binding.OperationId) || ScalarModelSlot.Replacement(expression.Binding) is not null ? TextType(expression.Operands[0]) :
         expression.ConstantValue is DocumentOption { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConversion { TargetMember: nameof(SqlTypes.NullableText) } or ScalarCastModel { TargetMember: nameof(SqlTypes.NullableText) } or ScalarConditional { ResultMember: nameof(SqlTypes.NullableText) } or ScalarCaseStage { Result.Nullability: SqlNullability.Nullable } ||
@@ -233,7 +235,7 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         }
         try
         {
-            return Function(function, operands.MoveToImmutable(), result);
+            return Function(function, ScalarFunctionRecipes.SqlOperandOrder(expression.Invocation.TargetMethod, operands.MoveToImmutable()), result);
         }
         catch (Exception error) when (error is KordaOrmException { Code: "KORM-QUERY-002" or "KORM-TYPE-001" } ||
             error is ArgumentException && error.Data["KordaCode"] is "KORM-QUERY-002")
@@ -267,6 +269,8 @@ internal sealed partial class ScalarFieldCompiler(ImmutableArray<CaptureSlot> ca
         }
         return type.Member switch
         {
+            nameof(SqlXml.Type) when operand.Binding.OperationId is "atom.a02.literal" or "atom.a02.value" =>
+                Project<SqlXml?>(e => Leaf(e, SqlTypes.NullableReference(SqlXml.Type))),
             nameof(Sql.JsonType) => Project<JsonText>(e => Leaf(e, Sql.JsonType)),
             nameof(Sql.NullableJsonType) => Project<JsonText?>(e => Leaf(e, Sql.NullableJsonType)),
             nameof(Sql.JsonbType) => Project<JsonbText>(e => Leaf(e, Sql.JsonbType)),

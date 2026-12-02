@@ -17,7 +17,7 @@ internal static class ScalarLiteralConstant
              SymbolEqualityComparer.Default.Equals(conversion.Operand.Type, target.TypeArguments[0])))
             return Read(conversion.Operand, maxBytes, out exceedsLimit);
 
-        if (!PlatformType(input.Type, "System.Numerics.BigInteger")) return default;
+        if (!PlatformType(input.Type, "System.Numerics.BigInteger")) return TemporalLiteralConstant.Read(input, maxBytes, out exceedsLimit);
         if (input is IObjectCreationOperation { Constructor.Parameters: [var parameter], Arguments: [var arg] } &&
             arg.Value.ConstantValue is { HasValue: true, Value: { } constant })
             return (parameter.Type.SpecialType, constant) switch
