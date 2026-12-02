@@ -9,7 +9,21 @@ internal sealed partial class StructuralSqlOperand
 {
     private bool TryCaptureComparison(IOperation source, out object? result)
     {
-        result = null;
+        if (TryReadMembership(source, out result)) return true;
+        if (source is IInvocationOperation { Instance: { } instance, Arguments: [var upper] } finish && ReferenceEquals(finish, CapturedCall) &&
+            matcher.Match(finish.TargetMethod).Binding is { ResultRuleId: "comparison.staged-upper", OperationId: "atom.a05.and.upper",
+                SemanticRecipeId: "Korda.Orm.BetweenAndStep.And", ReplayRecipeId: "Korda.Orm.BetweenAndStep.And" } stageBinding)
+        {
+            if (ScalarValueType.Find(upper.Parameter!.Type) is not { } scalar ||
+                Read(instance, instance.Type!) is not { } stage) throw ComparisonFailure(finish);
+            var (predicate, descriptor) = ((Condition, SqlTypeDescriptor))StructuralDocumentConstructor.WithType(scalar.Descriptor,
+                new CompleteRange(stage, scalar.Descriptor, finish), finish);
+            CapturedSlots = [new(0, upper, descriptor, StructuralInputType.StagedUpper)];
+            recipes.Add(stageBinding.ReplayRecipeId);
+            IncludesStructuralQuery = true;
+            result = predicate;
+            return true;
+        }
         if (source is IInvocationOperation quantified && ReferenceEquals(quantified, CapturedCall) &&
             matcher.Match(quantified.TargetMethod).Binding is { ResultRuleId: "comparison.captured-array" } arrayBinding)
         {
@@ -61,6 +75,17 @@ internal sealed partial class StructuralSqlOperand
         recipes.Add(recipe);
         CapturedSlots = slots.ToImmutable();
         return true;
+    }
+
+    private sealed record CompleteRange(object Stage, SqlTypeDescriptor Canonical, IOperation At) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type)
+        {
+            if (Stage is not BetweenAndStep<T> range ||
+                range.OperandType.Descriptor != Canonical && !(Canonical == SqlTypes.Text.Descriptor && range.OperandType.Descriptor == SqlTypes.NullableText.Descriptor))
+                throw ComparisonFailure(At);
+            return (range.And(ParameterField(range.OperandType, 0)), range.OperandType.Descriptor);
+        }
     }
 
     private sealed record ComparisonParameter(int Ordinal) : IStructuralFieldOperation

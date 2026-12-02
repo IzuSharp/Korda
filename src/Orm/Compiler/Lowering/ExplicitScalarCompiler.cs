@@ -13,6 +13,8 @@ internal static class ExplicitScalarCompiler
         ExplicitScalarBinding source, KnownMethodMatcher matcher, ImmutableArray<ProfileCandidate> profiles,
         ImmutableArray<RejectedProfile>.Builder rejected, CancellationToken token)
     {
+        if (source.Membership is { } membership)
+            return ExplicitListCompiler.Compile(model, site, terminal, source, membership, profiles, rejected, token);
         var row = source.Setting.HasValue ? ((INamedTypeSymbol)source.Handles[0].Type!).TypeArguments.Single() : terminal.TargetMethod.TypeArguments.Single();
         var identity = ClrIdentityBuilder.FromSymbol(row, model.Compilation);
         var runtimeType = source.ValueType.Descriptor;

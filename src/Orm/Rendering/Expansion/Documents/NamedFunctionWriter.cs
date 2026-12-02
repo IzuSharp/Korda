@@ -6,8 +6,10 @@ internal static class NamedFunctionWriter
     {
         var operation = function.Distinct ? "function.aggregate-distinct" :
             function.Category == FunctionCategory.Aggregate ? "function.aggregate" : "function.scalar";
-        var admission = capabilities.Require(operation, function.CapabilityId);
-        if (admission.State != SqlCapabilityState.Native)
+        var admission = DeclaredRoutineProfiles.Matches(writer.Profile, function)
+            ? capabilities.Require(operation, DeclaredRoutineProfiles.Availability)
+            : function.CapabilityId == DeclaredRoutineProfiles.Availability ? null : capabilities.Find(operation, function.CapabilityId);
+        if (admission?.State != SqlCapabilityState.Native)
             throw new KordaOrmException("KORM-DIALECT-001", operation, "The SQL routine has no native declaration in this profile.")
                 { Profile = writer.Profile };
         writer.Write(writer.Identifier(function.Name));

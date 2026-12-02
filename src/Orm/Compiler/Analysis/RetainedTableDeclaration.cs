@@ -53,6 +53,17 @@ internal static partial class NameInspectionLiteral
             var keys = factory.Arguments.Length == 1 ? [] : ReadDeclaredKeys(factory.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value, model.Compilation);
             return new Table(new RelationId(-1L - reference.Span.Start), identifier, null, keys);
         }
+        if (value is IInvocationOperation named && matcher.Match(named.TargetMethod).Binding is
+            { OperationId: "relation.physical", ReplayRecipeId: "Korda.Orm.Sql.NamedTable" } binding)
+        {
+            var comment = named.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value.ConstantValue;
+            if (!comment.HasValue || comment.Value is not (null or string)) throw new UnprovenOperand();
+            var name = Name(named.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value, matcher, bindings)
+                ?? throw new UnprovenOperand();
+            bindings.Add(binding);
+            var table = new Table(new RelationId(-1L - reference.Span.Start), name, null, []);
+            return new Table(table.Node with { DeclaredComment = (string?)comment.Value });
+        }
         if (physicalDefinitionOnly) throw new UnprovenOperand();
         if (value.Type is INamedTypeSymbol { Name: "Field" }) return ClosedField(value, matcher, bindings);
         return Declaration(value, matcher, bindings);

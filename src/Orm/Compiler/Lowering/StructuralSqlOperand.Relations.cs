@@ -23,7 +23,7 @@ internal sealed partial class StructuralSqlOperand
             method.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.Table.Define(Korda.Orm.SqlName)" &&
             call.Arguments is [var name] && Read(name.Value, name.Parameter!.Type) is SqlName identifier)
         {
-            result = Table.Define(identifier);
+            result = readingLocatorDeclaration ? new Table(new RelationId(-1L - call.Syntax.SpanStart), identifier, null, []) : Table.Define(identifier);
             return true;
         }
         var binding = matcher.Match(method).Binding;
@@ -72,6 +72,27 @@ internal sealed partial class StructuralSqlOperand
                 _ => throw new Unproved(call, "ORMPC004", "A table row requires explicit, ordered SQL fields.")
             };
         }
+        else if (binding.ResultRuleId == "relation.captured-series" && id == "Korda.Orm.Sql.GenerateSeries" &&
+            binding.SemanticRecipeId == id && ReferenceEquals(call, CapturedCall))
+        {
+            var fields = new Field<int>[call.Arguments.Length];
+            var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>();
+            // The method body wraps raw values in parameter order after C# has evaluated every argument.
+            foreach (var argument in call.Arguments.OrderBy(a => a.Parameter!.Ordinal))
+            {
+                int ordinal = argument.Parameter!.Ordinal;
+                if (binding.ParameterRoles[ordinal].Role == ArgumentRole.RuntimeValue)
+                {
+                    fields[ordinal] = ParameterField(SqlTypes.Int32, slots.Count);
+                    slots.Add(new(slots.Count, argument, SqlTypes.Int32.Descriptor, StructuralInputType.Int32));
+                }
+                else if (Read(argument.Value, argument.Parameter.Type) is Field<int> field) fields[ordinal] = field;
+                else throw new Unproved(argument, "ORMPC004", "The series bound requires a closed integer field.");
+            }
+            CapturedSlots = slots.ToImmutable();
+            result = fields.Length == 2 ? Sql.GenerateSeries(fields[0], fields[1]) : Sql.GenerateSeries(fields[0], fields[1], fields[2]);
+            IncludesStructuralQuery = true;
+        }
         else if (binding.ResultRuleId == "relation.closed-source" && id == binding.SemanticRecipeId &&
             id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
         {
@@ -86,6 +107,8 @@ internal sealed partial class StructuralSqlOperand
                 nameof(TableFunctionOperands) or nameof(TableModifierOperands) => StructuralTableOperations.FunctionOperand(method.Name, args),
                 nameof(TableAliases) => StructuralTableOperations.TableAliasesCall(method.Name, args),
                 nameof(TableSampling) => StructuralTableOperations.TableSamplingCall(method.Name, args),
+                nameof(Sql) when method.Name is nameof(Sql.JsonEach) or nameof(Sql.JsonTree) && args is [IField document, null or Field<string>] =>
+                    StructuralFieldDispatch.Visit(document, new JsonRowSource(method.Name, (Field<string>?)args[1]), call),
                 nameof(Sql) => StructuralTableOperations.SqlCall(method.Name, args),
                 nameof(SampleTable) when receiver is SampleTable sample => StructuralTableOperations.SampleTableCall(sample, method.Name, args),
                 _ => throw new Unproved(call, "ORMPC004", "The table source requires a known receiver.")
@@ -93,6 +116,12 @@ internal sealed partial class StructuralSqlOperand
             IncludesStructuralQuery = true;
             recipes.Add(id);
             return true;
+        }
+        else if (binding.ResultRuleId == "query.closed-lock" && id == binding.SemanticRecipeId &&
+            id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
+        {
+            result = StructuralSelectOperations.ApplyLock(method.Name, ReadArguments());
+            IncludesStructuralQuery = true;
         }
         else if (binding.ResultRuleId == "query.closed-filter" && id == binding.SemanticRecipeId &&
             id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)

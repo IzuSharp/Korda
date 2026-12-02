@@ -5,6 +5,7 @@ internal sealed class ProjectionOrigins
 {
     private readonly Dictionary<RelationId, (QueryNode Query, ResultShape? Shape)> sources = [];
     private readonly Dictionary<RelationId, RelationDecorationNode> decorations = [];
+    private readonly Dictionary<RelationId, TableFunctionNode> functions = [];
     private readonly Dictionary<CteId, CteDefinitionNode> definitions = [];
     private readonly Dictionary<RelationId, CteReferenceNode> references = [];
 
@@ -13,6 +14,7 @@ internal sealed class ProjectionOrigins
         switch (node)
         {
             case DerivedTableNode table: sources[table.Relation] = (table.Query, table.Columns); break;
+            case TableFunctionNode function: functions[function.Relation] = function; break;
             case RelationDecorationNode decoration: decorations[decoration.Relation] = decoration; break;
             case CteDefinitionNode definition: definitions[definition.Id] = definition; break;
             case CteReferenceNode reference: references[reference.Relation] = reference; break;
@@ -26,8 +28,10 @@ internal sealed class ProjectionOrigins
         _ => false
     };
 
-    internal bool Column(RelationId relation, string name, HashSet<SqlNode> visited, Func<SqlNode, bool> carries)
+    internal bool Column(RelationId relation, string name, HashSet<SqlNode> visited, Func<SqlNode, bool> carries,
+        Func<TableFunctionNode, int, bool>? functionOutput = null)
     {
+        if (functionOutput is not null && functions.TryGetValue(relation, out var function)) return From(function);
         if (!sources.TryGetValue(relation, out var source))
         {
             if (decorations.TryGetValue(relation, out var decorated) && visited.Add(decorated))
@@ -49,8 +53,9 @@ internal sealed class ProjectionOrigins
 
         bool From(SqlNode table) => table switch
         {
-            DerivedTableNode derived => Column(derived.Relation, name, visited, carries),
-            CteReferenceNode cte => Column(cte.Relation, name, visited, carries),
+            DerivedTableNode derived => Column(derived.Relation, name, visited, carries, functionOutput),
+            CteReferenceNode cte => Column(cte.Relation, name, visited, carries, functionOutput),
+            TableFunctionNode tableFunction when functionOutput is not null => tableFunction.Columns.Any(column => column.Alias == name && functionOutput(tableFunction, column.Ordinal)),
             RelationDecorationNode wrapper => From(wrapper.Source),
             JoinedRelationNode join => From(join.Left) || From(join.Join.Right),
             _ => false

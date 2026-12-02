@@ -29,6 +29,12 @@ internal sealed partial record StructuralDdlBuilder
             (nameof(DdlModel.GetMaterialized), DdlBuilder<V, D.MaterializedView> view, []) => view.GetMaterialized(),
             (nameof(DdlModel.WithMaterialized), DdlBuilder<V, D.View> view, [bool enabled]) => Bind(view.WithMaterialized(enabled)),
             (nameof(DdlModel.WithMaterialized), DdlBuilder<V, D.MaterializedView> view, [bool enabled]) => Bind(view.WithMaterialized(enabled)),
+            (nameof(DdlModel.GetPrivileges), DdlBuilder<V, D.PrivilegeTarget> target, []) => target.GetPrivileges(),
+            (nameof(DdlModel.WithPrivileges), DdlBuilder<V, D.PrivilegeTarget> target, [IEnumerable<SqlPrivilege> privileges]) => Bind(target.WithPrivileges(privileges)),
+            (nameof(DdlModel.GetOn), DdlBuilder<V, D.PrivilegeTarget> target, []) => target.GetOn(),
+            (nameof(DdlModel.WithOn), DdlBuilder<V, D.PrivilegeTarget> target, [Table or null]) => Bind(target.WithOn((Table?)args[0])),
+            (nameof(DdlModel.GetSequence), DdlBuilder<V, D.Sequence> sequence, [SqlTypeDescriptor type]) => ReadSequence(sequence, type),
+            (nameof(DdlModel.WithSequence), DdlBuilder<V, D.Sequence> sequence, [ISqlSequenceDeclaration target]) => ReplaceSequence(sequence, target),
             _ => throw new ArgumentException("The operands do not belong to the declared DDL model method.")
         };
 }

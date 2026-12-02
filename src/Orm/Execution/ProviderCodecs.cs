@@ -75,7 +75,8 @@ internal sealed class ReadEntry<T>(IProviderReadCodec<T> codec) : ProviderReadEn
     internal override Func<DbDataReader, int, DynamicCell> BindDynamic(SqlTypeDescriptor sourceType)
     {
         if (sourceType.RuntimeClrType != typeof(T)) throw ProviderCodecCatalog.MissingRead();
-        var type = new SqlType<T>(sourceType);
+        // Materialized cells can become parameters again through record membership.
+        var type = SqlTypes.Define<T>(sourceType);
         var read = Codec.Bind(sourceType);
         return (reader, ordinal) => DynamicCells.Create(type, read(reader, ordinal));
     }

@@ -19,10 +19,30 @@ internal sealed partial class StructuralSqlOperand
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding) return false;
         var method = call.TargetMethod;
         string owner = method.ContainingType.Name;
+        if (binding.ResultRuleId == "subquery.record-comparison" && ReferenceEquals(call, CapturedCall) &&
+            binding.SemanticRecipeId == $"Korda.Orm.{owner}.{method.Name}")
+        {
+            result = ReadRecordSubquery(call, binding);
+            IncludesStructuralQuery = true;
+            recipes.Add(binding.ReplayRecipeId!);
+            return true;
+        }
         if (binding.ReplayRecipeId != binding.SemanticRecipeId ||
             binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
 
-        if (binding.OperationId == "atom.a01.field.condition" && call.Arguments is [var condition] &&
+        if (binding.ResultRuleId == "subquery.scalar-field" && call.Arguments is [var body] &&
+            Read(body.Value, body.Parameter!.Type) is Query<object> scalar && scalar.Projection.Fields is [var column])
+        {
+            result = ScalarField(scalar, column, call);
+            IncludesStructuralQuery = true;
+        }
+        else if (binding.ResultRuleId == "subquery.closed-comparison" ||
+            binding.ResultRuleId == "subquery.captured-comparison" && ReferenceEquals(call, CapturedCall))
+        {
+            result = ReadSubqueryComparison(call);
+            IncludesStructuralQuery = true;
+        }
+        else if (binding.OperationId == "atom.a01.field.condition" && call.Arguments is [var condition] &&
             Read(condition.Value, condition.Parameter!.Type) is Condition predicate) result = Sql.Field(predicate);
         else if (binding.OperationId == "comparison.quantified" && owner == nameof(Sql) &&
             call.Arguments is [var queryArgument] && Read(queryArgument.Value, queryArgument.Parameter!.Type) is Query<object> source)

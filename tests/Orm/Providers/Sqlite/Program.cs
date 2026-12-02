@@ -34,6 +34,9 @@ internal static partial class Program
                 break;
             }
             Check(await query.SingleAsync(session) == 13L);
+            var orderedInteger = Sql.Literal(23).Asc();
+            Check(await Sql.Select(Sql.PercentileCont(0.5m).WithinGroupOrderBy(orderedInteger)).SingleAsync(session) == 23d);
+            Check(await Sql.Select(Sql.PercentileDisc(0.5m).WithinGroupOrderBy(orderedInteger)).SingleAsync(session) == 23m);
             var services = new SqliteServices(SqliteProfile.Create(),SqliteServices.DefaultCodecs);
             Storage(connection,services);
             await CurrentInstant(session, connection, services);

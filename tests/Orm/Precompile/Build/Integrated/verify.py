@@ -11,6 +11,7 @@ import tempfile
 import xml.etree.ElementTree as XML
 
 import dto_projection
+import routine_profiles
 import failed_host
 import generated_input
 import schema_projection
@@ -198,6 +199,7 @@ def verify(root):
     check_pdb()
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
     dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)
+    routine_profiles.verify(root, app / "NuGet.Config", VERSION, env, run)
     query_work.verify(root, app / "NuGet.Config", VERSION, env, run)
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     generated_input.verify(root, env)

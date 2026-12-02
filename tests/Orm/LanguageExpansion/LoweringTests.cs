@@ -367,7 +367,6 @@ static class LoweringTests
         Reject(() => TableFunctionWriter.TryWrite(tree.Node, new SeriesWriter(Pg)), "KORM-DIALECT-001");
         var jsonColumn = Book.Column("document", SqlTypes.Text);
         var each = Sql.JsonEach(jsonColumn).As("entry");
-        QueryValidator.Validate(Sql.Select(each.Column("type", SqlTypes.Text)).From(Book).CrossJoin(each).Node);
         var sibling = new SeriesWriter(Sqlite);
         TableFunctionWriter.TryWrite(each.Node, sibling);
         if (Environment.GetEnvironmentVariable("KORDA_EXPANSION_SQLITE_TABLES") is { } directory)

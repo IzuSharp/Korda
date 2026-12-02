@@ -1,0 +1,28 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CompiledRoutineQueries
+{
+    internal static int Scalar(OrmSession session) => Sql.Select(Sql.Function("korda_fixture_pair",
+        new SqlFunctionSignature<int>(Sql.Name("korda_fixture_pair"), SqlTypes.Int32, "fixture.pair", RoutineVolatility.Immutable,
+            SqlTypes.Int32.Descriptor, SqlTypes.Int32.Descriptor), (IEnumerable<IField>)[Sql.Two(), Sql.One()])).First(session);
+
+    internal static int Captured(Func<int> first, Func<int> second, Func<OrmSession> session) =>
+        Sql.Select(Sql.Function(new SqlFunctionSignature<int>(Sql.Name("korda_fixture_pair"), SqlTypes.Int32, "fixture.pair",
+            RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor, SqlTypes.Int32.Descriptor),
+            Sql.Value(first()), Sql.Value(second()))).First(session());
+
+    internal static int Recovered(Func<int> first, Func<int> second, Func<OrmSession> session) =>
+        Sql.Select(Sql.Function(new SqlFunctionSignature<int>(Sql.Name("korda_fixture_pair"), SqlTypes.Int32, "fixture.pair",
+            RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor, SqlTypes.Int32.Descriptor),
+            Sql.Value(first()), Sql.Value(second())).GetFunctionArguments()[1].AsField(SqlTypes.Int32)).First(session());
+
+    internal static long Aggregate(OrmSession session) =>
+        Sql.Select(Sql.Aggregate(new SqlFunctionSignature<long>(Sql.UnquotedName("count"), SqlTypes.Int64, "fixture.count",
+            RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor), Sql.One())).From(Table.Define(Sql.Name("routine_input"))).First(session);
+
+    internal static long Distinct(OrmSession session) =>
+        Sql.Select(Sql.AggregateDistinct(Sql.UnquotedName("count"), new SqlFunctionSignature<long>(Sql.UnquotedName("count"),
+            SqlTypes.Int64, "fixture.count", RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor), Sql.One()))
+            .From(Table.Define(Sql.Name("routine_input"))).First(session);
+}

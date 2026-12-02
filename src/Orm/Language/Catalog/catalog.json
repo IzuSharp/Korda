@@ -259,19 +259,19 @@
     },
     {
       "Path": "profiles/mariadb-11.8.json",
-      "Sha256": "b2cc6b9b13a4dc02a39d4aa20e0f6820c9e2ac675991e36752d27efa4045bf3f"
+      "Sha256": "d4a9e658560a729d9539d740ebc684fe090058b534a43a1f52cdc7ab3a2be865"
     },
     {
       "Path": "profiles/mysql-8.4.json",
-      "Sha256": "1f36e5c8f2143d1bcc2e8136bc4493e9602effd7871989b57d04aca12001fbaa"
+      "Sha256": "46735f8f874d1a128f1005b50fb02dc7354f6bc9d9e426949a4aa92160e0754a"
     },
     {
       "Path": "profiles/postgresql-18.json",
-      "Sha256": "8989ab69f2e5c3f15b0b2baae01a7ec1eedfff852dd7cfd33aaee3027f982ab8"
+      "Sha256": "2539b8dfc731833ea801d6fb31505eb6580e1240bf868af28f881f852345119b"
     },
     {
       "Path": "profiles/sqlite-3.45.json",
-      "Sha256": "6af4fa6ec9a34e655345aea961902374df2a4a3dab980c3c047f393279f416f9"
+      "Sha256": "918c4dd7f44e9d709b03a77a16acedc78055ab23beb65bf2746e430ee559a684"
     }
   ]
 }

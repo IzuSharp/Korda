@@ -55,6 +55,7 @@ internal static class Program
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Native AOT required.");
         using var db = new SqliteConnection("Data Source=:memory:");
         db.Open();
+        MembershipConsumer.Prepare(db);
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
@@ -71,7 +72,10 @@ internal static class Program
             CheckCarriers(session, int.MaxValue, 3, "alpha", true, 13.125, 4294967299.125m);
             after = Sql.Param("after", SqlTypes.Int32).Id.Value;
             if (after - before != (limit == 32766 ? 1 : 7)) throw new Exception("Unexpected DTO dispatch route.");
+            OperatorPositionConsumer.Verify(session, DatabaseFamily.Sqlite);
+            TextPatternConsumer.Verify(session, DatabaseFamily.Sqlite, limit == 32766);
             MixedIntegerProjection.Check(session, limit == 32766);
+            MembershipConsumer.Verify(session, limit == 32766, SqliteProfile.Create(limit));
             session.DisposeAsync().GetAwaiter().GetResult();
             fail = true;
             Events.Clear();

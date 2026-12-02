@@ -70,6 +70,11 @@ internal static class MySqlResultConversions
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode { Function: FunctionId.Extract } when typeId == "int16":
+                // MariaDB widens the CASE used for a filtered integer extremum.
+                case AggregateCallNode { Operation: AggregateId.Min or AggregateId.Max,
+                    Arguments: [CaseNode { CaseKind: CaseKind.Searched, Operand: null, Branches.Length: 1, Else: null }],
+                    ResultType.Id.Value: var extremumType }
+                    when family == DatabaseFamily.MariaDb && typeId == extremumType && typeId is "int16" or "int32":
                 // These aggregate writers explicitly CAST signed, widening narrow integral results on the wire.
                 case AggregateCallNode { Operation: AggregateId.Mode or AggregateId.MinBy or AggregateId.MaxBy or
                     AggregateId.BitAndAgg or AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitOrAgg or
@@ -109,7 +114,9 @@ internal static class MySqlResultConversions
                     visited ??= new(ReferenceEqualityComparer.Instance);
                     if (!visited.Add(column)) return false;
                     origins ??= Collect(root);
-                    return origins.Column(column.Relation, column.Name.Segments[^1], visited, Carries);
+                    return origins.Column(column.Relation, column.Name.Segments[^1], visited, Carries,
+                        (function, ordinal) => function.Operation == TableFunctionKind.GenerateSeries &&
+                            (ordinal == 0 && typeId == "int32" || ordinal == 1 && function.WithOrdinality && typeId == "int64"));
                 default:
                     return false;
             }

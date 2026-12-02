@@ -11,7 +11,7 @@ internal static class QueryExpressionRewriter
     // Apply every span against the original document. Preserve the caller's complete value,
     // type, connection and session argument syntax (including named arguments and conversions).
     internal static InvocationExpressionSyntax Replace(InvocationExpressionSyntax original, string owner,
-        InvocationExpressionSyntax select, IReadOnlyList<TextChange> scalar, TextChange? session, bool staticCall, bool filtered)
+        ExpressionSyntax select, IReadOnlyList<TextChange> scalar, TextChange? session, bool staticCall, bool filtered)
     {
         var edits = new List<TextChange>();
         void Edit(TextSpan span, string replacement) => edits.Add(new(span, replacement));
@@ -24,7 +24,7 @@ internal static class QueryExpressionRewriter
             if (!filtered)
             {
                 // The plain scalar form stores the field directly. A filtered query owns all its clauses.
-                RemoveSelect(select, edits);
+                RemoveSelect((InvocationExpressionSyntax)select, edits);
             }
         }
         else if (filtered)
@@ -34,8 +34,9 @@ internal static class QueryExpressionRewriter
         }
         else
         {
-            Edit(select.Expression.Span, owner + ".Run");
-            Edit(TextSpan.FromBounds(select.ArgumentList.CloseParenToken.SpanStart,
+            var projection = (InvocationExpressionSyntax)select;
+            Edit(projection.Expression.Span, owner + ".Run");
+            Edit(TextSpan.FromBounds(projection.ArgumentList.CloseParenToken.SpanStart,
                 original.ArgumentList.OpenParenToken.Span.End), ",");
         }
         foreach (var change in scalar) Edit(change.Span, change.NewText!);

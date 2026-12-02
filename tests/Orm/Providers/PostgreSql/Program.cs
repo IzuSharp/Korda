@@ -39,6 +39,8 @@ internal static partial class Program
             Check(await Sql.Select(Sql.CurrentSchema()).SingleAsync(session) == schema);
             Check(await Sql.Select(Sql.CurrentUser()).SingleAsync(session) == settings.Username);
             await Scalar(connection, services);
+            var orderedInteger = Sql.Literal(23).Asc();
+            Check(await Sql.Select(Sql.PercentileDisc(0.5m).WithinGroupOrderBy(orderedInteger)).SingleAsync(session) == 23m);
             foreach (float? number in new float?[] { -1.25f, null })
             {
                 Check(await Sql.Select(Sql.Sum(Sql.Value(number))).SingleAsync(session) == number);

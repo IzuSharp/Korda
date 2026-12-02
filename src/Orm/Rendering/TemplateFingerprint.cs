@@ -12,6 +12,17 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
     private readonly Dictionary<NestedShapeDescriptor, byte[]> nestedHashes = new(ReferenceEqualityComparer.Instance);
     private static readonly UTF8Encoding Utf8 = new(false, true);
 
+    internal static string Routine(SqlName name, FunctionCategory category, bool distinct, ImmutableArray<SqlTypeDescriptor> parameters,
+        SqlTypeDescriptor result, SqlVolatility volatility, string capability)
+    {
+        using var bytes = new MemoryStream();
+        using var writer = new BinaryWriter(bytes, Utf8);
+        var signature = new TemplateFingerprint(writer);
+        signature.Text("declared-native-routine-v1");
+        signature.Fields(name, category, distinct, parameters, result, volatility, capability);
+        return Convert.ToHexStringLower(SHA256.HashData(bytes.GetBuffer().AsSpan(0, checked((int)bytes.Length))));
+    }
+
     internal static TemplateId Declared(string sql, SqlProfile profile, TemplateLayout layout, ResultShape? result)
     {
         if (result is not null) ValidateResult(result);
