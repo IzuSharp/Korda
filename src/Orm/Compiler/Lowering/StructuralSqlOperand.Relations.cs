@@ -94,6 +94,12 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(id);
             return true;
         }
+        else if (binding.ResultRuleId == "query.closed-lock" && id == binding.SemanticRecipeId &&
+            id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
+        {
+            result = StructuralSelectOperations.ApplyLock(method.Name, ReadArguments());
+            IncludesStructuralQuery = true;
+        }
         else if (binding.ResultRuleId == "query.closed-filter" && id == binding.SemanticRecipeId &&
             id == "Korda.Orm." + method.ContainingType.Name + "." + method.Name)
         {
