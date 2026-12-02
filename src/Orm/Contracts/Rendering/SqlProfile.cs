@@ -52,7 +52,8 @@ public sealed record SqlProfile(DatabaseFamily Family, Version MinimumVersion,
                 ulong.TryParse(value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var length) &&
                 length >= 4 && value == length.ToString(System.Globalization.CultureInfo.InvariantCulture),
             _ => false
-        } || RoutineProfileSettings.IsSetting(key, value);
+        } || RoutineProfileSettings.IsSetting(key, value) ||
+        Family == DatabaseFamily.PostgreSql && RoutineProfileSettings.IsTableSetting(key, value);
 
     /// <summary>Compares the complete immutable metadata, including every setting.</summary>
     public bool Equals(SqlProfile? other)

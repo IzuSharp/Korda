@@ -11,10 +11,13 @@ def verify(root, config, version, env, run):
     sys.path.insert(0, str(corpus))
     try:
         from table_function_sources import write
+        from result_function_sources import write as write_result_functions
     finally:
         sys.path.remove(str(corpus))
     app = root / "table-function-sources"
     write(app, sqlite_only=True)
+    result_functions = write_result_functions(app, sqlite_only=True)
+    shutil.copyfile(Path(__file__).with_name("ResultFunctionConsumer.cs.txt"), app / "ResultFunctionConsumer.cs")
     shutil.copyfile(corpus / "TableFunctionSourceConsumer.cs.txt", app / "TableFunctionSourceConsumer.cs")
     shutil.copyfile(config, app / "NuGet.Config")
     project = app / "Consumer.csproj"
@@ -32,6 +35,7 @@ foreach (int limit in new[] {32766,41})
     var checks = new TableFunctionSourceConsumer(session, profile.Family);
     checks.VerifyFiniteRows();
     Q03TableFunctionsControls.Run(checks.Check);
+    ResultFunctionConsumer.Verify(session, profile);
 }
 ''')
     run("dotnet", "run", "--project", project, "-c", "Release", env=env)
@@ -43,6 +47,7 @@ foreach (int limit in new[] {32766,41})
     controls = [s for s in sites if s["source"]["logicalPath"] == "TableFunctionSourceConsumer.cs"]
     assert len(controls) == 4 and all(s["classification"] == "RuntimeExplicit" for s in controls)
     sites = [s for s in sites if s not in controls]
+    rows.update({case["method"]: dict(case, operation="relation.unnest", refusal="relation.function-table") for case in result_functions})
     assert len(sites) == 2 * len(rows) and sum(s["classification"] == "RuntimeExplicit" for s in sites) == len(rows)
     rejected = set()
     for site in sites:
@@ -64,7 +69,7 @@ foreach (int limit in new[] {32766,41})
             rejected.add(f'{path}({source["startLine"]},')
         else:
             assert site["classification"] == "Compiled" and len(site["templates"]) == 1, site
-    assert not rows and len(rejected) == 1
+    assert not rows and len(rejected) == 1 + len(result_functions)
     strict = subprocess.run(["dotnet", "build", project, "-c", "Release", "--no-restore", "-m:1",
                              "-p:KordaOrmPrecompileMode=Require"], env=env, capture_output=True, text=True)
     errors = [line for line in strict.stdout.splitlines() if ": error " in line]

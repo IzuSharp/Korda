@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "401a33a8637fd20d2ea47c93486aa1d8f8b1e6e79ac2727f1b78ffcf4fdd2715";
+    internal const string Hash = "b0fea6fc275df8d8facc6782348886db39e6de855df316ec196ff1f2a4419a93";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -5633,6 +5633,8 @@ internal static class ExpansionCatalog
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.unnest", "finite-elements", SqlCapabilityState.Native,
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("relation.unnest", "relation.unnest.result-function", SqlCapabilityState.Native,
+            [], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("relation.values", "default", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "int16", SqlCapabilityState.Emulated,
@@ -13022,6 +13024,8 @@ internal static class ExpansionCatalog
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, "array.sql-type", [], CommandTransportRequirement.Any),
         new("relation.unnest", "finite-elements", SqlCapabilityState.Emulated,
             ["table-function.shape", "scope.lexical"], "relation.unnest.finite-elements", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.unnest", "relation.unnest.result-function", SqlCapabilityState.Unsupported,
+            [], null, ExpansionPhase.None, "relation.function-table", [], CommandTransportRequirement.Any),
         new("relation.values", "default", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "int16", SqlCapabilityState.Emulated,
@@ -20534,6 +20538,8 @@ internal static class ExpansionCatalog
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, "array.sql-type", [], CommandTransportRequirement.Any),
         new("relation.unnest", "finite-elements", SqlCapabilityState.Emulated,
             ["table-function.shape", "scope.lexical"], "relation.unnest.finite-elements", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.unnest", "relation.unnest.result-function", SqlCapabilityState.Unsupported,
+            [], null, ExpansionPhase.None, "relation.function-table", [], CommandTransportRequirement.Any),
         new("relation.values", "binary", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "boolean", SqlCapabilityState.Emulated,
@@ -28125,6 +28131,8 @@ internal static class ExpansionCatalog
             ["table-function.shape", "scope.lexical"], null, ExpansionPhase.None, "array.sql-type", [], CommandTransportRequirement.Any),
         new("relation.unnest", "finite-elements", SqlCapabilityState.Emulated,
             ["table-function.shape", "scope.lexical"], "relation.unnest.finite-elements", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
+        new("relation.unnest", "relation.unnest.result-function", SqlCapabilityState.Unsupported,
+            [], null, ExpansionPhase.None, "relation.function-table", [], CommandTransportRequirement.Any),
         new("relation.values", "binary", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "boolean", SqlCapabilityState.Emulated,

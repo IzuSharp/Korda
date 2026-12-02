@@ -100,12 +100,16 @@ internal sealed record NamedFunctionNode(SqlName Name, FunctionCategory Category
     public ImmutableArray<SqlTypeDescriptor> ParameterTypes { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ParameterTypes);
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
 }
+internal sealed record TableRoutineDeclaration(SqlName Name, ImmutableArray<SqlTypeDescriptor> ParameterTypes,
+    ImmutableArray<ResultColumn> Columns, SqlVolatility Volatility, string CapabilityId);
+
 internal sealed record TableFunctionNode(SqlName? Name, TableFunctionKind Operation,
     ImmutableArray<SqlNode> Arguments, ImmutableArray<ResultColumn> Columns,
     bool WithOrdinality, string? OrdinalityColumn, bool Lateral, string Alias,
     RelationId Relation, string CapabilityId) : SqlNode(NodeKind.TableFunction)
 {
     public ImmutableArray<SqlNode> Arguments { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Arguments);
+    internal TableRoutineDeclaration? Routine { get; init; }
     /// <summary>The ordered columns of this declaration.</summary>
     public ImmutableArray<ResultColumn> Columns { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Columns);
 }

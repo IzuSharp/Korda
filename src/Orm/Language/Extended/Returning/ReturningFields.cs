@@ -60,15 +60,15 @@ internal static class ReturningFields
     {
         if (target.DeclaredColumns.IsEmpty)
             throw DmlValidator.Invalid("Returning", "Returning all fields requires complete target column metadata.");
-        return Sql.SelectDynamic([.. target.DeclaredColumns.Select(Field)]).Projection;
+        return Sql.SelectDynamic([.. target.DeclaredColumns.Select(column => Field(column, "Returning"))]).Projection;
     }
 
     // Rebuild only the closed scalar carriers supported by DynamicRecord. Each field
     // keeps the exact declared facets, nullability, conversion and snapshot policy.
-    private static IField Field(ColumnNode column)
+    internal static IField Field(ColumnNode column, string operation)
     {
         if (!SqlSemanticBuilder.SupportsDynamicCell(column.Type))
-            throw new KordaOrmException("KORM-MAP-002", "Returning", "The declared column requires a statically typed projection.")
+            throw new KordaOrmException("KORM-MAP-002", operation, "The declared column requires a statically typed projection.")
                 { ColumnAlias = column.Name.Segments[0] };
         bool nullable = column.Type.Nullability == SqlNullability.Nullable;
         return column.Type.Id.Value switch
@@ -88,7 +88,7 @@ internal static class ReturningFields
             "time" => nullable ? Rebind(SqlTypes.NullableTime) : Rebind(SqlTypes.Time),
             "timestamp" => nullable ? Rebind(SqlTypes.NullableTimestamp) : Rebind(SqlTypes.Timestamp),
             "timestamptz" => nullable ? Rebind(SqlTypes.NullableTimestampTz) : Rebind(SqlTypes.TimestampTz),
-            _ => throw DmlValidator.Invalid("Returning", "Unknown dynamic scalar type.")
+            _ => throw DmlValidator.Invalid(operation, "Unknown dynamic scalar type.")
         };
         IField Rebind<T>(SqlType<T> shape) =>
             new Field<T>(new SqlType<T>(column.Type, shape.Snapshot), column, ParameterValues.Empty);

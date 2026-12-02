@@ -16,6 +16,19 @@ public static class DeclaredRoutineProfiles
         return allowDistinct ? Add(profile, routine, FunctionCategory.Aggregate, true) : profile;
     }
 
+    /// <summary>Registers the complete input and output signature of a native PostgreSQL set-returning function.</summary>
+    public static SqlProfile WithTableRoutine<T>(this SqlProfile profile, SqlTableFunctionSignature<T> routine)
+    {
+        ArgumentNullException.ThrowIfNull(profile);
+        ArgumentNullException.ThrowIfNull(routine);
+        if (profile.Family != DatabaseFamily.PostgreSql) throw ExpansionSelect.Unsupported(profile, "relation.function-table");
+        string key = RoutineProfileSettings.Prefix + TemplateFingerprint.TableRoutine(routine.Declaration);
+        return profile with { Settings = profile.Settings.SetItem(key, "table") };
+    }
+
+    internal static bool Matches(SqlProfile profile, TableRoutineDeclaration routine) =>
+        profile.Settings.TryGetValue(RoutineProfileSettings.Prefix + TemplateFingerprint.TableRoutine(routine), out var kind) && kind == "table";
+
     private static SqlProfile Add<T>(SqlProfile profile, SqlFunctionSignature<T> routine, FunctionCategory category, bool distinct)
     {
         ArgumentNullException.ThrowIfNull(profile);
