@@ -23,6 +23,11 @@ internal static class PostgresJsonValueCases
             SaveQueries("json-jsonb-" + i, jsonQuery.Returning(Sql.NullableJsonbType), Sql.NullableJsonbType);
             SaveQueries("jsonb-json-" + i, jsonbQuery.Returning(Sql.NullableJsonType), Sql.NullableJsonType);
             SaveQueries("jsonb-jsonb-" + i, jsonbQuery.Returning(Sql.NullableJsonbType), Sql.NullableJsonbType);
+            SaveTyped("text", SqlTypes.NullableText);
+            SaveTyped("text2", SqlTypes.NullableText.Length(2));
+            SaveTyped("bytea", SqlTypes.NullableBinary);
+            SaveTyped("json", Sql.NullableJsonType);
+            SaveTyped("jsonb", Sql.NullableJsonbType);
             SaveTyped("bool", SqlTypes.NullableBoolean);
             SaveTyped("i16", SqlTypes.NullableInt16);
             SaveTyped("i32", SqlTypes.NullableInt32);
@@ -46,6 +51,13 @@ internal static class PostgresJsonValueCases
                     .Returning(type).DefaultOnEmpty(e).DefaultOnError(r));
                 Save("typed-jsonb-" + name + "-" + i, Sql.JsonbValue(rows.Column("d", Sql.NullableJsonbType), path)
                     .Returning(type).DefaultOnEmpty(e).DefaultOnError(r));
+                SaveQueries("typed-query-json-" + name + "-" + i, jsonQuery.Returning(type), type);
+                SaveQueries("typed-query-jsonb-" + name + "-" + i, jsonbQuery.Returning(type), type);
+                if (i == 0 && name == "i32")
+                {
+                    Save("int-query-empty-array", jsonQuery.Returning(type).WithJsonOnEmpty(JsonPathOutcome.EmptyArray).DefaultOnError(r));
+                    Save("int-query-error-object", jsonQuery.Returning(type).DefaultOnEmpty(e).WithJsonOnError(JsonPathOutcome.EmptyObject));
+                }
             }
             if (i == 0)
             {

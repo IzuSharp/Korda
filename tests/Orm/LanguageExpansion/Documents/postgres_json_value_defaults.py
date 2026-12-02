@@ -74,11 +74,22 @@ def verify(directory, run):
                 observed = literal(f"SELECT ({expression})::text" + source)
                 expected = literal(f"SELECT ({reference})::text" + source)
                 comparisons.append(f"SELECT pg_temp.observed({observed}) = pg_temp.observed({expected})")
+    for label, clauses in (("empty-array", "EMPTY ARRAY ON EMPTY DEFAULT 7 ON ERROR"),
+                           ("error-object", "DEFAULT 7 ON EMPTY EMPTY OBJECT ON ERROR")):
+        expression = (directory / f"postgres-correlated-int-query-{label}.sql").read_text()
+        native = f"JSON_QUERY(d,'$.n' RETURNING integer {clauses})"
+        for data in (None, "{}", '{"n":73}', '{"n":"x"}', '[{"n":7},{"n":1}]'):
+            source = f" FROM (VALUES ({literal(data)}::json,7,7)) input(d,e,r)"
+            observed = literal(f"SELECT ({expression})::text" + source)
+            expected = literal(f"SELECT ({native})::text" + source)
+            comparisons.append(f"SELECT pg_temp.observed({observed}) = pg_temp.observed({expected})")
     assert run(setup + ";".join(comparisons)).splitlines() == ["t"] * len(comparisons)
 
 
 def verify_typed_values(directory, run, paths, documents, literal):
     types = [
+        ("text", "text", "E", ""), ("text2", "varchar(2)", "E", ""),
+        ("bytea", "bytea", "e", ""), ("json", "json", "[]", "null"), ("jsonb", "jsonb", "[]", "null"),
         ("bool", "boolean", "true", "false"),
         ("i16", "smallint", "-97", "0"), ("i32", "integer", "-97", "0"), ("i64", "bigint", "-97", "0"),
         ("f32", "real", "-0.7333333", "0"), ("f64", "double precision", "-0.73333333333333339", "0"),
@@ -102,9 +113,17 @@ def verify_typed_values(directory, run, paths, documents, literal):
                 for empty, error in ((e, r), (None, e)):
                     ef, rf = f"{literal(empty)}::{target}", f"{literal(error)}::{target}"
                     native = f"JSON_VALUE(d,{literal(path)} RETURNING {target} DEFAULT {ef} ON EMPTY DEFAULT {rf} ON ERROR)"
-                    queries.append(f"SELECT count(*) FROM (VALUES {rows}) docs(d) CROSS JOIN (SELECT {ef} AS e,{rf} AS r) defaults "
-                                   f"WHERE ({expression}) IS DISTINCT FROM ({native})")
-                    identities.append((path, empty, error))
+                    cast = "::text" if target == "json" else ""
+                    def compare(actual, expected, wrapper):
+                        queries.append(f"SELECT count(*) FROM (VALUES {rows}) docs(d) CROSS JOIN (SELECT {ef} AS e,{rf} AS r) defaults "
+                                       f"WHERE ({actual}){cast} IS DISTINCT FROM ({expected}){cast}")
+                        identities.append((path, empty, error, wrapper))
+                    compare(expression, native, "scalar")
+                    for label, wrapping in (("without", "WITHOUT WRAPPER"), ("conditional", "WITH CONDITIONAL WRAPPER"),
+                                            ("unconditional", "WITH UNCONDITIONAL WRAPPER")):
+                        query = (directory / f"postgres-correlated-typed-query-{storage}-{name}-{i}-{label}.sql").read_text()
+                        oracle = f"JSON_QUERY(d,{literal(path)} RETURNING {target} {wrapping} DEFAULT {ef} ON EMPTY DEFAULT {rf} ON ERROR)"
+                        compare(query, oracle, label)
             result = run("SET DateStyle='SQL, DMY'; SET timezone='Europe/Paris'; SET extra_float_digits=-2; " + ";".join(queries)).splitlines()
             assert len(result) == len(queries)
             for count, identity in zip(result, identities, strict=True):
