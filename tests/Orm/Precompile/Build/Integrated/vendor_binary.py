@@ -37,6 +37,9 @@ foreach (int limit in new[] { 32766, 41 })
     good = pointer.read_bytes()
     manifest = pointer.parent / "generations" / json.loads(good)["inputHash"] / "manifest.json"
     sites = json.loads(manifest.read_bytes())["sites"]
+    buffer_checks = [site for site in sites if site["source"]["logicalPath"] == "VendorBinarySourceConsumer.cs"]
+    assert len(buffer_checks) == 1 and buffer_checks[0]["classification"] == "RuntimeExplicit"
+    sites = [site for site in sites if site not in buffer_checks]
     assert len(sites) == len(rows) * 2 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == len(rows)
     expected = {row["method"]: row for row in rows}
     locations = set()

@@ -102,7 +102,7 @@ internal sealed class VendorBinarySourceConsumer(DbConnection db, OrmSession ses
         var query = Sql.Select(Sql.VendorAesEncrypt(data, key));
         Array.Fill<byte>(data, 0);
         Array.Fill<byte>(key, 0);
-        if (!Apply("AES_DECRYPT(@v, X'010203')", query.Single(session)).SequenceEqual(Message))
+        if (query.Single(session) is not byte[] encoded || !Apply("AES_DECRYPT(@v, X'010203')", encoded).SequenceEqual(Message))
             throw new InvalidDataException("AES lost the original bytes or reversed its captured operands.");
     }
 
