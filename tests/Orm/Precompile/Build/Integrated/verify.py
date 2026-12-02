@@ -33,6 +33,7 @@ import series_sources
 import value_relations
 import alias_hints
 import sample_sources
+import filtered_tables
 import profile_dispositions
 import query_work
 import rejected_outputs
@@ -251,6 +252,7 @@ def verify(root):
     value_relations.verify(root, app / "NuGet.Config", VERSION, env, run)
     alias_hints.verify(root, app / "NuGet.Config", VERSION, env, run)
     sample_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
+    filtered_tables.verify(root, app / "NuGet.Config", VERSION, env, run)
     physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
     table_ddl_wire.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_cast_wire.verify(root, app / "NuGet.Config", VERSION, env, run)
