@@ -53,6 +53,7 @@ if (terminalSpans.Count == 0 || sites.Length != terminalSpans.Count ||
     !terminalSpans.SetEquals(sites.Select(site => site.Site.SourceSpan)))
     throw new Exception("The compiler did not locate exactly the bound execution terminals in the original consumer.");
 var replacements = new List<SiteReplacement>();
+var corruptTargets = new HashSet<string>(StringComparer.Ordinal);
 foreach (var site in sites)
 {
     if (site.Plan is not { } plan) throw new Exception(site.Diagnostic?.Message);
@@ -67,6 +68,8 @@ foreach (var site in sites)
     if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var repeat, out _) ||
         repeat.GeneratedSource != replacement.GeneratedSource || repeat.Replacement.ToFullString() != replacement.Replacement.ToFullString())
         throw new Exception("Emission changed across identical inputs.");
+    if (originalModel.GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name is "IntegrityQuery" or "IntegrityMutation")
+        corruptTargets.Add(replacement.GeneratedPath);
     replacements.Add(replacement);
     Reject(() => CompiledSiteEmitter.TryEmit(compilation, plan with { Site = site.Site with { SourceChecksum = "" } }, out _, out _));
 }
@@ -111,8 +114,35 @@ foreach (var replacement in replacements)
     if (compiled.Length != variants.Length || compiled.Any(m => m.Name != expected.Name) || replay.OriginalDefinition.GetDocumentationCommentId() != expected.GetDocumentationCommentId())
         throw new Exception($"The {expected.Name} site lost a compiled dispatch or replayed {replay.Name}.");
 }
+if (corruptTargets.Count != 2) throw new InvalidDataException("Both fault-injection sites must have a generated helper.");
 foreach (var document in output.SyntaxTrees)
-    File.WriteAllText(Path.Combine(args[1], Path.GetFileName(document.FilePath)), document.GetRoot().ToFullString());
+{
+    var root = document.GetRoot();
+    if (corruptTargets.Contains(document.FilePath))
+    {
+        // Change only the rendered template identity after successful emission and rebind.
+        // A different, syntactically valid hash must still disagree with the factory.
+        var id = root.DescendantNodes().OfType<ObjectCreationExpressionSyntax>()
+            .Single(node => node.Type.ToString() == "global::Korda.Orm.TemplateId").ArgumentList!.Arguments.Single().Expression;
+        var originalId = ((LiteralExpressionSyntax)id).Token.ValueText;
+        string alteredId = (originalId[0] == '0' ? "1" : "0") + originalId[1..];
+        root = root.ReplaceNode(id, SyntaxFactory.LiteralExpression(SyntaxKind.StringLiteralExpression, SyntaxFactory.Literal(alteredId)));
+    }
+    File.WriteAllText(Path.Combine(args[1], Path.GetFileName(document.FilePath)), root.ToFullString());
+}
+
+var control = sites.First(s => s.Plan?.Variants.Length == 1).Plan!;
+var variantControl = control.Variants.Single();
+var profileControl = control.ProfileCandidates.First();
+var templateControl = variantControl.Templates[profileControl.Name];
+var layoutControl = control.BindingBoundaries.Single().Layouts[new(variantControl.VariantIndex, profileControl.Name)];
+var crossedId = new TemplateId((templateControl.TemplateId.Value[0] == '0' ? "1" : "0") + templateControl.TemplateId.Value[1..]);
+try
+{
+    ParameterFactoryEmitter.IdentityGuard(0, templateControl with { TemplateId = crossedId }, layoutControl);
+    throw new InvalidOperationException("A valid but crossed template identity reached code generation.");
+}
+catch (Korda.Orm.Precompile.Protocol.ProtocolException error) when (error.Code == "ORMPC022") { }
 
 var first = replacements[0];
 Reject(() => RewriteVerifier.Apply(compilation, [first, first]));

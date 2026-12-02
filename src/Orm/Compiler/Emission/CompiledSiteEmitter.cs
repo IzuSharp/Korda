@@ -5,6 +5,7 @@ using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Metadata;
 using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
+using Korda.Orm.Precompile.Protocol;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -254,7 +255,8 @@ internal static class CompiledSiteEmitter
             {
                 if (!variant.Templates.TryGetValue(candidate.Name, out var template) || template.Profile != candidate.Profile ||
                     !boundary.Layouts.TryGetValue(new(variant.VariantIndex, candidate.Name), out var layout))
-                    throw RewriteVerifier.Invalid("The template, layout and dispatch profiles differ.");
+                    throw new ProtocolException("ORMPC022", "The generated dispatch has no matching template and layout for its profile.");
+                string checkedFactory = ParameterFactoryEmitter.IdentityGuard(index, template, layout);
                 string profile = "Profile" + index;
                 fields.AppendLine($"    private static readonly {Orm}SqlProfile {profile} = {StaticTemplateEmitter.Profile(template.Profile, guarded)};");
                 if (plan.IsNonQuery)
@@ -262,7 +264,7 @@ internal static class CompiledSiteEmitter
                     fields.AppendLine($"    private static readonly {Orm}RenderedMutationTemplate Template{index} = {StaticTemplateEmitter.Command(template, profile)};");
                     string commandFactory = plan.ClosedMutationCommand?.Mutation.Node is KeyedMergeNode { Source: QuerySource }
                         ? Exec + "CompiledCommand<Args>.ForKeyedQuery" : "new";
-                    fields.AppendLine($"    private static readonly {Exec}CompiledCommand<Args> Plan{index} = {commandFactory}(Template{index}, Validate{index}, static s => new Factory{index}(s));");
+                    fields.AppendLine($"    private static readonly {Exec}CompiledCommand<Args> Plan{index} = {checkedFactory}{commandFactory}(Template{index}, Validate{index}, static s => new Factory{index}(s));");
                 }
                 else
                 {
@@ -274,7 +276,7 @@ internal static class CompiledSiteEmitter
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     string create = template.RenderRelationCount == 0 ? "new" : Exec + $"CompiledQuery<Args,{resultType}>.ForRenderedRelations";
                     string relations = template.RenderRelationCount == 0 ? "" : ", " + template.RenderRelationCount.ToString(System.Globalization.CultureInfo.InvariantCulture);
-                    fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = {create}(Template{index}, Validate{index}, static s => new Factory{index}(s){relations});");
+                    fields.AppendLine($"    private static readonly {Exec}CompiledQuery<Args,{resultType}> Plan{index} = {checkedFactory}{create}(Template{index}, Validate{index}, static s => new Factory{index}(s){relations});");
                 }
                 fields.AppendLine(ParameterFactoryEmitter.Write(index, template, layout, plan.Captures));
                 string matches = guarded ? $"{Exec}OrmSession.MatchesCompiledProfile(session, {profile})" : $"session.Profile == {profile}";

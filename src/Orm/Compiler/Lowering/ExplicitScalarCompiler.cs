@@ -65,7 +65,7 @@ internal static class ExplicitScalarCompiler
                 throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
             templates.Add(profile.Name, new(template.Id, template.Sql, profile.Profile, template.Parameters,
                 template.Lists, template.Result) { AppliedRuleIds = template.AppliedRules, SessionRequirement = template.Requirement });
-            layouts.Add(new(0, profile.Name), new([], [.. template.Parameters.Select(p =>
+            layouts.Add(new(0, profile.Name), new(template.Id, [], [.. template.Parameters.Select(p =>
             {
                 int slot = (int)p.Slot.Value - 1;
                 return slot < capturesCount ? new OccurrenceTokenBinding(p.Ordinal, slot, -1, TokenSourceKind.CaptureSlot, slot, slot) :

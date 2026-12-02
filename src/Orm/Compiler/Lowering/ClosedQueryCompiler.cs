@@ -27,7 +27,7 @@ internal static class ClosedQueryCompiler
             if (!t.Parameters.IsEmpty || !t.Lists.IsEmpty)
                 throw new ProfileLoweringException("ORMPC004", "A closed query cannot contain unproved parameter captures.");
             templates.Add(candidate.Name, new(t.Id, t.Sql, candidate.Profile, t.Parameters, t.Lists, t.Result) { AppliedRuleIds = t.AppliedRules, RenderRelationCount = relations });
-            layouts.Add(new(0, candidate.Name), new([], []));
+            layouts.Add(new(0, candidate.Name), new(t.Id, [], []));
         }
         var steps = ImmutableArray.CreateBuilder<EvaluationStep>();
         foreach (var argument in terminal.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue && a.Parameter!.Ordinal != 0))

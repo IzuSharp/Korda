@@ -1098,6 +1098,37 @@ internal static partial class Program
     private static int? EmptyChoices(OrmSession session, long index) =>
         Sql.Select(Sql.Choose<int, int?>(Sql.Value(checked((int)Read(index, "index"))), SqlTypes.NullableInt32)).First(Read(session, "session"));
 
+    private static int IntegrityQuery(OrmSession session) =>
+        Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Int32)).First(Read(session, "session"));
+
+    private static int IntegrityMutation(OrmSession session)
+    {
+        var target = Table.Define(Sql.Name("integrity_target"));
+        return Sql.InsertInto(target).Columns(target.Column("id", SqlTypes.Int32)).Values(Read(7, "value")).Execute(Read(session, "session"));
+    }
+
+    private static void CheckCorruptDispatch(SqliteConnection connection, OrmSession session)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TABLE integrity_target (id INTEGER NOT NULL)";
+        command.ExecuteNonQuery();
+        foreach (Func<OrmSession, int> execute in new Func<OrmSession, int>[] { IntegrityQuery, IntegrityMutation })
+        {
+            Events.Clear();
+            try
+            {
+                _ = execute(session);
+                throw new InvalidOperationException("A corrupted dispatch executed or replayed an ordinary query.");
+            }
+            catch (TypeInitializationException error) when (error.InnerException is KordaOrmException
+                { Code: "ORMPC022", Operation: "CompiledDispatch" }) { }
+            if (string.Join(",", Events) != "value,session")
+                throw new InvalidOperationException("Corrupt dispatch changed caller evaluation: " + string.Join(",", Events));
+        }
+        command.CommandText = "SELECT count(*) FROM integrity_target";
+        if ((long)command.ExecuteScalar()! != 0) throw new InvalidOperationException("Corrupt dispatch wrote a row.");
+    }
+
     public static void Main()
     {
         if (RuntimeFeature.IsDynamicCodeSupported) throw new InvalidOperationException("Expected Native AOT.");
@@ -1106,6 +1137,7 @@ internal static partial class Program
         foreach (int limit in new[] { 32766, 41 })
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
+            if (limit == 32766) CheckCorruptDispatch(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
             CheckFrozenWrites(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), connection, limit == 32766);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckConditionalFieldList(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));

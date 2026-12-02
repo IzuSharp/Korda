@@ -113,7 +113,7 @@ internal static partial class ExplicitScalarEmitter
             string construction = setting ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, binding.ValueType.Keyword,
                 binding.Declaration is { EnumName: not null } declared ? declared : null);
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
-            fields.AppendLine($"    private static readonly {planType} Plan{i} = new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
+            fields.AppendLine($"    private static readonly {planType} Plan{i} = {ParameterFactoryEmitter.IdentityGuard(i, template, layout)}new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));
             profiles.AppendLine(combined
                 ? $"        if (profile == Profile{i}) return new(Plan{i}, BindWindow{i}(query, values ?? {Orm}ParameterValues.Empty), null);"
