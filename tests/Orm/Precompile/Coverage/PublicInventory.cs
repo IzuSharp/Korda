@@ -69,6 +69,7 @@ internal static class PublicInventory
         }
         if (unknown.Count > 0)
             throw new InvalidDataException("Unclassified public overloads in source-catalogue method groups: " + string.Join(", ", unknown));
+        ExtensionSpellingCases.Verify(resolved);
         Console.WriteLine($"Resolved {resolved.Count} distinct source-catalogue method identities in actual CLR metadata.");
     }
 }
