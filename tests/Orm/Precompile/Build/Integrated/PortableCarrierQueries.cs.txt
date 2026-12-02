@@ -6,6 +6,8 @@ namespace Ledger;
 public enum State { Open = 3, Closed = 7 }
 public enum Rank { Low = 13, High = 89 }
 public sealed record Summary(int Count);
+public readonly record struct Credit(int Amount);
+public sealed record WideSummary(int? Count, byte[] Data);
 
 internal static class CarrierQueries
 {
@@ -17,4 +19,14 @@ internal static class CarrierQueries
 
     internal static Summary Row(Func<int> read, OrmSession session) =>
         Sql.Select(Sql.Project<Summary>(Sql.Value(read()).As("Count"))).Single(session);
+
+    internal static Credit Balance(Credit value, OrmSession session) =>
+        Sql.Select(Sql.PostgresType<Credit>(PostgresTypeFamily.Domain, Sql.Name("ledger", "credit"), "domain.base", x => x).Value(value)).Single(session);
+
+    internal static WideSummary Wide(Func<int?> read, byte[] data, OrmSession session) =>
+        Sql.Select(Sql.Project<WideSummary>(Sql.Value(read(), SqlTypes.NullableInt32).As("Count"),
+            Sql.Value(data, SqlTypes.Binary).As("Data"))).Single(session);
+
+    internal static Credit ProjectBalance(int amount, OrmSession session) =>
+        Sql.Select(Sql.Project<Credit>(Sql.Value(amount).As("Amount"))).Single(session);
 }

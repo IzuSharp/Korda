@@ -24,14 +24,15 @@ internal static class PortableDomainCarrierCases
             namespace Ledger {
                 public enum State { Open = 3, Closed = 7 }
                 public readonly record struct Credit(int Amount);
-                public sealed record Report(int Count);
+                public sealed record Report(int? Count, byte[] Data);
                 public static class Read {
                     public static State Status(State value, OrmSession session) =>
                         Sql.Select(Sql.PostgresType<State>(PostgresTypeFamily.Enum, Sql.Name("ledger", "state"), "enum.labels", x => x).Value(value)).Single(session);
                     public static Credit Amount(Func<Credit> read, OrmSession session) =>
                         Sql.Select(Sql.PostgresType<Credit>(PostgresTypeFamily.Domain, Sql.Name("ledger", "credit"), "domain.base", x => x).Value(read())).Single(session);
-                    public static Report Row(OrmSession session) =>
-                        Sql.Select(Sql.Project<Report>(Sql.One().As("Count"))).Single(session);
+                    public static Report Row(int? count, byte[] data, OrmSession session) =>
+                        Sql.Select(Sql.Project<Report>(Sql.Value(count, SqlTypes.NullableInt32).As("Count"),
+                            Sql.Value(data, SqlTypes.Binary).As("Data"))).Single(session);
                 }
             }
             """;
@@ -39,6 +40,7 @@ internal static class PortableDomainCarrierCases
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("LedgerSource.cs"));
         var compilation = basis.WithAssemblyName(assembly).AddSyntaxTrees(tree);
         var catalog = MethodBindingCatalog.Core;
+        using var image = new MemoryStream();
         int loads = 0;
         Assembly? Resolve(AssemblyLoadContext context, AssemblyName name)
         {
@@ -80,7 +82,8 @@ internal static class PortableDomainCarrierCases
                 if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var error)) throw new Exception(error);
                 edits.Add(edit);
             }
-            RewriteVerifier.Apply(compilation, edits);
+            var emitted = RewriteVerifier.Apply(compilation, edits).Emit(image);
+            if (!emitted.Success) throw new InvalidDataException(string.Join("\n", emitted.Diagnostics));
         }
         finally
         {
@@ -89,5 +92,40 @@ internal static class PortableDomainCarrierCases
         }
         if (loads != 0 || AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == assembly))
             throw new InvalidDataException("The application assembly entered the compiler host.");
+        image.Position = 0;
+        VerifyRuntimeDescriptors(image);
+    }
+
+    private static void VerifyRuntimeDescriptors(Stream image)
+    {
+        var runtime = new AssemblyLoadContext("EmittedCarrierConsumer", isCollectible: true);
+        try
+        {
+            var app = runtime.LoadFromStream(image);
+            var state = app.GetType("Ledger.State", throwOnError: true)!;
+            var credit = app.GetType("Ledger.Credit", throwOnError: true)!;
+            var report = app.GetType("Ledger.Report", throwOnError: true)!;
+            var expected = new Dictionary<Type, Type[]> { [state] = [state], [credit] = [credit], [report] = [typeof(int?), typeof(byte[])] };
+            var counts = new Dictionary<Type, int>();
+            foreach (var helper in app.GetTypes().Where(t => t.Namespace == "Korda.Orm.Generated"))
+            foreach (var field in helper.GetFields(BindingFlags.NonPublic | BindingFlags.Static))
+            {
+                var type = field.FieldType;
+                if (!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(RenderedTemplate<>)) continue;
+                var row = type.GenericTypeArguments.Single();
+                var columns = expected[row];
+                var template = field.GetValue(null);
+                var shape = (ResultShape)type.GetProperty(nameof(RenderedTemplate<int>.Result))!.GetValue(template)!;
+                var parameters = (ImmutableArray<ParameterOccurrence>)type.GetProperty(nameof(RenderedTemplate<int>.Parameters))!.GetValue(template)!;
+                if (!shape.Columns.Select(c => c.Type.ClrType).SequenceEqual(columns) ||
+                    !shape.Members.Select(m => m.LogicalType.ClrType).SequenceEqual(columns) ||
+                    !parameters.Select(p => p.Type.ClrType).SequenceEqual(columns))
+                    throw new InvalidDataException($"Generated parameters or row columns lost the runtime carrier on {row}.");
+                counts[row] = counts.GetValueOrDefault(row) + 1;
+            }
+            if (counts.GetValueOrDefault(state) != 1 || counts.GetValueOrDefault(credit) != 1 || counts.GetValueOrDefault(report) != 4)
+                throw new InvalidDataException("The runtime did not initialize every generated profile template.");
+        }
+        finally { runtime.Unload(); }
     }
 }
