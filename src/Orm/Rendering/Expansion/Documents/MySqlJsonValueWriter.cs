@@ -32,7 +32,7 @@ internal static class MySqlJsonValueWriter
         if (path.Value.IndexOf((char)0) >= 0 || (!noBackslashEscapes && path.Value.Contains((char)92)))
             throw Unsupported("document.mysql.json-value.path-spelling", "This path requires the declared NO_BACKSLASH_ESCAPES mode.");
 
-        if (MySqlJsonMemberChain.SignedInput(type, document, path.Value) is { } chain)
+        if (MySqlJsonMemberChain.ForInput(document, path.Value) is { } chain)
         {
             MySqlJsonScalarOutcomeWriter.Write(node, document, "$", result, bounded, writer, chain);
             return;

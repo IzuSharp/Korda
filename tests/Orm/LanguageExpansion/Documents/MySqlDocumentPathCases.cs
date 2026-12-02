@@ -47,6 +47,29 @@ internal static class MySqlDocumentPathCases
                 File.WriteAllText(Path.Combine(directory, family + "-column-chain-" + label + ".sql"), rendered.Sql);
             }
 
+            Targets("int8", SqlTypes.NullableInt8);
+            Targets("uint8", SqlTypes.NullableUInt8);
+            Targets("uint16", SqlTypes.NullableUInt16);
+            Targets("uint32", SqlTypes.NullableUInt32);
+            Targets("uint64", SqlTypes.NullableUInt64);
+            Targets("float32", SqlTypes.NullableFloat32);
+            Targets("float64", SqlTypes.NullableFloat64);
+            Targets("decimal", SqlTypes.Define<decimal?>(SqlTypes.NullableDecimal.Descriptor with { Facets = new(Precision: 9, Scale: 2) }));
+            Targets("date", SqlTypes.NullableDate);
+            for (int precision = 0; precision <= 6; precision++)
+            {
+                Targets("time-" + precision, SqlTypes.Define<TimeOnly?>(SqlTypes.NullableTime.Descriptor with { Facets = new(Precision: precision) }));
+                Targets("timestamp-" + precision, SqlTypes.Define<DateTime?>(SqlTypes.NullableTimestamp.Descriptor with { Facets = new(Precision: precision) }));
+            }
+            void Targets<T>(string name, SqlType<T?> target) where T : struct
+            {
+                foreach (string mode in new[] { "lax", "strict" })
+                {
+                    var value = Sql.JsonValue(input, Sql.Literal(mode + " $.n.k")).Returning(target);
+                    Emit("member-target-" + name + "-" + mode, value.NullOnEmpty().ErrorOnError());
+                }
+            }
+
             foreach (var outside in new[] {
                 profile with { MinimumVersion = new Version(profile.MinimumVersion.Major, profile.MinimumVersion.Minor - 1, 0) },
                 profile with { MaximumExclusive = new Version(profile.MaximumExclusive.Major, profile.MaximumExclusive.Minor, 0, 1) }

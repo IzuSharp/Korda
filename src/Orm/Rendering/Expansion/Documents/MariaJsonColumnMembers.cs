@@ -8,14 +8,14 @@ internal static class MariaJsonColumnMembers
     // JSON_TABLE can refer to an earlier physical table on MariaDB 11.8. A derived
     // table or WITH definition cannot. Read cardinality and value separately so a
     // valid near-packet-size JSON value never has to fit in a larger envelope.
-    internal static void WriteSources(ColumnNode column, MySqlJsonMemberChain chain, string prefix, ISqlWriter writer)
+    internal static void WriteSources(ColumnNode column, MySqlJsonMemberChain chain, string prefix, ISqlWriter writer, string columns = "")
     {
         writer.Write("JSON_TABLE((SELECT ");
         WriteSelection(column, chain, cardinality: true, writer);
         writer.Write("),'$' COLUMNS(present BIGINT PATH '$')) AS " + prefix + "status CROSS JOIN JSON_TABLE(" +
             "COALESCE((SELECT ");
         WriteSelection(column, chain, cardinality: false, writer);
-        writer.Write("),'null'),'$' COLUMNS(v JSON PATH '$',t LONGTEXT PATH '$' NULL ON ERROR)) AS " + prefix + "j");
+        writer.Write("),'null'),'$' COLUMNS(v JSON PATH '$'" + columns + ")) AS " + prefix + "j");
     }
 
     private static void WriteSelection(ColumnNode column, MySqlJsonMemberChain chain, bool cardinality, ISqlWriter writer)

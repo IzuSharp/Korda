@@ -131,6 +131,26 @@ def verify(client, family, directory, env=None):
             else:
                 assert hard.returncode == 0 and hard.stdout.strip() == wanted, (shape, raw, hard)
 
+    typed = {"int8": (12, "12"), "uint8": (12, "12"), "uint16": (12, "12"), "uint32": (12, "12"),
+             "uint64": (18446744073709551615, "18446744073709551615"), "float32": (0.5, "0.5"),
+             "float64": (0.5, "0.5"), "decimal": ("14.25", "14.25"), "date": ("2024-02-29", "2024-02-29")}
+    for precision in range(7):
+        tail = "." + "234567"[:precision] if precision else ""
+        typed["time-" + str(precision)] = ("07:12:13" + tail, "07:12:13" + tail)
+        typed["timestamp-" + str(precision)] = ("2024-02-29 07:12:13" + tail, "2024-02-29 07:12:13" + tail)
+    for name, (value, expected) in typed.items():
+        for mode in ("lax", "strict"):
+            case = "member-target-" + name + "-" + mode
+            for document, wanted in (({"n": {"k": value}}, expected), ({"n": {"k": None}}, "NULL"),
+                                     ({"n": [{"k": value}]}, expected if mode == "lax" else None),
+                                     ([{"n": {"k": value}}, {"n": {"k": value}}], None),
+                                     ({}, "NULL" if mode == "lax" else None)):
+                physical = execute(case, document)
+                if wanted is None:
+                    assert physical.returncode != 0, (name, mode, document, physical)
+                else:
+                    assert physical.returncode == 0 and physical.stdout.strip() == wanted, (case, document, physical)
+
     if not mysql:
         items = [{"n": "a" * 80}, {"n": "b" * 80}]
         large = execute("member-query-auto", items, group_limit=32)

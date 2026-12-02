@@ -93,6 +93,22 @@ internal static partial class ArrayQueryCases
                 throw new InvalidDataException("The retained document column did not produce a plan: " + site.Diagnostic);
             Korda.Orm.Compiler.Rewrite.RewriteVerifier.Apply(compiledColumns, [edit]);
         }
+        string[] integerTargets = ["Int8", "UInt8", "UInt16", "UInt32", "UInt64"];
+        var methods = integerTargets.Select(target =>
+            $"object? {target}(OrmSession s, JsonText? input) => Sql.Select(Sql.JsonValue(Sql.Value(input), Sql.Literal(\"$.n.k\")).Returning(SqlTypes.Nullable{target}).NullOnEmpty().ErrorOnError()).Single(s);");
+        var integerSource = SourceText.From("#nullable enable\nusing Korda.Orm; using Korda.Orm.Execution; class IntegerResults {" +
+            string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var integerTree = CSharpSyntaxTree.ParseText(integerSource, path: Path.GetFullPath("IntegerResults.cs"));
+        var integerCompilation = basis.AddSyntaxTrees(integerTree);
+        var mysqlProfiles = profiles.Where(p => p.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb).ToImmutableArray();
+        var integerSites = FluentFrontend.Analyze(integerCompilation, integerTree, integerTree.FilePath,
+            Convert.ToHexStringLower(integerSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, mysqlProfiles,
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default);
+        if (integerSites.Length != integerTargets.Length || integerSites.Any(site => site.Plan is not { } plan ||
+            plan.Variants.Single().Templates.Count != mysqlProfiles.Length ||
+            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(integerCompilation, plan, out _, out _)))
+            throw new InvalidDataException("Unsigned and Int8 JSON results must retain their typed field through the outcome chain.");
+
         const string uuidQuery = """
             using Korda.Orm; using Korda.Orm.Execution;
             class UuidOutcome {
