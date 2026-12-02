@@ -203,6 +203,31 @@ internal static class SqliteJsonPathCases
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
         Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Value("not a timestamp")), Sql.Literal("$[0]"))
             .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        var stamp = Sql.Value(Sql.Param("stamp", SqlTypes.NullableTimestamp));
+        var nested = Sql.JsonObject(
+            Sql.JsonEntry(Sql.Literal("v.key"), Sql.JsonArray(Sql.Literal("other"), stamp)),
+            Sql.JsonEntry(Sql.Literal("v"), Sql.Literal("unverified")));
+        foreach (var (label, lookup) in new[] { ("index", "$.\"v.key\"[1]"), ("last", "strict $.\"v.key\"[last]") })
+        {
+            var selected = Sql.JsonValue(nested, Sql.Literal(lookup)).Returning(SqlTypes.NullableTimestamp.Precision(3));
+            var selectedQuery = Sql.JsonQuery(nested, Sql.Literal(lookup)).Returning(SqlTypes.NullableTimestamp.Precision(3))
+                .WithConditionalWrapper();
+            var slots = new List<ParameterNode>();
+            var nestedWriter = new TestWriter(profile, slots.Add);
+            File.WriteAllText(Path.Combine(directory, "sqlite-path-temporal-" + label + ".sql"), "SELECT " + nestedWriter.Render(selected.Node));
+            File.WriteAllText(Path.Combine(directory, "sqlite-path-temporal-query-" + label + ".sql"), "SELECT " + nestedWriter.Render(selectedQuery.Node));
+            if (slots.Count != 2 || slots.Any(slot => slot != stamp.Node))
+                throw new InvalidOperationException("Each temporal expression must bind the selected parameter once.");
+        }
+        Reject(Sql.JsonValue(nested, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        Reject(Sql.JsonValue(Sql.JsonArray(stamp, Sql.Literal("other")), Sql.Literal("$[*]"))
+            .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Literal((string?)null, SqlTypes.NullableText), stamp).AbsentOnNull(),
+            Sql.Literal("$[1]")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        Reject(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), stamp), Sql.JsonEntry(Sql.Literal("v"), Sql.Literal("other"))),
+            Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        Reject(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), stamp), Sql.JsonEntry(Sql.Literal("other"), Tick("unused", stamp))),
+            Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "returning");
         foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })
