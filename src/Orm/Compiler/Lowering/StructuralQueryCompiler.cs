@@ -39,7 +39,7 @@ internal static class StructuralQueryCompiler
              matcher.Match(window.TargetMethod).Binding?.OperationId == "atom.a02.literal" &&
              window.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.closed")))
             return true;
-        if (binding.ResultRuleId is "relation.closed-join" or "query.closed-filter" or "relation.closed-source") return true;
+        if (binding.ResultRuleId is "relation.closed-join" or "query.closed-filter" or "query.closed-lock" or "relation.closed-source") return true;
         if (binding.OperationId is "query.order" or "select.from" && source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
             is IInvocationOperation before && matcher.Match(before.TargetMethod).Binding is { } prior && IsStructural(before, prior, matcher, out _))
             return true;
