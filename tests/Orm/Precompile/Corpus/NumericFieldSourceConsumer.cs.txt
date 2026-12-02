@@ -6,12 +6,12 @@ internal sealed class NumericFieldSourceConsumer(OrmSession session, DatabaseFam
     internal void Check(string source, string operation, bool fixedPoint, bool leftNullable, bool rightNullable,
         Func<OrmSession,decimal?,decimal?,object?> compiled, Func<OrmSession,decimal?,decimal?,object?> ordinary)
     {
-        decimal left = fixedPoint ? -12.75m : -12m;
+        decimal left = fixedPoint ? -12.75m : operation == "IntegerDivide" ? -13m : -12m;
         decimal right = fixedPoint ? 1.5m : 2m;
         decimal expected = operation switch
         {
             "Add" => left + right, "Subtract" => left - right, "Multiply" => left * right,
-            "Divide" => left / right, "Negate" => -left, "UnaryPlus" => left,
+            "Divide" => left / right, "IntegerDivide" => decimal.Truncate(left / right), "Negate" => -left, "UnaryPlus" => left,
             _ => throw new ArgumentException(operation)
         };
         foreach (var read in new[] { ordinary, compiled })
