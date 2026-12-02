@@ -20,7 +20,7 @@ def example(row, method):
             if parameter.startswith("System.Collections.Generic"):
                 values = "(System.Collections.Generic.IEnumerable<int?>)" + values
             source = "Sql.Unnest(SqlTypes.NullableInt32, " + values + ")"
-        return setup, f"Sql.Select(Sql.Count()).From({source})", 4, "array.sql-type"
+        return setup, f"Sql.Select(Sql.Count()).From({source})", 4, ""
     if op == "relation.lateral":
         return "", 'Sql.Select(Sql.Count()).From(Sql.Lateral(Table.Define(Sql.Name("table_source_rows"))))', 3, ""
     two = "Sql.GenerateSeries(Sql.One(), Sql.Two())"

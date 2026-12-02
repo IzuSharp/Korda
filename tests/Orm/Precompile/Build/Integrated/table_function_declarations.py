@@ -30,6 +30,7 @@ foreach (int limit in new[] {32766,41})
     var profile = SqliteProfile.Create(limit);
     await using var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     var checks = new TableFunctionSourceConsumer(session, profile.Family);
+    checks.VerifyFiniteRows();
     Q03TableFunctionsControls.Run(checks.Check);
 }
 ''')
@@ -39,6 +40,9 @@ foreach (int limit in new[] {32766,41})
     generation = pointer.parent / "generations" / json.loads(accepted)["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     rows = {r["method"]: r for r in json.loads((app / "table-function-sources.json").read_bytes())}
+    controls = [s for s in sites if s["source"]["logicalPath"] == "TableFunctionSourceConsumer.cs"]
+    assert len(controls) == 4 and all(s["classification"] == "RuntimeExplicit" for s in controls)
+    sites = [s for s in sites if s not in controls]
     assert len(sites) == 2 * len(rows) and sum(s["classification"] == "RuntimeExplicit" for s in sites) == len(rows)
     rejected = set()
     for site in sites:
@@ -60,7 +64,7 @@ foreach (int limit in new[] {32766,41})
             rejected.add(f'{path}({source["startLine"]},')
         else:
             assert site["classification"] == "Compiled" and len(site["templates"]) == 1, site
-    assert not rows and len(rejected) == 7
+    assert not rows and len(rejected) == 1
     strict = subprocess.run(["dotnet", "build", project, "-c", "Release", "--no-restore", "-m:1",
                              "-p:KordaOrmPrecompileMode=Require"], env=env, capture_output=True, text=True)
     errors = [line for line in strict.stdout.splitlines() if ": error " in line]

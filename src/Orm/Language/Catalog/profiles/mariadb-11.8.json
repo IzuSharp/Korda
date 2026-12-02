@@ -46646,6 +46646,20 @@
       "Transport": "Any"
     },
     {
+      "OperationId": "relation.unnest",
+      "AvailabilityId": "finite-elements",
+      "State": "Emulated",
+      "ValidatorIds": [
+        "table-function.shape",
+        "scope.lexical"
+      ],
+      "LoweringRuleId": "relation.unnest.finite-elements",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
+      "RequiredCodecIds": [],
+      "Transport": "Any"
+    },
+    {
       "OperationId": "relation.values",
       "AvailabilityId": "binary",
       "State": "Emulated",

@@ -121,20 +121,26 @@ public static partial class Sql
             captures = ParameterValues.MergeCaptured(captures, rows[i].Captured);
         }
 
+        return new(SqlSemanticBuilder.DerivedTable(UnionValueRows(queries), RelationId.Allocate(), "v"), shape, captures);
+    }
+
+    internal static QueryNode UnionValueRows(QueryNode[] queries)
+    {
         // Keep depth logarithmic without reordering the physical occurrences of bound inputs.
         for (int width = queries.Length; width > 1; width = (width + 1) / 2)
             for (int i = 0, next = 0; i < width; i += 2, next++)
                 queries[next] = i + 1 == width ? queries[i] :
                     SqlSemanticBuilder.Set(SetOperationKind.UnionAll, queries[i], queries[i + 1], [], null, null, []);
-        return new(SqlSemanticBuilder.DerivedTable(queries[0], RelationId.Allocate(), "v"), shape, captures);
+        return queries[0];
     }
+
     internal static string? ValuesCheckedConversion(SqlTypeDescriptor type) =>
         type == SqlTypes.Int16.Descriptor || type == SqlTypes.NullableInt16.Descriptor ||
         type == SqlTypes.Int32.Descriptor || type == SqlTypes.NullableInt32.Descriptor
             ? SqlSemanticBuilder.CheckedIntegerConversion(type) : null;
 
     // The dialect sees every cell's declared reader, including computed expressions in a UNION.
-    private static CastNode ValuesCell(SqlNode expression, ResultColumn column) =>
+    internal static CastNode ValuesCell(SqlNode expression, ResultColumn column) =>
         new(expression, column.Type, column.ConversionId) { ValuesParameterType = true };
 
 }
