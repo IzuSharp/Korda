@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Text;
+using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
 using Korda.Orm.Compiler.Emission;
