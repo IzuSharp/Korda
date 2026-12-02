@@ -80,6 +80,7 @@ DivisionCaptureOrder.Verify(session);
     manifest = json.loads((generation / "manifest.json").read_bytes())
     query_degrees.verify(inserts, manifest)
     qualified_joins.check_manifest(manifest, joins)
+    qualified_joins.verify_sqlite_straight(root, config, project, env, run)
     sites = manifest["sites"]
     uniqueness = [site["classification"] for site in sites if site["source"]["logicalPath"] == "UniqueConstraints.cs"]
     assert uniqueness.count("Compiled") == uniqueness.count("RuntimeExplicit") == 4
