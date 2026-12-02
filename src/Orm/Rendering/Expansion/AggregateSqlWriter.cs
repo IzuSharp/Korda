@@ -49,6 +49,16 @@ internal static class AggregateSqlWriter
             Window(call, fn, writer);
             return true;
         }
+        // PostgreSQL ntile(integer) returns int4. The public window function returns Int64.
+        if (writer.Profile.Family == DatabaseFamily.PostgreSql &&
+            node is OverNode { Function: FunctionNode { Function: FunctionId.Ntile } tiles } ranked)
+        {
+            writer.Write("CAST(");
+            WriteFunction(tiles, null, null, writer);
+            Over(ranked.WindowName, ranked.InlineWindow, writer);
+            writer.Write(" AS bigint)");
+            return true;
+        }
         if (node is OverNode { Function: FunctionNode { Function: FunctionId.RatioToReport } ratio } over)
         {
             WriteRatio(ratio.Arguments[0], over.WindowName, over.InlineWindow, writer);
@@ -261,12 +271,8 @@ internal static class AggregateSqlWriter
                 "The requested null treatment or origin needs a supported dialect rule.") { Profile = w.Profile };
         if (call.Default is not null && w.Profile.Family == DatabaseFamily.MariaDb)
             throw new KordaOrmException("KORM-DIALECT-001", "window.default", "The selected MariaDB grammar lacks the default argument.") { Profile = w.Profile };
-        // PostgreSQL ntile(integer) returns int4; the window API declares an Int64 rank.
-        bool widen = function.Function == FunctionId.Ntile && w.Profile.Family == DatabaseFamily.PostgreSql;
-        if (widen) w.Write("CAST(");
         WriteFunction(function, call.Offset, call.Default, w);
         Over(call.WindowName, call.InlineWindow, w);
-        if (widen) w.Write(" AS bigint)");
     }
 
     private static void WriteFunction(FunctionNode function, SqlNode? offset, SqlNode? fallback, ISqlWriter w)

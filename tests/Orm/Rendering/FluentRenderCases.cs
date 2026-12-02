@@ -40,6 +40,11 @@ internal static class FluentRenderCases
         var real32 = SqlRenderer.Render(Sql.Select(Sql.Literal(8f).As("n")), sqliteReal);
         Require(real32.Sql == "SELECT 8.0 AS \"n\"", real32.Sql);
         MySqlOrderAndCast();
+        var tiles = Sql.Select(Sql.Ntile(Sql.Two()).Over(Sql.Window()).As("bucket"));
+        var pgTiles = SqlRenderer.Render(tiles, RenderProfiles.For(DatabaseFamily.PostgreSql));
+        Require(pgTiles.Sql == "SELECT CAST(ntile(2) OVER () AS bigint) AS \"bucket\"", pgTiles.Sql);
+        var sqliteTiles = SqlRenderer.Render(tiles, sqliteReal);
+        Require(sqliteTiles.Sql == "SELECT ntile(2) OVER () AS \"bucket\"", sqliteTiles.Sql);
         var rules = new RenderProfiles.Rules();
         var pg = RenderProfiles.For(DatabaseFamily.PostgreSql, rules);
         var users = Table.Define(new(["users"])).As("u");
