@@ -159,6 +159,16 @@ internal static class MySqlDocumentPathCases
                         .WithConditionalWrapper().DefaultOnEmpty(onEmpty).DefaultOnError(onError));
                 }
             }
+            foreach (string mode in new[] { "lax", "strict" })
+            {
+                var pathField = Sql.Literal(mode + " $.*");
+                var onEmpty = Sql.Literal("missing", SqlTypes.NullableText);
+                var onError = Sql.Literal("invalid", SqlTypes.NullableText);
+                Emit("object-values-" + mode, Sql.JsonValue(input, pathField).Returning(SqlTypes.NullableText)
+                    .DefaultOnEmpty(onEmpty).DefaultOnError(onError));
+                Emit("object-members-" + mode, Sql.JsonQuery(input, pathField).Returning(SqlTypes.NullableText)
+                    .WithConditionalWrapper().DefaultOnEmpty(onEmpty).DefaultOnError(onError));
+            }
             Emit("composed", Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty()));
             Emit("nested", Sql.JsonArray(Sql.JsonArray(query.WithUnconditionalWrapper().NullOnEmpty())));
             var sub = Sql.Select(query.WithoutWrapper().As("payload"));
