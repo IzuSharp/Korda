@@ -305,6 +305,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             }
             var option = Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
             if (option is null) return null;
+            string? receiverOperation = null;
             if (id == "document.returning")
             {
                 var compiler = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
@@ -313,12 +314,12 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                     var receiver = compiler.ProjectedField(option.Operands[0], source, null);
                     var documentKind = StructuralDocumentConstructor.ReceiverKind(receiver, call);
                     var route = binding.ReceiverOperations.Single(item => item.ReceiverKind == documentKind);
-                    option = option with { ConstantBindings = [binding with { OperationId = route.OperationId, AvailabilityId = route.AvailabilityId }] };
+                    receiverOperation = route.OperationId;
                 }
                 catch (StructuralSqlOperand.Unproved invalid) { return Reject(call, "ORMPC008", invalid.Message); }
                 catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
             }
-            return option with { ConstantValue = new DocumentOption(source, member) };
+            return option with { ConstantValue = new DocumentOption(source, member, receiverOperation) };
         }
         if (DocumentScalar.Function(id).HasValue)
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);

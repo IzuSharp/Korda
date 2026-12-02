@@ -64,7 +64,7 @@ internal static class DocumentScalar
             TypeArguments: [var carrier] } ? Find(carrier) : null;
 }
 
-internal sealed record DocumentOption(ScalarValueType Source, string? TargetMember)
+internal sealed record DocumentOption(ScalarValueType Source, string? TargetMember, string? ReceiverOperation = null)
 {
     internal static bool DefaultStep(IMethodSymbol method) => method is
         { IsStatic: false, Parameters.Length: 0, ContainingType: { Name: nameof(JsonValueDefaultStep<int>), Arity: 1 } } &&

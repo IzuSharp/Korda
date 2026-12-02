@@ -16,7 +16,7 @@ internal static partial class ArrayQueryCases
         {
             string returned = source + ".Returning(SqlTypes.NullableText)";
             cases.Add(Case(() => Sql.Select(Sql.Literal(field.Returning(SqlTypes.NullableText).GetJsonReturning()!.Id.Value)),
-                "() => Sql.Select(Sql.Literal(" + returned + ".GetJsonReturning()!.Id.Value))"), [$"model.e13.{kind}.read-returning"]);
+                "() => Sql.Select(Sql.Literal(" + returned + ".GetJsonReturning()!.Id.Value))"), [$"model.e13.{kind}.replace-returning", $"model.e13.{kind}.read-returning"]);
             cases.Add(Case(() => Sql.Select(field.Returning(SqlTypes.NullableText).WithoutJsonReturning(type)),
                 "() => Sql.Select(" + returned + ".WithoutJsonReturning(" + descriptor + "))"), [$"model.e13.{kind}.replace-returning"]);
         }
@@ -44,7 +44,7 @@ internal static partial class ArrayQueryCases
         cases.Add(Case(() => Sql.Select(Sql.Literal((int)Sql.JsonbQuery(Sql.JsonbArray(Sql.One()), Sql.Literal("$"))
             .WithJsonOnEmpty(JsonPathOutcome.EmptyArray).GetJsonOnEmpty()))), ["model.e13.jsonquery.replace-onempty", "model.e13.jsonquery.read-onempty"]);
         cases.Add(Case(() => Sql.Select(Sql.Literal((int)Sql.JsonValue(Sql.JsonArray(Sql.One()), Sql.Literal("$"))
-            .Returning(SqlTypes.NullableInt32).Default(Sql.Literal((int?)3)).OnError().GetJsonOnError()))), ["model.e13.jsonvalue.read-onerror"]);
+            .Returning(SqlTypes.NullableInt32).Default(Sql.Literal((int?)3)).OnError().GetJsonOnError()))), ["model.e13.jsonvalue.replace-returning", "model.e13.jsonvalue.read-onerror"]);
         VerifyCases(basis, profiles, cases.Keys, ["document.closed-outcome"], "JsonOutcomeModels", receiverRoutes: cases);
         var ordered = new Dictionary<ArrayCase, string[]>
         {

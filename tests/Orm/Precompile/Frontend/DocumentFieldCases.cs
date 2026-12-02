@@ -147,8 +147,9 @@ internal static class DocumentFieldCases
         var selected = profiles.Select(p => p with { Opportunistic = true }).ToImmutableArray();
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(textSource.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, selected, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC003", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"]))
-            throw new InvalidOperationException("SQL/JSON options lost their unknown-descriptor or wrong-node diagnostics.");
+        var rejectedCodes = sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).ToArray();
+        if (!rejectedCodes.SequenceEqual(["ORMPC004", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC012", "ORMPC003", "ORMPC008", "ORMPC008", "ORMPC008", "ORMPC008"]))
+            throw new InvalidOperationException("Unexpected SQL/JSON option diagnostics: " + string.Join(", ", rejectedCodes));
         if (sites.Length != cases.Count + 10) throw new InvalidOperationException("The compiler lost a document overload.");
         var edits = new List<SiteReplacement>();
         foreach (var (site, example) in sites.Zip(cases))
