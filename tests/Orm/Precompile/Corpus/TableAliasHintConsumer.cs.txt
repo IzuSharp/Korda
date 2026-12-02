@@ -1,0 +1,41 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class TableAliasHintConsumer(OrmSession session, DatabaseFamily family)
+{
+    internal static void Prepare(DbConnection connection, DatabaseFamily family)
+    {
+        using var command = connection.CreateCommand();
+        foreach (string table in new[] { "hint_original", "hint_replacement" })
+        {
+            command.CommandText = "DROP TABLE IF EXISTS " + table;
+            command.ExecuteNonQuery();
+            command.CommandText = "CREATE TABLE " + table + " (id INTEGER NOT NULL)";
+            command.ExecuteNonQuery();
+            bool original = table == "hint_original";
+            command.CommandText = "INSERT INTO " + table + " VALUES " + (original ? "(2),(7)" : "(11),(13),(17),(19)");
+            command.ExecuteNonQuery();
+            if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+            {
+                command.CommandText = "CREATE INDEX hint_probe ON " + table + " (id)";
+                command.ExecuteNonQuery();
+            }
+        }
+    }
+
+    internal void Check(string source, object expected, bool needsHint, Func<OrmSession,object> compiled, Func<OrmSession,object> ordinary)
+    {
+        foreach (var query in new[] { ordinary, compiled })
+        {
+            if (needsHint && family is DatabaseFamily.Sqlite or DatabaseFamily.PostgreSql)
+            {
+                try { query(session); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "table.index-hint") { continue; }
+                throw new InvalidDataException(source + " unexpectedly accepted MySQL index hints.");
+            }
+            var actual = query(session);
+            if (!Equals(actual, expected)) throw new InvalidDataException($"{source} returned {actual} instead of {expected}.");
+        }
+    }
+}
