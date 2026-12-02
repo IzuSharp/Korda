@@ -47,7 +47,10 @@
       "Fixtures": [
         "PHYSICAL-ROWID",
         "POSTGRES-TID",
-        "POSTGRES-OID"
+        "POSTGRES-OID",
+        "tests/Orm/Precompile/Corpus/locator_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/locator_declarations.py#verify"
       ]
     },
     {
@@ -960,7 +963,10 @@
       ],
       "Fixtures": [
         "TABLE-OPERANDS",
-        "TABLE-SCOPE"
+        "TABLE-SCOPE",
+        "tests/Orm/Precompile/Corpus/locator_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/locator_declarations.py#verify"
       ]
     },
     {
@@ -1517,7 +1523,8 @@
       ],
       "Fixtures": [
         "TABLE-OPERANDS",
-        "TABLE-SCOPE"
+        "TABLE-SCOPE",
+        "tests/Orm/Precompile/Frontend/RelationColumnCases.Records.cs#VerifyRecords"
       ]
     },
     {
@@ -1671,7 +1678,10 @@
       "Fixtures": [
         "PHYSICAL-ROWID",
         "POSTGRES-TID",
-        "POSTGRES-OID"
+        "POSTGRES-OID",
+        "tests/Orm/Precompile/Corpus/locator_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/locator_declarations.py#verify"
       ]
     },
     {
@@ -1712,7 +1722,10 @@
         }
       ],
       "Fixtures": [
-        "Tables/Program.cs"
+        "Tables/Program.cs",
+        "tests/Orm/Precompile/Corpus/locator_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/locator_declarations.py#verify"
       ]
     },
     {
@@ -4601,7 +4614,10 @@
       "Fixtures": [
         "PHYSICAL-ROWID",
         "POSTGRES-TID",
-        "POSTGRES-OID"
+        "POSTGRES-OID",
+        "tests/Orm/Precompile/Corpus/locator_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/locator_declarations.py#verify"
       ]
     }
   ],
@@ -5483,7 +5499,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.tablesample.c2122d7c4e022ee986a54c21",
@@ -7558,7 +7574,7 @@
           "ReturnType": "Korda.Orm.RecordTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.table.3ec314d1ba18a1ada98cdde7",
@@ -7650,7 +7666,7 @@
           "ReturnType": "Korda.Orm.RecordTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.table.90dd91b37f8e3cfab45fef7e",
@@ -7676,7 +7692,8 @@
           "ReturnType": "Korda.Orm.RecordTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "DSL wraps the single record in a one-element array and delegates to org.jooq.impl.DSL.table.38365870d24431203f48a8bf."
     },
     {
       "Id": "org.jooq.impl.DSL.table.a2aa526cee91c68bb94c5208",
@@ -8607,7 +8624,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8664,7 +8681,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -9090,7 +9107,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.postgres.PostgresDSL.only.d74e5926dd11e0579d4dea46",
@@ -9116,7 +9133,7 @@
           "ReturnType": "Korda.Orm.ModifiedTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.util.sqlite.SQLiteDSL.rowid.c49ed4767d55b876263995a0",
@@ -9142,7 +9159,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     }
   ],
   "SourceEntries": [
