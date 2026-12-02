@@ -45,6 +45,8 @@ internal sealed partial class StructuralSqlOperand
             foreach (var arg in call.Arguments)
                 arguments[arg.Parameter!.Ordinal] = Read(arg.Value, arg.Parameter.Type);
 
+        if (!binding.ReceiverOperations.IsDefaultOrEmpty && arguments is [_, ComparisonKind op, QuantifiedQuery<object>])
+            RecordReceiverOperation(binding, call, op is ComparisonKind.IsDistinctFrom or ComparisonKind.IsNotDistinctFrom ? "null-safe" : "ordered-or-equality");
         if (receiver is ISubqueryRange stage && arguments is [var upper])
             return stage.Finish(upper, call);
         if (arguments.FirstOrDefault() is not Query<object> source || source.Projection.Fields is not [var field])

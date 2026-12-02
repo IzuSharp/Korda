@@ -32,4 +32,19 @@ public static partial class CompiledSqlReplay
         }
         return FieldOperations.MembershipResult(items.MoveToImmutable(), captures, negate);
     }
+
+    /// <summary>Validates and freezes one materialized record using the scalar query's declared representation and capture policy.</summary>
+    public static CapturedParameter<T> CaptureSubqueryRecord<T>(Query<T> query, DynamicRecord record)
+    {
+        var type = ExtendedRelationalOperations.RecordType(query, record);
+        return ParameterCapture.Capture(type, record.Get(0, type));
+    }
+
+    /// <summary>Freezes the upper record using the same scalar query that validated the lower endpoint.</summary>
+    public static CapturedParameter<T> CaptureSubqueryRecord<T>(SelectBetweenStep<T> range, DynamicRecord record) =>
+        CaptureSubqueryRecord(range.Source, record);
+
+    /// <summary>Replays a scalar subquery membership test over previously checked and frozen record cells.</summary>
+    public static Condition SubqueryMembershipRecords<T>(Query<T> query, ImmutableArray<CapturedParameter<T>> tokens, bool negate) =>
+        ExtendedRelationalOperations.MembershipFields(query, tokens.Select(token => CompiledSqlValues.FromCaptured(in token)), negate);
 }
