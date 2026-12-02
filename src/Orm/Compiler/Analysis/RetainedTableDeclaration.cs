@@ -198,6 +198,13 @@ internal static partial class NameInspectionLiteral
         else
         {
             var owner = Declaration(receiver, matcher, bindings);
+            if (!binding.ReceiverOperations.IsEmpty && owner is SqlConstraintMetadata constraint)
+            {
+                string kind = constraint.Constraint.Node.Kind == DdlConstraintKind.Check ? "check" : "key";
+                var selected = binding.ReceiverOperations.SingleOrDefault(route => route.ReceiverKind == kind)
+                    ?? throw new UnprovenOperand();
+                binding = binding with { OperationId = selected.OperationId, AvailabilityId = selected.AvailabilityId };
+            }
             result = (owner,method.Name) switch
             {
                 (SqlTableMetadata t, "get_Table") => t.Table,

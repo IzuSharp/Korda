@@ -1,0 +1,47 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class RelationalMetadataConsumer
+{
+    internal static DynamicRecord[] Prepare(DbConnection connection, OrmSession session)
+    {
+        foreach (string sql in new[]
+        {
+            "CREATE TEMPORARY TABLE IF NOT EXISTS schema_member_rows (id INTEGER NOT NULL, tag INTEGER)",
+            "DELETE FROM schema_member_rows",
+            "INSERT INTO schema_member_rows VALUES (27, NULL)",
+            "CREATE TEMPORARY TABLE IF NOT EXISTS nav_parents (id INTEGER NOT NULL, region INTEGER NOT NULL)",
+            "CREATE TEMPORARY TABLE IF NOT EXISTS nav_children (id INTEGER NOT NULL, parent_id INTEGER, region INTEGER NOT NULL)",
+            "DELETE FROM nav_parents",
+            "DELETE FROM nav_children",
+            "INSERT INTO nav_parents VALUES (1,7),(2,7),(1,9),(3,7)",
+            "INSERT INTO nav_children VALUES (10,1,7),(11,2,7),(12,1,7),(13,NULL,7),(14,1,9)"
+        })
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = sql;
+            command.ExecuteNonQuery();
+        }
+        return [Child(session,10), Child(session,11), Child(session,13), Parent(session,1), Parent(session,2)];
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Pass the same physical child records to both navigation queries.")]
+    private static DynamicRecord Child(OrmSession session, int selector)
+    {
+        var table = Table.Define(Sql.Name("nav_children"));
+        var id = table.Column("id", SqlTypes.Int32);
+        var link = table.Column("parent_id", SqlTypes.NullableInt32);
+        var region = table.Column("region", SqlTypes.Int32);
+        return Sql.SelectDynamic(id, link, region).From(table).Where(id.Eq(Sql.Value(selector))).Single(session);
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Pass the same physical parent records to both navigation queries.")]
+    private static DynamicRecord Parent(OrmSession session, int selector)
+    {
+        var table = Table.Define(Sql.Name("nav_parents"));
+        var id = table.Column("id", SqlTypes.Int32);
+        var region = table.Column("region", SqlTypes.Int32);
+        return Sql.SelectDynamic(id, region).From(table).Where(id.Eq(Sql.Value(selector)).And(region.Eq(Sql.Literal(7)))).Single(session);
+    }
+}

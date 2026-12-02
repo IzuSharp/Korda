@@ -173,6 +173,11 @@ internal static class NestedRowFactoryWriter
                 }
                 if (rowReader != null)
                     Line($"        var child = {rowReader}(state, shape.RowMembers, start, bind, path);");
+                else if (nested.VariableRecord)
+                {
+                    Line("        if (!bind) { NestedDynamicRowReader.Validate(shape, state.Services, start, state.Leaves); return null; }");
+                    Line("        var child = NestedDynamicRowReader.Bind(shape, state.Services, start);");
+                }
                 else
                 {
                     Line("        if (shape.RowMembers is not [{Kind:ResultMemberKind.Scalar, Width:1} scalar]) throw ShapeError();");

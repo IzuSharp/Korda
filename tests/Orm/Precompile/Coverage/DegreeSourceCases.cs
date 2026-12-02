@@ -10,7 +10,7 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class DegreeSourceCases
 {
-    private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended, bool? Distinct);
+    private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended, bool? Distinct, string? SelectedOperation);
 
     internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog)
     {
@@ -55,6 +55,10 @@ internal static class DegreeSourceCases
                         string.Join(", ", candidates.Select(m => m.GetDocumentationCommentId())));
                     continue;
                 }
+                if (row.SelectedOperation is { } selected &&
+                    site.Plan.ScalarExpression?.SelectedMetadataOperations().Contains(selected) != true &&
+                    site.Plan.StructuralQuery?.ReceiverOperations.Values.Contains(selected) != true)
+                    failures.Add(row.Source + " did not select its declared receiver operation " + selected);
                 if (row.Distinct is bool distinct && site.Plan.Variants.Single().Templates.Values.Any(template =>
                     template.Sql.Contains("select distinct", StringComparison.OrdinalIgnoreCase) != distinct))
                     throw new InvalidDataException($"The compiled CTE query changed DISTINCT for {row.Source}.");

@@ -135,6 +135,7 @@ internal static class CompilerHost
                 var receiverOperations = candidate.Plan?.StructuralQuery?.ReceiverOperations ?? candidate.Plan?.StructuralInputQuery?.ReceiverOperations ??
                     candidate.Plan?.ClosedMutationCommand?.ReceiverOperations ?? candidate.Plan?.Ddl?.ReceiverOperations;
                 var bindingIds = new List<string>();
+                if (plan?.ScalarExpression is { } expression) bindingIds.AddRange(expression.SelectedMetadataOperations());
                 foreach (var operation in sourceOperations)
                 {
                     if (operation is IInvocationOperation or IPropertyReferenceOperation &&

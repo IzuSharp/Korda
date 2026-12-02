@@ -13,7 +13,15 @@ internal static partial class NameInspectionLiteral
         ImmutableArray<MethodBinding>.Builder bindings, out string? diagnostic)
     {
         diagnostic = null;
-        try { return Declaration(operand, matcher, bindings) as SqlTypeDescriptor; }
+        try
+        {
+            if (operand is IPropertyReferenceOperation { Instance: { } receiver, Property.GetMethod: { } getter } &&
+                getter.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.SqlComposite`1.get_Type" &&
+                getter.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlComposite<>).Assembly.FullName)
+                return Declaration(receiver, matcher, bindings) is SqlCompositeDeclaration composite
+                    ? composite.Descriptor : throw new UnprovenOperand();
+            return Declaration(operand, matcher, bindings) as SqlTypeDescriptor;
+        }
         catch (UnprovenOperand) { diagnostic = "ORMPC004"; return null; }
         catch (Exception error) when (error is KordaOrmException or ArgumentException) { diagnostic = "ORMPC008"; return null; }
     }

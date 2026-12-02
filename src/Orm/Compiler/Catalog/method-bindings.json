@@ -36595,7 +36595,10 @@
       "ResultRuleId": "metadata.named-declaration",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SchemaMetadata.GetSchema",
-      "AvailabilityId": "metadata.qualified.getschema"
+      "AvailabilityId": "metadata.qualified.getschema",
+      "SourceAliases": [
+        "metadata.qualified.model-schema"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -288058,14 +288061,26 @@
       "ParameterTypes": [],
       "RefKinds": [],
       "ReturnType": "Korda.Orm.SqlConstraint",
-      "OperationId": "metadata.check.constraint",
+      "OperationId": null,
       "ReceiverRole": "Descriptor",
       "ParameterRoles": [],
       "SemanticRecipeId": "Korda.Orm.SqlConstraintMetadata.get_Constraint",
       "ResultRuleId": "metadata.table-shape",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlConstraintMetadata.get_Constraint",
-      "AvailabilityId": "metadata.check.constraint"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "check",
+          "OperationId": "metadata.check.constraint",
+          "AvailabilityId": "metadata.check.constraint"
+        },
+        {
+          "ReceiverKind": "key",
+          "OperationId": "metadata.key.constraint",
+          "AvailabilityId": "metadata.key.constraint"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -288076,14 +288091,26 @@
       "ParameterTypes": [],
       "RefKinds": [],
       "ReturnType": "System.Boolean",
-      "OperationId": "metadata.check.enforced",
+      "OperationId": null,
       "ReceiverRole": "Descriptor",
       "ParameterRoles": [],
       "SemanticRecipeId": "Korda.Orm.SqlConstraintMetadata.Enforced",
       "ResultRuleId": "metadata.table-shape",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlConstraintMetadata.Enforced",
-      "AvailabilityId": "metadata.check.enforced"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "check",
+          "OperationId": "metadata.check.enforced",
+          "AvailabilityId": "metadata.check.enforced"
+        },
+        {
+          "ReceiverKind": "key",
+          "OperationId": "metadata.key.enforced",
+          "AvailabilityId": "metadata.key.enforced"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -288094,14 +288121,26 @@
       "ParameterTypes": [],
       "RefKinds": [],
       "ReturnType": "Korda.Orm.Table",
-      "OperationId": "metadata.check.gettable",
+      "OperationId": null,
       "ReceiverRole": "Descriptor",
       "ParameterRoles": [],
       "SemanticRecipeId": "Korda.Orm.SqlConstraintMetadata.GetTable",
       "ResultRuleId": "metadata.table-shape",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlConstraintMetadata.GetTable",
-      "AvailabilityId": "metadata.check.gettable"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "check",
+          "OperationId": "metadata.check.gettable",
+          "AvailabilityId": "metadata.check.gettable"
+        },
+        {
+          "ReceiverKind": "key",
+          "OperationId": "metadata.key.gettable",
+          "AvailabilityId": "metadata.key.gettable"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -289127,7 +289166,10 @@
       "ResultRuleId": "metadata.star",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Asterisk.get_Qualifier",
-      "AvailabilityId": "metadata.a01.asterisk.qualifier"
+      "AvailabilityId": "metadata.a01.asterisk.qualifier",
+      "SourceAliases": [
+        "metadata.a01.asterisk.table"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Contracts, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

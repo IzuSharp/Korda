@@ -243,6 +243,14 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
             return descriptor;
         }
+        if (input is IInvocationOperation inspection && matcher.Match(inspection.TargetMethod).Binding is { ResultRuleId: "metadata.type-inspection" } &&
+            type.SpecialType is SpecialType.System_Boolean or SpecialType.System_Int32)
+        {
+            var result = TypeInspectionLiteral.Read(inspection, matcher, out var error)
+                ?? throw new Unproved(inspection, error ?? "ORMPC004", "The SQL type inspection requires a declared descriptor.");
+            recipes.AddRange(result.Bindings.Select(binding => binding.ReplayRecipeId!));
+            return result.Value;
+        }
         if (ReadProjectedColumns && input is ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "Field" } } column)
         {
             var bindings = ImmutableArray.CreateBuilder<MethodBinding>();

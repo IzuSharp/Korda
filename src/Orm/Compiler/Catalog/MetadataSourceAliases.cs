@@ -23,6 +23,10 @@ internal static class MetadataSourceAliases
             ("relation.table-alias-model", "metadata.a01.alias.getalias", "relation.closed-source"),
         "M:Korda.Orm.TableAliases.GetAliased(Korda.Orm.TableLike)" =>
             ("relation.table-alias-model", "metadata.a01.alias.getaliased", "relation.closed-source"),
+        "M:Korda.Orm.SchemaMetadata.GetSchema(Korda.Orm.SqlNamedDeclaration)" =>
+            ("metadata.qualified.getschema", "metadata.qualified.model-schema", "metadata.named-declaration"),
+        "M:Korda.Orm.Asterisk.get_Qualifier" =>
+            ("metadata.a01.asterisk.qualifier", "metadata.a01.asterisk.table", "metadata.star"),
         _ => null
     };
 
