@@ -17,7 +17,7 @@ internal static class MergeDegreeConsumer
         Execute("INSERT INTO merge_input(id) VALUES (201)");
     }
 
-    internal static void Verify(DbConnection connection, OrmSession session, string source, int width, bool keyed,
+    internal static void Verify(DbConnection connection, OrmSession session, DatabaseFamily family, string source, int width, bool keyed,
         Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
     {
         using var command = connection.CreateCommand();
@@ -25,9 +25,9 @@ internal static class MergeDegreeConsumer
         {
             command.CommandText = "DELETE FROM merge_degree";
             command.ExecuteNonQuery();
-            if (session.Profile.Family != DatabaseFamily.PostgreSql)
+            if (family != DatabaseFamily.PostgreSql)
             {
-                bool noArbiter = keyed && session.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+                bool noArbiter = keyed && family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
                 try { apply(session); throw new InvalidDataException(source + " wrote with an unsupported provider."); }
                 catch (KordaOrmException error) when (error.Code == (noArbiter ? "KORM-DIALECT-004" : "KORM-DIALECT-001") &&
                     error.Operation == (noArbiter ? "KeyedMerge" : "Merge")) { }
