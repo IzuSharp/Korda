@@ -22,7 +22,7 @@ internal static class SqliteJsonPathWriter
             || pathNode.Type != SqlTypes.Text.Descriptor)
             throw Reject("path", "A literal SQL/JSON path is required.");
         if (SqliteJsonSequenceWriter.Parse(path.Value, out bool strict) is not { } steps)
-            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null and Boolean filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
+            throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null, Boolean, numeric and text filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
