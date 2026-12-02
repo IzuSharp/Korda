@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Korda.Orm;
 using Korda.Orm.Execution;
 
@@ -179,10 +180,46 @@ internal static partial class Program
         }
     }
 
+    private static async Task<int> SuspendedValue(Task<int> gate)
+    {
+        Events.Add("enter");
+        var value = await gate;
+        Events.Add("resume");
+        return value;
+    }
+
+    private static void CheckSuspendedCapture(OrmSession session, bool original)
+    {
+        foreach (bool fail in new[] { false, true })
+        {
+            Events.Clear();
+            var gate = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var row = original ? OriginalAwaitCapture(session, gate.Task) : AwaitCapture(session, gate.Task);
+            if (row.IsCompleted || string.Join(",", Events) != "enter")
+                throw new InvalidOperationException("A capture crossed its original suspension point.");
+            if (fail)
+            {
+                var failure = new FormatException("awaited capture");
+                gate.SetException(failure);
+                try { row.GetAwaiter().GetResult(); throw new InvalidOperationException("The failed capture executed."); }
+                catch (FormatException error) when (ReferenceEquals(error, failure)) { }
+                if (string.Join(",", Events) != "enter")
+                    throw new InvalidOperationException("An awaited failure evaluated a later input.");
+            }
+            else
+            {
+                gate.SetResult(43);
+                if (row.GetAwaiter().GetResult() != 43 || string.Join(",", Events) != "enter,resume,session")
+                    throw new InvalidOperationException("The suspended capture or its session evaluated twice.");
+            }
+        }
+    }
+
     private static void CheckCaptureSequencing(OrmSession session, int limit)
     {
         foreach (bool original in new[] { true, false })
         {
+            CheckSuspendedCapture(session, original);
             var probe = new CaptureProbe(session);
             long before = Sql.Param("count", SqlTypes.Int32).Id.Value;
             long value = original ? OriginalCapturePair(probe) : CapturePair(probe);

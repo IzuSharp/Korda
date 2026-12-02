@@ -6,7 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../../../src/Orm/Providers/Sqlite/Korda.Orm.Sqlite.csproj" />
-    <Compile Remove="Program.cs;CaptureSequencing.cs;BoundEntries.cs;StreamLifetime.cs" />
+    <Compile Remove="Program.cs;CaptureSequencing.cs;BoundEntries.cs;StreamLifetime.cs;FactoryFaults.cs" />
     <Compile Include="$(EmissionFiles)/*.cs" />
   </ItemGroup>
 </Project>
