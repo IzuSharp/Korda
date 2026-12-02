@@ -88,7 +88,8 @@
       ],
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Operands/Program.cs",
-        "tests/Orm/Precompile/Frontend/WindowQueryCases.Fixtures.cs"
+        "tests/Orm/Precompile/Frontend/WindowQueryCases.Fixtures.cs",
+        "tests/Orm/LanguageExpansion/Nested/CollectionCases.cs#Run"
       ]
     },
     {
@@ -185,7 +186,8 @@
       ],
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Operands/Program.cs",
-        "tests/Orm/Precompile/Frontend/NestedProjectionCases.cs"
+        "tests/Orm/Precompile/Frontend/NestedProjectionCases.cs",
+        "tests/Orm/LanguageExpansion/Nested/CollectionCases.cs#Run"
       ]
     },
     {
