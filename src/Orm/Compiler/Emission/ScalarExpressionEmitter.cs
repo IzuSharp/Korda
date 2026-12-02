@@ -650,11 +650,16 @@ internal sealed partial class ScalarExpressionEmitter
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
             var matcher = new KnownMethodMatcher(inspection.Bindings.Distinct(), MethodBindingCatalog.Core.Matches);
             var proved = ParameterInspectionLiteral.Read(argument.Value, matcher, out var failure);
-            if (failure is not null || proved is null || !Equals(proved.Value, node.ConstantValue) || !proved.Bindings.SequenceEqual(inspection.Bindings))
+            if (failure is not null || proved is null || !Equals(proved.Value, node.ConstantValue) || !proved.Bindings.SequenceEqual(inspection.Bindings) ||
+                !proved.Snapshots.SequenceEqual(inspection.Snapshots))
                 throw RewriteVerifier.Invalid("The original parameter inspection changed.");
             var carrier = ScalarValueType.Find(method.Parameters[0].Type)!;
             string sqlType = ScalarValueType.UsesInferredReference(node.Binding, method) ? Orm + "Sql.GetDataType<" + carrier.Keyword + ">()" : Orm + "SqlTypes." + carrier.Member;
-            keywordLiteral = Orm + "Sql.Literal(" + (proved.Value is null ? "null!" : LiteralOperand(proved.Value)) + ", " + sqlType + ")";
+            string literal = proved.Value is null ? "(" + carrier.Keyword + "?)null" : LiteralOperand(proved.Value);
+            string input = literal;
+            for (int i = proved.Snapshots.Length - 1; i >= 0; i--) input = "(" + proved.Snapshots[i] + ", " + input + ").Item2";
+            edits.Add(new(RuntimeValuePlanner.SourceExpression(argument).Span, input));
+            keywordLiteral = Orm + "Sql.Literal(" + literal + ", " + sqlType + ")";
             recipes.AddRange(inspection.Bindings.Select(b => b.ReplayRecipeId!));
         }
         else if (witness && node.ConstantBindings is [var documentType])

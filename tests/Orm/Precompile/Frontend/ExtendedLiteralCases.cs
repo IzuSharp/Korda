@@ -123,6 +123,12 @@ internal static class ExtendedLiteralCases
                 if (plan.Captures.Length != sample.Captures || plan.Variants.Single().Templates.Single().Value.TemplateId != expected)
                     throw new InvalidDataException($"Literal SQL or captures differ for {sample.Source} on {profile.Name}.");
                 if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var diagnostic)) throw new InvalidDataException(sample.Source + ": " + diagnostic);
+                if (sample.Source.Contains(".GetParam", StringComparison.Ordinal) || sample.Source.Contains(".IsInline", StringComparison.Ordinal))
+                {
+                    var hit = edit.Replacement.ToString();
+                    if (new[] { "GetParam", "GetBoundParameter", "IsInline", "Sql.Value(", "Sql.Param", "Sql.Literal(" }.Any(hit.Contains))
+                        throw new InvalidDataException("The compiled metadata inspection constructed a runtime SQL field: " + hit);
+                }
                 edits.Add(edit);
             }
             RewriteVerifier.Apply(compilation, edits);
