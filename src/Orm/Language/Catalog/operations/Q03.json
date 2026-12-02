@@ -2238,7 +2238,10 @@
         "TABLESAMPLE-PG",
         "TABLESAMPLE-SCOPE",
         "ROWS-FROM-PADDING",
-        "SERIES-OPERANDS"
+        "SERIES-OPERANDS",
+        "tests/Orm/Precompile/Corpus/sample_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/sample_sources.py#verify"
       ]
     },
     {
@@ -2271,7 +2274,10 @@
         }
       ],
       "Fixtures": [
-        "Tables/Program.cs"
+        "Tables/Program.cs",
+        "tests/Orm/Precompile/Corpus/sample_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/sample_sources.py#verify"
       ]
     },
     {
@@ -2304,7 +2310,10 @@
         }
       ],
       "Fixtures": [
-        "Tables/Program.cs"
+        "Tables/Program.cs",
+        "tests/Orm/Precompile/Corpus/sample_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/sample_sources.py#verify"
       ]
     },
     {
@@ -2337,7 +2346,10 @@
         }
       ],
       "Fixtures": [
-        "Tables/Program.cs"
+        "Tables/Program.cs",
+        "tests/Orm/Precompile/Corpus/sample_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/sample_sources.py#verify"
       ]
     },
     {
@@ -2370,7 +2382,10 @@
         }
       ],
       "Fixtures": [
-        "Tables/Program.cs"
+        "Tables/Program.cs",
+        "tests/Orm/Precompile/Corpus/sample_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/sample_sources.py#verify"
       ]
     },
     {
@@ -2403,7 +2418,10 @@
         }
       ],
       "Fixtures": [
-        "Tables/Program.cs"
+        "Tables/Program.cs",
+        "tests/Orm/Precompile/Corpus/sample_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/sample_sources.py#verify"
       ]
     },
     {
@@ -5553,7 +5571,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.tablesample.c6d3e2b078c329d277661adb",
@@ -5586,7 +5604,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.tablesampleBernoulli.64ec9659133a91b985379d79",
@@ -5665,7 +5683,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.tablesampleBernoulli.776bf109dd014976a5b47424",
@@ -5698,7 +5716,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.tablesampleSystem.6d9dffaeed6c2aeac2b108d4",
@@ -5777,7 +5795,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.tablesampleSystem.a4e8c723c1cd745a71bdb59c",
@@ -5810,7 +5828,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.useIndex.bab628886ea3ebdf4404b183",
@@ -6865,7 +6883,8 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "SampleTable wraps the integer seed into a SQL field and directly calls org.jooq.TableSampleRepeatableStep.repeatable.b3ede887359b2e9d3ceb8d9c."
     },
     {
       "Id": "org.jooq.TableSampleRepeatableStep.repeatable.b3ede887359b2e9d3ceb8d9c",
@@ -6891,7 +6910,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableSampleRowsStep.percent.84327d7b534d9d9fba556fcd",
@@ -6909,7 +6928,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.TableSampleRowsStep.rows.61d91c77c1ea610ab88a3b53",
@@ -6927,7 +6946,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.dual.727b39af1835d3ba5254b04e",
@@ -8719,7 +8738,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8738,7 +8757,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.SampleMethod>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8757,7 +8776,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8784,7 +8803,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8811,7 +8830,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8830,7 +8849,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8849,7 +8868,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.SampleSizeType>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8876,7 +8895,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8895,7 +8914,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -8922,7 +8941,7 @@
           "ReturnType": "Korda.Orm.SampleTable"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
