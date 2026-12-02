@@ -47,7 +47,7 @@ internal static class MySqlJsonScalarScope
                     throw unsupported();
                 (qualifiers ??= new(StringComparer.OrdinalIgnoreCase)).Add(context.Scope.Relation(column.Relation).Segments[0]);
             }
-            else if (value is FunctionNode function)
+            else if (value is FunctionNode function && IsColumnExpression(function))
             {
                 foreach (var argument in function.Arguments) Visit(argument);
             }
