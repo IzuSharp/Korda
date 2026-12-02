@@ -135,7 +135,7 @@ internal static class StructuralInputEmitter
                     names[ordinal] = slot.ElementIndex is null ? Field(slot) : $"{Orm}Sql.Array({Orm}Sql.ArrayType({Orm}SqlTypes.Int32), {Field(slot)})";
                 else throw RewriteVerifier.Invalid("The scalar array input has an unexpected number of snapshots.");
             }
-            else if (input.Method.ResultRuleId is "aggregate.captured-separator" or "subquery.captured-comparison" or "text.captured" or "comparison.captured" or "relation.captured-sample" or "relation.captured-series")
+            else if (input.Method.ResultRuleId is "window.captured" or "aggregate.captured-separator" or "subquery.captured-comparison" or "text.captured" or "comparison.captured" or "relation.captured-sample" or "relation.captured-series")
             {
                 string type = argument.Parameter!.Type.ToDisplayString(TypeName);
                 string local = "argument" + ordinal;

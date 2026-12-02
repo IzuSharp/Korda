@@ -467959,7 +467959,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.WindowBound.Following",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "direct-offset"
     },
     {
       "Assembly": "Korda.Orm.Contracts, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -467989,7 +467989,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.WindowBound.Following",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "direct-offset"
     },
     {
       "Assembly": "Korda.Orm.Contracts, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468019,7 +468019,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.WindowBound.Preceding",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "direct-offset"
     },
     {
       "Assembly": "Korda.Orm.Contracts, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468049,7 +468049,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.WindowBound.Preceding",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "direct-offset"
     },
     {
       "Assembly": "Korda.Orm.Contracts, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468067,7 +468067,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.WindowBound.get_CurrentRow",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "frame-operand"
     },
     {
       "Assembly": "Korda.Orm.Contracts, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468085,7 +468085,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.WindowBound.get_UnboundedFollowing",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "frame-operand"
     },
     {
       "Assembly": "Korda.Orm.Contracts, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468103,7 +468103,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.WindowBound.get_UnboundedPreceding",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "frame-operand"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468142,7 +468142,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Groups",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "groups"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468181,7 +468181,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.GroupsBetween",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "groups"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468220,7 +468220,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Range",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "range"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468259,7 +468259,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.RangeBetween",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "range"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468298,7 +468298,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.Rows",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "rows"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468337,7 +468337,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.ExtendedRelationalOperations.RowsBetween",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "rows"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468415,7 +468415,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.RelationalOperations.Exclude",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "exclude"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468463,7 +468463,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.RelationalOperations.GroupsBetween",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "groups"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468502,7 +468502,10 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.RelationalOperations.OrderBy",
-      "AvailabilityId": "default"
+      "AvailabilityId": "default",
+      "SourceAliases": [
+        "window.specification-model"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468619,7 +468622,10 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.RelationalOperations.PartitionBy",
-      "AvailabilityId": "default"
+      "AvailabilityId": "default",
+      "SourceAliases": [
+        "window.specification-model"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468667,7 +468673,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.RelationalOperations.RangeBetween",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "range"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -468715,7 +468721,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.RelationalOperations.RowsBetween",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "rows"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -470011,7 +470017,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.WindowFrameStart.And",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "frame-operand"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -473100,7 +473106,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.WithinGroupOrderBy",
-      "AvailabilityId": "aggregate.modifier.withinGroupOrderBy"
+      "AvailabilityId": "combined-aggregate"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -473139,7 +473145,7 @@
       "ResultRuleId": "window.closed",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.AggregateModifierOperations.WithinGroupOrderBy",
-      "AvailabilityId": "aggregate.modifier.withinGroupOrderBy"
+      "AvailabilityId": "combined-aggregate"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -474684,7 +474690,7 @@
       "ResultRuleId": "window.parameter",
       "EvaluationRecipeId": "parameter.reference",
       "ReplayRecipeId": "Korda.Orm.WindowBound.Following",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "direct-offset"
     },
     {
       "Assembly": "Korda.Orm.Contracts, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -474714,7 +474720,7 @@
       "ResultRuleId": "window.parameter",
       "EvaluationRecipeId": "parameter.reference",
       "ReplayRecipeId": "Korda.Orm.WindowBound.Preceding",
-      "AvailabilityId": "window.frame"
+      "AvailabilityId": "direct-offset"
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "77225461766b86efb066463d9db5e6f0d7b8051d7ad1a754ba83e59dbd3f8297";
+    internal const string Hash = "78961a1d1774a4df1fe8524e5c6661d37678124c1e1ea89fab849827da0de0ba";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -6236,6 +6236,8 @@ internal static class ExpansionCatalog
         new("window.frame", "direct-offset", SqlCapabilityState.Native,
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.frame", "exclude", SqlCapabilityState.Native,
+            ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("window.frame", "frame-operand", SqlCapabilityState.Native,
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.frame", "groups", SqlCapabilityState.Native,
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -13161,6 +13163,8 @@ internal static class ExpansionCatalog
         new("window.frame", "direct-offset", SqlCapabilityState.Native,
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.frame", "exclude", SqlCapabilityState.Native,
+            ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
+        new("window.frame", "frame-operand", SqlCapabilityState.Native,
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.frame", "groups", SqlCapabilityState.Native,
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
@@ -20450,6 +20454,8 @@ internal static class ExpansionCatalog
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.frame", "exclude", SqlCapabilityState.Unsupported,
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, "window.frame.feature", [], CommandTransportRequirement.Any),
+        new("window.frame", "frame-operand", SqlCapabilityState.Native,
+            ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.Any),
         new("window.frame", "groups", SqlCapabilityState.Unsupported,
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, "window.frame.feature", [], CommandTransportRequirement.Any),
         new("window.frame", "range", SqlCapabilityState.Native,
@@ -27805,6 +27811,8 @@ internal static class ExpansionCatalog
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.MySqlConnectorText),
         new("window.frame", "exclude", SqlCapabilityState.Unsupported,
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, "window.frame.feature", [], CommandTransportRequirement.Any),
+        new("window.frame", "frame-operand", SqlCapabilityState.Native,
+            ["scope.lexical", "window.frame"], null, ExpansionPhase.None, null, [], CommandTransportRequirement.MySqlConnectorText),
         new("window.frame", "groups", SqlCapabilityState.Unsupported,
             ["scope.lexical", "window.frame"], null, ExpansionPhase.None, "window.frame.feature", [], CommandTransportRequirement.Any),
         new("window.frame", "range", SqlCapabilityState.Native,

@@ -56,8 +56,6 @@ internal sealed partial class StructuralSqlOperand
         }
         else if (args.Length != 0 && args[0] is SqlConstraint c)
         {
-            if (!binding.ReceiverOperations.IsEmpty)
-                RecordReceiverOperation(binding, input, ConstraintModelReceiver.Kind(c));
             result = (method.Name, args.AsSpan(1).ToArray()) switch
             {
                 (nameof(DdlOperations.Enforced), [bool value]) => c.Enforced(value),
@@ -81,6 +79,8 @@ internal sealed partial class StructuralSqlOperand
                 (nameof(DdlModel.WithUpdateRule), [null or ReferentialAction]) => c.WithUpdateRule((ReferentialAction?)args[1]),
                 _ => throw new Unproved(input, "ORMPC004", "The constraint operands must have their declared SQL types.")
             };
+            if (!binding.ReceiverOperations.IsEmpty)
+                RecordReceiverOperation(binding, input, ConstraintModelReceiver.Kind(c));
         }
         else return false;
         recipes.Add(binding.ReplayRecipeId!);

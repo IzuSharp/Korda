@@ -319,6 +319,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 sql.Arguments is [var supplied] && Read(supplied.Value, supplied.Parameter!.Type) is IField[] dynamicFields)
             {
                 recipes.Add(operation.ReplayRecipeId);
+                IncludesStructuralQuery = true;
                 return PreserveShape(Sql.SelectDynamic(dynamicFields));
             }
             if (sql.TargetMethod.Name is nameof(Sql.Select) or nameof(Sql.SelectDistinct) && sql.Arguments.Length is >= 1 and <= 22)

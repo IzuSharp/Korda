@@ -49,6 +49,16 @@ internal static class AggregateSqlWriter
             Window(call, fn, writer);
             return true;
         }
+        // PostgreSQL ntile(integer) returns int4. The public window function returns Int64.
+        if (writer.Profile.Family == DatabaseFamily.PostgreSql &&
+            node is OverNode { Function: FunctionNode { Function: FunctionId.Ntile } tiles } ranked)
+        {
+            writer.Write("CAST(");
+            WriteFunction(tiles, null, null, writer);
+            Over(ranked.WindowName, ranked.InlineWindow, writer);
+            writer.Write(" AS bigint)");
+            return true;
+        }
         if (node is OverNode { Function: FunctionNode { Function: FunctionId.RatioToReport } ratio } over)
         {
             WriteRatio(ratio.Arguments[0], over.WindowName, over.InlineWindow, writer);
