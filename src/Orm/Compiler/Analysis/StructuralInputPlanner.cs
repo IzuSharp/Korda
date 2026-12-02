@@ -17,6 +17,8 @@ internal static class StructuralInputPlanner
         problem = new(root, "ORMPC004", "The query requires one reachable fixed-layout invocation and closed surrounding expressions.");
         if (calls.Length == 0) return null;
         var call = calls[0];
+        if (calls.Length == 1 && matcher.Match(call.TargetMethod).Binding is { ResultRuleId: "reference.records" } navigation)
+            return NameInspectionLiteral.NavigationInputs(root, call, navigation, matcher, model, out problem);
         SamplingInputPair? sample = null;
         if (calls.Length != 1)
         {
@@ -117,7 +119,8 @@ internal sealed partial class ScalarExpressionPlanner
         // only after all C# arguments, in the order used by the ordinary array body.
         var contracts = model.Compilation.SourceModule.ReferencedAssemblySymbols.Single(a => a.Name == "Korda.Orm.Contracts");
         string snapshot = source.Method.ResultRuleId == "comparison.fixed-tokens" ? nameof(ParameterCapture.FreezeList) : nameof(ParameterCapture.Capture);
-        var capture = contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers(snapshot).OfType<IMethodSymbol>().Single();
+        var capture = source.NavigationCells.IsDefault ? contracts.GetTypeByMetadataName("Korda.Orm.ParameterCapture")!.GetMembers(snapshot).OfType<IMethodSymbol>().Single() :
+            model.Compilation.GetTypeByMetadataName("Korda.Orm.Compilation.CompiledSqlValues")!.GetMembers(nameof(Korda.Orm.Compilation.CompiledSqlValues.RecordParameter)).OfType<IMethodSymbol>().Single();
         var steps = ImmutableArray.CreateBuilder<int>();
         var result = ImmutableArray.CreateBuilder<GroupResultSlot>();
         foreach (var slot in source.Slots)

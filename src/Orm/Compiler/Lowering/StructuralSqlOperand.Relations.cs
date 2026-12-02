@@ -10,9 +10,19 @@ internal sealed partial class StructuralSqlOperand
 {
     internal bool IncludesStructuralQuery { get; private set; }
 
+    internal (IInvocationOperation Call, TableLike Table, MethodBinding Binding)? Navigation { get; init; }
+    internal bool ReadNavigation { get; private set; }
+
     private bool TryReadRelational(IInvocationOperation call, out object? result)
     {
         result = null;
+        if (Navigation is { } navigation && ReferenceEquals(navigation.Call, call))
+        {
+            recipes.Add(navigation.Binding.ReplayRecipeId!);
+            ReadNavigation = true;
+            result = navigation.Table;
+            return true;
+        }
         var method = call.TargetMethod;
         if (ProviderProfileFactory.IsTrusted(call) && call.SemanticModel is { } model)
         {

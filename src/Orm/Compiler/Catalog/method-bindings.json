@@ -558707,6 +558707,390 @@
       "EvaluationRecipeId": "fluent.arguments",
       "ReplayRecipeId": "Korda.Orm.MergeOperations.OverridingUserValue",
       "AvailabilityId": "merge.pg18"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ForeignKeyNavigation.Children``2(Korda.Orm.SqlTableRecord{``1},Korda.Orm.SqlRecordReference{``0,``1})",
+      "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+      "MethodName": "Children",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTableRecord`1<!!1>",
+        "Korda.Orm.SqlRecordReference`2<!!0,!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!!0>",
+      "OperationId": "reference.children",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ForeignKeyNavigation.Children",
+      "ResultRuleId": "reference.records",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ForeignKeyNavigation.Children",
+      "AvailabilityId": "reference.children"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ForeignKeyNavigation.Children``2(System.Collections.Generic.IEnumerable{Korda.Orm.SqlTableRecord{``1}},Korda.Orm.SqlRecordReference{``0,``1})",
+      "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+      "MethodName": "Children",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!!1>>",
+        "Korda.Orm.SqlRecordReference`2<!!0,!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!!0>",
+      "OperationId": "reference.children",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ForeignKeyNavigation.Children",
+      "ResultRuleId": "reference.records",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ForeignKeyNavigation.Children",
+      "AvailabilityId": "reference.children"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ForeignKeyNavigation.Parent``2(Korda.Orm.SqlTableRecord{``0},Korda.Orm.SqlRecordReference{``0,``1})",
+      "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+      "MethodName": "Parent",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTableRecord`1<!!0>",
+        "Korda.Orm.SqlRecordReference`2<!!0,!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!!1>",
+      "OperationId": "reference.parents",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ForeignKeyNavigation.Parent",
+      "ResultRuleId": "reference.records",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ForeignKeyNavigation.Parent",
+      "AvailabilityId": "reference.parents"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ForeignKeyNavigation.Parents``2(System.Collections.Generic.IEnumerable{Korda.Orm.SqlTableRecord{``0}},Korda.Orm.SqlRecordReference{``0,``1})",
+      "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+      "MethodName": "Parents",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!!0>>",
+        "Korda.Orm.SqlRecordReference`2<!!0,!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!!1>",
+      "OperationId": "reference.parents",
+      "ReceiverRole": "Row",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ForeignKeyNavigation.Parents",
+      "ResultRuleId": "reference.records",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ForeignKeyNavigation.Parents",
+      "AvailabilityId": "reference.parents"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ForeignKeyNavigation.RecordReference``2(Korda.Orm.SqlConstraint,Korda.Orm.SqlTableRow{``0},Korda.Orm.SqlTableRow{``1})",
+      "DeclaringType": "Korda.Orm.ForeignKeyNavigation",
+      "MethodName": "RecordReference",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.SqlConstraint",
+        "Korda.Orm.SqlTableRow`1<!!0>",
+        "Korda.Orm.SqlTableRow`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlRecordReference`2<!!0,!!1>",
+      "OperationId": "reference.declare",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SchemaReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ForeignKeyNavigation.RecordReference",
+      "ResultRuleId": "reference.declared",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.ForeignKeyNavigation.RecordReference",
+      "AvailabilityId": "reference.declare"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRecordReference`2.Children(Korda.Orm.SqlTableRecord{`1})",
+      "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+      "MethodName": "Children",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTableRecord`1<!1>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!0>",
+      "OperationId": "reference.children",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRecordReference.Children",
+      "ResultRuleId": "reference.records",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlRecordReference.Children",
+      "AvailabilityId": "reference.children"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRecordReference`2.Children(Korda.Orm.SqlTableRecord{`1}[])",
+      "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+      "MethodName": "Children",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTableRecord`1<!1>[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!0>",
+      "OperationId": "reference.children",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRecordReference.Children",
+      "ResultRuleId": "reference.records",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlRecordReference.Children",
+      "AvailabilityId": "reference.children"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRecordReference`2.Children(System.Collections.Generic.IEnumerable{Korda.Orm.SqlTableRecord{`1}})",
+      "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+      "MethodName": "Children",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!1>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!0>",
+      "OperationId": "reference.children",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRecordReference.Children",
+      "ResultRuleId": "reference.records",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlRecordReference.Children",
+      "AvailabilityId": "reference.children"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRecordReference`2.Parent(Korda.Orm.SqlTableRecord{`0})",
+      "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+      "MethodName": "Parent",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTableRecord`1<!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!1>",
+      "OperationId": "reference.parents",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRecordReference.Parent",
+      "ResultRuleId": "reference.records",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlRecordReference.Parent",
+      "AvailabilityId": "reference.parents"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRecordReference`2.Parents(Korda.Orm.SqlTableRecord{`0}[])",
+      "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+      "MethodName": "Parents",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlTableRecord`1<!0>[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!1>",
+      "OperationId": "reference.parents",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRecordReference.Parents",
+      "ResultRuleId": "reference.records",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlRecordReference.Parents",
+      "AvailabilityId": "reference.parents"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlRecordReference`2.Parents(System.Collections.Generic.IEnumerable{Korda.Orm.SqlTableRecord{`0}})",
+      "DeclaringType": "Korda.Orm.SqlRecordReference`2",
+      "MethodName": "Parents",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableRecord`1<!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.DerivedTable`1<!1>",
+      "OperationId": "reference.parents",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlRecordReference.Parents",
+      "ResultRuleId": "reference.records",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.SqlRecordReference.Parents",
+      "AvailabilityId": "reference.parents"
     }
   ]
 }

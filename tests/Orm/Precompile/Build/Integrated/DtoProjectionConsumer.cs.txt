@@ -74,6 +74,7 @@ internal static class Program
             if (after - before != (limit == 32766 ? 1 : 7)) throw new Exception("Unexpected DTO dispatch route.");
             OperatorPositionConsumer.Verify(session, DatabaseFamily.Sqlite);
             ConditionalConsumer.Verify(session, DatabaseFamily.Sqlite, limit == 32766);
+            RecordNavigationConsumer.Verify(db, session);
             SchemaMemberConsumer.Verify(db, session, DatabaseFamily.Sqlite, limit == 32766);
             TextPatternConsumer.Verify(session, DatabaseFamily.Sqlite, limit == 32766);
             MixedIntegerProjection.Check(session, limit == 32766);
