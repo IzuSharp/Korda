@@ -14,8 +14,11 @@ internal sealed partial class StructuralSqlOperand
         if (!retainedRowSources.TryGetValue(read.Local, out var table))
         {
             if (NameInspectionLiteral.UnchangedLocalInitializer(read) is not IInvocationOperation initializer ||
-                !(projected && IsFragmentTableFactory(initializer)) &&
-                (matcher.Match(initializer.TargetMethod).Binding is not { } binding || (document ? binding.ReplayRecipeId != "Korda.Orm.DocumentTableSource.As" : projected ? binding.ResultRuleId is not ("relation.named-columns" or "relation.closed-source" or "relation.closed-join" or "aggregate.filter") : binding.ResultRuleId != "relation.closed-source")))
+                matcher.Match(initializer.TargetMethod).Binding is not { } binding ||
+                (document ? binding.ReplayRecipeId != "Korda.Orm.DocumentTableSource.As" : projected
+                    ? binding.ResultRuleId is not ("relation.named-columns" or "relation.closed-source" or "relation.closed-join" or "aggregate.filter") &&
+                      binding.ReplayRecipeId != "Korda.Orm.SqlFragment.AsTable"
+                    : binding.ResultRuleId != "relation.closed-source"))
                 throw new Unproved(read, "ORMPC004", "The row source needs a closed unchanged declaration.");
             // This declaration already ran in the caller. A disjoint private range represents its
             // identities in the host, including any aliases, while replay retains the actual local.

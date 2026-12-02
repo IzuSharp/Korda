@@ -140,6 +140,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadArrayRelation(input, out var arrayRelation)) return arrayRelation;
         if (TryReadRelationColumns(input, out var declaredRelation)) return declaredRelation;
         if (TryReadFunctionOutput(input, out var output)) return output;
+        if (TryReadDeclaredFragment(input, out var declaredPart)) return declaredPart;
         if (TryReadCase(input, out var conditional)) return conditional;
         if (TryReadText(input, out var textResult)) return textResult;
         if (TryReadNumericModel(input, out var numericModel)) return numericModel;
@@ -258,6 +259,12 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             {
                 recipes.Add(operation.ReplayRecipeId);
                 return operation.OperationId == "atom.a02.one" ? Sql.One() : operation.OperationId == "atom.a02.two" ? Sql.Two() : Sql.Zero();
+            }
+            if (operation.ResultRuleId == "projection.dynamic-record" && sql.TargetMethod.Name == nameof(Sql.SelectDynamic) &&
+                sql.Arguments is [var supplied] && Read(supplied.Value, supplied.Parameter!.Type) is IField[] dynamicFields)
+            {
+                recipes.Add(operation.ReplayRecipeId);
+                return PreserveShape(Sql.SelectDynamic(dynamicFields));
             }
             if (sql.TargetMethod.Name == nameof(Sql.Select) && sql.Arguments.Length is 1 or 2)
             {

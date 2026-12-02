@@ -35,21 +35,6 @@ internal sealed partial class StructuralSqlOperand
                 return true;
             }
         }
-        if (source is IInvocationOperation { Instance: { } fragmentSource, Arguments.Length: 2 } tableCall &&
-            IsFragmentTableFactory(tableCall) && Read(fragmentSource, fragmentSource.Type!) is SqlFragment body)
-        {
-            string? name = null;
-            ResultShape? shape = null;
-            foreach (var argument in tableCall.Arguments)
-            {
-                var part = Read(argument.Value, argument.Parameter!.Type);
-                if (argument.Parameter.Ordinal == 0) name = part as string;
-                else shape = part as ResultShape;
-            }
-            if (name is null || shape is null) throw UnknownRelation(source);
-            value = body.AsTable(name, shape);
-            return true;
-        }
         var method = source switch
         {
             IInvocationOperation invocation => invocation.TargetMethod,
@@ -100,10 +85,6 @@ internal sealed partial class StructuralSqlOperand
         recipes.Add(binding.ReplayRecipeId);
         return true;
     }
-
-    private static bool IsFragmentTableFactory(IInvocationOperation call) =>
-        call.TargetMethod.GetDocumentationCommentId() == "M:Korda.Orm.SqlFragment.AsTable(System.String,Korda.Orm.ResultShape)" &&
-        call.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlFragment).Assembly.FullName;
 
     private sealed record ProjectedTableColumn(TableLike Table, string Name) : StructuralDocumentConstructor.ITypeOperation
     {
