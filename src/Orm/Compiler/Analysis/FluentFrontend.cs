@@ -234,7 +234,7 @@ internal static class FluentFrontend
             }
         }
         bool structuralQuery = StructuralQueryCompiler.IsStructural(select, projection!, matcher, out var capturedCalls);
-        var paged = capturedCalls.IsEmpty ? StructuralInputPlanner.ProveOuterPage(select, projection!, matcher) : null;
+        var paged = scalarTerminal.HasSupportedRow && capturedCalls.IsEmpty ? StructuralInputPlanner.ProveOuterPage(select, projection!, matcher) : null;
         if (paged is not null || capturedCalls.Length != 0)
         {
             if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))

@@ -25,7 +25,20 @@ public static partial class CompiledSqlReplay
         ArgumentNullException.ThrowIfNull(query);
         RequirePageCount(in count);
         var slot = new Param<int>(offset ? "offset" : "limit", count.Type);
-        return QueryOrderModel.Rebuild(query, SqlSemanticBuilder.Page(query.Node,
-            SqlSemanticBuilder.Parameter(slot.Id, slot.Type.Descriptor), offset), ParameterValues.FromCaptured(slot, count));
+        return ApplyPage(query, slot, in count, offset);
     }
+
+    /// <summary>Replays an already captured page with the slot allocated at the original clause.</summary>
+    public static Query<T> ApplyCapturedPage<T>(Query<T> query, Param<int> slot, in CapturedParameter<int> count, bool offset)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        ArgumentNullException.ThrowIfNull(slot);
+        RequirePageCount(in count);
+        if (slot.Type.Descriptor != count.Type.Descriptor) throw Diagnostics.Conflict();
+        return ApplyPage(query, slot, in count, offset);
+    }
+
+    private static Query<T> ApplyPage<T>(Query<T> query, Param<int> slot, in CapturedParameter<int> count, bool offset) =>
+        QueryOrderModel.Rebuild(query, SqlSemanticBuilder.Page(query.Node,
+            SqlSemanticBuilder.Parameter(slot.Id, slot.Type.Descriptor), offset), ParameterValues.FromCaptured(slot, count));
 }

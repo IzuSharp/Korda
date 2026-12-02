@@ -17,18 +17,23 @@ internal static class StructuralPageEmitter
         var arguments = input.Arguments.Select(argument => argument.Parameter!.Ordinal == 0
             ? "query: " + edits.Single().NewText : "count: " + RuntimeValuePlanner.SourceExpression(argument));
         string replacement = $"new {owner}.Args({string.Join(", ", arguments)})";
+        bool offset = input.Method.OperationId == "query.offset";
+        string name = offset ? "offset" : "limit";
+        string isOffset = offset ? "true" : "false";
         string helper = $$"""
             internal static class PageSource { {{sourceHelper}} }
             internal readonly struct Args
             {
                 private readonly PageSource.Args source;
+                private readonly global::Korda.Orm.Param<int> slot;
                 internal readonly global::Korda.Orm.CapturedParameter<int> C0;
                 internal Args(PageSource.Args query, int count)
                 {
                     source = query;
                     C0 = global::Korda.Orm.ParameterCapture.NonNegativeInt32(global::Korda.Orm.SqlTypes.Int32, count, nameof(count));
+                    slot = global::Korda.Orm.Sql.Param("{{name}}", global::Korda.Orm.SqlTypes.Int32);
                 }
-                internal {{resultType}} Replay() => global::Korda.Orm.Compilation.CompiledSqlReplay.{{input.Call.TargetMethod.Name}}(source.Replay(), in C0);
+                internal {{resultType}} Replay() => global::Korda.Orm.Compilation.CompiledSqlReplay.ApplyCapturedPage(source.Replay(), slot, in C0, offset: {{isOffset}});
             }
             """;
         return ([new(input.Root.Syntax.Span, replacement)], helper, "field.Replay()");
