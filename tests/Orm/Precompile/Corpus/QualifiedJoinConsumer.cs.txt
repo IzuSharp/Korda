@@ -30,7 +30,7 @@ internal sealed class QualifiedJoinConsumer(DbConnection connection, OrmSession 
         Func<OrmSession, int, List<int>> compiled, Func<OrmSession, int, List<int>> ordinary)
     {
         bool opaqueLateral = kind is "CrossApply" or "OuterApply" && threshold != "None" && family is DatabaseFamily.MariaDb or DatabaseFamily.Sqlite;
-        string? unsupported = opaqueLateral ? "join.lateral-derived" : !exactProfile && threshold != "None" ? "Sql.Fragment" : kind switch
+        string? unsupported = !exactProfile && threshold != "None" ? "Sql.Fragment" : opaqueLateral ? "join.lateral-derived" : kind switch
         {
             "Full" or "NaturalFull" when family is DatabaseFamily.MySql or DatabaseFamily.MariaDb => "join.full",
             "Straight" when family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite => "join.straight",
