@@ -50,6 +50,9 @@ def scenario(method):
                   f"System.Text.Json.Nodes.JsonNode.Parse(actual.JsonData()), System.Text.Json.Nodes.JsonNode.Parse({reference}))")
     refusals = {"Sqlite": "KORM-DIALECT-001/Sqlite.Type", "MySql": "KORM-DIALECT-001/mysql.type",
                 "MariaDb": "KORM-DIALECT-001/mariadb.type"} if binary else {}
+    if binary and suffix in {"ArrayLength", "GetAttributeAsText", "GetElementAsText", "KeyExists", "Exists"}:
+        # Scalar results reach the shared JSONB writer after provider result-type validation.
+        refusals.update(MySql="KORM-DIALECT-001/jsonb.type", MariaDb="KORM-DIALECT-001/jsonb.type")
     if suffix in CHANGES:
         code = "json.remove.path-lowering" if suffix == "Remove" else "json.mutation.path-lowering"
         refusals["PostgreSql"] = "KORM-DIALECT-001/" + code
