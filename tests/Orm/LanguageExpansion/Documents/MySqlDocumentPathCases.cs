@@ -107,10 +107,13 @@ internal static class MySqlDocumentPathCases
             }
             foreach (var (operation, type) in new[] { ("json-value", "nullable-text"), ("json-value", "nullable-json"), ("json-query", "nullable-json") })
             {
-                string route = operation + ".terminal-array.outer-column." + type;
-                foreach (string role in new[] { operation, "returning", "default-on-empty", "default-on-error" })
-                    if (caps.Require("document." + role, route).State != SqlCapabilityState.Emulated)
-                        throw new Exception("Missing correlated sequence capability " + route);
+                foreach (string pathShape in new[] { "singular-path", "terminal-array" })
+                {
+                    string route = operation + "." + pathShape + ".outer-column." + type;
+                    foreach (string role in new[] { operation, "returning", "default-on-empty", "default-on-error" })
+                        if (caps.Require("document." + role, route).State != SqlCapabilityState.Emulated)
+                            throw new Exception("Missing correlated document capability " + route);
+                }
             }
             var arrayPath = Sql.Literal("$.items[*]", SqlTypes.Text);
             var arrayQuery = Sql.JsonQuery(input, arrayPath).Returning(SqlTypes.NullableText);
