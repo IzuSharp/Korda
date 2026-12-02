@@ -22,6 +22,7 @@ import schema_diagnostic_sites
 import schema_profile_selection
 import seek_writers
 import query_work
+import rejected_outputs
 import reference_inputs
 import runtime_closure
 import site_input_changes
@@ -230,6 +231,7 @@ def verify(root):
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     generated_input.verify(root, env)
     failed_host.verify(root, env)
+    rejected_outputs.verify(root, env)
     runtime_closure.provider_only(root, ORM, env)
     build_folder, build_files = generation()
     assert all(path.is_file() for path in build_files)
