@@ -50,13 +50,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         string? id = binding.OperationId;
-        if (id == "arithmetic.unaryPlus" && binding.ReplayRecipeId == "Korda.Orm.Sql.UnaryPlus" && call.Arguments is [var unaryArgument])
-        {
-            // UnaryPlus returns the input field unchanged after its null check. A proved field
-            // constructor returns a non-null handle even when its captured SQL value is NULL.
-            var inner = Build(unaryArgument.Value, parentGroup);
-            return inner is null ? null : inner with { ConstantBindings = [.. inner.ConstantBindings, binding] };
-        }
+        if (ArithmeticRecipe.IsUnaryPlus(binding))
+            return Composite(call, binding, field, 1, false, parentGroup, scalarOperands: true);
         if (id == "query.order" && (call.Parent?.Parent?.Syntax == site.Root.Syntax ||
             call.Parent?.Parent is IInvocationOperation cursor && QueryOrderProof.Cursor(cursor.TargetMethod) && cursor.Parent?.Parent?.Syntax == site.Root.Syntax) &&
             NameInspectionLiteral.ReadOrderedQuery(call, matcher) is { } ordered)
