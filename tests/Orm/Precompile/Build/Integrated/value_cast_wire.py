@@ -11,6 +11,9 @@ def verify(root, config, version, env, run):
     try:
         from value_cast_consumer import prepare
         from value_cast_sources import write
+        from pattern_sources import write as write_patterns
+        from case_sources import write as write_cases
+        from pattern_case_consumer import prepare as prepare_conditionals
     finally:
         sys.path.remove(str(corpus))
 
@@ -26,6 +29,16 @@ def verify(root, config, version, env, run):
     write(sources, only=selected)
     rows = json.loads((sources / "value-cast-sources.json").read_text())
     prepare(sources, app, sorted({r["group"] for r in rows}))
+    write_patterns(sources, only={
+        "org.jooq.impl.QOM.NotBinaryLike.$pattern.da1a9429ce8c13203ee2cdef",
+        "org.jooq.impl.QOM.NotSimilarToQuantified.$escape.eb3a435c16b24a21fa7e2728",
+        "org.jooq.impl.QOM.NotSimilarToQuantified.$escape.03607b3acde67e331db6af7a",
+    })
+    write_cases(sources, only={"org.jooq.impl.QOM.Decode.$when.32cefc66411a02b8fa1656ff"})
+    controls = [item for name in ("pattern-sources.json", "case-sources.json")
+                for item in json.loads((sources / name).read_text())]
+    assert len(controls) == 6
+    prepare_conditionals(sources, app, sorted({row["group"] for row in controls}))
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
@@ -42,11 +55,12 @@ foreach (int limit in new[] {32766, 41})
     var profile = SqliteProfile.Create(limit);
     await using var session = OrmSession.Borrow(connection, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     ValueCastCases.Run(connection, session, profile.Family, limit == 41);
+    PatternCaseConsumer.Run(session, profile.Family, limit == 41);
 }
 """)
     run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Require", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     manifest = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"] / "manifest.json"
     sites = json.loads(manifest.read_bytes())["sites"]
-    assert sum(site["classification"] == "Compiled" for site in sites) == len(rows)
-    assert sum(site["classification"] == "RuntimeExplicit" for site in sites) == len(rows)
+    assert sum(site["classification"] == "Compiled" for site in sites) == len(rows) + len(controls)
+    assert sum(site["classification"] == "RuntimeExplicit" for site in sites) == len(rows) + len(controls)

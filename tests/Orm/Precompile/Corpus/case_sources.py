@@ -236,7 +236,7 @@ def write(directory, only=None):
                 group = f"CaseSource{len(manifest) // 20:02}"
                 method = "Verify" + source_owner + row["Id"].rsplit(".",1)[-1] + f"m{ordinal}c{index}"
                 groups[group].append((method,query,1,False))
-                manifest.append(dict(group=group,method=method,source=row["Id"],symbol=documentation_id(binding),scenario=scenario))
+                manifest.append(dict(group=group,method=method,source=row["Id"],symbol=documentation_id(binding),scenario=scenario,renderAndBind=scenario in FAMILIES))
     write_groups(directory,groups,"Compare conditional branches and model operands on the installed provider.")
     for group in groups:
         source = directory / (group + ".cs")
