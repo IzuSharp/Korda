@@ -18,6 +18,15 @@ internal static class ConditionalIntegerTests
         }
         var physical = Table.Define(Sql.Name("physical_extrema"));
         var column = physical.Column("stored", SqlTypes.Int32);
+        var repeated = Sql.Field(Sql.Two(), Sql.One(), Sql.Two(), Sql.Two());
+        var absent = Sql.Field(Sql.Two(), 12);
+        var calculated = Sql.Select(repeated.As("position")).AsTable("p");
+        var position = calculated.Column("position", SqlTypes.Int32);
+        string? expectedReader = profile.Family == DatabaseFamily.MySql ? "cast.int32.checked" : null;
+        if (await Sql.Select(position).From(calculated).SingleAsync(session) != 2 || await Sql.Select(absent).SingleAsync(session) != 0 ||
+            SqlRenderer.Render(Sql.Select(position).From(calculated), profile).Result.Columns[0].ConversionId != expectedReader ||
+            SqlRenderer.Render(Sql.Select(column).From(physical), profile).Result.Columns[0].ConversionId is not null)
+            throw new InvalidOperationException("FIELD must return the first matching position or zero and preserve the physical column reader.");
         var matchOnly = Sql.Decode(Sql.One(), column, branches: [(Sql.Value(1), column)]);
         if (SqlRenderer.Render(Sql.Select(matchOnly).From(physical), profile).Result.Columns[0].ConversionId is not null)
             throw new InvalidOperationException("DECODE comparison inputs changed the physical result reader.");
