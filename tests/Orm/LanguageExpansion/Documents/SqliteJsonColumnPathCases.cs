@@ -4,7 +4,9 @@ internal static class SqliteJsonColumnPathCases
 {
     internal static void Run(string directory)
     {
-        var writer = new TestWriter(ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite));
+        var profile = ExpansionFixtureProfiles.For(DatabaseFamily.Sqlite);
+        var writer = new TestWriter(profile);
+        var capabilities = ExpansionCatalog.Describe(profile);
         var table = Table.Define(Sql.Name("path_rows"));
         var document = table.Column("doc", Sql.NullableJsonType);
         var path = table.Column("p", SqlTypes.Text);
@@ -15,6 +17,18 @@ internal static class SqliteJsonColumnPathCases
             writer.Render(value.Returning(SqlTypes.NullableBinary).Node));
         foreach (bool query in new[] { false, true })
         {
+            string receiverId = query ? "json-query" : "json-value";
+            foreach (var operation in new[] { receiverId, "null-on-empty", "error-on-empty", "default-on-empty",
+                "null-on-error", "error-on-error", "default-on-error", "returning" })
+            {
+                var id = "document." + operation;
+                if (capabilities.Require(id, $"sqlite.{receiverId}.column-member-index.nullable-json").State != SqlCapabilityState.Emulated)
+                    throw new InvalidOperationException("Missing SQLite column path capability for " + id);
+                if (!query)
+                    foreach (string target in new[] { "nullable-bounded-text", "nullable-binary" })
+                        if (capabilities.Require(id, "sqlite.json-value.single-target." + target).State != SqlCapabilityState.Emulated)
+                            throw new InvalidOperationException($"Missing SQLite {target} capability for {id}");
+            }
             var receiver = query ? Sql.JsonQuery(document, path) : Sql.JsonValue(document, path);
             var empty = table.Column("empty_value", Sql.NullableJsonType);
             var error = table.Column("error_value", Sql.NullableJsonType);
