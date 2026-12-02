@@ -51,7 +51,7 @@ internal static class TemporalPartWriter
         };
         if (!date && part is SqlDatePart.Year or SqlDatePart.Month or SqlDatePart.Day)
         {
-            suffix += " 00:00:00";
+            suffix += "T00:00:00";
             numericFormat += " 00:00:00";
         }
         switch (writer.Profile.Family)
@@ -67,7 +67,7 @@ internal static class TemporalPartWriter
             case DatabaseFamily.Sqlite:
                 // Use the invariant codec's clock digits. STRFTIME would round 23:59:59.999999 up to the next day.
                 writer.Write("(REPLACE(SUBSTR("); writer.Visit(node.Arguments[0], 0);
-                writer.Write(", 1, " + characters + "), 'T', ' ') || '" + suffix + "')");
+                writer.Write(", 1, " + characters + "), ' ', 'T') || '" + suffix + (date ? "" : ".000000") + "')");
                 return true;
             default:
                 throw new KordaOrmException("KORM-DIALECT-001", "Trunc", "No temporal truncation grammar for the selected profile.");
