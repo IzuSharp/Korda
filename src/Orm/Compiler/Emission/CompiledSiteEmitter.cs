@@ -99,7 +99,10 @@ internal static class CompiledSiteEmitter
         else if (plan.Ddl is { } ddl)
         {
             if (ddl.Completion.Syntax != query || !plan.Captures.IsEmpty || plan.ResultShape is not null ||
-                !replay.ReplayRecipeIds.SequenceEqual(ddl.Recipes) || ddl.Command is DdlCommand && ddl.Completion.Arguments is not [{ Value: IInvocationOperation }])
+                !replay.ReplayRecipeIds.SequenceEqual(ddl.Recipes) || ddl.Command is DdlCommand &&
+                ddl.Completion.Arguments is not [{ Value: IInvocationOperation }] &&
+                !(ddl.Completion is { Arguments.IsEmpty: true, Instance: IInvocationOperation } &&
+                  ddl.Completion.TargetMethod.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.SelectDestination`1.ToCommand"))
                 return false;
         }
         else if (plan.SchemaReturning is { } returning)
