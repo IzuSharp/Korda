@@ -62,6 +62,11 @@ if (args is [_, _, "cte-queries", var cteQueries])
     DegreeSourceCases.Verify(cteQueries, "cte-prefix-queries.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "field-metadata", var fieldMetadata])
+{
+    DegreeSourceCases.Verify(fieldMetadata, "field-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "cte-degrees", var cteDegrees])
 {
     DegreeSourceCases.Verify(cteDegrees, "cte-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -96,6 +101,7 @@ RowConstructionCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog
 DocumentSourceCases.Verify(Path.Combine(args[3], "document-tables"), compilation.RemoveAllSyntaxTrees(), catalog);
 NestedRowMappingCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "cte-prefix-queries.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "field-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "cte-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 ForeignKeyDegreeCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 NestedCollectionCases.Verify(Path.Combine(args[3], "multisets"), compilation.RemoveAllSyntaxTrees(), catalog);
@@ -231,6 +237,15 @@ var optionRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new Json
 sequenceOptionsRow["ReceiverOperations"]![0]!["OperationId"] = sequenceOptionsRow["ReceiverOperations"]![1]!["OperationId"]!.DeepClone();
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(optionRows.ToJsonString())), "a sequence DDL target cannot claim a metadata use");
 
+foreach (string id in new[] { "M:Korda.Orm.SqlNamedDeclaration.GetName", "M:Korda.Orm.TableAliases.GetAliased(Korda.Orm.TableLike)" })
+{
+    var metadata = rows.Single(item => (string?)item!["DocumentationId"] == id)!.DeepClone();
+    var metadataRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(metadata) };
+    metadata["SourceAliases"]![0] = "metadata.named.model-name";
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadataRows.ToJsonString())), "a name operation requires its exact pinned source alias");
+    metadata.AsObject().Remove("SourceAliases");
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(metadataRows.ToJsonString())), "a name operation requires its exact pinned source alias");
+}
 var recordOrigin = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlTableRecord`1.get_Table")!.DeepClone();
 var originRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(recordOrigin) };
 recordOrigin["SourceAliases"]![0] = "model.n04.udtrecord.read-udt";

@@ -223,6 +223,24 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
             declared_variants[operation].add(variant)
     common_cells = set.intersection(*profile_cells.values())
     single_cells = {operation: variant for operation, variant in common_cells if len(declared_variants[operation]) == 1}
+    metadata_names = {
+        "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)":
+            ("metadata.a01.field.as", "atom.a01.as", "field.alias"),
+        "M:Korda.Orm.Sql.Name(Korda.Orm.SqlName,Korda.Orm.SqlName[])":
+            ("atom.a01.name", "metadata.a01.name.parts", "metadata.identifier"),
+        "M:Korda.Orm.SqlNamedDeclaration.GetName":
+            ("metadata.characterset.getname", "metadata.named.getname", "metadata.named-declaration"),
+        "M:Korda.Orm.SqlNamedDeclaration.GetQualifiedName":
+            ("metadata.named.getqualifiedname", "metadata.named.model-name", "metadata.named-declaration"),
+        "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},Korda.Orm.SqlName)":
+            ("atom.a01.as", "metadata.a01.field.as", "metadata.closed-field"),
+        "M:Korda.Orm.FieldOperations.As``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})":
+            ("atom.a01.as", "metadata.a01.field.as", "metadata.closed-field"),
+        "M:Korda.Orm.TableAliases.GetAlias(Korda.Orm.TableLike)":
+            ("relation.table-alias-model", "metadata.a01.alias.getalias", "relation.closed-source"),
+        "M:Korda.Orm.TableAliases.GetAliased(Korda.Orm.TableLike)":
+            ("relation.table-alias-model", "metadata.a01.alias.getaliased", "relation.closed-source"),
+    }
     record_origins = {
         "M:Korda.Orm.SqlCompositeConstructor`1.get_Declaration": ("model.n04.udtconstructor.read-udt", "model.n04.udtrecord.read-udt"),
         "M:Korda.Orm.SqlTableRecord`1.get_Table": ("model.n04.tablerecord.read-gettable", "model.n04.qualifiedrecord.read-getqualifier"),
@@ -243,6 +261,13 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     row.get("SourceAliases") != reference_steps[1:] or operations.get(key) != set(reference_steps) or
                     any((name, name) not in cells for cells in profile_cells.values() for name in reference_steps)):
                 raise ValueError("ORMPC026 invalid fixed foreign-key reference source aliases")
+            continue
+        if row["DocumentationId"] in metadata_names:
+            operation, alias, rule = metadata_names[row["DocumentationId"]]
+            if (row["OperationId"] != operation or row["AvailabilityId"] != operation or row["ResultRuleId"] != rule or
+                    row.get("SourceAliases") != [alias] or operations.get(key) != {operation, alias} or
+                    any((name, name) not in cells for cells in profile_cells.values() for name in (operation, alias))):
+                raise ValueError(f"ORMPC026 invalid metadata source alias for {row['DocumentationId']}")
             continue
         source_names = record_origins.get(row["DocumentationId"])
         if source_names or "SourceAliases" in row or row["ResultRuleId"] == "composite.record-origin":

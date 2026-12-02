@@ -33,6 +33,10 @@ internal sealed partial class StructuralSqlOperand
                 foreach (var arg in producer.Arguments) operands[arg.Parameter!.Ordinal] = Read(arg.Value, arg.Parameter.Type);
                 if (TryCteNames(operands, out var table, out var columns))
                     value = table.Fields(columns);
+                else if (operands is [SqlName declared, Func<IField, string> name])
+                    value = declared.Fields(name);
+                else if (operands is [SqlName indexed, Func<IField, int, string> map])
+                    value = indexed.Fields(map);
             }
             else if (declaration.ReplayRecipeId == "Korda.Orm.Sql.Project" && producer.Arguments is [var fields] &&
                 Read(fields.Value, fields.Parameter!.Type) is IField[] members)
@@ -69,6 +73,16 @@ internal sealed partial class StructuralSqlOperand
                 nameof(DerivedColumnList.As) => declaredColumns.As(derivedBody),
                 nameof(DerivedColumnList.AsMaterialized) => declaredColumns.AsMaterialized(derivedBody),
                 nameof(DerivedColumnList.AsNotMaterialized) => declaredColumns.AsNotMaterialized(derivedBody),
+                _ => null
+            };
+        }
+        else if (type == nameof(NameOperations) && args is [SqlName cteName, Query<object> namedBody])
+        {
+            value = method.Name switch
+            {
+                nameof(NameOperations.As) => cteName.As(namedBody),
+                nameof(NameOperations.AsMaterialized) => cteName.AsMaterialized(namedBody),
+                nameof(NameOperations.AsNotMaterialized) => cteName.AsNotMaterialized(namedBody),
                 _ => null
             };
         }

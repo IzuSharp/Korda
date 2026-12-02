@@ -75,7 +75,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -173,7 +176,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -225,7 +231,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -345,7 +354,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -397,7 +409,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -495,7 +510,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -555,7 +573,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -654,7 +675,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -698,7 +722,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -750,7 +777,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -1127,7 +1157,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -1171,7 +1204,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -1246,7 +1282,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -1456,7 +1495,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -1681,7 +1723,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -1921,7 +1966,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -2176,7 +2224,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -2446,7 +2497,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -2731,7 +2785,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -3031,7 +3088,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -3346,7 +3406,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -3676,7 +3739,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -4021,7 +4087,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -4111,7 +4180,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -4471,7 +4543,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -4846,7 +4921,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -5236,7 +5314,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -5341,7 +5422,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -5461,7 +5545,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -5596,7 +5683,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -5746,7 +5836,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -5911,7 +6004,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6091,7 +6187,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6286,7 +6385,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6409,7 +6511,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6484,7 +6589,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6528,7 +6636,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6572,7 +6683,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6616,7 +6730,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6803,7 +6920,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6891,7 +7011,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6935,7 +7058,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -6979,7 +7105,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7023,7 +7152,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7067,7 +7199,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7111,7 +7246,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7155,7 +7293,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7243,7 +7384,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7287,7 +7431,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7331,7 +7478,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7375,7 +7525,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7419,7 +7572,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7463,7 +7619,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7507,7 +7666,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7551,7 +7713,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7595,7 +7760,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7639,7 +7807,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7683,7 +7854,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7751,7 +7925,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7795,7 +7972,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7862,7 +8042,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7950,7 +8133,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -7994,7 +8180,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8038,7 +8227,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8137,7 +8329,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8181,7 +8376,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8225,7 +8423,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8269,7 +8470,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8313,7 +8517,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8357,7 +8564,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8425,7 +8635,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8469,7 +8682,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8513,7 +8729,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8557,7 +8776,10 @@
       ],
       "Fixtures": [
         "Atoms/IdentifierCases.cs",
-        "verify_atoms.py"
+        "verify_atoms.py",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -8936,7 +9158,10 @@
       ],
       "Fixtures": [
         "Atoms/IdentifierCases.cs",
-        "verify_atoms.py"
+        "verify_atoms.py",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9058,7 +9283,10 @@
       ],
       "Fixtures": [
         "Atoms/IdentifierCases.cs",
-        "verify_atoms.py"
+        "verify_atoms.py",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9196,7 +9424,10 @@
       ],
       "Fixtures": [
         "Atoms/IdentifierCases.cs",
-        "verify_atoms.py"
+        "verify_atoms.py",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9256,7 +9487,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9316,7 +9550,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9684,7 +9921,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9727,7 +9967,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9806,7 +10049,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9849,7 +10095,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9892,7 +10141,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9935,7 +10187,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -9978,7 +10233,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10021,7 +10279,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10064,7 +10325,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10107,7 +10371,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10150,7 +10417,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10193,7 +10463,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10236,7 +10509,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10279,7 +10555,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10346,7 +10625,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10389,7 +10671,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10432,7 +10717,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10483,7 +10771,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10534,7 +10825,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10616,7 +10910,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10699,7 +10996,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10750,7 +11050,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10801,7 +11104,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/ColumnTypeCases.cs#Verify"
+        "Atoms/ColumnTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10868,7 +11174,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -10935,7 +11244,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11017,7 +11329,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11084,7 +11399,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11135,7 +11453,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11186,7 +11507,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11229,7 +11553,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11296,7 +11623,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11363,7 +11693,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11430,7 +11763,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11497,7 +11833,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11556,7 +11895,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -11607,7 +11949,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -12449,7 +12794,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -13174,7 +13522,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -13271,7 +13622,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -13388,7 +13742,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -13490,7 +13847,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -13533,7 +13893,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -13584,7 +13947,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -14329,7 +14695,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -14446,7 +14815,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -14489,7 +14861,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -14540,7 +14915,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -14599,7 +14977,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -14642,7 +15023,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -15080,7 +15464,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -15219,7 +15606,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -15456,7 +15846,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -15493,7 +15886,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -15573,7 +15969,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -15610,7 +16009,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -15804,7 +16206,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -16050,7 +16455,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -16111,7 +16519,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -16250,7 +16661,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -18294,7 +18708,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -18355,7 +18772,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -18439,7 +18859,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "BigIntegerSequenceCases"
+        "BigIntegerSequenceCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -19022,7 +19445,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -19059,7 +19485,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -19137,7 +19566,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -19174,7 +19606,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -20157,7 +20592,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -20202,7 +20640,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -20239,7 +20680,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -20284,7 +20728,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -20321,7 +20768,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -20358,7 +20808,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -20547,7 +21000,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -20584,7 +21040,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -20720,7 +21179,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -20757,7 +21219,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -21027,7 +21492,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -21064,7 +21532,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -21509,7 +21980,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/field_metadata.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
       ]
     },
     {
@@ -23196,7 +23670,7 @@
           "ReturnType": "Korda.Orm.SqlSchema"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -23223,7 +23697,7 @@
           "ReturnType": "Korda.Orm.SqlSchema"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -23242,7 +23716,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlSchema>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -23261,7 +23735,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlSchema>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -23280,7 +23754,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -23383,7 +23857,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -23462,7 +23936,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.characterSet.77c5649525acba79c26c0259",
@@ -23488,7 +23962,7 @@
           "ReturnType": "Korda.Orm.SqlCharacterSet"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.characterSet.9ff137da20f64363b808df10",
@@ -23521,7 +23995,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.collation.11cda2f05ed37a46a8909ba2",
@@ -23547,7 +24021,7 @@
           "ReturnType": "Korda.Orm.Collation"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.collation.3481523d548721dab36e5844",
@@ -23580,7 +24054,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computed.f4611b897115b9512e618553",
@@ -23606,7 +24080,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computedOnClient.7b3d11ad45da4373f8a7090c",
@@ -23632,7 +24106,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computedOnClient.834b0f53f8f739cc1b5a7360",
@@ -23665,7 +24139,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computedOnClientStored.6865f0532fe55e8cef18d177",
@@ -23698,7 +24172,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computedOnClientStored.d8e3d771339885eb93e62f5c",
@@ -23724,7 +24198,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computedOnClientStoredOn.72bfc766373a10b9fe7e0769",
@@ -23764,7 +24238,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computedOnClientStoredOn.fc89a4851cc3054bfb34fa8f",
@@ -23797,7 +24271,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computedOnClientVirtual.6d6ed4912ba31234724e8951",
@@ -23823,7 +24297,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computedOnClientVirtual.fdd2b9afd1689b0170fc7139",
@@ -23856,7 +24330,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computedOnServer.32e51803a07e29ee73d0716f",
@@ -23889,7 +24363,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.computedOnServer.f03826bbe8e438d5d41065a4",
@@ -23915,7 +24389,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.defaultValue.01b7f4b142b42e9afd110ded",
@@ -23948,7 +24422,8 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DataType Javadoc defines this overload as the alias of default_ with the same input and result."
     },
     {
       "Id": "org.jooq.DataType.defaultValue.1d6dcc1094e12a045a566d7d",
@@ -23974,7 +24449,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DataType Javadoc defines this overload as the alias of default_ with the same input and result."
     },
     {
       "Id": "org.jooq.DataType.defaultValue.66ed6a1ae69731d428926cda",
@@ -24014,7 +24490,8 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DataType Javadoc defines this overload as the alias of default_ with the same input and result."
     },
     {
       "Id": "org.jooq.DataType.default_.7144249c5fded48c4b1bf5c1",
@@ -24047,7 +24524,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.default_.c5663206fbb466cc98e83b56",
@@ -24073,7 +24550,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.default_.f2a89491ff2dde28c4a07f6f",
@@ -24113,7 +24590,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.defaulted.ea3065311072121200fc616d",
@@ -24139,7 +24616,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generatedAlwaysAs.0df54a8e4b4dc0d17510dbf0",
@@ -24165,7 +24642,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generatedAlwaysAs.9475dad0c80440702aafb4d8",
@@ -24205,7 +24682,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generatedAlwaysAs.a236d62f106c5c534c9c819e",
@@ -24238,7 +24715,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generatedAlwaysAs.f53521436e982af07e8da7fb",
@@ -24278,7 +24755,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generatedAlwaysAsGenerator.b6e093fd4ab9ce638a92d1e0",
@@ -24311,7 +24788,7 @@
           "ReturnType": "Korda.Orm.SqlColumnGenerator`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generatedAlwaysAsIdentity.fdc8fde52fde1ef7d96d6657",
@@ -24337,7 +24814,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generatedByDefaultAsIdentity.d359c01c442a7ccf9b39fb0e",
@@ -24363,7 +24840,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generationLocation.020d7cc46cfc45cc5687c2f0",
@@ -24396,7 +24873,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generationLocation.818f4a2c445706966d4c7523",
@@ -24422,7 +24899,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.SqlGenerationLocation>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generationOption.2e285d8e24c29de18f424a0a",
@@ -24448,7 +24925,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.SqlGenerationOption>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.generationOption.8704f277b2c02a042af50dff",
@@ -24481,7 +24958,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getArrayBaseDataType.ac31e8e5b1fddd35f6719c9a",
@@ -25270,7 +25747,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.hasPrecision.a3ceb43a8c52ab883d79a35e",
@@ -25355,7 +25832,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.hidden.c4422ee424784b111de93901",
@@ -25381,7 +25858,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.identity.2f9fbb85508560af0751c330",
@@ -25407,7 +25884,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.identity.8d1b578b530468768c3a095f",
@@ -25440,7 +25917,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.identityMode.7cb37fe064954f5b8b56d5f8",
@@ -25473,7 +25950,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.identityMode.899958e7a65247942182054e",
@@ -25499,7 +25976,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.SqlIdentityMode>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isArray.bdc216bb2775e957cb87fb26",
@@ -25577,7 +26054,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isBoolean.d8b07c2cdcbc3152a7976185",
@@ -25603,7 +26080,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isDate.f05acaf52868244b5296c353",
@@ -25629,7 +26106,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isDateTime.3e938522062b61cd22fd787c",
@@ -25655,7 +26132,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isDecimal.e3cb14fff4f6437db13d4789",
@@ -25681,7 +26158,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isEmbeddable.24db0f36342c494477c03776",
@@ -25775,7 +26252,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isInteger.d092ed4061d41bde21f6f74b",
@@ -25801,7 +26278,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isInterval.a40dd815543e93f58796d87a",
@@ -25853,7 +26330,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isLob.e82aa4c981f06638cdc8d369",
@@ -25957,7 +26434,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isOther.b081fd2749316b994ce25e05",
@@ -26061,7 +26538,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isSpatial.f69468a30c2f34f904ca277c",
@@ -26113,7 +26590,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isTemporal.1f8f5cf8abc7754e09eb9c3b",
@@ -26139,7 +26616,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isTime.353425fd8ebecd54ac65f7e4",
@@ -26165,7 +26642,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isTimeWithTimeZone.b871c92a2520383f9ed3b5c1",
@@ -26191,7 +26668,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isTimestamp.df7646315b7cd9992d791557",
@@ -26217,7 +26694,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isTimestampWithTimeZone.62d03fceb25d18fc46d3f2d3",
@@ -26243,7 +26720,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isUDT.60f1adbb34f620d58a463d6c",
@@ -26321,7 +26798,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isXML.bc7da219b3779a304867cc1c",
@@ -26347,7 +26824,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.length.5d209dec713cc4b95a5d39ea",
@@ -26373,7 +26850,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.length.c599129bb660db99bad30b67",
@@ -26406,7 +26883,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.lengthDefined.84733755e8719c5111751336",
@@ -26432,7 +26909,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.notNull.332d0625a06638fcf8e2b41b",
@@ -26648,7 +27125,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.precision.40d93af614fa910641edb201",
@@ -26681,7 +27158,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.precision.5156e54619e0a5a55b4a7c27",
@@ -26721,7 +27198,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.precision.8556e5ee6d976334810bde65",
@@ -26747,7 +27224,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.precisionDefined.5192f4a260ce969e7915662b",
@@ -26773,7 +27250,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.readonly.31c0634f96df7b3c59221deb",
@@ -26806,7 +27283,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.readonly.44b3b65b54f2b8757cb6b51a",
@@ -26832,7 +27309,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.readonlyInternal.288ce4c3f6a3a8cf51c60be2",
@@ -26865,7 +27342,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.readonlyInternal.fbbd91e7bbeaf45bd561a3f5",
@@ -26891,7 +27368,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.redacted.39159061f65be3af74536f2c",
@@ -26924,7 +27401,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.redacted.cc946487960e2e7b3ec5de64",
@@ -26950,7 +27427,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.scale.03950191dad4936866b7a915",
@@ -26983,7 +27460,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.scale.1d86b485d2e5a86724eaa932",
@@ -27009,7 +27486,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.scaleDefined.c82bd0cbd027b380532a675f",
@@ -27035,7 +27512,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.stored.d6f3f5f31f948b996f468653",
@@ -27061,7 +27538,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.virtual.fe72fa2cd6e0819fbc09ccdf",
@@ -27087,7 +27564,7 @@
           "ReturnType": "Korda.Orm.SqlColumnDefinition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Domain.getChecks.4b10c2ea1293a1fe6da4f472",
@@ -27242,7 +27719,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "Field overrides the matching SelectField.as declaration covariantly and retains the same field alias."
     },
     {
       "Id": "org.jooq.Field.as.6265d4ed24db14db7bf16c11",
@@ -27275,7 +27753,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "Field overrides the matching SelectField.as declaration covariantly and retains the same field alias."
     },
     {
       "Id": "org.jooq.Field.as.798656145e43299c75656bf0",
@@ -27308,7 +27787,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.as.9eb2517ae01355a956d263a1",
@@ -27341,7 +27820,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "Field overrides the matching SelectField.as declaration covariantly and retains the same field alias."
     },
     {
       "Id": "org.jooq.Field.collate.3aadd6924bcd8a07fe621637",
@@ -27374,7 +27854,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.collate.951f10f8c43c09d87ef7cafb",
@@ -27407,7 +27887,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.collate.e40413de7d78fe066b197a11",
@@ -27440,7 +27920,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.comment.18d6c1b255abe8b9109c8b7b",
@@ -27473,7 +27953,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.comment.8aa4b875bdde56864e383826",
@@ -27506,7 +27986,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.field.ff47e35cd5ce55c329e626aa",
@@ -27539,7 +28019,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.getComment.87323399b7ef63222c34380c",
@@ -27565,7 +28045,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.getName.662a9140393600dd525d60c1",
@@ -27591,7 +28071,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.FieldLike.asField.58d604fd36e3d96a864c052f",
@@ -27843,7 +28323,7 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.dataType.ad3136ebc5f66d1d1efdd452",
@@ -27876,7 +28356,7 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.dataType.fa9e89d68d3c346dbbeaeade",
@@ -27909,7 +28389,7 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.dataTypes.a15c41a4e4299c94ce498f57",
@@ -27935,7 +28415,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlTypeDescriptor>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.field.37c6c6345636d42f205a7d44",
@@ -27975,7 +28455,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.field.3b1e341f2c63bab0c4aa0bb8",
@@ -28015,7 +28495,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.field.4c167514bb3db6fa3561cbc4",
@@ -28048,7 +28528,7 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.field.563bcc32a001dac6a671d390",
@@ -28081,7 +28561,7 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.field.6fedc0452ab0d0b4fb2f322a",
@@ -28114,7 +28594,7 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.field.806f7fa58f8c9cc41f6ed3e7",
@@ -28140,7 +28620,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Lookup returns null on absence. The closed C# coercion accepts proved compatible SQL representations and rejects unsupported type substitutions."
     },
     {
@@ -28174,7 +28654,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.field.9edd7f2609e5034778b50fd2",
@@ -28200,7 +28680,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Lookup returns null on absence. The closed C# coercion accepts proved compatible SQL representations and rejects unsupported type substitutions."
     },
     {
@@ -28227,7 +28707,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Lookup returns null on absence. The closed C# coercion accepts proved compatible SQL representations and rejects unsupported type substitutions."
     },
     {
@@ -28268,7 +28748,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.fieldStream.b70d09844cfe69ba108798ef",
@@ -28294,7 +28774,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.fields.07648757d2424f3062360914",
@@ -28327,7 +28807,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.fields.14dba71e2dbdc9f30178951c",
@@ -28361,7 +28841,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.fields.52c0eddca2861ea787058b13",
@@ -28394,7 +28874,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.fields.8e1157e5f6b7be7929c434aa",
@@ -28427,7 +28907,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.fields.cbf729103edbfc33de256f3a",
@@ -28460,7 +28940,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.fieldsIncludingHidden.b1199496ddbf35fe2b6504b2",
@@ -28478,7 +28958,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -28505,7 +28985,7 @@
           "ReturnType": "Korda.Orm.RowExpressionN"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.indexOf.215eabb7ac303a5461a5cb55",
@@ -28538,7 +29018,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.indexOf.3ff4d1f87784e7476886d3c2",
@@ -28571,7 +29051,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.indexOf.978b7e43df6d2a949a493261",
@@ -28604,7 +29084,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Fields.type.117e714108c102251972870b",
@@ -28630,7 +29110,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -28657,7 +29137,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -28684,7 +29164,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -28703,7 +29183,7 @@
           "ReturnType": "System.Type[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29375,7 +29855,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.append.468e117d7322a7f7bdab0372",
@@ -29408,7 +29888,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.as.137cd6837a2448cf7e3d1b1c",
@@ -29500,7 +29980,7 @@
           "ReturnType": "Korda.Orm.Cte`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.asMaterialized.0e78fdf1dbc9e248934c2559",
@@ -29533,7 +30013,7 @@
           "ReturnType": "Korda.Orm.Cte`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.asNotMaterialized.3614045545bd1d75c0792fe8",
@@ -29566,7 +30046,7 @@
           "ReturnType": "Korda.Orm.Cte`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.compareTo.bb9fcaee3ffe2f2e622f9be6",
@@ -29625,7 +30105,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.equals.defbab184b49c80351519df3",
@@ -29684,7 +30164,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.01cc13760f90fa46d31d9fea",
@@ -29815,7 +30295,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList15"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.01d8365a3123318f274a39cb",
@@ -29869,7 +30349,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList4"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.05bdd8b006414827dbfe1b9a",
@@ -29979,7 +30459,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList12"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.10d64418a71d4b1136e194b5",
@@ -30082,7 +30562,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList11"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.1b62a2456336de497a9906a6",
@@ -30115,7 +30595,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.221dd4fd2b704f378713395d",
@@ -30183,7 +30663,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList6"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.27453334857da50e98d95190",
@@ -30286,7 +30766,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList11"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.2d7a84ba0d2034901407761c",
@@ -30424,7 +30904,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList16"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.2f0b99f7e4f874d25147b8ef",
@@ -30583,7 +31063,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList19"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.32169eb9aabe369111b49b7f",
@@ -30707,7 +31187,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList14"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.38e5e6c6578092285f084719",
@@ -30789,7 +31269,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList8"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.38fde528bf45bb916db4c10b",
@@ -30962,7 +31442,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList21"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.3b419cc5f0cdedcd20289150",
@@ -31051,7 +31531,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList9"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.3c77252dd8b02d3098ff7afd",
@@ -31098,7 +31578,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList3"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.4176fcea7a2211ae65a0cfa8",
@@ -31194,7 +31674,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList10"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.48fb9666fb46d308d793c07d",
@@ -31360,7 +31840,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList20"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.4be2dcd37480e846da64d6fc",
@@ -31505,7 +31985,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList17"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.4c3b0cf08348e7df468715a2",
@@ -31657,7 +32137,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList18"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.549aeb39a65903873755f53b",
@@ -31823,7 +32303,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList20"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.56acec8d8aa149ebadc8305e",
@@ -31898,7 +32378,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList7"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.694463f0ac0ff37b82dbaf34",
@@ -31952,7 +32432,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList4"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.6b39beb2b08954d9ab054029",
@@ -32048,7 +32528,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList10"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.75a69007111c73df18fbee3b",
@@ -32179,7 +32659,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList15"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.7950f8bd5672a8555841ab14",
@@ -32268,7 +32748,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList9"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.7cb331d5f9616a4f96e7c3c0",
@@ -32420,7 +32900,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList18"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.7e543baa54ca47a55ed9cb78",
@@ -32481,7 +32961,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList5"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.7fc0bb7586958d68a4f51b69",
@@ -32661,7 +33141,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList22"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.819ca96738a6ef7f69903580",
@@ -32834,7 +33314,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList21"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.88025a3fc68da3607dce4f9d",
@@ -32867,7 +33347,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList1"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.897028abdb2734e0e9bc7f0c",
@@ -33026,7 +33506,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList19"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.945dc836d831d425cd6bf512",
@@ -33059,7 +33539,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.990c201383b3d54c5068016d",
@@ -33127,7 +33607,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList6"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.9d76f35da690f581cd077661",
@@ -33160,7 +33640,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.9d9c72f8306ec7de52449c1d",
@@ -33242,7 +33722,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList8"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.9f50c4d5bf62adb8d77d479e",
@@ -33275,7 +33755,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList1"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.a2f71eb89f54737bd46d1f9e",
@@ -33385,7 +33865,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList12"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.a6fe8176ce046d7326bee708",
@@ -33425,7 +33905,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList2"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.b32255bad5eb8fc528508ecc",
@@ -33542,7 +34022,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList13"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.b877de0ac13e2f4b6204c910",
@@ -33589,7 +34069,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList3"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.b9bcd5996f80559ed3fafa1a",
@@ -33622,7 +34102,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.bad9b2341ec571d77d6940d5",
@@ -33683,7 +34163,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList5"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.cabc9f4c74a28935f6d688a9",
@@ -33807,7 +34287,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList14"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.e192a46fbcb3ad882660468f",
@@ -33952,7 +34432,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList17"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.eb4a015dfff70b420ca0396c",
@@ -34132,7 +34612,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList22"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.f093991e4edd87ed9297d486",
@@ -34270,7 +34750,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList16"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.f856eb2d1ef14a961180b3a0",
@@ -34387,7 +34867,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList13"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.fd8bc6dd505e718fb993550c",
@@ -34462,7 +34942,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList7"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.fields.feaac14e581ff6a25e29ce58",
@@ -34502,7 +34982,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList2"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.first.4b10cd7083ad89c2a7ddcc6e",
@@ -34528,7 +35008,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.getName.214de1d88395056c95d60a6f",
@@ -34554,7 +35034,7 @@
           "ReturnType": "System.String[]"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.last.b9ad068b655611b79bdd9df7",
@@ -34580,7 +35060,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.parts.5c6a851161573c81c1dfe554",
@@ -34606,7 +35086,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlName>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.partsCount.52360076fcf7f2154dbf6c20",
@@ -34632,7 +35112,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.qualified.9a3aea5f1d4e264074fd9765",
@@ -34658,7 +35138,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.qualifier.57eac55d7a88c38092746c34",
@@ -34684,7 +35164,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.qualifierQualified.65169d12017333e9d8e37a2d",
@@ -34710,7 +35190,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.quoted.860d69577821dafdf857f938",
@@ -34763,7 +35243,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Retain segment text and order and mark every segment explicitly quoted."
     },
     {
@@ -34790,7 +35270,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.unquotedName.96995a79380ce3c8967d13b7",
@@ -34816,7 +35296,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Validate each complete bare identifier token and preserve its exact text and segment order."
     },
     {
@@ -34835,7 +35315,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -34854,7 +35334,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -34881,7 +35361,7 @@
           "ReturnType": "Korda.Orm.SqlComment"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -34900,7 +35380,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -34927,7 +35407,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -34946,7 +35426,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -34973,7 +35453,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Structural SQL nullability is part of the type descriptor."
     },
     {
@@ -35336,7 +35816,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlDomain>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35401,7 +35881,7 @@
           "ReturnType": "Korda.Orm.SqlDomain"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35428,7 +35908,7 @@
           "ReturnType": "Korda.Orm.SqlDomain"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35447,7 +35927,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlDomain>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35693,7 +36173,7 @@
           "ReturnType": "Korda.Orm.ISqlSequenceDeclaration"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35720,7 +36200,7 @@
           "ReturnType": "Korda.Orm.ISqlSequenceDeclaration"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35739,7 +36219,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.ISqlSequenceDeclaration>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36015,7 +36495,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.ISqlSequenceDeclaration>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36106,7 +36586,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectField.as.9ac200a7c461e6e78ae8cd6c",
@@ -36139,7 +36619,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.SelectField.as.f5e7e6131238af54024baa1a",
@@ -36172,7 +36652,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.asterisk.709815a8646836df3e459e26",
@@ -36929,7 +37409,7 @@
           "ReturnType": "Korda.Orm.SqlCatalog"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36956,7 +37436,7 @@
           "ReturnType": "Korda.Orm.SqlCatalog"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36983,7 +37463,7 @@
           "ReturnType": "Korda.Orm.SqlCharacterSet"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37010,7 +37490,7 @@
           "ReturnType": "Korda.Orm.SqlCharacterSet"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37037,7 +37517,7 @@
           "ReturnType": "Korda.Orm.Collation"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.collation.985aa5940668540142095775",
@@ -37063,7 +37543,7 @@
           "ReturnType": "Korda.Orm.Collation"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.domain.1026b642abc467138eaaf9fb",
@@ -37089,7 +37569,7 @@
           "ReturnType": "Korda.Orm.SqlDomain"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37116,7 +37596,7 @@
           "ReturnType": "Korda.Orm.SqlDomain`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37150,7 +37630,7 @@
           "ReturnType": "Korda.Orm.SqlDomain`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37177,7 +37657,7 @@
           "ReturnType": "Korda.Orm.SqlDomain`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37211,7 +37691,7 @@
           "ReturnType": "Korda.Orm.SqlDomain`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37238,7 +37718,7 @@
           "ReturnType": "Korda.Orm.SqlDomain"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37558,7 +38038,7 @@
           "ReturnType": "Korda.Orm.SqlKeyword"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Preserve a single SQL grammar token or a pinned compound keyword in a typed template hole."
     },
     {
@@ -37585,7 +38065,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.name.c89d60f5279212eb2342ae6f",
@@ -37611,7 +38091,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.name.cd9b5d6dd296bc101a01c354",
@@ -37637,7 +38117,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.name.fb513dfbafd793a2117816fc",
@@ -37670,7 +38150,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.noField.03b767402810f50a0ff7192c",
@@ -37878,7 +38358,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.quotedName.8ecba92d82a4ccc418fe9afa",
@@ -37904,7 +38384,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.quotedName.bd55725d623b1804ccec2be4",
@@ -37930,7 +38410,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.recordType.10ce9939bfda459c258885b6",
@@ -38054,7 +38534,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38186,7 +38666,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38290,7 +38770,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38317,7 +38797,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.DynamicRecord>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38470,7 +38950,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38518,7 +38998,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`4<!!0,!!1,!!2,!!3>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38552,7 +39032,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`2<!!0,!!1>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38663,7 +39143,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38760,7 +39240,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38843,7 +39323,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38898,7 +39378,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`5<!!0,!!1,!!2,!!3,!!4>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -38974,7 +39454,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -39043,7 +39523,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -39217,7 +39697,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -39307,7 +39787,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -39474,7 +39954,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -39515,7 +39995,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`3<!!0,!!1,!!2>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -39542,7 +40022,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -39702,7 +40182,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -39729,7 +40209,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.DynamicRecord>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -39875,7 +40355,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -40014,7 +40494,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -40132,7 +40612,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -40194,7 +40674,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.Row`6<!!0,!!1,!!2,!!3,!!4,!!5>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -40221,7 +40701,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.08d1a7fcdbe086b11e127f04",
@@ -40247,7 +40727,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`3<!!0,!!1,!!2>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.18619fe42c173cd557c23df4",
@@ -40273,7 +40753,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.1c2e0736be10ccf1a32d3101",
@@ -40299,7 +40779,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`4<!!0,!!1,!!2,!!3>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.1c8648e85ad20ced43f23a00",
@@ -40325,7 +40805,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.20be9ed21074f212216bbc00",
@@ -40351,7 +40831,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.2d3e8aaca7e45af4965ab42c",
@@ -40377,7 +40857,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`6<!!0,!!1,!!2,!!3,!!4,!!5>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.2fde1e3c9171e96a6e86b0a0",
@@ -40403,7 +40883,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.4c541fe530f373b7cfc77fae",
@@ -40429,7 +40909,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`5<!!0,!!1,!!2,!!3,!!4>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.56e3333ab4689f8c42794a9f",
@@ -40481,7 +40961,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.6fbb29ba31d5aa710990fa54",
@@ -40507,7 +40987,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.7ec0ebdf008d90cc8ff0f475",
@@ -40533,7 +41013,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.9f88aea58176a0533054ac49",
@@ -40559,7 +41039,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.a3577198a87eabc3f907d31f",
@@ -40585,7 +41065,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`2<!!0,!!1>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.a68bf1d44de61b7c0db41ded",
@@ -40611,7 +41091,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.b51c8c3fa273fb20cd742d83",
@@ -40637,7 +41117,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.b52824f9361bc168d5c025e3",
@@ -40663,7 +41143,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.d2f4f3cda7f68e372f866fbe",
@@ -40689,7 +41169,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.dec9c39dba2b4e7de0e3f83b",
@@ -40715,7 +41195,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.e5704850fa1f2826d7c8ffca",
@@ -40741,7 +41221,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.ecaa0e16760f083c23a6b76c",
@@ -40767,7 +41247,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.ff37e78fee22cc3e12a0802b",
@@ -40793,7 +41273,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.schema.2c785eda92669991888a6dd0",
@@ -40819,7 +41299,7 @@
           "ReturnType": "Korda.Orm.SqlSchema"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -40846,7 +41326,7 @@
           "ReturnType": "Korda.Orm.SqlSchema"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -40873,7 +41353,7 @@
           "ReturnType": "Korda.Orm.SqlSequence`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -40907,7 +41387,7 @@
           "ReturnType": "Korda.Orm.SqlSequence`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -40934,7 +41414,7 @@
           "ReturnType": "Korda.Orm.SqlSequence`1<System.Numerics.BigInteger>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.systemName.16a5249a8054fc0c3b6ab7a5",
@@ -40960,7 +41440,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Retain mandatory bare spelling for each validated system-name segment."
     },
     {
@@ -40987,7 +41467,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Retain mandatory bare spelling for each validated system-name segment."
     },
     {
@@ -41014,7 +41494,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Retain mandatory bare spelling for each validated system-name segment."
     },
     {
@@ -41041,7 +41521,7 @@
           "ReturnType": "Korda.Orm.SqlNamedType"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.type.5bbc3855e2f0d38c4758189f",
@@ -41067,7 +41547,7 @@
           "ReturnType": "Korda.Orm.SqlNamedType"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.type.cac37341a70482d688467c58",
@@ -41100,7 +41580,7 @@
           "ReturnType": "Korda.Orm.SqlNamedType"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.type.ee080bcb74d9b4e713b2f2f2",
@@ -41133,7 +41613,7 @@
           "ReturnType": "Korda.Orm.SqlNamedType"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.unquotedName.0220c8bb7e960da05dd517c7",
@@ -41159,7 +41639,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Validate each complete bare identifier token and preserve its exact text and segment order."
     },
     {
@@ -41186,7 +41666,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Validate each complete bare identifier token and preserve its exact text and segment order."
     },
     {
@@ -41213,7 +41693,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Validate each complete bare identifier token and preserve its exact text and segment order."
     },
     {
@@ -41256,7 +41736,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -41299,7 +41779,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -41326,7 +41806,7 @@
           "ReturnType": "Korda.Orm.Collation"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -41353,7 +41833,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -41380,7 +41860,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -41407,8 +41887,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned FieldAlias default method returns $field() directly on the same aliased field."
     },
     {
       "Id": "org.jooq.impl.QOM.FieldAlias.$field.37df79a8dbc763158e66abab",
@@ -41434,7 +41914,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

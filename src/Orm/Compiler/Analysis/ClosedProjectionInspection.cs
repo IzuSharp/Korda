@@ -73,7 +73,7 @@ internal static partial class NameInspectionLiteral
             property.Property.Name != nameof(Query<int>.Projection) ||
             !SymbolEqualityComparer.Default.Equals(property.Property.ContainingType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Query`1")))
             throw new UnprovenOperand();
-        return ClosedProjection(receiver, matcher, bindings, allowSourceAlias: true).Projection;
+        return ClosedProjection(receiver, matcher, bindings, allowSourceAlias: true, allowScalarFields: true).Projection;
     }
 
     private static IField TargetField(IOperation input, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)

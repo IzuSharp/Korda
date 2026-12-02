@@ -69,13 +69,14 @@ def expression(operation, binding):
     return result, width, hint != "As"
 
 
-def write_groups(directory, groups):
+def write_groups(directory, groups, reason="Compare ordinary CTE results on the real provider."):
     for group, rows in groups.items():
-        methods = "\n".join(f"    internal static int {name}(OrmSession session) => {expr};" for name, expr, _, _ in rows)
+        methods = "\n".join(f"    internal static int {name}(OrmSession session) " +
+                            (expr if expr.startswith("{") else f"=> {expr};") for name, expr, _, _ in rows)
         checks = "\n".join(f'        check("{name}", {expected}, {str(hint).lower()}, {group}.{name}, Ordinary{group}.{name});' for name, _, expected, hint in rows)
         imports = "using Korda.Orm;\nusing Korda.Orm.Execution;\n"
         body = "\n{\n" + methods + "\n}\n"
-        control = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Compare ordinary CTE results on the real provider.")]\n'
+        control = f'[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="{reason}")]\n'
         output = (imports + "internal static class " + group + body + control + "internal static class Ordinary" + group + body +
                   f"internal static class {group}Controls\n{{\n    internal static void Run(System.Action<string, int, bool, System.Func<OrmSession, int>, System.Func<OrmSession, int>> check)\n    {{\n" + checks + "\n    }\n}\n")
         (directory / (group + ".cs")).write_text(output)

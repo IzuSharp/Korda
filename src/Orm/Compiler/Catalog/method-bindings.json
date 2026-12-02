@@ -17659,7 +17659,10 @@
       "ResultRuleId": "field.alias",
       "EvaluationRecipeId": "evaluate-ordered-children",
       "ReplayRecipeId": "Korda.Orm.FieldOperations.As",
-      "AvailabilityId": "metadata.a01.field.as"
+      "AvailabilityId": "metadata.a01.field.as",
+      "SourceAliases": [
+        "atom.a01.as"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -35329,7 +35332,10 @@
       "ResultRuleId": "metadata.identifier",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.Name",
-      "AvailabilityId": "atom.a01.name"
+      "AvailabilityId": "atom.a01.name",
+      "SourceAliases": [
+        "metadata.a01.name.parts"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -36106,7 +36112,10 @@
       "ResultRuleId": "metadata.named-declaration",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlNamedDeclaration.GetName",
-      "AvailabilityId": "metadata.characterset.getname"
+      "AvailabilityId": "metadata.characterset.getname",
+      "SourceAliases": [
+        "metadata.named.getname"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -36487,7 +36496,10 @@
       "ResultRuleId": "metadata.named-declaration",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.SqlNamedDeclaration.GetQualifiedName",
-      "AvailabilityId": "metadata.named.getqualifiedname"
+      "AvailabilityId": "metadata.named.getqualifiedname",
+      "SourceAliases": [
+        "metadata.named.model-name"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -286427,7 +286439,10 @@
       "ResultRuleId": "metadata.closed-field",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.FieldOperations.As",
-      "AvailabilityId": "atom.a01.as"
+      "AvailabilityId": "atom.a01.as",
+      "SourceAliases": [
+        "metadata.a01.field.as"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -286466,7 +286481,10 @@
       "ResultRuleId": "metadata.closed-field",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.FieldOperations.As",
-      "AvailabilityId": "atom.a01.as"
+      "AvailabilityId": "atom.a01.as",
+      "SourceAliases": [
+        "metadata.a01.field.as"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -446314,7 +446332,10 @@
       "ResultRuleId": "relation.closed-source",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.TableAliases.GetAlias",
-      "AvailabilityId": "relation.table-alias-model"
+      "AvailabilityId": "relation.table-alias-model",
+      "SourceAliases": [
+        "metadata.a01.alias.getalias"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -446344,7 +446365,10 @@
       "ResultRuleId": "relation.closed-source",
       "EvaluationRecipeId": "structural.table-source",
       "ReplayRecipeId": "Korda.Orm.TableAliases.GetAliased",
-      "AvailabilityId": "relation.table-alias-model"
+      "AvailabilityId": "relation.table-alias-model",
+      "SourceAliases": [
+        "metadata.a01.alias.getaliased"
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
