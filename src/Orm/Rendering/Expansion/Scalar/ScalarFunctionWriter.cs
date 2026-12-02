@@ -40,17 +40,7 @@ internal static class ScalarFunctionWriter
         bool sqlite = family == DatabaseFamily.Sqlite;
         bool mysql = family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
         void Sql(string token) => writer.Write(token);
-        void Arg(int index)
-        {
-            // The server infers binary output for a NULL source of these character operations.
-            // Supply the character set at the untyped input, preserving column collations and binary overloads.
-            bool textInput = index == 0 && args[index] is (ParameterNode or LiteralNode { Value: TypedLiteral.NullValue }) &&
-                (mysql && node.Function is (FunctionId.Replace or FunctionId.Substring or FunctionId.Mid) ||
-                 family == DatabaseFamily.MySql && node.Function == FunctionId.Overlay);
-            if (textInput) Sql("CONVERT(");
-            writer.Visit(args[index], 0);
-            if (textInput) Sql(" USING utf8mb4)");
-        }
+        void Arg(int index) => WriteArgument(node, writer, index);
         void Call(string name)
         {
             Sql(name); Sql("(");
@@ -452,4 +442,21 @@ internal static class ScalarFunctionWriter
         void UuidText() =>
             Sql("SUBSTR(v, 1, 8) || '-' || SUBSTR(v, 9, 4) || '-' || SUBSTR(v, 13, 4) || '-' || SUBSTR(v, 17, 4) || '-' || SUBSTR(v, 21, 12)");
     }
+    internal static void WriteArgument(FunctionNode node, ISqlWriter writer, int index)
+    {
+        var argument = node.Arguments[index];
+        // An untyped NULL (including a NULL driver parameter) can make MySQL return
+        // binary metadata for a character expression. Leave actual column collations intact.
+        bool characterInput = index == 0 && argument is (ParameterNode or LiteralNode { Value: TypedLiteral.NullValue }) &&
+            writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb &&
+            (node.Function is FunctionId.Replace or FunctionId.Substring or FunctionId.Mid or
+                FunctionId.Left or FunctionId.Right or FunctionId.Lower or FunctionId.Upper or
+                FunctionId.Trim or FunctionId.Ltrim or FunctionId.Rtrim or FunctionId.Repeat or FunctionId.Reverse ||
+             writer.Profile.Family == DatabaseFamily.MySql && node.Function is
+                (FunctionId.Overlay or FunctionId.Lpad or FunctionId.Rpad or FunctionId.SplitPart or FunctionId.SubstringIndex));
+        if (characterInput) writer.Write("CONVERT(");
+        writer.Visit(argument, 0);
+        if (characterInput) writer.Write(" USING utf8mb4)");
+    }
+
 }
