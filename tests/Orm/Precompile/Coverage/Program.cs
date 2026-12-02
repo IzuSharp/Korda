@@ -8,7 +8,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-if (args.Length != 4) throw new ArgumentException("Expected staged catalogue, corpus case path, profile selectors and row-field sources.");
+if (args.Length is not (4 or 5)) throw new ArgumentException("Expected staged catalogue, corpus case path, profile selectors and row-field sources.");
 var directory = args[0];
 var catalog = CatalogLoader.Load(directory);
 using var fixture = JsonDocument.Parse(File.ReadAllBytes(args[1]));
@@ -50,6 +50,17 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
 PublicInventory.Verify(compilation, directory);
+if (args.Length == 5)
+{
+    var language = compilation.References.Single(r => compilation.GetAssemblyOrModuleSymbol(r)?.Name == "Korda.Orm.Language");
+    var expanded = compilation.ReplaceReference(language, MetadataReference.CreateFromFile(Path.GetFullPath(args[4])));
+    try
+    {
+        PublicInventory.Verify(expanded, directory);
+        throw new Exception("A newly emitted overload in the real Language assembly passed source-family coverage.");
+    }
+    catch (InvalidDataException e) when (e.Message.Contains("M:Korda.Orm.Sql.One(System.Int32)", StringComparison.Ordinal)) { }
+}
 FixedRowFieldCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 FixedRowComparisonCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 foreach (var (id, operation) in new[]
