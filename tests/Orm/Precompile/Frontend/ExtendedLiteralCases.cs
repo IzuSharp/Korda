@@ -34,6 +34,17 @@ internal static class ExtendedLiteralCases
         Add(Sql.Value(37, Sql.Literal(15)), 1);
         Add(Sql.Value(17, Sql.Value(23)), 1, "Sql.Value(type: Sql.Value(opaque.Length), value: opaque.Length)");
         Add(Sql.Literal("a'b", Sql.Literal("text")));
+        Add(Sql.AsciiNullable(Sql.Literal((string?)"A", SqlTypes.NullableText)));
+        Add(Sql.AsciiNullable(Sql.Literal((string?)null, SqlTypes.NullableText)));
+        Add(Sql.CharLengthNullable(Sql.Value<string?>("ab", SqlTypes.NullableText)), 1);
+        Add(Sql.BinaryLengthNullable(Sql.Value<byte[]?>(new byte[] { 8, 9 }, SqlTypes.NullableBinary)), 1);
+        Add(Sql.BinaryLengthNullable(Sql.Literal<byte[]?>(null, SqlTypes.NullableBinary)));
+        Add(Sql.BinaryLength(Sql.Literal((byte[])new byte[] { 0, 255 }, SqlTypes.Binary)));
+        Add(Sql.BinaryLengthNullable(Sql.Literal<byte[]?>(new byte[] { 0, 255 }, SqlTypes.NullableBinary)));
+        Add(Sql.BinaryLengthNullable(Sql.Literal<byte[]?>(new byte[2])));
+        Reject("Sql.BinaryLength(Sql.Literal(new byte[] { (byte)opaque.Length }, SqlTypes.Binary))", "ORMPC004");
+        Reject("Sql.BinaryLength(Sql.Literal(new byte[opaque.Length], SqlTypes.Binary))", "ORMPC004");
+        Reject("Sql.BinaryLength(Sql.Literal(new byte[1000000000], SqlTypes.Binary))", "ORMPC010");
         Add(Sql.Literal<string?>(null, Sql.Value<string?>((string?)null)));
         Add(Sql.Value<string?>(null, Sql.Value<string?>((string?)null)), 1);
         Reject("Sql.Literal(opaque.Length, Sql.Literal(17))", "ORMPC004");

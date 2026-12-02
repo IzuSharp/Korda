@@ -786,8 +786,11 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             witness = NameInspectionLiteral.ReadAtomWitness(argument.Value, type, matcher);
             if (witness is null) return Reject(argument.Value, "ORMPC004", "The field witness needs a closed SQL descriptor.");
         }
-        var leaf = ScalarLeaf(call, binding, parentGroup, type, witness?.Descriptor);
-        return leaf is null || witness is null ? leaf : leaf with { AtomWitness = witness };
+        bool nullableReference = witness is null && type.Carrier is (SpecialType.System_String or SpecialType.System_Array) &&
+            call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 1) is { } descriptor &&
+            KnownDescriptor(model, descriptor.Value, type.DescriptorMember(type.InferredDescriptor));
+        var leaf = ScalarLeaf(call, binding, parentGroup, type, nullableReference ? type.InferredDescriptor : witness?.Descriptor);
+        return leaf is null ? null : leaf with { AtomWitness = witness, ExplicitNullableReference = nullableReference };
     }
 
     private ScalarExpressionPlan? ScalarLeaf(IInvocationOperation call, MethodBinding binding, int? parentGroup, ScalarValueType type,
