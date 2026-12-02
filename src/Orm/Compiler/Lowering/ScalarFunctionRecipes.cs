@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 
@@ -7,6 +8,7 @@ internal static class ScalarFunctionRecipes
 {
     private static readonly Dictionary<string, FunctionId> Functions = new(StringComparer.Ordinal)
     {
+        ["insert.text-overlay"] = FunctionId.Overlay,
         ["scalar.abs"] = FunctionId.Abs,
         ["scalar.acos"] = FunctionId.Acos,
         ["scalar.acosh"] = FunctionId.Acosh,
@@ -181,9 +183,17 @@ internal static class ScalarFunctionRecipes
         return ScalarValueType.IsBinary(parameter.Type) ? SqlTypes.NullableBinary.Descriptor : null;
     }
 
+    // INSERT accepts (source, start, length, replacement). The shared OVERLAY node
+    // accepts (source, replacement, start, length) after C# has evaluated all inputs.
+    internal static ImmutableArray<T> SqlOperandOrder<T>(IMethodSymbol method, ImmutableArray<T> inputs) =>
+        method.Name is nameof(Sql.InsertText) or nameof(Sql.InsertTextNullable)
+            ? [inputs[0], inputs[3], inputs[1], inputs[2]] : inputs;
+
     internal static ScalarFunctionSignature? Signature(FunctionId function, IMethodSymbol method)
     {
         var ordinary = ScalarFunctions.Signature(function);
+        if (ordinary is not null && function == FunctionId.Overlay && method.Name is nameof(Sql.InsertText) or nameof(Sql.InsertTextNullable))
+            return ordinary with { Inputs = [ScalarType.Text, ScalarType.Int32, ScalarType.Int32, ScalarType.Text] };
         if (ordinary is not null && function is (FunctionId.VendorPassword or FunctionId.VendorSha1 or FunctionId.VendorSha2) &&
             method.ReturnType is INamedTypeSymbol { TypeArguments: [{ SpecialType: SpecialType.System_String }] })
             return ordinary with { Inputs = ordinary.Inputs.SetItem(0, ScalarType.Text), Result = ScalarType.Text };
@@ -196,6 +206,8 @@ internal static class ScalarFunctionRecipes
     internal static bool TryGet(MethodBinding binding, out FunctionId function)
     {
         if (!Functions.TryGetValue(binding.OperationId ?? "", out function)) return false;
+        if (binding.OperationId == "insert.text-overlay")
+            return binding.SemanticRecipeId is "Korda.Orm.Sql.InsertText" or "Korda.Orm.Sql.InsertTextNullable" && binding.ReplayRecipeId == binding.SemanticRecipeId;
         var recipe = function == FunctionId.CharLength && binding.SemanticRecipeId is
             "Korda.Orm.Sql.Length" or "Korda.Orm.Sql.LengthNullable" ? "Korda.Orm.Sql.Length" : "Korda.Orm.Sql." + function;
         return (binding.SemanticRecipeId == recipe || binding.SemanticRecipeId == recipe + "Nullable") &&

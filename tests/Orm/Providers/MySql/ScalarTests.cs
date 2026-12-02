@@ -249,6 +249,12 @@ internal static class ScalarTests
             if (await Sql.Select(Sql.SubstringNullable(replace, 2, 2)).SingleAsync(session) != expected)
                 throw new Exception("SUBSTRING of REPLACE lost its nullable character result.");
         }
+        foreach (string? source in new string?[] { "a猫c", null })
+        {
+            var inserted = Sql.InsertTextNullable(Sql.Value<string?>(source), 2, 1, "界");
+            if (await Sql.Select(inserted).SingleAsync(session) != (source is null ? null : "a界c"))
+                throw new Exception("A nullable source changed the character result or replacement position of INSERT.");
+        }
         if (await Sql.Select(Sql.SubstringNullable(Sql.Literal<string?>(null), 1, 1)).SingleAsync(session) is not null)
             throw new Exception("SUBSTRING of a typed NULL text literal returned a value.");
     }
