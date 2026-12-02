@@ -53,6 +53,9 @@ SCENARIOS
             };
             (string Code, string Operation)? rejection = scenario switch
             {
+                "ExactDecimal" when family == DatabaseFamily.Sqlite => ("KORM-TYPE-004", "Sqlite.Decimal"),
+                "TextMode" when family == DatabaseFamily.Sqlite => ("KORM-DIALECT-001", "ordered-set.sqlite-coordinate-transport"),
+                "TextMode" when family is DatabaseFamily.MySql or DatabaseFamily.MariaDb => ("KORM-DIALECT-001", "ordered-set.lossless-integer-cell"),
                 "Invalid" => ("KORM-QUERY-004", "Window"),
                 "Groups" or "Exclude" when family is DatabaseFamily.MySql or DatabaseFamily.MariaDb =>
                     ("KORM-DIALECT-001", "Window.Frame"),
@@ -73,8 +76,12 @@ SCENARIOS
                 catch (KordaOrmException ex) when (rejection is { } expected &&
                     ex.Code == expected.Code && ex.Operation == expected.Operation) { }
             }
-            try { Observe(original); Observe(compiled); }
-            catch (Exception e) { errors.Add(new InvalidOperationException(method, e)); }
+            foreach (var (mode, call) in new[] { ("ordinary", original), ("compiled", compiled) })
+            {
+                try { Observe(call); }
+                catch (KordaOrmException e) { errors.Add(new InvalidOperationException($"{method} {mode} {e.Code}/{e.Operation}", e)); }
+                catch (Exception e) { errors.Add(new InvalidOperationException(method + " " + mode, e)); }
+            }
         }
 CALLS
         if (errors.Count > 0) throw new AggregateException(errors);

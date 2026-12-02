@@ -108,6 +108,7 @@ def aggregate(row, m):
         yield result(
             select(f"Sql.Mode().{name}({val},SortDirection.Descending,NullOrder.Last)"),
             [7],
+            "TextMode" if name.endswith("Reference") else "Portable",
         )
         return
     rank = "Sql.Rank(new IField[]{Sql.Literal(5)})"
@@ -188,7 +189,14 @@ def window(row, m):
                 if name.startswith(("Stddev", "Var"))
                 else 3
             )
-        yield result(select(f"{expr}.{name}({full})"), [want] * 4)
+        exact_decimal = name == "AvgOver" and any(kind in p[0] for kind in ("Decimal", "Int16", "Int32", "Int64"))
+        exact_decimal |= name == "SumOver" and "Decimal" in p[0]
+        yield result(select(f"{expr}.{name}({full})"), [want] * 4, "ExactDecimal" if exact_decimal else "Portable")
+        if name in ("MinOver","MaxOver"):
+            # MIN/MAX of a column and of an integer literal have different wire types on the two servers.
+            actual = NULLABLE if nullable else KEY
+            yield result(select(f"{actual}.{name}({full})"), [2 if name == "MinOver" else 7] * 4)
+
         return
     if name in ("FromFirst", "FromLast", "IgnoreNulls", "RespectNulls"):
         start = (
