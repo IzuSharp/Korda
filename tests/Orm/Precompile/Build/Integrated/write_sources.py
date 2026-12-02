@@ -11,12 +11,14 @@ def verify(root, config, version, env, run):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     cases = root / "write-source-cases"
     groups = defaultdict(dict)
-    for generator in ("write_predicates", "update_row_degrees", "returning_sources"):
+    for generator in ("write_predicates", "update_row_degrees", "returning_sources", "write_relations"):
         subprocess.run([sys.executable, corpus / (generator + ".py"), cases], check=True)
         rows = json.loads((cases / (generator.replace("_", "-") + ".json")).read_bytes())
         for row in rows:
             group = row["group"]
-            if generator == "returning_sources":
+            if generator == "write_relations":
+                family = "WriteRelation"
+            elif generator == "returning_sources":
                 family = "Returning"
             elif generator == "update_row_degrees":
                 family = "UpdateRow"
@@ -30,7 +32,7 @@ def verify(root, config, version, env, run):
         (app / "Consumer.csproj").write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>
 <TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>''')
-        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer"}.get(family, "WritePredicateConsumer")
+        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer"}.get(family, "WritePredicateConsumer")
         shutil.copyfile(corpus / (consumer + ".cs.txt"), app / (consumer + ".cs"))
         calls = []
         for group in sorted(counts):
@@ -61,8 +63,10 @@ void Check(string id,string initial,string outcome,string form,Func<OrmSession,i
             assert len(ordinary) == len(compiled) == expected and all(not site["templates"] for site in ordinary)
             lines = (app / (group + ".cs")).read_text().splitlines()
             for site in compiled:
-                if "SqliteProfile.Create(41)" in lines[site["source"]["startLine"]-1]:
+                unsupported_delete = group.startswith("WriteRelationDelete") and not group.endswith("Target")
+                if unsupported_delete or "SqliteProfile.Create(41)" in lines[site["source"]["startLine"]-1]:
                     assert site["classification"] == "RuntimeProfileUnknown" and not site["templates"]
-                    assert site["missReasons"] == ["ORMPC027"] and site["candidates"][0]["rejectionReason"] == "Sql.Fragment"
+                    assert site["missReasons"] == ["ORMPC027"]
+                    assert site["candidates"][0]["rejectionReason"] == ("DeleteUsing" if unsupported_delete else "Sql.Fragment")
                 else:
                     assert site["classification"] == "Compiled" and len(site["templates"]) == 1

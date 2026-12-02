@@ -1,0 +1,49 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class WriteRelationConsumer
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        foreach (var (name, columns) in new[] { ("target","id INTEGER PRIMARY KEY,v INTEGER NOT NULL"), ("input","n INTEGER"), ("prior","n INTEGER") })
+        {
+            command.CommandText = $"CREATE TEMPORARY TABLE IF NOT EXISTS write_relation_{name}({columns})";
+            command.ExecuteNonQuery();
+        }
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, DatabaseFamily family, string declaration, string kind,
+        string mode, string form, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        using var command = db.CreateCommand();
+        void Run(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        bool foreign = form == "Foreign" && family != DatabaseFamily.PostgreSql;
+        bool unavailable = mode != "Target" && kind == "Delete" && family == DatabaseFamily.Sqlite;
+        foreach (var (input, prior) in new[] { (true,true), (false,true), (true,false) })
+        foreach (var apply in new[] { ordinary, compiled })
+        {
+            Run("DELETE FROM write_relation_target");
+            Run("INSERT INTO write_relation_target VALUES(201,41),(999,811)");
+            Run("DELETE FROM write_relation_input");
+            Run("DELETE FROM write_relation_prior");
+            if (input) Run("INSERT INTO write_relation_input VALUES(3)");
+            if (prior) Run("INSERT INTO write_relation_prior VALUES(1)");
+            bool effect = !foreign && !unavailable && (mode == "Target" || input && (mode != "Append" || prior));
+            if (unavailable || foreign)
+            {
+                try { apply(session); throw new InvalidDataException(declaration + " accepted the refused write."); }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == (unavailable ? "DeleteUsing" : "Sql.Fragment")) { }
+            }
+            else if (apply(session) != (effect ? 1 : 0))
+                throw new InvalidDataException(declaration + " changed the wrong number of rows.");
+            command.CommandText = "SELECT id,v FROM write_relation_target ORDER BY id";
+            using var rows = command.ExecuteReader();
+            if ((!effect || kind == "Update") && (!rows.Read() || rows.GetInt32(0) != 201 || rows.GetInt32(1) != (effect ? 707 : 41)))
+                throw new InvalidDataException(declaration + " changed the wrong target.");
+            if (!rows.Read() || rows.GetInt32(0) != 999 || rows.GetInt32(1) != 811 || rows.Read())
+                throw new InvalidDataException(declaration + " changed the sentinel row.");
+        }
+    }
+}
