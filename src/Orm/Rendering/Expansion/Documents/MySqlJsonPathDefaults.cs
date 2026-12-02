@@ -35,6 +35,15 @@ internal static class MySqlJsonPathDefaults
             writer.Write(counted ? " WHEN " + alias + ".present<0 THEN " : " WHEN JSON_TYPE(" + parent + ")='OBJECT' THEN ");
             Fallback(node.OnError);
         }
+        if (objectWildcardStrict.HasValue)
+        {
+            // A multi-item wrapper must carry an actual array. MySQL JSON_EXTRACT also
+            // distinguishes a single JSON null from SQL NULL caused by a packet overflow.
+            string count = mysql ? alias + ".present=1" : "FALSE";
+            if (wrapped) count += " OR " + alias + ".present>1";
+            writer.Write(" WHEN (" + count + ") AND " + parent + " IS NULL THEN ");
+            Error();
+        }
         writer.Write($" WHEN {alias}.present=0");
         if (sequence && !counted) writer.Write($" OR ({isArray} AND JSON_LENGTH({parent})=0)");
         writer.Write(" THEN ");

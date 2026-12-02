@@ -15,7 +15,8 @@ internal static class MySqlJsonObjectWildcard
     internal static void Write(SqlNode document, bool strict, bool wrapped, ISqlWriter writer)
     {
         bool mysql = writer.Profile.Family == DatabaseFamily.MySql;
-        writer.Write("(WITH d AS (SELECT doc FROM JSON_TABLE(");
+        writer.Write(!mysql && wrapped ? "(WITH RECURSIVE " : "(WITH ");
+        writer.Write("d AS (SELECT doc FROM JSON_TABLE(");
         if (mysql) writer.Write("CAST(");
         writer.Visit(document, 0);
         if (mysql) writer.Write(" AS JSON)");
@@ -55,9 +56,16 @@ internal static class MySqlJsonObjectWildcard
             "hits AS (SELECT COUNT(*) AS n, MAX(v) AS one_v, COALESCE(MAX(copies),0) AS copies, " +
             "COALESCE(SUM(copies),0) AS seen, COALESCE(MAX(original_position<>json_position),0) AS reordered FROM items)");
         if (wrapped)
-            writer.Write(", packed AS (SELECT SUM(OCTET_LENGTH(JSON_COMPACT(COALESCE(v,'null'))))+COUNT(*)+1 AS needed, " +
-                "JSON_ARRAYAGG(JSON_EXTRACT(COALESCE(v,'null'),'$') ORDER BY json_position) AS vals " +
-                "FROM items CROSS JOIN hits WHERE hits.n>1 AND (hits.copies>1 OR hits.reordered<>0))");
+            writer.Write(", sizes AS (SELECT SUM(OCTET_LENGTH(JSON_COMPACT(COALESCE(v,'null'))))+COUNT(*)+1 AS needed " +
+                "FROM items CROSS JOIN hits WHERE hits.n>1 AND (hits.copies>1 OR hits.reordered<>0)), " +
+                "packed AS (SELECT JSON_ARRAYAGG(JSON_EXTRACT(COALESCE(v,'null'),'$') ORDER BY json_position) AS vals " +
+                "FROM items CROSS JOIN sizes WHERE sizes.needed<=LEAST(@@max_allowed_packet,@@group_concat_max_len)), " +
+                // A small group_concat_max_len can be below the legal result size. Build the
+                // compact JSON from the verified ordered values without truncating any token.
+                "pieces(idx,raw) AS (SELECT 0,CONCAT(LEFT(d.doc,0),'[') FROM d CROSS JOIN sizes " +
+                "WHERE sizes.needed>@@group_concat_max_len AND sizes.needed<=@@max_allowed_packet UNION ALL " +
+                "SELECT idx+1,CONCAT(raw,IF(idx=0,'',','),JSON_COMPACT(COALESCE(items.v,'null'))) " +
+                "FROM pieces JOIN items ON items.json_position=idx+1)");
         writer.Write(" SELECT CASE WHEN hits.seen<>expected.n THEN " +
             "(SELECT NULL FROM (SELECT 1 UNION ALL SELECT 2) AS incomplete WHERE hits.seen<>expected.n) ELSE ");
         Count(strict, writer);
@@ -66,12 +74,13 @@ internal static class MySqlJsonObjectWildcard
         {
             writer.Write("WHEN hits.n>1 AND hits.copies=1 AND hits.reordered=0 THEN ");
             NativeItems(writer);
-            writer.Write(" WHEN hits.n>1 THEN CASE WHEN packed.needed>LEAST(@@max_allowed_packet,@@group_concat_max_len) OR " +
+            writer.Write(" WHEN hits.n>1 THEN CASE WHEN sizes.needed BETWEEN @@group_concat_max_len+1 AND @@max_allowed_packet " +
+                "THEN (SELECT CONCAT(raw,']') FROM pieces WHERE idx=hits.n) WHEN sizes.needed>@@max_allowed_packet OR " +
                 "COALESCE(JSON_LENGTH(packed.vals),0)<>hits.n THEN " +
                 "(SELECT NULL FROM (SELECT 1 UNION ALL SELECT 2) AS too_large WHERE hits.n>1) ELSE packed.vals END ");
         }
         writer.Write("END AS v FROM d CROSS JOIN hits CROSS JOIN expected");
-        if (wrapped) writer.Write(" CROSS JOIN packed");
+        if (wrapped) writer.Write(" CROSS JOIN sizes CROSS JOIN packed");
         writer.Write(")");
     }
 
