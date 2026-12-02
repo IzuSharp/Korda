@@ -590,6 +590,26 @@ internal static class CompiledRows
         var table = Table.Define(Sql.Name("orm_aggregate_set"));
         return Sql.Select(Sql.Field(Sql.ArrayAggDistinct(table.Column("n", SqlTypes.Int32)).IsNull())).From(table).Where(Sql.False()).Single(session);
     }
+
+    internal static byte[] CapturedBinaryDelimiter(Func<byte[]> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.BinaryListAgg(Sql.Literal("v"), read()).GetAggregateSeparator()!.AsField(SqlTypes.Binary)).Single(open());
+
+    internal static string CapturedTextDelimiter(Func<string> read, Func<OrmSession> open) =>
+        Sql.Select(Sql.GroupConcat(Sql.Literal("v")).Separator(read()).GetAggregateSeparator()!.AsField(SqlTypes.Text)).Single(open());
+
+    internal static string? DynamicTextConcatenation(string delimiter, OrmSession session) =>
+        Sql.Select(Sql.ListAgg(Sql.Literal("v"), delimiter)).Single(session);
+
+    internal static byte[]? DynamicBinaryConcatenation(byte[] delimiter, OrmSession session) =>
+        Sql.Select(Sql.BinaryListAgg(Sql.Literal("v"), delimiter)).Single(session);
+
+    internal static string SqliteBoundDelimiter(string delimiter, OrmSession session)
+    {
+        var token = Sql.Param("delimiter", SqlTypes.Text);
+        return SqlRenderer.Render(Sql.Select(Sql.GroupConcat(Sql.Literal("v")).Separator(token)
+            .GetAggregateSeparator()!.AsField(SqlTypes.Text)), SqliteProfile.Create())
+            .Bind(ParameterValues.Empty.With(token, delimiter)).Single(session);
+    }
 #endif
 
     internal static JsonText CapturedJsonMember(Func<int> value, Func<string> key, Func<OrmSession> open) =>
