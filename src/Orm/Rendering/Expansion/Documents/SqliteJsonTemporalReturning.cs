@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 
 namespace Korda.Orm;
 
@@ -19,14 +20,19 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
 
     internal bool Proves(SqlNode document, IReadOnlyList<SqliteJsonSequenceWriter.Step> steps)
     {
-        if (steps is not [var step] || document is not JsonConstructionNode { Returning: null } constructor) return false;
-        SqlNode? value = constructor switch
+        if (!FixedDocument(document) || steps.Count == 0) return false;
+        SqlNode? value = document;
+        foreach (var step in steps)
         {
-            { Operation: FunctionId.JsonObject, Members: [{ Key: LiteralNode { Value: TypedLiteral.TextValue key } } member] }
-                when step.Kind == '.' && step.Path == "$." + key.Value => member.Value,
-            { Operation: FunctionId.JsonArray, Arguments: [var cell] } when step.Kind == '*' || step.Path == "$[0]" => cell,
-            _ => null
-        };
+            if (value is not JsonConstructionNode constructor) return false;
+            value = constructor.Operation switch
+            {
+                FunctionId.JsonObject when step.Kind == '.' => Member(constructor, step.Path),
+                FunctionId.JsonArray when step.Kind == '[' => Element(constructor, step.Path),
+                FunctionId.JsonArray when step.Kind == '*' && constructor.Arguments is [var only] => only,
+                _ => null
+            };
+        }
         if (value is not (ParameterNode or LiteralNode) || SqlSemanticBuilder.RelationalFieldType(value) is not { } type)
             return false;
         return Kind switch
@@ -35,6 +41,50 @@ internal sealed record SqliteJsonTemporalReturning(string Kind, int Precision)
             "time" => type == SqlTypes.Time.Descriptor || type == SqlTypes.NullableTime.Descriptor,
             _ => type == SqlTypes.Timestamp.Descriptor || type == SqlTypes.NullableTimestamp.Descriptor
         };
+    }
+
+    // An unselected sibling still runs while SQLite builds the document. Only
+    // skip the per-row evaluation check for a tree made entirely of fixed inputs.
+    private static bool FixedDocument(SqlNode node) => node switch
+    {
+        LiteralNode or ParameterNode => true,
+        JsonConstructionNode { Operation: FunctionId.JsonObject, Returning: null } obj =>
+            obj.Members.All(m => m.Key is LiteralNode { Value: TypedLiteral.TextValue } && FixedDocument(m.Value)),
+        JsonConstructionNode { Operation: FunctionId.JsonArray, Returning: null } array =>
+            array.Arguments.All(FixedDocument),
+        _ => false
+    };
+
+    private static SqlNode? Member(JsonConstructionNode constructor, string path)
+    {
+        string name = path[2..];
+        if (name[0] == '"')
+        {
+            using var token = JsonDocument.Parse(name);
+            name = token.RootElement.GetString()!;
+        }
+        SqlNode? selected = null;
+        foreach (var member in constructor.Members)
+        {
+            if (member.Key is not LiteralNode { Value: TypedLiteral.TextValue key }) return null;
+            if (!string.Equals(name, key.Value, StringComparison.Ordinal)) continue;
+            if (selected is not null) return null;
+            selected = member.Value;
+        }
+        return selected;
+    }
+
+    private static SqlNode? Element(JsonConstructionNode constructor, string path)
+    {
+        int length = constructor.Arguments.Length;
+        if (constructor.NullPolicy == DocumentNullPolicy.Absent && length > 1) return null;
+        // The path parser normalizes last-based subscripts to SQLite's [#-n].
+        bool fromEnd = path.StartsWith("$[#-", StringComparison.Ordinal);
+        int start = fromEnd ? 4 : 2;
+        if (!int.TryParse(path.AsSpan(start, path.Length - start - 1), NumberStyles.None,
+            CultureInfo.InvariantCulture, out int offset)) return null;
+        int index = fromEnd ? length - offset : offset;
+        return index >= 0 && index < length ? constructor.Arguments[index] : null;
     }
 
     internal void WriteValue(bool query, ISqlWriter writer)

@@ -23,6 +23,11 @@ def verify(db, directory):
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
 
+    for shape in ("index", "last", "query-index", "query-last"):
+        for raw, expected in ((None, None), ("2024-02-29T23:59:59.999999", "2024-03-01T00:00:00.000000"),
+                              ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000")):
+            check("temporal-" + shape, (raw,), expected, ())
+
     check("word-fallbacks", ('{}', "  empty ", "xx!"), "empty", ("doc", "empty"))
     check("word-fallbacks", ('{"n":[]}', "  empty ", "xx!"), "!", ("doc", "error"))
     check("word-fallbacks", ('{"n":"actual"}', "  empty ", "xx!"), "actual")

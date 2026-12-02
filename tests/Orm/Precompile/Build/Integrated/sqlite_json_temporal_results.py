@@ -14,6 +14,10 @@ def verify(root, config, version, env, run):
         sys.path.remove(str(corpus))
     app = root / "json-temporal-carriers"
     write(app)
+    nested = (corpus / "NestedTemporalQueries.cs.txt").read_text()
+    (app / "NestedTemporalQueries.cs").write_text(nested)
+    ordinary = '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Check nested temporal path results.")]\ninternal static class OriginalNestedTemporalQueries'
+    (app / "OriginalNestedTemporalQueries.cs").write_text(nested.replace("internal static class NestedTemporalQueries", ordinary))
     shutil.copyfile(config, app / "NuGet.Config")
     project = app / "Consumer.csproj"
     project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
@@ -28,6 +32,12 @@ foreach (int limit in new[] { 32766, 41 })
     var profile = SqliteProfile.Create(limit);
     await using var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     TemporalCarrierChecks.Run(session, DatabaseFamily.Sqlite);
+    foreach (var read in new Func<OrmSession,DateTime?,DateTime?>[] { NestedTemporalQueries.LastTimestamp, OriginalNestedTemporalQueries.LastTimestamp })
+        if (read(session, null) is not null || read(session, new DateTime(2024,2,29,23,59,59,999,999)) != new DateTime(2024,3,1))
+            throw new InvalidDataException("Unexpected nested last timestamp.");
+    foreach (var read in new Func<OrmSession,TimeOnly?,TimeOnly?>[] { NestedTemporalQueries.FirstTime, OriginalNestedTemporalQueries.FirstTime })
+        if (read(session, null) is not null || read(session, new TimeOnly(9,10,11,555,555)) != new TimeOnly(9,10,11,560))
+            throw new InvalidDataException("Unexpected nested first time.");
 }
 ''')
     output = app / "publish"
@@ -37,5 +47,5 @@ foreach (int limit in new[] { 32766, 41 })
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     primary = [s for s in sites if s["classification"] == "Compiled"]
-    assert len(primary) == 45 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
-    assert len(sites) == 90 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 45
+    assert len(primary) == 47 and all("document.returning" in s["bindingIds"] and len(s["templates"]) == 1 for s in primary)
+    assert len(sites) == 94 and sum(s["classification"] == "RuntimeExplicit" for s in sites) == 47
