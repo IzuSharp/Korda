@@ -53,16 +53,21 @@ foreach (int limit in new[] { 32766, 41 }) {
     prepare_json(app)
     program = app / "Program.cs"
     program.write_text(program.read_text().replace("connection.Open();", "connection.Open(); CorrelatedJsonConsumer.Prepare(connection);")
-        .replace("CorrelatedGroupConsumer.Verify(connection, session);", "CorrelatedJsonConsumer.Verify(session, profile.Family);"))
+        .replace("CorrelatedGroupConsumer.Verify(connection, session);", "CorrelatedJsonConsumer.Verify(connection, session, profile.Family);"))
     run("dotnet", "run", "--project", project, "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", env=env)
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
     sites = json.loads((generation / "manifest.json").read_bytes())["sites"]
     outcomes = sorted((s for s in sites if s["source"]["logicalPath"] == "CorrelatedJsonQueries.cs"),
                       key=lambda s: s["source"]["startLine"])
     controls = [s for s in sites if s["source"]["logicalPath"] == "OriginalCorrelatedJsonQueries.cs"]
-    assert len(outcomes) == len(controls) == 3 and all(s["classification"] == "RuntimeExplicit" for s in controls)
-    for site in outcomes[:2]:
+    assert len(outcomes) == len(controls) == 6 and all(s["classification"] == "RuntimeExplicit" for s in controls)
+    for site in [*outcomes[:2], *outcomes[3:5]]:
         assert site["classification"] == "Compiled" and site["templates"], site
         assert {"document.json-value", "atom.a02.value"} <= set(site["bindingIds"])
-    assert "subquery.scalar" in outcomes[1]["bindingIds"]
-    assert outcomes[2]["classification"] == "RuntimeOptimizationMiss" and outcomes[2]["missReasons"] == ["ORMPC027"], outcomes[2]
+    assert all("subquery.scalar" in outcomes[i]["bindingIds"] for i in (1, 4))
+    assert outcomes[5]["classification"] == "Compiled" and "document.json-query" in outcomes[5]["bindingIds"]
+    refused = outcomes[2]
+    assert refused["classification"] == "RuntimeProfileUnknown" and refused["missReasons"] == ["ORMPC027"] and not refused["templates"], refused
+    assert len(refused["candidates"]) == 1 and refused["candidates"][0]["rejectionReason"] == "Scalar", refused
+    diagnostic, = refused["diagnostics"]
+    assert diagnostic["code"] == "ORMPC027" and diagnostic["source"] == refused["source"], diagnostic
