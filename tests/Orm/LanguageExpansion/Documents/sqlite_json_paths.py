@@ -457,7 +457,24 @@ def verify(db, directory):
         (0, '{}'), (1, '{}'), (3, '{}'), (0, '{"n":"actual"}'),
         (0, '{"n":null}'), (0, '{"n":[]}'), (0, None)])
     db.executemany("INSERT INTO default_child VALUES (?,?)", [(1, 'first'), (2, 'next')])
-    db.execute("CREATE INDEX child_key_order ON default_child(child_key)")
+    db.execute("CREATE UNIQUE INDEX child_key_order ON default_child(child_key)")
     rows = db.execute(sql("correlated-scalar") + " FROM default_parent ORDER BY rowid").fetchall()
     assert rows == [('first',), ('next',), (None,), ('actual',), (None,), ('invalid',), (None,)], rows
     assert calls == ['first', 'next'], calls
+
+    stable = " FROM default_parent ORDER BY rowid"
+    cases = (("independent-empty", ("captured",), ["captured", "captured", "captured", "actual", None, "next", None]),
+             ("independent-empty", (None,), [None, None, None, "actual", None, "next", None]),
+             ("independent-error", (), [None, None, None, "actual", None, "first", None]),
+             ("independent-query", ("bad",), ["next", "next", "next", '"actual"', "null", "[]", None]))
+    for case, args, expected in cases:
+        assert [row[0] for row in db.execute(sql(case) + stable, args)] == expected, (case, args)
+    db.execute("UPDATE default_child SET child_word='changed' WHERE child_key=2")
+    assert db.execute(sql("independent-empty") + " FROM default_parent WHERE parent_key=0 AND parent_doc=?", ("x", '{"n":[]}')).fetchone() == ("changed",)
+
+    db.execute("CREATE TABLE default_ties(word TEXT COLLATE NOCASE NOT NULL,result TEXT)")
+    db.execute("CREATE UNIQUE INDEX default_spelling ON default_ties(word COLLATE BINARY)")
+    db.executemany("INSERT INTO default_ties VALUES (?,?)", [("a", "lower"), ("A", "upper")])
+    rows = db.execute("SELECT rank() OVER (ORDER BY word),result FROM default_ties ORDER BY result").fetchall()
+    assert rows == [(1, "lower"), (1, "upper")], rows
+    assert db.execute("SELECT count(*) FROM default_ties WHERE word='a'").fetchone() == (2,)

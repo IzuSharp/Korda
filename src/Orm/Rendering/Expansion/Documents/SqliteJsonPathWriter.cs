@@ -185,15 +185,38 @@ internal static class SqliteJsonPathWriter
             FunctionId.Trim or FunctionId.Replace or FunctionId.CharLength } call =>
             call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
-        // A qualified outer predicate keeps the child SELECT correlated when the
-        // selected outcome runs. Preserve SQLite's standard scalar cardinality proof.
-        ScalarSubqueryNode { Query: SelectNode { From: TableNode, Where: { } predicate, Projection.Length: 1,
-            GroupBy.IsEmpty: true, Having: null, Windows.IsEmpty: true } query } =>
-            RelationalValidator.ProvesAtMostOne(query, requireNonNullKeyValues: true) &&
-            QuantifiedComparisons.OuterReferences(query).Overlaps(QuantifiedComparisons.OuterReferences(predicate)) &&
-            QueryExpressions.Children(query).All(child => ReferenceEquals(child, query.From) || Scalar(child)),
+        ScalarSubqueryNode { Query: SelectNode { From: null or TableNode, Projection.Length: 1,
+            Joins.IsEmpty: true, GroupBy.IsEmpty: true, Having: null, Qualify: null, Windows.IsEmpty: true,
+            Ctes.IsEmpty: true, LockClause: null } query } => ScalarDefault(query),
         JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>
             json.Arguments.All(Scalar) && json.Members.All(m => Scalar(m.Key!) && Scalar(m.Value)),
         _ => false
     };
+
+    private static bool ScalarDefault(SelectNode query)
+    {
+        if (!RelationalValidator.ProvesAtMostOne(query, requireNonNullKeyValues: true)) return false;
+        var operands = QueryExpressions.Children(query).Where(child => !ReferenceEquals(child, query.From)).ToArray();
+        if (!operands.All(Scalar)) return false;
+        var outer = QuantifiedComparisons.OuterReferences(query);
+        if (outer.Count != 0)
+            return query.Where is { } predicate && outer.Overlaps(QuantifiedComparisons.OuterReferences(predicate));
+
+        // SQLite may reuse an uncorrelated scalar result throughout one statement.
+        // Every operand must be repeatable and the selected row must be determined.
+        if (!operands.All(child => SqlSemanticBuilder.Effects(child).CanDuplicate)) return false;
+        if (query.Limit is LiteralNode { Value: TypedLiteral.IntegerValue { Value: 0 } } ||
+            RelationalValidator.ProvesAtMostOne(query with { Limit = null }, requireNonNullKeyValues: true, acceptsKeyColumn: IsIntegerKey))
+            return true;
+        if (query.From is not TableNode table) return false;
+        // A text UNIQUE index may override the column collation. Ordering by that
+        // column alone can then tie distinct keys. Integer keys compare numerically.
+        var order = query.OrderBy.Select(sort => sort.Expression).OfType<ColumnNode>()
+            .Where(column => column.Relation == table.Relation && column.Name.Segments.Length == 1 &&
+                IsIntegerKey(column))
+            .Select(column => column.Name.Segments[0]).ToHashSet(StringComparer.Ordinal);
+        return table.Keys.Any(key => !key.IsPartial && key.AllNotNull && key.Columns.All(order.Contains));
+
+        static bool IsIntegerKey(ColumnNode column) => column.Type.Id.Value is "int16" or "int32" or "int64";
+    }
 }
