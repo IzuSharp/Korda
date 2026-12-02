@@ -94,6 +94,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/select_record_bounds.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/scalar_select_predicates.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/field_predicate_sources.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/document_operand_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/aggregate_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/aggregate_factories.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/unique_constraint_sources.py", row_fields], check=True)

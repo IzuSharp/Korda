@@ -104,6 +104,7 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     internal ImmutableArray<MethodBinding> ConstantBindings { get; init; } = [];
     internal IEnumerable<string> SelectedMetadataOperations()
     {
+        if (!Binding.ReceiverOperations.IsEmpty && Binding.OperationId is { } selected) yield return selected;
         foreach (var proof in ConstantBindings)
             if (!proof.ReceiverOperations.IsEmpty && proof.OperationId is { } id) yield return id;
         foreach (var operand in Operands)

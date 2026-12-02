@@ -172,6 +172,11 @@ if (args is [_, _, "aggregate-factories", var factories])
     DegreeSourceCases.Verify(factories, "aggregate-factories.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "document-operands", var documentOperands])
+{
+    DegreeSourceCases.Verify(documentOperands, "document-operands.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "aggregate-sources", var aggregates])
 {
     DegreeSourceCases.Verify(aggregates, "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -301,6 +306,7 @@ NestedRowMappingCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalo
 TableLikeSourceCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 SelectRecordBoundCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "field-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "document-operands.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "aggregate-factories.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "unique-constraints.json", compilation.RemoveAllSyntaxTrees(), catalog);

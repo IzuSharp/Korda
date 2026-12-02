@@ -255,6 +255,25 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             try { return plannedRow with { ConstantValue = fields.Row(plannedRow.Operands.Single()).Types.Length }; }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
         }
+        if (DocumentScalar.HasOperandRoutes(binding))
+        {
+            var modelPlan = Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+            if (modelPlan is null) return null;
+            var source = modelPlan.Operands[0].Binding.OperationId;
+            string? documentReceiver = source switch
+            {
+                "document.json-array-length" or "document.json-key-exists" or
+                "model.e13.jsonarraylength.replace-field" or "model.e13.jsonkeyexists.replace-key" or
+                "model.e13.jsonkeyexists.replace-json" => "json",
+                "document.jsonb-array-length" or "document.jsonb-key-exists" or
+                "model.e13.jsonbarraylength.replace-field" or "model.e13.jsonbkeyexists.replace-key" or
+                "model.e13.jsonbkeyexists.replace-json" => "jsonb",
+                _ => null
+            };
+            if (documentReceiver is null) return Reject(call, "ORMPC008", "The receiver is not a JSON array length or key test.");
+            var route = binding.ReceiverOperations.Single(item => item.ReceiverKind == documentReceiver);
+            return modelPlan with { Binding = binding with { OperationId = route.OperationId, AvailabilityId = route.AvailabilityId } };
+        }
         if (DocumentScalar.ModelRead(id) || DocumentScalar.ModelReplace(id))
         {
             if (call.TargetMethod.TypeArguments.Any(t => (ScalarValueType.Find(t) ?? DocumentScalar.Find(t)) is null))

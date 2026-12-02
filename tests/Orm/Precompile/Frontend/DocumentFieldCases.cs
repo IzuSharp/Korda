@@ -110,6 +110,9 @@ internal static class DocumentFieldCases
         Add(path + ".WithJsonValueJson(Sql.Value(j))", value.WithJsonValueJson(j));
         Add(path + ".WithJsonValuePath(Sql.Value(key, SqlTypes.Text))", value.WithJsonValuePath(text));
 
+        const string binaryLength = "Sql.JsonbArrayLength(Sql.Value(b)).WithJsonArrayLengthField(Sql.Value(b)).GetJsonArrayLengthField().AsField(Sql.GetDataType<JsonbText>())";
+        Add(binaryLength, Sql.JsonbArrayLength(b).WithJsonArrayLengthField(b).GetJsonArrayLengthField().AsField(Sql.GetDataType<JsonbText>()));
+
         var methods = cases.Select((c, i) =>
         {
             string terminal = $"Sql.Select({c.Source}).Single(s)";
@@ -151,6 +154,10 @@ internal static class DocumentFieldCases
         foreach (var (site, example) in sites.Zip(cases))
         {
             var plan = site.Plan ?? throw new InvalidOperationException(example.Source + ": " + site.Diagnostic?.Message);
+            if (example.Source == binaryLength &&
+                plan.ScalarExpression?.SelectedMetadataOperations().ToHashSet().SetEquals(
+                    ["model.e13.jsonbarraylength.read-field", "model.e13.jsonbarraylength.replace-field"]) != true)
+                throw new InvalidOperationException("The JSONB length model selected an incorrect contextual source operation.");
             var frozen = plan.Variants.Single().Templates;
             foreach (var profile in selected)
             {

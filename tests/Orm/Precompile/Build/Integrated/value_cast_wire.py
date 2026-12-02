@@ -14,6 +14,8 @@ def verify(root, config, version, env, run):
         from value_cast_consumer import prepare
         from value_cast_sources import write
         from pattern_sources import write as write_patterns
+        from document_operand_sources import write as write_document_operands
+        from document_operand_consumer import prepare as prepare_document_operands
         from array_declarations import write as write_arrays
         from xml_declarations import write as write_xml
         from array_xml_consumer import prepare as prepare_documents
@@ -71,6 +73,16 @@ def verify(root, config, version, env, run):
     aggregates = json.loads((sources / "aggregate-factories.json").read_bytes())
     assert len(aggregates) == 7
     prepare_aggregates(sources, app, sorted({r["group"] for r in aggregates}))
+    write_document_operands(sources, only={
+        "org.jooq.impl.QOM.JSONGetAttribute.$attribute.a8d497b66d84f7412ed6fbc8",
+        "org.jooq.impl.QOM.JSONBGetElement.$index.22b02aa6f318bb8e3fbc2463",
+        "org.jooq.impl.QOM.JSONValue.$path.632e73d71da68bbf0667dc19",
+        "org.jooq.impl.QOM.JSONArrayLength.$field.44acf923118703e7ba5c0027",
+        "org.jooq.impl.QOM.JSONKeyExists.$key.28ead7658f6abec386d2d56c",
+    })
+    operands = json.loads((sources / "document-operands.json").read_bytes())
+    assert len(operands) == 5
+    prepare_document_operands(sources, app, sorted({r["group"] for r in operands}))
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
@@ -92,6 +104,7 @@ foreach (int limit in new[] {32766, 41})
     ConditionConsumer.Run(connection, session, profile.Family, limit == 41);
     ArrayXmlConsumer.Run(session, profile.Family);
     AggregateFactoryConsumer.Verify(session, profile.Family);
+    DocumentOperandChecks.Verify(session, profile.Family);
 }
 """)
     run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Require", env=env)
@@ -101,6 +114,6 @@ foreach (int limit in new[] {32766, 41})
     seed, = [site for site in sites if Path(site["source"]["logicalPath"]).name == "ConditionConsumer.cs"]
     assert seed["classification"] == "RuntimeExplicit"
     declarations = [site for site in sites if site is not seed]
-    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates)
+    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands)
     assert sum(site["classification"] == "Compiled" for site in declarations) == expected
     assert sum(site["classification"] == "RuntimeExplicit" for site in declarations) == expected
