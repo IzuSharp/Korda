@@ -1,5 +1,6 @@
 #nullable enable
 using System.Data.Common;
+using System.Diagnostics.Metrics;
 using System.Text.Json;
 using Korda.Orm;
 using Korda.Orm.Execution;
@@ -23,6 +24,20 @@ internal static partial class PathPolicyChecks
     {
         if (family == DatabaseFamily.PostgreSql)
             Reference(db);
+        using var meter = new MeterListener();
+        long hits = 0, misses = 0;
+        meter.InstrumentPublished = (instrument, listener) =>
+        {
+            if (instrument.Meter.Name == "Korda.Orm" && instrument.Name == "korda.orm.precompile.dispatches")
+                listener.EnableMeasurementEvents(instrument);
+        };
+        meter.SetMeasurementEventCallback<long>((instrument, value, tags, state) =>
+        {
+            foreach (var tag in tags)
+                if (tag.Value is "CompiledHit") hits += value;
+                else if (tag.Value is "RuntimeProfileMiss") misses += value;
+        });
+        meter.Start();
         foreach (var path in Cases)
         for (int index = 0; index < Documents.Length; index++)
         {
@@ -30,6 +45,7 @@ internal static partial class PathPolicyChecks
             string? original = null;
             foreach (var execute in new[] { path.Original, path.Compiled })
             {
+                long previousHits = hits, previousMisses = misses;
                 var events = new List<string>();
                 string result;
                 try
@@ -48,11 +64,18 @@ internal static partial class PathPolicyChecks
                 catch (DbException error) { result = "db/" + error.SqlState; }
                 if (!events.SequenceEqual(path.Source == "Runtime" ? ["doc", "path", "session"] : ["doc", "session"]))
                     throw new InvalidDataException("The document and path getters moved for " + path);
+                bool compiled = original is not null;
+                bool matched = record == "policy" &&
+                    (path.Source != "Runtime" || family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite);
+                if (hits - previousHits != (compiled && matched ? 1 : 0) ||
+                    misses - previousMisses != (compiled && !matched ? 1 : 0))
+                    throw new InvalidDataException($"Unexpected dispatch for {family} {path.Receiver}/{path.Policy}/{path.Source} {record}.");
                 if (original is not null && result != original) throw new InvalidDataException($"Original {original}, Auto {result} for {path} document {index}.");
                 original = result;
             }
             Console.WriteLine($"{record}\t{path.Receiver}\t{path.Policy}\t{path.Source}\t{index}\t{original}");
         }
+        Console.WriteLine($"dispatch\t{record}\t{hits}\t{misses}");
         if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb) PreparePath(db, family);
     }
 
