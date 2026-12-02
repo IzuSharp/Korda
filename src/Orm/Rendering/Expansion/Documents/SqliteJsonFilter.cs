@@ -96,7 +96,7 @@ internal static class SqliteJsonFilter
 
     private static string? CompareLiteral(ref ReadOnlySpan<char> input, char comparison)
     {
-        input = SqliteJsonSubscripts.TrimStart(input);
+        input = SqlJsonSubscripts.TrimStart(input);
         if (input.IsEmpty) return null;
         if (input[0] == '"')
         {
