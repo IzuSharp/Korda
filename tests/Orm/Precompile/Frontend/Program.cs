@@ -86,6 +86,7 @@ if (suite is "all" or "binding")
 {
     Check(sites.Length == 17, "Unrelated lookalike should be ignored.");
     MethodIdentityCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    ScopedPolicyCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     var emptyDefaults = Analyze(rows, SqlPrecompilePolicy.Auto, []);
     Check(emptyDefaults[0].Plan?.ProfileCandidates is [{ Name: "lite" }] &&
         emptyDefaults[1].Diagnostic is { Code: "ORMPC027", Severity: ProtocolSeverity.Info },

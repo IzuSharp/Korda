@@ -1,0 +1,56 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class FrontendCaptureConsumer
+{
+    internal static void Verify(OrmSession session, SqlProfile profile)
+    {
+        foreach (bool compiled in new[] { false, true })
+        {
+            foreach (var (a,b,c,d,expected) in new (int?,int?,int?,int?,int?)[] {
+                (null,null,null,null,null), (5,6,7,8,5), (null,-6,7,8,-6), (null,null,7,8,7), (null,null,null,-8,-8) })
+            {
+                int? actual = compiled ? CompiledFrontendCaptures.Nullable(session,a,b,c,d) : OrdinaryFrontendCaptures.Nullable(session,a,b,c,d);
+                if (actual != expected) throw new Exception("Four nullable inputs lost SQL COALESCE semantics.");
+            }
+            foreach (bool choose in new[] { false, true })
+            {
+                int calls = 0;
+                int Chosen() => ++calls == 1 ? 13 : throw new Exception("The selected arm ran twice.");
+                int Skipped() => throw new Exception("The unselected arm ran.");
+                Func<int> left=choose ? Chosen : Skipped, right=choose ? Skipped : Chosen;
+                int actual=compiled ? CompiledFrontendCaptures.Conditional(session,choose,left,right) : OrdinaryFrontendCaptures.Conditional(session,choose,left,right);
+                if (actual != 13 || calls != 1) throw new Exception("Conditional source evaluation changed.");
+                calls=0;
+                int Failing() { ++calls; throw new FormatException("selected arm"); }
+                left=choose ? Failing : Skipped; right=choose ? Skipped : Failing;
+                try { _=compiled ? CompiledFrontendCaptures.Conditional(session,choose,left,right) : OrdinaryFrontendCaptures.Conditional(session,choose,left,right); throw new Exception("A selected throwing arm returned."); }
+                catch (FormatException e) when (e.Message == "selected arm" && calls == 1) { }
+            }
+            var events = new List<string>();
+            byte[] bytes = [1];
+            OrmSession Mutate() { events.Add("mutate"); bytes[0]=2; return session; }
+            OrmSession Open() { events.Add("session"); return session; }
+            var frozen=compiled ? CompiledFrontendCaptures.Buffer(bytes,Mutate) : OrdinaryFrontendCaptures.Buffer(bytes,Mutate);
+            if (!frozen.SequenceEqual(new byte[]{1}) || bytes[0] != 2 || !events.SequenceEqual(["mutate"])) throw new Exception("The first buffer snapshot moved past the mutation.");
+            events.Clear();
+            int current=1;
+            int ReadCounter() { events.Add("read " + current); return current; }
+            int Advance() { events.Add("change"); return current=7; }
+            long total=compiled ? CompiledFrontendCaptures.Reads(ReadCounter,Advance,Open) : OrdinaryFrontendCaptures.Reads(ReadCounter,Advance,Open);
+            if (total != 15 || !events.SequenceEqual(["read 1","change","read 7","session"])) throw new Exception("Captures of the same expression crossed a local mutation.");
+            events.Clear();
+            string Required() { events.Add("first"); return null!; }
+            string Later() { events.Add("later"); return "bad"; }
+            try { _=compiled ? CompiledFrontendCaptures.Required(Required,Later,Open) : OrdinaryFrontendCaptures.Required(Required,Later,Open); throw new Exception("A required null input survived."); }
+            catch (KordaOrmException e) when (e.Code == "KORM-BIND-004" && events.SequenceEqual(["first"])) { }
+            events.Clear();
+            var list = new List<int> {1,2};
+            IEnumerable<int> Read() { events.Add("enumerate"); foreach(int value in list) yield return value; }
+            ParameterValues Bind(ListParam<int> handle) { events.Add("bind"); return ParameterValues.Empty.WithList(handle,Read()); }
+            OrmSession Change() { events.Add("change"); list.Clear(); return session; }
+            bool? member=compiled ? CompiledFrontendCaptures.List(profile,Bind,Change) : OrdinaryFrontendCaptures.List(profile,Bind,Change);
+            if (member != true || !events.SequenceEqual(["bind","enumerate","change"])) throw new Exception("An explicit list snapshot was repeated or read after the mutation.");
+        }
+    }
+}
