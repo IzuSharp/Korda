@@ -32,7 +32,6 @@
           "Korda.Orm.Contracts": "[0.1.0-preview.1, )"
         }
       }
-    },
-    "net11.0/linux-x64": {}
+    }
   }
 }
