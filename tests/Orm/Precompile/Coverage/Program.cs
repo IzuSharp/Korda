@@ -51,7 +51,9 @@ var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSev
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
 PublicInventory.Verify(compilation, directory);
 FixedRowFieldCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
-FixedRowComparisonCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
+FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.Comparison);
+FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.Range);
+FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.Subquery);
 foreach (var (id, operation) in new[]
 {
     ("M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)", "execution.render"),
