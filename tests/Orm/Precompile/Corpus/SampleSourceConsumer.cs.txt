@@ -1,0 +1,47 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class SampleSourceConsumer(OrmSession session, DatabaseFamily family)
+{
+    internal static void Prepare(DbConnection connection)
+    {
+        using var cmd = connection.CreateCommand();
+        foreach (var (table, values) in new[]
+        {
+            ("sample_original", "(2),(3),(5)"),
+            ("sample_replacement", "(7),(11),(13),(17),(19)")
+        })
+        {
+            cmd.CommandText = "DROP TABLE IF EXISTS " + table;
+            cmd.ExecuteNonQuery();
+            cmd.CommandText = "CREATE TABLE " + table + " (id INTEGER NOT NULL)";
+            cmd.ExecuteNonQuery();
+            cmd.CommandText = "INSERT INTO " + table + " VALUES " + values;
+            cmd.ExecuteNonQuery();
+        }
+    }
+
+    internal void Check(string source, string mode, long expected, Func<OrmSession,long> compiled, Func<OrmSession,long> ordinary)
+    {
+        foreach (var read in new[] { ordinary, compiled })
+        {
+            if (mode == "portable" || mode == "percent" && family == DatabaseFamily.PostgreSql)
+            {
+                long value = read(session);
+                if (value != expected)
+                    throw new InvalidDataException($"{source} returned {value}, expected {expected}.");
+                continue;
+            }
+            string reason = family switch
+            {
+                DatabaseFamily.PostgreSql => "table.sample.physical-percent",
+                DatabaseFamily.MySql => "table.sample.secondary-engine",
+                _ => "table.sample.syntax"
+            };
+            try { read(session); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == reason) { continue; }
+            throw new InvalidDataException($"{source} unexpectedly accepted {mode} sampling on {family}.");
+        }
+    }
+}
