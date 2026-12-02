@@ -112,7 +112,7 @@ internal static class SqliteJsonPathWriter
 
     // JSON numbers use their original decimal lexeme. SQLite's conversion through REAL
     // would lose scale, precision and the distinction between 1e0 and 1.0e0.
-    private const string BooleanValue = $$"""
+    private static readonly string BooleanValue = $$"""
         CASE WHEN j IS NULL THEN NULL ELSE CASE json_type(j)
           WHEN 'null' THEN 0 WHEN 'true' THEN '1' WHEN 'false' THEN '0'
           WHEN 'object' THEN 1 WHEN 'array' THEN 1
@@ -128,7 +128,7 @@ internal static class SqliteJsonPathWriter
 
     // The underlying UUID reader consumes canonical D format. A valid input may use
     // braces and an optional hyphen after each complete four-hex-digit group.
-    private const string UuidValue = $$"""
+    private static readonly string UuidValue = $$"""
         CASE WHEN j IS NULL THEN NULL WHEN json_type(j) = 'null' THEN 0 WHEN json_type(j) NOT IN ('integer','real','text') THEN 1
         ELSE (WITH RECURSIVE
           {{SqliteJsonIntegerWriter.DecimalParts}},

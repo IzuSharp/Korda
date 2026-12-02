@@ -240,6 +240,8 @@ def verify(db, directory):
         ("floor", "1e131072", "{}", -17),
         ("floor", "-0e1073741823", "[0]", 0),
         ("floor", "0e1073741824", "{}", -17),
+        ("to-string-lax", "null", "{}", -17),
+        ("to-string-lax", "33", '["33"]', 33),
         ("to-string", "-4.50", '["-4.50"]', -17),
         ("to-string", "true", '["true"]', -17),
         ("to-boolean", "81", "[true]", -17),

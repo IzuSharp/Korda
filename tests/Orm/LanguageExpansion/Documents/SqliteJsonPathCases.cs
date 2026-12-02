@@ -162,7 +162,7 @@ internal static class SqliteJsonPathCases
             ("names-in-arrays", "$.n[*].*"), ("strict-names-in-arrays", "strict $.n[*].*"),
             ("absolute", "$.AbS()"), ("floor", "$.floor()"), ("ceiling", "strict $.ceiling()"),
             ("numeric-members", "$.n.*.floor()"), ("numeric-failure", "$[*].ceiling().type()"),
-            ("to-string", "strict $.string()"), ("to-boolean", "strict $.boolean()"),
+            ("to-string-lax", "$.string()"), ("to-string", "strict $.string()"), ("to-boolean", "strict $.boolean()"),
             ("to-int", "strict $.integer()"), ("to-bigint", "strict $.bigint()"),
             ("array-int", "$.integer()"), ("mixed-methods", "$[*].floor().string()") })
         {
