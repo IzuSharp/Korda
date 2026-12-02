@@ -40,14 +40,16 @@ internal static class RoutineValueEmitter
             parameters.Add($"{Orm}CapturedParameter<{carrier}> {parameter}");
             assignments.Add($"{field} = {parameter};");
             var sourceArguments = operation.Arguments;
-            string snapshot = sourceArguments.Length == 1
+            bool comparison = slot.TypeSource == StructuralInputType.RoutineComparison;
+            string snapshot = comparison || sourceArguments.Length == 1
                 ? $"{Orm}ParameterCapture.Capture({declaration}, {raw})"
                 : $"{Orm}ParameterCapture.Capture<{carrier}>({string.Join(", ", sourceArguments.Select(argument =>
                     (argument.Parameter!.Ordinal == capture.ParameterOrdinal ? "value: " : "type: ") +
                     RuntimeValuePlanner.SourceExpression(argument).ToString()))})";
             arguments.Add((operation.Syntax.SpanStart, $"{parameter}: {snapshot}"));
-            replacements.Add((ExpressionSyntax)operation.Syntax,
-                SyntaxFactory.ParseExpression($"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.{field})"));
+            var frozen = SyntaxFactory.ParseExpression($"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.{field})");
+            var original = (ExpressionSyntax)operation.Syntax;
+            replacements.Add(original, comparison ? original.ReplaceNode(RuntimeValuePlanner.SourceExpression(slot.Argument), frozen) : frozen);
         }
         foreach (var group in input.SurroundingTables.GroupBy(read => read.Local, SymbolEqualityComparer.Default))
         {

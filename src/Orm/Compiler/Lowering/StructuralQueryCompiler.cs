@@ -110,7 +110,7 @@ internal static class StructuralQueryCompiler
             // The single-input document recipe consumes the document's own Sql.Value.
             // A computed ON EMPTY or ON ERROR expression can have more value calls in the same region.
             var rawValues = source.Descendants().OfType<IInvocationOperation>().Where(call =>
-                matcher.Match(call.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" }).ToImmutableArray();
+                RoutineValueInputs.IsInput(call, matcher)).ToImmutableArray();
             if (values is null || rawValues.Length > values.Count) capturedCalls = rawValues;
         }
         if (capturedWindow) return false;
