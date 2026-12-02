@@ -1,0 +1,10 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class PhysicalParameterQueries
+{
+    internal static int Repeated(Func<int> read, Func<OrmSession> session) =>
+        Sql.Command(SqliteProfile.Create(), "INSERT INTO physical_pair(a, b) VALUES ({0}, {0})", Sql.Value(read())).Execute(session());
+
+    internal static int Scalar(Func<int> read, Func<OrmSession> session) => Sql.Select(Sql.Value(read())).First(session());
+}

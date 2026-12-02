@@ -17,7 +17,9 @@ internal sealed partial class StructuralSqlOperand
         if (binding is null) return false;
         if (binding.ResultRuleId != "mutation.closed-source" &&
             !(binding.OperationId is "delete.confirm-all-rows" or "update.confirm-all-rows" or "update.where" or "delete.where" &&
-              call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is IInvocationOperation previous && ContainsWriteSource(previous, matcher)))
+              (call.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is IInvocationOperation previous && ContainsWriteSource(previous, matcher) ||
+               call.Parent is IArgumentOperation { Parameter.Ordinal: 0, Parent: IInvocationOperation next } &&
+               matcher.Match(next.TargetMethod).Binding?.ResultRuleId == "mutation.closed-source")))
             return false;
         var args = new object?[call.TargetMethod.Parameters.Length];
         foreach (var arg in call.Arguments)

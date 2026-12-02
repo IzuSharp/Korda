@@ -35,7 +35,7 @@ internal sealed partial class StructuralSqlOperand
             return true;
         }
         var binding = matcher.Match(method).Binding;
-        if (binding is { OperationId: "set.unionall", ReplayRecipeId: "Korda.Orm.QueryOperations.UnionAll" } && recursiveReferences.Count > 0)
+        if (binding is { OperationId: "set.unionall", ReplayRecipeId: "Korda.Orm.QueryOperations.UnionAll" })
         {
             var terms = new Query<object>?[2];
             foreach (var arg in call.Arguments) terms[arg.Parameter!.Ordinal] = Read(arg.Value, arg.Parameter.Type) as Query<object>;

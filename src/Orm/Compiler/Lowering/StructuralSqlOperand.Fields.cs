@@ -11,6 +11,12 @@ internal sealed partial class StructuralSqlOperand
     internal static Query<object> PreserveShape<T>(Query<T> source) =>
         new(new(source.Projection.Shape, source.Projection.Fields), source.Node, source.Captured);
 
+    private sealed class ArrayProjection : IStructuralFieldOperation
+    {
+        internal static readonly ArrayProjection Instance = new();
+        public object Run<T>(Field<T> field) => PreserveShape(Sql.Select(field));
+    }
+
     private static Query<object>? Projection(IField first, IField? second) => first switch
     {
         Field<byte[]> f => Select(f, second),
@@ -70,7 +76,7 @@ internal sealed partial class StructuralSqlOperand
             recipes.Add(random.ReplayRecipeId);
             return Sql.Rand();
         }
-        if (windowHandles is not null && method.ContainingType.Name == nameof(NumericFields) &&
+        if ((windowHandles is not null || readingFrozenValues) && method.ContainingType.Name == nameof(NumericFields) &&
             matcher.Match(method).Binding is { ReplayRecipeId: { } recipe } bindingRow &&
             (bindingRow.ResultRuleId == "arithmetic.parameter" ||
              bindingRow.ResultRuleId?.StartsWith("arithmetic.promote.", StringComparison.Ordinal) == true &&
@@ -105,18 +111,7 @@ internal sealed partial class StructuralSqlOperand
             if (arguments[0].Value.ConstantValue is not { HasValue: true, Value: string column } ||
                 Read(arguments[1].Value, arguments[1].Parameter!.Type) is not SqlTypeDescriptor descriptor)
                 throw new Unproved(call, "ORMPC004", "A DDL column requires a closed name and type.");
-            return descriptor.Id.Value switch
-            {
-                "int16" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int16)),
-                "int16" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt16)),
-                "int32" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int32)),
-                "int32" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt32)),
-                "int64" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int64)),
-                "int64" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt64)),
-                "binary" => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Binary)),
-                "text" => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Text)),
-                _ => throw new Unproved(call, "ORMPC004", "The physical column has no closed DDL field recipe.")
-            };
+            return (IField)StructuralDocumentConstructor.WithType(descriptor, new ColumnOperand(table, column), call);
         }
         if (matcher.Match(method).Binding is { OperationId: "atom.a02.literal", DocumentationId:
                 "M:Korda.Orm.Sql.Literal``1(``0,Korda.Orm.SqlType{``0})", ReplayRecipeId: "Korda.Orm.Sql.Literal" } typedLiteral)
@@ -130,7 +125,7 @@ internal sealed partial class StructuralSqlOperand
                 call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is { ConstantValue.HasValue: true } constant &&
                 ScalarExpressionPlanner.UsesFixedDescriptor(model, call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value, scalar.Member))
             {
-                var retained = StructuralDocumentConstructor.WithType(scalar.Descriptor, new DeclaredLiteral(constant.ConstantValue.Value, call), call);
+                var retained = ClosedTypedLiteral(scalar.Descriptor, constant.ConstantValue.Value, call);
                 recipes.Add(typedLiteral.ReplayRecipeId);
                 return (IField)retained;
             }
@@ -146,7 +141,7 @@ internal sealed partial class StructuralSqlOperand
                 else descriptor = Read(argument.Value, argument.Parameter.Type) as SqlTypeDescriptor;
             }
             if (descriptor is null) throw UnknownTypedLiteral(call);
-            var typed = StructuralDocumentConstructor.WithType(descriptor, new DeclaredLiteral(raw, call), call);
+            var typed = ClosedTypedLiteral(descriptor, raw, call);
             recipes.Add(typedLiteral.ReplayRecipeId);
             return (IField)typed;
         }
@@ -187,6 +182,14 @@ internal sealed partial class StructuralSqlOperand
         }
         return field;
     }
+    internal static IField ClosedTypedLiteral(SqlTypeDescriptor descriptor, object? value, IOperation source) =>
+        (IField)StructuralDocumentConstructor.WithType(descriptor, new DeclaredLiteral(value, source), source);
+
+    private sealed record ColumnOperand(Table Table, string Column) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type) => Table.Column(Column, type);
+    }
+
     private sealed record DeclaredLiteral(object? Value, IOperation Source) : StructuralDocumentConstructor.ITypeOperation
     {
         public object Run<T>(SqlType<T> type) => Value is T typed ? Sql.Literal(typed, type) :

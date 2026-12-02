@@ -1,0 +1,23 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class MergeKeyOnlyConsumer
+{
+    internal static void Verify(DbConnection db, OrmSession session, Func<OrmSession,int> apply)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS merge_key_only (id INTEGER PRIMARY KEY)";
+        command.ExecuteNonQuery();
+        command.CommandText = "DELETE FROM merge_key_only";
+        command.ExecuteNonQuery();
+        command.CommandText = "INSERT INTO merge_key_only VALUES (701)";
+        command.ExecuteNonQuery();
+        try { apply(session); throw new InvalidDataException("A one-column keyed SELECT accepted an empty matched update."); }
+        catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002" && e.Operation == "KeyedMerge") { }
+        command.CommandText = "SELECT id FROM merge_key_only";
+        using var result = command.ExecuteReader();
+        if (!result.Read() || result.GetInt32(0) != 701 || result.Read())
+            throw new InvalidDataException("The invalid keyed SELECT wrote to the target before validation.");
+    }
+}

@@ -1,0 +1,20 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CorrelatedGroupQueries
+{
+    internal static int Read(System.Func<OrmSession> session, System.Func<long> minimumCount, System.Func<int> enabled)
+    {
+        var people = Table.Define(Sql.Name("people"));
+        var tags = Table.Define(Sql.Name("tags"));
+        var seed = Table.Define(Sql.Name("seed"));
+        return Sql.Select(people.Column("id", SqlTypes.Int32))
+            .From(people).Join(tags).On(people.Column("id", SqlTypes.Int32).Eq(tags.Column("owner", SqlTypes.Int32)))
+            .GroupBy(people.Column("id", SqlTypes.Int32))
+            .Having(Sql.Count().Gt(Sql.Value(minimumCount()))).AndHaving(Sql.Exists(
+                Sql.Select(Sql.One()).From(seed).Where(seed.Column("id", SqlTypes.Int32).Eq(people.Column("id", SqlTypes.Int32)))
+                    .With(Sql.Cte("seed", Sql.Select(tags.Column("owner", SqlTypes.Int32).As("id")).From(tags)
+                        .Where(tags.Column("enabled", SqlTypes.Int32).Eq(Sql.Value(enabled())))))))
+            .Single(session());
+    }
+}

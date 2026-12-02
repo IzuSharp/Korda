@@ -1,0 +1,83 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class JoinCaptureOrder
+{
+    internal static void Verify(OrmSession session)
+    {
+        foreach (bool throws in new[] { false, true })
+        {
+            var ordinary = Observe(Ordinary, throws);
+            var compiled = Observe(Compiled, throws);
+            if (ordinary != compiled || compiled.Item1 != 1)
+                throw new Exception($"JOIN capture or allocation order changed: {ordinary}, {compiled}.");
+            var stagedOrdinary = Observe(OrdinaryPredicate, throws);
+            var stagedCompiled = Observe(CompiledPredicate, throws);
+            if (stagedOrdinary != stagedCompiled || stagedCompiled.Item1 != 1)
+                throw new Exception($"JOIN predicate allocation order changed: {stagedOrdinary}, {stagedCompiled}.");
+        }
+
+        long first = Table.Define(Sql.Name("first")).Id.Value;
+        var prefix = new CompiledRelationCapture(1);
+        long between = Table.Define(Sql.Name("between")).Id.Value;
+        var suffix = new CompiledRelationCapture(1);
+        long last = Table.Define(Sql.Name("last")).Id.Value;
+        var replayed = prefix.ReplayWithFollowing(suffix, 0, static _ =>
+            (Table.Define(Sql.Name("prefix")).Id.Value, Table.Define(Sql.Name("suffix")).Id.Value));
+        if (replayed != (first + 1, between + 1) || last != between + 2)
+            throw new Exception("The replay collapsed two reservations across an intervening relation allocation.");
+
+        (int, long, long, int) Observe(Func<OrmSession, Func<int>, List<int>> run, bool throws)
+        {
+            long before = Table.Define(Sql.Name("before")).Id.Value;
+            int calls = 0, count = -1;
+            long during = -1;
+            int Gate()
+            {
+                calls++;
+                during = Table.Define(Sql.Name("during")).Id.Value;
+                if (throws) throw new InvalidOperationException("join input");
+                return 2;
+            }
+            try { count = run(session, Gate).Count; }
+            catch (InvalidOperationException e) when (throws && e.Message == "join input") { }
+            if (throws && count != -1 || !throws && count != 2) throw new Exception("Incorrect join result or exception.");
+            long after = Table.Define(Sql.Name("after")).Id.Value;
+            return (calls, during - before, after - before, count);
+        }
+    }
+
+    private static List<int> Compiled(OrmSession session, Func<int> gate)
+    {
+        var left = Table.Define(Sql.Name("left_rows"));
+        return JoinOperations.InnerJoin(Sql.Select(Sql.One()).From(left), SqliteProfile.Create(),
+            "(SELECT id FROM right_rows WHERE id > {0})", "right_side", Sql.Select(Sql.One().As("id")).Projection.Shape,
+            new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Value(gate())) }).On(Sql.True()).ToList(session);
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Check visible relation allocations and exceptions at the capture.")]
+    private static List<int> Ordinary(OrmSession session, Func<int> gate)
+    {
+        var left = Table.Define(Sql.Name("left_rows"));
+        return JoinOperations.InnerJoin(Sql.Select(Sql.One()).From(left), SqliteProfile.Create(),
+            "(SELECT id FROM right_rows WHERE id > {0})", "right_side", Sql.Select(Sql.One().As("id")).Projection.Shape,
+            new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Value(gate())) }).On(Sql.True()).ToList(session);
+    }
+    private static List<int> CompiledPredicate(OrmSession session, Func<int> gate)
+    {
+        var left = Table.Define(Sql.Name("left_rows"));
+        var right = Table.Define(Sql.Name("right_rows"));
+        return Sql.Select(Sql.One()).From(JoinOperations.And(JoinOperations.InnerJoin(left, right).On(Sql.True()), SqliteProfile.Create(),
+            "right_rows.id > {0}", new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Value(gate())) })).ToList(session);
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Observe the original staged predicate ordering.")]
+    private static List<int> OrdinaryPredicate(OrmSession session, Func<int> gate)
+    {
+        var left = Table.Define(Sql.Name("left_rows"));
+        var right = Table.Define(Sql.Name("right_rows"));
+        return Sql.Select(Sql.One()).From(JoinOperations.And(JoinOperations.InnerJoin(left, right).On(Sql.True()), SqliteProfile.Create(),
+            "right_rows.id > {0}", new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Value(gate())) })).ToList(session);
+    }
+
+}

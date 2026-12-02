@@ -60,8 +60,12 @@ internal sealed record SortNode(SqlNode Expression, SortDirection Direction, Nul
 {
     internal SqlTypeDescriptor? Type { get; init; }
 }
+internal enum DocumentOrdinalitySource { JsonTable, XmlTable }
 internal sealed record ColumnNode(RelationId Relation, SqlName Name,
-    SqlTypeDescriptor Type, string? ConversionId = null) : SqlNode(NodeKind.Column);
+    SqlTypeDescriptor Type, string? ConversionId = null) : SqlNode(NodeKind.Column)
+{
+    internal DocumentOrdinalitySource? DocumentOrdinality { get; init; }
+}
 internal sealed record DistinctSpecNode(SelectDistinctKind Kind, ImmutableArray<SqlNode> Keys)
 {
     // DISTINCT ON takes precedence during rendering; clearing its keys restores the independent DISTINCT flag.

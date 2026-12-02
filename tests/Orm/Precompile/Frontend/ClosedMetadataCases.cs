@@ -41,7 +41,7 @@ internal static class ClosedMetadataCases
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
         if (sites.Length != positive.Count + negative.Length ||
             !sites.Skip(positive.Count).Select(site => site.Diagnostic?.Code).SequenceEqual(negative.Select(n => n.Code)))
-            throw new InvalidOperationException(string.Join(", ", sites.Skip(positive.Count).Select(s => s.Diagnostic?.Code)));
+            throw new InvalidOperationException(string.Join("\n", sites.Skip(positive.Count).Select(site => $"{site.Site.Root.Syntax}: {site.Diagnostic?.Code} {site.Diagnostic?.Message} {site.Diagnostic?.OperationId}")));
         var replacements = new List<SiteReplacement>();
         foreach (var (planSite, sample) in sites.Zip(positive))
         {

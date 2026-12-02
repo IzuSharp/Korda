@@ -58,6 +58,7 @@ internal sealed record DdlConstraint(SqlName? Name, DdlConstraintKind Kind, Immu
     /// <summary>The ordered columns of this declaration.</summary>
     public ImmutableArray<SqlName> Columns { get; init => field = Frozen.Copy(value); } = Frozen.Copy(Columns);
     public ImmutableArray<SqlName> ReferencedColumns { get; init => field = Frozen.Copy(value); } = Frozen.Copy(ReferencedColumns);
+    internal ImmutableArray<SqlName> DeclaredPrimaryKey { get; init => field = Frozen.Copy(value); } = [];
 }
 internal sealed record DdlPosition(DdlPositionKind Kind, SqlName? RelativeTo);
 internal sealed record SequenceOption(DdlSequenceChoice Choice, SqlNode? Value)

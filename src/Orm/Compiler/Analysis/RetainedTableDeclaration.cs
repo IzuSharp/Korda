@@ -122,6 +122,7 @@ internal static partial class NameInspectionLiteral
             descriptor.ClrType == typeof(int?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableInt32), conversion) :
             descriptor.ClrType == typeof(long) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int64), conversion) :
             descriptor.ClrType == typeof(bool) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Boolean), conversion) :
+            descriptor.ClrType == typeof(bool?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableBoolean), conversion) :
             descriptor.ClrType == typeof(string) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Text), conversion) :
             descriptor.ClrType == typeof(byte[]) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Binary), conversion) : throw new UnprovenOperand();
     }
@@ -192,12 +193,17 @@ internal static partial class NameInspectionLiteral
         }
         else if (method.Name == nameof(SchemaMetadata.GetTable) && method.ContainingType.Name == nameof(SchemaMetadata))
             result = ClosedField(args[0], matcher, bindings) is Field<int> field ? field.GetTable() : throw new UnprovenOperand();
-        else if (method.Name == nameof(DdlModel.WithEnforced)) result = Known<SqlConstraint>(args[0]).WithEnforced(args[1].ConstantValue is { HasValue: true, Value: bool enforced } ? enforced : throw new UnprovenOperand());
-        else if (method.Name == nameof(DdlModel.WithName)) result = Known<SqlConstraint>(args[0]).WithName(IsNull(args[1]) ? null : Name(args[1], matcher, bindings) ?? throw new UnprovenOperand());
         else if (receiver is null) throw new UnprovenOperand();
         else
         {
             var owner = Declaration(receiver, matcher, bindings);
+            if (!binding.ReceiverOperations.IsEmpty && owner is SqlConstraintMetadata constraint)
+            {
+                string kind = constraint.Constraint.Node.Kind == DdlConstraintKind.Check ? "check" : "key";
+                var selected = binding.ReceiverOperations.SingleOrDefault(route => route.ReceiverKind == kind)
+                    ?? throw new UnprovenOperand();
+                binding = binding with { OperationId = selected.OperationId, AvailabilityId = selected.AvailabilityId };
+            }
             result = (owner,method.Name) switch
             {
                 (SqlTableMetadata t, "get_Table") => t.Table,

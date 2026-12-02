@@ -83,9 +83,29 @@ internal sealed record ScalarValueType(SpecialType Carrier, string Keyword, stri
     internal static bool UsesInferredText(MethodBinding binding, IMethodSymbol method) =>
         method.TypeArguments is [{ SpecialType: SpecialType.System_String }] && UsesInferredReference(binding, method);
 
-    internal static bool IsNamedCarrier(ITypeSymbol type, SqlTypeDescriptor descriptor) =>
-        type.TypeKind == TypeKind.Enum && descriptor.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal) ||
-        type is INamedTypeSymbol { TypeKind: TypeKind.Struct or TypeKind.Enum } && descriptor.Id.Value.StartsWith("pg.domain|", StringComparison.Ordinal);
+    internal static bool IsNamedCarrier(ITypeSymbol type, SqlTypeDescriptor descriptor)
+    {
+        if (type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var value] })
+            type = value;
+        if (descriptor.Id == AdvancedTypeCatalog.Inet.Type.Descriptor.Id || descriptor.Id == AdvancedTypeCatalog.Cidr.Type.Descriptor.Id)
+        {
+            // A registered application carrier has Roslyn-only metadata. The emitter also compares
+            // the complete assembly-qualified CLR identity of the bound terminal before rewriting.
+            if (descriptor.RuntimeClrType is null && type is INamedTypeSymbol
+                { TypeKind: TypeKind.Struct, SpecialType: SpecialType.None, IsGenericType: false, IsRefLikeType: false }) return true;
+            return descriptor.Id == AdvancedTypeCatalog.Inet.Type.Descriptor.Id
+                ? type.Name == nameof(SqlInet) && type.ContainingAssembly.Name == "Korda.Orm.Contracts"
+                : type.ToDisplayString() == "System.Net.IPNetwork";
+        }
+        if (descriptor.Id.Value.StartsWith("pg.range|", StringComparison.Ordinal)) return PostgresDriverRange.IsDriverCarrier(type);
+        if (descriptor.Id.Value.StartsWith("pg.citext|", StringComparison.Ordinal) || descriptor.Id.Value.StartsWith("pg.ltree|", StringComparison.Ordinal))
+            return type.SpecialType == SpecialType.System_String;
+        if (descriptor.Id.Value.StartsWith("pg.hstore|", StringComparison.Ordinal))
+            return type is INamedTypeSymbol { Name: "ImmutableDictionary", TypeArguments: [{ SpecialType: SpecialType.System_String }, { SpecialType: SpecialType.System_String }] }
+                && type.ContainingAssembly.Name == "System.Collections.Immutable";
+        return (type.TypeKind == TypeKind.Enum || type.SpecialType == SpecialType.System_String) && descriptor.Id.Value.StartsWith("pg.enum|", StringComparison.Ordinal) ||
+            type is INamedTypeSymbol { TypeKind: TypeKind.Struct or TypeKind.Enum or TypeKind.Class } && descriptor.Id.Value.StartsWith("pg.domain|", StringComparison.Ordinal);
+    }
 
     internal static string CaptureKeyword(CaptureSlot slot) => ArrayCaptureCarrier.Keyword(slot.Descriptor) is not null || IsNamedCarrier(slot.ValueType, slot.Descriptor)
         ? slot.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat

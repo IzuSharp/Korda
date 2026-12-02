@@ -17,10 +17,66 @@ def verify(db, directory):
     def check(case, params, wanted, expected_calls=("doc",)):
         calls.clear()
         value = db.execute(sql(case), params).fetchone()[0]
-        assert value == wanted and (value is None or isinstance(value, str)), (case, params, value, wanted)
+        assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
 
-    for kind in ("value", "query"):
+    for case in ("boolean", "boolean-sequence"):
+        sequence = case.endswith("sequence")
+
+        def document(token):
+            return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+        for token, value in (("true", 1), ("false", 0), ("1", 1), ("-0", 0), ("1e0", 1), ("0.01e2", 1),
+                             ("0.0e99", 0), ('"  TRue\\t"', 1), ('"of"', 0), ('"Y"', 1), ('"N"', 0), ("null", None)):
+            check(case + "-defaults", (document(token), 1, 0), value)
+        for token in ("2", "-1", "1.0e0", "10e-1", "0e-99", "0.9999999999999999999",
+                      "9007199254740993", "9e999", '"o"', '"1.0"', '"TRUE\\u0000"',
+                      '""', "[]", "{}"):
+            check(case + "-defaults", (document(token), 0, 1), 1, ("doc", "error"))
+        for fallback in (0, 1, None):
+            check(case + "-defaults", ('{}', fallback, 1), fallback, ("doc", "empty"))
+            check(case + "-defaults", ('broken', 1, fallback), fallback, ("doc", "error"))
+        check(case + "-defaults", (None, 1, 1), None)
+        if sequence:
+            check(case + "-defaults", ('{"n":[]}', 0, 1), 0, ("doc", "empty"))
+            check(case + "-defaults", ('{"n":[false,true]}', 0, 1), 1, ("doc", "error"))
+            check(case + "-defaults", ('{"n":true}', 0, 0), 1)
+        for label, value in (("-error-empty", '{}'), ("-error-error", document('"bad"'))):
+            calls.clear()
+            try:
+                db.execute(sql(case + label), (value,)).fetchone()
+            except sqlite3.OperationalError as error:
+                assert str(error) == "malformed JSON" and calls == ["doc"], (case, error, calls)
+            else:
+                raise AssertionError((case, label, value))
+        check(case + "-error-empty", (document('"bad"'),), None)
+        check(case + "-error-error", ('{}',), None)
+
+    for label, results in (
+        ("plain", ("\"hi\"", "null", "[1,2]", "error")),
+        ("conditional", ("\"hi\"", "null", "[1,2]", "[null,12,\"λ\",{}]")),
+        ("unconditional", ("[\"hi\"]", "[null]", "[[1,2]]", "[null,12,\"λ\",{}]")),
+        ("scalar", ("hi", None, "error", "error")),
+    ):
+        case = "sequence-" + label
+        for doc, wanted in zip(('{"items":"hi"}', '{"items":[null]}', '{"items":[[1,2]]}',
+                                '{"items":[null,12,"λ",{}]}'), results):
+            check(case, (doc, "empty", "error"), wanted, ("doc", "error") if wanted == "error" else ("doc",))
+        check(case, ('{"items":[]}', "empty", "error"), "empty", ("doc", "empty"))
+        check(case, ('{}', "empty", "error"), "empty", ("doc", "empty"))
+        check(case, ('invalid', "empty", "error"), "error", ("doc", "error"))
+        check(case, (None, "empty", "error"), None)
+    check("sequence-root", ("[123456789012345678901234567890]",), "123456789012345678901234567890")
+    check("sequence-json", ('{"items":[1.20e29,{"a":1}]}',), '[1.20e29,{"a":1}]')
+    calls.clear()
+    try:
+        db.execute(sql("sequence-error"), ('{"items":[1,2]}',)).fetchone()
+    except sqlite3.OperationalError as error:
+        assert str(error) == "malformed JSON" and calls == ["doc"]
+    else:
+        raise AssertionError("JSON_QUERY WITHOUT WRAPPER accepted multiple results under ERROR ON ERROR")
+
+    for kind in ("value", "query", "serialized"):
         case = kind + "-defaults"
         empty, error = '"was empty"', '"was invalid"'
         check(case, (None, empty, error), None)
@@ -35,8 +91,8 @@ def verify(db, directory):
         for token in ('true', 'false', '1.200e28', '12345678901234567890123456789', '""', '"!"', '"λ"', '"a\\u0000b"'):
             check(case, ('{"n":' + token + '}', empty, error), token)
         for token in ("[]", '{"a":2}'):
-            check(case, ('{"n":' + token + '}', empty, error), token if kind == "query" else error,
-                  ("doc",) if kind == "query" else ("doc", "error"))
+            check(case, ('{"n":' + token + '}', empty, error), token if kind != "value" else error,
+                  ("doc",) if kind != "value" else ("doc", "error"))
         for label, document in (("-error-empty", "{}"), ("-error-error", "broken")):
             calls.clear()
             try:
@@ -49,6 +105,13 @@ def verify(db, directory):
         check(kind + "-error-error", ("{}",), None)
         check(kind + "-error-empty", (None,), None)
         check(kind + "-error-error", ('{"n":null}',), None if kind == "value" else 'null')
+    # JSON_QUERY returning SQL text retains JSON string quotes. Its SQL defaults are
+    # ordinary text and do not require valid JSON or conversion through a JSON codec.
+    for fallback in ('', 'not JSON', '0', '1', 'null', 'a\0b', None):
+        check("serialized-defaults", ('{}', fallback, 'unused'), fallback, ("doc", "empty"))
+        check("serialized-defaults", ('invalid', 'unused', fallback), fallback, ("doc", "error"))
+    check("serialized-wrapped", ('{"n":"λ"}',), '["λ"]')
+    check("serialized-wrapped", ('{"n":null}',), '[null]')
     text = "text-defaults"
     for token, wanted in ((r'"a\u0000b"', "a\0b"), ('""', ''), ('"!"', '!'), ('"0"', '0'), ('"1"', '1'),
                           (r'"\ud83d\ude00"', '😀'), ('true', 'true'), ('false', 'false'), ('null', None),

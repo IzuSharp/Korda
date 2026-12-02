@@ -61,8 +61,14 @@ public sealed class DocumentTable : TableLike
     internal DocumentTable(RelationId id, SqlNode node, ResultShape shape, ParameterValues captured) : base(id, node, captured) => Shape = shape;
 
     /// <summary>Refers to a column by its declared name and exact SQL type.</summary>
-    public Field<T> Column<T>(string name, SqlType<T> type) => ProjectedColumn.Create(this,
-        Node is JsonTableNode json ? json.Alias : ((XmlTableNode)Node).Alias, Shape, name, type);
+    public Field<T> Column<T>(string name, SqlType<T> type)
+    {
+        var (alias, columns, origin) = Node is JsonTableNode json
+            ? (json.Alias, json.Columns, DocumentOrdinalitySource.JsonTable)
+            : (((XmlTableNode)Node).Alias, ((XmlTableNode)Node).Columns, DocumentOrdinalitySource.XmlTable);
+        var ordinality = columns.Any(column => column.Ordinality && column.Name == name);
+        return ProjectedColumn.Create(this, alias, Shape, name, type, ordinality ? origin : null);
+    }
 }
 
 /// <summary>The document and row path for a JSON_TABLE or XMLTABLE invocation.</summary>

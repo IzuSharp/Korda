@@ -287,7 +287,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-CARDINALITY"
+        "SCALAR-CARDINALITY",
+        "tests/Orm/Precompile/Corpus/scalar_select_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -348,7 +350,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Compounds/verify.py"
+        "tests/Orm/LanguageExpansion/Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/scalar_select_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -456,7 +460,9 @@
       "Fixtures": [
         "Q04-QUANTIFIED-NULLS",
         "Q04-QUANTIFIED-EMPTY",
-        "Q04-QUANTIFIED-VOLATILITY"
+        "Q04-QUANTIFIED-VOLATILITY",
+        "tests/Orm/Precompile/Corpus/scalar_select_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -534,7 +540,9 @@
       "Fixtures": [
         "Q04-RECORD-CELL",
         "Q04-MEMBERSHIP",
-        "Q04-EMPTY-LIST"
+        "Q04-EMPTY-LIST",
+        "tests/Orm/Precompile/Corpus/scalar_select_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -610,7 +618,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Compounds/verify.py"
+        "tests/Orm/LanguageExpansion/Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/scalar_select_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1555,7 +1565,11 @@
         "Q04-RANGE-NULLS",
         "Q04-RANGE-CARDINALITY",
         "Q04-RANGE-VOLATILITY",
-        "Q04-RECORD-CELL"
+        "Q04-RECORD-CELL",
+        "tests/Orm/Precompile/Corpus/select_record_bounds.py#write",
+        "tests/Orm/Precompile/Coverage/SelectRecordBoundCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/scalar_select_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1631,7 +1645,9 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-CARDINALITY"
+        "SCALAR-CARDINALITY",
+        "tests/Orm/Precompile/Corpus/scalar_select_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     }
   ],
@@ -1674,8 +1690,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.3eb67fb1b7609c6e5598c3d3",
@@ -1724,8 +1740,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.cd7276d99e81eea0f2f1ecf7",
@@ -1774,8 +1790,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.between.cec1f297988523d960846a29",
@@ -1815,8 +1831,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.53b879fa4ea02f12dc2eb6b4",
@@ -1856,8 +1872,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.b052f483ef73f7e051c03955",
@@ -1897,8 +1913,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.c349225737096961f8f95123",
@@ -1947,8 +1963,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.betweenSymmetric.cb6da065c66e5adb9bdea5cb",
@@ -1988,7 +2004,7 @@
           "Parameters": [
             {
               "Name": "upper",
-              "Type": "Korda.Orm.Query`1<!0>",
+              "Type": "Korda.Orm.DynamicRecord",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -1997,8 +2013,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.compare.5147ae4a9058d5876622c15d",
@@ -2038,7 +2054,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.compare.6cb63411086562786b5518e7",
@@ -2108,7 +2125,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.compare.e31cc2a92a8a2d0458b08954",
@@ -2148,7 +2166,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.eq.7077cbc91b8173c1c276c962",
@@ -2188,7 +2207,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.eq.84fc18c5fbb451e8c2b3a7a6",
@@ -2228,7 +2248,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.eq.973811b9d6c6e97d05984521",
@@ -2298,7 +2319,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.equal.11dfe9b92a83fe68e08bc5c5",
@@ -2338,7 +2360,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.EQUALS, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.eq.7077cbc91b8173c1c276c962."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.equal.4193a5cf79898c18289ed5c6",
@@ -2408,7 +2431,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.EQUALS, record) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.eq.973811b9d6c6e97d05984521."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.equal.b6cdb0bd3c43af06f87cb13d",
@@ -2448,7 +2472,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.EQUALS, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.eq.84fc18c5fbb451e8c2b3a7a6."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.ge.b2ae9646c6eab0e080854648",
@@ -2488,7 +2513,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.ge.d3176861dd359481c55ad44d",
@@ -2558,7 +2584,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.ge.f242636271bb6585365d1c44",
@@ -2598,7 +2625,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterOrEqual.0b1669a081c8c9d0a3179daa",
@@ -2638,7 +2666,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.GREATER_OR_EQUAL, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.ge.b2ae9646c6eab0e080854648."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterOrEqual.29ee65c5d008e51632641b51",
@@ -2708,7 +2737,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.GREATER_OR_EQUAL, record) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.ge.d3176861dd359481c55ad44d."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterOrEqual.a77340026052a29e6dd1a1e8",
@@ -2748,7 +2778,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.GREATER_OR_EQUAL, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.ge.f242636271bb6585365d1c44."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterThan.6e4f8dd0c6e12392a21c3bcf",
@@ -2788,7 +2819,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.GREATER, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.gt.3ca632c6b313460bdba62dfa."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterThan.d01e60faf438756f233994ae",
@@ -2828,7 +2860,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.GREATER, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.gt.2779beb040916df61eccf251."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.greaterThan.f8b168d5454b9c1e9ff03983",
@@ -2898,7 +2931,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.GREATER, record) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.gt.1dbe058aefbd9835ee05c8dd."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.gt.1dbe058aefbd9835ee05c8dd",
@@ -2968,7 +3002,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.gt.2779beb040916df61eccf251",
@@ -3008,7 +3043,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.gt.3ca632c6b313460bdba62dfa",
@@ -3048,7 +3084,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.in.29fc2b538cc3e5de6520f643",
@@ -3081,7 +3118,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.in.d3c2a897b5ea495b950c7d4d",
@@ -3114,7 +3152,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isDistinctFrom.151dd9d5731fac99da11b862",
@@ -3147,8 +3186,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isDistinctFrom.6df7f2197848375e8b5f785e",
@@ -3181,8 +3220,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isDistinctFrom.fe07a853edbdaaea828fc59e",
@@ -3215,8 +3254,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.58db3930124c0ace10dcc914",
@@ -3249,8 +3288,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.c7ca6ba80e816c2f0953af89",
@@ -3283,8 +3322,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.isNotDistinctFrom.f0e1f598547a6c035be0bb96",
@@ -3317,8 +3356,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.le.5293f3d069f9aae0f154003a",
@@ -3358,7 +3397,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.le.94e12a3fb8276f8fe05f8450",
@@ -3428,7 +3468,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.le.c0f77883ce2ad58b0732602b",
@@ -3468,7 +3509,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessOrEqual.386d0586e95cb174b39e5a30",
@@ -3508,7 +3550,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.LESS_OR_EQUAL, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.le.c0f77883ce2ad58b0732602b."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessOrEqual.44148aa8e5c5cd10e50f3419",
@@ -3578,7 +3621,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.LESS_OR_EQUAL, record) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.le.94e12a3fb8276f8fe05f8450."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessOrEqual.4816b1f6b11d8af96c7460ae",
@@ -3618,7 +3662,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.LESS_OR_EQUAL, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.le.5293f3d069f9aae0f154003a."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessThan.25e61ba7c4004a3572dbd74b",
@@ -3688,7 +3733,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.LESS, record) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.lt.a0517dd974adc8ffd7925348."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessThan.7904af867f325c30420d4199",
@@ -3728,7 +3774,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.LESS, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.lt.0756c247a1cd96b6bd0fe01c."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.lessThan.f28d474aa8f94b5d935ab207",
@@ -3768,7 +3815,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.LESS, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.lt.155368d3ab5be33df6eaeedc."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.lt.0756c247a1cd96b6bd0fe01c",
@@ -3808,7 +3856,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.lt.155368d3ab5be33df6eaeedc",
@@ -3848,7 +3897,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.lt.a0517dd974adc8ffd7925348",
@@ -3918,7 +3968,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.ne.9748705b1146a4969c02e2a4",
@@ -3958,7 +4009,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.ne.9a51eda8330748f9b2a5882e",
@@ -4028,7 +4080,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.ne.f5b17055270b39f15ab0c158",
@@ -4068,7 +4121,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.4e24804d315c33972e205f15",
@@ -4108,8 +4162,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.5c8debd77100bc1fbef42b53",
@@ -4149,8 +4203,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.d38a5b697b1e80458ef0cf7e",
@@ -4190,7 +4244,7 @@
           "Parameters": [
             {
               "Name": "upper",
-              "Type": "Korda.Orm.Query`1<!0>",
+              "Type": "Korda.Orm.DynamicRecord",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -4199,8 +4253,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetween.ef86adce026c2dbe1039bcb9",
@@ -4249,8 +4303,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.2aeddb5bb4bd760adf8e6a24",
@@ -4290,7 +4344,7 @@
           "Parameters": [
             {
               "Name": "upper",
-              "Type": "Korda.Orm.Query`1<!0>",
+              "Type": "Korda.Orm.DynamicRecord",
               "RefKind": "none",
               "Params": false,
               "Optional": false
@@ -4299,8 +4353,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.73d8f3886dfa52ebbff16879",
@@ -4349,8 +4403,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks. Its record-bearing upper endpoint is preserved for both declared lower-bound forms."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.7423c2ae5bc4d0d6240ab033",
@@ -4390,8 +4444,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notBetweenSymmetric.b20dc3cf2fa3c41c034e942d",
@@ -4431,8 +4485,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Pinned SelectImpl.java:3509–3614 throws UnsupportedOperationException for the declared convenience method. Korda adapts its scalar SQL semantics independently, requiring degree one, matching conversion, and profile cardinality and scope checks."
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notEqual.09a8c3eb545b466dd2de2605",
@@ -4472,7 +4526,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.NOT_EQUALS, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.ne.f5b17055270b39f15ab0c158."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notEqual.1b00080bc50cd3351ba27b4a",
@@ -4542,7 +4597,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.NOT_EQUALS, record) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.ne.9a51eda8330748f9b2a5882e."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notEqual.3e9612478716978be2384611",
@@ -4582,7 +4638,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned SelectImpl implementation calls compare(Comparator.NOT_EQUALS, select) with the same operand and comparator as org.jooq.SelectCorrelatedSubqueryStep.ne.9748705b1146a4969c02e2a4."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notIn.8c230a2821f1f997cf9a6879",
@@ -4615,7 +4672,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.SelectCorrelatedSubqueryStep.notIn.a79c0d42f71b4e3e7b80a61c",
@@ -4648,7 +4706,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     },
     {
       "Id": "org.jooq.impl.DSL.field.db7851be0d0b1fbf2da625a3",
@@ -4706,7 +4765,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The scalar SELECT corpus binds the exact C# overload and compares its compiled result with an independently asserted ordinary result on all four providers."
     }
   ],
   "SourceEntries": [

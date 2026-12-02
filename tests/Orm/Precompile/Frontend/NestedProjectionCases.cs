@@ -31,6 +31,14 @@ internal static class NestedProjectionCases
                 queries.Add(($"Sql.Select(Sql.Project<Closed2>(Sql.Row(new IField[] {{Sql.Value(values[0]),Sql.Value(values[1])}})" +
                     $".Mapping(new SqlRowMapping<DynamicRecord,{row}>(ClrTypeIdentity.FromRuntime(typeof({row})).CanonicalName)).As(\"Item\")))", degree));
         }
+        foreach (string name in new[] { "MultisetAgg", "MultisetAggDistinct" })
+        {
+            queries.Add(($"Sql.Select(Sql.Project<Batch2>(Sql.{name}(Sql.Value(values[0]),Sql.Value(values[1]))" +
+                ".WithAggregateFields(new IField[] { Sql.Value(values[3]), Sql.Value(values[2]) }).As(\"Items\")))", 2));
+        }
+        source.AppendLine("public sealed record DynamicBag([property: DbNested(ResultMemberKind.Collection)] ImmutableArray<DynamicRecord> Items);");
+        queries.Add(("Sql.Select(Sql.Project<DynamicBag>(Sql.MultisetAgg(new IField[] { Sql.Value(values[0]).As(\"old\") })" +
+            ".WithAggregateFields(new IField[] { Sql.Value(values[1]).As(\"v\"), Sql.Value(values[2]).As(\"w\") }).As(\"Items\")))", 2));
         source.AppendLine("public sealed record MixedRow([property: DbNested(ResultMemberKind.RequiredRow)] Row<int,string,int?> Item);");
         queries.Add(("Sql.Select(Sql.Project<MixedRow>(Sql.RowField(Sql.Row(f3: Sql.Value((int?)null), " +
             "f2: Sql.Value(\"text\",SqlTypes.Text), f1: Sql.Value(values[0]))).As(\"Item\")))", 3));

@@ -44,7 +44,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -89,7 +92,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -204,7 +210,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -319,7 +328,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -379,7 +391,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -439,7 +454,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -499,7 +517,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -559,7 +580,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -619,7 +643,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -679,7 +706,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -755,7 +785,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -831,7 +864,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -907,7 +943,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1022,7 +1061,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1137,7 +1179,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1252,7 +1297,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1367,7 +1415,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1442,7 +1493,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1540,7 +1594,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1655,7 +1712,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1770,7 +1830,10 @@
         }
       ],
       "Fixtures": [
-        "AGG-E09"
+        "AGG-E09",
+        "tests/Orm/Precompile/Corpus/aggregate_factories.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1813,7 +1876,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1856,7 +1921,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1899,7 +1966,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1942,7 +2011,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1985,7 +2056,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2036,7 +2109,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2087,7 +2162,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2138,7 +2215,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2189,7 +2268,9 @@
         }
       ],
       "Fixtures": [
-        "Operands"
+        "Operands",
+        "tests/Orm/Precompile/Corpus/aggregate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     }
   ],
@@ -2225,7 +2306,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.ArrayAggOrderByStep.orderBy.bef6bfbc8d3dde92a0a7ca85",
@@ -2258,7 +2340,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.GroupConcatOrderByStep.orderBy.0f4bef7035dba35e91408cdb",
@@ -2291,7 +2374,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.GroupConcatOrderByStep.orderBy.235d12f2c4fa5b94ee5dae70",
@@ -2324,7 +2408,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.GroupConcatSeparatorStep.separator.41f127dad9951b5bed0a04ed",
@@ -2357,7 +2442,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.GroupConcatSeparatorStep.separator.bad7b4e4ec3b763414467caa",
@@ -2390,7 +2476,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.arrayAgg.05701dc84b04620fa4281757",
@@ -2416,7 +2503,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlArray`1<!!0>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.arrayAggDistinct.582c2b05c991475818b0fdb2",
@@ -2442,7 +2530,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.SqlArray`1<!!0>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.binaryListAgg.380a2d4b92c87f60e37ade37",
@@ -2468,7 +2557,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.binaryListAgg.6eed82a339b022c76d310f64",
@@ -2501,7 +2591,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.binaryListAgg.80583fd2a9b1d80b1f5cbb40",
@@ -2534,7 +2625,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.binaryListAggDistinct.2338aad3a4088b8da86dcc02",
@@ -2567,7 +2659,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.binaryListAggDistinct.3b6e4db30c4410d1c86abf0d",
@@ -2600,7 +2693,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.binaryListAggDistinct.64d953bb3fee254a309f4863",
@@ -2626,7 +2720,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.bitAndAgg.f363c91fbab38a9cb47f2d79",
@@ -2668,7 +2763,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.bitNandAgg.a1690760ccbab46cb0e1d18f",
@@ -2710,7 +2806,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.bitNorAgg.baf35bb2db20504bf2e133f7",
@@ -2752,7 +2849,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.bitOrAgg.f42a1b07738a7dbb8c47f1b1",
@@ -2794,7 +2892,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.bitXNorAgg.ea171a59590fa193cc8e7207",
@@ -2836,7 +2935,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.bitXorAgg.9e99d8f8deed5f8c7829cdde",
@@ -2878,7 +2978,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.boolAnd.260f72137d421e71abb6b9ae",
@@ -2920,7 +3021,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.boolAnd.57effae5b39ada8c92055e5d",
@@ -2946,7 +3048,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.boolOr.25817c6e6c368bf464ca2633",
@@ -2988,7 +3091,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.boolOr.313a4ff5f2642db0cb12d20d",
@@ -3014,7 +3118,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.every.b915c8e92c55c381eecf14b6",
@@ -3040,7 +3145,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.every implementation delegates its original ordered arguments to org.jooq.impl.DSL.boolAnd.57effae5b39ada8c92055e5d. Each exposed CLR overload runs under both compilation policies."
     },
     {
       "Id": "org.jooq.impl.DSL.every.ceb195e701710a81a67970bd",
@@ -3082,7 +3188,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.every implementation delegates its original ordered arguments to org.jooq.impl.DSL.boolAnd.260f72137d421e71abb6b9ae. Each exposed CLR overload runs under both compilation policies."
     },
     {
       "Id": "org.jooq.impl.DSL.groupConcat.844a87bfb1f04970313cc740",
@@ -3115,7 +3222,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.groupConcat.9dba13052b1999494fde9ec8",
@@ -3141,7 +3249,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.groupConcatDistinct.b1de6da2e5151c411561410e",
@@ -3167,7 +3276,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.listAgg.90da23e48a3ada37c4a56299",
@@ -3200,7 +3310,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.listAgg.d0b6a3e4e520eda3473fb31e",
@@ -3233,7 +3344,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.listAgg.e49cd43276c77628945a524b",
@@ -3259,7 +3371,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.listAggDistinct.70d15d547cff48a4296b4cc9",
@@ -3292,7 +3405,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.listAggDistinct.b5806a2c66f3563d7d24267f",
@@ -3325,7 +3439,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.listAggDistinct.e2f7d90aef4bba58b6a826ac",
@@ -3351,7 +3466,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise this declaration on ordered duplicate or nullable rows, including exact result values and the declared profile-specific failures."
     },
     {
       "Id": "org.jooq.impl.DSL.stringAgg.673b0c12d3db04cdc5641e5e",
@@ -3384,7 +3500,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.stringAgg implementation delegates its original ordered arguments to org.jooq.impl.DSL.listAgg.d0b6a3e4e520eda3473fb31e. Each exposed CLR overload runs under both compilation policies."
     },
     {
       "Id": "org.jooq.impl.DSL.stringAgg.ae856b4b8e6ae7facc4daff5",
@@ -3417,7 +3534,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.stringAgg implementation delegates its original ordered arguments to org.jooq.impl.DSL.listAgg.90da23e48a3ada37c4a56299. Each exposed CLR overload runs under both compilation policies."
     },
     {
       "Id": "org.jooq.impl.DSL.stringAgg.fcebda33aea8be255da542a3",
@@ -3443,7 +3561,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.stringAgg implementation delegates its original ordered arguments to org.jooq.impl.DSL.listAgg.e49cd43276c77628945a524b. Each exposed CLR overload runs under both compilation policies."
     },
     {
       "Id": "org.jooq.impl.DSL.stringAggDistinct.7b4f868898059ca545f90e17",
@@ -3476,7 +3595,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.stringAggDistinct implementation delegates its original ordered arguments to org.jooq.impl.DSL.listAggDistinct.b5806a2c66f3563d7d24267f. Each exposed CLR overload runs under both compilation policies."
     },
     {
       "Id": "org.jooq.impl.DSL.stringAggDistinct.e6d2744ad1b04f0058dc4367",
@@ -3502,7 +3622,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.stringAggDistinct implementation delegates its original ordered arguments to org.jooq.impl.DSL.listAggDistinct.e2f7d90aef4bba58b6a826ac. Each exposed CLR overload runs under both compilation policies."
     },
     {
       "Id": "org.jooq.impl.DSL.stringAggDistinct.fa8fe808a1d59590997c17c2",
@@ -3535,7 +3656,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.stringAggDistinct implementation delegates its original ordered arguments to org.jooq.impl.DSL.listAggDistinct.70d15d547cff48a4296b4cc9. Each exposed CLR overload runs under both compilation policies."
     },
     {
       "Id": "org.jooq.impl.QOM.ArrayAgg.$distinct.dab3d5d625600d7386a12bb7",
@@ -3561,8 +3683,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.ArrayAgg.$field.19feae82b0018bf35988ee97",
@@ -3595,8 +3717,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.ArrayAgg.$field.37df79a8dbc763158e66abab",
@@ -3622,8 +3744,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BinaryListAgg.$distinct.dab3d5d625600d7386a12bb7",
@@ -3649,8 +3771,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BinaryListAgg.$field.1861cd1691d233750081e6b8",
@@ -3683,8 +3805,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BinaryListAgg.$field.82a443b4a0aa10349a8be634",
@@ -3710,8 +3832,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BinaryListAgg.$separator.0da459e9b9b6609abadd4996",
@@ -3737,8 +3859,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BinaryListAgg.$separator.a1dbf1d7a359181c63178ecd",
@@ -3771,8 +3893,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitAndAgg.$value.55b8be2285f05f941597c291",
@@ -3798,8 +3920,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitAndAgg.$value.b0349176b0432f93c2f68d90",
@@ -3832,8 +3954,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitNandAgg.$value.251459b29c2bfcafb0c76c29",
@@ -3866,8 +3988,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitNandAgg.$value.55b8be2285f05f941597c291",
@@ -3893,8 +4015,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitNorAgg.$value.55b8be2285f05f941597c291",
@@ -3920,8 +4042,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitNorAgg.$value.a68e4a712b6736da3e663f31",
@@ -3954,8 +4076,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitOrAgg.$value.55b8be2285f05f941597c291",
@@ -3981,8 +4103,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitOrAgg.$value.5cf18f6096c73df8ad4639ed",
@@ -4015,8 +4137,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitXNorAgg.$value.55b8be2285f05f941597c291",
@@ -4042,8 +4164,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitXNorAgg.$value.ee0c6b1557eec6dc0b807310",
@@ -4076,8 +4198,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitXorAgg.$value.1432b1135ed0f1307bd8f36c",
@@ -4110,8 +4232,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BitXorAgg.$value.55b8be2285f05f941597c291",
@@ -4137,8 +4259,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BoolAnd.$condition.6a48ef6e9f8a8de75cc14062",
@@ -4171,8 +4293,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BoolAnd.$condition.eb6af941965fdfd3024fcf30",
@@ -4198,8 +4320,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BoolOr.$condition.b13626707c2a8a407c0a2465",
@@ -4232,8 +4354,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.BoolOr.$condition.eb6af941965fdfd3024fcf30",
@@ -4259,8 +4381,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.ListAgg.$distinct.dab3d5d625600d7386a12bb7",
@@ -4286,8 +4408,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.ListAgg.$field.677dc28e69c85f82e30f88bd",
@@ -4320,8 +4442,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.ListAgg.$field.82a443b4a0aa10349a8be634",
@@ -4347,8 +4469,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.ListAgg.$separator.73154be38769b2911a551bdd",
@@ -4381,8 +4503,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     },
     {
       "Id": "org.jooq.impl.QOM.ListAgg.$separator.9ade41fc66dfe43a8ecc97c2",
@@ -4408,8 +4530,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned aggregate model accessor or replacement was resolved on its own receiver. The compiled and ordinary installed consumers check the selected field, duplicate flag, ordered operands, predicate, percentile, separator or physical relation."
     }
   ],
   "SourceEntries": [

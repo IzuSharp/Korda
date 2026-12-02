@@ -21,6 +21,8 @@ internal static class SubqueryRecordEmitter
             site.Captures.Length != input.Slots.Length) throw RewriteVerifier.Invalid("Expected one fixed scalar record comparison.");
         var method = input.Call.TargetMethod;
         var carrier = (method.IsExtensionMethod ? method.TypeArguments[0] : method.ContainingType.TypeArguments[0]).ToDisplayString(TypeName);
+        if (input.RecordLower is { } first)
+            return StagedRecords(input, first, site, original, root, carrier, owner, row);
         bool stage = input.Call.Instance is not null;
         string subject = Orm + (stage ? "SelectBetweenStep" : "Query") + "<" + carrier + ">";
         var names = root.DescendantTokens().Where(t => t.IsKind(SyntaxKind.IdentifierToken)).Select(t => t.ValueText).ToHashSet(StringComparer.Ordinal);
@@ -106,5 +108,52 @@ internal static class SubqueryRecordEmitter
             }
             """;
         return ([new(root.Span, $"new {owner}.Args({string.Join(", ", arguments)})")], helper, "field.Replay()");
+    }
+    private static (IReadOnlyList<TextChange>, string, string) StagedRecords(StructuralInputQuery input, SubqueryRecordLower first,
+        CompiledSitePlan site, InvocationExpressionSyntax original, ExpressionSyntax root, string carrier, string owner, string row)
+    {
+        if (input.Slots is not [var low, var high] || low.Ordinal != 0 || high.Ordinal != 1 ||
+            site.Captures[0].Operation.SourceSpan != first.Call.Syntax.Span || site.Captures[1].Operation.SourceSpan != input.Call.Syntax.Span)
+            throw RewriteVerifier.Invalid("The ordered SELECT record endpoints no longer match their capture sites.");
+        string state = "__kordaRange";
+        while (root.DescendantTokens().Any(token => token.IsKind(SyntaxKind.IdentifierToken) && token.ValueText == state)) state += "_";
+        var firstArguments = first.Call.Arguments.Select(argument =>
+            (argument.Parameter!.Ordinal == 0 ? "subject: " : "record: ") + RuntimeValuePlanner.SourceExpression(argument));
+        string begin = $"new {owner}.Lower({string.Join(", ", firstArguments)})";
+        string last = RuntimeValuePlanner.SourceExpression(high.Argument).ToString();
+        string From(int ordinal) => $"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.C{ordinal})";
+        var replacement = SyntaxFactory.ParseExpression($"{state}.Subject.{first.Call.TargetMethod.Name}({From(0)}).And({From(1)})");
+        var replay = root.ReplaceNode(original, replacement);
+        string query = $"{Orm}Query<{carrier}>";
+        string token = $"{Orm}CapturedParameter<{carrier}>";
+        string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
+        string helper = $$"""
+            internal readonly struct Lower
+            {
+                internal readonly {{query}} Subject;
+                internal readonly {{token}} Value;
+                internal Lower({{query}} subject, {{Orm}}DynamicRecord record)
+                {
+                    Subject = subject;
+                    Value = {{Orm}}Compilation.CompiledSqlReplay.CaptureSubqueryRecord(subject, record);
+                }
+            }
+            internal readonly struct Args
+            {
+                internal readonly {{query}} Subject;
+                internal readonly {{token}} C0;
+                internal readonly {{token}} C1;
+                private readonly {{callback}} replay;
+                internal Args(Lower lower, {{Orm}}DynamicRecord upper, {{callback}} replay)
+                {
+                    Subject = lower.Subject;
+                    C0 = lower.Value;
+                    C1 = {{Orm}}Compilation.CompiledSqlReplay.CaptureSubqueryRecord(Subject, upper);
+                    this.replay = replay;
+                }
+                internal {{Orm}}Query<{{row}}> Replay() => replay(this);
+            }
+            """;
+        return ([new(root.Span, $"new {owner}.Args({begin}, {last}, static {state} => {replay})")], helper, "field.Replay()");
     }
 }

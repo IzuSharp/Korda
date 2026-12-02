@@ -26,7 +26,7 @@ internal static class MappingIdentity
             if (member.Nested is { } nested)
             {
                 Write(bytes, nested.ElementIdentity);
-                Write(bytes, nested.Row == null ? "scalar" : Compute(nested.Row));
+                Write(bytes, nested.Row is not null ? Compute(nested.Row) : nested.VariableRecord ? "variable-record" : "scalar");
             }
         }
         Write(bytes, ".ctor");

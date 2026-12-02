@@ -51,12 +51,12 @@ public sealed class DerivedTable<T> : TableLike
 internal static class ProjectedColumn
 {
     internal static Field<T> Create<T>(TableLike owner, string qualifier, ResultShape shape,
-        string alias, SqlType<T> type)
+        string alias, SqlType<T> type, DocumentOrdinalitySource? ordinality = null)
     {
         var column = shape.RequireColumn(alias);
         if (column.Type != type.Descriptor)
             throw new KordaOrmException("KORM-QUERY-002", "Column", "Projection type differs from the requested column type.");
-        return new(type, new ColumnNode(owner.Id, new SqlName([alias]), column.Type, column.ConversionId),
+        return new(type, new ColumnNode(owner.Id, new SqlName([alias]), column.Type, column.ConversionId) { DocumentOrdinality = ordinality },
             owner.Captured, null, owner, new SqlName([qualifier]));
     }
 }

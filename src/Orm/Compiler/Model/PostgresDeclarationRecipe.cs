@@ -8,9 +8,31 @@ namespace Korda.Orm.Compiler.Model;
 internal sealed record PostgresDeclarationRecipe(string Member, string OperationId, string AvailabilityId,
     string CodecId, ScalarValueType ValueType)
 {
+    internal string ReceiverKind => RegisteredNetwork ? "Registered" + Member : ExtensionName is null ? Member : "Qualified" + Member;
+    internal bool RegisteredNetwork { get; init; }
+    internal static IEnumerable<ReceiverOperation> RegisteredNetworks => Closed
+        .Where(recipe => recipe.Member is nameof(AdvancedTypeCatalog.Cidr) or nameof(AdvancedTypeCatalog.Inet))
+        .Select(recipe => new ReceiverOperation("Registered" + recipe.Member, recipe.OperationId, "default"));
+    internal static IEnumerable<ReceiverOperation> QualifiedExtensions => Closed
+        .Where(recipe => recipe.Member is nameof(AdvancedTypeCatalog.Citext) or nameof(AdvancedTypeCatalog.Hstore) or nameof(AdvancedTypeCatalog.Ltree))
+        .Select(recipe => new ReceiverOperation("Qualified" + recipe.Member, recipe.OperationId, "default"));
+    internal SqlName? RangeName { get; init; }
+    internal PostgresDriverRange? DriverRange { get; init; }
+    internal SqlName? NetworkName { get; init; }
+    internal SqlName? ExtensionName { get; init; }
     internal SqlName? DomainName { get; init; }
     internal SqlName? EnumName { get; init; }
     internal bool UsesPortableCarrier { get; init; }
+    internal static readonly ReceiverOperation TextEnum = new("TextEnum", "pg-type.enum", "default");
+    internal static PostgresDeclarationRecipe LabelEnum(SqlName name, SqlNullability nullable)
+    {
+        var type = SqlTypes.Text.Descriptor with { Id = SqlSemanticBuilder.QualifiedTypeId("pg.enum", name), Nullability = nullable };
+        return new(TextEnum.ReceiverKind, TextEnum.OperationId, TextEnum.AvailabilityId, "postgresql.enum.text-labels.v1",
+            new(SpecialType.System_String, "string", TextEnum.ReceiverKind, type)) { EnumName = name, UsesPortableCarrier = true };
+    }
+
+    internal static readonly ReceiverOperation ReferenceDomain = new("ReferenceDomain", "pg-type.domain", "default");
+    internal bool IsReferenceDomain => Member == ReferenceDomain.ReceiverKind;
     internal static readonly ReceiverOperation RegisteredEnum = new("Enum", "pg-type.enum", "registered.enum.labels");
     internal static readonly ReceiverOperation RegisteredDomain = new("Domain", "pg-type.domain", "registered.domain.base");
 
@@ -27,22 +49,65 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
             "domain.base", store with { Descriptor = descriptor }) { DomainName = name };
     }
 
-    internal static PostgresDeclarationRecipe? Portable(SqlName name, ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation, bool domain)
+    internal static PostgresDeclarationRecipe? Portable(SqlName name, ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation, bool domain, SqlNullability nullability)
     {
-        if (carrier is not INamedTypeSymbol { IsFileLocal: false, IsRefLikeType: false } type ||
-            (domain ? type.TypeKind is not (TypeKind.Struct or TypeKind.Enum) || type.SpecialType != SpecialType.None || type.IsGenericType :
+        var named = carrier as INamedTypeSymbol;
+        bool lifted = named?.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T;
+        bool referenceDomain = domain && carrier is INamedTypeSymbol { TypeKind: TypeKind.Class, SpecialType: SpecialType.None, IsAbstract: false };
+        if (referenceDomain ? carrier.NullableAnnotation == NullableAnnotation.Annotated != (nullability == SqlNullability.Nullable) :
+            lifted != (nullability == SqlNullability.Nullable)) return null;
+        var nominal = lifted ? named!.TypeArguments[0] : carrier;
+        if (nominal is not INamedTypeSymbol { IsFileLocal: false, IsRefLikeType: false } type ||
+            (domain ? (!referenceDomain && type.TypeKind is not (TypeKind.Struct or TypeKind.Enum)) || type.SpecialType != SpecialType.None || type.IsGenericType :
                 type.TypeKind != TypeKind.Enum) || !compilation.IsSymbolAccessibleWithin(type, compilation.Assembly)) return null;
         for (var owner = type.ContainingType; owner is not null; owner = owner.ContainingType)
             if (owner.IsGenericType || owner.IsFileLocal) return null;
         SqlTypeId id;
         try { id = SqlSemanticBuilder.QualifiedTypeId(domain ? "pg.domain" : "pg.enum", name); }
         catch (KordaOrmException error) when (error.Code == "KORM-TYPE-001") { return null; }
-        var descriptor = SqlTypeDescriptor.FromMetadata(id, ClrIdentityBuilder.FromSymbol(type, compilation), SqlNullability.NonNull, new());
-        var scalar = new ScalarValueType(SpecialType.None, type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
+        var descriptor = SqlTypeDescriptor.FromMetadata(id, ClrIdentityBuilder.FromSymbol(carrier, compilation), nullability, new());
+        var scalar = new ScalarValueType(SpecialType.None, carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
             domain ? "Domain" : "Enum", descriptor);
-        var route = domain ? RegisteredDomain : RegisteredEnum;
+        var route = referenceDomain ? ReferenceDomain : domain ? RegisteredDomain : RegisteredEnum;
         return new(route.ReceiverKind, route.OperationId, route.AvailabilityId, domain ? "domain.base" : "enum.labels", scalar)
             { DomainName = domain ? name : null, EnumName = domain ? null : name, UsesPortableCarrier = true };
+    }
+
+    internal PostgresDeclarationRecipe QualifiedExtension(SqlName name, SqlNullability nullability)
+    {
+        string wire = name.Segments[1];
+        var type = ValueType.Descriptor with { Id = SqlSemanticBuilder.QualifiedTypeId("pg." + wire, name), Nullability = nullability };
+        return this with { CodecId = "postgresql.qualified." + wire + ".v1", AvailabilityId = "default", ExtensionName = name,
+            UsesPortableCarrier = true, ValueType = ValueType with { Descriptor = type } };
+    }
+
+    internal PostgresDeclarationRecipe? NetworkCarrier(SqlName name, ITypeSymbol carrier, SqlNullability nullable,
+        Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        bool lifted = carrier is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T };
+        var bare = lifted ? ((INamedTypeSymbol)carrier).TypeArguments[0] : carrier;
+        if (lifted != (nullable == SqlNullability.Nullable) || bare is not INamedTypeSymbol
+            { TypeKind: TypeKind.Struct, SpecialType: SpecialType.None, IsGenericType: false, IsRefLikeType: false, IsFileLocal: false } type ||
+            !compilation.IsSymbolAccessibleWithin(type, compilation.Assembly)) return null;
+        for (var owner = type.ContainingType; owner is not null; owner = owner.ContainingType)
+            if (owner.IsGenericType || owner.IsFileLocal) return null;
+        var descriptor = SqlTypeDescriptor.FromMetadata(ValueType.Descriptor.Id, ClrIdentityBuilder.FromSymbol(carrier, compilation), nullable, new());
+        return this with { AvailabilityId = "default", CodecId = "postgresql." + name.Segments[1] + ".registered-carrier.v1",
+            NetworkName = name, RegisteredNetwork = true, UsesPortableCarrier = true, ValueType = new(SpecialType.None,
+            carrier.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), Member, descriptor) };
+    }
+
+    internal PostgresDeclarationRecipe? OptionalNetwork(SqlName name, ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        var nullable = Member switch
+        {
+            nameof(AdvancedTypeCatalog.Inet) => AdvancedTypeCatalog.Inet.Type.AsNullable().Descriptor,
+            nameof(AdvancedTypeCatalog.Cidr) => AdvancedTypeCatalog.Cidr.Type.AsNullable().Descriptor,
+            _ => null
+        };
+        if (nullable is null || ClrIdentityBuilder.FromSymbol(carrier, compilation) != nullable.ClrIdentity) return null;
+        return this with { NetworkName = name, UsesPortableCarrier = true,
+            ValueType = ValueType with { Descriptor = nullable, Keyword = ValueType.Keyword + "?" } };
     }
 
     internal static readonly PostgresDeclarationRecipe[] Closed =

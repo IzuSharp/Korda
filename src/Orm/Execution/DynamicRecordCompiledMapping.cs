@@ -14,17 +14,23 @@ internal sealed class DynamicRecordCompiledMapping() : CompiledMapping<DynamicRe
         if (shape.Members.Length != reads.Length) throw ProviderCodecCatalog.Mismatch("", 0);
         for (int i = 0; i < reads.Length; ++i)
         {
-            var member = shape.Members[i];
             var column = shape.Columns[i];
-            if (member.Kind != ResultMemberKind.Scalar || member.Width != 1 || member.FirstOrdinal != i ||
-                member.LogicalType != column.Type)
-                throw ProviderCodecCatalog.Mismatch(column.Alias, i);
-            physical[i] = new(i, column.Alias, column.Type.ClrType,
-                column.Type.Nullability != SqlNullability.NonNull, column.ConversionId);
+            physical[i] = ScalarMember(shape, i, i);
             services.ValidateResult(column, physical[i]);
             reads[i] = services.BindDynamicReader(column.Type, column.ConversionId);
         }
         return new Factory(services, shape, reads, physical);
+    }
+
+    internal static RowMember ScalarMember(ResultShape shape, int index, int ordinal)
+    {
+        var column = shape.Columns[index];
+        var member = shape.Members[index];
+        if (member.Kind != ResultMemberKind.Scalar || member.Width != 1 || member.FirstOrdinal != index ||
+            member.LogicalType != column.Type)
+            throw ProviderCodecCatalog.Mismatch(column.Alias, ordinal);
+        return new(ordinal, column.Alias, column.Type.ClrType,
+            column.Type.Nullability != SqlNullability.NonNull, column.ConversionId);
     }
 
     public override Dapper.RowFactory<DynamicRecord> BindRaw(ProviderServices services) => new Factory(ExecutionArgument.NotNull(services));

@@ -69,6 +69,8 @@ internal static class RecordShapeCases
         const string controls = """
             object Missing(OrmSession s) => Sql.Select(Sql.Literal(Sql.RecordType(Sql.Literal(1).As("present")).Type("absent").Name, SqlTypes.Text)).Single(s);
             int Custom(OrmSession s, System.Collections.Generic.IEnumerable<IField> fields) => Sql.Select(Sql.Literal(Sql.RecordType(fields).Fields.Length)).Single(s);
+            object WrongType(OrmSession s) => Sql.Select(Sql.Literal(Sql.Select(Sql.Literal(1).As("n"),Sql.Literal(true).As("b"))
+                .Projection.Field("b",SqlTypes.Int32).TypeDescriptor.Id.Value, SqlTypes.Text)).Single(s);
             """;
         var text = SourceText.From("using System.Linq; using Korda.Orm; using Korda.Orm.Execution; class Records { " + string.Join("\n", source) + controls + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -79,8 +81,9 @@ internal static class RecordShapeCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != methods.Count + 2 || sites[^2].Diagnostic?.Code != "ORMPC008" || sites[^1].Diagnostic?.Code != "ORMPC004")
-            throw new InvalidOperationException("Unexpected record inspection diagnostics: " + string.Join(", ", sites.TakeLast(2).Select(s => s.Diagnostic?.Code)));
+        if (sites.Length != methods.Count + 3 || !sites.Skip(methods.Count).Select(s => s.Diagnostic?.Code)
+                .SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008"]))
+            throw new InvalidOperationException("Unexpected record inspection diagnostics: " + string.Join(", ", sites.Skip(methods.Count).Select(s => s.Diagnostic?.Code)));
         for (int i = 0; i < methods.Count; i++)
         {
             foreach (var profile in profiles)

@@ -50,6 +50,15 @@ internal static partial class NameInspectionLiteral
             (reference.IsImplicit || reference.SemanticModel?.Compilation.ClassifyCommonConversion(operandType, targetType)
                 is { IsReference: true, IsImplicit: true }))
             source = reference.Operand;
+        if (source is IInvocationOperation { Arguments: [var list] } aggregate &&
+            aggregate.TargetMethod.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.Sql.MultisetAgg(Korda.Orm.IField[])" &&
+            matcher.Match(aggregate.TargetMethod).Binding is { OperationId: "nested.multiset-agg" } multiset)
+        {
+            var fields = Elements(list.Value, "Korda.Orm.IField").Select(field => ClosedField(field, matcher, bindings)).ToArray();
+            var collection = Sql.MultisetAgg(fields);
+            bindings.Add(multiset);
+            return collection;
+        }
         if (source is ILocalReferenceOperation local)
             return RetainedLocal(local, matcher, bindings) as IField ?? throw new UnprovenOperand();
         if (source is IInvocationOperation { TargetMethod.ContainingType.Name: nameof(Table), TargetMethod.Name: nameof(Table.Column) } column)
@@ -58,6 +67,16 @@ internal static partial class NameInspectionLiteral
             return (IField)OrderMetadata(source, read, matcher, bindings);
         if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding)
             throw new UnprovenOperand();
+        if (call.Arguments.IsEmpty && binding.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two")
+        {
+            bindings.Add(binding);
+            return binding.OperationId switch
+            {
+                "atom.a02.zero" => Sql.Zero(),
+                "atom.a02.one" => Sql.One(),
+                _ => Sql.Two()
+            };
+        }
         if (binding.ResultRuleId == "atom.typed-field")
         {
             try
@@ -80,6 +99,17 @@ internal static partial class NameInspectionLiteral
                 TypeArguments: [var underlyingType] }, Operand: var value } && SymbolEqualityComparer.Default.Equals(value.Type, underlyingType))
             literal = value;
         if (literal.ConstantValue is not { HasValue: true } constant) throw new UnprovenOperand();
+        if (binding.DocumentationId == "M:Korda.Orm.Sql.Literal``1(``0,Korda.Orm.SqlType{``0})" && args.Length == 2)
+        {
+            var descriptor = ClosedDescriptor(args[1], matcher, bindings);
+            try
+            {
+                var typed = StructuralSqlOperand.ClosedTypedLiteral(descriptor, constant.Value, call);
+                bindings.Add(binding);
+                return typed;
+            }
+            catch (StructuralSqlOperand.Unproved) { throw new UnprovenOperand(); }
+        }
         var carrier = call.TargetMethod.ReturnType is INamedTypeSymbol { TypeArguments: [var fieldType] } ? fieldType : null;
         var nullable = carrier is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T, TypeArguments: [var underlying] }
             ? underlying.SpecialType : SpecialType.None;

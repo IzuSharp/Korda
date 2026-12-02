@@ -1,0 +1,82 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare generated SQL with the ordinary renderer and the actual driver.")]
+internal static class PhysicalCatalogConsumer
+{
+    private sealed class Codec(ProviderServices provider, string? conversion, int marker)
+        : IProviderWriteCodec<int>, IProviderReadCodec<int>
+    {
+        internal int Writes { get; private set; }
+        internal int Reads { get; private set; }
+        void IProviderWriteCodec<int>.ValidateType(SqlTypeDescriptor t) => provider.ValidateParameter(t);
+        void IProviderReadCodec<int>.ValidateType(SqlTypeDescriptor t) => _ = provider.BindReader<int>(t, conversion);
+        public void ValidateValue(SqlType<int> type, int value, ParameterOccurrence item) => provider.ValidateValue(type, value, item);
+        public DbParameter Create(in ParameterTarget target, SqlType<int> type, int value, ParameterOccurrence item)
+        {
+            Writes++;
+            return provider.Parameters.Create(target, type, value + marker, item);
+        }
+        public Func<DbDataReader, int, int> Bind(SqlTypeDescriptor t)
+        {
+            var original = provider.BindReader<int>(t, conversion);
+            return (r, i) => { Reads++; return original(r, i) + 100 * marker; };
+        }
+        public void ValidateColumn(DbDataReader reader, int ordinal, ResultColumn column, RowMember member) =>
+            provider.ValidateReaderColumn(reader, ordinal, column, member);
+    }
+
+    internal static void Verify(DbConnection driver, ProviderServices provider, PhysicalParameterConsumer.Query compiled,
+        PhysicalParameterConsumer.Query ordinary, Func<ProviderCodecCatalog, ProviderServices> configure)
+    {
+        var original = SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("sample", SqlTypes.Int32))), provider.Profile);
+        var col = original.Result.Columns.Single();
+        var observer = new ObservedConnection(driver);
+        (OrmSession Session, Codec Codec) Catalog(int marker)
+        {
+            var codec = new Codec(provider, col.ConversionId, marker);
+            var catalog = new ProviderCodecCatalogBuilder().AddWrite(SqlTypes.Int32.Descriptor.Id, codec)
+                .AddRead(col.Type.Id, col.ConversionId, codec).Build();
+            var services = configure(catalog);
+            return (OrmSession.Borrow(observer, provider.Profile, new ObservedServices(services)), codec);
+        }
+
+        var first = Catalog(1);
+        var second = Catalog(2);
+        foreach (var (selected, other, marker) in new[] { (first, second, 1), (second, first, 2), (first, second, 1) })
+        {
+            foreach (var call in new[] { compiled, ordinary })
+            {
+                var unused = (other.Codec.Writes, other.Codec.Reads);
+                var previous = (selected.Codec.Writes, selected.Codec.Reads);
+                observer.Executions.Clear();
+                int result = call(() => 31, () => selected.Session);
+                var command = observer.Executions.Single();
+                if (command.Sql != original.Sql || command.Parameters.Length != 1 ||
+                    Convert.ToInt32(command.Parameters[0].Value) != 31 + marker || result != 31 + 101 * marker ||
+                    (selected.Codec.Writes, selected.Codec.Reads) != (previous.Writes + 1, previous.Reads + 1) ||
+                    unused != (other.Codec.Writes, other.Codec.Reads))
+                    throw new Exception("The prepared scalar reused a writer or reader from another provider catalog.");
+            }
+        }
+        first.Session.DisposeAsync().GetAwaiter().GetResult();
+        second.Session.DisposeAsync().GetAwaiter().GetResult();
+    }
+
+    internal static void CheckProfile(DbConnection db, ProviderServices provider, int value, PhysicalParameterConsumer.Query query)
+    {
+        var observer = new ObservedConnection(db);
+        var services = new ObservedServices(provider);
+        var session = OrmSession.Borrow(observer, provider.Profile, services);
+        int result = query(() => value, () => session);
+        var expected = SqlRenderer.Render(Sql.Select(Sql.Value(Sql.Param("sample", SqlTypes.Int32))), provider.Profile);
+        var actual = observer.Executions.Single();
+        bool positional = provider.Profile.Family == DatabaseFamily.PostgreSql;
+        if (result != value || actual.Sql != expected.Sql || !actual.Sql.Contains(positional ? "$1" : "@p0", StringComparison.Ordinal) ||
+            actual.Parameters.Length != 1 || actual.Parameters[0].Name != (positional ? "" : "p0") ||
+            Convert.ToInt32(actual.Parameters[0].Value) != value || services.WritersResolved < 1 || services.ReadersCalled != 1)
+            throw new Exception("A matched site reused the wrong dialect, physical writer or result reader: " + actual.Sql);
+        session.DisposeAsync().GetAwaiter().GetResult();
+    }
+}

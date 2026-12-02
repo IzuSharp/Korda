@@ -41,6 +41,10 @@ internal static partial class SqlSemanticBuilder
         return node switch
         {
             TruthNode or LiteralNode or ParameterNode or ColumnNode or PhysicalLocatorNode or SqlVariableNode => pure,
+            ScalarSubqueryNode { Query: SelectNode { Projection: [{ Expression: LiteralNode or ParameterNode }],
+                From: null, Joins.IsEmpty: true, Where: null, GroupBy.IsEmpty: true, Having: null, Qualify: null,
+                Windows.IsEmpty: true, OrderBy.IsEmpty: true, Limit: null, Offset: null, Seek: null, LockClause: null,
+                Ctes.IsEmpty: true, Hint: null, Distinct.Kind: SelectDistinctKind.All } } => pure,
             AliasNode n => Effects(n.Expression),
             NullabilityNode n => Effects(n.Value),
             NullTestNode n => Effects(n.Expression),

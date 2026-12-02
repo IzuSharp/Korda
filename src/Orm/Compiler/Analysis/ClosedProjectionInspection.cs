@@ -13,6 +13,13 @@ internal static partial class NameInspectionLiteral
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } method)
             throw new UnprovenOperand();
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
+        if (method.OperationId == "select.where" && args is [var filtered, var filter])
+        {
+            var original = ClosedProjection(filtered.Value, matcher, bindings, allowSourceAlias, allowScalarFields);
+            var condition = ClosedCondition(filter.Value, matcher, bindings);
+            bindings.Add(method);
+            return original.Where(condition);
+        }
         if (method.ResultRuleId == "metadata.embeddable" && call.TargetMethod.Name == nameof(SqlEmbeddableType<DynamicRecord>.Select))
             return EmbeddableMember(call, method, matcher, bindings) as Query<DynamicRecord> ?? throw new UnprovenOperand();
         if (method.OperationId == "query.asterisk" && args is [var starOperand] && Declaration(starOperand.Value, matcher, bindings) is Asterisk star)
@@ -73,7 +80,7 @@ internal static partial class NameInspectionLiteral
             property.Property.Name != nameof(Query<int>.Projection) ||
             !SymbolEqualityComparer.Default.Equals(property.Property.ContainingType.OriginalDefinition, model.Compilation.GetTypeByMetadataName("Korda.Orm.Query`1")))
             throw new UnprovenOperand();
-        return ClosedProjection(receiver, matcher, bindings, allowSourceAlias: true).Projection;
+        return ClosedProjection(receiver, matcher, bindings, allowSourceAlias: true, allowScalarFields: true).Projection;
     }
 
     private static IField TargetField(IOperation input, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
@@ -95,6 +102,8 @@ internal static partial class NameInspectionLiteral
             input = reference.Operand;
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } method)
             throw new UnprovenOperand();
+        if (method.OperationId is "atom.a02.zero" or "atom.a02.one" or "atom.a02.two")
+            return ClosedField(call, matcher, bindings) as Field<int> ?? throw new UnprovenOperand();
         if (method.OperationId == "atom.a02.literal" && call.Arguments is
             [{ Parameter.Type.SpecialType: SpecialType.System_Int32, Value.ConstantValue: { HasValue: true, Value: int number } }])
         {

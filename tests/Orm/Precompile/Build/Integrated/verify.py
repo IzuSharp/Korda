@@ -12,17 +12,22 @@ import xml.etree.ElementTree as XML
 
 import dynamic_structures
 import portable_carriers
+import cardinality_mappings
 import dto_projection
 import reusable_templates
 import routine_profiles
+import repeat_emission
 import failed_host
 import generated_input
 import missing_binding_modes
 import schema_projection
 import schema_diagnostic_sites
 import schema_profile_selection
+import physical_parameters
 import seek_writers
 import foreign_keys
+import write_sources
+import with_mutations
 import profile_dispositions
 import query_work
 import rejected_outputs
@@ -30,13 +35,18 @@ import reference_inputs
 import runtime_closure
 import site_input_changes
 import source_edits
+import source_contexts
 import textual_membership
+import correlated_grouping
 import variadic_predicates
 import stream_constraints
 import source_order
 import finite_queries
 import nested_domain_site
 import transitive
+import table_ddl_wire
+import value_cast_wire
+import compound_queries
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
@@ -127,7 +137,11 @@ def verify(root):
 <PublishAot>true</PublishAot><RuntimeIdentifier>linux-x64</RuntimeIdentifier><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
 </PropertyGroup><ItemGroup><PackageReference Include="Korda.Orm" Version="[{VERSION}]" />
 <IlcArg Include="--substitution:$(MSBuildProjectDirectory)/ConstructionFault.xml" Condition="Exists('$(MSBuildProjectDirectory)/ConstructionFault.xml')" /></ItemGroup>
+<Target Name="ExcludeDapperInterceptors" BeforeTargets="CoreCompile">
+<ItemGroup><Analyzer Remove="@(Analyzer->WithMetadataValue('Filename', 'Dapper.AOT.Analyzers'))" /></ItemGroup>
+</Target>
 <Target Name="ObserveCompilerInputs" AfterTargets="CoreCompile">
+<WriteLinesToFile File="$(IntermediateOutputPath)observed-analyzers.txt" Lines="@(Analyzer->'%(FullPath)')" Overwrite="true" />
 <WriteLinesToFile File="$(IntermediateOutputPath)observed-compile.txt" Lines="@(Compile->'%(FullPath)')" Overwrite="true" />
 </Target></Project>""")
     config = XML.Element("configuration")
@@ -202,6 +216,9 @@ def verify(root):
         files = manifest["generatedFiles"]
         plans = {Path(f["ownedRelativePath"]).name for f in files if f["kind"] == "Plan"}
         assert plans == {f"Site_{site['siteId']}.g.cs" for site in compiled}
+        runtime_closure.check_factories(folder / name for name in plans)
+        analyzers = {Path(path).name for path in (intermediate / "observed-analyzers.txt").read_text().splitlines()}
+        assert "Korda.Orm.Generators.dll" in analyzers and "Dapper.AOT.Analyzers.dll" not in analyzers, analyzers
         assert len(files) == len(plans) + 1 and sum(f["kind"] == "Replacement" for f in files) == 1
         return folder, {intermediate / item["ownedRelativePath"] for item in files}
     sdk("build")
@@ -220,8 +237,18 @@ def verify(root):
     site_input_changes.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
+    compound_queries.verify(root, app / "NuGet.Config", VERSION, env, run)
     foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
+    write_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
+    with_mutations.verify(root, app / "NuGet.Config", VERSION, env, run)
+    physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
+    table_ddl_wire.verify(root, app / "NuGet.Config", VERSION, env, run)
+    value_cast_wire.verify(root, app / "NuGet.Config", VERSION, env, run)
+    cardinality_mappings.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
+    correlated_grouping.verify(root, app / "NuGet.Config", VERSION, env, run)
+    repeat_emission.verify(root, app / "NuGet.Config", VERSION, env, run)
+    repeat_emission.verify_initialization(root, app / "NuGet.Config", VERSION, env, run)
     variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
     textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
     stream_constraints.verify(root, app / "NuGet.Config", VERSION, env, run)
@@ -259,7 +286,7 @@ def verify(root):
                 check_pdb()
             stamp = json.loads((intermediate / "KordaOrmCompileState.cache").read_bytes())
             assert stamp["mode"] == mode
-            runtime_closure.check(native.parent.parent, "Consumer")
+            runtime_closure.check(native.parent.parent, "Consumer", env["NUGET_PACKAGES"])
             if folder is None:
                 # The SDK's publish resolves additional runtime implementations. Compare like
                 # publish inputs across mode switches, and also retain the plain build's outputs.
@@ -320,6 +347,7 @@ def verify(root):
     assert not require_folder.exists() and not auto_folder.exists() and not build_folder.exists() and (intermediate / "KordaOrm.Build.lock").is_file()
     original.unlink()
     reference_inputs.verify(root, env)
+    source_contexts.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_edits.verify(app, sdk, env)
     print("Automatic compiler import, Native AOT Auto/Off/Auto and Require/Off/Require, immutable output reuse and corruption checks passed.")
 

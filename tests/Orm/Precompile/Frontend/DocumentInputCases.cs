@@ -11,6 +11,7 @@ internal static partial class ArrayQueryCases
 {
     private static JsonText RuntimeJson => JsonText.Parse("{\"k\":[4,7]}");
     private static JsonbText RuntimeJsonb => JsonbText.Parse("{\"k\":[4,7]}");
+    private static JsonText? OptionalDocument => RuntimeJson;
     private static string RuntimeKey => "k";
     private static string RuntimePath => "$.k";
     private static int RuntimeIndex => 1;
@@ -23,6 +24,11 @@ internal static partial class ArrayQueryCases
             ", JsonText RuntimeJson, JsonbText RuntimeJsonb, string RuntimePath, int RuntimeIndex");
         VerifyCases(basis, profiles, DocumentMemberInputs(), ["document.captured-constructor"], "JsonMemberInputs",
             ", string RuntimeKey, int RuntimeIndex");
+        VerifyCases(basis, profiles, [
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.k")).Returning(SqlTypes.NullableText).WithoutWrapper().NullOnEmpty().ErrorOnError())),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.k")).Returning(SqlTypes.NullableText).WithUnconditionalWrapper().NullOnEmpty().NullOnError())),
+            Case(() => Sql.Select(Sql.JsonQuery(Sql.Value(OptionalDocument), Sql.Literal("$.k")).Returning(SqlTypes.NullableText).DefaultOnEmpty(Sql.Value(RuntimeKey, SqlTypes.NullableText)).DefaultOnError(Sql.Value(RuntimeKey, SqlTypes.NullableText))))
+        ], [], "CapturedQueryDocument", ", JsonText? OptionalDocument, string RuntimeKey");
         const string methods = """
             #nullable enable
             using Korda.Orm; using Korda.Orm.Execution;

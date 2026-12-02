@@ -2,6 +2,13 @@ namespace Korda.Orm.Compilation;
 
 public static partial class CompiledSqlReplay
 {
+    /// <summary>Reads a previously frozen scalar from a source-proved VALUES table for a compiled query.</summary>
+    public static CapturedParameter<T> ReadRetainedValuesInput<T>(TableLike table, int ordinal)
+    {
+        ArgumentNullException.ThrowIfNull(table);
+        return table.Captured.GetCapturedAt<T>(ordinal);
+    }
+
     /// <summary>Reads a previously frozen record-table parameter in declared row order.</summary>
     public static CapturedParameter<T> ReadRetainedRecordInput<T>(RecordTable table, int ordinal)
     {

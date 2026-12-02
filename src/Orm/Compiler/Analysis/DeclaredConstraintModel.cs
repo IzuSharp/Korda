@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Lowering;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 
@@ -63,7 +64,9 @@ internal static partial class NameInspectionLiteral
                 nameof(DdlOperations.NotEnforced) => c.NotEnforced(),
                 nameof(DdlOperations.Deferrable) => c.Deferrable(Flag(args[1])),
                 nameof(DdlModel.GetName) => c.GetName(),
+                nameof(DdlModel.WithName) => c.WithName(Null(args[1]) ? null : Name(args[1], matcher, bindings) ?? throw new UnprovenOperand()),
                 nameof(DdlModel.GetEnforced) => c.GetEnforced(),
+                nameof(DdlModel.WithEnforced) => c.WithEnforced(Flag(args[1])),
                 nameof(DdlModel.GetCondition) => c.GetCondition(),
                 nameof(DdlModel.WithCondition) => c.WithCondition(ClosedCondition(args[1], matcher, bindings)),
                 nameof(DdlModel.GetFields) => c.GetFields(),
@@ -78,6 +81,13 @@ internal static partial class NameInspectionLiteral
                 nameof(DdlModel.WithDeleteRule) => c.WithDeleteRule(Rule(args[1])),
                 _ => throw new UnprovenOperand()
             };
+            if (!binding.ReceiverOperations.IsEmpty)
+            {
+                var kind = ConstraintModelReceiver.Kind(c);
+                var route = binding.ReceiverOperations.SingleOrDefault(r => r.ReceiverKind == kind)
+                    ?? throw new UnprovenOperand();
+                binding = binding with { OperationId = route.OperationId, AvailabilityId = route.AvailabilityId };
+            }
         }
         bindings.Add(binding);
         return result ?? MissingMetadataMember.Value;

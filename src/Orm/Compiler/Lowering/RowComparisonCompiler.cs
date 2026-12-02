@@ -372,6 +372,11 @@ internal sealed partial class ScalarFieldCompiler
                 var projection = Sql.Project<DynamicRecord>([.. expression.Operands[1].Operands.Select(Field)]);
                 return bag.GetMultisetSource().AsQuery(projection);
             }
+            if (expression.ConstantValue is RetainedOrderedQuery ordered)
+            {
+                var retained = ordered.Query;
+                return new(new(retained.Projection.Shape, retained.Projection.Fields), retained.Node, retained.Captured);
+            }
             if (ScalarExpressionPlan.IsQueryLayer(expression.Binding.OperationId))
                 return ApplyQueryLayer(expression, Subquery);
             if (expression.Binding.OperationId == "select.where")

@@ -67,9 +67,9 @@ internal sealed partial class ScalarCodecs
 
     private void Add<T, TStore>(string id, NpgsqlDbType store, string[] wires, Func<T, TStore> encode, Func<TStore, T> decode,
         string[]? aliases = null, SqlTypeId? element = null, Func<DbDataReader, int, TStore>? read = null,
-        Func<NpgsqlParameter>? createOutput = null, string wireSchema = "pg_catalog")
+        Func<NpgsqlParameter>? createOutput = null, string wireSchema = "pg_catalog", Action<T>? validateInput = null)
     {
-        var codec = new PgCodec<T, TStore>(id, store, wires, encode, decode, element, read, createOutput, wireSchema);
+        var codec = new PgCodec<T, TStore>(id, store, wires, encode, decode, element, read, createOutput, wireSchema, validateInput: validateInput);
         builder.AddWrite<T>(new(id), codec).AddRead<T>(new(id), null, codec);
         foreach (var alias in aliases ?? []) builder.AddRead<T>(new(id), alias, codec);
     }

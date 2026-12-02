@@ -42,16 +42,17 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
       "OperationId": "model.n01.multisetagg.read-fields",
       "FamilyId": "N01",
-      "NodeKind": "RowValue",
+      "NodeKind": "AggregateCall",
       "OrderedChildRoles": [
-        "row",
-        "left"
+        "value"
       ],
       "BuilderTransition": "Read the MultisetAgg.fields component of the immutable SQL model.",
       "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
@@ -59,7 +60,7 @@
       "ConversionRule": "Keep the effective conversion on the surviving expression.",
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
-      "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.Fields",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.GetAggregateFields",
       "Renderer": "none (static metadata)",
       "AvailabilityId": "model.n01.multisetagg.read-fields",
       "ValidatorIds": [
@@ -70,375 +71,25 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "row",
-              "Type": "Korda.Orm.RowExpressionN",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateFields",
           "GenericArity": 1,
           "Parameters": [
             {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`1<!!0>",
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
             }
           ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 2,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`2<!!0,!!1>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 3,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`3<!!0,!!1,!!2>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 4,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 5,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 6,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 7,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 8,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 9,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 10,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 11,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 12,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 13,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 14,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 15,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 16,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 17,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 18,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 19,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 20,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 21,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 22,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Operands/Program.cs",
+        "tests/Orm/Precompile/Frontend/WindowQueryCases.Fixtures.cs",
+        "tests/Orm/LanguageExpansion/Nested/CollectionCases.cs#Run"
       ]
     },
     {
@@ -481,16 +132,18 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
       "OperationId": "model.n01.multisetagg.replace-fields",
       "FamilyId": "N01",
-      "NodeKind": "RowValue",
+      "NodeKind": "AggregateCall",
       "OrderedChildRoles": [
-        "row",
-        "left"
+        "value",
+        "fields"
       ],
       "BuilderTransition": "Replace the MultisetAgg.fields component of the immutable SQL model.",
       "TypeRule": "Use the declared model and typed component descriptor, including the effective conversion when present.",
@@ -498,7 +151,7 @@
       "ConversionRule": "Keep the effective conversion on the surviving expression.",
       "ScopeRule": "Retain bound relation and variable identities when an operand is recovered or replaced.",
       "ResultShapeRule": "Derive the result from the selected component or the replacement declared on the rebuilt model.",
-      "SemanticConstructor": "Korda.Orm.ExtendedRowOperations.Fields",
+      "SemanticConstructor": "Korda.Orm.AggregateModel.WithAggregateFields",
       "Renderer": "The reconstructed SQL node uses its registered expression or relation renderer.",
       "AvailabilityId": "model.n01.multisetagg.replace-fields",
       "ValidatorIds": [
@@ -509,375 +162,32 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "row",
-              "Type": "Korda.Orm.RowExpressionN",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateFields",
           "GenericArity": 1,
           "Parameters": [
             {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`1<!!0>",
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 2,
-          "Parameters": [
+            },
             {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`2<!!0,!!1>",
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
             }
           ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 3,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`3<!!0,!!1,!!2>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 4,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 5,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 6,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 7,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 8,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 9,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 10,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 11,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 12,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 13,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 14,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 15,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 16,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 17,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 18,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 19,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 20,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 21,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 22,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Operands/Program.cs",
+        "tests/Orm/Precompile/Frontend/NestedProjectionCases.cs",
+        "tests/Orm/LanguageExpansion/Nested/CollectionCases.cs#Run"
       ]
     },
     {
@@ -5143,7 +4453,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5186,7 +4498,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5229,7 +4543,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5272,7 +4588,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5315,7 +4633,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5358,7 +4678,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5401,7 +4723,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5469,7 +4793,9 @@
         }
       ],
       "Fixtures": [
-        "Nested/verify.py"
+        "Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -5746,7 +5072,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/tablelike_multisets.py#declarations",
+        "tests/Orm/Precompile/Coverage/TableLikeSourceCases.cs#Verify"
       ]
     },
     {
@@ -7809,7 +7137,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Nested/verify.py",
         "tests/Orm/Precompile/Corpus/nested_row_results.py#declarations",
-        "tests/Orm/Precompile/Coverage/NestedCollectionCases.cs#Verify"
+        "tests/Orm/Precompile/Coverage/NestedCollectionCases.cs#Verify",
+        "tests/Orm/Nested/DynamicRecordTests.cs#Run"
       ]
     },
     {
@@ -9872,7 +9201,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Nested/verify.py",
         "tests/Orm/Precompile/Corpus/nested_row_results.py#declarations",
-        "tests/Orm/Precompile/Coverage/NestedCollectionCases.cs#Verify"
+        "tests/Orm/Precompile/Coverage/NestedCollectionCases.cs#Verify",
+        "tests/Orm/Nested/DynamicRecordTests.cs#Run"
       ]
     },
     {
@@ -63213,7 +62543,9 @@
         "tests/Orm/LanguageExpansion/Nested/verify.py",
         "tests/Orm/Precompile/Corpus/fixed_row_comparisons.py#cases",
         "tests/Orm/Precompile/Coverage/FixedRowPredicateCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/variable_row_comparisons.py#declarations"
+        "tests/Orm/Precompile/Corpus/variable_row_comparisons.py#declarations",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -78141,7 +77473,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Nested/verify.py",
         "tests/Orm/Precompile/Corpus/fixed_row_membership.py#declarations",
-        "tests/Orm/Precompile/Coverage/FixedRowPredicateCases.cs#Verify"
+        "tests/Orm/Precompile/Coverage/FixedRowPredicateCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/variable_row_membership.py#declarations"
       ]
     },
     {
@@ -79018,7 +78351,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -126915,21 +126250,14 @@
       "DeclaringType": "org.jooq.BetweenAndStepR",
       "File": "jOOQ/src/main/java/org/jooq/BetweenAndStepR.java",
       "Signature": "Condition and(R value)",
-      "OperationId": "row.range",
+      "OperationId": "subquery.range",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
+          "DeclaringType": "Korda.Orm.SelectBetweenStep`1",
           "MethodName": "And",
           "GenericArity": 0,
           "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpressionN>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
             {
               "Name": "upper",
               "Type": "Korda.Orm.DynamicRecord",
@@ -126939,515 +126267,10 @@
             }
           ],
           "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`1<!!0>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 2,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`2<!!0,!!1>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`2<!!0,!!1>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 3,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`3<!!0,!!1,!!2>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`3<!!0,!!1,!!2>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 4,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`4<!!0,!!1,!!2,!!3>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 5,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`5<!!0,!!1,!!2,!!3,!!4>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 6,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`6<!!0,!!1,!!2,!!3,!!4,!!5>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 7,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 8,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 9,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 10,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 11,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 12,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 13,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 14,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 15,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 16,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 17,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 18,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 19,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 20,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 21,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "And",
-          "GenericArity": 22,
-          "Parameters": [
-            {
-              "Name": "step",
-              "Type": "Korda.Orm.RowBetweenAnd`1<Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            },
-            {
-              "Name": "upper",
-              "Type": "Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The staged SELECT range ends in this record-bearing interface. Korda checks the one-column scalar shape and captures each bound in its original stage."
     },
     {
       "Id": "org.jooq.Record.valuesRow.c3a337576da848838e9cd511",
@@ -135140,379 +133963,19 @@
       "DeclaringType": "org.jooq.RecordType",
       "File": "jOOQ/src/main/java/org/jooq/RecordType.java",
       "Signature": "int size()",
-      "OperationId": "row.components",
+      "OperationId": "metadata.record.ordered-fields",
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
+          "DeclaringType": "Korda.Orm.SqlRecordType`1",
+          "MethodName": "get_Fields",
           "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "row",
-              "Type": "Korda.Orm.RowExpressionN",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 1,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`1<!!0>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 2,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`2<!!0,!!1>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 3,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`3<!!0,!!1,!!2>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 4,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 5,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 6,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 7,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 8,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 9,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 10,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 11,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 12,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 13,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 14,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 15,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 16,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 17,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 18,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 19,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 20,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 21,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Size",
-          "GenericArity": 22,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Int32"
+          "Parameters": [],
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Ordered record degree metadata."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned FieldsImpl.size reads the ordered field array length. The immutable record descriptor preserves zero fields and duplicate field names."
     },
     {
       "Id": "org.jooq.Row.$fields.bf24673f9f4edaa637f79c9c",
@@ -228208,7 +226671,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The original row, field-pair and raw-pair endpoints share inclusive numeric overlap semantics. Ordinary and compiled queries checked touching, disjoint and intersecting ranges on all four physical engines."
     },
     {
       "Id": "org.jooq.Row2.overlaps.789652bb0cb2c778f2606f88",
@@ -228241,7 +226705,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The original row, field-pair and raw-pair endpoints share inclusive numeric overlap semantics. Ordinary and compiled queries checked touching, disjoint and intersecting ranges on all four physical engines."
     },
     {
       "Id": "org.jooq.Row2.overlaps.cdbf34674a069b4bfc25c670",
@@ -228281,7 +226746,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The original row, field-pair and raw-pair endpoints share inclusive numeric overlap semantics. Ordinary and compiled queries checked touching, disjoint and intersecting ranges on all four physical engines."
     },
     {
       "Id": "org.jooq.Row20.between.03cf3fb1daa8db488cc31da0",
@@ -300784,7 +299250,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.in.3cb84f73400e0c4f76f17631",
@@ -300817,7 +299284,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.in.659a4c0c72fd11fa4cdfd038",
@@ -300866,7 +299334,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.in.9c693a4b14e23e628aca08cc",
@@ -300899,7 +299368,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.in.a0c7cee4dd0010719b4a5c74",
@@ -300932,7 +299402,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.isDistinctFrom.0fc4719fc5d112e4dea29b09",
@@ -302993,7 +301464,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.notIn.368b58178ab06ed76736c1d8",
@@ -303026,7 +301498,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.notIn.ba0e67964a88d724975ac33d",
@@ -303059,7 +301532,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.notIn.cc3bfd58eb12963c75cc2bff",
@@ -303092,7 +301566,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.notIn.d022961a5d21db5815f4e13d",
@@ -303141,7 +301616,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.Rows.toRowArray.19d96604a7b375ad056002d8",
@@ -307965,7 +306441,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The retained table-row predicate compares columns belonging to the same physical relation. Equal and unequal projections returned different rows on all four database families."
     },
     {
       "Id": "org.jooq.Table.equal.5f06c81575f2fbb2b010ae23",
@@ -307991,7 +306468,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable.equal(Table) delegates directly to org.jooq.Table.eq.6756ddd7a8d5522dbe154d79; the same CLR receiver was executed on all four physical engines."
     },
     {
       "Id": "org.jooq.Table.equals.defbab184b49c80351519df3",
@@ -308027,7 +306505,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The retained table-row predicate compares columns belonging to the same physical relation. Equal and unequal projections returned different rows on all four database families."
     },
     {
       "Id": "org.jooq.Table.notEqual.9aa12cf8761deb3a57ba14e1",
@@ -308053,7 +306532,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable.notEqual(Table) delegates directly to org.jooq.Table.ne.8eac4addfa170c549551b858; the same CLR receiver was executed on all four physical engines."
     },
     {
       "Id": "org.jooq.TableLike.asMultiset.9099c8aea86867415cd30229",
@@ -308102,7 +306582,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Installed table and query consumers verify the collection contents, duplicates and empty input on all four engines, including direct String, Name and Field member aliases."
     },
     {
       "Id": "org.jooq.TableLike.asMultiset.c0085f40935db8e3d4a5e26a",
@@ -308151,7 +306632,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Installed table and query consumers verify the collection contents, duplicates and empty input on all four engines, including direct String, Name and Field member aliases."
     },
     {
       "Id": "org.jooq.TableLike.asMultiset.ea81a2c8d6677892527f1f8e",
@@ -308200,7 +306682,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Installed table and query consumers verify the collection contents, duplicates and empty input on all four engines, including direct String, Name and Field member aliases."
     },
     {
       "Id": "org.jooq.TableLike.asMultiset.f28c76c5cd1340240761eb84",
@@ -308234,7 +306717,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractTable.asMultiset() forwards the table directly to org.jooq.impl.DSL.multiset.70371073db0b5716d9d75eb7. Both the retained table and query forms preserve the resulting collection."
     },
     {
       "Id": "org.jooq.impl.DSL.multiset.70371073db0b5716d9d75eb7",
@@ -308290,7 +306774,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<!!0>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Installed table and query consumers verify the collection contents, duplicates and empty input on all four engines, including direct String, Name and Field member aliases."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.1f006361aca6cee6b122c3e8",
@@ -308316,7 +306801,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.23f3f47e9b1ad5dea23b2cd0",
@@ -309104,7 +307590,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.80300c9e6a4e2e7b92f7af2b",
@@ -310330,7 +308817,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.e7f560e5a5a60e62b855f2ab",
@@ -311908,7 +310396,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.7c3d5d4ed98dae132fec3e7d",
@@ -312052,7 +310541,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.99db895bf2cb26fe5c654759",
@@ -312105,7 +310595,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DynamicRecord>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The declared field array or collection retains its ordinal order in each DynamicRecord. The shared collection reader preserves typed cells, nullability and conversions. The matched and original paths return duplicate or distinct rows according to the exact pinned aggregate constructor."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.b7a5cd1dee6510ddf34e7c3f",
@@ -317350,8 +315841,8 @@
           "ReturnType": "Korda.Orm.SqlMultisetSource`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.MultisetAgg.$fields.e94f826f50d9f181dd95ce40",
@@ -317362,375 +315853,30 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "row",
-              "Type": "Korda.Orm.RowExpressionN",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "WithAggregateFields",
           "GenericArity": 1,
           "Parameters": [
             {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`1<!!0>",
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 2,
-          "Parameters": [
+            },
             {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`2<!!0,!!1>",
+              "Name": "fields",
+              "Type": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IField>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
             }
           ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 3,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`3<!!0,!!1,!!2>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 4,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 5,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 6,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 7,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 8,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 9,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 10,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 11,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 12,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 13,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 14,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 15,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 16,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 17,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 18,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 19,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 20,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 21,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 22,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+          "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned QOM setter reconstructs the multiset with new ordered fields while retaining its result mapping and modifiers."
     },
     {
       "Id": "org.jooq.impl.QOM.MultisetAgg.$fields.eb4c1ee791fff8e26d82468e",
@@ -317741,375 +315887,23 @@
       "CSharpMethods": [
         {
           "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 0,
-          "Parameters": [
-            {
-              "Name": "row",
-              "Type": "Korda.Orm.RowExpressionN",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
+          "DeclaringType": "Korda.Orm.AggregateModel",
+          "MethodName": "GetAggregateFields",
           "GenericArity": 1,
           "Parameters": [
             {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`1<!!0>",
+              "Name": "value",
+              "Type": "Korda.Orm.Field`1<!!0>",
               "RefKind": "none",
               "Params": false,
               "Optional": false
             }
           ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 2,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`2<!!0,!!1>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 3,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`3<!!0,!!1,!!2>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 4,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`4<!!0,!!1,!!2,!!3>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 5,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`5<!!0,!!1,!!2,!!3,!!4>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 6,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`6<!!0,!!1,!!2,!!3,!!4,!!5>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 7,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 8,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 9,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 10,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 11,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 12,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 13,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 14,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 15,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 16,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 17,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 18,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 19,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 20,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 21,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
-        },
-        {
-          "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
-          "DeclaringType": "Korda.Orm.ExtendedRowOperations",
-          "MethodName": "Fields",
-          "GenericArity": 22,
-          "Parameters": [
-            {
-              "Name": "left",
-              "Type": "Korda.Orm.RowExpression`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>",
-              "RefKind": "none",
-              "Params": false,
-              "Optional": false
-            }
-          ],
-          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
+          "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned QOM getter reads the ordered multiset inputs."
     },
     {
       "Id": "org.jooq.impl.QOM.MultisetAgg.$row.a480ff943d938c55a63801b6",
@@ -318135,8 +315929,8 @@
           "ReturnType": "Korda.Orm.SqlRowOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowAsField.$row.a480ff943d938c55a63801b6",
@@ -318162,8 +315956,8 @@
           "ReturnType": "Korda.Orm.SqlRowOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowGe.$converse.471fb9feb5d8a0ad89b904b7",
@@ -318189,8 +315983,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowGt.$converse.692c132f45d28fd8fb36128e",
@@ -318216,8 +316010,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowIsNotNull.$field.2bc2f621ee00bf56f0f1aac7",
@@ -318243,8 +316037,8 @@
           "ReturnType": "Korda.Orm.SqlRowOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowIsNull.$field.2bc2f621ee00bf56f0f1aac7",
@@ -318270,8 +316064,8 @@
           "ReturnType": "Korda.Orm.SqlRowOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowLe.$converse.1513c8a37c37070e6d65c232",
@@ -318297,8 +316091,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.RowLt.$converse.8e93f14167cc2ea873f38f06",
@@ -318324,8 +316118,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     },
     {
       "Id": "org.jooq.impl.QOM.TableAsField.$table.15f8bb52977a30397ea32d13",
@@ -318343,8 +316137,8 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The original predicate, row-valued field, aggregate or table receiver selects its ordered operand or converse. Ordinary and compiled queries checked that specific receiver on all four physical engines."
     }
   ],
   "SourceEntries": [

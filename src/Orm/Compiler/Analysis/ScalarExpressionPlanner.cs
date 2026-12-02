@@ -50,6 +50,14 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
 
         var field = model.Compilation.GetTypeByMetadataName("Korda.Orm.Field`1");
         string? id = binding.OperationId;
+        if (id == "query.order" && (call.Parent?.Parent?.Syntax == site.Root.Syntax ||
+            call.Parent?.Parent is IInvocationOperation cursor && QueryOrderProof.Cursor(cursor.TargetMethod) && cursor.Parent?.Parent?.Syntax == site.Root.Syntax) &&
+            NameInspectionLiteral.ReadOrderedQuery(call, matcher) is { } ordered)
+        {
+            foreach (var read in ordered.Reads.OrderBy(r => r.Syntax.SpanStart))
+                Steps.Add(new(Steps.Count, EvaluationStepKind.SchemaBarrier, read.Syntax.Span, [], read.Type));
+            return new(binding, call, ordered, null, [], []) { ConstantBindings = ordered.Methods };
+        }
         if (id is "select.from" or "select.where" && NameInspectionLiteral.IsScopedRowQuery(call))
         {
             string reason = "ORMPC003";
@@ -137,7 +145,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             var declaration = PostgresDeclarationFactory.Resolve(descriptor.Value, matcher, model.Compilation, out var factory);
             if (declaration is null || ScalarValueType.Find(call.TargetMethod.TypeArguments[1]) is null)
                 return Reject(call, "ORMPC012", "The PostgreSQL range declaration and element must have closed recipes.");
-            if (declaration.Member is not (nameof(AdvancedTypeCatalog.Int4Range) or nameof(AdvancedTypeCatalog.Int8Range)))
+            if (declaration.DriverRange is null && declaration.Member is not (nameof(AdvancedTypeCatalog.Int4Range) or nameof(AdvancedTypeCatalog.Int8Range)))
                 return Reject(call, "ORMPC008", SqlSemanticBuilder.TypeMismatch("RangeContains").Message);
             var planned = Composite(call, binding, null, 3, false, parentGroup, rangeDeclaration: declaration);
             return planned is null ? null : planned with { ConstantBindings = factory };
@@ -214,14 +222,20 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         {
             if (call.Arguments is not [{ Value: IInvocationOperation source }]) return Reject(call, "ORMPC003", "The original row was not proved.");
             bool supported = id == "model.n01.rowisnull.read-field" ? matcher.Match(source.TargetMethod).Binding?.OperationId == "row.null-test" :
-                FixedRowComparison.PositionalAggregate(source.TargetMethod) || ScalarFieldCompiler.VariableAggregate(source.TargetMethod);
+                FixedRowComparison.PositionalAggregate(source.TargetMethod) || ScalarFieldCompiler.VariableAggregate(source.TargetMethod) ||
+                RowMappingProof.Positional(source.TargetMethod) || RowMappingProof.RuntimeDegree(source.TargetMethod);
             if (!supported) return Reject(call, "ORMPC012", "This row-model source has no frozen field proof.");
             return Composite(call, binding, null, 1, false, parentGroup);
         }
+        if (id == "model.e07.withAggregateFields" && DtoProjectionProof.CollectionFields(call, matcher))
+            return Composite(call, binding, null, 2, false, parentGroup);
         if (id is "nested.multiset-agg" or "nested.multiset-agg-distinct" && ScalarFieldCompiler.VariableAggregate(call.TargetMethod))
             return Composite(call, binding, null, 1, false, parentGroup);
         if (id == "metadata.a01.field.as" && call.TargetMethod.Parameters is [_, { Type.SpecialType: SpecialType.System_String }] &&
-            call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is IInvocationOperation rowField && RowMappingProof.RuntimeDegree(rowField.TargetMethod))
+            call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is IInvocationOperation aliased &&
+            (RowMappingProof.RuntimeDegree(aliased.TargetMethod) || call.Parent?.Parent is IInvocationOperation projection &&
+                matcher.Match(projection.TargetMethod).Binding?.OperationId is "select.projection" or "select.distinct-projection" &&
+                call.TargetMethod.TypeArguments is [var projectedCarrier] && ScalarValueType.Find(projectedCarrier) is not null))
             return Composite(call, binding, null, 2, false, parentGroup);
         if (id == "row.static-mapping" && RowMappingProof.Matches(call.TargetMethod) ||
             id == "metadata.a01.row.field" && (RowMappingProof.Positional(call.TargetMethod) || RowMappingProof.RuntimeDegree(call.TargetMethod)))
@@ -240,6 +254,25 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             var fields = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
             try { return plannedRow with { ConstantValue = fields.Row(plannedRow.Operands.Single()).Types.Length }; }
             catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
+        }
+        if (DocumentScalar.HasOperandRoutes(binding))
+        {
+            var modelPlan = Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
+            if (modelPlan is null) return null;
+            var source = modelPlan.Operands[0].Binding.OperationId;
+            string? documentReceiver = source switch
+            {
+                "document.json-array-length" or "document.json-key-exists" or
+                "model.e13.jsonarraylength.replace-field" or "model.e13.jsonkeyexists.replace-key" or
+                "model.e13.jsonkeyexists.replace-json" => "json",
+                "document.jsonb-array-length" or "document.jsonb-key-exists" or
+                "model.e13.jsonbarraylength.replace-field" or "model.e13.jsonbkeyexists.replace-key" or
+                "model.e13.jsonbkeyexists.replace-json" => "jsonb",
+                _ => null
+            };
+            if (documentReceiver is null) return Reject(call, "ORMPC008", "The receiver is not a JSON array length or key test.");
+            var route = binding.ReceiverOperations.Single(item => item.ReceiverKind == documentReceiver);
+            return modelPlan with { Binding = binding with { OperationId = route.OperationId, AvailabilityId = route.AvailabilityId } };
         }
         if (DocumentScalar.ModelRead(id) || DocumentScalar.ModelReplace(id))
         {
@@ -289,7 +322,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 call.Arguments is not [{ Parameter: { RefKind: RefKind.None } parameter } argument] ||
                 !SymbolEqualityComparer.Default.Equals(parameter.Type, carrier) ||
                 call.Instance?.Syntax is not ExpressionSyntax receiver ||
-                !binding.ReceiverOperations.Contains(new(declaration.Member, declaration.OperationId, declaration.AvailabilityId)))
+                !binding.ReceiverOperations.Contains(new(declaration.ReceiverKind, declaration.OperationId, declaration.AvailabilityId)))
                 return Reject(call, "ORMPC012", "The PostgreSQL value requires a proved closed declaration and capture policy.");
             var operation = RuntimeValuePlanner.Describe(call, binding, model, token);
             int receiverStep = Steps.Count;
@@ -844,7 +877,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 if (inspectionFailure is not null) return Reject(value.Value, inspectionFailure, "The parameter inspection needs a proved source.");
                 if (inspected is not null)
                 {
-                    if (inspected.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
+                    if (inspected.Value is null && (witness ?? type.Descriptor).Nullability != SqlNullability.Nullable &&
                         !ScalarValueType.UsesInferredReference(binding, call.TargetMethod))
                         return Reject(value.Value, "ORMPC008", "A required structural literal cannot contain a null parameter name.");
                     if (inspected.Value is string name && System.Text.Encoding.UTF8.GetByteCount(name) > site.MaxSqlBytes)

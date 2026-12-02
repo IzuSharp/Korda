@@ -42,7 +42,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -85,7 +88,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -138,7 +144,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -214,7 +223,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -276,7 +288,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -352,7 +367,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -428,7 +446,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -726,7 +747,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -914,7 +938,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -990,7 +1017,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1089,7 +1119,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1165,7 +1198,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1241,7 +1277,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1384,7 +1423,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1561,7 +1603,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1637,7 +1682,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1713,7 +1761,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1756,7 +1807,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1807,7 +1861,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1850,7 +1907,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1901,7 +1961,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1944,7 +2007,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -1995,7 +2061,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2038,7 +2107,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2081,7 +2153,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2132,7 +2207,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2175,7 +2253,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2218,7 +2299,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2261,7 +2345,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2304,7 +2391,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2347,7 +2437,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2390,7 +2483,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2433,7 +2529,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2484,7 +2583,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2527,7 +2629,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2570,7 +2675,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2613,7 +2721,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2656,7 +2767,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2707,7 +2821,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2758,7 +2875,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2801,7 +2921,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2844,7 +2967,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2887,7 +3013,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2930,7 +3059,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -2973,7 +3105,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -3016,7 +3151,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -3067,7 +3205,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -3118,7 +3259,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     },
     {
@@ -3169,7 +3313,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/xml_declarations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/array_xml_consumer.py#prepare"
       ]
     }
   ],
@@ -3198,7 +3345,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.isNotDocument.2c02f1278c73127bfc92404c",
@@ -3224,7 +3371,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XML.data.900e8f911b6d6c81b28191ae",
@@ -3242,7 +3389,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XML.equals.0b1b4ea5c32fb0da68344f2f",
@@ -3268,7 +3415,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XML.hashCode.cdf59b805b3a1f6f06bac9f6",
@@ -3286,7 +3433,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XML.toString.d3163f5fb3f4d53c8a3b31a9",
@@ -3304,7 +3451,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XML.valueOf.9fbbacfd697d86fdd8cf2623",
@@ -3330,7 +3477,7 @@
           "ReturnType": "Korda.Orm.SqlXml"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XML.xml.02f380727f228738fc4cbf42",
@@ -3356,7 +3503,8 @@
           "ReturnType": "Korda.Orm.SqlXml"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned XML.xml(String) contract explicitly identifies it as the statically importable spelling of XML.valueOf(String), and both construct the same lexical value."
     },
     {
       "Id": "org.jooq.XML.xmlOrNull.2f7a0dd11481cec7309fef9a",
@@ -3382,7 +3530,7 @@
           "ReturnType": "Korda.Orm.SqlXml"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLAggOrderByStep.orderBy.3c2d44b4fa318ea07a70effb",
@@ -3415,7 +3563,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLAggOrderByStep.orderBy.bef6bfbc8d3dde92a0a7ca85",
@@ -3448,7 +3596,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLAttributes.$attributes.b0133ec182beba2c2332bd31",
@@ -3474,7 +3622,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLExistsPassingStep.passing.1fd1a8006490bd8d384a05a4",
@@ -3500,7 +3648,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLExistsPassingStep.passing.84554dd40b4b887039c6f0f3",
@@ -3526,7 +3674,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLExistsPassingStep.passingByRef.579e769f4825982c390aaa7b",
@@ -3552,7 +3700,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLExistsPassingStep.passingByRef.6eb7ff56b68abf5e0f7535cc",
@@ -3578,7 +3726,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLExistsPassingStep.passingByValue.c58cd089dc64ce518f70f9cd",
@@ -3604,7 +3752,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLExistsPassingStep.passingByValue.db5d9784b4138ba848c0e878",
@@ -3630,7 +3778,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLQueryPassingStep.passing.04536751d1e19d34c8f8be5a",
@@ -3656,7 +3804,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.SqlXml>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLQueryPassingStep.passing.586de0063046812fd94f821d",
@@ -3689,7 +3837,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLQueryPassingStep.passingByRef.1ab38c0f8bfc6d5038029982",
@@ -3722,7 +3870,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.XMLQueryPassingStep.passingByRef.4ad19253e0c4f53c34bedb78",
@@ -3748,7 +3896,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.SqlXml>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlagg.a07c7da4e96e5e37c6ac99fa",
@@ -3781,7 +3929,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlattributes.1a0b7e71994162815286105a",
@@ -3807,7 +3955,7 @@
           "ReturnType": "Korda.Orm.SqlXmlAttributes"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlattributes.36c6f9d4bf95b78d1bf55ed1",
@@ -3833,7 +3981,7 @@
           "ReturnType": "Korda.Orm.SqlXmlAttributes"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlcomment.42c42f3ffa31b6ee7bda935a",
@@ -3866,7 +4014,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlcomment.b7ce6a4a5d1d8a0735d753b7",
@@ -3899,7 +4047,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlconcat.526f8a481fc9f12dd8f6d579",
@@ -3932,7 +4080,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlconcat.eeb96842ba3387e5218f64ac",
@@ -3965,7 +4113,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlelement.0cde9b401fbc8a71def49810",
@@ -4005,7 +4153,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlelement.119d804740f8d35471d04426",
@@ -4045,7 +4193,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlelement.121745113b7156d8a06c1c0d",
@@ -4085,7 +4233,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlelement.13c6a04fe27277b033d50268",
@@ -4132,7 +4280,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlelement.4dd556d3c2a591429e00892d",
@@ -4179,7 +4327,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlelement.a4f098b18a0b3d1820b812a5",
@@ -4226,7 +4374,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlelement.dcd1a8ecfae19aca199a03e9",
@@ -4266,7 +4414,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlelement.dd360acbc5453c0956507523",
@@ -4313,7 +4461,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlexists.0631e4d1d2856e66ee48bf8e",
@@ -4339,7 +4487,7 @@
           "ReturnType": "Korda.Orm.XmlExistsPassingStep"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlexists.07f0329a850ad81c1639e320",
@@ -4365,7 +4513,7 @@
           "ReturnType": "Korda.Orm.XmlExistsPassingStep"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlforest.41015bc85814bb3625fd4870",
@@ -4398,7 +4546,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlforest.58323b9bbe033df0f06b3596",
@@ -4431,7 +4579,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlparseContent.1c20412f2f63a1dc043f3984",
@@ -4464,7 +4612,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlparseContent.618287a06140104c929d42a6",
@@ -4497,7 +4645,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlparseDocument.4aca5094f42c966eee1d0b24",
@@ -4530,7 +4678,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlparseDocument.c7de2f41b25ffb84b5fb9639",
@@ -4563,7 +4711,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlpi.484ead42a52fe7de0fe48b53",
@@ -4596,7 +4744,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlpi.8a9463595c43da3a1940c93f",
@@ -4636,7 +4784,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlpi.bf2a17da2ea75243143e5bbc",
@@ -4676,7 +4824,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlpi.d44e824c19133b803d7da308",
@@ -4716,7 +4864,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlquery.4cdb4ead8e2786c3ab858fdd",
@@ -4742,7 +4890,7 @@
           "ReturnType": "Korda.Orm.XmlQueryPassingStep"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlquery.573f799ca483e42a99498a41",
@@ -4768,7 +4916,7 @@
           "ReturnType": "Korda.Orm.XmlQueryPassingStep"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlserializeContent.44f47c9b5dfeda8092dcb92a",
@@ -4801,7 +4949,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlserializeContent.f8581e96447681a5840fab32",
@@ -4834,7 +4982,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlserializeDocument.0d456d8ca039554e2cc56af2",
@@ -4867,7 +5015,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.xmlserializeDocument.69aa385bee5111dceb380151",
@@ -4900,7 +5048,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.IsDocument.$field.00b1692b86f6267449a324ab",
@@ -4933,7 +5081,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4960,7 +5108,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -4994,7 +5142,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5021,7 +5169,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5055,7 +5203,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5082,7 +5230,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5116,7 +5264,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5143,7 +5291,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5170,7 +5318,7 @@
           "ReturnType": "Korda.Orm.SqlXmlAttributes"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5197,7 +5345,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5224,7 +5372,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5251,7 +5399,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5278,7 +5426,7 @@
           "ReturnType": "Korda.Orm.XmlPassingMode"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5305,7 +5453,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5339,7 +5487,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5366,7 +5514,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5393,7 +5541,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5420,7 +5568,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5454,7 +5602,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5481,7 +5629,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5515,7 +5663,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5542,7 +5690,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5569,7 +5717,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5596,7 +5744,7 @@
           "ReturnType": "Korda.Orm.XmlPassingMode"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5623,7 +5771,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5650,7 +5798,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5684,7 +5832,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5718,7 +5866,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5745,7 +5893,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5772,7 +5920,7 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5806,7 +5954,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

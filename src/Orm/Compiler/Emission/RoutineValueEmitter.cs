@@ -27,11 +27,13 @@ internal static class RoutineValueEmitter
         {
             var capture = site.Captures[slot.Ordinal];
             var operation = input.RoutineValues[slot.Ordinal];
+            var scalar = ScalarValueType.Find(capture.ValueType) ?? DocumentScalar.Find(capture.ValueType);
             if (capture.Descriptor != slot.Descriptor || capture.Operation.SourceSpan != operation.Syntax.Span ||
-                !ReferenceEquals(slot.Argument.Value, capture.Expression) || ScalarValueType.Find(capture.ValueType) is not { } scalar)
+                !ReferenceEquals(slot.Argument.Value, capture.Expression) || scalar is null)
                 throw RewriteVerifier.Invalid("The typed routine argument no longer matches its original value capture.");
-            string member = scalar.DescriptorMember(capture.Descriptor);
             string carrier = ScalarValueType.CaptureKeyword(capture);
+            string declaration = DocumentScalar.IsDocument(scalar) ? $"{Orm}Sql.GetDataType<{carrier}>()" :
+                Orm + "SqlTypes." + scalar.DescriptorMember(capture.Descriptor);
             string parameter = "value" + slot.Ordinal, field = "C" + slot.Ordinal;
             string raw = RuntimeValuePlanner.SourceExpression(slot.Argument).ToString();
             fields.Add($"internal readonly {Orm}CapturedParameter<{carrier}> {field};");
@@ -39,7 +41,7 @@ internal static class RoutineValueEmitter
             assignments.Add($"{field} = {parameter};");
             var sourceArguments = operation.Arguments;
             string snapshot = sourceArguments.Length == 1
-                ? $"{Orm}ParameterCapture.Capture({Orm}SqlTypes.{member}, {raw})"
+                ? $"{Orm}ParameterCapture.Capture({declaration}, {raw})"
                 : $"{Orm}ParameterCapture.Capture<{carrier}>({string.Join(", ", sourceArguments.Select(argument =>
                     (argument.Parameter!.Ordinal == capture.ParameterOrdinal ? "value: " : "type: ") +
                     RuntimeValuePlanner.SourceExpression(argument).ToString()))})";
@@ -64,7 +66,30 @@ internal static class RoutineValueEmitter
         parameters.Add(callback + " replay");
         arguments.Add((int.MaxValue, $"replay: static {state} => {replay}"));
         fields.Add($"private readonly {callback} replay;");
-        fields.Add($"internal {Orm}Query<{row}> Replay() => replay(this);");
+        if (input.RelationCount == 0)
+            fields.Add($"internal {Orm}Query<{row}> Replay() => replay(this);");
+        else
+        {
+            const string captureType = Orm + "Execution.CompiledRelationCapture";
+            int before = input.RelationsBeforeRoutineValue, after = input.RelationCount - before;
+            fields.Add($"private readonly {captureType} ids;");
+            if (before == 0)
+                assignments.Add($"ids = new({after});");
+            else
+            {
+                parameters.Add($"{captureType} prefix");
+                arguments.Add((int.MinValue, $"prefix: new {captureType}({before})"));
+                assignments.Add("ids = prefix;");
+            }
+            if (before > 0 && after > 0)
+            {
+                fields.Add($"private readonly {captureType} following;");
+                assignments.Add($"following = new({after});");
+                fields.Add($"internal {Orm}Query<{row}> Replay() => ids.ReplayWithFollowing(following, this, replay);");
+            }
+            else
+                fields.Add($"internal {Orm}Query<{row}> Replay() => ids.Replay(this, replay);");
+        }
         assignments.Add("this.replay = replay;");
         string helpers = "internal readonly struct Args {\n" + string.Join("\n", fields) + "\ninternal Args(" +
             string.Join(", ", parameters) + ") {\n" + string.Join("\n", assignments) + "\n}\n}";

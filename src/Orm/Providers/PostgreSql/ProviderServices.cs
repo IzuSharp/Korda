@@ -3,6 +3,7 @@ using System.Data.Common;
 
 using Korda.Orm.Execution;
 using Npgsql;
+using NpgsqlTypes;
 
 namespace Korda.Orm.PostgreSql;
 
@@ -11,7 +12,16 @@ public sealed class PostgreSqlServices : ProviderServices
 {
     private readonly ProviderCodecCatalog codecs;
     internal override bool HasProviderScalar<T>() => typeof(T) == typeof(SqlRange<int>) || typeof(T) == typeof(SqlRange<int>?) ||
-        typeof(T) == typeof(SqlRange<long>) || typeof(T) == typeof(SqlRange<long>?);
+        typeof(T) == typeof(SqlRange<long>) || typeof(T) == typeof(SqlRange<long>?) ||
+        typeof(T) == typeof(NpgsqlRange<int>) || typeof(T) == typeof(NpgsqlRange<int>?) ||
+        typeof(T) == typeof(NpgsqlRange<long>) || typeof(T) == typeof(NpgsqlRange<long>?) ||
+        typeof(T) == typeof(NpgsqlRange<DateOnly>) || typeof(T) == typeof(NpgsqlRange<DateOnly>?) ||
+        typeof(T) == typeof(NpgsqlRange<decimal>) || typeof(T) == typeof(NpgsqlRange<decimal>?) ||
+        typeof(T) == typeof(NpgsqlRange<DateTime>) || typeof(T) == typeof(NpgsqlRange<DateTime>?) ||
+        typeof(T) == typeof(NpgsqlRange<DateTimeOffset>) || typeof(T) == typeof(NpgsqlRange<DateTimeOffset>?) ||
+        ArrayRow<T, int>() || ArrayRow<T, int?>() || ArrayRow<T, long>() || ArrayRow<T, long?>() || ArrayRow<T, string>();
+    private static bool ArrayRow<TRow, TElement>() =>
+        typeof(TRow) == typeof(SqlArray<TElement>) || typeof(TRow) == typeof(SqlArray<TElement>?);
 
     /// <summary>The standard closed PostgreSQL codecs.</summary>
     public static ProviderCodecCatalog DefaultCodecs { get; } = ScalarCodecs.Build();
@@ -86,14 +96,15 @@ public sealed class PostgreSqlServices : ProviderServices
             type = new(EnumId(wire), typeof(T), member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull, new());
         else if (ExtensionType(wire) is { } extension)
             type = extension with { Nullability = member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull };
-        else if (IntegerRangeType(wire, member.IsNullable) is { } range)
+        else if (RangeType(wire, member.IsNullable) is { } range)
             type = range;
         else if (wire.Namespace == "pg_catalog" && wire.InternalName == "tid")
             type = member.IsNullable ? SqlTypes.NullableTupleId.Descriptor : SqlTypes.TupleId.Descriptor;
-        else if (wire.Namespace == "pg_catalog" && wire.InternalName == "inet")
-            type = member.IsNullable ? AdvancedTypeCatalog.Inet.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Inet.Type.Descriptor;
-        else if (wire.Namespace == "pg_catalog" && wire.InternalName == "cidr")
-            type = member.IsNullable ? AdvancedTypeCatalog.Cidr.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Cidr.Type.Descriptor;
+        else if (wire.Namespace == "pg_catalog" && wire.InternalName is "inet" or "cidr")
+        {
+            var id = wire.InternalName == "inet" ? AdvancedTypeCatalog.Inet.Type.Descriptor.Id : AdvancedTypeCatalog.Cidr.Type.Descriptor.Id;
+            type = new(id, typeof(T), member.IsNullable ? SqlNullability.Nullable : SqlNullability.NonNull, new());
+        }
         else
         {
             try { type = Sql.GetDataType<T>().Descriptor; }
@@ -124,12 +135,18 @@ public sealed class PostgreSqlServices : ProviderServices
                 if (carrier is not null) throw ProviderCodecCatalog.MissingRead();
                 carrier = entry.ClrType;
             }
+            const string textLabels = "postgresql.enum.text-labels.v1";
+            if (codecs.Reads.GetValueOrDefault(new(id, textLabels), []).Any(entry => entry.ClrType == typeof(string)))
+            {
+                if (carrier is not null) throw ProviderCodecCatalog.MissingRead();
+                return BindDynamicReader(new(id, typeof(string), SqlNullability.Nullable, new()), textLabels);
+            }
             if (carrier is null) throw ProviderCodecCatalog.MissingRead();
             return BindDynamicReader(new(id, carrier, SqlNullability.Nullable, new()), "enum.labels");
         }
         if (ExtensionType(pg) is { } extension)
             return BindDynamicReader(extension with { Nullability = SqlNullability.Nullable });
-        if (IntegerRangeType(pg, nullable: true) is { } range) return BindDynamicReader(range);
+        if (RangeType(pg, nullable: true) is { } range) return BindDynamicReader(range);
         if (pg.Namespace != "pg_catalog") throw ProviderCodecCatalog.MissingRead();
         return BindDynamicReader(pg.InternalName switch
         {
@@ -154,25 +171,46 @@ public sealed class PostgreSqlServices : ProviderServices
             _ => throw ProviderCodecCatalog.MissingRead()
         });
     }
-    private static SqlTypeDescriptor? IntegerRangeType(Npgsql.PostgresTypes.PostgresType wire, bool nullable) =>
-        wire is Npgsql.PostgresTypes.PostgresRangeType { Namespace: "pg_catalog" } ? wire.InternalName switch
+    private static SqlTypeDescriptor? RangeType(Npgsql.PostgresTypes.PostgresType wire, bool nullable)
+    {
+        if (wire is not Npgsql.PostgresTypes.PostgresRangeType { Subtype: { Namespace: "pg_catalog" } subtype }) return null;
+        if (wire.Namespace == "pg_catalog")
         {
-            "int4range" => nullable ? AdvancedTypeCatalog.Int4Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int4Range.Type.Descriptor,
-            "int8range" => nullable ? AdvancedTypeCatalog.Int8Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int8Range.Type.Descriptor,
+            if (wire.InternalName == "int4range") return nullable ? AdvancedTypeCatalog.Int4Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int4Range.Type.Descriptor;
+            if (wire.InternalName == "int8range") return nullable ? AdvancedTypeCatalog.Int8Range.Type.AsNullable().Descriptor : AdvancedTypeCatalog.Int8Range.Type.Descriptor;
+        }
+        var name = Sql.Name(wire.Namespace, wire.InternalName);
+        return subtype.InternalName switch
+        {
+            "int4" => DriverRange(SqlTypes.Int32, name, nullable), "int8" => DriverRange(SqlTypes.Int64, name, nullable),
+            "date" => DriverRange(SqlTypes.Date, name, nullable), "numeric" => DriverRange(SqlTypes.Decimal, name, nullable),
+            "timestamp" => DriverRange(SqlTypes.Timestamp, name, nullable), "timestamptz" => DriverRange(SqlTypes.TimestampTz, name, nullable),
             _ => null
-        } : null;
+        };
+    }
+
+    private static SqlTypeDescriptor DriverRange<T>(SqlType<T> element, SqlName name, bool nullable) where T : struct =>
+        new(SqlSemanticBuilder.QualifiedTypeId("pg.range", name),
+            nullable ? typeof(NpgsqlRange<T>?) : typeof(NpgsqlRange<T>), nullable ? SqlNullability.Nullable : SqlNullability.NonNull,
+            new(ElementType: element.Descriptor.Id));
 
     private static SqlTypeId EnumId(Npgsql.PostgresTypes.PostgresType wire) =>
         SqlSemanticBuilder.QualifiedTypeId("pg.enum", Sql.Name(wire.Namespace, wire.InternalName));
 
-    private static SqlTypeDescriptor? ExtensionType(Npgsql.PostgresTypes.PostgresType type) =>
-        type is Npgsql.PostgresTypes.PostgresBaseType { Namespace: "public" } ? type.InternalName switch
+    private static SqlTypeDescriptor? ExtensionType(Npgsql.PostgresTypes.PostgresType type)
+    {
+        if (type is not Npgsql.PostgresTypes.PostgresBaseType) return null;
+        var descriptor = type.InternalName switch
         {
             "citext" => AdvancedTypeCatalog.Citext.Type.Descriptor,
             "ltree" => AdvancedTypeCatalog.Ltree.Type.Descriptor,
             "hstore" => AdvancedTypeCatalog.Hstore.Type.Descriptor,
             _ => null
-        } : null;
+        };
+        if (descriptor is null || type.Namespace == "public") return descriptor;
+        var name = Sql.Name(type.Namespace, type.InternalName);
+        return descriptor with { Id = SqlSemanticBuilder.QualifiedTypeId("pg." + type.InternalName, name) };
+    }
 
     /// <inheritdoc/>
     public override void ValidateReaderColumn(DbDataReader reader, int ordinal, ResultColumn expected, RowMember member) =>

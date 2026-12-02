@@ -61,6 +61,29 @@ internal static class NarrowValuesCases
             var wrongInstant = SqlTypes.Define<int>(new(new("timestamptz"), typeof(int), SqlNullability.NonNull, new()));
             Reject(() => new Writer(profile).Visit(Sql.Values(Sql.Row(Sql.Value(Sql.Param("too_precise", nanoseconds)))).Node, 0));
             Reject(() => new Writer(profile).Visit(Sql.Values(Sql.Row(Sql.Value(Sql.Param("invalid_clock", wrongInstant)))).Node, 0));
+            foreach (var name in new[] { "text", "binary", "date", "time", "timestamp", "decimal" })
+            {
+                var wrong = SqlTypes.Define<int>(new(new(name), typeof(int), SqlNullability.NonNull, new()));
+                var parameter = Sql.Value(Sql.Param("wrong_carrier", wrong));
+                var wire = new Writer(profile);
+                Reject(() => wire.Visit(Sql.Values(Sql.Row(parameter)).Node, 0));
+                if (wire.Slots.Count != 0) throw new Exception($"VALUES bound an unregistered {name} carrier.");
+            }
+            var source = Table.Define(Sql.Name("read_source"));
+            var custom = source.Column("name", SqlTypes.Text, "application.reader");
+            var declared = Sql.Values(Sql.Row(custom));
+            var passthrough = new Writer(profile);
+            passthrough.Visit(declared.Node, 0);
+            if (declared.Shape.Columns[0].ConversionId != "application.reader" ||
+                !passthrough.ToString().Contains("name", StringComparison.Ordinal) ||
+                passthrough.ToString().Contains("CAST(", StringComparison.Ordinal))
+                throw new Exception("A declared column must preserve the wire representation required by its reader.");
+            var mismatch = new CastNode(custom.Node, SqlTypes.Text.Descriptor, "application.different") { ValuesParameterType = true };
+            RejectWire(() => new Writer(profile).Visit(mismatch, 0));
+            var set = ExpansionCatalog.Describe(profile);
+            var disabled = new DialectCapabilitySet(set.CatalogHash, set.RulesVersion, profile,
+                [.. set.Entries.Where(r => r.OperationId != "relation.values" || r.AvailabilityId != "default")]);
+            Reject(() => new Writer(profile, disabled).Visit(wide.Node, 0));
         }
 
         void CheckCarrier<T>(T value, SqlType<T> type)
@@ -83,5 +106,12 @@ internal static class NarrowValuesCases
         try { action(); }
         catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001") { return; }
         throw new Exception("Expected rejection of an unavailable VALUES read codec.");
+    }
+
+    private static void RejectWire(Action action)
+    {
+        try { action(); }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "values.parameter-result-wire") { return; }
+        throw new Exception("An unregistered VALUES result reader must fail at the wire boundary.");
     }
 }

@@ -438,9 +438,26 @@ static class LoweringTests
         Reject(() => Sql.Select(Sql.Asterisk()), "KORM-QUERY-002");
         var sorted = Sql.Select(Id).From(Book).OrderBy(Price.Desc(), Id.Asc());
         var cursor = sorted.SeekAfter(Sql.Value(10, SqlTypes.Int32), Sql.Value(11, SqlTypes.Int32));
-        var range = (SelectNode)Before(cursor.Node, Sqlite);
-        Expect(range.Where is JunctionNode && range.Seek == null && range.OrderBy.Length == 2,
-            "The seek cursor must lower to a lexicographic comparison without changing the sort.");
+        var original = (SelectNode)cursor.Node;
+        var range = (SelectNode)Before(original, Sqlite);
+        var keys = original.Seek!.Keys;
+        Expect(range.Seek is null && range.OrderBy.SequenceEqual(original.OrderBy) &&
+            range.Where is CaseNode { CaseKind: CaseKind.Searched, Operand: null, Else: TruthNode { Value: false },
+                Branches: [var priceAfter, var priceDifferent, var idAfter, var idDifferent] } &&
+            TestsKey(priceAfter, priceDifferent, ComparisonKind.Lt, Price.Node, keys[0]) &&
+            TestsKey(idAfter, idDifferent, ComparisonKind.Gt, Id.Node, keys[1]),
+            "SQLite seek must compare price descending then id ascending, stop on a difference and exclude an equal cursor.");
+        var pgRange = (SelectNode)Before(original, Pg);
+        Expect(pgRange.Where is JunctionNode { Operation: BooleanKind.Or } && pgRange.Seek is null &&
+            pgRange.OrderBy.SequenceEqual(original.OrderBy), "PostgreSQL must preserve its ordered lexicographic predicate.");
+
+        static bool TestsKey(CaseBranchNode after, CaseBranchNode different, ComparisonKind direction, SqlNode field, SqlNode key) =>
+            after.Result is TruthNode { Value: true } && after.Test is JunctionNode
+                { Operation: BooleanKind.Or, Right: CompareNode cmp } &&
+            cmp.Comparison == direction && cmp.Left == field && cmp.Right == key &&
+            different.Result is TruthNode { Value: false } && different.Test is NotNode
+                { Expression: CompareNode { Comparison: ComparisonKind.IsNotDistinctFrom } equal } &&
+            equal.Left == field && equal.Right == key;
         QueryValidator.Validate(range);
         Reject(() => Before(cursor.OrderBy(Id.Asc()).Node, Sqlite), "KORM-QUERY-002");
         Reject(() => sorted.SeekBefore(Price), "KORM-QUERY-002");

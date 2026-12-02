@@ -100,6 +100,44 @@ public static class Queries
     assert not last["sites"] and not last["replacements"] and not last["generatedFiles"]
     assert inputs().isdisjoint(retained) and output() == "removed"
     assert all(Path(path).is_file() for path in retained)
+    # Two SQL source files share their basename. Renaming or removing one must
+    # preserve the other's site identity and bind Csc to the current outputs.
+    left = app / "Left/Reading.cs"
+    right = app / "Right/Reading.cs"
+    relocated = app / "Moved/Reading.cs"
+    for path in (left, right, relocated):
+        path.parent.mkdir()
+    left.write_bytes(source.replace("public static class Queries", "namespace LeftSide; public static class Queries").encode("cp1252"))
+    right.write_bytes(source.replace("public static class Queries", "namespace RightSide; public static class Queries")
+                      .replace("30 + 1", "40 + 9").encode("cp1252"))
+    main.write_text('System.Console.WriteLine(LeftSide.Queries.Read() + "|" + RightSide.Queries.Read());')
+    build()
+
+    def active_sources():
+        state = current()
+        sites = {s["source"]["logicalPath"]: s["siteId"] for s in state["sites"]}
+        replacement_paths = {r["originalLogicalPath"]: str(intermediate / r["replacementRelativePath"])
+                             for r in state["replacements"]}
+        paths = {str(intermediate / item["ownedRelativePath"]) for item in state["generatedFiles"]}
+        assert len(set(sites.values())) == len(set(replacement_paths.values())) == len(sites) == len(state["sites"])
+        assert paths <= inputs() and set(replacement_paths) == set(sites)
+        return sites, paths
+
+    first, old_paths = active_sources()
+    assert set(first) == {"Left/Reading.cs", "Right/Reading.cs"} and output() == "café € 31|café € 49"
+    right.rename(relocated)
+    build()
+    second, moved_paths = active_sources()
+    assert set(second) == {"Left/Reading.cs", "Moved/Reading.cs"}
+    assert first["Left/Reading.cs"] == second["Left/Reading.cs"] and first["Right/Reading.cs"] != second["Moved/Reading.cs"]
+    assert inputs().isdisjoint(old_paths - moved_paths) and output() == "café € 31|café € 49"
+    relocated.unlink()
+    main.write_text('System.Console.WriteLine(LeftSide.Queries.Read());')
+    build()
+    final, remaining_paths = active_sources()
+    assert final == {"Left/Reading.cs": first["Left/Reading.cs"]} and output() == "café € 31"
+    assert inputs().isdisjoint((old_paths | moved_paths) - remaining_paths)
+    retained.update(old_paths | moved_paths | remaining_paths)
     sdk("clean")
     assert all(not Path(path).exists() for path in retained)
     print("Code page, scalar edit, rename, deletion, rejected inputs and clean verified.")

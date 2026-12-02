@@ -100,6 +100,8 @@ internal static class FluentFrontend
     {
         var (endpoint, error) = matcher.Match(terminal.TargetMethod);
         if (error is not null) return Reject(site, terminal, error, "The terminal needs one exact catalogue binding.");
+        if (ContextEligibility.UnprovedCapture(terminal) is { } unsupported)
+            return Reject(site, unsupported, "ORMPC005", "Dynamic dispatch or a ref-like capture cannot be safely rewritten.");
         if (endpoint!.EvaluationRecipeId == "terminal.bound-command")
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
@@ -126,6 +128,9 @@ internal static class FluentFrontend
             }
             var mutation = terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
             if (mutation is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) mutation = upcast.Operand;
+            var command = SchemaCommandCompiler.Prove(mutation, matcher, schemas, out var reason);
+            if (command is not null)
+                return Lower(rejected => SchemaCommandCompiler.Compile(model, site, terminal, endpoint, command, matcher, profiles, rejected, token), command.Target);
             if (mutation is IInvocationOperation builder && matcher.Match(builder.TargetMethod).Binding is { } recipe &&
                 (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "mutation.returning-model" or "mutation.closed-source" or "cte.mutation-body" or "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.captured-limit" or "mutation.captured-set" or "mutation.typed-values" or "insert.closed-model" or "mutation.assignment-stage" or "mutation.condition" or "mutation.guarded-write" or "mutation.write-model" ||
                     recipe.OperationId is "delete.where" or "update.confirm-all-rows" ||
@@ -160,9 +165,7 @@ internal static class FluentFrontend
                 if (sourceMutation || capturedSet || recipe.OperationId is not ("insert.defaults" or "update.confirm-all-rows" or "delete.where") || recipe.ResultRuleId == "mutation.condition" || diagnostic == "ORMPC008")
                     return Reject(site, builder, diagnostic, "This mutation requires retained relations and closed typed inputs.");
             }
-            var command = SchemaCommandCompiler.Prove(mutation, matcher, schemas, out var reason);
-            return command is null ? Reject(site, terminal, reason, "This command needs a verified schema target and mutation recipe.") :
-                Lower(rejected => SchemaCommandCompiler.Compile(model, site, terminal, endpoint, command, matcher, profiles, rejected, token), command.Target);
+            return Reject(site, terminal, reason, "This command needs a verified schema target and mutation recipe.");
         }
         if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var scalarTerminal) ||
             endpoint!.OperationId != scalarTerminal.OperationId)
@@ -260,6 +263,9 @@ internal static class FluentFrontend
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             var returning = SchemaReturningCompiler.Prove(model, select, projection, matcher, schemas, out var reason);
+            if (returning is null && projection.ResultRuleId == "mutation.returning.fixed" &&
+                StructuralQueryCompiler.Prove(select, matcher, out _) is { } closedReturning)
+                return LowerStructural(select, closedReturning);
             return returning is null ? Reject(site, select, reason, "Cannot prove the RETURNING mutation and its physical column.") :
                 Lower(rejected => SchemaReturningCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
                     returning, matcher, profiles, rejected, token), select);
@@ -366,27 +372,46 @@ internal static class FluentFrontend
             return new(dto.ProjectBinding, dto.Project, null, null, operands.MoveToImmutable(), []);
         }
 
-        FrontendSite LowerStructural(IOperation source)
+        FrontendSite LowerStructural(IOperation source, StructuralQuery? proved = null)
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
-            if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsDynamicRecord && !scalarTerminal.IsTypedRow)
+            if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsDynamicRecord && !scalarTerminal.IsTypedRow &&
+                !scalarTerminal.IsArrayRow)
                 return Reject(site, source, "ORMPC012", "The structural query needs a proved scalar or dynamic-record result.");
-            var structural = StructuralQueryCompiler.Prove(source, matcher, out var failure);
-            if (structural is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
-            if (scalarTerminal.IsTypedRow)
+            if (source is IInvocationOperation from)
             {
-                var types = ((INamedTypeSymbol)scalarTerminal.RowType).TypeArguments;
-                var shape = structural.Statement.DeclaredResult;
-                if (shape is null || shape.Columns.Length != types.Length || shape.Members.Length != types.Length ||
-                    shape.Members.Where((m, i) => m.Kind != ResultMemberKind.Scalar || m.FirstOrdinal != i || m.Width != 1 ||
-                        m.Name != "Value" + (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) ||
-                        m.LogicalType.ClrIdentity != ClrIdentityBuilder.FromSymbol(types[i], model.Compilation)).Any())
-                    return Reject(site, source, "ORMPC012", "The positional row requires matching flat members and CLR carriers.");
+                var retained = RetainedValuesInputs.Prove(from, matcher, out var problem);
+                if (problem is not null) return Reject(site, problem.Origin, problem.Code, problem.Reason);
+                if (retained is not null)
+                {
+                    if (!MatchesResult(retained.Query.DeclaredResult))
+                        return Reject(site, source, "ORMPC012", "The retained VALUES projection must preserve its declared CLR result.");
+                    return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                        retained, matcher, profiles, rejected, token), source);
+                }
             }
+            ScalarProblem? failure = null;
+            var structural = proved ?? StructuralQueryCompiler.Prove(source, matcher, out failure);
+            if (structural is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
+            if (!MatchesResult(structural.Statement.DeclaredResult))
+                return Reject(site, source, "ORMPC012", "The positional row requires matching flat members and CLR carriers.");
             return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Statement,
                 structural.Recipes, source.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural }, source);
+        }
+
+        bool MatchesResult(ResultShape? shape)
+        {
+            if (scalarTerminal.IsArrayRow)
+                return shape is { Columns: [var column], Members: [{ Kind: ResultMemberKind.Scalar }] } &&
+                    column.Type.Id.Value == "array" && column.Type.ClrIdentity == ClrIdentityBuilder.FromSymbol(scalarTerminal.RowType, model.Compilation);
+            if (!scalarTerminal.IsTypedRow) return true;
+            var types = ((INamedTypeSymbol)scalarTerminal.RowType).TypeArguments;
+            return shape is not null && shape.Columns.Length == types.Length && shape.Members.Length == types.Length &&
+                shape.Members.Select((m, i) => m.Kind == ResultMemberKind.Scalar && m.FirstOrdinal == i && m.Width == 1 &&
+                    m.Name == "Value" + (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) &&
+                    m.LogicalType.ClrIdentity == ClrIdentityBuilder.FromSymbol(types[i], model.Compilation)).All(matches => matches);
         }
 
         FrontendSite Lower(Func<ImmutableArray<RejectedProfile>.Builder, CompiledSitePlan?> compile, IOperation? source = null)

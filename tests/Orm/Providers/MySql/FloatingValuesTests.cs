@@ -18,6 +18,13 @@ internal static class FloatingValuesTests
         if (!rows.SequenceEqual(expected))
             throw new InvalidOperationException($"VALUES changed Double precision or SQL NULL: {string.Join(", ", rows)}.");
 
+        foreach (float? input in new float?[] { null, 0.1f, float.BitIncrement(1f), float.BitDecrement(1f), float.Epsilon, float.MaxValue })
+        {
+            var exactLiteral = await Sql.Select(Sql.Literal(input, SqlTypes.NullableFloat32)).SingleAsync(session);
+            if (exactLiteral != input)
+                throw new InvalidOperationException($"A direct Single literal returned {exactLiteral} instead of {input}.");
+        }
+
         var singleType = SqlTypes.NullableFloat32;
         var nextSingle = float.BitIncrement(1f);
         var singles = Sql.Values(

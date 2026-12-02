@@ -14,6 +14,11 @@ internal static class CollectionCases
         var empty = Sql.Select(id).From(books).Where(Sql.False());
         var ordered = Sql.Select(id).From(books).Where(parent.Eq(author)).OrderBy(id.Asc(), sort.Asc());
         var agg = Sql.MultisetAgg(id);
+        var replacement = agg.WithAggregateFields([sort]);
+        Check(agg.GetAggregateFields() is [var original] && ReferenceEquals(original.AsField(SqlTypes.Int32).Node, id.Node) &&
+            replacement.GetAggregateFields() is [var updated] && ReferenceEquals(updated.AsField(SqlTypes.Int32).Node, sort.Node),
+            "A fixed multiset retains its original field when a copy replaces that field.");
+        Reject("KORM-TYPE-003", () => agg.WithAggregateFields([id, sort]));
         var aggNode = (AggregateCallNode)agg.Node;
         Check(SqlSemanticBuilder.RequireCollectionShape(aggNode).JsonMembers is [{ Name: "Value1" }], "typed row shape");
         var changed = aggNode with { Arguments = [Sql.Literal("bad", SqlTypes.Text).Node] };

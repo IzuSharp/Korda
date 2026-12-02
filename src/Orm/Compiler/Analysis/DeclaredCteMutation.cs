@@ -15,14 +15,13 @@ internal static partial class NameInspectionLiteral
         object result;
         if (method.ContainingType.Name == nameof(WithClause))
         {
-            // The application's local prefix remains in the source and owns its CTE definitions.
-            if (call.Instance is not ILocalReferenceOperation prefixSource ||
-                RetainedLocal(prefixSource, matcher, bindings) is not WithClause prefix ||
+            if (call.Instance is not { } receiver ||
+                Declaration(receiver, matcher, bindings) is not WithClause prefix ||
                 Declaration(args[0], matcher, bindings) is not Table target) throw new UnprovenOperand();
             switch (method.Name)
             {
                 case nameof(WithClause.InsertInto) when args.Length == 1: result = prefix.InsertInto(target); break;
-                case nameof(WithClause.InsertInto): result = prefix.InsertInto(target, Fields(1)); break;
+                case nameof(WithClause.InsertInto): result = prefix.InsertInto(target, Fields(1)).AsInsert(); break;
                 case nameof(WithClause.MergeInto) when args.Length == 1: result = prefix.MergeInto(target); break;
                 case nameof(WithClause.MergeInto) when args.Length > 1: result = prefix.MergeInto(target, Fields(1)); break;
                 case nameof(WithClause.Update): result = prefix.Update(target); break;
@@ -48,7 +47,19 @@ internal static partial class NameInspectionLiteral
             };
         }
         else if (method.Name == nameof(MutationModel.GetWith) && Declaration(args[0], matcher, bindings) is Mutation mutation)
+        {
+            string kind = mutation.Node switch
+            {
+                DeleteNode => "delete",
+                InsertNode => "insert",
+                MergeNode or KeyedMergeNode => "merge",
+                UpdateNode => "update",
+                _ => throw new UnprovenOperand()
+            };
+            var route = binding.ReceiverOperations.SingleOrDefault(entry => entry.ReceiverKind == kind) ?? throw new UnprovenOperand();
+            binding = binding with { OperationId = route.OperationId, AvailabilityId = route.AvailabilityId };
             result = (object?)mutation.GetWith() ?? MissingMetadataMember.Value;
+        }
         else throw new UnprovenOperand();
         bindings.Add(binding);
         return result;

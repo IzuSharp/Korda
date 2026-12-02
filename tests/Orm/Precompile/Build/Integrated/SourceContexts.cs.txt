@@ -1,0 +1,78 @@
+#nullable enable
+using System.Linq.Expressions;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+public sealed class DynamicReader
+{
+    public int Reads { get; private set; }
+    public int Next() => ++Reads;
+    public int Accept(int input) => input + 1;
+}
+
+internal static class SourceContexts
+{
+    private static int calls;
+    private static int Multiplied(int value) { calls++; return value * 2; }
+
+#pragma warning disable CS8602
+    internal static int Suppressed(string? text) => text.Length;
+#pragma warning restore CS8602
+#nullable disable
+    internal static string NullableDisabled(string text) => text;
+#nullable restore
+#if CHECK_NULLABLE_WARNING
+#line 617 "ConsumerContexts.cs"
+    internal static int OriginalWarning(string? text) => text.Length;
+#line default
+#endif
+
+    private static unsafe int CheckedQuery(OrmSession session, long value)
+    {
+        int offset = 3;
+        int* pointer = &offset;
+        return *pointer + Sql.Select(Sql.Value(checked((int)value), SqlTypes.Int32)).Single(session);
+    }
+
+    private static int UncheckedQuery(OrmSession session, long value) =>
+        Sql.Select(Sql.Value(unchecked((int)value), SqlTypes.Int32)).Single(session);
+
+    internal static Expression<Func<int>> Quoted(OrmSession session) =>
+        () => Sql.Select(Sql.One()).First(session);
+
+    internal static int Dispatched(OrmSession session, dynamic source) =>
+        Sql.Select(Sql.Value((int)source.Next(), SqlTypes.Int32)).Single(session);
+
+    internal static int NestedDispatch(OrmSession session, dynamic reader) =>
+        (int)reader.Accept(Sql.Select(Sql.One()).Single(session));
+
+    internal static int ByReference(OrmSession session, Span<int> items) =>
+        Sql.Select(Sql.Value(items.GetPinnableReference(), SqlTypes.Int32)).First(session);
+
+    internal static void Main()
+    {
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        connection.Open();
+        var profile = SqliteProfile.Create();
+        var session = OrmSession.Borrow(connection, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+        try
+        {
+            if (CheckedQuery(session, Multiplied(5)) != 13 || calls != 1) throw new Exception("Unsafe or checked context changed.");
+            try { CheckedQuery(session, 2147483648L); throw new Exception("Missing checked overflow."); }
+            catch (OverflowException) { }
+            if (UncheckedQuery(session, 2147483648L) != int.MinValue) throw new Exception("Unchecked context changed.");
+            if (NullableDisabled(null!) is not null || Suppressed("ab") != 2) throw new Exception("Nullable or pragma context changed.");
+            var quoted = Quoted(session);
+            if (quoted.Body is not MethodCallExpression { Method.Name: "First" } || quoted.Compile()() != 1)
+                throw new Exception("Quoted expression changed.");
+            var reader = new DynamicReader();
+            if (Dispatched(session, reader) != 1 || reader.Reads != 1) throw new Exception("Dynamic invocation changed.");
+            if (NestedDispatch(session, reader) != 2) throw new Exception("The dynamic caller changed.");
+            Span<int> items = stackalloc int[] { 19 };
+            if (ByReference(session, items) != 19) throw new Exception("Ref-like input changed.");
+        }
+        finally { session.DisposeAsync().GetAwaiter().GetResult(); }
+    }
+}

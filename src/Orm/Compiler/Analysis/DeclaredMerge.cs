@@ -112,6 +112,8 @@ internal static partial class NameInspectionLiteral
                 (ClosedField(children[0], matcher, bindings), ClosedField(children[1], matcher, bindings)) switch
                 {
                     (Field<int> left, Field<int> right) => ScalarComparisonRecipe.Apply(operation, left, right),
+                    (Field<bool> left, Field<bool> right) => ScalarComparisonRecipe.Apply(operation, left, right),
+                    (Field<bool?> left, Field<bool?> right) => ScalarComparisonRecipe.Apply(operation, left, right),
                     (Field<long> left, Field<long> right) => ScalarComparisonRecipe.Apply(operation, left, right),
                     (Field<string> left, Field<string> right) => ScalarComparisonRecipe.Apply(operation, left, right),
                     _ => throw new UnprovenOperand()

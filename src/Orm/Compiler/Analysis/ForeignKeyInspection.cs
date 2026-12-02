@@ -69,8 +69,7 @@ internal static partial class NameInspectionLiteral
             if (args.Length == 2) return key.References(tableName);
             var element = Element(method.Parameters[2].Type);
             var names = Elements(args[2], element).Select(Identifier).ToArray();
-            // The typed name overload assigns an empty column array to the implicit primary key.
-            return names.Length == 0 && method.IsGenericMethod ? key.References(tableName) : key.References(tableName, names);
+            return key.References(tableName, names);
         }
 
         SqlConstraint ReferentialRule()

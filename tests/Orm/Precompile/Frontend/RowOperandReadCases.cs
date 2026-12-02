@@ -22,6 +22,8 @@ internal static class RowOperandReadCases
             foreach (var args in new[] { "Sql.Value(left), Sql.Value(right)", fields, "(IEnumerable<IField>)" + fields })
                 operands.Add($"Sql.{name}({args}).GetRow()");
         operands.Add("Sql.Multiset(Sql.Select(Sql.Value(left), Sql.Value(right)).Where(Sql.False())).GetMultisetSource().Fields");
+        operands.Add("Sql.RowField(Sql.Row(Sql.Value(left), Sql.Value(right))).GetRow()");
+        operands.Add("Sql.RowField(Sql.Row(new IField[] { Sql.Value(left), Sql.Value(right) })).GetRow()");
         for (int i = 0; i < operands.Count; i++)
             source.AppendLine($"int Good{i}(int left, int right, OrmSession s) => Sql.Select({operands[i]}.Field({i % 2}, SqlTypes.Int32)).Single(s);");
         source.AppendLine($"int Outside(int left, int right, OrmSession s) => Sql.Select({operands[1]}.Field(2, SqlTypes.Int32)).Single(s);");

@@ -83,6 +83,22 @@ def verify_source_boundaries(family):
             raise ValueError(f"Incorrect absent-in-pin sources: {sorted(classified_absent ^ absent)}")
 
 
+DISTINCT_ON_FIELDS = "M:Korda.Orm.QueryOperations.DistinctOn``1(Korda.Orm.Query{``0},Korda.Orm.IField[])"
+
+
+# The same six field comparators consume a quantified SELECT or a quantified array.
+# The array recipe chooses the availability cell from the original array producer.
+QUANTIFIED_FIELD_ALIASES = {
+    f"M:Korda.Orm.ExtendedRowOperations.{method}``1(Korda.Orm.Field{{``0}},Korda.Orm.{carrier}{{``0}})":
+        (f"atom.a05.{method.lower()}.quantified", cells)
+    for method in ("Eq", "Ne", "Lt", "Le", "Gt", "Ge")
+    for carrier, cells in (
+        ("QuantifiedQuery", ("subquery",)),
+        ("QuantifiedArray", ("comparison.quantified.fixed-elements", "comparison.quantified.query-array", "comparison.quantified.stored-array")),
+    )
+}
+
+
 def admission_gaps(signature, registered, profile_states):
     operation = signature["OperationId"]
     if not signature["CSharpMethods"]:
@@ -95,8 +111,30 @@ def admission_gaps(signature, registered, profile_states):
         cells = {arm["AvailabilityId"] for arm in binding.get("ReceiverOperations", []) if arm["OperationId"] == operation}
         if binding["OperationId"] == operation:
             cells.add(binding["AvailabilityId"])
+        if operation in {"join.cross-apply", "join.outer-apply"} and binding["OperationId"] == operation:
+            # LATERAL rendering depends on the right relation. A TableLike can carry
+            # every shape, whereas a name is independent and opaque SQL is not.
+            right = binding["ParameterTypes"][1]
+            if right in {"Korda.Orm.TableLike", "Korda.Orm.SqlName"}:
+                expected = "independent"
+            else:
+                expected = "correlated-derived"
+            if binding["AvailabilityId"] != expected:
+                yield f"incorrect APPLY availability for {right} on {binding['DocumentationId']}"
+            if right == "Korda.Orm.TableLike":
+                cells.update(("independent", "correlated-derived", "correlated-transparent-group", "table-function"))
+        if binding["OperationId"] == operation and operation in {"join.model-hint", "join.model-partition"}:
+            default, supplied = (("default", "requested-algorithm") if operation == "join.model-hint"
+                                 else ("structural", "nonempty-render"))
+            if binding["AvailabilityId"] != default:
+                yield f"incorrect join model availability on {binding['DocumentationId']}"
+            cells.add(supplied)
         if operation in binding.get("SourceAliases", []):
-            cells.add(operation)
+            route = QUANTIFIED_FIELD_ALIASES.get(binding["DocumentationId"])
+            if binding["DocumentationId"] == DISTINCT_ON_FIELDS and operation == "join.distinct-on-keys":
+                cells.add("default")
+            else:
+                cells.update(route[1] if route and operation == "comparison.quantified" else (operation,))
         if not cells:
             yield f"no route to {operation} on {binding['DocumentationId']}"
         for profile, states in profile_states.items():
@@ -204,7 +242,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
     kinds = ("delete", "insert", "update")
     pairs = [{"ReceiverKind": kind, "OperationId": f"returning.{kind}.fixed", "AvailabilityId": f"returning.{kind}.fixed"}
              for kind in kinds]
-    expected = {entry["OperationId"] for entry in pairs}
+    fixed_returning_operations = {entry["OperationId"] for entry in pairs}
     declared_receivers = [
         {"ReceiverKind": member, "OperationId": "pg-type." + family, "AvailabilityId": schema + "." + member.lower()}
         for member, family, schema in (("Cidr", "cidr", "pg_catalog"), ("Citext", "citext", "public"),
@@ -213,6 +251,15 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
     ]
     declared_receivers.append({"ReceiverKind": "Domain", "OperationId": "pg-type.domain", "AvailabilityId": "registered.domain.base"})
     declared_receivers.append({"ReceiverKind": "Enum", "OperationId": "pg-type.enum", "AvailabilityId": "registered.enum.labels"})
+    declared_receivers.extend({"ReceiverKind": "Qualified" + family, "OperationId": "pg-type." + family.lower(), "AvailabilityId": "default"}
+                              for family in ("Citext", "Hstore", "Ltree"))
+    declared_receivers.extend({"ReceiverKind": wire, "OperationId": "pg-type.range", "AvailabilityId": "pg_catalog." + wire}
+                              for wire in ("daterange", "numrange", "tsrange", "tstzrange"))
+    declared_receivers.append({"ReceiverKind": "ReferenceDomain", "OperationId": "pg-type.domain", "AvailabilityId": "default"})
+    declared_receivers.append({"ReceiverKind": "TextEnum", "OperationId": "pg-type.enum", "AvailabilityId": "default"})
+    declared_receivers.append({"ReceiverKind": "RegisteredRange", "OperationId": "pg-type.range", "AvailabilityId": "default"})
+    declared_receivers.extend({"ReceiverKind": "Registered" + name, "OperationId": "pg-type." + name.lower(), "AvailabilityId": "default"}
+                              for name in ("Cidr", "Inet"))
     partial = {}
     builder = "Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Alter,Korda.Orm.Ddl.Table}"
     set_id = f"M:Korda.Orm.DdlOperations.Set``1({builder},Korda.Orm.SqlType{{``0}})"
@@ -223,6 +270,37 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
             declared_variants[operation].add(variant)
     common_cells = set.intersection(*profile_cells.values())
     single_cells = {operation: variant for operation, variant in common_cells if len(declared_variants[operation]) == 1}
+    metadata_names = {
+        "M:Korda.Orm.Sql.InsertInto(Korda.Orm.Table,Korda.Orm.IField[])":
+            ("insert.target", "insert.target-columns", "mutation.no-result"),
+        "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyIgnore(System.Boolean)":
+            ("insert.model-insert-with-on-duplicate-key-ignore", "insert.option-flags", "insert.closed-model"),
+        "M:Korda.Orm.InsertConflictOptions.OnDuplicateKeyUpdate(System.Boolean)":
+            ("insert.model-insert-with-on-duplicate-key-update", "insert.option-flags", "insert.closed-model"),
+        "M:Korda.Orm.SchemaMetadata.GetSchema(Korda.Orm.SqlNamedDeclaration)":
+            ("metadata.qualified.getschema", "metadata.qualified.model-schema", "metadata.named-declaration"),
+        "M:Korda.Orm.Asterisk.get_Qualifier":
+            ("metadata.a01.asterisk.qualifier", "metadata.a01.asterisk.table", "metadata.star"),
+        "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)":
+            ("metadata.a01.field.as", "atom.a01.as", "field.alias"),
+        "M:Korda.Orm.Sql.Name(Korda.Orm.SqlName,Korda.Orm.SqlName[])":
+            ("atom.a01.name", "metadata.a01.name.parts", "metadata.identifier"),
+        "M:Korda.Orm.SqlNamedDeclaration.GetName":
+            ("metadata.characterset.getname", "metadata.named.getname", "metadata.named-declaration"),
+        "M:Korda.Orm.SqlNamedDeclaration.GetQualifiedName":
+            ("metadata.named.getqualifiedname", "metadata.named.model-name", "metadata.named-declaration"),
+        "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},Korda.Orm.SqlName)":
+            ("atom.a01.as", "metadata.a01.field.as", "metadata.closed-field"),
+        "M:Korda.Orm.FieldOperations.As``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})":
+            ("atom.a01.as", "metadata.a01.field.as", "metadata.closed-field"),
+        "M:Korda.Orm.TableAliases.GetAlias(Korda.Orm.TableLike)":
+            ("relation.table-alias-model", "metadata.a01.alias.getalias", "relation.closed-source"),
+        "M:Korda.Orm.TableAliases.GetAliased(Korda.Orm.TableLike)":
+            ("relation.table-alias-model", "metadata.a01.alias.getaliased", "relation.closed-source"),
+    }
+    for method in ("Count", "CountLarge", "CountDistinct", "CountLargeDistinct"):
+        operation = "aggregate." + method[0].lower() + method[1:]
+        metadata_names[f"M:Korda.Orm.Sql.{method}``1(Korda.Orm.Field{{``0}})"] = (operation, operation + ".asterisk", operation + ".result")
     record_origins = {
         "M:Korda.Orm.SqlCompositeConstructor`1.get_Declaration": ("model.n04.udtconstructor.read-udt", "model.n04.udtrecord.read-udt"),
         "M:Korda.Orm.SqlTableRecord`1.get_Table": ("model.n04.tablerecord.read-gettable", "model.n04.qualifiedrecord.read-getqualifier"),
@@ -232,7 +310,37 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
         for kind in ("Korda.Orm.SqlName", "System.String")
     }
     reference_steps = [f"d07.constraint-foreign-key-references-step{degree}.references" for degree in range(1, 23)]
+    row_model_routes = {
+        "M:Korda.Orm.AggregateModel.GetAggregateFields``1(Korda.Orm.Field{``0})":
+            ("model.e07.getAggregateFields", "window.closed", ["model.e10.getAggregateFields", "model.n01.multisetagg.read-fields"]),
+        "M:Korda.Orm.AggregateModel.WithAggregateFields``1(Korda.Orm.Field{``0},System.Collections.Generic.IEnumerable{Korda.Orm.IField})":
+            ("model.e07.withAggregateFields", "window.closed", ["model.e10.withAggregateFields", "model.n01.multisetagg.replace-fields"]),
+        "M:Korda.Orm.ExtendedRowOperations.GetRow``1(Korda.Orm.Field{``0})":
+            ("model.n01.multisetagg.read-row", "row.component-list", ["model.n01.rowasfield.read-row"]),
+        "M:Korda.Orm.ExtendedRowOperations.GetNullTestRow(Korda.Orm.Condition)":
+            ("model.n01.rowisnull.read-field", "row.component-list", ["model.n01.rowisnotnull.read-field"]),
+        "M:Korda.Orm.ExtendedRowOperations.Converse(Korda.Orm.Condition)":
+            ("model.operator-converse", "condition.three-valued",
+             ["model.a05.extendedrowoperations.converse", *[f"model.n01.row{op}.read-converse" for op in ("ge", "gt", "le", "lt")]]),
+    }
     for key, row in registered.items():
+        if row["DocumentationId"] == "M:Korda.Orm.MutationModel.GetWith(Korda.Orm.Mutation)":
+            kinds = ("delete", "insert", "merge", "update")
+            routes = [{"ReceiverKind": kind, "OperationId": f"{kind}.model-{kind}-get-with", "AvailabilityId": f"{kind}.model-{kind}-get-with"} for kind in kinds]
+            expected = {route["OperationId"] for route in routes}
+            if (row.get("ReceiverOperations") != routes or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ResultRuleId"] != "metadata.cte-mutation" or operations.get(key) != expected or
+                    any((operation, operation) not in cells for cells in profile_cells.values() for operation in expected)):
+                raise ValueError("ORMPC026 invalid mutation WITH inspection receiver routes")
+            continue
+        row_route = row_model_routes.get(row["DocumentationId"])
+        if row_route is not None:
+            primary, rule, aliases = row_route
+            if (row["OperationId"] != primary or row["AvailabilityId"] != primary or row["ResultRuleId"] != rule or
+                    row.get("SourceAliases") != aliases or operations.get(key) != {primary, *aliases} or
+                    any((name, name) not in cells for cells in profile_cells.values() for name in (primary, *aliases))):
+                raise ValueError("ORMPC026 invalid row model source aliases on " + row["DocumentationId"])
+            continue
         reference_kind = foreign_key_methods.get(row["DocumentationId"])
         if reference_kind:
             if (row["DeclaringType"] != "Korda.Orm.DdlOperations" or row["MethodName"] != "References" or
@@ -243,6 +351,63 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     row.get("SourceAliases") != reference_steps[1:] or operations.get(key) != set(reference_steps) or
                     any((name, name) not in cells for cells in profile_cells.values() for name in reference_steps)):
                 raise ValueError("ORMPC026 invalid fixed foreign-key reference source aliases")
+            continue
+        if row["DeclaringType"] == "Korda.Orm.MergeModelAction" and row["MethodName"] in {
+                "GetWhere", "WithWhere", "GetDelete", "WithDelete", "GetUpdateSet", "WithUpdateSet"}:
+            name = row["MethodName"]
+            action = "with" if name.startswith("With") else "get"
+            member = {"Where": "where", "Delete": "delete", "UpdateSet": "update-set"}[name.removeprefix("With").removeprefix("Get")]
+            kinds = ["matched", "not-matched", "not-matched-by-source"] if member == "where" else ["matched", "not-matched-by-source"]
+            routes = [(k, f"merge.model-merge-{k}-{action}-{member}") for k in kinds]
+            expected = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row.get("ReceiverOperations") != expected or row["ReceiverRole"] != "Descriptor" or
+                    row["ResultRuleId"] != "merge.action-model" or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    {op for _, op in routes} != operations.get(key) or any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError("ORMPC026 invalid MERGE action match-category routes " + row["DocumentationId"])
+            continue
+        if (row["DeclaringType"] == "Korda.Orm.DdlModel" and row["ParameterTypes"][:1] == ["Korda.Orm.SqlConstraint"]
+                and row["MethodName"] in {"GetName", "WithName", "GetEnforced", "WithEnforced", "GetFields", "WithFields"}):
+            method = row["MethodName"]
+            kinds = ["foreignkey", "primarykey", "uniquekey"] if method.endswith("Fields") else ["check", "foreignkey", "primarykey", "uniquekey"]
+            routes = [(kind, f"model.d07.{kind}.{method}") for kind in kinds]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ResultRuleId"] != "ddl.constraint-model" or row["ReceiverRole"] != ("Descriptor" if method in ("WithName", "WithEnforced") else "None") or
+                    {op for _, op in routes} != operations.get(key) or any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError("ORMPC026 invalid constraint model receivers " + row["DocumentationId"])
+            continue
+        if row["DocumentationId"] in {"M:Korda.Orm.SqlConstraintMetadata." + name for name in ("get_Constraint", "Enforced", "GetTable")}:
+            member = {"get_Constraint": "constraint", "Enforced": "enforced", "GetTable": "gettable"}[row["MethodName"]]
+            ids = {kind: f"metadata.{kind}.{member}" for kind in ("check", "key")}
+            routes = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in ids.items()]
+            recipe = "Korda.Orm.SqlConstraintMetadata." + row["MethodName"]
+            if (row.get("ReceiverOperations") != routes or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["SemanticRecipeId"] != recipe or row["ReplayRecipeId"] != recipe or row["ResultRuleId"] != "metadata.table-shape" or
+                    operations.get(key) != set(ids.values()) or any((op, op) not in cells for cells in profile_cells.values() for op in ids.values())):
+                raise ValueError("ORMPC026 invalid CHECK or key metadata receiver routes")
+            continue
+        if row["DocumentationId"] == DISTINCT_ON_FIELDS:
+            primary, alias = "query.distinct-on", "join.distinct-on-keys"
+            if (row["OperationId"] != primary or row["AvailabilityId"] != "default" or row["ResultRuleId"] != "query.closed-filter" or
+                    row.get("SourceAliases") != [alias] or operations.get(key) != {primary, alias} or
+                    any((name, "default") not in cells for cells in profile_cells.values() for name in (primary, alias))):
+                raise ValueError("ORMPC026 invalid DISTINCT ON field-array source alias")
+            continue
+        if row["DocumentationId"] in QUANTIFIED_FIELD_ALIASES:
+            primary, alias_cells = QUANTIFIED_FIELD_ALIASES[row["DocumentationId"]]
+            alias = "comparison.quantified"
+            if (row["OperationId"] != primary or row["AvailabilityId"] != primary or row["ResultRuleId"] != "comparison.closed" or
+                    row.get("SourceAliases") != [alias] or operations.get(key) != {primary, alias} or
+                    any((primary, primary) not in cells or any((alias, cell) not in cells for cell in alias_cells)
+                        for cells in profile_cells.values())):
+                raise ValueError(f"ORMPC026 invalid quantified field comparison on {row['DocumentationId']}")
+            continue
+        if row["DocumentationId"] in metadata_names:
+            operation, alias, rule = metadata_names[row["DocumentationId"]]
+            if (row["OperationId"] != operation or row["AvailabilityId"] != operation or row["ResultRuleId"] != rule or
+                    row.get("SourceAliases") != [alias] or operations.get(key) != {operation, alias} or
+                    any((name, name) not in cells for cells in profile_cells.values() for name in (operation, alias))):
+                raise ValueError(f"ORMPC026 invalid metadata source alias for {row['DocumentationId']}")
             continue
         source_names = record_origins.get(row["DocumentationId"])
         if source_names or "SourceAliases" in row or row["ResultRuleId"] == "composite.record-origin":
@@ -376,14 +541,14 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                 raise ValueError(f"ORMPC026 invalid shared JSON constructor routes for {row['DocumentationId']}")
             continue
         if row["DeclaringType"] == "Korda.Orm.JsonModelOperations" and (access := re.fullmatch(
-                r"(Get|With)Json(GetAttribute|GetElement|Keys|Insert|Remove|Replace|Set)(AsText)?(Field|Attribute|Index|Path|Value)", row["MethodName"])):
+                r"(Get|With)Json(GetAttribute|GetElement|Keys|Insert|Remove|Replace|Set|ArrayLength|KeyExists)(AsText)?(Field|Attribute|Index|Path|Value|Json|Key)", row["MethodName"])):
             verb, function, text, member = access.groups()
             stem = (function + (text or "")).lower()
             action = ("read-" if verb == "Get" else "replace-") + member.lower()
             routes = [(kind, f"model.e13.{kind}{stem}.{action}") for kind in ("json", "jsonb")]
             arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
             if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
-                    row["ReceiverRole"] != "Field" or operations.get(key) != {op for _, op in routes} or
+                    row["ReceiverRole"] != ("None" if function == "KeyExists" else "Field") or operations.get(key) != {op for _, op in routes} or
                     any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
                 raise ValueError(f"ORMPC026 invalid shared JSON operand routes for {row['DocumentationId']}")
             continue
@@ -479,8 +644,8 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     row["ReceiverOperations"] != arms or any((op, op) not in cells for op in source_ops for cells in profile_cells.values())):
                 raise ValueError(f"ORMPC026 incorrect RETURNING model receiver or availability {row['DocumentationId']}")
             continue
-        if operations.get(key) == expected or "ReceiverOperations" in row:
-            if (operations.get(key) != expected or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or
+        if operations.get(key) == fixed_returning_operations or "ReceiverOperations" in row:
+            if (operations.get(key) != fixed_returning_operations or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or
                     row["AvailabilityId"] is not None or row.get("ReceiverOperations") != pairs or
                     any((entry["OperationId"], entry["AvailabilityId"]) not in cells for cells in profile_cells.values() for entry in pairs)):
                 raise ValueError(f"ORMPC026 invalid RETURNING receiver entries {row['DocumentationId']}")

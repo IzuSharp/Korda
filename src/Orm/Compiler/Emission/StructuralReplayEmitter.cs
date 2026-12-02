@@ -38,7 +38,9 @@ internal static class StructuralReplayEmitter
             .OrderBy(group => group[0].Syntax.SpanStart).ToArray();
         var names = groups.Select(group => group.First().Syntax.ToString()).ToArray();
         var members = groups.Select((_, i) => "Table" + i).ToArray();
-        var types = groups.Select(group => group.First().Type!.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)).ToArray();
+        var format = SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
+            SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
+        var types = groups.Select(group => group.First().Type!.ToDisplayString(format)).ToArray();
         string stateType = groups.Length == 1 ? types[0] : "(" + string.Join(", ", types.Zip(members, (type, member) => type + " " + member)) + ")";
         string state = groups.Length == 1 ? names[0] : "(" + string.Join(", ", names) + ")";
         string parameter = "__kordaTables";
@@ -57,7 +59,20 @@ internal static class StructuralReplayEmitter
         string argument = reserve ? $"new {Capture}({relationCount}), " : "";
         string invoke = reserve ? "ids.Replay(state, factory)" : "factory(state)";
         var captures = new List<string>();
-        if (recordInputs is { } input)
+        if (recordInputs is { RetainedValuesTable: { } values } retained)
+        {
+            int slot = Array.FindIndex(groups, group => group[0] is ILocalReferenceOperation read && SymbolEqualityComparer.Default.Equals(read.Local, values.Local));
+            if (slot < 0 || retained.Slots.Length != retained.RetainedValueOrdinals.Length)
+                throw new InvalidOperationException("The retained VALUES source lost its frozen input layout.");
+            string source = groups.Length == 1 ? "state" : "state." + members[slot];
+            foreach (var item in retained.Slots)
+            {
+                string carrier = item.Carrier.ToDisplayString(format);
+                int ordinal = retained.RetainedValueOrdinals[item.Ordinal];
+                captures.Add($"internal readonly global::Korda.Orm.CapturedParameter<{carrier}> C{item.Ordinal} = global::Korda.Orm.Compilation.CompiledSqlReplay.ReadRetainedValuesInput<{carrier}>({source}, {ordinal});");
+            }
+        }
+        else if (recordInputs is { } input)
         {
             for (int i = 0; i < input.NavigationCells.Length; ++i)
             {
@@ -65,8 +80,6 @@ internal static class StructuralReplayEmitter
                 int slot = Array.FindIndex(groups, group => group[0] is ILocalReferenceOperation local && SymbolEqualityComparer.Default.Equals(local.Local, cell.Record.Local));
                 if (slot < 0) throw new InvalidOperationException("Navigation lost a retained record source.");
                 string source = groups.Length == 1 ? "state" : "state." + members[slot];
-                var format = SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
-                    SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
                 string carrier = input.Slots[i].Carrier.ToDisplayString(format);
                 string row = ((INamedTypeSymbol)cell.Record.Local.Type).TypeArguments[0].ToDisplayString(format);
                 captures.Add($"internal readonly global::Korda.Orm.CapturedParameter<{carrier}> C{i} = global::Korda.Orm.Compilation.CompiledSqlValues.RecordParameter<{row}, {carrier}>({source}, {cell.Column}, global::Korda.Orm.SqlTypes.{cell.TypeMember});");

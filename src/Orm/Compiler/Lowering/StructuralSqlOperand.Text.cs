@@ -12,7 +12,8 @@ internal sealed partial class StructuralSqlOperand
         if (input is IPropertyReferenceOperation { Instance: IInvocationOperation getter } property &&
             property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
             property.Property.ContainingAssembly.Name == "System.Collections.Immutable" &&
-            matcher.Match(getter.TargetMethod).Binding?.ReplayRecipeId == "Korda.Orm.ScalarModelOperations.GetConcatWsValues" &&
+            matcher.Match(getter.TargetMethod).Binding?.ReplayRecipeId is
+                "Korda.Orm.ScalarModelOperations.GetConcatWsValues" or "Korda.Orm.AggregateModel.GetAggregateFields" &&
             Read(getter, getter.Type!) is ImmutableArray<SqlFieldOperand> members)
         {
             result = (property.Property.Name, property.Arguments) switch
@@ -37,10 +38,16 @@ internal sealed partial class StructuralSqlOperand
             return true;
         }
         if (TryCaptureText(call, binding, out result)) return true;
-        bool patternProducer = owner == nameof(PatternPredicates) && method.Name is nameof(PatternPredicates.Like) or nameof(PatternPredicates.NotLike) &&
+        bool patternProducer = owner == nameof(PatternPredicates) && method.Parameters.Length == 2 &&
+            method.Name is nameof(PatternPredicates.Like) or nameof(PatternPredicates.NotLike) or
+                nameof(PatternPredicates.LikeIgnoreCase) or nameof(PatternPredicates.NotLikeIgnoreCase) or
+                nameof(PatternPredicates.SimilarTo) or nameof(PatternPredicates.NotSimilarTo) &&
             method.Parameters[1].Type is INamedTypeSymbol { Name: nameof(Field<int>) or "QuantifiedQuery" };
+        bool patternOperand = owner == nameof(PatternModel) && method.Name is
+            nameof(PatternModel.GetPattern) or nameof(PatternModel.GetPatternValue) or
+            nameof(PatternModel.WithPattern) or nameof(PatternModel.WithPatternValue) or nameof(PatternModel.WithPatternEscape);
         bool escaped = owner == nameof(PatternPredicates) && binding.OperationId == "atom.a06.escape";
-        if (!escaped && !patternProducer && binding.ResultRuleId != "text.closed-model" &&
+        if (!escaped && !patternProducer && !patternOperand && binding.ResultRuleId != "text.closed-model" &&
             !(binding.ResultRuleId == "text.parameter" && windowHandles is not null)) return false;
         var args = new object?[method.Parameters.Length];
         foreach (var arg in call.Arguments)
@@ -52,6 +59,9 @@ internal sealed partial class StructuralSqlOperand
                     when formal.Type is not IArrayTypeSymbol { ElementType.SpecialType: SpecialType.System_Byte } =>
                         ReadTextFields(arg.Value),
                 { SpecialType: SpecialType.System_Char } when arg.Value.ConstantValue.Value is char c => c,
+                INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T,
+                    TypeArguments: [{ SpecialType: SpecialType.System_Char }] } when arg.Value is
+                    IConversionOperation { OperatorMethod: null, Operand.ConstantValue.Value: char c } => c,
                 _ => ReadOperatorOperand(arg.Value, formal.Type)
             };
         }
@@ -87,6 +97,18 @@ internal sealed partial class StructuralSqlOperand
             (nameof(PatternPredicates), nameof(PatternPredicates.NotLike), [Field<string> field, Field<string> pattern]) => field!.NotLike(pattern!),
             (nameof(PatternPredicates), nameof(PatternPredicates.Like), [Field<string> field, QuantifiedQuery<object> pattern]) => field!.Like(QuantifiedAs<string>(pattern)),
             (nameof(PatternPredicates), nameof(PatternPredicates.NotLike), [Field<string> field, QuantifiedQuery<object> pattern]) => field!.NotLike(QuantifiedAs<string>(pattern)),
+            (nameof(PatternPredicates), nameof(PatternPredicates.LikeIgnoreCase), [Field<string> left, Field<string> right]) => left!.LikeIgnoreCase(right!),
+            (nameof(PatternPredicates), nameof(PatternPredicates.NotLikeIgnoreCase), [Field<string> left, Field<string> right]) => left!.NotLikeIgnoreCase(right!),
+            (nameof(PatternPredicates), nameof(PatternPredicates.SimilarTo), [Field<string> left, Field<string> right]) => left!.SimilarTo(right!),
+            (nameof(PatternPredicates), nameof(PatternPredicates.NotSimilarTo), [Field<string> left, Field<string> right]) => left!.NotSimilarTo(right!),
+            (nameof(PatternPredicates), nameof(PatternPredicates.SimilarTo), [Field<string> left, QuantifiedQuery<object> right]) => left!.SimilarTo(QuantifiedAs<string>(right)),
+            (nameof(PatternPredicates), nameof(PatternPredicates.NotSimilarTo), [Field<string> left, QuantifiedQuery<object> right]) => left!.NotSimilarTo(QuantifiedAs<string>(right)),
+            (nameof(PatternModel), nameof(PatternModel.GetPattern), [Condition condition]) => condition.GetPattern(),
+            (nameof(PatternModel), nameof(PatternModel.GetPatternValue), [Condition condition]) => condition.GetPatternValue(),
+            (nameof(PatternModel), nameof(PatternModel.WithPattern), [Condition condition, IField field]) => condition.WithPattern(field),
+            (nameof(PatternModel), nameof(PatternModel.WithPatternValue), [Condition condition, IField field]) => condition.WithPatternValue(field),
+            (nameof(PatternModel), nameof(PatternModel.WithPatternEscape), [Condition condition, char escape]) => condition.WithPatternEscape(escape),
+            (nameof(PatternModel), nameof(PatternModel.WithPatternEscape), [Condition condition, null]) => condition.WithPatternEscape(null),
             (nameof(PatternPredicates), nameof(PatternPredicates.Escape), [Condition condition, char escape]) => condition.Escape(escape),
             (nameof(PatternModel), nameof(PatternModel.GetPatternEscape), [Condition condition]) => condition.GetPatternEscape(),
             (nameof(PatternModel), nameof(PatternModel.WithQuantifiedPattern), [Condition condition, QuantifiedQuery<object> pattern]) => condition.WithQuantifiedPattern(pattern),

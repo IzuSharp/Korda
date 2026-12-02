@@ -72,6 +72,32 @@ def verify_unrelated_corpus(root, head, current_operation):
     assert report(root, head)["AffectedCorpus"] == {"SourceFamilies": ["A02"], "Operations": []}
 
 
+def pending_catalog(root, directory, removed):
+    """Recreate a pre-admission snapshot for the missing-binding report controls."""
+    shutil.copytree(root, directory)
+    manifest, _ = source_catalog.read(directory / "catalog.json")
+    removed_keys = {binding_key(row) for row in removed}
+    for item in manifest["Files"]:
+        path = directory / item["Path"]
+        if path.parent.name != "operations":
+            continue
+        family, _ = source_catalog.read(path)
+        touched = False
+        for source in family["Signatures"]:
+            if source["Disposition"] not in {"accepted", "alias"}:
+                continue
+            keys = {source_catalog.public_method_key(method) for method in source["CSharpMethods"]}
+            if not removed_keys.isdisjoint(keys) or source["OperationId"] == "atom.a02.one":
+                source["Disposition"] = "required-planned"
+                source.pop("DispositionReason", None)
+                touched = True
+        if touched:
+            path.write_bytes(source_catalog.canonical(family))
+            item["Sha256"] = source_catalog.read(path)[1]
+    (directory / "catalog.json").write_bytes(source_catalog.canonical(manifest))
+    return directory
+
+
 def verify():
     verify_file_families(source_catalog.ROOT)
     with tempfile.TemporaryDirectory() as folder:
@@ -117,7 +143,8 @@ def verify():
         selected.write_bytes(source_catalog.canonical(bindings))
         report_file = Path(folder) / "missing" / "bindings.json"
         planned_file = Path(folder) / "source" / "pending.json"
-        summary = inspect(root, selected, missing_report=report_file, pending_sources=planned_file)[3]
+        before_admission = pending_catalog(root, Path(folder) / "before-admission", (value, returning))
+        summary = inspect(before_admission, selected, missing_report=report_file, pending_sources=planned_file)[3]
         pending, _ = source_catalog.read(planned_file)
         declarations = pending["Declarations"]
         assert len(declarations) == len({entry["Id"] for entry in declarations}) == summary["SignatureDispositions"]["required-planned"]
@@ -133,7 +160,7 @@ def verify():
             return source_catalog.public_method_key({key: val for key, val in row.items() if key != "Operations"})
         keys = [identity(row) for row in rows]
         assert keys == sorted(set(keys)) and len(keys) == summary["MissingBindings"]
-        assert gaps["SourceCatalogHash"] == source_catalog.read(root / "catalog.json")[1]
+        assert gaps["SourceCatalogHash"] == source_catalog.read(before_admission / "catalog.json")[1]
         assert gaps["MethodBindingsHash"] == source_catalog.read(selected)[1]
         # Keep the public field method in the source and actual assembly. Removing just its
         # compiler binding must invalidate the admitted upstream overload.
@@ -142,7 +169,7 @@ def verify():
         field_source = next(row for row in source_catalog.read(root / "operations/N01.json")[0]["Signatures"]
                             if row["DeclaringType"] == "org.jooq.Row1" and row["Signature"] == "Field<T1> field1()")
         field_path = Path(folder) / "missing-field.json"
-        field_path.write_bytes(source_catalog.canonical({**bindings, "Bindings": [b for b in bindings["Bindings"] if b is not field]}))
+        field_path.write_bytes(source_catalog.canonical({**bindings, "Bindings": [b for b in bindings["Bindings"] if b is not field] + [value, returning]}))
         assert field_source["Disposition"] == "accepted"
         try:
             inspect(root, field_path)
@@ -150,6 +177,32 @@ def verify():
             assert field_source["Id"] in str(error) and "no binding for Field1" in str(error)
         else:
             raise AssertionError("Admitted a row field whose exact overload had no compiler binding")
+        # Keep the independent case usable and remove only a different right-hand
+        # shape. The public TableLike overload can reach that shape too.
+        apply = next(row for row in bindings["Bindings"] if row["OperationId"] == "join.cross-apply" and
+                     row["GenericArity"] == 1 and row["ParameterTypes"][1] == "Korda.Orm.TableLike")
+        apply_source = next(row for row in source_catalog.read(root / "operations/Q02.json")[0]["Signatures"]
+                            if row["DeclaringType"] == "org.jooq.SelectJoinStep" and "crossApply(TableLike" in row["Signature"])
+        apply_cells = {("join.cross-apply", kind): "Native" for kind in
+                       ("independent", "correlated-derived", "correlated-transparent-group", "table-function")}
+        apply_profiles = {profile: apply_cells.copy() for profile in source_catalog.RULE_SETS}
+        apply_profiles["sqlite-3.45"][("join.cross-apply", "table-function")] = "Unimplemented"
+        try:
+            verify_admitted_signatures([apply_source], {binding_key(apply): apply}, apply_profiles)
+        except ValueError as error:
+            assert apply_source["Id"] in str(error) and "join.cross-apply/table-function" in str(error)
+        else:
+            raise AssertionError("Accepted a general APPLY table despite its incomplete table-function profile.")
+        hint = next(row for row in bindings["Bindings"] if row["OperationId"] == "join.model-hint")
+        hint_source = next(row for row in source_catalog.read(root / "operations/Q02.json")[0]["Signatures"]
+                           if row["OperationId"] == "join.model-hint")
+        hint_profiles = {profile: {("join.model-hint", "default"): "Native"} for profile in source_catalog.RULE_SETS}
+        try:
+            verify_admitted_signatures([hint_source], {binding_key(hint): hint}, hint_profiles)
+        except ValueError as error:
+            assert hint_source["Id"] in str(error) and "join.model-hint/requested-algorithm" in str(error)
+        else:
+            raise AssertionError("Admitted the hint setter without a route for an explicit algorithm.")
         cell_key = (field["OperationId"], field["AvailabilityId"])
         profile_states = {profile: {cell_key: "Native"} for profile in source_catalog.RULE_SETS}
         profile_states["sqlite-3.45"][cell_key] = "Unimplemented"

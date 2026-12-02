@@ -17,7 +17,7 @@ internal static class StructuralInputEmitter
 
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery input, CompiledSitePlan site, string owner, string row)
     {
-        if (!input.NavigationCells.IsDefault && input.Root.Syntax is ExpressionSyntax navigation)
+        if ((!input.NavigationCells.IsDefault || input.RetainedValuesTable is not null) && input.Root.Syntax is ExpressionSyntax navigation)
         {
             var (navEdits, navHelpers) = StructuralReplayEmitter.Build(input.RelationCount, input.SurroundingTables, navigation, owner,
                 $"global::Korda.Orm.Query<{row}>", recordInputs: input);
@@ -71,6 +71,22 @@ internal static class StructuralInputEmitter
                 var array = (IArrayTypeSymbol)argument.Parameter.Type;
                 var elements = original.ArgumentList.Arguments.Skip(ordinal).Select(a => a.Expression.ToString());
                 source = $"new {array.ElementType.ToDisplayString(TypeName)}[] {{ {string.Join(", ", elements)} }}";
+            }
+            if (input.Slots.FirstOrDefault(s => ReferenceEquals(s.Argument, argument) && s.DocumentValue is not null) is { DocumentValue: { } nested } document)
+            {
+                string carrier = ScalarValueType.CaptureKeyword(site.Captures[document.Ordinal]);
+                string name = "document" + ordinal;
+                string raw = RuntimeValuePlanner.SourceExpression(nested).ToString();
+                declarations.Add($"{Orm}CapturedParameter<{carrier}> {name}");
+                callArguments.Add($"{name}: {Orm}ParameterCapture.Capture({Orm}Sql.GetDataType<{carrier}>(), {raw})");
+                names[ordinal] = $"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.C{document.Ordinal})";
+                continue;
+            }
+            if (input.ClosedComparisonType is not null && ReferenceEquals(argument, declaration))
+            {
+                // The pure, closed receiver contributes only its canonical type on a template hit.
+                names[ordinal] = source;
+                continue;
             }
             if (ReferenceEquals(argument, declaration))
             {
@@ -132,7 +148,7 @@ internal static class StructuralInputEmitter
             }
             else names[ordinal] = source;
         }
-        if (declaredType is not null && input.Method.ResultRuleId is "relation.array-values" or "array.captured" or "comparison.captured" or "comparison.captured-array" or "subquery.captured-comparison")
+        if (input.ClosedComparisonType is null && declaredType is not null && input.Method.ResultRuleId is "relation.array-values" or "array.captured" or "comparison.captured" or "comparison.captured-array" or "subquery.captured-comparison")
         {
             fields.Add($"internal readonly {declaredType} Declaration;");
             assignments.Add("Declaration = declaration;");
@@ -153,7 +169,7 @@ internal static class StructuralInputEmitter
                 StructuralInputType.Characters => Orm + "SqlTypes.Text",
                 StructuralInputType.QuantifiedArray => Orm + "Sql.ArrayType(declaration).Type",
                 StructuralInputType.QueryColumn => $"(({Orm}Field<{slot.Carrier.ToDisplayString(TypeName)}>){Orm}ProjectionMetadata.Fields(declaration.Projection)[0]).Type",
-                StructuralInputType.FieldType => "declaration.Type",
+                StructuralInputType.FieldType => input.ClosedComparisonType is { } member ? Orm + "SqlTypes." + member : "declaration.Type",
                 StructuralInputType.Numeric => Orm + "SqlTypes." + ScalarValueType.Of(slot.Descriptor).Member,
                 StructuralInputType.Int32 => Orm + "SqlTypes.Int32",
                 StructuralInputType.Text => Orm + "SqlTypes.Text",
@@ -168,6 +184,11 @@ internal static class StructuralInputEmitter
                 throw RewriteVerifier.Invalid("The replay operand differs from the original capture.");
             string carrier = ScalarValueType.CaptureKeyword(capture);
             fields.Add($"internal readonly {Orm}CapturedParameter<{carrier}> C{slot.Ordinal};");
+            if (slot.DocumentValue is not null)
+            {
+                assignments.Add($"C{slot.Ordinal} = document{slot.Argument.Parameter.Ordinal};");
+                continue;
+            }
             string raw = "raw" + slot.Argument.Parameter!.Ordinal;
             if (slot.TypeSource == StructuralInputType.Characters)
                 raw = $"new string({raw} ?? throw new global::System.ArgumentNullException(\"characters\"))";

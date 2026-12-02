@@ -53,9 +53,7 @@ public sealed class PostgresTypeDeclaration<T>
     {
         if (Family != PostgresTypeFamily.Range || Type.Descriptor != range.TypeDescriptor || RangeElement is null)
             throw SqlSemanticBuilder.TypeMismatch("RangeContains");
-        SqlSemanticBuilder.RequireMatch(RangeElement, value.TypeDescriptor, "RangeContains.Element", allowNullablePair: true);
-        var element = QueryProjection.Payload(value);
-        return new(new RangeContainsNode(range.Node, element.Node), ParameterValues.MergeCaptured(range.Captured, element.Captured));
+        return SqlSemanticBuilder.RangeContains(range.Node, range.Captured, RangeElement, value);
     }
 
     internal Field<T> WithCodec(Field<T> parameter) =>
@@ -100,4 +98,14 @@ public static partial class Sql
     /// <summary>Tests membership in a typed PostgreSQL range without decoding or converting the range to text.</summary>
     public static Condition RangeContains<TRange,TElement>(PostgresTypeDeclaration<TRange> declaration, Field<TRange> range, Field<TElement> value) =>
         declaration.Contains(range, value);
+}
+
+internal static partial class SqlSemanticBuilder
+{
+    internal static Condition RangeContains(SqlNode range, ParameterValues captured, SqlTypeDescriptor elementType, IField value)
+    {
+        RequireMatch(elementType, value.TypeDescriptor, "RangeContains.Element", allowNullablePair: true);
+        var element = QueryProjection.Payload(value);
+        return new(new RangeContainsNode(range, element.Node), ParameterValues.MergeCaptured(captured, element.Captured));
+    }
 }

@@ -40,7 +40,7 @@ class Case:
 
 def documentation_id(method):
     def name(t):
-        return re.sub(r"`\d+<", "{", t).replace(">", "}").replace("!!", "``")
+        return re.sub(r"`\d+<", "{", t).replace(">", "}").replace("!!", "``").replace("!", "`")
     arity = f"``{method['GenericArity']}" if method["GenericArity"] else ""
     parameters = ",".join(name(p["Type"]) for p in method["Parameters"])
     return f"M:{method['DeclaringType']}.{method['MethodName']}{arity}" + (f"({parameters})" if parameters else "")

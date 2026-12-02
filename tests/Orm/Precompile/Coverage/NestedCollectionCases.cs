@@ -16,7 +16,7 @@ internal static class NestedCollectionCases
         ImmutableArray<ProfileCandidate> profiles = [new("pg", PostgreSqlProfile.Create(), "rows"),
             new("sq", SqliteProfile.Create(), "rows"), new("my", MySqlProfile.Create(0), "rows"),
             new("ma", MariaDbProfile.Create(0), "rows")];
-        for (int degree = 1; degree <= 22; degree++)
+        for (int degree = 0; degree <= 22; degree++)
         {
             string prefix = Path.Combine(directory, $"NestedSources{degree:D2}");
             var expected = File.ReadLines(prefix + ".ids").ToHashSet(StringComparer.Ordinal);
@@ -46,10 +46,10 @@ internal static class NestedCollectionCases
                 foreach (var profile in profiles)
                     if (!templates.TryGetValue(profile.Name, out var template) ||
                         template.Result?.Members is not [{ Name: "Items", Kind: ResultMemberKind.Collection, Nested: { } nested }] ||
-                        nested.JsonMembers.Length != degree || nested.JsonMembers.Any(cell => cell.LogicalType != SqlTypes.Int32.Descriptor))
+                        nested.JsonMembers.Length != (degree == 0 ? 2 : degree) || nested.JsonMembers.Any(cell => cell.LogicalType != SqlTypes.Int32.Descriptor))
                         throw new InvalidDataException($"{operation} degree {degree} lost its physical collection layout on {profile.Name}.");
             }
-            if (ordinary != 2 || expected.Count != 0)
+            if (ordinary != (degree == 0 ? 4 : 2) || expected.Count != 0)
                 throw new InvalidDataException($"Incomplete ordinary or compiled collection coverage at degree {degree}.");
         }
     }

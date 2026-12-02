@@ -8,31 +8,66 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal static class StructuralQueryCompiler
 {
+    // An inspection of a closed predicate yields a real Field<T>. Its raw comparison
+    // operand uses the same snapshot and replay operation as the other raw comparisons.
+    internal static MethodBinding? InputBinding(IInvocationOperation call, KnownMethodMatcher matcher)
+    {
+        var binding = matcher.Match(call.TargetMethod).Binding;
+        if (binding is not { ResultRuleId: "condition.three-valued", EvaluationRecipeId: "capture.after-inputs",
+                ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.RuntimeValue }] } ||
+            call.TargetMethod.ContainingType.Name != nameof(FieldOperations) ||
+            call.TargetMethod.Name is not (nameof(FieldOperations.Eq) or nameof(FieldOperations.Ne) or nameof(FieldOperations.Gt) or
+                nameof(FieldOperations.Ge) or nameof(FieldOperations.Lt) or nameof(FieldOperations.Le)))
+            return binding;
+        var subject = call.Arguments.Single(argument => argument.Parameter!.Ordinal == 0);
+        bool inspectsPredicate = subject.Value.DescendantsAndSelf().OfType<IInvocationOperation>().Any(operand =>
+            operand.TargetMethod.ContainingType.Name == nameof(PredicateModel) &&
+            matcher.Match(operand.TargetMethod).Binding?.ResultRuleId == "comparison.closed");
+        return inspectsPredicate ? binding with { ResultRuleId = "comparison.captured" } : binding;
+    }
+
     internal static bool IsStructural(IInvocationOperation source, MethodBinding binding, KnownMethodMatcher matcher,
         out ImmutableArray<IInvocationOperation> capturedCalls)
     {
         bool structuralField = source.Descendants().OfType<IPropertyReferenceOperation>().Any(p =>
             p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId is "declared.closed-fragment" or "relation.named-columns" or "model.collection" or "mutation.delta-table" or "composite.record-origin");
-        bool capturedWindow = false, valueInputs = false, operatorModel = false;
+        bool retainedAggregate = false;
+        bool capturedWindow = false, valueInputs = false, operatorModel = false, joinInspection = false;
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
         {
-            var nested = matcher.Match(call.TargetMethod).Binding;
+            var nested = InputBinding(call, matcher);
             var rule = nested?.ResultRuleId;
-            if (nested?.OperationId == "row.quantified" && call.Descendants().OfType<ILocalReferenceOperation>()
+            if (nested?.OperationId is { } operation && (operation.StartsWith("join.model-", StringComparison.Ordinal) ||
+                operation.StartsWith("join.kind-metadata", StringComparison.Ordinal) ||
+                operation.StartsWith("join.inverse-key", StringComparison.Ordinal) &&
+                (binding.OperationId != "select.projection" || !IsProvenInverseKeyLiteral(call, matcher))))
+                joinInspection = true;
+            if (nested?.OperationId is "row.quantified" or "atom.a05.exists" or "atom.a05.notExists" &&
+                call.Descendants().OfType<ILocalReferenceOperation>()
                 .Any(read => read.Type?.ToDisplayString() == "Korda.Orm.Table"))
                 structuralField = true;
             if (rule is "query.select-model" or "query.table-coercion") structuralField = true;
+            if (binding.ResultRuleId == "metadata.cte-select" && rule is "metadata.cte-prefix" or "metadata.cte-list")
+                structuralField = true;
             if (rule is "metadata.scope-field" or "metadata.star-projection" &&
                 !InsideMetadataLiteral(call, matcher))
                 structuralField = true;
 
-            if (rule == "atom.typed-field") structuralField = true;
+            if (binding.OperationId == "select.having" && nested?.SemanticRecipeId == "Korda.Orm.Sql.Cte")
+                valueInputs = true;
+            if (binding.OperationId == "select.from" && nested is not null &&
+                AggregateFieldRecipes.Function(nested) is not null &&
+                source.Arguments.Any(arg => arg.Parameter?.Ordinal == 1 && Unwrap(arg.Value) is ILocalReferenceOperation))
+                retainedAggregate = true;
+            if (rule == "atom.typed-field" || nested?.OperationId == "model.e07.getAggregateFields") structuralField = true;
             if (binding.ResultRuleId != "projection.dto" && rule == "field.alias" &&
                 call.Arguments.Any(a => a.Parameter is { Ordinal: 1, Type.SpecialType: SpecialType.System_String } &&
                 !a.Value.ConstantValue.HasValue)) structuralField = true;
             if (rule == "operator.closed") operatorModel = true;
-            if (rule is "routine.closed" or "aggregate.filter" || nested?.OperationId == "query.qualify") valueInputs = true;
+            if (rule is "routine.closed" or "aggregate.filter" or "document.closed-query" or "document.closed-access" or "document.closed-change" || nested?.OperationId == "query.qualify") valueInputs = true;
+            if (nested?.OperationId == "atom.a02.value" && (WithinJoinTemplate(call, matcher) || WithinFilterBindings(call, matcher)))
+                valueInputs = true;
             if (nested?.OperationId == "atom.a05.in.fields") valueInputs = true;
             if (binding.ResultRuleId == "cte.closed-select" && nested?.SemanticRecipeId == "Korda.Orm.Sql.Cte")
                 valueInputs = true;
@@ -50,16 +85,23 @@ internal static class StructuralQueryCompiler
                 matcher.Match(call.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" })]
             : []);
         if (capturedWindow) return false;
+        if (joinInspection && binding.OperationId is "select.from" or "select.projection" or "select.where") return true;
         if (binding.ResultRuleId is "query.select-model" or "query.table-coercion" or "query.grouping" or "aggregate.deferred-mode" or "aggregate.filter" or "query.operand-witness" or "aggregate.captured-separator" or "aggregate.separator-parameter" or "document.table" or "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "comparison.closed" or "xml.closed" or "aggregate.percentile" or "aggregate.percentile-parameter" or "aggregate.captured-percentile" or "aggregate.closed-order" or "aggregate.row-count" or "aggregate.table-count" or "aggregate.closed-model" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size" or "sequence.closed-options" ||
-            operatorModel && binding.OperationId == "select.from" || structuralField && binding.OperationId is "select.projection" or "select.where")
+            (operatorModel || retainedAggregate) && binding.OperationId == "select.from" || structuralField && binding.OperationId is "select.projection" or "select.where")
             return true;
         if (structuralField && binding.ResultRuleId == "metadata.cte-select") return true;
+        if (binding.OperationId == "select.where" && source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value is IInvocationOperation from &&
+            matcher.Match(from.TargetMethod).Binding?.OperationId == "select.from" &&
+            from.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 1) is { } table && Unwrap(table.Value) is ILocalReferenceOperation local &&
+            local.Type?.ToDisplayString() == typeof(Table).FullName && Prove(source, matcher, out _) is not null)
+            return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&
             Unwrap(projection.Value) is IInvocationOperation window &&
             (matcher.Match(window.TargetMethod).Binding?.ResultRuleId == "window.closed" ||
              matcher.Match(window.TargetMethod).Binding?.OperationId == "atom.a02.literal" &&
              window.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "window.closed")))
             return true;
+        if (binding.ResultRuleId == "cte.mutation-body" && StructuralSqlOperand.IsReturningCommand(source)) return true;
         if (binding.ResultRuleId is "declared.closed-fragment" or "metadata.star-projection" or "mutation.returning-model" or "cte.row-body" or "cte.query-model" or "relation.closed-join" or "query.closed-filter" or "query.closed-lock" or "relation.closed-source") return true;
         if ((binding.OperationId is "query.order" or "select.from" || binding.ReplayRecipeId == "Korda.Orm.QueryOperations.LimitLiteral") &&
             source.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0)?.Value
@@ -68,11 +110,45 @@ internal static class StructuralQueryCompiler
         return binding.OperationId == "select.from" && source.Arguments.Any(arg =>
             arg.Parameter?.Ordinal == 1 && Unwrap(arg.Value) switch
             {
+                ILocalReferenceOperation local when StructuralSqlOperand.IsRetainedRelation(local, matcher) => true,
                 ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "DataChangeDeltaTable", ContainingAssembly.Name: "Korda.Orm.Language" } } => true,
+                IInvocationOperation table when matcher.Match(table.TargetMethod).Binding?.ReplayRecipeId == "Korda.Orm.AggregateModel.GetCountTable" => true,
                 IInvocationOperation relation => matcher.Match(relation.TargetMethod).Binding?.ResultRuleId is "declared.closed-fragment" or "relation.record-values" or "relation.named-columns" or "relation.array-field" or "relation.array-values" or "mutation.delta-table" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "relation.physical-locator" or "relation.closed-join" or "relation.closed-source" or "document.table",
                 IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.ResultRuleId is "composite.record-origin" or "relation.closed-join" or "relation.closed-source" or "document.table",
                 _ => false
             });
+    }
+
+    internal static bool WithinJoinTemplate(IInvocationOperation value, KnownMethodMatcher matcher)
+    {
+        for (var parent = value.Parent; parent is not null; parent = parent.Parent)
+            if (parent is IArgumentOperation { Parameter.Type: IArrayTypeSymbol array, Parent: IInvocationOperation join } &&
+                array.ElementType.ToDisplayString() == typeof(SqlTemplatePart).FullName &&
+                matcher.Match(join.TargetMethod).Binding?.ResultRuleId == "relation.closed-join")
+                return true;
+        return false;
+    }
+
+    private static bool IsProvenInverseKeyLiteral(IOperation operation, KnownMethodMatcher matcher)
+    {
+        for (var parent = operation.Parent; parent is not null; parent = parent.Parent)
+            if (parent is IArgumentOperation { Parameter.Ordinal: 0, Parent: IInvocationOperation literal } argument &&
+                matcher.Match(literal.TargetMethod).Binding?.OperationId == "atom.a02.literal")
+                return NameInspectionLiteral.Read(argument.Value, matcher, out _) is not null;
+        return false;
+    }
+
+    private static bool WithinFilterBindings(IInvocationOperation value, KnownMethodMatcher matcher)
+    {
+        for (var parent = value.Parent; parent is not null; parent = parent.Parent)
+        {
+            if (parent is not IArgumentOperation { Parameter: { } parameter, Parent: IInvocationOperation filter } ||
+                filter.TargetMethod.ContainingType.Name != nameof(SelectFilters) ||
+                matcher.Match(filter.TargetMethod).Binding is not { ResultRuleId: "query.closed-filter" }) continue;
+            return parameter.Type.ToDisplayString() == typeof(IField).FullName ||
+                parameter.Type is IArrayTypeSymbol array && array.ElementType.ToDisplayString() == typeof(IField).FullName;
+        }
+        return false;
     }
 
     private static bool InsideMetadataLiteral(IOperation operation, KnownMethodMatcher matcher)
@@ -101,13 +177,13 @@ internal static class StructuralQueryCompiler
     {
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
-        var reader = new StructuralSqlOperand(matcher, recipes);
+        var reader = new StructuralSqlOperand(matcher, recipes) { ReadProjectedColumns = StructuralSqlOperand.IsReturningCommand(source) };
         try
         {
             if (reader.Read(source, source.Type!) is IStatementPart statement &&
                 statement is Query<object> or ReturningMutation<object> && reader.IncludesStructuralQuery)
             {
-                if ((reader.IncludesArrayLambda || reader.IncludesTypedAtom) && statement is Query<object> query) QueryValidator.Validate(query.Node);
+                if (statement is Query<object> query) QueryValidator.Validate(query.Node);
                 problem = null;
                 return new(source, statement, recipes.ToImmutable(), ids.Used, [.. reader.TableReads]) { ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
             }

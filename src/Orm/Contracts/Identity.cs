@@ -32,14 +32,22 @@ public readonly record struct RelationId(long Value)
         private readonly long start;
         private readonly int limit;
         private readonly bool countOnly;
+        private readonly int firstCount;
+        private readonly long secondStart;
         internal int Used { get; private set; }
 
         internal AllocationScope(long start = 0, int limit = int.MaxValue)
         {
             previous = scope;
             this.start = start;
-            this.limit = limit;
+            this.limit = firstCount = limit;
             scope = this;
+        }
+
+        internal AllocationScope(long start, int count, long nextStart, int nextCount) : this(start, checked(count + nextCount))
+        {
+            firstCount = count;
+            secondStart = nextStart;
         }
 
         private AllocationScope(bool countOnly) : this() => this.countOnly = countOnly;
@@ -54,7 +62,8 @@ public readonly record struct RelationId(long Value)
                 return previous?.Take() ?? new(Interlocked.Increment(ref next));
             }
             if (Used == limit) throw new InvalidOperationException("The DDL replay exceeded its reserved relation identities.");
-            return new(unchecked(start + ++Used));
+            int ordinal = ++Used;
+            return new(ordinal <= firstCount ? unchecked(start + ordinal) : unchecked(secondStart + (ordinal - firstCount)));
         }
 
         public void Dispose() => scope = previous;

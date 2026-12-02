@@ -34,14 +34,22 @@ internal static partial class StaticTemplateEmitter
 
     internal static string DeclarationReference(PostgresDeclarationRecipe declaration)
     {
-        var name = declaration.DomainName ?? declaration.EnumName;
+        if (declaration.DriverRange is { } range)
+        {
+            var element = range.ElementMember;
+            var value = declaration.ValueType;
+            var qualified = declaration.RangeName!;
+            return $"{Orm}Sql.PostgresRange({Orm}Sql.Name({Literal(qualified.Segments[0])}, {Literal(qualified.Segments[1])}), {Orm}SqlTypes.{element}, " +
+                $"{Literal(declaration.CodecId)}, static ({value.Keyword} input) => input, {Orm}SqlNullability.{value.Descriptor.Nullability})";
+        }
+        var name = declaration.DomainName ?? declaration.EnumName ?? declaration.ExtensionName ?? declaration.NetworkName;
         if (name is null) return Orm + "AdvancedTypeCatalog." + declaration.Member;
         var type = declaration.ValueType;
         var descriptor = type.Descriptor;
         string carrier = type.Keyword;
         if (descriptor.Nullability == SqlNullability.Nullable && (descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity ||
-            descriptor.ClrIdentity == SqlTypes.Binary.Descriptor.ClrIdentity)) carrier += "?";
-        string family = declaration.DomainName is not null ? "Domain" : "Enum";
+            descriptor.ClrIdentity == SqlTypes.Binary.Descriptor.ClrIdentity || declaration.ExtensionName is not null || declaration.IsReferenceDomain)) carrier += "?";
+        string family = declaration.ExtensionName is not null || declaration.NetworkName is not null ? declaration.Member : declaration.DomainName is not null ? "Domain" : "Enum";
         string identifier = $"{Orm}Sql.Name({Literal(name.Segments[0])}, {Literal(name.Segments[1])})";
         return $"{Orm}Sql.PostgresType<{carrier}>({Orm}PostgresTypeFamily.{family}, {identifier}, {Literal(declaration.CodecId)}, " +
             $"static value => value, {Orm}SqlNullability.{descriptor.Nullability}, {WriteFacets(descriptor.Facets)})";
@@ -57,7 +65,7 @@ internal static partial class StaticTemplateEmitter
     };
 
     private static string RuntimeType(SqlTypeDescriptor descriptor) =>
-        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : ArrayCaptureCarrier.Keyword(descriptor) ?? ScalarValueType.Of(descriptor).Keyword;
+        NullableColumnTypes.TryGetValue(descriptor.ClrIdentity, out var name) ? name : PostgresDriverRange.Keyword(descriptor) ?? ArrayCaptureCarrier.ResultKeyword(descriptor) ?? ScalarValueType.Of(descriptor).Keyword;
 
     internal static string FieldType(SqlTypeDescriptor descriptor) =>
         descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity && descriptor.Nullability == SqlNullability.Nullable
@@ -103,6 +111,8 @@ internal static partial class StaticTemplateEmitter
             template.TemplateId.Value is not { Length: 64 } id || id.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')))
             throw RewriteVerifier.Invalid("Inconsistent flat template metadata.");
 
+        if (singleColumnType?.EndsWith('?') == true && (portable?.IsReferenceDomain == true || result.Columns[0].Type.RuntimeClrType is { IsValueType: false }))
+            singleColumnType = singleColumnType[..^1];
         if (portable is not null && (!portable.UsesPortableCarrier || result.Columns is not [var only] ||
             only.Type != portable.ValueType.Descriptor || only.ConversionId != portable.CodecId || singleColumnType != portable.ValueType.Keyword ||
             template.Parameters.Any(p => p.Type != portable.ValueType.Descriptor))) throw RewriteVerifier.Invalid("Invalid declared PostgreSQL scalar projection.");
@@ -115,8 +125,7 @@ internal static partial class StaticTemplateEmitter
             if (member.Kind != ResultMemberKind.Scalar || member.Nested is not null || member.FirstOrdinal != i ||
                 member.Width != 1 || column.Ordinal != i)
                 throw RewriteVerifier.Invalid("The SQL result does not have contiguous scalar columns.");
-            var type = singleColumnType is { } carrier && carrier.EndsWith('?') && column.Type.RuntimeClrType is { IsValueType: false }
-                ? carrier[..^1] : singleColumnType ?? RuntimeType(column.Type);
+            var type = singleColumnType ?? RuntimeType(column.Type);
             columns.Add($"new {Orm}ResultColumn({i}, {Literal(column.Alias)}, {Descriptor(column.Type, type, portable)}, {Literal(column.ConversionId)})");
             members.Add($"new {Orm}ResultMember({Literal(member.Name)}, {i}, 1, {Orm}ResultMemberKind.Scalar, {Descriptor(member.LogicalType, type, portable)})");
         }

@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
@@ -28,7 +29,7 @@ internal static partial class NameInspectionLiteral
             nameof(ProjectionMetadata.IndexOf) => call.TargetMethod.Parameters[1].Type.Name switch
             {
                 nameof(SqlName) => projection.IndexOf(Identifier(args[1])),
-                nameof(IField) => projection.IndexOf(ClosedIntegerField(args[1], matcher, bindings, allowAlias: true)),
+                nameof(IField) => projection.IndexOf(ClosedField(args[1], matcher, bindings)),
                 _ => projection.IndexOf(Text(args[1]))
             },
             nameof(ProjectionMetadata.Field) => Field(),
@@ -40,19 +41,19 @@ internal static partial class NameInspectionLiteral
         SqlName Identifier(IOperation input) => Name(input, matcher, bindings) ?? throw new UnprovenOperand();
         IField Field()
         {
-            if (args.Length == 3)
+            try
             {
-                if (args[2].SemanticModel is not { } model || !ScalarExpressionPlanner.KnownDescriptor(model, args[2], nameof(SqlTypes.Int32)))
-                    throw new UnprovenOperand();
-                return args[1].ConstantValue switch
+                if (args.Length == 3)
                 {
-                    { HasValue: true, Value: int i } => projection.Field(i, SqlTypes.Int32),
-                    { HasValue: true, Value: string s } => projection.Field(s, SqlTypes.Int32),
-                    _ => projection.Field(Identifier(args[1]), SqlTypes.Int32)
-                };
+                    object key = args[1].ConstantValue is { HasValue: true, Value: int or string } constant
+                        ? constant.Value : Identifier(args[1]);
+                    return (IField)StructuralDocumentConstructor.WithType(ClosedDescriptor(args[2], matcher, bindings),
+                        new FieldByType(projection, key), args[2]);
+                }
+                if (call.TargetMethod.Arity == 2)
+                    return (IField)StructuralFieldDispatch.Visit(ClosedField(args[1], matcher, bindings), new ProjectedField(projection), args[1])!;
             }
-            if (call.TargetMethod.Arity == 2)
-                return projection.Field(ClosedIntegerField(args[1], matcher, bindings, allowAlias: true));
+            catch (StructuralSqlOperand.Unproved) { throw new UnprovenOperand(); }
             return args[1].ConstantValue switch
             {
                 { HasValue: true, Value: int i } => projection.Field(i),
@@ -71,9 +72,25 @@ internal static partial class NameInspectionLiteral
                 "int" => projection.Fields(items.Select(v => v.ConstantValue is { HasValue: true, Value: int i } ? i : throw new UnprovenOperand()).ToArray()),
                 "string" => projection.Fields(items.Select(Text).ToArray()),
                 "Korda.Orm.SqlName" => projection.Fields(items.Select(Identifier).ToArray()),
-                "Korda.Orm.IField" => projection.Fields(items.Select(v => (IField)ClosedIntegerField(v, matcher, bindings, allowAlias: true)).ToArray()),
+                "Korda.Orm.IField" => projection.Fields(items.Select(v => ClosedField(v, matcher, bindings)).ToArray()),
                 _ => throw new UnprovenOperand()
             };
         }
+    }
+
+    private sealed record FieldByType(Projection<DynamicRecord> Projection, object Key) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type) => Key switch
+        {
+            int ordinal => Projection.Field(ordinal, type),
+            string name => Projection.Field(name, type),
+            SqlName name => Projection.Field(name, type),
+            _ => throw new UnprovenOperand()
+        };
+    }
+
+    private sealed record ProjectedField(Projection<DynamicRecord> Projection) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => Projection.Field(field);
     }
 }

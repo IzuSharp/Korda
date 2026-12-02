@@ -1,0 +1,49 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class InsertInputConsumer
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        foreach (string sql in new[] {
+            "CREATE TEMPORARY TABLE IF NOT EXISTS write_input_rows(id INTEGER NOT NULL DEFAULT 341,v INTEGER NOT NULL DEFAULT 512)",
+            "CREATE TEMPORARY TABLE IF NOT EXISTS write_input_source(id INTEGER NOT NULL,v INTEGER NOT NULL)",
+            "DELETE FROM write_input_source", "INSERT INTO write_input_source VALUES(201,707),(202,708)" })
+        { command.CommandText = sql; command.ExecuteNonQuery(); }
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Read each physical variable-degree record through the ordinary session before the INSERT captures it.")]
+    internal static DynamicRecord Read(OrmSession session, int key)
+    {
+        var source = Table.Define(Sql.Name("write_input_source"));
+        var id = source.Column("id",SqlTypes.Int32);
+        var value = source.Column("v",SqlTypes.Int32);
+        return Sql.SelectDynamic(id,value).From(source).Where(id.Eq(Sql.Value(key))).First(session);
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, DatabaseFamily family, string declaration,
+        string action, string count, string mode, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        _ = (family,action,mode);
+        using var command = db.CreateCommand();
+        foreach (var apply in new[] {ordinary,compiled})
+        {
+            command.CommandText = "DELETE FROM write_input_rows"; command.ExecuteNonQuery();
+            command.CommandText = "INSERT INTO write_input_rows VALUES(999,811)"; command.ExecuteNonQuery();
+            if (apply(session) != (count == "2" ? 2 : 1)) throw new InvalidDataException(declaration + " returned the wrong inserted count.");
+            command.CommandText = "SELECT id,v FROM write_input_rows ORDER BY id";
+            using var rows = command.ExecuteReader();
+            if (count == "0") Check(341,512); else Check(201,707);
+            if (count == "2") Check(202,708);
+            Check(999,811);
+            if (rows.Read()) throw new InvalidDataException(declaration + " inserted extra rows.");
+            void Check(int id, int value)
+            {
+                if (!rows.Read() || rows.GetInt32(0) != id || rows.GetInt32(1) != value)
+                    throw new InvalidDataException(declaration + " changed an ordered input or its defaults at " + id);
+            }
+        }
+    }
+}

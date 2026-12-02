@@ -26,6 +26,31 @@ internal static partial class NameInspectionLiteral
          method.ContainingType.Name == nameof(Sql) && method.Name == nameof(Sql.Multiset) &&
              method.Parameters is [{ Type: INamedTypeSymbol { Name: "SqlTableRow", Arity: 1 } }]);
 
+    internal static string? DeclaredBagAlias(IArgumentOperation argument, KnownMethodMatcher matcher, out string reason)
+    {
+        try
+        {
+            reason = string.Empty;
+            return BagAlias(argument, matcher, ImmutableArray.CreateBuilder<MethodBinding>());
+        }
+        catch (UnprovenOperand) { reason = "ORMPC004"; }
+        catch (Exception error) when (error is KordaOrmException or ArgumentException) { reason = "ORMPC008"; }
+        return null;
+    }
+
+    private static string BagAlias(IArgumentOperation a, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        string alias = a.Parameter!.Type.Name switch
+        {
+            nameof(SqlName) => Sql.ColumnSegment(Name(a.Value, matcher, bindings) ?? throw new UnprovenOperand()),
+            nameof(IField) => Sql.ColumnName(ClosedField(a.Value, matcher, bindings)),
+            _ when a.Parameter.Type.SpecialType == SpecialType.System_String => Text(a.Value),
+            _ => throw new UnprovenOperand()
+        };
+        _ = Sql.One().As(alias);
+        return alias;
+    }
+
     internal static RetainedTableBag? ReadTableBag(IInvocationOperation call, KnownMethodMatcher matcher, out string reason)
     {
         reason = "ORMPC003";
@@ -49,14 +74,7 @@ internal static partial class NameInspectionLiteral
             string? alias = null;
             if (call.Instance is not null && call.Arguments is [var a])
             {
-                alias = a.Parameter!.Type.Name switch
-                {
-                    nameof(SqlName) => Sql.ColumnSegment(Name(a.Value, matcher, bindings) ?? throw new UnprovenOperand()),
-                    nameof(IField) => Sql.ColumnName(ClosedField(a.Value, matcher, bindings)),
-                    _ when a.Parameter.Type.SpecialType == SpecialType.System_String => Text(a.Value),
-                    _ => throw new UnprovenOperand()
-                };
-                _ = Sql.One().As(alias);
+                alias = BagAlias(a, matcher, bindings);
             }
             return new(local, query, alias, bindings.ToImmutable());
         }

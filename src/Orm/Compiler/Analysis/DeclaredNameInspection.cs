@@ -13,7 +13,7 @@ internal static partial class NameInspectionLiteral
             operand = conversion.Operand;
         if (operand is ILocalReferenceOperation local && local.Type is INamedTypeSymbol { ContainingNamespace.Name: "Orm" } carrier &&
             carrier.ContainingAssembly.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" or "Korda.Orm.Types" &&
-            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or "TableIdentity" or "SqlEmbeddableType" or "SqlEnumLabels" or "SqlEnumLabel" or "SqlFieldBinding" or "StaticConversion" or "SqlColumnDefinition" or "SqlColumnGenerator" or "SqlGeneratorContext" or "DdlBuilder" or "SqlComposite" or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(Asterisk) or
+            carrier.Name is nameof(Table) or "Field" or "SqlTableRow" or nameof(SqlTableMetadata) or "TableIdentity" or "SqlEmbeddableType" or "SqlEnumLabels" or "SqlEnumLabel" or "SqlFieldBinding" or "StaticConversion" or "SqlColumnDefinition" or "SqlColumnGenerator" or "SqlGeneratorContext" or "DdlBuilder" or "SqlComposite" or nameof(SqlSchema) or nameof(SqlConstraint) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(MergeBuilder) or nameof(MergeModelAction) or nameof(InsertBuilder) or nameof(WithClause) or nameof(ConflictBuilder) or nameof(InsertConflictOptions) or nameof(InsertSourceOptions) or nameof(InsertSetRows) or nameof(InsertConflictUpdate) or nameof(Asterisk) or
                 nameof(RoutineParameter<int>) or nameof(RoutineParameterMetadata) or nameof(RoutineMetadata))
             return RetainedLocal(local, matcher, bindings);
         if (operand is IInvocationOperation factory && ConversionDeclaration(factory, matcher, bindings) is { } conversionValue) return conversionValue;
@@ -62,6 +62,7 @@ internal static partial class NameInspectionLiteral
                 ImmutableArray<ISqlSequenceDeclaration> sequences => ItemOrLength(sequences),
                 ImmutableArray<SqlConstraint> constraints => ItemOrLength(constraints),
                 ImmutableArray<SqlKeyColumn> keyColumns => ItemOrLength(keyColumns),
+                ImmutableArray<SqlIndexKey> indexKeys => ItemOrLength(indexKeys),
                 ImmutableArray<MergeModelAction> actions => ItemOrLength(actions),
                 ImmutableArray<MutationField> mutationFields => ItemOrLength(mutationFields),
                 ImmutableArray<MutationAssignment> assignments => ItemOrLength(assignments),
@@ -75,6 +76,9 @@ internal static partial class NameInspectionLiteral
         if (call is not null && (binding.ResultRuleId == "composite.closed" && method.Name == nameof(Sql.Composite) ||
             binding.OperationId == "d04.create-index.on"))
             return SchemaMemberDeclaration(call, binding, matcher, bindings);
+        if (call is not null && (binding.ResultRuleId == "ddl.index-inspection" ||
+            binding.OperationId is "d04.create-index-where.where" or "model.d04.createindex.WithTable"))
+            return IndexMetadata(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.named-type-member" && call is not null) return NamedTypeMember(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.field-binding") return RegisteredBindingMember(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.generator") return GeneratorMember(operand, binding, matcher, bindings);

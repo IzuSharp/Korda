@@ -36,7 +36,7 @@ internal sealed partial class ScalarExpressionEmitter
         DocumentScalar.ModelRead(node.Binding.OperationId) || DocumentScalar.ModelReplace(node.Binding.OperationId) || TemporalFieldRecipes.Function(node.Binding).HasValue || AggregateFieldRecipes.Function(node.Binding).HasValue ||
         ScalarModelSlot.Replacement(node.Binding) is not null || ScalarModelSlot.Operand(node.Binding) is not null ||
         node.Binding.OperationId == "comparison.quantified" || ScalarComparisonRecipe.Matches(node.Binding.OperationId) || ArithmeticRecipe.Kind(node.Binding).HasValue || TextFieldRecipes.Has(node.Binding) || TextFieldRecipes.IsMeasure(node.Binding) || node.Binding.OperationId is
-        ("nested.multiset" or "nested.collect" or "query.order" or "query.seek" or "order.key" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "metadata.a01.row.field" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "metadata.a01.field.as" or "select.projection-shape" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
+        ("nested.multiset" or "nested.collect" or "query.order" or "query.seek" or "order.key" or "model.n01.multisetsource.read-query" or "model.n01.multiset.read-table" or "model.n01.rowisnull.read-field" or "model.n01.multisetagg.read-row" or "row.static-mapping" or "metadata.a01.row.field" or "model.e07.withAggregateFields" or "nested.row" or "nested.multiset-agg" or "nested.multiset-agg-distinct" or "metadata.a01.field.as" or "select.projection-shape" or "atom.a02.one" or "atom.a02.zero" or "atom.a02.two" or "atom.a02.value" or "atom.a02.literal" or
         "select.where" or "select.projection" or "select.distinct-projection" or "atom.a04.noCondition" or "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown") ||
         QueryOrderProof.Set(node.Binding.OperationId) || QueryOrderProof.Page(node.Binding.OperationId) || node.Collector is not null || FixedRowComparison.IsOperation(node.Binding.OperationId) || IntegerFieldRecipe.TryGet(node.Binding, out _)) && node.Operands.All(Supports);
 
@@ -47,7 +47,9 @@ internal sealed partial class ScalarExpressionEmitter
         Group result;
         if (root.ConstantValue is ScopedTableRowQuery scoped)
             result = emitter.EmitScopedQuery(root, scoped);
-        else if (site.DtoProjection is { OutputFields.Length: 1 } retained && root.Operands is [{ Operands: [{ Operands: [{ ConstantValue: RetainedTableBag bag }] }] }])
+        else if (site.DtoProjection is { OutputFields.Length: 1 } retained && root.Operands is [{ Operands: [var item] }] &&
+            (item.ConstantValue as RetainedTableBag ??
+                (item.Operands is [{ ConstantValue: RetainedTableBag wrapped }] ? wrapped : null)) is { } bag)
             result = emitter.EmitRetainedTableBag(retained, root, bag);
         else if (site.DtoProjection is { IsFlat: true } dto)
             result = emitter.EmitProjection(dto, root);
@@ -201,6 +203,8 @@ internal sealed partial class ScalarExpressionEmitter
         int number = nextGroup++;
         string function = "Evaluate" + number;
         string type = root ? "Args" : "Group" + number;
+        if (node.ConstantValue is RetainedOrderedQuery ordered)
+            return EmitRetainedOperand(node, ordered.Reads, method.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), type, root ? "field.Replay()" : "field.OrderedSource.Replay()");
         if (node.ConstantValue is RetainedRecordSource tableRecord) return EmitTableRecord(node, tableRecord, syntax, function, type);
         if (node.Collector is { } collector) return EmitCollector(node, collector, syntax, function, type);
         var declaration = node.Declaration;
@@ -261,9 +265,16 @@ internal sealed partial class ScalarExpressionEmitter
         var fragment = node.ConstantValue as DeclaredPredicate;
         bool fold = BooleanRecipe.IsFold(node.Binding) || fragment is not null;
         int child = 0;
+        (string Type, string Argument)? orderedSource = null;
         void AddChild(string name)
         {
             var nested = children[child++];
+            if (node.Operands[child - 1].ConstantValue is RetainedOrderedQuery)
+            {
+                if (!root || !QueryOrderProof.Cursor(method) || orderedSource.HasValue || method.Parameters[0].Name != name.TrimStart('@'))
+                    throw RewriteVerifier.Invalid("The retained ordered query must be the cursor source.");
+                orderedSource = (nested.Type, name);
+            }
             parameters.Add(nested.Type + " " + name);
             foreach (int slot in nested.Ordinals) sources.Add(slot, name + ".C" + slot);
             replayOperands.Add(nested.Replay);
@@ -371,7 +382,7 @@ internal sealed partial class ScalarExpressionEmitter
                     input.ParameterOrdinal == i && input.Kind == EvaluationInputKind.Barrier && input.SourceSpan == RuntimeValuePlanner.SourceExpression(descriptor).Span)))
                     throw RewriteVerifier.Invalid("The range predicate lost its original declaration evaluation.");
                 parameters.Add(Orm + "PostgresTypeDeclaration<" + range.ValueType.Keyword + "> " + name);
-                replayOperands.Add(Orm + "AdvancedTypeCatalog." + range.Member);
+                replayOperands.Add(StaticTemplateEmitter.DeclarationReference(range));
             }
             else if (QueryOrderProof.ErasedCursor(method) && parameter.Ordinal == 1)
             {
@@ -636,7 +647,20 @@ internal sealed partial class ScalarExpressionEmitter
                     SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier)) + " " + name);
                 recipes.AddRange(atom.Bindings.Select(b => b.ReplayRecipeId!));
             }
-            else if (child < children.Length) AddChild(name);
+            else if (child < children.Length)
+            {
+                // An explicit upcast selects the public IField overload. Once the child is
+                // replaced, the same source expression now transports its evaluation group.
+                var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == i);
+                if (argument.Value is IConversionOperation { IsImplicit: false, OperatorMethod: null,
+                    Conversion.IsReference: true, Syntax: CastExpressionSyntax cast, Type: { } target,
+                    Operand.Type: INamedTypeSymbol { OriginalDefinition.MetadataName: "Field`1" } source } &&
+                    target.ToDisplayString() == "Korda.Orm.IField" &&
+                    target.ContainingAssembly.Identity.GetDisplayName() == typeof(IField).Assembly.FullName &&
+                    source.ContainingAssembly.Identity.GetDisplayName() == typeof(Field<int>).Assembly.FullName)
+                    edits.Add(new(cast.Type.Span, owner + "." + children[child].Type));
+                AddChild(name);
+            }
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
                 TypeArguments: [var carrier] } && (ScalarValueType.Find(carrier) ?? (witness ? DocumentScalar.Find(carrier) : null)) is { } declared)
             {
@@ -688,7 +712,8 @@ internal sealed partial class ScalarExpressionEmitter
                 throw RewriteVerifier.Invalid("The original parameter inspection changed.");
             var carrier = ScalarValueType.Find(method.Parameters[0].Type)!;
             string keyword = carrier.SourceKeyword(method.Parameters[0].Type);
-            string sqlType = ScalarValueType.UsesInferredReference(node.Binding, method) ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + carrier.Member;
+            string sqlType = ScalarValueType.UsesInferredReference(node.Binding, method) ? Orm + "Sql.GetDataType<" + keyword + ">()" :
+                Orm + "SqlTypes." + (node.ExplicitNullableReference ? carrier.DescriptorMember(carrier.InferredDescriptor) : carrier.Member);
             string literal = proved.Value is null ? "(" + keyword + ")null!" : LiteralOperand(proved.Value);
             string input = literal;
             for (int i = proved.Snapshots.Length - 1; i >= 0; i--) input = "(" + proved.Snapshots[i] + ", " + input + ").Item2";
@@ -707,7 +732,8 @@ internal sealed partial class ScalarExpressionEmitter
         else if ((node.Declaration ?? node.RangePredicate) is { } closed && !node.ConstantBindings.IsEmpty)
         {
             var supplied = node.Declaration is null ? call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value : call.Instance;
-            var matcher = new KnownMethodMatcher(node.ConstantBindings.Distinct(), MethodBindingCatalog.Core.Matches);
+            var declarations = node.ConstantBindings.Select(MethodBindingCatalog.Core.DeclarationForReplay).Distinct();
+            var matcher = new KnownMethodMatcher(declarations, MethodBindingCatalog.Core.Matches);
             if (call.SemanticModel is not { } model ||
                 PostgresDeclarationFactory.Resolve(supplied, matcher, model.Compilation, out var proof) != closed ||
                 !proof.SequenceEqual(node.ConstantBindings)) throw RewriteVerifier.Invalid("The PostgreSQL declaration factory changed.");
@@ -717,7 +743,8 @@ internal sealed partial class ScalarExpressionEmitter
         {
             var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
             // Repeated calls share one declaration while every occurrence remains in the replay proof below.
-            var matcher = new KnownMethodMatcher(node.ConstantBindings.Distinct(), MethodBindingCatalog.Core.Matches);
+            var declarations = node.ConstantBindings.Select(MethodBindingCatalog.Core.DeclarationForReplay).Distinct();
+            var matcher = new KnownMethodMatcher(declarations, MethodBindingCatalog.Core.Matches);
             var metadata = StructuralMetadataLiteral.Read(argument.Value, matcher, out _);
             if (metadata is null || !metadata.Bindings.SequenceEqual(node.ConstantBindings) || !Equals(metadata.Value, node.ConstantValue) ||
                 recipe != "Korda.Orm.Sql.Literal")
@@ -752,7 +779,7 @@ internal sealed partial class ScalarExpressionEmitter
             "atom.a02.value" when recipe == Frozen && node.CaptureOrdinal.HasValue => replayOperands.Single(),
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" && ScalarValueType.UsesInferredReference(node.Binding, method) &&
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
-                Orm + "Sql.Literal<" + ScalarValueType.Find(method.TypeArguments[0])!.Keyword + ">(" +
+                Orm + "Sql.Literal<" + ScalarValueType.Find(method.TypeArguments[0])!.SourceKeyword(method.TypeArguments[0]) + ">(" +
                 (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",
             "atom.a02.literal" when node.Binding.ResultRuleId == "literal.char-text" &&
                 call.Arguments is [var argument] && argument.Value.ConstantValue is { HasValue: true, Value: char character } &&
@@ -815,7 +842,7 @@ internal sealed partial class ScalarExpressionEmitter
             recipes.Add(recordProperty.ReplayRecipeId);
         }
         var ordinals = sources.Keys.ToImmutableArray();
-        AppendGroup(type, function, ordinals, parameters, sources.Values);
+        AppendGroup(type, function, ordinals, parameters, sources.Values, orderedSource);
         return new(type, ordinals, replay);
     }
 
@@ -961,11 +988,18 @@ internal sealed partial class ScalarExpressionEmitter
     }
 
     private void AppendGroup(string type, string function, ImmutableArray<int> ordinals,
-        IEnumerable<string> parameters, IEnumerable<string> values)
+        IEnumerable<string> parameters, IEnumerable<string> values, (string Type, string Argument)? orderedSource = null)
     {
         string Token(int i) => Orm + "CapturedParameter<" + ScalarValueType.CaptureKeyword(site.Captures[i]) + ">";
         string fields = string.Join(" ", ordinals.Select(i => $"internal readonly {Token(i)} C{i} = c{i};"));
-        string constructor = ordinals.IsEmpty ? "" : "(" + string.Join(", ", ordinals.Select(i => $"{Token(i)} c{i}")) + ")";
+        var constructorParameters = ordinals.Select(i => $"{Token(i)} c{i}").ToList();
+        if (orderedSource is { } source)
+        {
+            constructorParameters.Add(source.Type + " orderedSource");
+            fields += $" internal readonly {source.Type} OrderedSource = orderedSource;";
+            values = values.Append(source.Argument);
+        }
+        string constructor = constructorParameters.Count == 0 ? "" : "(" + string.Join(", ", constructorParameters) + ")";
         helpers.AppendLine($"    internal readonly struct {type}{constructor} {{ {fields} }}");
         // The node's capture runs in the helper body, after C# evaluated every source operand.
         // This also applies when a static extension call puts a named raw right operand first.

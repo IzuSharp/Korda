@@ -77,7 +77,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationTailCases"
+        "MutationTailCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -280,7 +283,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -356,7 +362,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -455,7 +464,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -531,7 +543,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -668,7 +683,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -744,7 +762,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_relations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1004,7 +1025,11 @@
       "Fixtures": [
         "LANGX-10",
         "MutationTailCases",
-        "tests/Orm/LanguageExpansion/UpdateRows/Program.cs"
+        "tests/Orm/LanguageExpansion/UpdateRows/Program.cs",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify",
+        "tests/Orm/Precompile/Frontend/ExplicitMutationCases.cs#Verify"
       ]
     },
     {
@@ -1050,7 +1075,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_relations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1096,7 +1124,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1142,7 +1173,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1188,7 +1222,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_relations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1234,7 +1271,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_relations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1280,7 +1320,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1326,7 +1369,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1372,7 +1418,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1425,7 +1474,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1478,7 +1530,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1531,7 +1586,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_relations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1584,7 +1642,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1637,7 +1698,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1690,7 +1754,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_relations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1743,7 +1810,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "Insert.ModelCases"
+        "Insert.ModelCases",
+        "tests/Orm/Precompile/Corpus/write_relations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -1946,7 +2016,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2022,7 +2095,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2121,7 +2197,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2197,7 +2276,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2275,7 +2357,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationTailCases"
+        "MutationTailCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2330,7 +2415,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationTailCases"
+        "MutationTailCases",
+        "tests/Orm/Precompile/Corpus/write_limits.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2575,7 +2663,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_relations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2621,7 +2712,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_relations.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2870,7 +2964,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -2946,7 +3043,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     },
     {
@@ -3022,7 +3122,10 @@
       ],
       "Fixtures": [
         "LANGX-10",
-        "MutationFilters"
+        "MutationFilters",
+        "tests/Orm/Precompile/Corpus/write_predicates.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/write_sources.py#verify"
       ]
     }
   ],
@@ -3051,7 +3154,8 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL implementation routes the same target table to org.jooq.DSLContext.deleteFrom.cdaf93b79002f3289b200541."
     },
     {
       "Id": "org.jooq.DSLContext.deleteFrom.cdaf93b79002f3289b200541",
@@ -3077,7 +3181,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.deleteQuery.2563e556732f3404f731a39a",
@@ -3103,7 +3207,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.and.5b4016bf094371b141f513e5",
@@ -3136,7 +3240,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.and.7d91ca71421b2f76481086e8",
@@ -3169,7 +3273,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.and.8ce793cb189788208e1fb5ca",
@@ -3225,7 +3329,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.and.cb8acde32e0fdf90f78c9625",
@@ -3279,7 +3383,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.and.e22fa7725390c6bc8975d032",
@@ -3326,7 +3430,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.and.e98d2d4250fc95ff4dd56b0e",
@@ -3373,7 +3477,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.andExists.0862dbf12d6ce68a199ad034",
@@ -3429,7 +3533,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.andNot.530b2f10201484dafbe73097",
@@ -3462,7 +3566,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.andNot.afb05fe1e88548a3f9db0774",
@@ -3518,7 +3622,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.andNotExists.f31a05219e89aa0157890f11",
@@ -3574,7 +3678,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.or.07d612feeb120e809d9bf785",
@@ -3607,7 +3711,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.or.7a8e952543d9cf2d4b76a8db",
@@ -3654,7 +3758,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.or.8ac8664a54c0e7bf5a934d23",
@@ -3701,7 +3805,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.or.9bbabb533396a6ed3a5a6b82",
@@ -3757,7 +3861,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.or.c821d9f34aa5029e26d3c9a7",
@@ -3811,7 +3915,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.or.dd7986cfe076d0220a14612d",
@@ -3844,7 +3948,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.orExists.c2d2b5463debdccbc82f6030",
@@ -3900,7 +4004,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.orNot.289e4af56bd3739f04b6cef1",
@@ -3956,7 +4060,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.orNot.3628726e2c3ed0d96c6c74db",
@@ -3989,7 +4093,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteConditionStep.orNotExists.4baae015c1706f1092046daa",
@@ -4045,7 +4149,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteLimitStep.limit.8fca06f4d5050a84447b5c1c",
@@ -4147,7 +4251,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteLimitStep.limit.ad8c2139abf0acfd54397e56",
@@ -4203,7 +4307,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteOrderByStep.orderBy.1f0202ba20e05f72857af496",
@@ -4236,7 +4340,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteOrderByStep.orderBy.f19a150ff8460bd0d3c7e453",
@@ -4269,7 +4373,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteOrderByStep.orderBy.f68133d0d13efefdce72b865",
@@ -4302,7 +4406,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addConditions.260b26a6173db86fe1b25628",
@@ -4342,7 +4446,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addConditions.50dcdc103c75bdde3c7d7588",
@@ -4375,7 +4479,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addConditions.59541224cea95b5b7e2e4bbc",
@@ -4408,7 +4512,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addConditions.9052a333a1319f4e741bb5d8",
@@ -4441,7 +4545,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addConditions.b6fb77ee9a7d6142a1cfb4d3",
@@ -4481,7 +4585,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addConditions.e90709097b09272d58b8e45b",
@@ -4521,7 +4625,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addLimit.69e3a1fd074e0b5fcf0804c0",
@@ -4577,7 +4681,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addLimit.faca757bbc0ad853d072f377",
@@ -4633,7 +4737,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addOrderBy.3d27a6fa064a5efc9243b364",
@@ -4666,7 +4770,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addOrderBy.e0ae2e508c8f3555101ff31d",
@@ -4699,7 +4803,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addUsing.187d30ffc6152e567b4655e6",
@@ -4732,7 +4836,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addUsing.977685d5ce7803ea712d9fa8",
@@ -4765,7 +4869,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.addUsing.9c7d9ba953aec910e57dcb1d",
@@ -4798,7 +4902,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteQuery.getReturnedRecord.3ca4cdec6d8fc92d8db73570",
@@ -4849,7 +4953,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteUsingStep.using.30271beb41d794092ac8698d",
@@ -4910,7 +5014,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteUsingStep.using.3f49ccdc97ae31b7796b8745",
@@ -4943,7 +5047,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteUsingStep.using.68cf5ce09ce722cd9b7e67f0",
@@ -5004,7 +5108,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteUsingStep.using.89047f5c6f83de8c3c253cdd",
@@ -5037,7 +5141,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteUsingStep.using.b845f63323cacaf904001711",
@@ -5070,7 +5174,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteUsingStep.using.e40957e240a0f5120e9b68e4",
@@ -5138,7 +5242,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteUsingStep.using.f4211286ddb2ba26beead92d",
@@ -5185,7 +5289,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteWhereStep.where.1441cafc2bb29fd2e9bf6c17",
@@ -5218,7 +5322,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteWhereStep.where.31295e8f1a1bfcadf42fb4ac",
@@ -5251,7 +5355,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteWhereStep.where.5e70a2dd94c781ee1cd09197",
@@ -5284,7 +5388,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteWhereStep.where.704cc14e4421cbfa969bb92d",
@@ -5338,7 +5442,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteWhereStep.where.830a4e06a5ae11792b4c7fc0",
@@ -5371,7 +5475,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteWhereStep.where.8dee30827b3cf3273982ac41",
@@ -5427,7 +5531,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteWhereStep.where.bb952c53270ded13f9828963",
@@ -5474,7 +5578,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteWhereStep.where.f5fb326ca66aa496a94dca18",
@@ -5521,7 +5625,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteWhereStep.whereExists.014d20a9120c551b7b2d20f1",
@@ -5577,7 +5681,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DeleteWhereStep.whereNotExists.ee96fe1f44376bee0b5529f4",
@@ -5633,7 +5737,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.delete.c40ec408de70d5aeb5a9dc68",
@@ -5659,7 +5763,8 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL implementation routes the same target table to org.jooq.DSLContext.deleteFrom.cdaf93b79002f3289b200541."
     },
     {
       "Id": "org.jooq.impl.DSL.deleteFrom.cdaf93b79002f3289b200541",
@@ -5685,7 +5790,8 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL implementation routes the same target table to org.jooq.DSLContext.deleteFrom.cdaf93b79002f3289b200541."
     },
     {
       "Id": "org.jooq.impl.QOM.Delete.$from.3c3a23be7d3ba3e03bbb109e",
@@ -5718,7 +5824,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5745,7 +5851,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5772,7 +5878,7 @@
           "ReturnType": "Korda.Orm.MutationField"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5806,7 +5912,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5833,7 +5939,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.MutationSort>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5867,7 +5973,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5901,7 +6007,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5928,7 +6034,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.TableLike>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5955,7 +6061,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -5989,7 +6095,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -6016,7 +6122,7 @@
           "ReturnType": "Korda.Orm.WithClause"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -6043,7 +6149,7 @@
           "ReturnType": "Korda.Orm.DeleteBuilder"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -6077,7 +6183,7 @@
           "ReturnType": "Korda.Orm.ReturningMutation`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -6111,7 +6217,7 @@
           "ReturnType": "Korda.Orm.ReturningMutation`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -6138,7 +6244,7 @@
           "ReturnType": "Korda.Orm.Projection`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

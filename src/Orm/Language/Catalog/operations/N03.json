@@ -201,7 +201,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/document_table_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/DocumentSourceCases.cs#Verify"
       ]
     },
     {
@@ -354,7 +356,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/document_table_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/DocumentSourceCases.cs#Verify"
       ]
     },
     {
@@ -467,7 +471,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/document_table_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/DocumentSourceCases.cs#Verify"
       ]
     },
     {
@@ -570,7 +576,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/document_table_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/DocumentSourceCases.cs#Verify"
       ]
     }
   ],
@@ -591,7 +599,8 @@
           "ReturnType": "Korda.Orm.SqlDocumentColumn`1<System.Int64>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTableColumnPathStep.path.17cab393ebf3aafacbc39fcb",
@@ -617,7 +626,8 @@
           "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTableColumnsFirstStep.column.2a52b335a4c29a466c0613b6",
@@ -643,7 +653,8 @@
           "ReturnType": "Korda.Orm.SqlOrdinalityColumn"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTableColumnsFirstStep.column.3a920145fd65cdb5361af40b",
@@ -676,7 +687,8 @@
           "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTableColumnsFirstStep.column.8439189dedea15426b6bd71d",
@@ -702,7 +714,8 @@
           "ReturnType": "Korda.Orm.SqlOrdinalityColumn"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTableColumnsFirstStep.column.9b9e1beb077c19d9e62a55ca",
@@ -735,7 +748,8 @@
           "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTableColumnsFirstStep.column.b31abd98e276290d4eabf1ed",
@@ -775,7 +789,8 @@
           "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTableColumnsFirstStep.column.daf56e812edae9012fb32ab1",
@@ -801,7 +816,8 @@
           "ReturnType": "Korda.Orm.SqlDocumentColumn`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTablePassingStep.passing.6582b953a386853d784efbad",
@@ -827,7 +843,8 @@
           "ReturnType": "Korda.Orm.DocumentTableSource"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTablePassingStep.passing.cc4bf5727ddf1111038e2d21",
@@ -860,7 +877,8 @@
           "ReturnType": "Korda.Orm.DocumentTableSource"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTablePassingStep.passingByRef.2b9e86b7d2ea624a0117d029",
@@ -893,7 +911,8 @@
           "ReturnType": "Korda.Orm.DocumentTableSource"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTablePassingStep.passingByRef.7e6a371f92b0ee9416f5c5c0",
@@ -919,7 +938,8 @@
           "ReturnType": "Korda.Orm.DocumentTableSource"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTablePassingStep.passingByValue.6a46b5d1942c73207e1df779",
@@ -952,7 +972,8 @@
           "ReturnType": "Korda.Orm.DocumentTableSource"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.XMLTablePassingStep.passingByValue.e5ecf2397e3a2bd224bc91f8",
@@ -978,7 +999,8 @@
           "ReturnType": "Korda.Orm.DocumentTableSource"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.impl.DSL.xmltable.4376c7ce8ce4f51cdb6b64f6",
@@ -1004,7 +1026,8 @@
           "ReturnType": "Korda.Orm.XmlTablePath"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     },
     {
       "Id": "org.jooq.impl.DSL.xmltable.6f9016c24922d965c98ddc6c",
@@ -1030,7 +1053,8 @@
           "ReturnType": "Korda.Orm.XmlTablePath"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The exact public method and document receiver are resolved by Roslyn. Compiled and ordinary Native AOT consumers read typed columns and ordinality from two physical input rows or report the declared profile rejection."
     }
   ],
   "SourceEntries": [

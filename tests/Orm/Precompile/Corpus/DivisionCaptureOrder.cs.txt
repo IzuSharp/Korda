@@ -1,0 +1,30 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class DivisionCaptureOrder
+{
+    private sealed class Probe
+    {
+        internal int Value = 1;
+        internal int Reads;
+        internal int Read()
+        {
+            if (++Reads != 1) throw new InvalidOperationException("The quotient initializer ran twice.");
+            return Value;
+        }
+    }
+
+    internal static void Verify(OrmSession session)
+    {
+        var probe = new Probe();
+        var left = Table.Define(Sql.Name("left_rows"));
+        var right = Table.Define(Sql.Name("right_rows"));
+        var quotient = JoinOperations.DivideBy(left, right)
+            .On(SqliteProfile.Create(), "right_rows.id > {0}", new SqlTemplatePart[] { SqlTemplatePart.From(Sql.Value(probe.Read())) })
+            .Returning("division", new IField[] { left.Column("id", SqlTypes.Int32) });
+        probe.Value = int.MaxValue;
+        var rows = Sql.Select(quotient.Column("id", SqlTypes.Int32)).From(quotient).ToList(session);
+        if (probe.Reads != 1 || !rows.Order().SequenceEqual(new[] { 1, 2 }))
+            throw new InvalidOperationException("The retained quotient lost its original predicate value or projection.");
+    }
+}

@@ -60,6 +60,9 @@ internal static class CteDeclarationCases
             object Duplicates(OrmSession s) => Sql.Select(Sql.Literal((int)Sql.Name("q").Fields("same","same").As(Sql.Select(Sql.Literal(1),Sql.Literal(2))).GetMaterialized())).Single(s);
             object WrongCoercion(OrmSession s) => Sql.Select(Sql.Literal((int)Sql.Name("q").Fields("x").As(Sql.Select(Sql.Literal(1)).Coerce(Sql.Literal(1L))).GetMaterialized())).Single(s);
             object SideEffect(OrmSession s, int x) => Sql.Select(Sql.Literal((int)Sql.Name("q").Fields("a").As(Sql.Select(Sql.Value(x))).GetMaterialized())).Single(s);
+            object Callback(OrmSession s, System.Func<string> label) => Sql.With(new Cte[] {
+                Sql.Name("q").Fields(field => label()).As(Sql.Select(Sql.Literal(1))) })
+                .SelectFrom(Sql.Name("q"), Sql.Select(Sql.Literal(1).As("a")).Projection).Single(s);
             """;
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" + string.Join("\n", source) + checks + "}",
             Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -70,8 +73,8 @@ internal static class CteDeclarationCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != methods.Count + 7 || !sites.Skip(methods.Count + 3).Select(s => s.Diagnostic?.Code)
-                .SequenceEqual(["ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004"]))
+        if (sites.Length != methods.Count + 8 || !sites.Skip(methods.Count + 3).Select(s => s.Diagnostic?.Code)
+                .SequenceEqual(["ORMPC008", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004"]))
             throw new InvalidOperationException("Invalid CTE declaration diagnostics: " + string.Join(",", sites.Skip(methods.Count).Select(s => s.Diagnostic?.Code)));
         for (int i = 0; i < methods.Count + 3; i++)
         {

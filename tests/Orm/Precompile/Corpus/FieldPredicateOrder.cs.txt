@@ -1,0 +1,54 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class FieldPredicateOrder
+{
+    internal sealed class Probe(OrmSession session, bool fail)
+    {
+        internal List<string> Calls { get; } = [];
+        internal long ValueRelation { get; private set; }
+        internal int Read()
+        {
+            Calls.Add("value");
+            ValueRelation = Table.Define(Sql.Name("value_marker")).Id.Value;
+            if (fail) throw new ArithmeticException("predicate input");
+            return 1;
+        }
+        internal OrmSession Session()
+        {
+            Calls.Add("session");
+            return session;
+        }
+    }
+
+    internal static int Execute(Probe input) => Sql.Select(Sql.One())
+        .Where(Sql.Literal(Sql.Unique(Sql.Select(Sql.Two())).GetUniqueQuery().Columns.Length).Eq(input.Read()))
+        .ToList(input.Session()).Count;
+
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Observe model construction, raw comparison input and session order.")]
+    internal static int Original(Probe input) => Sql.Select(Sql.One())
+        .Where(Sql.Literal(Sql.Unique(Sql.Select(Sql.Two())).GetUniqueQuery().Columns.Length).Eq(input.Read()))
+        .ToList(input.Session()).Count;
+
+    internal static void Verify(OrmSession session)
+    {
+        foreach (bool fail in new[] { false, true })
+        {
+            (int rows, long beforeValue, long afterValue) Run(Func<Probe,int> execute)
+            {
+                var input = new Probe(session, fail);
+                long before = Table.Define(Sql.Name("begin_marker")).Id.Value;
+                int rows;
+                try { rows = execute(input); }
+                catch (ArithmeticException e) when (e.Message == "predicate input" && fail) { rows = -1; }
+                long after = Table.Define(Sql.Name("end_marker")).Id.Value;
+                if (!input.Calls.SequenceEqual(fail ? new[] { "value" } : new[] { "value", "session" }) ||
+                    rows != (fail ? -1 : 1) || input.ValueRelation <= before)
+                    throw new InvalidOperationException("A predicate input or its execution receiver ran out of order.");
+                return (rows, input.ValueRelation - before, after - input.ValueRelation);
+            }
+            if (Run(Original) != Run(Execute))
+                throw new InvalidOperationException("The comparison changed a visible relation identity.");
+        }
+    }
+}

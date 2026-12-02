@@ -128,7 +128,7 @@ PackagePath="ref/net11.0/Model.dll" /></ItemGroup></Target></Project>''')
         assert sorted(sorted(b for b in site["bindingIds"] if b.startswith(("delete.", "insert.", "atom.", "update."))) for site in commands) == [
             ["atom.a04.false", "delete.target", "delete.where"], ["atom.a04.true", "delete.target", "delete.where"],
             ["atom.a05.eq", "delete.target", "delete.where"], ["atom.a05.ge", "delete.target", "delete.where"],
-            ["insert.defaults", "insert.target"], ["insert.defaults", "insert.target"],
+            ["insert.defaults", "insert.target", "insert.target-columns"], ["insert.defaults", "insert.target", "insert.target-columns"],
             ["update.confirm-all-rows", "update.set", "update.target"]]
         returning = [s for s in manifest["sites"] if s not in nullable_sites and any(key.startswith("returning.") for key in s["bindingIds"])]
         assert all(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in returning)

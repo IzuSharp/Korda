@@ -60,10 +60,35 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (input is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } reference &&
             type is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T or SpecialType.System_Collections_Generic_IReadOnlyCollection_T })
             input = reference.Operand;
+        if (input is IInvocationOperation keyCall && matcher.Match(keyCall.TargetMethod).Binding is { ReplayRecipeId: { } keyRecipe } keyMethod)
+        {
+            if (keyMethod.OperationId == "metadata.foreignkey.getinversekey" && keyCall.TargetMethod.ContainingType.Name == nameof(JoinOperations) &&
+                keyCall.TargetMethod.Name == nameof(JoinOperations.Inverse) && keyCall.Arguments is [var keyArg] &&
+                Read(keyArg.Value, keyArg.Parameter!.Type) is SqlConstraint foreignKey)
+            {
+                IncludesStructuralQuery = true;
+                recipes.Add(keyRecipe);
+                return foreignKey.Inverse();
+            }
+            if (keyMethod.OperationId is "join.inverse-key" or "join.inverse-key.ordered-fields" or "join.inverse-key.copied-fields" &&
+                keyCall.Instance is { } keyReceiver && Read(keyReceiver, keyReceiver.Type!) is InverseForeignKey key)
+            {
+                IncludesStructuralQuery = true;
+                recipes.Add(keyRecipe);
+                return keyMethod.OperationId switch
+                {
+                    "join.inverse-key" => key.GetForeignKey(),
+                    "join.inverse-key.ordered-fields" => key.GetForeignKeyFields(),
+                    _ => key.GetForeignKeyFieldsArray()
+                };
+            }
+        }
+        if (input is IInvocationOperation tokenCall && TryReadFrozenValue(tokenCall, out var retainedToken)) return retainedToken;
         if (routineValues is not null && input is IInvocationOperation valueCall && routineValues.TryGetValue(input.Syntax.Span, out var capturedRoutineValue) &&
             input.Syntax.SyntaxTree == capturedRoutineValue.Call.Syntax.SyntaxTree && SymbolEqualityComparer.Default.Equals(valueCall.TargetMethod, capturedRoutineValue.Call.TargetMethod))
         {
             (readRoutineValues ??= []).Add(input.Syntax.Span);
+            RelationsBeforeRoutineValue = RoutineRelationScope?.Used ?? 0;
             recipes.Add("Korda.Orm.Compilation.CompiledSqlValues.FromCaptured");
             return capturedRoutineValue.Field;
         }
@@ -103,6 +128,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             {
                 return type.ToDisplayString() switch
                 {
+                    "Korda.Orm.RoutineParameterMode" when Enum.IsDefined((RoutineParameterMode)number) => (RoutineParameterMode)number,
                     "Korda.Orm.RoutineVolatility" => (RoutineVolatility)number,
                     "Korda.Orm.SqlDatePart" when SameDatePart(type, input) => (SqlDatePart)number,
                     "Korda.Orm.XmlPassingMode" => (XmlPassingMode)number,
@@ -178,7 +204,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadControl(input, out var control)) return control;
         if (input is IDelegateCreationOperation naming && type is INamedTypeSymbol { DelegateInvokeMethod: not null } &&
             naming.Parent is IArgumentOperation { Parameter.Ordinal: 1, Parent: IInvocationOperation view } &&
-            matcher.Match(view.TargetMethod).Binding is { ResultRuleId: "ddl.mapped-view" or "cte.query-model" })
+            matcher.Match(view.TargetMethod).Binding is { ResultRuleId: "ddl.mapped-view" or "cte.query-model" or "metadata.cte-declaration" })
             return ReadProjectionName(naming);
         if (TryReadRecursiveCte(input, out var recursive)) return recursive;
         if (TryReadDeltaImage(input, out var image)) return image;
@@ -187,6 +213,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadWritableCte(input, out var writable)) return writable;
         if (TryReadCteQuery(input, out var withQuery)) return withQuery;
         if (TryReadDomainChecks(input, out var domainValue)) return domainValue;
+        if (TryReadConstraint(input, out var declaredConstraint)) return declaredConstraint;
         if (TryReadDdlDeclaration(input, out var declarationValue)) return declarationValue;
         if (TryInspect(input, out var inspected)) return inspected;
         if (input is IInvocationOperation operationCall && TryReadRelational(operationCall, out var relational))
@@ -217,6 +244,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                     ImmutableArray<NamedWindow> windows => Array.AsReadOnly(windows.ToArray()),
                     ImmutableArray<IStatementPart> parts => Array.AsReadOnly(parts.ToArray()),
                     ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
+                    ImmutableArray<Table> tables => Array.AsReadOnly(tables.ToArray()),
+                    ImmutableArray<SqlColumnDefinition> columns => Array.AsReadOnly(columns.ToArray()),
                     ImmutableArray<SqlConstraint> constraints => Array.AsReadOnly(constraints.ToArray()),
                     ImmutableArray<SqlIndexKey> keys => Array.AsReadOnly(keys.ToArray()),
                     ImmutableArray<SqlPrivilege> privileges => Array.AsReadOnly(privileges.ToArray()),
@@ -243,6 +272,22 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             recipes.AddRange(bindings.Select(b => b.ReplayRecipeId!));
             return descriptor;
         }
+        if (input is IInvocationOperation inspection && matcher.Match(inspection.TargetMethod).Binding is { ResultRuleId: "metadata.type-inspection" } &&
+            type.SpecialType is SpecialType.System_Boolean or SpecialType.System_Int32)
+        {
+            var result = TypeInspectionLiteral.Read(inspection, matcher, out var error)
+                ?? throw new Unproved(inspection, error ?? "ORMPC004", "The SQL type inspection requires a declared descriptor.");
+            recipes.AddRange(result.Bindings.Select(binding => binding.ReplayRecipeId!));
+            return result.Value;
+        }
+        if (input is IInvocationOperation retainedColumn && RetainedColumnOwner(retainedColumn, matcher) is { } retainedOwner)
+        {
+            var retainedField = ReadRetainedColumn(retainedColumn, retainedOwner);
+            TableReads.Add(retainedOwner);
+            IncludesStructuralQuery = true;
+            return retainedField;
+        }
+        if (input is ILocalReferenceOperation retainedLocal && TryReadValuesLocal(retainedLocal, out var retainedValues)) return retainedValues;
         if (ReadProjectedColumns && input is ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "Field" } } column)
         {
             var bindings = ImmutableArray.CreateBuilder<MethodBinding>();
@@ -276,15 +321,19 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 recipes.Add(operation.ReplayRecipeId);
                 return PreserveShape(Sql.SelectDynamic(dynamicFields));
             }
-            if (sql.TargetMethod.Name is nameof(Sql.Select) or nameof(Sql.SelectDistinct) && sql.Arguments.Length is 1 or 2)
+            if (sql.TargetMethod.Name is nameof(Sql.Select) or nameof(Sql.SelectDistinct) && sql.Arguments.Length is >= 1 and <= 22)
             {
                 var fields = new object?[sql.Arguments.Length];
                 foreach (var argument in sql.Arguments)
                     fields[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
                 Query<object>? query = fields switch
                 {
+                    [IField first] when first.TypeDescriptor.Id.Value == "array" =>
+                        (Query<object>?)StructuralFieldDispatch.Visit(first, ArrayProjection.Instance, sql),
                     [IField first] => Projection(first, null),
                     [IField first, IField second] => Projection(first, second),
+                    { Length: >= 3 } when sql.TargetMethod.Arity == fields.Length && fields.All(item => item is IField) =>
+                        Sql.Select(QueryProjection.Create<object>([.. fields.Cast<IField>()], ordinalAliases: true)),
                     _ => null
                 };
                 if (query is not null)
@@ -293,6 +342,19 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                     return sql.TargetMethod.Name == nameof(Sql.SelectDistinct) ? query.Distinct() : query;
                 }
             }
+        }
+        if (input is IInvocationOperation boolCondition && boolCondition.Arguments is [var boolOperand] &&
+            matcher.Match(boolCondition.TargetMethod).Binding is { OperationId: "atom.a04.condition", ReplayRecipeId: "Korda.Orm.Sql.Condition" } &&
+            boolOperand.Parameter!.Type is INamedTypeSymbol { Name: "Field", ContainingAssembly.Name: "Korda.Orm.Contracts" })
+        {
+            var predicateField = Read(boolOperand.Value, boolOperand.Parameter.Type);
+            recipes.Add("Korda.Orm.Sql.Condition");
+            return predicateField switch
+            {
+                Field<bool> requiredTruth => Sql.Condition(requiredTruth),
+                Field<bool?> nullableTruth => Sql.Condition(nullableTruth),
+                _ => throw UnprovedInput(boolOperand)
+            };
         }
         if (input is IInvocationOperation condition && condition.Arguments.IsEmpty &&
             matcher.Match(condition.TargetMethod).Binding is { } truth && truth.ReplayRecipeId == "Korda.Orm.Sql." + condition.TargetMethod.Name &&
@@ -410,6 +472,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         ("Korda.Orm.Sql.PrimaryKey", [string[] names]) => Sql.PrimaryKey(names),
         ("Korda.Orm.Sql.Unique", [SqlName[] names]) => Sql.Unique(names),
         ("Korda.Orm.Sql.Unique", [string[] names]) => Sql.Unique(names),
+        ("Korda.Orm.Sql.Unique", [IEnumerable<IField> fields]) => Sql.Unique(fields),
         ("Korda.Orm.Sql.Check", [Condition condition]) => Sql.Check(condition),
         ("Korda.Orm.Sql.Constraint", [SqlName name, SqlConstraint constraint]) => Sql.Constraint(name, constraint),
         _ => null

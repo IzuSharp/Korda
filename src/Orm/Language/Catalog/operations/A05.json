@@ -100,7 +100,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -160,7 +162,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -261,7 +265,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -607,7 +613,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -743,7 +751,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -894,7 +904,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1014,7 +1026,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1104,7 +1118,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1202,7 +1218,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1277,7 +1295,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1329,7 +1349,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1373,7 +1395,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1471,7 +1495,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1546,7 +1572,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1598,7 +1626,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1696,7 +1726,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1771,7 +1803,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1823,7 +1857,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1922,7 +1958,9 @@
       "Fixtures": [
         "ComparisonCases.Verify",
         "ATOM-A05",
-        "tests/Orm/Expressions/Program.cs"
+        "tests/Orm/Expressions/Program.cs",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -1974,7 +2012,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2026,7 +2066,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2124,7 +2166,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2176,7 +2220,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2274,7 +2320,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2326,7 +2374,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2370,7 +2420,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2414,7 +2466,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2512,7 +2566,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2587,7 +2643,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2639,7 +2697,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2737,7 +2797,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2812,7 +2874,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2864,7 +2928,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -2962,7 +3028,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3037,7 +3105,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3089,7 +3159,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3435,7 +3507,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3571,7 +3645,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3615,7 +3691,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3714,7 +3792,9 @@
       "Fixtures": [
         "ComparisonCases.Verify",
         "ATOM-A05",
-        "tests/Orm/Expressions/Program.cs"
+        "tests/Orm/Expressions/Program.cs",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3766,7 +3846,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3818,7 +3900,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3862,7 +3946,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -3906,7 +3992,9 @@
       ],
       "Fixtures": [
         "ComparisonCases.Verify",
-        "ATOM-A05"
+        "ATOM-A05",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4289,7 +4377,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/row_predicate_sources.py#declarations",
+        "tests/Orm/Precompile/Coverage/RowPredicateSourceCases.cs#Verify"
       ]
     },
     {
@@ -4340,7 +4430,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4391,7 +4483,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4434,7 +4528,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4477,7 +4573,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4520,7 +4618,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4563,7 +4663,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4606,7 +4708,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4649,7 +4753,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4692,7 +4798,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4735,7 +4843,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4778,7 +4888,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4821,7 +4933,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4864,7 +4978,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4907,7 +5023,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4950,7 +5068,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -4993,7 +5113,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5036,7 +5158,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5079,7 +5203,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5122,7 +5248,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5165,7 +5293,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5216,7 +5346,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5267,7 +5399,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5318,7 +5452,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5369,7 +5505,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5420,7 +5558,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5471,7 +5611,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5522,7 +5664,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5573,7 +5717,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/field_predicate_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -5664,7 +5810,9 @@
         }
       ],
       "Fixtures": [
-        "AtomModels"
+        "AtomModels",
+        "tests/Orm/Precompile/Corpus/unique_constraint_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     }
   ],
@@ -5693,7 +5841,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.BetweenAndStep.and.f0708482024a16f58b173b57",
@@ -5719,7 +5868,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Comparator.inverse.998739c9a0172e5e89fddfbb",
@@ -5745,8 +5895,8 @@
           "ReturnType": "Korda.Orm.SqlComparator"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Comparison operator capabilities and structural identity."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Comparator.mirror.b38d2c29d8511943f1cd3b00",
@@ -5772,8 +5922,8 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.SqlComparator>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Comparison operator capabilities and structural identity."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Comparator.supportsNulls.5f441a1402abbcd755d2364f",
@@ -5799,8 +5949,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Comparison operator capabilities and structural identity."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Comparator.supportsQuantifier.e3720b345631386e00e76c4c",
@@ -5826,8 +5976,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Comparison operator capabilities and structural identity."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Comparator.supportsSubselect.13609ab137bd34e55cb2f3f7",
@@ -5853,8 +6003,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Comparison operator capabilities and structural identity."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Comparator.toKeyword.07dfdad567a2a5836d73bf1e",
@@ -5880,8 +6030,8 @@
           "ReturnType": "Korda.Orm.SqlKeyword"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Comparison operator capabilities and structural identity."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Comparator.toSQL.a8f6f182c2778d48d6d5baad",
@@ -5907,8 +6057,8 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Comparison operator capabilities and structural identity."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.between.046466c331a304d2a464f815",
@@ -5948,7 +6098,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.between.229e607b73a01544b46d7442",
@@ -5988,7 +6139,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.between.447b4a778e9409b5908473ec",
@@ -6021,7 +6173,8 @@
           "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.between.cdafd2f7c54f07f16e9c3258",
@@ -6054,7 +6207,8 @@
           "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.betweenSymmetric.02bc958141ecc6078bf7e98c",
@@ -6087,7 +6241,8 @@
           "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.betweenSymmetric.31a74af9c43bbdf13b812fb1",
@@ -6127,7 +6282,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.betweenSymmetric.411ac4a06bc8027f59268eea",
@@ -6167,7 +6323,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.betweenSymmetric.4dc374b556c5af7d7442824a",
@@ -6200,7 +6357,8 @@
           "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.compare.8c4a5e3cd4104d1909de1c3e",
@@ -6270,7 +6428,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.compare.b54b7ec21da3f2e6ad088a80",
@@ -6340,7 +6499,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.compare.e93513409e7b7e0a7030533b",
@@ -6410,7 +6570,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.compare.e9590c20845ae93bdb77da3b",
@@ -6510,7 +6671,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.eq.304b0e234e753ad9b96bc6d2",
@@ -6566,7 +6728,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.eq.3c40b46fc965172413a64164",
@@ -6599,7 +6762,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.eq.e177418c95fc0c88a0b84291",
@@ -6632,7 +6796,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.eq.eae446a7640fffac142fa2cb",
@@ -6665,7 +6830,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.equal.3de34779788440beee82d532",
@@ -6721,7 +6887,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.eq.304b0e234e753ad9b96bc6d2 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.equal.6382e03d51a18e48610bbebb",
@@ -6754,7 +6921,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.eq.e177418c95fc0c88a0b84291 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.equal.88174962deb702031bc5a6a0",
@@ -6787,7 +6955,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.eq.3c40b46fc965172413a64164 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.equal.e0ddf8476d2a475ccb467aa5",
@@ -6820,7 +6989,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.eq.eae446a7640fffac142fa2cb with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.equals.defbab184b49c80351519df3",
@@ -6863,7 +7033,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.ge.7f655cb195da0fdb786dd0e6",
@@ -6919,7 +7090,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.ge.ba7596659ea767049abfc2a8",
@@ -6952,7 +7124,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.ge.e4a4042d4d0e4ed112f29c09",
@@ -6985,7 +7158,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.greaterOrEqual.36b08c18dbb8569736c4d488",
@@ -7018,7 +7192,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.ge.62d08891d329ed9ef4ea76f2 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.greaterOrEqual.373809d1cf9b89969e8d5d29",
@@ -7051,7 +7226,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.ge.ba7596659ea767049abfc2a8 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.greaterOrEqual.762ef110d8a2b0d0acac4b1f",
@@ -7084,7 +7260,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.ge.e4a4042d4d0e4ed112f29c09 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.greaterOrEqual.dde593eae7bdff84bef7010f",
@@ -7140,7 +7317,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.ge.7f655cb195da0fdb786dd0e6 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.greaterThan.465d38271d1f0d203a076399",
@@ -7173,7 +7351,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.gt.da5e792f9cc6945f954db0a7 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.greaterThan.4da5c132a50adbdc807244cd",
@@ -7206,7 +7385,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.gt.27e5927787d6d10fb5650c26 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.greaterThan.7e8cd1eb1abb3292596d6458",
@@ -7262,7 +7442,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.gt.6b5a37760fbeda97aaf5041e with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.greaterThan.a4140e867e80aa98c28692f1",
@@ -7295,7 +7476,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.gt.e84737bf8a6de8679a14cd19 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.gt.27e5927787d6d10fb5650c26",
@@ -7328,7 +7510,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.gt.6b5a37760fbeda97aaf5041e",
@@ -7384,7 +7567,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.gt.da5e792f9cc6945f954db0a7",
@@ -7417,7 +7601,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.gt.e84737bf8a6de8679a14cd19",
@@ -7450,7 +7635,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.in.4d62726f51a3ac033efb1ba4",
@@ -7483,7 +7669,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.in.6b450d3146fef44c0630000e",
@@ -7516,7 +7703,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.in.994e2dab867a1d99da8278a4",
@@ -7549,7 +7737,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.in.bc8f1b4bf9fd52ca27803fb0",
@@ -7582,7 +7771,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.in.be6e0b04caba63768d979ddb",
@@ -7615,7 +7805,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.isDistinctFrom.2829b62dabbae2ef910854d4",
@@ -7648,7 +7839,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.isDistinctFrom.36259e8c34f4b15dc5000507",
@@ -7681,7 +7873,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.isDistinctFrom.58fd23f0a4f983aa88476d85",
@@ -7714,7 +7907,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.isNotDistinctFrom.382b83731a910c455a96e365",
@@ -7747,7 +7941,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.isNotDistinctFrom.3aad1c27d35e125d47fa32b4",
@@ -7780,7 +7975,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.isNotDistinctFrom.9c2d18c53e1769435fb53af6",
@@ -7813,7 +8009,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.isNotNull.151ebd2e6ce7c634925a5f77",
@@ -7839,7 +8036,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.isNull.1f248cfcc45768ffcb9b4629",
@@ -7865,7 +8063,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.le.4ca052a52b2501059bbdd9ca",
@@ -7898,7 +8097,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.le.4e7903da6c4b5a5a748f54b0",
@@ -7931,7 +8131,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.le.ce86d3ba36d73a4323f5aa70",
@@ -7964,7 +8165,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.le.fa1d22b12d8013590da5d8bf",
@@ -8020,7 +8222,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.lessOrEqual.32799ccd79f30326ee9551d5",
@@ -8053,7 +8256,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.le.4e7903da6c4b5a5a748f54b0 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.lessOrEqual.32b7c2d115d77d3f513d6ae7",
@@ -8109,7 +8313,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.le.fa1d22b12d8013590da5d8bf with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.lessOrEqual.588c41de1ba2c37b77626e45",
@@ -8142,7 +8347,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.le.4ca052a52b2501059bbdd9ca with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.lessOrEqual.b471bd831301c3ddd955c911",
@@ -8175,7 +8381,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.le.ce86d3ba36d73a4323f5aa70 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.lessThan.109dc128f4e7df857e6c2b31",
@@ -8208,7 +8415,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.lt.3f93152742a3db580fd23d0c with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.lessThan.3d622c429fd4c9050d2297b4",
@@ -8241,7 +8449,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.lt.a3d1fd45669081eaa5aa49be with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.lessThan.5e2fb0f334e3f7128ec53a5c",
@@ -8274,7 +8483,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.lt.67095410739d1d38f74e60a0 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.lessThan.6778e396358f8f682e32870d",
@@ -8330,7 +8540,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.lt.2ea0027436c121848584bf72 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.lt.2ea0027436c121848584bf72",
@@ -8386,7 +8597,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.lt.3f93152742a3db580fd23d0c",
@@ -8419,7 +8631,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.lt.67095410739d1d38f74e60a0",
@@ -8452,7 +8665,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.lt.a3d1fd45669081eaa5aa49be",
@@ -8485,7 +8699,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.ne.3bda456b4a3f12cdf9bab2bb",
@@ -8541,7 +8756,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.ne.44a28f50a2542c6c45c4fc89",
@@ -8574,7 +8790,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.ne.bcd9bf514d99f758d8b6370c",
@@ -8607,7 +8824,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.ne.f6cb83a33a11db91018c8c97",
@@ -8640,7 +8858,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notBetween.986f0dac52642531c0a6ba77",
@@ -8680,7 +8899,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notBetween.a3d54cf85c2de5cf5d9bb851",
@@ -8720,7 +8940,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notBetween.c9351aad376cb4b573d3722a",
@@ -8753,7 +8974,8 @@
           "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notBetween.d45fae181bd5c760b80bc9b5",
@@ -8786,7 +9008,8 @@
           "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notBetweenSymmetric.76d233024d01dda811e133a0",
@@ -8819,7 +9042,8 @@
           "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notBetweenSymmetric.cfe775b98072405a8d7e2fcd",
@@ -8852,7 +9076,8 @@
           "ReturnType": "Korda.Orm.BetweenAndStep`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notBetweenSymmetric.ee18e2020cc841777fd4b393",
@@ -8892,7 +9117,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notBetweenSymmetric.f41477fd1873a54de72e10e2",
@@ -8932,7 +9158,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notEqual.06c74d01929a132bf60c4b5f",
@@ -8965,7 +9192,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.ne.f6cb83a33a11db91018c8c97 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.notEqual.60afb80b0c2e2a7f8deb86cd",
@@ -8998,7 +9226,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.ne.bcd9bf514d99f758d8b6370c with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.notEqual.6319089d93087774d251f28a",
@@ -9031,7 +9260,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.ne.44a28f50a2542c6c45c4fc89 with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.notEqual.7e52987f758d29848806a786",
@@ -9087,7 +9317,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "AbstractField delegates this exact overload to org.jooq.Field.ne.3bda456b4a3f12cdf9bab2bb with its unmodified operand. The physical predicate corpus verifies both public spellings."
     },
     {
       "Id": "org.jooq.Field.notIn.09e7d8b77914e2267b27fa89",
@@ -9120,7 +9351,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notIn.0ccc879c6ab591e1856bbba9",
@@ -9153,7 +9385,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notIn.232c83324cd6932249150757",
@@ -9186,7 +9419,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notIn.3804c282aadc6d66ad99043e",
@@ -9219,7 +9453,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.Field.notIn.3f092caa29b6bcae3967180f",
@@ -9252,7 +9487,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.all.95aad62afa34d6f11b2ddd9c",
@@ -9285,7 +9521,8 @@
           "ReturnType": "Korda.Orm.QuantifiedArray`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.all.b4ec579dc91f321349a2dd03",
@@ -9311,7 +9548,8 @@
           "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.all.b5b88ff1a396ad60267418df",
@@ -9344,7 +9582,8 @@
           "ReturnType": "Korda.Orm.QuantifiedArray`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.all.c151bf684d5b17514cf4ec76",
@@ -9377,7 +9616,8 @@
           "ReturnType": "Korda.Orm.QuantifiedArray`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.any.1a21b4afe44de101e7d89284",
@@ -9410,7 +9650,8 @@
           "ReturnType": "Korda.Orm.QuantifiedArray`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.any.6c832d844804c6db06cd25ea",
@@ -9443,7 +9684,8 @@
           "ReturnType": "Korda.Orm.QuantifiedArray`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.any.be4b8d0b8581f757c0bf43b9",
@@ -9476,7 +9718,8 @@
           "ReturnType": "Korda.Orm.QuantifiedArray`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.any.fbf26cbb29a82f66bf92ae52",
@@ -9502,7 +9745,8 @@
           "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.exists.46cd8c570b694c11811df2d6",
@@ -9528,7 +9772,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.notExists.3c290b1ecabccd5273de22e8",
@@ -9554,7 +9799,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.notUnique.39d827b89c63329e42105ad5",
@@ -9580,7 +9826,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.unique.710f4efd5596c1386aed6203",
@@ -9606,7 +9853,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The two-column UNIQUE constraint was created and enforced physically through both execution paths on four providers."
     },
     {
       "Id": "org.jooq.impl.DSL.unique.76e3fbb2d2c5fe1d7ccf4f6f",
@@ -9632,7 +9880,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The two-column UNIQUE constraint was created and enforced physically through both execution paths on four providers."
     },
     {
       "Id": "org.jooq.impl.DSL.unique.788abf23ad46ecf8e5e70c64",
@@ -9658,7 +9907,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.DSL.unique.ad15f6ff421593360d57a1aa",
@@ -9684,7 +9934,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The two-column UNIQUE constraint was created and enforced physically through both execution paths on four providers."
     },
     {
       "Id": "org.jooq.impl.DSL.unique.e44ea41bd3024e8b8ac707e6",
@@ -9710,7 +9961,8 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The two-column UNIQUE constraint was created and enforced physically through both execution paths on four providers."
     },
     {
       "Id": "org.jooq.impl.QOM.Between.$symmetric.784ec49ebb668caf21c6f50f",
@@ -9736,8 +9988,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.Between.$symmetric.9250816c9ebb3fea19aeeea5",
@@ -9770,8 +10022,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.Exists.$query.56b53b896cda8ed448fc2a2c",
@@ -9804,8 +10056,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.Exists.$query.cb00a3d439eede52f4f473ea",
@@ -9831,8 +10083,8 @@
           "ReturnType": "Korda.Orm.SqlQueryOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.Ge.$converse.0167f8792a7c0c22fb2290f4",
@@ -9858,8 +10110,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The bound scalar comparison swaps the two original operands and selects the converse operator. Compiled and ordinary scalar truth values are compared for smaller, equal and larger operands on each engine."
     },
     {
       "Id": "org.jooq.impl.QOM.Gt.$converse.91b5115e65f76b525760111d",
@@ -9885,8 +10137,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The bound scalar comparison swaps the two original operands and selects the converse operator. Compiled and ordinary scalar truth values are compared for smaller, equal and larger operands on each engine."
     },
     {
       "Id": "org.jooq.impl.QOM.InList.$field.37df79a8dbc763158e66abab",
@@ -9912,8 +10164,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.InList.$list.e54c4cbc005ad82063f8bac0",
@@ -9939,8 +10191,8 @@
           "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.IsNotNull.$field.82a443b4a0aa10349a8be634",
@@ -9966,8 +10218,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.IsNotNull.$field.ebaabdd4863fb2af55d54e2d",
@@ -10000,8 +10252,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.IsNull.$field.6b7189584cbbdab4aedf63dd",
@@ -10034,8 +10286,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.IsNull.$field.82a443b4a0aa10349a8be634",
@@ -10061,8 +10313,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.Le.$converse.aaa6e13897ae6d0b97b6d087",
@@ -10088,8 +10340,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The bound scalar comparison swaps the two original operands and selects the converse operator. Compiled and ordinary scalar truth values are compared for smaller, equal and larger operands on each engine."
     },
     {
       "Id": "org.jooq.impl.QOM.Lt.$converse.4f3345e204b667953c2cdfa3",
@@ -10115,8 +10367,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The bound scalar comparison swaps the two original operands and selects the converse operator. Compiled and ordinary scalar truth values are compared for smaller, equal and larger operands on each engine."
     },
     {
       "Id": "org.jooq.impl.QOM.NotInList.$field.37df79a8dbc763158e66abab",
@@ -10142,8 +10394,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.NotInList.$list.e54c4cbc005ad82063f8bac0",
@@ -10169,8 +10421,8 @@
           "ReturnType": "Korda.Orm.SqlModelList`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.QuantifiedArray.$array.b2353932a6c4332c72e89eed",
@@ -10196,8 +10448,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.QuantifiedArray.$array.dac912ba94f234947154593b",
@@ -10230,8 +10482,8 @@
           "ReturnType": "Korda.Orm.QuantifiedArray`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.QuantifiedArray.$quantifier.a741d3cd81656c569c1adebc",
@@ -10264,8 +10516,8 @@
           "ReturnType": "Korda.Orm.QuantifiedArray`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.QuantifiedArray.$quantifier.c1064d3a33b09f9fa3094d77",
@@ -10291,8 +10543,8 @@
           "ReturnType": "Korda.Orm.Quantifier"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.QuantifiedSelect.$quantifier.35bdce8fbd6dc79c7d49860f",
@@ -10325,8 +10577,8 @@
           "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.QuantifiedSelect.$quantifier.c1064d3a33b09f9fa3094d77",
@@ -10352,8 +10604,8 @@
           "ReturnType": "Korda.Orm.Quantifier"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.QuantifiedSelect.$query.5bd540b2ecc0b71433582f9e",
@@ -10386,8 +10638,8 @@
           "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.QuantifiedSelect.$query.7b28931ef176a6e3bd361268",
@@ -10413,8 +10665,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.SelectIsNotNull.$field.f61c9fbc9af1319cedc017ad",
@@ -10440,8 +10692,8 @@
           "ReturnType": "Korda.Orm.SqlQueryOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.SelectIsNull.$field.f61c9fbc9af1319cedc017ad",
@@ -10467,8 +10719,8 @@
           "ReturnType": "Korda.Orm.SqlQueryOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.Unique.$query.2061cf9469df8ab9dfecc3c3",
@@ -10501,8 +10753,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     },
     {
       "Id": "org.jooq.impl.QOM.Unique.$query.65445fce6a7e518411322250",
@@ -10528,8 +10780,8 @@
           "ReturnType": "Korda.Orm.SqlQueryOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The predicate corpus resolves this source-declared public overload and checks its result, metadata or exact provider rejection on ordinary and compiled execution paths."
     }
   ],
   "SourceEntries": [

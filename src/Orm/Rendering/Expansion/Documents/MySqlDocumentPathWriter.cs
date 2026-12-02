@@ -21,6 +21,7 @@ internal static class MySqlDocumentPathWriter
 
         bool query = node.Operation == FunctionId.JsonQuery;
         var type = node.Returning ?? node.ResultType;
+        bool serializedText = query && type == SqlTypes.NullableText.Descriptor;
         bool scalarJson = !query && type == Sql.NullableJsonType.Descriptor;
         var number = !mysql && !query ? JsonNumberTarget.ForMariaDb(type) : null;
         var temporal = !mysql && !query ? MySqlJsonTemporal.Store(type) : null;
@@ -30,15 +31,21 @@ internal static class MySqlDocumentPathWriter
         if (!mysql && !query && number is null && type.Id.Value is "int8" or "uint8" or "int16" or "uint16" or "int32" or "uint32" or "int64" or "uint64" or "float32" or "float64")
             throw new KordaOrmException("KORM-DIALECT-001", "document.maria.json-value.conversion-warning",
                 "MariaDB JSON_TABLE issues conversion warnings with a substituted number instead of applying the declared ON ERROR policy.");
-        if (query && type != Sql.NullableJsonType.Descriptor || !query && !scalarJson && number is null && temporal is null && type != SqlTypes.NullableText.Descriptor)
-            throw Guard("returning", "This path requires nullable JSON for JSON_QUERY or nullable JSON/LONGTEXT for JSON_VALUE.");
+        if (query && !serializedText && type != Sql.NullableJsonType.Descriptor || !query && !scalarJson && number is null && temporal is null && type != SqlTypes.NullableText.Descriptor)
+            throw Guard("returning", "The path requires a registered nullable JSON or SQL text result.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path }])
             throw Guard("path-parameter", "JSON_TABLE requires a fixed path at preparation.");
-        if (SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } normalized)
+        bool sequence = path.Value.EndsWith("[*]", StringComparison.Ordinal);
+        if (SingleTargetJsonPath.Normalize(sequence ? path.Value[..^3] : path.Value, writer.Profile.Family) is not { } normalized)
             throw Guard("path-cardinality", "An array wildcard, range or unverified path may select a sequence.");
         if (normalized.Contains('\\') && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
             throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
         string sqlPath = normalized.Replace("'", "''", StringComparison.Ordinal);
+        if (sequence)
+        {
+            MySqlJsonArrayPath.Write(node, document, sqlPath, writer, enclosingBytes);
+            return;
+        }
         if (temporal is not null)
         {
             MariaJsonTemporalWriter.Write(node, document, sqlPath, temporal, writer);
@@ -49,10 +56,14 @@ internal static class MySqlDocumentPathWriter
             MariaJsonNumberWriter.Write(node, document, sqlPath, target, writer);
             return;
         }
-        string empty = scalarJson ? ScalarPolicy(node.OnEmpty) : Outcome(node.OnEmpty, query, writer.Profile);
+        bool textDefault = serializedText && node.OnEmpty.Policy == DocumentOnOutcome.Value;
+        if (textDefault && node.OnEmpty.DefaultValue is not (LiteralNode or ParameterNode))
+            throw Guard("default-scope", "The serialized text default must be a captured parameter or a literal.");
+        string empty = textDefault ? "NULL" : scalarJson ? ScalarPolicy(node.OnEmpty) : Outcome(node.OnEmpty, query, writer.Profile);
         string error = scalarJson ? ScalarPolicy(node.OnError) : Outcome(node.OnError, query, writer.Profile);
 
         writer.Write("(SELECT ");
+        if (serializedText) writer.Write("CAST(");
         if (scalarJson)
         {
             // The text probe distinguishes a scalar from an object/array without changing its
@@ -72,10 +83,14 @@ internal static class MySqlDocumentPathWriter
             // MySQL maps a present JSON null to SQL NULL in JSON_TABLE. The independent
             // EXISTS column distinguishes it from a missing item. An SQL NULL document
             // yields no rows, so the enclosing scalar subquery also returns SQL NULL.
-            writer.Write("CASE WHEN j.present=0 THEN j.v ELSE ");
+            writer.Write("CASE WHEN j.present=0 THEN ");
+            if (textDefault) writer.Visit(node.OnEmpty.DefaultValue!, 0);
+            else writer.Write("j.v");
+            writer.Write(" ELSE ");
             CheckedJson("j", node.Wrapper == JsonWrapper.Unconditional, mysql, writer, enclosingBytes);
             writer.Write(" END");
         }
+        if (serializedText) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
         writer.Write(" FROM JSON_TABLE(");
         if (mysql) writer.Write("CAST(");
         writer.Visit(document, 0);
@@ -113,7 +128,7 @@ internal static class MySqlDocumentPathWriter
         writer.Write(" END");
     }
 
-    private static void WriteFallback(DocumentOutcome outcome, bool mysql, ISqlWriter writer, int enclosingBytes)
+    internal static void WriteFallback(DocumentOutcome outcome, bool mysql, ISqlWriter writer, int enclosingBytes)
     {
         if (outcome.Policy != DocumentOnOutcome.Value) { writer.Write("NULL"); return; }
         // The fallback is bound and checked inside its CASE arm only. A non-null JSON null

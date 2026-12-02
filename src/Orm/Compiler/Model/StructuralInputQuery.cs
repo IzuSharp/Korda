@@ -9,6 +9,7 @@ internal enum StructuralInputType { ArrayType, ElementType, Int32, Text, Binary,
 
 internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argument, SqlTypeDescriptor Descriptor, StructuralInputType TypeSource, int? ElementIndex = null)
 {
+    internal IArgumentOperation? DocumentValue { get; init; }
     internal int? RecordColumn { get; init; }
     internal string? PairMember { get; init; }
     internal ITypeSymbol? ConvertedCarrier { get; init; }
@@ -26,18 +27,25 @@ internal sealed record StructuralInputSlot(int Ordinal, IArgumentOperation Argum
 
 internal sealed record RecordNavigationCell(ILocalReferenceOperation Record, int Column, string TypeMember);
 
+internal sealed record SubqueryRecordLower(IInvocationOperation Call, MethodBinding Binding);
+
 internal sealed record SamplingInputPair(IInvocationOperation Size, MethodBinding SizeMethod);
 
 internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocationOperation Call, MethodBinding Method,
     ImmutableArray<IArgumentOperation> Arguments, ImmutableArray<StructuralInputSlot> Slots, IStatementPart Query, ImmutableArray<string> Recipes)
 {
+    internal ILocalReferenceOperation? RetainedValuesTable { get; init; }
+    internal ImmutableArray<int> RetainedValueOrdinals { get; init; } = [];
     internal ImmutableArray<RecordNavigationCell> NavigationCells { get; init; }
     internal string? DtoResultType { get; init; }
     internal DtoProjection? NestedMapping { get; init; }
     internal ImmutableArray<IInvocationOperation> RoutineValues { get; init; } = [];
     internal ListParameterShape? MembershipList { get; init; }
     internal SamplingInputPair? SamplingPair { get; init; }
+    internal SubqueryRecordLower? RecordLower { get; init; }
+    internal string? ClosedComparisonType { get; init; }
     internal int RelationCount { get; init; }
+    internal int RelationsBeforeRoutineValue { get; init; }
     internal ImmutableArray<ILocalReferenceOperation> SurroundingTables { get; init; } = [];
     internal ImmutableDictionary<TextSpan, string> ReceiverOperations { get; init; } = ImmutableDictionary<TextSpan, string>.Empty;
     internal static bool IsRaw(ArgumentRole role) => role is ArgumentRole.RuntimeValue or ArgumentRole.RuntimeValueList;

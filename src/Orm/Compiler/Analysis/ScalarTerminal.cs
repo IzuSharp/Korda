@@ -10,6 +10,7 @@ namespace Korda.Orm.Compiler.Analysis;
 internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, bool IsAsync)
 {
     internal ScalarValueType? ValueType { get; private init; }
+    internal bool IsArrayRow => Generation.Discovery.ResultUsageDiscovery.IsSqlArray(RowType);
     internal bool HasSupportedRow => ValueType is not null;
     internal bool IsTypedRow => RowType is INamedTypeSymbol { Name: "Row", Arity: >= 1 and <= 22 } row &&
         row.ContainingNamespace.ToDisplayString() == "Korda.Orm" &&
@@ -47,7 +48,8 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
         };
         if (operation is null) return false;
         bool isAsync = method.Name.EndsWith("Async", StringComparison.Ordinal);
-        if (call.Arguments.Length != (isAsync ? 3 : 2) || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
+        bool mapped = HasExplicitMapping(method);
+        if (call.Arguments.Length != (isAsync ? 3 : 2) + (mapped ? 1 : 0) || call.Arguments.Any(a => a.Parameter?.RefKind != RefKind.None))
             return false;
         ITypeSymbol? result = call.Type;
         if (isAsync)
@@ -56,7 +58,7 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
                 ? "System.Collections.Generic.IAsyncEnumerable`1" : "System.Threading.Tasks.Task`1");
             if (result is not INamedTypeSymbol { TypeArguments: [var element] } asynchronous ||
                 !SymbolEqualityComparer.Default.Equals(asynchronous.OriginalDefinition, wrapper) ||
-                !SymbolEqualityComparer.Default.Equals(method.Parameters[2].Type, compilation.GetTypeByMetadataName("System.Threading.CancellationToken")))
+                !SymbolEqualityComparer.Default.Equals(method.Parameters[^1].Type, compilation.GetTypeByMetadataName("System.Threading.CancellationToken")))
                 return false;
             operation += "-async";
             result = element;
@@ -72,6 +74,12 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
         terminal = new(operation, row, isAsync) { ValueType = ResultType(row, compilation) };
         return true;
     }
+
+    internal static bool HasExplicitMapping(IMethodSymbol method) =>
+        method.Parameters.Length > 2 && method.TypeArguments is [var row] &&
+        method.Parameters[2].Type is INamedTypeSymbol { TypeArguments: [var mapped] } type &&
+        SymbolEqualityComparer.Default.Equals(type.OriginalDefinition, method.ContainingAssembly.GetTypeByMetadataName("Korda.Orm.Execution.CompiledMapping`1")) &&
+        SymbolEqualityComparer.Default.Equals(row, mapped);
 
     internal static ScalarValueType? ResultType(ITypeSymbol row, Microsoft.CodeAnalysis.Compilation compilation) =>
         ScalarValueType.Find(row) ?? DocumentScalar.Find(row) ??

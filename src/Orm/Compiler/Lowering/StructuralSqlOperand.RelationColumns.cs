@@ -16,6 +16,20 @@ internal sealed partial class StructuralSqlOperand
             value = RetainedRowSource(local, document: false, projected: true);
             return true;
         }
+        if (source is IPropertyReferenceOperation { Property.Name: "Length", Instance: IInvocationOperation fieldsCall } keyLength &&
+            matcher.Match(fieldsCall.TargetMethod).Binding?.OperationId is "join.inverse-key.ordered-fields" or "join.inverse-key.copied-fields" &&
+            (keyLength.Property.ContainingType.SpecialType == SpecialType.System_Array ||
+             keyLength.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
+             keyLength.Property.ContainingAssembly.Identity.GetDisplayName() == typeof(ImmutableArray<>).Assembly.FullName))
+        {
+            value = Read(fieldsCall, fieldsCall.Type!) switch
+            {
+                ImmutableArray<SqlFieldOperand> orderedFields => orderedFields.Length,
+                SqlFieldOperand[] copiedFields => copiedFields.Length,
+                _ => throw UnprovedInput(fieldsCall)
+            };
+            return true;
+        }
         if (source is IPropertyReferenceOperation { Property.Name: "Length", Instance: { } collection } length &&
             length.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
             length.Property.ContainingAssembly.Identity.GetDisplayName() == typeof(ImmutableArray<>).Assembly.FullName)

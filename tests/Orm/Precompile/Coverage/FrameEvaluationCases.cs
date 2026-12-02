@@ -24,7 +24,7 @@ internal static class FrameEvaluationCases
             var sites = FluentFrontend.Analyze(compilation, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, [new("active", profile, "test")], catalog.Bindings, catalog.Matches, default);
             var execution = sites.Where(s => s.Site.Root is Microsoft.CodeAnalysis.Operations.IInvocationOperation { TargetMethod.Name: "ToListAsync" }).ToArray();
-            if (execution.Length != 4) throw new InvalidDataException("Both Bind forms must cover direct and arithmetic frame offsets.");
+            if (execution.Length != 6) throw new InvalidDataException("The Bind forms and both choices of the conditional frame must compile.");
             var replacements = new List<SiteReplacement>();
             foreach (var site in execution)
             {
@@ -32,10 +32,14 @@ internal static class FrameEvaluationCases
                 var plan = site.Plan ?? throw new InvalidDataException($"{method}/{profile.Family}: {site.Diagnostic?.Message}");
                 var template = plan.Variants.Single().Templates.Single().Value;
                 var offsets = template.Parameters;
-                var constraint = method.StartsWith("Direct", StringComparison.Ordinal)
+                bool branch = method == "SelectFrame";
+                bool removed = branch && site.Site.Root.Syntax.DescendantNodes().OfType<MemberAccessExpressionSyntax>()
+                    .Any(member => member.Name.Identifier.ValueText == "WithFrameUnits");
+                var constraint = method.StartsWith("Direct", StringComparison.Ordinal) || (branch && !removed)
                     ? ParameterValueConstraint.NonNegativeInt64 : ParameterValueConstraint.None;
-                if (offsets.Length != 2 || offsets[0].Slot != offsets[1].Slot || offsets[0].Constraint != constraint ||
-                    offsets[1].Constraint != ParameterValueConstraint.None || plan.ExplicitInputs.Length != 1)
+                if (offsets.Length != (removed ? 1 : 2) || offsets[0].Constraint != constraint ||
+                    offsets[^1].Constraint != ParameterValueConstraint.None || offsets[0].Slot != offsets[^1].Slot ||
+                    template.Sql.Contains("ROWS BETWEEN", StringComparison.OrdinalIgnoreCase) == removed || plan.ExplicitInputs.Length != 1)
                     throw new InvalidDataException("The same logical input needs an independent constraint at each occurrence.");
                 if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var replacement, out var failure))
                     throw new InvalidDataException(failure);

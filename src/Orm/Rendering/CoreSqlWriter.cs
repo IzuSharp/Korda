@@ -36,12 +36,20 @@ internal static class CoreSqlWriter
                 WriteLiteral(literal, w);
                 break;
             case ColumnNode column:
+                string? ordinalType = (column.DocumentOrdinality, w.Profile.Family) switch
+                {
+                    (DocumentOrdinalitySource.XmlTable, DatabaseFamily.PostgreSql) => "bigint",
+                    (DocumentOrdinalitySource.JsonTable, DatabaseFamily.MariaDb) => "SIGNED",
+                    _ => null
+                };
+                if (ordinalType != null) w.Write("CAST(");
                 if (w.Scope.UnqualifiedTarget != column.Relation)
                 {
                     w.Write(w.Identifier(w.Scope.Relation(column.Relation)));
                     w.Write(".");
                 }
                 w.Write(w.Identifier(column.Name));
+                if (ordinalType != null) w.Write(" AS " + ordinalType + ")");
                 break;
             case TableNode table:
                 w.Write(w.Identifier(table.Name));
@@ -143,9 +151,28 @@ internal static class CoreSqlWriter
     private static void WriteProjection(ImmutableArray<ProjectionItem> projection, RenderContext w) =>
         Sequence(projection, item =>
         {
-            w.Visit(SqlSemanticBuilder.Unalias(item.Expression), 0);
+            var value = SqlSemanticBuilder.Unalias(item.Expression);
+            if (value is ParameterNode parameter && w.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+                WriteMySqlProjectedParameter(parameter, w);
+            else w.Visit(value, 0);
             As(item.Alias, w);
         }, w);
+
+    private static void WriteMySqlProjectedParameter(ParameterNode input, RenderContext writer)
+    {
+        var type = input.Type;
+        if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor)
+        {
+            ValuesSqlWriter.WriteSingle(input, writer);
+            return;
+        }
+        // Without a SQL type context the connector can return DECIMAL for a Double or DATETIME for a DateOnly.
+        var target = type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor ? "DOUBLE" :
+            type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor ? "DATE" : null;
+        if (target is not null) writer.Write("CAST(");
+        writer.Visit(input, 0);
+        if (target is not null) writer.Write(" AS " + target + ")");
+    }
 
     private static void Sequence<T>(ImmutableArray<T> items, Action<T> write, RenderContext w)
     {
@@ -175,13 +202,18 @@ internal static class CoreSqlWriter
         }
         string token = node.Value switch
         {
+            TypedLiteral.NullValue when node.Type.Id.Value == "float32" &&
+                w.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb => "CAST(NULL AS DOUBLE)",
             TypedLiteral.NullValue => "NULL",
             TypedLiteral.BooleanValue value => value.Value ? "TRUE" : "FALSE",
             TypedLiteral.IntegerValue value => value.Value.ToString(CultureInfo.InvariantCulture),
             TypedLiteral.UnsignedValue value => value.Value.ToString(CultureInfo.InvariantCulture),
             TypedLiteral.DecimalValue value when w.Profile.Family != DatabaseFamily.Sqlite => value.Value.ToString(CultureInfo.InvariantCulture),
-            TypedLiteral.FloatValue value when float.IsFinite(value.Value) => RealToken(value.Value.ToString("R", CultureInfo.InvariantCulture), w.Profile.Family, single: true),
-            TypedLiteral.DoubleValue value when double.IsFinite(value.Value) => RealToken(value.Value.ToString("R", CultureInfo.InvariantCulture), w.Profile.Family, single: false),
+            // These providers carry the literal as binary64. Print the promoted value so an exact reader can narrow it again.
+            TypedLiteral.FloatValue value when float.IsFinite(value.Value) => RealToken(w.Profile.Family is DatabaseFamily.Sqlite or DatabaseFamily.MySql or DatabaseFamily.MariaDb
+                ? ((double)value.Value).ToString("R", CultureInfo.InvariantCulture)
+                : value.Value.ToString("R", CultureInfo.InvariantCulture), w.Profile.Family),
+            TypedLiteral.DoubleValue value when double.IsFinite(value.Value) => RealToken(value.Value.ToString("R", CultureInfo.InvariantCulture), w.Profile.Family),
             TypedLiteral.TextValue value when !value.Value.Contains('\0') =>
                 "'" + value.Value.Replace("'", "''", StringComparison.Ordinal) + "'",
             _ => throw ExpansionSelect.Unsupported(w.Profile, "literal.requires-dialect-encoder")
@@ -189,13 +221,13 @@ internal static class CoreSqlWriter
         w.Write(token);
     }
 
-    private static string RealToken(string token, DatabaseFamily family, bool single)
+    private static string RealToken(string token, DatabaseFamily family)
     {
         // SQLite assigns INTEGER storage to an unadorned integral token. A real literal
         // must also stay REAL when nested in a function such as ABS.
         if (family == DatabaseFamily.Sqlite && !token.Contains('.') && !token.Contains('E')) return token + ".0";
         // MySQL and MariaDB return an integer or DECIMAL for an exact numeric token.
-        if (!single && family is (DatabaseFamily.MySql or DatabaseFamily.MariaDb) && !token.Contains('E')) return token + "E0";
+        if (family is (DatabaseFamily.MySql or DatabaseFamily.MariaDb) && !token.Contains('E')) return token + "E0";
         return token;
     }
 

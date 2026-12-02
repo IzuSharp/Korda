@@ -102,6 +102,14 @@ internal sealed record ScalarExpressionPlan(MethodBinding Binding, IInvocationOp
     internal SqlTypeDescriptor? ConditionalResult { get; init; }
 
     internal ImmutableArray<MethodBinding> ConstantBindings { get; init; } = [];
+    internal IEnumerable<string> SelectedMetadataOperations()
+    {
+        if (!Binding.ReceiverOperations.IsEmpty && Binding.OperationId is { } selected) yield return selected;
+        foreach (var proof in ConstantBindings)
+            if (!proof.ReceiverOperations.IsEmpty && proof.OperationId is { } id) yield return id;
+        foreach (var operand in Operands)
+            foreach (var id in operand.SelectedMetadataOperations()) yield return id;
+    }
     internal PostgresDeclarationRecipe? Declaration { get; init; }
     internal PostgresDeclarationRecipe? RangePredicate { get; init; }
     internal PostgresDeclarationRecipe? ProjectionDeclaration => IsQuery && !Operands.IsEmpty ? Operands[0].ProjectionDeclaration : Declaration;

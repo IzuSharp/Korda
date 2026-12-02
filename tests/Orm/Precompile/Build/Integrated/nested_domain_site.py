@@ -27,7 +27,7 @@ public static class Reader {
     site, = json.loads((generation / "manifest.json").read_bytes())["sites"]
     assert site["classification"] == "Compiled", site
     assert set(site["bindingIds"]) == {"execution.first", "query.order", "select.where", "select.from", "select.projection",
-        "select.projection-shape", "metadata.a01.field.as", "atom.a05.ge", "atom.a02.value", "atom.a04.and", "atom.a05.eq.subquery",
+        "select.projection-shape", "metadata.a01.field.as", "atom.a01.as", "atom.a05.ge", "atom.a02.value", "atom.a04.and", "atom.a05.eq.subquery",
         "atom.a02.one", "scalar.charLength", "atom.a02.literal", "order.key"}, site["bindingIds"]
     helper, = generation.glob("Site_*.g.cs")
     sql = helper.read_text(encoding="utf-8-sig")

@@ -15,10 +15,14 @@ internal static class RoutineValueInputs
         problem = new(root, "ORMPC004", "The routine requires independently reached, ordered SQL value captures and a closed declaration.");
         var planner = new ScalarExpressionPlanner(model, site, matcher, token) { RetainsCaptureTypeAtSource = true };
         var recipes = ImmutableArray.CreateBuilder<string>();
-        var reader = new StructuralSqlOperand(matcher, recipes) { ReadProjectedColumns = mapping is not null || multiset is not null };
+        using var ids = new RelationId.AllocationScope();
+        var reader = new StructuralSqlOperand(matcher, recipes)
+        {
+            ReadProjectedColumns = mapping is not null || multiset is not null,
+            RoutineRelationScope = ids
+        };
         var slots = ImmutableArray.CreateBuilder<StructuralInputSlot>();
         var ordered = values.OrderBy(v => v.Syntax.SpanStart).ToImmutableArray();
-        using var ids = new RelationId.AllocationScope();
         try
         {
             int end = -1;
@@ -40,7 +44,8 @@ internal static class RoutineValueInputs
                 end = call.Syntax.Span.End;
                 var capture = planner.Captures[^1];
                 var raw = call.Arguments.Single(a => a.Parameter!.Ordinal == capture.ParameterOrdinal);
-                if (ScalarValueType.Find(raw.Parameter!.Type) is not { } scalar ||
+                var scalar = ScalarValueType.Find(raw.Parameter!.Type) ?? DocumentScalar.Find(raw.Parameter.Type);
+                if (scalar is null ||
                     capture.Descriptor != scalar.Descriptor && !(scalar.Member == nameof(SqlTypes.Text) && capture.Descriptor == SqlTypes.NullableText.Descriptor))
                 {
                     problem = new(call, "ORMPC004", "The declared routine value needs a supported scalar descriptor.");
@@ -55,12 +60,12 @@ internal static class RoutineValueInputs
                 slots.Add(new(slots.Count, raw, descriptor, StructuralInputType.RoutineValue));
             }
             IStatementPart? body = multiset is null ? reader.Read(root, root.Type!) as Query<object> : multiset.Read(reader, matcher, recipes);
-            if (body is null || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)
+            if (body?.StatementNode is not QueryNode query || !reader.ReadAllRoutineValues || multiset is null && mapping is null && !reader.IncludesStructuralQuery)
             {
                 problem = new(root, "ORMPC004", "The closed routine must consume each typed SQL value at its source position.");
                 return null;
             }
-            if (reader.IncludesArrayLambda || ids.Used != 0 ||
+            if (reader.IncludesArrayLambda || ids.Used != 0 && (ordered.Length != 1 || !StructuralQueryCompiler.WithinJoinTemplate(ordered[0], matcher)) ||
                 !ReferenceEquals(body.StatementCaptures, ParameterValues.Empty))
             {
                 problem = new(root, "ORMPC004", "The routine capture path requires a scalar query without inline relation allocation or other captures.");
@@ -71,10 +76,13 @@ internal static class RoutineValueInputs
                 problem = new(root, "ORMPC014", "The ordered projection is incompatible with its generated DTO mapping.");
                 return null;
             }
+            QueryValidator.Validate(query);
             problem = null;
             return new(root, ordered[0], matcher.Match(ordered[0].TargetMethod).Binding!, [], slots.ToImmutable(), body, recipes.ToImmutable())
                 {
                     RoutineValues = ordered,
+                    RelationCount = ids.Used,
+                    RelationsBeforeRoutineValue = reader.RelationsBeforeRoutineValue,
                     ReceiverOperations = reader.ReceiverOperations.ToImmutable(),
                     SurroundingTables = [.. reader.TableReads],
                     DtoResultType = multiset?.Mapping.ResultTypeName ?? mapping?.TypeName,

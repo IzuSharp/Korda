@@ -18,13 +18,23 @@ internal static class PostgresDeclarationFactory
         var args = call.Arguments.ToDictionary(argument => argument.Parameter!.Name, argument => argument.Value);
         if (args["codecId"].ConstantValue is not { HasValue: true, Value: string codec } ||
             args["nullability"].ConstantValue is not { HasValue: true, Value: int nullability } ||
+            nullability is not ((int)SqlNullability.NonNull or (int)SqlNullability.Nullable) ||
             NameInspectionLiteral.TryReadName(args["name"], matcher, out var names, out _) is not { Segments.Length: 2 } name) return null;
+        if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "postgresql.enum.text-labels.v1" &&
+            args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
+            args["facets"].ConstantValue is { HasValue: true, Value: null } &&
+            call.TargetMethod.TypeArguments is [{ SpecialType: SpecialType.System_String } label] &&
+            (label.NullableAnnotation == NullableAnnotation.Annotated) == (nullability == (int)SqlNullability.Nullable))
+        {
+            proof = names.Add(factory);
+            return PostgresDeclarationRecipe.LabelEnum(name, (SqlNullability)nullability);
+        }
         if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "enum.labels" &&
-            nullability == (int)SqlNullability.NonNull && args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
+            args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Enum } &&
             args["facets"].ConstantValue is { HasValue: true, Value: null })
         {
             proof = names.Add(factory);
-            return PostgresDeclarationRecipe.Portable(name, call.TargetMethod.TypeArguments[0], compilation, domain: false);
+            return PostgresDeclarationRecipe.Portable(name, call.TargetMethod.TypeArguments[0], compilation, domain: false, (SqlNullability)nullability);
         }
         if (call.TargetMethod.Name == nameof(Sql.PostgresType) && codec == "domain.base" &&
             args["family"].ConstantValue is { HasValue: true, Value: (int)PostgresTypeFamily.Domain } &&
@@ -32,14 +42,62 @@ internal static class PostgresDeclarationFactory
         {
             proof = names.Add(factory);
             var store = ScalarValueType.Find(call.TargetMethod.TypeArguments[0]);
-            if (store is null) return nullability == (int)SqlNullability.NonNull
-                ? PostgresDeclarationRecipe.Portable(name, call.TargetMethod.TypeArguments[0], compilation, domain: true) : null;
+            if (store is null) return PostgresDeclarationRecipe.Portable(name, call.TargetMethod.TypeArguments[0], compilation, domain: true, (SqlNullability)nullability);
             var descriptor = nullability == (int)SqlNullability.Nullable ? store.InferredDescriptor : store.Descriptor;
             if ((int)descriptor.Nullability != nullability) return null;
             // PostgresType uses empty facets when the caller omits them, even for a TIME store with precision six.
             return PostgresDeclarationRecipe.Domain(name, store with { Descriptor = descriptor with { Facets = new() } });
         }
-        if (nullability != (int)SqlNullability.NonNull) return null;
+        if (call.TargetMethod.Name == nameof(Sql.PostgresType) && args["family"].ConstantValue is { HasValue: true, Value: int declaredFamily } &&
+            (PostgresTypeFamily)declaredFamily is PostgresTypeFamily.Citext or PostgresTypeFamily.Ltree or PostgresTypeFamily.Hstore &&
+            args["facets"].ConstantValue is { HasValue: true, Value: null })
+        {
+            var extension = PostgresDeclarationRecipe.Closed.Single(item => item.Member == ((PostgresTypeFamily)declaredFamily).ToString());
+            string wire = name.Segments[1];
+            if (wire == extension.AvailabilityId.Split('.')[1] && codec == "postgresql.qualified." + wire + ".v1")
+            {
+                var declaredCatalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");
+                if (declaredCatalog?.ContainingAssembly.Name != "Korda.Orm.AdvancedTypes" ||
+                    declaredCatalog.GetMembers(extension.Member) is not [IPropertySymbol { Type: INamedTypeSymbol { TypeArguments: [var declaredCarrier] } }] ||
+                    !SymbolEqualityComparer.Default.Equals(declaredCarrier, call.TargetMethod.TypeArguments[0])) return null;
+                proof = names.Add(factory);
+                return extension.QualifiedExtension(name, (SqlNullability)nullability);
+            }
+        }
+        if (call.TargetMethod.Name == nameof(Sql.PostgresRange) && call.TargetMethod.TypeArguments is [var driverCarrier, var elementCarrier])
+        {
+            var rangeMethods = names.ToBuilder();
+            var element = TypeInspectionLiteral.Descriptor(args["element"], matcher, rangeMethods, out _);
+            bool registered = codec == PostgresDriverRange.RegisteredCodec;
+            var range = registered ? PostgresDriverRange.BySubtype.FirstOrDefault(item => item.Element == element) :
+                PostgresDriverRange.All.FirstOrDefault(item => name.Segments[0] == "pg_catalog" && name.Segments[1] == item.Wire &&
+                    item.Element == element && codec == "pg." + item.Wire);
+            if (range is not null)
+            {
+                if (registered && name.Segments[0] == "pg_catalog" && name.Segments[1] == range.Wire) return null;
+                rangeMethods.Add(factory);
+                proof = rangeMethods.ToImmutable();
+                return range.Bind(name, (SqlNullability)nullability, driverCarrier, elementCarrier, compilation, registered);
+            }
+        }
+        if (call.TargetMethod.Name == nameof(Sql.PostgresType) && args["family"].ConstantValue is { HasValue: true, Value: int network } &&
+            (PostgresTypeFamily)network is PostgresTypeFamily.Inet or PostgresTypeFamily.Cidr &&
+            args["facets"].ConstantValue is { HasValue: true, Value: null })
+        {
+            var networkType = PostgresDeclarationRecipe.Closed.Single(item => item.Member == ((PostgresTypeFamily)network).ToString());
+            if (!name.Segments.SequenceEqual(networkType.AvailabilityId.Split('.'), StringComparer.Ordinal)) return null;
+            if (codec == "postgresql." + name.Segments[1] + ".registered-carrier.v1")
+            {
+                proof = names.Add(factory);
+                return networkType.NetworkCarrier(name, call.TargetMethod.TypeArguments[0], (SqlNullability)nullability, compilation);
+            }
+            if (codec == networkType.CodecId && nullability == (int)SqlNullability.Nullable)
+            {
+                proof = names.Add(factory);
+                return networkType.OptionalNetwork(name, call.TargetMethod.TypeArguments[0], compilation);
+            }
+        }
+        if (nullability == (int)SqlNullability.Nullable) return null;
         var recipe = PostgresDeclarationRecipe.Closed.FirstOrDefault(item => item.CodecId == codec &&
             name.Segments.SequenceEqual(item.AvailabilityId.Split('.'), StringComparer.Ordinal));
         var catalog = compilation.GetTypeByMetadataName("Korda.Orm.AdvancedTypeCatalog");

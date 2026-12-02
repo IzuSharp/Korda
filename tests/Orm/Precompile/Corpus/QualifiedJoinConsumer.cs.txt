@@ -1,0 +1,185 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class QualifiedJoinConsumer(DbConnection connection, OrmSession session, DatabaseFamily family, bool exactProfile)
+{
+    private int[] left = [];
+    private int[] right = [];
+
+    internal void Prepare()
+    {
+        foreach (var name in new[] { "left_rows", "right_rows" })
+        {
+            Execute("DROP TABLE IF EXISTS " + name);
+            Execute("CREATE TABLE " + name + " (id INTEGER NOT NULL)");
+        }
+    }
+
+    internal void Populate(bool includeLeft, bool includeRight)
+    {
+        left = includeLeft ? [1, 2] : [];
+        right = includeRight ? [2, 2, 4] : [];
+        Execute("DELETE FROM left_rows");
+        Execute("DELETE FROM right_rows");
+        if (includeLeft) Execute("INSERT INTO left_rows VALUES (1), (2)");
+        if (includeRight) Execute("INSERT INTO right_rows VALUES (2), (2), (4)");
+    }
+
+    internal void Check(string source, string kind, string threshold,
+        Func<OrmSession, int, List<int>> compiled, Func<OrmSession, int, List<int>> ordinary)
+    {
+        bool keyed = threshold == "Key";
+        bool fragment = threshold is "Capture" or "Constant" or "Plain";
+        bool opaqueLateral = kind is "CrossApply" or "OuterApply" && fragment && family is DatabaseFamily.MariaDb or DatabaseFamily.Sqlite;
+        string? unsupported = !exactProfile && fragment ? "Sql.Fragment" : opaqueLateral ? "join.lateral-derived" : kind switch
+        {
+            "Full" or "NaturalFull" when family is DatabaseFamily.MySql or DatabaseFamily.MariaDb => "join.full",
+            "Straight" when family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite => "join.straight",
+            _ => null
+        };
+        foreach (var run in new[] { ordinary, compiled })
+        foreach (int gate in threshold == "Capture" ? new[] { 1, 2 } : new[] { 1 })
+        {
+            if (unsupported is not null)
+            {
+                try { run(session, gate); }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == unsupported) { continue; }
+                throw new InvalidDataException($"{source} must report {unsupported} on {family}.");
+            }
+            var limit = threshold switch { "Capture" => gate, "Constant" => 2, "Plain" => 1, _ => int.MinValue };
+            var filtered = right.Where(r => r > limit).ToArray();
+            bool natural = kind.StartsWith("Natural", StringComparison.Ordinal);
+            bool Matches(int a, int b) => (!natural && !keyed) || a == b;
+            int expected = left.Sum(a => filtered.Count(b => Matches(a, b)));
+            if (kind is "Semi" or "Anti") expected = left.Count(a => filtered.Any(b => Matches(a, b)) == (kind == "Semi"));
+            if (kind is "Left" or "Full" or "NaturalLeft" or "NaturalFull" or "OuterApply")
+                expected += left.Count(a => !filtered.Any(b => Matches(a, b)));
+            if (kind is "Right" or "Full" or "NaturalRight" or "NaturalFull")
+                expected += filtered.Count(b => !left.Any(a => Matches(a, b)));
+            var actual = run(session, gate);
+            if (actual.Count != expected || actual.Any(value => value != 1))
+                throw new InvalidDataException($"{source} on {family} expected {expected} rows, read {actual.Count}, gate {gate}.");
+        }
+    }
+
+    private bool hasWitness;
+
+    internal void SetWitness(bool present)
+    {
+        Execute("DROP TABLE IF EXISTS join_witness");
+        Execute("CREATE TABLE join_witness (id INTEGER NOT NULL)");
+        if (present) Execute("INSERT INTO join_witness VALUES (9)");
+        hasWitness = present;
+    }
+
+    internal void CheckPredicate(string source, string rule, string combine, bool raw,
+        Func<OrmSession, int, List<int>> compiled, Func<OrmSession, int, List<int>> ordinary)
+    {
+        if (combine is "CrossApply" or "OuterApply" or "Semi" or "Anti")
+        {
+            Check(source, combine, rule, compiled, ordinary);
+            return;
+        }
+        foreach (var execute in new[] { ordinary, compiled })
+        foreach (int gate in new[] { 0, 3 })
+        {
+            if (raw && !exactProfile)
+            {
+                try { execute(session, gate); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "Sql.Fragment") { continue; }
+                throw new InvalidDataException($"{source} accepted a fragment from another profile.");
+            }
+            int expected = 0;
+            foreach (int l in left)
+            foreach (int r in right)
+            {
+                bool? accepted = EvaluatePredicate(rule, combine, gate, l, r);
+                if (accepted == true) expected++;
+            }
+            var rows = execute(session, gate);
+            if (rows.Count != expected || rows.Any(x => x != 1))
+                throw new InvalidDataException($"{source} on {family} with witness {hasWitness} and gate {gate} expected {expected}, received {rows.Count}.");
+        }
+    }
+
+    private bool? EvaluatePredicate(string rule, string combine, int gate, int l, int r)
+    {
+        bool? predicate = rule switch
+        {
+            "Equal" => l == r, "Two" => r == 2, "False" => false, "Null" => null,
+            "Gate" => r > gate, "OverTwo" => r > 2, "OverOne" => r > 1, "Exists" => hasWitness,
+            _ => throw new InvalidDataException(rule)
+        };
+        if (combine.Contains("Not", StringComparison.Ordinal)) predicate = !predicate;
+        return combine switch
+        {
+            "On" => predicate,
+            "And" or "AndNot" or "AndExists" or "AndNotExists" => (l == r) & predicate,
+            "Or" or "OrNot" or "OrExists" or "OrNotExists" => (l == r) | predicate,
+            _ => throw new InvalidDataException(combine)
+        };
+    }
+
+    internal void CheckDivision(string source, string rule, string combine, bool raw,
+        Func<OrmSession, int, List<int>> compiled, Func<OrmSession, int, List<int>> ordinary)
+    {
+        foreach (var execute in new[] { ordinary, compiled })
+        foreach (int gate in new[] { 0, 3 })
+        {
+            if (raw && !exactProfile)
+            {
+                try { execute(session, gate); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "Sql.Fragment") { continue; }
+                throw new InvalidDataException($"{source} accepted a division predicate for another profile.");
+            }
+            var expected = left.Distinct().Where(l => right.All(r => EvaluatePredicate(rule, combine, gate, l, r) == true)).Order();
+            var actual = execute(session, gate).Order();
+            if (!actual.SequenceEqual(expected))
+                throw new InvalidDataException($"{source} returned [{string.Join(", ", actual)}] on {family}, expected [{string.Join(", ", expected)}].");
+        }
+    }
+
+    internal void PrepareIndex() => Execute("CREATE INDEX by_id ON left_rows(id)");
+
+    internal void CheckModel(string source, string rule, Func<OrmSession, int, List<int>> compiled,
+        Func<OrmSession, int, List<int>> ordinary)
+    {
+        foreach (var execute in new[] { ordinary, compiled })
+        {
+            string? rejection = rule switch
+            {
+                "RejectedHint" => "join.requested-algorithm",
+                "Index" when family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite => "table.index-hint",
+                _ => null
+            };
+            if (rejection is not null)
+            {
+                try { execute(session, 0); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == rejection) { continue; }
+                throw new InvalidDataException($"{source} accepted {rejection} on {family}.");
+            }
+            int count = rule switch
+            {
+                "Left" or "ZeroLeft" or "Index" => left.Length, "Right" => right.Length,
+                "Empty" or "DistinctRight" => 0, "Cross" => left.Length * right.Length,
+                "LeftKey" => left.Sum(l => Math.Max(1, right.Count(r => r == l))),
+                "Equal" => left.Sum(l => right.Count(r => r == l)),
+                "WitnessRight" => hasWitness ? right.Length : 0, "LeftWitness" => hasWitness ? left.Length : 0,
+                _ => throw new InvalidDataException(rule)
+            };
+            var expected = rule == "DistinctRight" ? right.Distinct().Order().ToArray() :
+                Enumerable.Repeat(rule == "ZeroLeft" ? 0 : 1, count).ToArray();
+            var actual = execute(session, 0).Order();
+            if (!actual.SequenceEqual(expected))
+                throw new InvalidDataException($"{source} ({rule}) on {family} expected [{string.Join(", ", expected)}], read [{string.Join(", ", actual)}].");
+        }
+    }
+
+    private void Execute(string sql)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        command.ExecuteNonQuery();
+    }
+}

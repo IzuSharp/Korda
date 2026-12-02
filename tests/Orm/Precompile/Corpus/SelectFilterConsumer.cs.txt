@@ -1,0 +1,69 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class SelectFilterConsumer(DbConnection connection, OrmSession session, bool exactProfile)
+{
+    private bool witness;
+    private int[] rows = [];
+
+    internal void Prepare()
+    {
+        Execute("DROP TABLE IF EXISTS filter_rows");
+        Execute("DROP TABLE IF EXISTS filter_witness");
+        Execute("CREATE TABLE filter_rows (id INTEGER NOT NULL)");
+        Execute("CREATE TABLE filter_witness (id INTEGER NOT NULL)");
+    }
+
+    internal void Populate(bool nonempty, bool hasWitness)
+    {
+        rows = nonempty ? [1, 2, 2, 4] : [];
+        witness = hasWitness;
+        Execute("DELETE FROM filter_rows");
+        Execute("DELETE FROM filter_witness");
+        if (nonempty) Execute("INSERT INTO filter_rows VALUES (1), (2), (2), (4)");
+        if (witness) Execute("INSERT INTO filter_witness VALUES (7)");
+    }
+
+    internal void Check(string source, string clause, string combine, string rule, bool negate, bool declaredSql,
+        Func<OrmSession, int, List<int>> compiled, Func<OrmSession, int, List<int>> ordinary)
+    {
+        foreach (int gate in new[] { 1, 3 })
+        foreach (var execute in new[] { ordinary, compiled })
+        {
+            if (declaredSql && !exactProfile)
+            {
+                try { execute(session, gate); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == "Sql.Fragment") { continue; }
+                throw new InvalidDataException($"{source} accepted SQL for another profile.");
+            }
+            bool Matches(int id)
+            {
+                bool? predicate = rule switch
+                {
+                    "AtMostTwo" => id <= 2, "Exists" => witness, "Gate" => gate < 2,
+                    "True" => true, "False" => false, "Null" => null,
+                    _ => throw new InvalidDataException(rule)
+                };
+                if (negate) predicate = !predicate;
+                return (combine switch
+                {
+                    "And" => (id >= 2) & predicate, "Or" => (id == 1) | predicate,
+                    "Set" => predicate, _ => throw new InvalidDataException(combine)
+                }) == true;
+            }
+            var input = clause == "Having" ? rows.Distinct() : rows.AsEnumerable();
+            var expected = input.Where(Matches).Order().ToArray();
+            var result = execute(session, gate);
+            if (!result.Order().SequenceEqual(expected))
+                throw new InvalidDataException($"{source} {clause} {combine} {rule} at {gate} yielded [{string.Join(", ", result)}], expected [{string.Join(", ", expected)}].");
+        }
+    }
+
+    private void Execute(string sql)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        command.ExecuteNonQuery();
+    }
+}

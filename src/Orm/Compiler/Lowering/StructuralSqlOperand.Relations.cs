@@ -178,7 +178,11 @@ internal sealed partial class StructuralSqlOperand
             var operands = new object?[2];
             foreach (var argument in call.Arguments)
                 operands[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
-            if (operands is [Query<object> filteredSelect, Condition predicate]) result = filteredSelect.Where(predicate);
+            if (operands is [Query<object> filteredSelect, Condition predicate])
+            {
+                result = filteredSelect.Where(predicate);
+                IncludesStructuralQuery = true;
+            }
         }
         else if (binding.OperationId == "query.order" && id == "Korda.Orm.QueryOperations.OrderBy" &&
             ReadArguments() is [Query<object> sorted, SortField[] order])

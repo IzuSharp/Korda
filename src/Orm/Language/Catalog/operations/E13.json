@@ -834,7 +834,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1294,7 +1297,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1465,7 +1471,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1636,7 +1645,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1807,7 +1819,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1978,7 +1993,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2205,7 +2223,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2376,7 +2397,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2457,7 +2481,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2897,7 +2924,10 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py",
         "Documents/SqliteJsonPathCases.cs#Run",
-        "Documents/sqlite_json_paths.py#verify"
+        "Documents/sqlite_json_paths.py#verify",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -3022,7 +3052,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -3249,7 +3282,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -3476,7 +3512,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -3626,7 +3665,10 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py",
         "Documents/SqliteJsonPathCases.cs#Run",
-        "Documents/sqlite_json_paths.py#verify"
+        "Documents/sqlite_json_paths.py#verify",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -3864,7 +3906,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -4109,7 +4154,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -4280,7 +4328,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -4451,7 +4502,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -4622,7 +4676,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -4793,7 +4850,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -5020,7 +5080,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -5191,7 +5254,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -5272,7 +5338,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -5710,7 +5779,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -5835,7 +5907,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -6062,7 +6137,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -6289,7 +6367,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -6414,7 +6495,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7676,7 +7760,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7727,7 +7814,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8178,7 +8268,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8229,7 +8322,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8272,7 +8368,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8315,7 +8414,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8366,7 +8468,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8417,7 +8522,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8460,7 +8568,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8503,7 +8614,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8554,7 +8668,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8605,7 +8722,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8648,7 +8768,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8691,7 +8814,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8742,7 +8868,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8793,7 +8922,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8836,7 +8968,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8879,7 +9014,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8930,7 +9068,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8981,7 +9122,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9024,7 +9168,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9067,7 +9214,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9110,7 +9260,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9161,7 +9314,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9212,7 +9368,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9263,7 +9422,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9306,7 +9468,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9349,7 +9514,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9400,7 +9568,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9451,7 +9622,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9494,7 +9668,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9545,7 +9722,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9588,7 +9768,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9631,7 +9814,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9682,7 +9868,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9733,7 +9922,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9776,7 +9968,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9819,7 +10014,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9862,7 +10060,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9913,7 +10114,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -9964,7 +10168,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10015,7 +10222,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10058,7 +10268,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10101,7 +10314,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10144,7 +10360,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10195,7 +10414,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10246,7 +10468,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10297,7 +10522,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10391,7 +10619,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10434,7 +10665,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10485,7 +10719,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10536,7 +10773,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10579,7 +10819,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10622,7 +10865,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10673,7 +10919,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10724,7 +10973,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10767,7 +11019,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10810,7 +11065,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10861,7 +11119,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10912,7 +11173,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10955,7 +11219,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10998,7 +11265,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11049,7 +11319,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11100,7 +11373,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11143,7 +11419,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11186,7 +11465,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11229,7 +11511,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11280,7 +11565,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11331,7 +11619,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11382,7 +11673,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11425,7 +11719,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11468,7 +11765,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11519,7 +11819,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11570,7 +11873,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11613,7 +11919,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -11664,7 +11973,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12413,7 +12725,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12542,7 +12857,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12679,7 +12997,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12832,7 +13153,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13001,7 +13325,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13044,7 +13371,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13095,7 +13425,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13146,7 +13479,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13189,7 +13525,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13232,7 +13571,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13275,7 +13617,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13326,7 +13671,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13377,7 +13725,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13428,7 +13779,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13471,7 +13825,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13514,7 +13871,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13557,7 +13917,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13608,7 +13971,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13659,7 +14025,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13710,7 +14079,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13753,7 +14125,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13968,7 +14343,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14105,7 +14483,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14360,7 +14741,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_operand_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -16037,7 +16421,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonArrayLength.a40b2c864298e181910bb850",
@@ -16063,7 +16448,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonEntry.4eca8664ef97f6d201399bc3",
@@ -16371,7 +16757,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonExists.1bae63c43bc9c62628a73897",
@@ -16427,7 +16814,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.jsonExists overload wraps its original path in Tools.field and delegates to org.jooq.impl.DSL.jsonExists.0a1b52dd967df7f4ab8fae46. The ordinary and compiled string and field queries check the same existence result."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetAttribute.0115384be4f96075d5624a97",
@@ -16483,7 +16871,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetAttribute.25078a7e51abf5132f95c0ce",
@@ -16539,7 +16928,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetAttribute.29bd03e95d559659f45018e2",
@@ -16572,7 +16962,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetAttribute.8b73c9f0cf2d06d76c17a355",
@@ -16605,7 +16996,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetAttributeAsText.209348c488416b8785d2cb9d",
@@ -16638,7 +17030,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetAttributeAsText.50f355392b761f149148a8f5",
@@ -16671,7 +17064,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetAttributeAsText.7526c4e51ec920449428fba1",
@@ -16727,7 +17121,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetAttributeAsText.d8cc7d3c091235c986e188a4",
@@ -16783,7 +17178,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetElement.2d3c37fb8ab24f534e362435",
@@ -16839,7 +17235,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetElement.45396bb62bc8ea8d30d60ad6",
@@ -16872,7 +17269,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetElement.789ecd51d7d8f07ca1c1e588",
@@ -16928,7 +17326,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetElement.f7ed6a21638fdee4eadb4f0e",
@@ -16961,7 +17360,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetElementAsText.253d6771d838f18bd05f3f91",
@@ -17017,7 +17417,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetElementAsText.695fcc6dd2ebea9f98757d54",
@@ -17050,7 +17451,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetElementAsText.89745479c724bc06854c2505",
@@ -17106,7 +17508,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonGetElementAsText.978040652efa045813a26dfd",
@@ -17139,7 +17542,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonInsert.068306175114ac1a7cd8219f",
@@ -17186,7 +17590,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonInsert.1e48ae39a531ba57945cb84e",
@@ -17256,7 +17661,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonInsert.8c96179778c08c16ddc191ec",
@@ -17326,7 +17732,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonInsert.c56ad6e10bd26f2fd320edd5",
@@ -17373,7 +17780,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonKeyExists.1cd553117710bb14f54d4aa8",
@@ -17406,7 +17814,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonKeyExists.4d913c91d2613cf241be671d",
@@ -17462,7 +17871,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonKeyExists.91016617f8d684e2e6d87b46",
@@ -17518,7 +17928,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonKeyExists.a554c831417c96b977735fbb",
@@ -17551,7 +17962,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonKeys.769e07366f8e327b79fa6afe",
@@ -17593,7 +18005,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonKeys.a4504dc4e9ad04f1e5e78bd2",
@@ -17619,7 +18032,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObject.284d9ce643aaff32b2a8334e",
@@ -18003,7 +18417,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonQuery.e1b7eba5091f828046c4fb4d",
@@ -18059,7 +18474,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonRemove.7c53dd0a17e34db6dbf32d28",
@@ -18115,7 +18531,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonRemove.b23b4f36e2077ecd0fe2eb31",
@@ -18171,7 +18588,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonReplace.6ab4abab895983c7fe4141cb",
@@ -18218,7 +18636,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonReplace.71ed3112da76512a55bde0ab",
@@ -18288,7 +18707,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonReplace.76b7550543385d2f4c0bd6b0",
@@ -18358,7 +18778,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonReplace.ad5d3b13551e40cda94f02fe",
@@ -18405,7 +18826,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonSet.07e7bd8cb5e0ef9edb41983e",
@@ -18475,7 +18897,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonSet.341bbd4668e02d87ed1e9681",
@@ -18522,7 +18945,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonSet.3d643342123ed808bda87fce",
@@ -18592,7 +19016,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonSet.45cdabc12e6eaa44c68f64de",
@@ -18639,7 +19064,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonValue.18c955b5daea170d1e3799b9",
@@ -18695,7 +19121,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonValue.f1c0f54a9895eb8385876f7d",
@@ -18751,7 +19178,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbArray.347d6184b4802e82f552508c",
@@ -18907,7 +19335,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbArrayLength.495f896dd74c816d9eb169d3",
@@ -18949,7 +19378,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbExists.2a02f75426f6f97d81f5c830",
@@ -19005,7 +19435,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbExists.e51e3b12fba535e94534cf40",
@@ -19061,7 +19492,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.jsonbExists overload wraps its original path in Tools.field and delegates to org.jooq.impl.DSL.jsonbExists.2a02f75426f6f97d81f5c830. The ordinary and compiled string and field queries check the same existence result."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetAttribute.886c09a67a999d804bce5cf8",
@@ -19117,7 +19549,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetAttribute.92be49e2d2e8653a32d12b3c",
@@ -19173,7 +19606,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetAttribute.d425d8d4ced56fee35e18c7c",
@@ -19206,7 +19640,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetAttribute.fbc7a166536409d73ed870be",
@@ -19239,7 +19674,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetAttributeAsText.377cf8b5b18aaf673285c19d",
@@ -19272,7 +19708,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetAttributeAsText.4135e228c5793d43e85d46ea",
@@ -19328,7 +19765,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetAttributeAsText.7afbfb2c7317679882ae7935",
@@ -19361,7 +19799,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetAttributeAsText.fb58c179f7d5d6c7f66d74b6",
@@ -19417,7 +19856,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetElement.24a1dc860f6166a5696103dd",
@@ -19473,7 +19913,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetElement.6a4b965853bf48d41ba7da9a",
@@ -19506,7 +19947,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetElement.bb58abb1c6ea7e797f9a408b",
@@ -19562,7 +20004,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetElement.fd1d20711cb9eb5b3ee447f7",
@@ -19595,7 +20038,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetElementAsText.026605b358f60334047635b2",
@@ -19651,7 +20095,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetElementAsText.940682a879942f4d5561b51a",
@@ -19684,7 +20129,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetElementAsText.b1314a62c3185325b488c68b",
@@ -19740,7 +20186,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbGetElementAsText.ec832952972986a94db9e48f",
@@ -19773,7 +20220,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbInsert.07598d0e5785e972177af759",
@@ -19843,7 +20291,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbInsert.0c08cd473da7a60d6d4d163f",
@@ -19913,7 +20362,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbInsert.5df032d5f224284dabbb039e",
@@ -19960,7 +20410,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbInsert.b1db27493bcc45a42edcefc0",
@@ -20007,7 +20458,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbKeyExists.6fd3c3bb62c4ebe39ef5234c",
@@ -20040,7 +20492,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbKeyExists.ab21a9f3fa3bb29425139d9d",
@@ -20096,7 +20549,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbKeyExists.d047fd882faf2eb6035aa642",
@@ -20152,7 +20606,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbKeyExists.e19efd329d6af01a944f5d29",
@@ -20185,7 +20640,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbKeys.0f8a54d79d1ba4708ffd7b7d",
@@ -20227,7 +20683,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbKeys.6fb612ce6f1a6b19856478c5",
@@ -20253,7 +20710,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObject.5ca239163cb6999d184e3a84",
@@ -20637,7 +21095,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbQuery.a277488034c6ac239e330793",
@@ -20693,7 +21152,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbRemove.7345e7fa49e319bfcb8ccbeb",
@@ -20749,7 +21209,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbRemove.c70baa938e2652ca74aa34cf",
@@ -20805,7 +21266,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbReplace.15b176c4285e188f68accbf7",
@@ -20875,7 +21337,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbReplace.42af095627b93e164392fae6",
@@ -20945,7 +21408,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbReplace.532c93b65acc18d680f8b051",
@@ -20992,7 +21456,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbReplace.8e971fa2a2c71aeca6f35e35",
@@ -21039,7 +21504,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbSet.18c9ab21368525889fc278ed",
@@ -21086,7 +21552,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbSet.21109317bb1ac2058752caea",
@@ -21156,7 +21623,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbSet.758664bd8659390b06c109d4",
@@ -21203,7 +21671,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbSet.7da8a1b5061a84046333c139",
@@ -21273,7 +21742,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The pinned JSONB mutation has no supported mandatory profile. PostgreSQL rejects the pinned JSON-path mutation spelling and the remaining profiles reject JSONB. The installed Require sites report ORMPC027 and ordinary and Auto execution return each documented dialect diagnostic."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbValue.43c30a067d807656c27b47e7",
@@ -21329,7 +21799,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbValue.e3ad44dfde140a20c595c61e",
@@ -21385,7 +21856,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers exercise every mapped raw, field and nullable overload. They verify the document, scalar or predicate result and the exact dialect rejection on each unsupported profile."
     },
     {
       "Id": "org.jooq.impl.DSL.noJsonEntry.0fdebe23a048c3e15f04d5c5",
@@ -22136,8 +22608,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayLength.$field.ab5e580a139ffd781df407c7",
@@ -22163,8 +22635,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayQuery.$onNull.3ccb3134beda987db841e4a3",
@@ -22464,8 +22936,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBArrayLength.$field.57f1b8427145921e783ec207",
@@ -22498,8 +22970,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetAttribute.$attribute.116c234cf1de13f733ba1fae",
@@ -22525,8 +22997,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetAttribute.$attribute.79a97b0265359dd28b86a4df",
@@ -22559,8 +23031,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetAttribute.$field.53ad170114f3f9ade71295fb",
@@ -22586,8 +23058,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetAttribute.$field.851b536eaf01ef8c98fdaaf0",
@@ -22620,8 +23092,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetAttributeAsText.$attribute.116c234cf1de13f733ba1fae",
@@ -22647,8 +23119,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetAttributeAsText.$attribute.6579d9d0bd10f3b1536ccee7",
@@ -22681,8 +23153,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetAttributeAsText.$field.53ad170114f3f9ade71295fb",
@@ -22708,8 +23180,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetAttributeAsText.$field.5a296929dcf76fcf07bdc8f6",
@@ -22742,8 +23214,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetElement.$field.53ad170114f3f9ade71295fb",
@@ -22769,8 +23241,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetElement.$field.e39b2d410e1df5c6bb5456d9",
@@ -22803,8 +23275,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetElement.$index.22b02aa6f318bb8e3fbc2463",
@@ -22830,8 +23302,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetElement.$index.9ec21ebde8c012bd617e7f8a",
@@ -22864,8 +23336,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetElementAsText.$field.53ad170114f3f9ade71295fb",
@@ -22891,8 +23363,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetElementAsText.$field.b25126bf452f32195d84a345",
@@ -22925,8 +23397,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetElementAsText.$index.22b02aa6f318bb8e3fbc2463",
@@ -22952,8 +23424,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBGetElementAsText.$index.80dc308565ea8594eceeb7f5",
@@ -22986,8 +23458,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBInsert.$field.53ad170114f3f9ade71295fb",
@@ -23013,8 +23485,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBInsert.$field.8c9cf715c51c9c0c4c769090",
@@ -23047,8 +23519,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBInsert.$path.0575d80a72e92e1d5b251c9b",
@@ -23081,8 +23553,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBInsert.$path.32a70d5bf134d0446ed382d8",
@@ -23108,8 +23580,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBInsert.$value.13eb62d4d36a23c870b9fc6c",
@@ -23142,8 +23614,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBInsert.$value.eb993d3a66d1cda5844eef9c",
@@ -23169,8 +23641,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBKeyExists.$json.d42e30534023cb803f72b00a",
@@ -23196,8 +23668,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBKeyExists.$json.ec6292ca92fe198617ee9ef5",
@@ -23230,8 +23702,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBKeyExists.$key.28ead7658f6abec386d2d56c",
@@ -23257,8 +23729,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBKeyExists.$key.526202903ea89847c5dd61a4",
@@ -23291,8 +23763,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBKeys.$field.022d0e72334041a1872c68cc",
@@ -23325,8 +23797,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBKeys.$field.53ad170114f3f9ade71295fb",
@@ -23352,8 +23824,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBRemove.$field.53ad170114f3f9ade71295fb",
@@ -23379,8 +23851,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBRemove.$field.87f62fec38050f2a20b69912",
@@ -23413,8 +23885,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBRemove.$path.32a70d5bf134d0446ed382d8",
@@ -23440,8 +23912,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBRemove.$path.bd07fd00f9109ea499660d61",
@@ -23474,8 +23946,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBReplace.$field.3e613a2bc0ee8a0579315bfe",
@@ -23508,8 +23980,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBReplace.$field.53ad170114f3f9ade71295fb",
@@ -23535,8 +24007,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBReplace.$path.32a70d5bf134d0446ed382d8",
@@ -23562,8 +24034,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBReplace.$path.38a31b7208a76d96bed1395c",
@@ -23596,8 +24068,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBReplace.$value.09853dc25a5414f80eded797",
@@ -23630,8 +24102,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBReplace.$value.eb993d3a66d1cda5844eef9c",
@@ -23657,8 +24129,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBSet.$field.53ad170114f3f9ade71295fb",
@@ -23684,8 +24156,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBSet.$field.ff59fa1f4c338258b55db1be",
@@ -23718,8 +24190,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBSet.$path.32a70d5bf134d0446ed382d8",
@@ -23745,8 +24217,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBSet.$path.769e5b39293c54d8cf823145",
@@ -23779,8 +24251,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBSet.$value.e99a7c47676c0fc86b8694cf",
@@ -23813,8 +24285,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBSet.$value.eb993d3a66d1cda5844eef9c",
@@ -23840,8 +24312,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetAttribute.$attribute.116c234cf1de13f733ba1fae",
@@ -23867,8 +24339,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetAttribute.$attribute.a8d497b66d84f7412ed6fbc8",
@@ -23901,8 +24373,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetAttribute.$field.076ec47ae69200f0596489b2",
@@ -23935,8 +24407,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetAttribute.$field.ab5e580a139ffd781df407c7",
@@ -23962,8 +24434,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetAttributeAsText.$attribute.116c234cf1de13f733ba1fae",
@@ -23989,8 +24461,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetAttributeAsText.$attribute.573829239e0f4aceee2e6328",
@@ -24023,8 +24495,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetAttributeAsText.$field.95e0cb793c810b79fd182fbe",
@@ -24057,8 +24529,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetAttributeAsText.$field.ab5e580a139ffd781df407c7",
@@ -24084,8 +24556,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetElement.$field.85e6f483b63565dbe2fd30cd",
@@ -24118,8 +24590,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetElement.$field.ab5e580a139ffd781df407c7",
@@ -24145,8 +24617,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetElement.$index.22b02aa6f318bb8e3fbc2463",
@@ -24172,8 +24644,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetElement.$index.8d5bd036ecb2351627f9293a",
@@ -24206,8 +24678,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetElementAsText.$field.969d01c4946e51151aec1b6a",
@@ -24240,8 +24712,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetElementAsText.$field.ab5e580a139ffd781df407c7",
@@ -24267,8 +24739,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetElementAsText.$index.22b02aa6f318bb8e3fbc2463",
@@ -24294,8 +24766,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONGetElementAsText.$index.5b25ff71fc1be74116fbd6ef",
@@ -24328,8 +24800,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONInsert.$field.ab5e580a139ffd781df407c7",
@@ -24355,8 +24827,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONInsert.$field.f54c9eab76f93a0d909f240c",
@@ -24389,8 +24861,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONInsert.$path.32a70d5bf134d0446ed382d8",
@@ -24416,8 +24888,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONInsert.$path.812c4b1f40e585c03c37a968",
@@ -24450,8 +24922,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONInsert.$value.e2cf628058d98fe281724827",
@@ -24484,8 +24956,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONInsert.$value.eb993d3a66d1cda5844eef9c",
@@ -24511,8 +24983,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONKeyExists.$json.272d833dca3ce91d7b2ebddc",
@@ -24538,8 +25010,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONKeyExists.$json.9da4d8d6542bd2203ad05cb8",
@@ -24572,8 +25044,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONKeyExists.$key.28ead7658f6abec386d2d56c",
@@ -24599,8 +25071,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONKeyExists.$key.e0f0ea6702f6374f8a941c9e",
@@ -24633,8 +25105,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONKeys.$field.671b7d91069f745c5be71da9",
@@ -24667,8 +25139,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONKeys.$field.ab5e580a139ffd781df407c7",
@@ -24694,8 +25166,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObject.$entries.364bdadfdc8eeea1fb68ad72",
@@ -25194,8 +25666,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$json.e82aec35ef1d45f38b1056fb",
@@ -25228,8 +25700,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$onEmpty.59243bb9556a97ab1ed48e08",
@@ -25384,8 +25856,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$path.32a70d5bf134d0446ed382d8",
@@ -25411,8 +25883,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$returning.7be332ec42a9522a9f5681b3",
@@ -25590,8 +26062,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONRemove.$field.ab5e580a139ffd781df407c7",
@@ -25617,8 +26089,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONRemove.$path.24003dbe24d600bc5ab44ca7",
@@ -25651,8 +26123,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONRemove.$path.32a70d5bf134d0446ed382d8",
@@ -25678,8 +26150,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONReplace.$field.3a1a6215e90516b6baf8bb1d",
@@ -25712,8 +26184,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONReplace.$field.ab5e580a139ffd781df407c7",
@@ -25739,8 +26211,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONReplace.$path.32a70d5bf134d0446ed382d8",
@@ -25766,8 +26238,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONReplace.$path.6b5ceaf0d6445012fa8b92ec",
@@ -25800,8 +26272,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONReplace.$value.d28384c2219dbe8d59662c37",
@@ -25834,8 +26306,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONReplace.$value.eb993d3a66d1cda5844eef9c",
@@ -25861,8 +26333,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONSet.$field.4744a61deada84f8545c406b",
@@ -25895,8 +26367,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONSet.$field.ab5e580a139ffd781df407c7",
@@ -25922,8 +26394,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONSet.$path.32a70d5bf134d0446ed382d8",
@@ -25949,8 +26421,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONSet.$path.8cedfb5ac4aafc7a08ca65df",
@@ -25983,8 +26455,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONSet.$value.e7f50d996fed1011b38087d3",
@@ -26017,8 +26489,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONSet.$value.eb993d3a66d1cda5844eef9c",
@@ -26044,8 +26516,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$json.1c9c67945ea912daa1e8dca8",
@@ -26078,8 +26550,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$json.806508a74162b8666b52c4e9",
@@ -26105,8 +26577,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$onEmpty.90e7f794c52ba693ed0b9a8c",
@@ -26376,8 +26848,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$path.632e73d71da68bbf0667dc19",
@@ -26410,8 +26882,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed model operand consumer reads the original or a distinct replacement from this exact JSON or JSONB receiver on each provider, including the registered JSONB type boundary."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$returning.7be332ec42a9522a9f5681b3",

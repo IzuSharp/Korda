@@ -144,6 +144,8 @@ internal static class RowPlanBuilder
             }
             RowPlan? child = null;
             bool positional = false;
+            bool variableRecord = kind is 1 or 3 && type is INamedTypeSymbol { Name: "DynamicRecord", ContainingAssembly.Name: "Korda.Orm.Contracts" } record &&
+                Wrapper(record, compilation, "Korda.Orm.DynamicRecord");
             if (type is INamedTypeSymbol childDto && Attribute(childDto, dbRow) != null)
             {
                 var analyzed = Build(childDto, compilation, Source(member, location), ancestors);
@@ -167,10 +169,10 @@ internal static class RowPlanBuilder
                 };
                 positional = true;
             }
-            else if (!NestedScalar(type))
+            else if (!variableRecord && !NestedScalar(type))
                 return Fail(OrmGeneratorDiagnostics.Conversion, Source(member, location), $"'{type}' requires a known nested element plan.");
             plans[i] = plans[i] with { Nested = new(kind switch { 1 => "RequiredRow", 2 => "OptionalRow", _ => "Collection" },
-                type.ToDisplayString(NullableName), PortableTypeIdentity.FromSymbol(type), type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), child, positional) };
+                type.ToDisplayString(NullableName), PortableTypeIdentity.FromSymbol(type), type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat), child, positional, variableRecord) };
         }
         var typeName = row.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         var metadataName = PortableTypeIdentity.ClosedMetadataName(row);

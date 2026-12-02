@@ -53,6 +53,13 @@ internal static partial class Program
             await Advanced(connection, services);
             await Cidr(session, connection, services);
             await Inet(session, connection, services);
+            await LedgerDomain.ReferenceDomainChecks.Verify(connection);
+            await DeclaredLabelChecks.Verify(connection);
+            await NamedRangeChecks.Verify(settings.ConnectionString);
+            await RegisteredNetworkChecks.Verify(connection);
+            OptionalNetworkChecks.Verify(session);
+            DriverRangeChecks.Verify(session);
+            DriverRangeChecks.VerifyRaw(connection, services);
             await NativeEnums(connection, schema);
             await NativeDomains(connection, schema);
             await EmbeddedBlockQueries(session, connection, schema);

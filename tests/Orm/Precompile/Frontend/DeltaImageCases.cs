@@ -9,6 +9,7 @@ using Korda.Orm.Compiler.Model;
 using Korda.Orm.Compiler.Rewrite;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
 internal static class DeltaImageCases
@@ -58,6 +59,23 @@ internal static class DeltaImageCases
         var errors = compilation.GetSemanticModel(tree).GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
         if (errors.Length != 0) throw new InvalidDataException(string.Join("\n", errors.Select(d => d.ToString())));
         var catalog = MethodBindingCatalog.Core;
+        var expected = catalog.Bindings.Where(binding => binding.OperationId is "data-change.image" or "data-change.command" ||
+            binding.OperationId?.StartsWith("data-change.old.", StringComparison.Ordinal) == true ||
+            binding.OperationId?.StartsWith("data-change.new.", StringComparison.Ordinal) == true ||
+            binding.OperationId?.StartsWith("data-change.final.", StringComparison.Ordinal) == true)
+            .ToDictionary(binding => binding.DocumentationId);
+        var model = compilation.GetSemanticModel(tree);
+        var exercised = new HashSet<string>();
+        foreach (var node in tree.GetRoot().DescendantNodes().Where(node => node is InvocationExpressionSyntax or MemberAccessExpressionSyntax))
+        {
+            var symbol = model.GetSymbolInfo(node).Symbol;
+            var method = symbol is IPropertySymbol property ? property.GetMethod : symbol as IMethodSymbol;
+            var definition = (method?.ReducedFrom ?? method)?.OriginalDefinition;
+            if (definition?.GetDocumentationCommentId() is { } id && expected.TryGetValue(id, out var binding) && catalog.Matches(definition, binding))
+                exercised.Add(id);
+        }
+        if (expected.Count != 20 || !exercised.SetEquals(expected.Keys))
+            throw new InvalidDataException("Missing mutating table image declarations: " + string.Join(", ", expected.Keys.Except(exercised)));
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
         if (sites.Length != cases.Length) throw new InvalidDataException("A row-image terminal was lost.");

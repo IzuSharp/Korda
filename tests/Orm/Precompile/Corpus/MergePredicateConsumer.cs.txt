@@ -1,0 +1,53 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class MergePredicateConsumer
+{
+    internal static void Prepare(DbConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS merge_predicate_target (id INTEGER PRIMARY KEY, v INTEGER)";
+        command.ExecuteNonQuery();
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS merge_predicate_input (id INTEGER PRIMARY KEY)";
+        command.ExecuteNonQuery();
+    }
+
+    internal static void Verify(DbConnection connection, OrmSession session, DatabaseFamily family, string source,
+        string initial, string effect, string refusal, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        using var command = connection.CreateCommand();
+        int Sql(string sql) { command.CommandText = sql; return command.ExecuteNonQuery(); }
+        foreach (var apply in new[] { ordinary, compiled })
+        {
+            Sql("DELETE FROM merge_predicate_target");
+            Sql("DELETE FROM merge_predicate_input");
+            Sql(initial == "UnmatchedSource" ? "INSERT INTO merge_predicate_input VALUES (301)" : "INSERT INTO merge_predicate_input VALUES (201)");
+            if (initial != "Missing") Sql("INSERT INTO merge_predicate_target VALUES (201,41)");
+            else Sql("INSERT INTO merge_predicate_target VALUES (999,811)");
+            bool permitted = family == DatabaseFamily.PostgreSql;
+            if (permitted)
+            {
+                if (apply(session) != (effect == "Unchanged" ? 0 : 1))
+                    throw new InvalidDataException(source + " returned the wrong affected-row count.");
+            }
+            else
+            {
+                try { apply(session); throw new InvalidDataException(source + " executed on an unsupported profile."); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == refusal) { }
+            }
+            string actual = permitted ? effect : "Unchanged";
+            command.CommandText = "SELECT id,v FROM merge_predicate_target ORDER BY id";
+            using var reader = command.ExecuteReader();
+            if (actual == "Updated" || actual == "Inserted" || actual == "Unchanged" && initial != "Missing")
+            {
+                int expected = actual == "Unchanged" ? 41 : 707;
+                if (!reader.Read() || reader.GetInt32(0) != 201 || reader.GetInt32(1) != expected)
+                    throw new InvalidDataException(source + " selected the wrong action or target value.");
+            }
+            if (initial == "Missing" && (!reader.Read() || reader.GetInt32(0) != 999 || reader.GetInt32(1) != 811))
+                throw new InvalidDataException(source + " changed the unrelated target.");
+            if (reader.Read()) throw new InvalidDataException(source + " added or retained an unexpected target.");
+        }
+    }
+}

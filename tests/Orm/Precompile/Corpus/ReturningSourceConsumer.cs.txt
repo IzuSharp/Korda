@@ -1,0 +1,44 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class ReturningSourceConsumer
+{
+    internal static void Prepare(DbConnection db)
+    {
+        using var command = db.CreateCommand();
+        string columns = string.Join(",", Enumerable.Range(1, 22).Select(i => $"c{i} INTEGER NOT NULL DEFAULT {300+i}"));
+        command.CommandText = $"CREATE TEMPORARY TABLE IF NOT EXISTS return_source_target(id INTEGER PRIMARY KEY,{columns})";
+        command.ExecuteNonQuery();
+    }
+
+    internal static void Verify(DbConnection db, OrmSession session, DatabaseFamily family, string declaration,
+        string action, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary)
+    {
+        using var command = db.CreateCommand();
+        void Execute(string sql) { command.CommandText = sql; command.ExecuteNonQuery(); }
+        bool supported = family != DatabaseFamily.MySql && (family != DatabaseFamily.MariaDb || action != "Update");
+        foreach (var apply in new[] { ordinary, compiled })
+        {
+            Execute("DELETE FROM return_source_target");
+            Execute("INSERT INTO return_source_target(id,c1) VALUES (999,811)");
+            if (action != "Insert") Execute("INSERT INTO return_source_target(id) VALUES (201)");
+            if (supported)
+            {
+                if (apply(session) != 1) throw new InvalidDataException(declaration + " returned the wrong values or ordinal order.");
+            }
+            else
+            {
+                try { apply(session); throw new InvalidDataException(declaration + " accepted unavailable RETURNING."); }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-005" && e.Operation == action + "Returning") { }
+            }
+            command.CommandText = "SELECT id,c1 FROM return_source_target ORDER BY id";
+            using var rows = command.ExecuteReader();
+            bool target = supported ? action != "Delete" : action != "Insert";
+            if (target && (!rows.Read() || rows.GetInt32(0) != 201 || rows.GetInt32(1) != (supported && action == "Update" ? 707 : 301)))
+                throw new InvalidDataException(declaration + " changed the wrong target.");
+            if (!rows.Read() || rows.GetInt32(0) != 999 || rows.GetInt32(1) != 811 || rows.Read())
+                throw new InvalidDataException(declaration + " modified the sentinel row.");
+        }
+    }
+}

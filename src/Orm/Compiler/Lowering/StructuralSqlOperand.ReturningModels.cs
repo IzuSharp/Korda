@@ -8,6 +8,9 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
+    internal static bool IsReturningCommand(IOperation source) =>
+        source.Type is INamedTypeSymbol { Name: nameof(ReturningMutation<object>), Arity: 1, ContainingAssembly.Name: "Korda.Orm.Contracts" };
+
     private bool TryReadReturningModel(IInvocationOperation call, out object? value)
     {
         value = null;

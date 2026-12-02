@@ -10,12 +10,16 @@ internal static class SqliteJsonPathWriter
             || !writer.Profile.Settings.TryGetValue("json", out var json) || json != "required")
             throw Reject("profile", "This lowering requires the SQLite 3.45 JSON1 profile.");
         bool query = node.Operation == FunctionId.JsonQuery;
-        bool text = !query && node.ResultType == SqlTypes.NullableText.Descriptor;
-        if (!text && node.ResultType != Sql.NullableJsonType.Descriptor)
-            throw Reject("returning", "JSON_QUERY requires nullable JsonText. JSON_VALUE accepts nullable JsonText or text.");
+        bool text = node.ResultType == SqlTypes.NullableText.Descriptor;
+        bool boolean = !query && node.ResultType == SqlTypes.NullableBoolean.Descriptor;
+        if (!text && !boolean && node.ResultType != Sql.NullableJsonType.Descriptor)
+            throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
-            || pathNode.Type != SqlTypes.Text.Descriptor || SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlitePath)
-            throw Reject("path", "A fixed root, member or absolute or last-relative array index is required.");
+            || pathNode.Type != SqlTypes.Text.Descriptor)
+            throw Reject("path", "A literal SQL/JSON path is required.");
+        bool sequence = path.Value.EndsWith("[*]", StringComparison.Ordinal);
+        if (SingleTargetJsonPath.Normalize(sequence ? path.Value[..^3] : path.Value, writer.Profile.Family) is not { } sqlitePath)
+            throw Reject("path", "The path requires fixed members and array indices, optionally ending in [*].");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
@@ -32,14 +36,23 @@ internal static class SqliteJsonPathWriter
         if (!query && node.Wrapper != JsonWrapper.Default)
             throw Reject("wrapper", "A JSON_VALUE result cannot have an array wrapper.");
 
-        // Both result carriers use SQLite TEXT. Integer 0 marks a present SQL/JSON null
+        // Successful values stay TEXT until both outcome policies have been applied.
+        // Integer 0 marks a present SQL/JSON null
         // and integer 1 an error. A SQL NULL match denotes a missing path. These markers
         // cannot collide with text such as '0', '1' or ''. Apply fallbacks outside the
         // derived tables to retain their outer scope and evaluate only the selected branch.
+        if (boolean) writer.Write("CAST(");
         writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN 0 " +
             "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN 1 ELSE (SELECT ");
+        if (sequence)
+        {
+            // Many matches require a wrapper for JSON_QUERY. JSON_VALUE accepts at most one.
+            bool wrapsMany = query && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
+            writer.Write(wrapsMany ? "CASE WHEN many IS NOT NULL THEN many ELSE " : "CASE WHEN many IS NOT NULL THEN 1 ELSE ");
+        }
         if (query)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
+        else if (boolean) writer.Write(BooleanValue);
         else
         {
             writer.Write("CASE json_type(j) WHEN 'null' THEN 0 WHEN 'array' THEN 1 WHEN 'object' THEN 1 ");
@@ -48,15 +61,24 @@ internal static class SqliteJsonPathWriter
         }
         // OFFSET prevents flattening: the document and extracted item each evaluate once.
         // The derived-table aliases aren't in scope inside their input SELECTs.
-        writer.Write(" FROM (SELECT d -> ");
+        if (sequence)
+        {
+            // In lax mode a non-array is a singleton. Preserve the JSON lexemes, including
+            // strings, JSON null and numbers larger than SQLite's numeric representations.
+            writer.Write(" END FROM (SELECT CASE WHEN json_type(items) = 'array' THEN items -> 0 ELSE items END AS j, " +
+                "CASE WHEN json_type(items) = 'array' AND json_array_length(items) > 1 THEN items END AS many FROM (SELECT d -> ");
+        }
+        else writer.Write(" FROM (SELECT d -> ");
         writer.Visit(pathNode with { Value = new TypedLiteral.TextValue(sqlitePath) }, 0);
-        writer.Write(" AS j LIMIT 1 OFFSET 0)) END FROM (SELECT ");
+        writer.Write(sequence ? " AS items LIMIT 1 OFFSET 0) LIMIT 1 OFFSET 0)) END FROM (SELECT " :
+            " AS j LIMIT 1 OFFSET 0)) END FROM (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS d LIMIT 1 OFFSET 0)), coalesce(");
         Outcome(node.OnEmpty, "empty");
         writer.Write(", 0)), 1), ");
         Outcome(node.OnError, "error");
         writer.Write("), 0)");
+        if (boolean) writer.Write(" AS INTEGER)");
 
         void Outcome(DocumentOutcome outcome, string role)
         {
@@ -64,7 +86,11 @@ internal static class SqliteJsonPathWriter
             {
                 case DocumentOnOutcome.Default:
                 case DocumentOnOutcome.Null: writer.Write("NULL"); break;
-                case DocumentOnOutcome.Value: writer.Visit(outcome.DefaultValue!, 0); break;
+                case DocumentOnOutcome.Value:
+                    if (boolean) writer.Write("CAST(");
+                    writer.Visit(outcome.DefaultValue!, 0);
+                    if (boolean) writer.Write(" AS TEXT)");
+                    break;
                 case DocumentOnOutcome.Error:
                     // SQLite RAISE() is limited to triggers. json() raises SQLITE_ERROR
                     // only when this selected branch is evaluated.
@@ -79,6 +105,28 @@ internal static class SqliteJsonPathWriter
         KordaOrmException Reject(string kind, string message) =>
             new("KORM-DIALECT-001", "document.sqlite.json-path." + kind, message) { Profile = writer.Profile };
     }
+
+    // JSON numbers use their original decimal lexeme. SQLite's conversion through REAL
+    // would lose scale, precision and the distinction between 1e0 and 1.0e0.
+    private const string BooleanValue = """
+        CASE WHEN j IS NULL THEN NULL ELSE CASE json_type(j)
+          WHEN 'null' THEN 0 WHEN 'true' THEN '1' WHEN 'false' THEN '0'
+          WHEN 'object' THEN 1 WHEN 'array' THEN 1
+          WHEN 'text' THEN (SELECT CASE
+            WHEN word IN ('1','t','tr','tru','true','y','ye','yes','on') THEN '1'
+            WHEN word IN ('0','f','fa','fal','fals','false','n','no','of','off') THEN '0' ELSE 1 END
+            FROM (SELECT lower(trim(j ->> '$', char(9,10,11,12,13,32))) COLLATE BINARY AS word))
+          ELSE (SELECT CASE
+            WHEN exponent < fraction THEN 1
+            WHEN digits = '' THEN '0'
+            WHEN digits = '1' AND substr(j,1,1) <> '-' AND exponent = fraction THEN '1' ELSE 1 END
+            FROM (SELECT ltrim(replace(ltrim(mantissa,'-'),'.',''),'0') AS digits, exponent,
+                         CASE WHEN instr(mantissa,'.') = 0 THEN 0 ELSE length(mantissa) - instr(mantissa,'.') END AS fraction
+                  FROM (SELECT CASE WHEN marker = 0 THEN j ELSE substr(j,1,marker-1) END AS mantissa,
+                               CASE WHEN marker = 0 THEN 0 ELSE CAST(substr(j,marker+1) AS INTEGER) END AS exponent
+                        FROM (SELECT instr(lower(j),'e') AS marker))))
+        END END
+        """;
 
     // CASE/COALESCE are lazy for scalar values. An aggregate or window expression
     // may evaluate its arguments before the selected result branch, even outside a subquery.

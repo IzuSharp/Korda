@@ -1504,7 +1504,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/serialized_source_values.py#declarations",
+        "tests/Orm/Precompile/Coverage/SerializedSourceCases.cs#Verify"
       ]
     },
     {
@@ -1563,7 +1565,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/serialized_source_values.py#declarations",
+        "tests/Orm/Precompile/Coverage/SerializedSourceCases.cs#Verify"
       ]
     },
     {
@@ -1622,7 +1626,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/serialized_source_values.py#declarations",
+        "tests/Orm/Precompile/Coverage/SerializedSourceCases.cs#Verify"
       ]
     },
     {
@@ -1657,7 +1663,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/serialized_source_values.py#declarations",
+        "tests/Orm/Precompile/Coverage/SerializedSourceCases.cs#Verify"
       ]
     }
   ],
@@ -1678,8 +1686,8 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Source value-carrier data accessor."
+      "Disposition": "accepted",
+      "DispositionReason": "The public Data getter resolves on the concrete serialized receiver. Ordinary and compiled projections return the original text on all four physical drivers."
     },
     {
       "Id": "org.jooq.Decfloat.data.900e8f911b6d6c81b28191ae",
@@ -1697,8 +1705,8 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public Data getter resolves on the concrete serialized receiver. Ordinary and compiled projections return the original text on all four physical drivers."
     },
     {
       "Id": "org.jooq.Decfloat.decfloat.209ef061ebdd20feef1b66c0",
@@ -1724,8 +1732,8 @@
           "ReturnType": "Korda.Orm.SqlDecfloat"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public decimal floating-point factory, nullable factory and conversions retain the pinned numeric or serialized value. The ordinary and compiled projections agree at the four physical drivers, including adjacent binary32 and binary64 values."
     },
     {
       "Id": "org.jooq.Decfloat.decfloatOrNull.32afe3b062b85b255a29de0e",
@@ -1751,8 +1759,8 @@
           "ReturnType": "Korda.Orm.SqlDecfloat"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public decimal floating-point factory, nullable factory and conversions retain the pinned numeric or serialized value. The ordinary and compiled projections agree at the four physical drivers, including adjacent binary32 and binary64 values."
     },
     {
       "Id": "org.jooq.Decfloat.doubleValue.25655f810915f4a07c792d09",
@@ -1770,8 +1778,8 @@
           "ReturnType": "System.Double"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public decimal floating-point factory, nullable factory and conversions retain the pinned numeric or serialized value. The ordinary and compiled projections agree at the four physical drivers, including adjacent binary32 and binary64 values."
     },
     {
       "Id": "org.jooq.Decfloat.floatValue.943c5df3cf80ef087e56bd1d",
@@ -1789,8 +1797,8 @@
           "ReturnType": "System.Single"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public decimal floating-point factory, nullable factory and conversions retain the pinned numeric or serialized value. The ordinary and compiled projections agree at the four physical drivers, including adjacent binary32 and binary64 values."
     },
     {
       "Id": "org.jooq.Decfloat.intValue.adb3e2a5484779833ddb6ed4",
@@ -1808,8 +1816,8 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public decimal floating-point factory, nullable factory and conversions retain the pinned numeric or serialized value. The ordinary and compiled projections agree at the four physical drivers, including adjacent binary32 and binary64 values."
     },
     {
       "Id": "org.jooq.Decfloat.isNaN.080742c792da140d949132b6",
@@ -1827,8 +1835,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public decimal floating-point factory, nullable factory and conversions retain the pinned numeric or serialized value. The ordinary and compiled projections agree at the four physical drivers, including adjacent binary32 and binary64 values."
     },
     {
       "Id": "org.jooq.Decfloat.isNegativeInfinity.6a51dcc13679bec377de5870",
@@ -1846,8 +1854,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public decimal floating-point factory, nullable factory and conversions retain the pinned numeric or serialized value. The ordinary and compiled projections agree at the four physical drivers, including adjacent binary32 and binary64 values."
     },
     {
       "Id": "org.jooq.Decfloat.isPositiveInfinity.4acd8edda82f02e2a4bcefa3",
@@ -1865,8 +1873,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public decimal floating-point factory, nullable factory and conversions retain the pinned numeric or serialized value. The ordinary and compiled projections agree at the four physical drivers, including adjacent binary32 and binary64 values."
     },
     {
       "Id": "org.jooq.Decfloat.longValue.6ea9aec13cc450e385cd4376",
@@ -1884,8 +1892,8 @@
           "ReturnType": "System.Int64"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public decimal floating-point factory, nullable factory and conversions retain the pinned numeric or serialized value. The ordinary and compiled projections agree at the four physical drivers, including adjacent binary32 and binary64 values."
     },
     {
       "Id": "org.jooq.Decfloat.valueOf.4c1423c3aec5d75b8463cb86",
@@ -1911,8 +1919,8 @@
           "ReturnType": "Korda.Orm.SqlDecfloat"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Decimal floating-point SQL type representation and conversion."
+      "Disposition": "accepted",
+      "DispositionReason": "The public decimal floating-point factory, nullable factory and conversions retain the pinned numeric or serialized value. The ordinary and compiled projections agree at the four physical drivers, including adjacent binary32 and binary64 values."
     },
     {
       "Id": "org.jooq.Geography.data.900e8f911b6d6c81b28191ae",
@@ -1930,8 +1938,8 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+      "Disposition": "accepted",
+      "DispositionReason": "The public Data getter resolves on the concrete serialized receiver. Ordinary and compiled projections return the original text on all four physical drivers."
     },
     {
       "Id": "org.jooq.Geography.geography.6192f7528c11a4f8a83c647d",
@@ -1957,8 +1965,8 @@
           "ReturnType": "Korda.Orm.SqlGeography"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+      "Disposition": "accepted",
+      "DispositionReason": "The concrete spatial value preserves the original serialized spelling and the distinct ValueOf(null) and OrNull(null) results; ordinary and compiled projections agree on all four physical drivers."
     },
     {
       "Id": "org.jooq.Geography.geographyOrNull.98481dc923b5e247e8deac38",
@@ -1984,8 +1992,8 @@
           "ReturnType": "Korda.Orm.SqlGeography"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+      "Disposition": "accepted",
+      "DispositionReason": "The concrete spatial value preserves the original serialized spelling and the distinct ValueOf(null) and OrNull(null) results; ordinary and compiled projections agree on all four physical drivers."
     },
     {
       "Id": "org.jooq.Geography.valueOf.c212dd3fef26d8ce7647f64b",
@@ -2011,8 +2019,8 @@
           "ReturnType": "Korda.Orm.SqlGeography"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Geographic SQL value representation requires a closed carrier and provider codec."
+      "Disposition": "accepted",
+      "DispositionReason": "The concrete spatial value preserves the original serialized spelling and the distinct ValueOf(null) and OrNull(null) results; ordinary and compiled projections agree on all four physical drivers."
     },
     {
       "Id": "org.jooq.Geometry.data.900e8f911b6d6c81b28191ae",
@@ -2030,8 +2038,8 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+      "Disposition": "accepted",
+      "DispositionReason": "The public Data getter resolves on the concrete serialized receiver. Ordinary and compiled projections return the original text on all four physical drivers."
     },
     {
       "Id": "org.jooq.Geometry.geometry.9694977d9ce18d5dd5e9a42d",
@@ -2057,8 +2065,8 @@
           "ReturnType": "Korda.Orm.SqlGeometry"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+      "Disposition": "accepted",
+      "DispositionReason": "The concrete spatial value preserves the original serialized spelling and the distinct ValueOf(null) and OrNull(null) results; ordinary and compiled projections agree on all four physical drivers."
     },
     {
       "Id": "org.jooq.Geometry.geometryOrNull.66f61816379b5f35e0016316",
@@ -2084,8 +2092,8 @@
           "ReturnType": "Korda.Orm.SqlGeometry"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+      "Disposition": "accepted",
+      "DispositionReason": "The concrete spatial value preserves the original serialized spelling and the distinct ValueOf(null) and OrNull(null) results; ordinary and compiled projections agree on all four physical drivers."
     },
     {
       "Id": "org.jooq.Geometry.valueOf.47a1eae131038a9388ab694e",
@@ -2111,8 +2119,8 @@
           "ReturnType": "Korda.Orm.SqlGeometry"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Geometric SQL value representation requires a closed carrier and provider codec."
+      "Disposition": "accepted",
+      "DispositionReason": "The concrete spatial value preserves the original serialized spelling and the distinct ValueOf(null) and OrNull(null) results; ordinary and compiled projections agree on all four physical drivers."
     },
     {
       "Id": "org.jooq.QualifiedRecord.getQualifier.04e8f16dd159d4171683284d",

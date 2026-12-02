@@ -13,7 +13,7 @@ internal sealed partial class StructuralSqlOperand
         diagnostic = "ORMPC004";
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
-        var reader = new StructuralSqlOperand(matcher, recipes);
+        var reader = new StructuralSqlOperand(matcher, recipes) { ReadProjectedColumns = ContainsWriteSource(call, matcher) || call.Descendants().Any(IsReturningCommand) };
         try
         {
             if (reader.Read(call, call.Type!) is not Mutation body || !ReferenceEquals(body.Captured, ParameterValues.Empty)) return null;
@@ -77,7 +77,7 @@ internal sealed partial class StructuralSqlOperand
         else if (binding.ResultRuleId == "insert.closed-rows" && method.Name == nameof(InsertRowsN.AsInsert) &&
             call.Instance is IInvocationOperation wrapping && matcher.Match(wrapping.TargetMethod).Binding?.ResultRuleId == "cte.mutation-body")
             result = Read(wrapping, wrapping.Type!);
-        else if (method.ReturnType.ContainingAssembly.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" &&
+        else if (method.ReturnType.ContainingAssembly?.Name is "Korda.Orm.Contracts" or "Korda.Orm.Language" &&
             (method.ReturnType.Name is nameof(InsertBuilder) or nameof(UpdateBuilder) or nameof(DeleteBuilder) or nameof(MergeBuilder) ||
              method.ReturnType.Name.StartsWith("InsertRows", StringComparison.Ordinal)))
         {

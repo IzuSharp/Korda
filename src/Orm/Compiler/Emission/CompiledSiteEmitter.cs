@@ -26,7 +26,7 @@ internal static class CompiledSiteEmitter
     {
         if ((plan.ExplicitScalar?.Declaration ?? plan.ScalarExpression?.Declaration) is { UsesPortableCarrier: true } portable &&
             (plan.Site.Root is not IInvocationOperation { TargetMethod.TypeArguments: [var row] } ||
-             (portable.EnumName is not null && row.TypeKind != TypeKind.Enum) ||
+             !ScalarValueType.IsNamedCarrier(row, portable.ValueType.Descriptor) ||
              portable.ValueType.Descriptor.ClrIdentity != ClrIdentityBuilder.FromSymbol(row, compilation)))
             throw RewriteVerifier.Invalid("The terminal no longer returns the declared PostgreSQL carrier.");
         if (plan.ExplicitScalar is { } explicitBinding)
@@ -53,7 +53,8 @@ internal static class CompiledSiteEmitter
         ScalarTerminal? terminal = null;
         if (!plan.IsNonQuery)
         {
-            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !((terminal.IsDynamicRecord || terminal.IsTypedRow) && plan.StructuralQuery is not null) && plan.ScalarExpression?.Declaration?.UsesPortableCarrier != true && plan.DtoProjection is null && plan.StructuralInputQuery?.DtoResultType is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !((terminal.IsDynamicRecord || terminal.IsTypedRow || terminal.IsArrayRow) && plan.StructuralQuery is not null) &&
+                !(terminal.IsTypedRow && plan.StructuralInputQuery?.RetainedValuesTable is not null) && plan.ScalarExpression?.Declaration?.UsesPortableCarrier != true && plan.DtoProjection is null && plan.StructuralInputQuery?.DtoResultType is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
         else if (!(plan.DeclaredCommand is not null ? DeclaredCommandCompiler.IsTerminal(call, boundary.Operation.BindingId) :
@@ -186,7 +187,7 @@ internal static class CompiledSiteEmitter
         }
         var rowFormat = SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
             SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
-        string resultType = terminal is { IsDynamicRecord: true } or { IsTypedRow: true } || plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
+        string resultType = terminal is { IsDynamicRecord: true } or { IsTypedRow: true } or { IsArrayRow: true } || plan.SchemaProjection is not null || plan.SchemaReturning is not null || plan.ResultShape is { Columns.Length: > 1 }
             ? terminal!.RowType.ToDisplayString(rowFormat)
             : plan.DtoProjection?.ResultTypeName ?? plan.StructuralInputQuery?.DtoResultType ?? (plan.IsNonQuery ? "int" : (terminal!.ValueType ?? plan.ScalarExpression!.Declaration!.ValueType).SourceKeyword(terminal.RowType));
         IReadOnlyList<TextChange> edits;
@@ -264,14 +265,14 @@ internal static class CompiledSiteEmitter
             localReplacement = localReplacement! with { OtherDefinitions = discarded.ToImmutable() };
             helpers += $"\n    internal static Args Discard<T>({Orm}CapturedParameter<T> value) => default;\n";
         }
-        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync", terminal?.IsTypedRow == true);
+        var source = EmitClass(className, plan, boundary, operand, helpers, replayQuery, resultType, call.TargetMethod.ReturnType.ToDisplayString(rowFormat), call.TargetMethod.Name, terminal?.IsAsync ?? call.TargetMethod.Name == "ExecuteAsync", terminal?.IsTypedRow == true, DispatchInstrumentation.For(compilation));
         output = new(original, replacement, className + ".g.cs", source) { Local = localReplacement, PureDeclarations = plan.FixedCte is { } prefix ? [prefix.Definition,prefix.Reference] : [] };
         missReason = null;
         return true;
     }
 
     private static string EmitClass(string name, CompiledSitePlan plan,
-        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string returnType, string terminal, bool isAsync, bool positionalRow)
+        BindingBoundaryPlan boundary, SessionConstruction.Operand operand, string helpers, string replayQuery, string resultType, string returnType, string terminal, bool isAsync, bool positionalRow, DispatchInstrumentation metrics)
     {
         var fields = new StringBuilder();
         var dispatch = new StringBuilder();
@@ -316,7 +317,7 @@ internal static class CompiledSiteEmitter
                 if (plan.FiniteQuery is { } branch)
                     matches = $"field.Path == {variant.VariantIndex} && field.Definition == {branch.SelectedDefinition[variant.VariantIndex]} && " + matches;
                 if (plan.Conditional != null) matches = (variant.VariantIndex == 0 ? "field.First" : "!field.First") + " && " + matches;
-                dispatch.AppendLine($"        if ({matches}) return Plan{index}.{terminal}({actual}, field{tokenArgument});");
+                dispatch.AppendLine($"        if ({matches}) {{ {metrics.Hit} return Plan{index}.{terminal}({actual}, field{tokenArgument}); }}");
                 index++;
             }
         }
@@ -337,6 +338,7 @@ internal static class CompiledSiteEmitter
                 internal static {{returnType}} Run(Args field, {{sessionType}} session{{tokenParameter}})
                 {
             {{dispatch}}
+                    {{metrics.Miss}}
                     return {{Exec}}{{fallback}}.{{terminal}}({{replayQuery}}, {{actual}}{{tokenArgument}});
                 }
             }
