@@ -6,6 +6,7 @@ import maria_json
 import ordered_json_arrays
 import mysql_json_value
 import sqlite_json_paths
+import postgres_json_value_defaults
 import mysql_document_paths
 import mysql_temporal_precision
 import os
@@ -80,6 +81,7 @@ def verify_postgres(psql, directory):
 
     assert run((directory / "PostgreSql-inspection.sql").read_text()) == "17|23|<r/>|29"
     assert int(run("SHOW server_version_num")) // 10000 == 18
+    postgres_json_value_defaults.verify(directory, run)
     row = json.loads(run((directory / "postgres.sql").read_text()))
     assert row[:10] == [None, None, None, "A", "B", True, 3, None, False, None], row
     assert row[10:] == [[1], "[null, 1]", [1], '<r id="1">&lt;&amp;</r>', True, "&lt;&amp;", True,
