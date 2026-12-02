@@ -11,8 +11,12 @@ internal static class SqliteJsonPathWriter
             throw Reject("profile", "This lowering requires the SQLite 3.45 JSON1 profile.");
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = node.ResultType == SqlTypes.NullableText.Descriptor;
-        bool boolean = !query && node.ResultType == SqlTypes.NullableBoolean.Descriptor;
-        if (!text && !boolean && node.ResultType != Sql.NullableJsonType.Descriptor)
+        bool boolean = node.ResultType == SqlTypes.NullableBoolean.Descriptor;
+        var bounds = SqliteJsonIntegerWriter.Bounds(node.ResultType);
+        bool integral = boolean || bounds.HasValue;
+        bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor;
+        bool typedScalar = integral || uuid;
+        if (!text && !typedScalar && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
             || pathNode.Type != SqlTypes.Text.Descriptor)
@@ -41,18 +45,29 @@ internal static class SqliteJsonPathWriter
         // and integer 1 an error. A SQL NULL match denotes a missing path. These markers
         // cannot collide with text such as '0', '1' or ''. Apply fallbacks outside the
         // derived tables to retain their outer scope and evaluate only the selected branch.
-        if (boolean) writer.Write("CAST(");
+        if (integral) writer.Write("CAST(");
         writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN 0 " +
             "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN 1 ELSE (SELECT ");
         if (sequence)
         {
             // Many matches require a wrapper for JSON_QUERY. JSON_VALUE accepts at most one.
-            bool wrapsMany = query && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
+            bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
             writer.Write(wrapsMany ? "CASE WHEN many IS NOT NULL THEN many ELSE " : "CASE WHEN many IS NOT NULL THEN 1 ELSE ");
         }
-        if (query)
+        if (query && !typedScalar)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
-        else if (boolean) writer.Write(BooleanValue);
+        else if (query && node.Wrapper == JsonWrapper.Unconditional)
+            writer.Write("CASE WHEN j IS NULL THEN NULL ELSE 1 END");
+        else if (typedScalar)
+        {
+            // JSON_QUERY coerces the serialized JSON item. Quoted strings and the JSON
+            // null token are invalid typed inputs, including a singleton null.
+            if (query) writer.Write("CASE WHEN json_type(j) IN ('text','null') THEN 1 ELSE ");
+            if (boolean) writer.Write(BooleanValue);
+            else if (uuid) writer.Write(UuidValue);
+            else SqliteJsonIntegerWriter.Write(bounds!.Value, writer);
+            if (query) writer.Write(" END");
+        }
         else
         {
             writer.Write("CASE json_type(j) WHEN 'null' THEN 0 WHEN 'array' THEN 1 WHEN 'object' THEN 1 ");
@@ -78,7 +93,7 @@ internal static class SqliteJsonPathWriter
         writer.Write(", 0)), 1), ");
         Outcome(node.OnError, "error");
         writer.Write("), 0)");
-        if (boolean) writer.Write(" AS INTEGER)");
+        if (integral) writer.Write(" AS INTEGER)");
 
         void Outcome(DocumentOutcome outcome, string role)
         {
@@ -87,10 +102,11 @@ internal static class SqliteJsonPathWriter
                 case DocumentOnOutcome.Default:
                 case DocumentOnOutcome.Null: writer.Write("NULL"); break;
                 case DocumentOnOutcome.Value:
-                    if (boolean) writer.Write("CAST(");
+                    if (integral) writer.Write("CAST(");
                     writer.Visit(outcome.DefaultValue!, 0);
-                    if (boolean) writer.Write(" AS TEXT)");
+                    if (integral) writer.Write(" AS TEXT)");
                     break;
+                case DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject when query && typedScalar:
                 case DocumentOnOutcome.Error:
                     // SQLite RAISE() is limited to triggers. json() raises SQLITE_ERROR
                     // only when this selected branch is evaluated.
@@ -108,7 +124,7 @@ internal static class SqliteJsonPathWriter
 
     // JSON numbers use their original decimal lexeme. SQLite's conversion through REAL
     // would lose scale, precision and the distinction between 1e0 and 1.0e0.
-    private const string BooleanValue = """
+    private const string BooleanValue = $$"""
         CASE WHEN j IS NULL THEN NULL ELSE CASE json_type(j)
           WHEN 'null' THEN 0 WHEN 'true' THEN '1' WHEN 'false' THEN '0'
           WHEN 'object' THEN 1 WHEN 'array' THEN 1
@@ -116,16 +132,37 @@ internal static class SqliteJsonPathWriter
             WHEN word IN ('1','t','tr','tru','true','y','ye','yes','on') THEN '1'
             WHEN word IN ('0','f','fa','fal','fals','false','n','no','of','off') THEN '0' ELSE 1 END
             FROM (SELECT lower(trim(j ->> '$', char(9,10,11,12,13,32))) COLLATE BINARY AS word))
-          ELSE (SELECT CASE
-            WHEN exponent < fraction THEN 1
-            WHEN digits = '' THEN '0'
-            WHEN digits = '1' AND substr(j,1,1) <> '-' AND exponent = fraction THEN '1' ELSE 1 END
-            FROM (SELECT ltrim(replace(ltrim(mantissa,'-'),'.',''),'0') AS digits, exponent,
-                         CASE WHEN instr(mantissa,'.') = 0 THEN 0 ELSE length(mantissa) - instr(mantissa,'.') END AS fraction
-                  FROM (SELECT CASE WHEN marker = 0 THEN j ELSE substr(j,1,marker-1) END AS mantissa,
-                               CASE WHEN marker = 0 THEN 0 ELSE CAST(substr(j,marker+1) AS INTEGER) END AS exponent
-                        FROM (SELECT instr(lower(j),'e') AS marker))))
+          ELSE (WITH {{SqliteJsonIntegerWriter.DecimalParts}}
+            SELECT CASE WHEN exponent < fraction THEN 1 WHEN coefficient = '' THEN '0'
+              WHEN coefficient = '1' AND NOT negative AND exponent = fraction THEN '1' ELSE 1 END FROM decimal_parts)
         END END
+        """;
+
+    // The underlying UUID reader consumes canonical D format. A valid input may use
+    // braces and an optional hyphen after each complete four-hex-digit group.
+    private const string UuidValue = $$"""
+        CASE WHEN j IS NULL THEN NULL WHEN json_type(j) = 'null' THEN 0 WHEN json_type(j) NOT IN ('integer','real','text') THEN 1
+        ELSE (WITH RECURSIVE
+          {{SqliteJsonIntegerWriter.DecimalParts}},
+          word(value) AS (
+            SELECT lower(j ->> '$') WHERE json_type(j) = 'text' UNION ALL
+            SELECT coefficient || substr('00000000000000000000000000000000',1,exponent-fraction)
+            FROM decimal_parts WHERE NOT negative AND length(coefficient) BETWEEN 1 AND 32
+              AND exponent >= fraction AND exponent = 32 - length(coefficient) + fraction
+          ),
+          body(value) AS (
+            SELECT CASE WHEN substr(value,1,1) = '{' AND substr(value,-1) = '}' THEN substr(value,2,length(value)-2) ELSE value END
+            FROM word WHERE instr(value,char(0)) = 0 AND length(value) BETWEEN 32 AND 41
+          ),
+          groups(rest,digits,step) AS (
+            SELECT value,'',0 FROM body UNION ALL
+            SELECT substr(rest,5+(substr(rest,5,1)='-')),digits||substr(rest,1,4),step+1 FROM groups
+            WHERE step < 8 AND length(rest)>=4 AND substr(rest,1,4) NOT GLOB '*[^0-9a-f]*'
+              AND (step < 7 OR substr(rest,5,1)<>'-')
+          )
+          SELECT coalesce((SELECT substr(digits,1,8)||'-'||substr(digits,9,4)||'-'||substr(digits,13,4)||'-'||substr(digits,17,4)||'-'||substr(digits,21)
+            FROM groups WHERE step=8 AND rest=''),1))
+        END
         """;
 
     // CASE/COALESCE are lazy for scalar values. An aggregate or window expression

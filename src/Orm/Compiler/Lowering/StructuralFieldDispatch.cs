@@ -26,6 +26,8 @@ internal static class StructuralFieldDispatch
             Field<decimal?> field => operation.Run(field),
             Field<bool> field => operation.Run(field),
             Field<bool?> field => operation.Run(field),
+            Field<Guid> field => operation.Run(field),
+            Field<Guid?> field => operation.Run(field),
             Field<byte[]> field => operation.Run(field),
             Field<string> field => operation.Run(field),
             Field<SqlArray<short>?> field => operation.Run(field),
