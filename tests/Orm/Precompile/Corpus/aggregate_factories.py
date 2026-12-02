@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 import sys
 
+from aggregate_collections import factory as collection_factory, refusals
 from aggregate_sources import NUMERIC_PAIRS, PERCENTILES, ROOT
 from scalar_operators import documentation_id
 
@@ -20,8 +21,9 @@ def column(name="Int32", nullable=False, tag=None):
 def direct(method):
     name = method["MethodName"]
     types = [param["Type"] for param in method["Parameters"]]
-    if name in {"ArrayAgg", "ArrayAggDistinct", "OrderBy", "Separator"} or any(word in name for word in ("ListAgg", "Concat", "StringAgg")):
-        return None
+    collection = collection_factory(method, column)
+    if collection is not None:
+        return collection
     first = types[0] if types else ""
     nullable = "System.Nullable" in first
     second_nullable = len(types) == 2 and "System.Nullable" in types[1]
@@ -56,7 +58,7 @@ def direct(method):
             expected = distinct_rows
         elif first.endswith("Asterisk"):
             args = (f"table.Asterisk({column()})" if distinct else "Sql.Asterisk()")
-            expected = 2 if distinct else 4
+            expected = 3 if distinct else 4
         elif first.endswith("Table"):
             args = "table"
             expected = 3 if distinct else 4
@@ -98,13 +100,15 @@ def direct(method):
     return expression, check
 
 
-def write(output):
+def write(output, only=None):
     output.mkdir(parents=True, exist_ok=True)
     cases = []
     for family in ("E07", "E08", "E09"):
         rows = json.loads((ROOT / "src/Orm/Language/Catalog/operations" / (family + ".json")).read_bytes())["Signatures"]
         for row in rows:
             if row["DeclaringType"].startswith("org.jooq.impl.QOM.") or row["Disposition"] == "non-language":
+                continue
+            if only is not None and row["Id"] not in only:
                 continue
             for method in row["CSharpMethods"]:
                 recipe = direct(method)
@@ -126,7 +130,8 @@ def write(output):
                               f"        object? value = Sql.Select({expression}).From(table).Single(s);",
                               f'        return {check} ? 1 : throw new InvalidOperationException($"Unexpected aggregate value {{value}}.");' , "    }"])
                 if not prefix:
-                    records.append({"group": group, "method": member, "source": row["Id"], "symbol": documentation_id(method)})
+                    records.append({"group": group, "method": member, "source": row["Id"], "symbol": documentation_id(method),
+                                    "refusals": refusals(method)})
             lines.append("}")
         lines.extend([f"internal static class {group}Controls", "{",
                       "    internal static void Run(Action<string,Func<OrmSession,int>,Func<OrmSession,int>> check)", "    {"])

@@ -11,6 +11,12 @@ internal sealed partial class StructuralSqlOperand
     internal static Query<object> PreserveShape<T>(Query<T> source) =>
         new(new(source.Projection.Shape, source.Projection.Fields), source.Node, source.Captured);
 
+    private sealed class ArrayProjection : IStructuralFieldOperation
+    {
+        internal static readonly ArrayProjection Instance = new();
+        public object Run<T>(Field<T> field) => PreserveShape(Sql.Select(field));
+    }
+
     private static Query<object>? Projection(IField first, IField? second) => first switch
     {
         Field<byte[]> f => Select(f, second),

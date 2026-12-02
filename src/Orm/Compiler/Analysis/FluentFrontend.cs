@@ -373,7 +373,8 @@ internal static class FluentFrontend
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
-            if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsDynamicRecord && !scalarTerminal.IsTypedRow)
+            if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsDynamicRecord && !scalarTerminal.IsTypedRow &&
+                !Generation.Discovery.ResultUsageDiscovery.IsSqlArray(scalarTerminal.RowType))
                 return Reject(site, source, "ORMPC012", "The structural query needs a proved scalar or dynamic-record result.");
             if (source is IInvocationOperation from)
             {
@@ -397,6 +398,9 @@ internal static class FluentFrontend
 
         bool MatchesResult(ResultShape? shape)
         {
+            if (Generation.Discovery.ResultUsageDiscovery.IsSqlArray(scalarTerminal.RowType))
+                return shape is { Columns: [var column], Members: [{ Kind: ResultMemberKind.Scalar }] } &&
+                    column.Type.Id.Value == "array" && column.Type.ClrIdentity == ClrIdentityBuilder.FromSymbol(scalarTerminal.RowType, model.Compilation);
             if (!scalarTerminal.IsTypedRow) return true;
             var types = ((INamedTypeSymbol)scalarTerminal.RowType).TypeArguments;
             return shape is not null && shape.Columns.Length == types.Length && shape.Members.Length == types.Length &&

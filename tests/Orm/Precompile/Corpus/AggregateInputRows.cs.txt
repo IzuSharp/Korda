@@ -1,0 +1,44 @@
+using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.Linq;
+using Korda.Orm;
+
+internal static class AggregateInputRows
+{
+    internal static void Prepare(DbConnection db, DatabaseFamily family)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = "DROP TABLE IF EXISTS aggregate_inputs";
+        command.ExecuteNonQuery();
+        var columns = new List<string>();
+        var rows = new List<string>[] { new(), new(), new(), new() };
+        var columnTypes = new[] {
+            ("i16", "SMALLINT"), ("i32", "INTEGER"), ("i64", "BIGINT"), ("decv", "DECIMAL(20,5)"),
+            ("f32", "REAL"), ("f64", family == DatabaseFamily.PostgreSql ? "DOUBLE PRECISION" : "DOUBLE"),
+            ("y", "INTEGER"), ("txt", "VARCHAR(12)"), ("truth", "BOOLEAN"), ("same_num", "INTEGER"),
+            ("same_text", "VARCHAR(12)")
+        };
+        foreach (var (column, sqlType) in columnTypes)
+        {
+            foreach (bool nullable in new[] { false, true })
+            {
+                columns.Add(column + (nullable ? "_null" : "") + " " + sqlType + (nullable ? "" : " NOT NULL"));
+                for (int i = 0; i < rows.Length; i++)
+                {
+                    bool high = i == 2;
+                    string value = column switch
+                    {
+                        "y" => high ? "17" : "5", "txt" => high ? "'h'" : "'b'", "truth" => high ? "TRUE" : "FALSE",
+                        "same_num" => "23", "same_text" => "'fixed'", _ => high ? "8" : "2"
+                    };
+                    rows[i].Add(nullable && i == 3 ? "NULL" : value);
+                }
+            }
+        }
+        command.CommandText = "CREATE TABLE aggregate_inputs (" + string.Join(", ", columns) + ")";
+        command.ExecuteNonQuery();
+        command.CommandText = "INSERT INTO aggregate_inputs VALUES " + string.Join(",", rows.Select(row => "(" + string.Join(",", row) + ")"));
+        command.ExecuteNonQuery();
+    }
+}

@@ -294,6 +294,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                     fields[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
                 Query<object>? query = fields switch
                 {
+                    [IField first] when first.TypeDescriptor.Id.Value == "array" =>
+                        (Query<object>?)StructuralFieldDispatch.Visit(first, ArrayProjection.Instance, sql),
                     [IField first] => Projection(first, null),
                     [IField first, IField second] => Projection(first, second),
                     { Length: >= 3 } when sql.TargetMethod.Arity == fields.Length && fields.All(item => item is IField) =>
