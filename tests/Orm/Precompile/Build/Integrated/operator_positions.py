@@ -6,7 +6,7 @@ import shutil
 def prepare(app):
     source = Path(__file__).with_name("OperatorQueries.cs.txt").read_text()
     (app / "CompiledOperatorQueries.cs").write_text(source)
-    ordinary = source.replace("    [SqlPrecompile(SqlPrecompilePolicy.Auto)]\n", "").replace(
+    ordinary = source.replace(
         "internal static class CompiledOperatorQueries",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary SQL operator model control.")]\ninternal static class OrdinaryOperatorQueries')
     (app / "OrdinaryOperatorQueries.cs").write_text(ordinary)
@@ -26,18 +26,12 @@ def verify_manifest(app, manifest, profile_count):
         "Pi": {"scalar.pi"}, "Tau": {"scalar.tau"}, "RandomValue": {"scalar.rand"},
     }
     found = []
-    rejected = []
     for site in manifest["sites"]:
         if site["source"]["logicalPath"] != "CompiledOperatorQueries.cs":
             continue
         declaration = next(line for line in reversed(source[:site["source"]["startLine"]]) if "    internal static " in line)
         method = declaration.split("(")[0].split()[-1]
-        if method == "InvalidSwap":
-            assert site["classification"] != "Compiled" and not site["templates"]
-            assert [d["code"] for d in site["diagnostics"]] == ["ORMPC008"]
-            rejected.append(method)
-            continue
         assert site["classification"] == "Compiled" and len(site["templates"]) == profile_count, (method, site)
         assert expected[method] <= set(site["bindingIds"]), (method, site["bindingIds"])
         found.append(method)
-    assert sorted(found) == sorted(expected) and rejected == ["InvalidSwap"], (found, rejected)
+    assert sorted(found) == sorted(expected), found

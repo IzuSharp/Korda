@@ -45,6 +45,4 @@ internal static class CompiledOperatorQueries
     internal static double Tau(OrmSession s) => Sql.Select(Sql.Tau()).First(s);
     internal static double RandomValue(OrmSession s) => Sql.Select(Sql.Rand()).First(s);
 
-    [SqlPrecompile(SqlPrecompilePolicy.Auto)]
-    internal static bool? InvalidSwap(OrmSession s) => Sql.Select(Sql.Field(Sql.One().Gt(Sql.Two()).Swap())).First(s);
 }

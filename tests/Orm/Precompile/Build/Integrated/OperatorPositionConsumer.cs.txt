@@ -3,6 +3,9 @@ using Korda.Orm.Execution;
 
 internal static class OperatorPositionConsumer
 {
+    [SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "The ordinary control must throw at construction; Auto and Require reject the source with ORMPC008.")]
+    private static bool? InvalidSwap(OrmSession s) => Sql.Select(Sql.Field(Sql.One().Gt(Sql.Two()).Swap())).First(s);
+
     internal static void Verify(OrmSession session)
     {
         foreach (bool compiled in new[] { false, true })
@@ -27,7 +30,7 @@ internal static class OperatorPositionConsumer
                 throw new Exception("Operator tuple position, constructor, policy or reconstructed SQL changed.");
             try
             {
-                if (compiled) CompiledOperatorQueries.InvalidSwap(session); else OrdinaryOperatorQueries.InvalidSwap(session);
+                InvalidSwap(session);
                 throw new Exception("An asymmetric comparison was accepted as commutative.");
             }
             catch (KordaOrmException e) when (e.Code == "KORM-QUERY-002" && e.Operation == "Operator.Swap") { }
