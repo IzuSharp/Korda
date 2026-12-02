@@ -57,6 +57,11 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
     new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
+if (args is [_, _, "insert-models", var insertModels])
+{
+    DegreeSourceCases.Verify(insertModels, "insert-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "insert-inputs", var insertInputs])
 {
     DegreeSourceCases.Verify(insertInputs, "insert-inputs.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -259,6 +264,7 @@ DegreeSourceCases.Verify(args[3], "update-row-degrees.json", compilation.RemoveA
 DegreeSourceCases.Verify(args[3], "returning-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "write-relations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "insert-arbiters.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "insert-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "insert-inputs.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "write-sets.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "write-limits.json", compilation.RemoveAllSyntaxTrees(), catalog);

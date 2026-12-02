@@ -16,6 +16,7 @@ FAMILIES = {
     "write_limits": "WriteTail",
     "write_sets": "WriteSet",
     "insert_inputs": "InsertInput",
+    "insert_models": "InsertModel",
 }
 
 
@@ -37,7 +38,7 @@ def verify(root, config, version, env, run, generators=FAMILIES):
         (app / "Consumer.csproj").write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>
 <TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>''')
-        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer", "InsertArbiter": "InsertArbiterConsumer", "WriteTail": "WriteLimitConsumer", "WriteSet": "WriteSetConsumer", "InsertInput": "InsertInputConsumer"}.get(family, "WritePredicateConsumer")
+        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer", "InsertArbiter": "InsertArbiterConsumer", "WriteTail": "WriteLimitConsumer", "WriteSet": "WriteSetConsumer", "InsertInput": "InsertInputConsumer", "InsertModel": "InsertModelConsumer"}.get(family, "WritePredicateConsumer")
         shutil.copyfile(corpus / (consumer + ".cs.txt"), app / (consumer + ".cs"))
         calls = []
         for group in sorted(counts):

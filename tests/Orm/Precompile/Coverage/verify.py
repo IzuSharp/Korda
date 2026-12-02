@@ -60,6 +60,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/write_limits.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/write_sets.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/insert_inputs.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/insert_models.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/write_predicates.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/merge_key_only.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/merge_models.py", row_fields], check=True)
