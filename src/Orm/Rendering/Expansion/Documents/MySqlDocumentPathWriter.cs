@@ -63,11 +63,12 @@ internal static class MySqlDocumentPathWriter
             MySqlJsonPathDefaults.Write(node, document, "$", true, writer, enclosingBytes, memberChain: chain);
             return;
         }
-        if (number is { } signed && MySqlJsonMemberChain.SignedInput(type, document, path.Value) is { } numericChain)
+        if ((number.HasValue || temporal is not null) && MySqlJsonMemberChain.ForInput(document, path.Value) is { } typedChain)
         {
-            if (numericChain.Steps.Any(step => step.PathToken.Contains('\\')) && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
+            if (typedChain.Steps.Any(step => step.PathToken.Contains('\\')) && writer.Profile.Settings.GetValueOrDefault("NO_BACKSLASH_ESCAPES") != "on")
                 throw Guard("path-spelling", "Escaped JSON member names require NO_BACKSLASH_ESCAPES.");
-            MariaJsonNumberWriter.Write(node, document, "$", signed, writer, numericChain);
+            if (number is { } targetNumber) MariaJsonNumberWriter.Write(node, document, "$", targetNumber, writer, typedChain);
+            else MariaJsonTemporalWriter.Write(node, document, "$", temporal!, writer, typedChain);
             return;
         }
         bool sequence = path.Value.EndsWith("[*]", StringComparison.Ordinal);

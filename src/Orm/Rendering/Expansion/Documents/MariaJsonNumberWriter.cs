@@ -46,17 +46,11 @@ internal static class MariaJsonNumberWriter
         // A FLOAT sent directly as text loses low bits. The existing checked Single reader accepts its exact widening.
         writer.Write(floating ? $" ELSE {prefix}j.w" : $" ELSE {prefix}k.n");
         writer.Write(single ? " END AS FLOAT) AS DOUBLE)" : $" END AS {target.Store})");
-        if (mariaColumn)
+        if (chain is not null)
         {
             writer.Write(" FROM ");
-            MariaJsonColumnMembers.WriteSources((ColumnNode)document, chain!, prefix, writer);
-        }
-        else if (chain is not null)
-        {
-            writer.Write(" FROM (SELECT picked.present, decoded.v, decoded.t FROM ");
-            chain.WriteScalarInput(document, writer);
-            writer.Write(" AS picked CROSS JOIN JSON_TABLE(COALESCE(picked.v,'null'),'$' COLUMNS(" +
-                "v JSON PATH '$', t LONGTEXT PATH '$' NULL ON ERROR)) AS decoded) AS " + prefix + "j");
+            chain.WriteMariaScalarSources(document, prefix, ", t LONGTEXT PATH '$' NULL ON ERROR" +
+                (floating ? ",w DOUBLE PATH '$' NULL ON ERROR" : ""), writer);
         }
         else
         {

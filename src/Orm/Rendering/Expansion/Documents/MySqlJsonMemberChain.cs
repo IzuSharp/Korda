@@ -5,9 +5,6 @@ namespace Korda.Orm;
 
 internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJsonMemberWriter.Selection> Steps)
 {
-    internal static MySqlJsonMemberChain? SignedInput(SqlTypeDescriptor? type, SqlNode document, string path) =>
-        type?.Id.Value is "int16" or "int32" or "int64" ? ForInput(document, path) : null;
-
     internal static MySqlJsonMemberChain? ForInput(SqlNode document, string path)
     {
         if (document is not (LiteralNode or ParameterNode or ColumnNode) || Parse(path) is not { } chain) return null;
@@ -36,6 +33,19 @@ internal sealed record MySqlJsonMemberChain(bool Strict, IReadOnlyList<MySqlJson
             "CASE WHEN matched.present IN (0,1) THEN matched.v ELSE JSON_ARRAY() END AS v FROM ");
         Write(document, false, writer);
         writer.Write(" AS matched)");
+    }
+
+    internal void WriteMariaScalarSources(SqlNode document, string prefix, string columns, ISqlWriter writer)
+    {
+        if (document is ColumnNode column)
+        {
+            MariaJsonColumnMembers.WriteSources(column, this, prefix, writer, columns);
+            return;
+        }
+        writer.Write("(SELECT picked.present,decoded.* FROM ");
+        WriteScalarInput(document, writer);
+        writer.Write(" AS picked CROSS JOIN JSON_TABLE(COALESCE(picked.v,'null'),'$' COLUMNS(v JSON PATH '$'" +
+            columns + ")) AS decoded) AS " + prefix + "j");
     }
 
     internal void Write(SqlNode document, bool wrapped, ISqlWriter writer)
