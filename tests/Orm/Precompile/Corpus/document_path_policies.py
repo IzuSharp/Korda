@@ -1,5 +1,6 @@
 """Exercise the twelve original JSON_VALUE and JSON_QUERY policy and RETURNING declarations on literal and runtime paths."""
 from collections import Counter
+from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
@@ -136,7 +137,19 @@ def outcomes(log, record="policy"):
 
 def equivalent_value(actual, expected):
     if actual.startswith("json/") and expected.startswith("json/"):
-        return json.loads(actual[5:]) == json.loads(expected[5:])
+        def read(value):
+            return json.loads(value[5:], parse_int=Decimal, parse_float=Decimal)
+
+        def same(left, right):
+            if type(left) is not type(right):
+                return False
+            if isinstance(left, list):
+                return len(left) == len(right) and all(same(a, b) for a, b in zip(left, right))
+            if isinstance(left, dict):
+                return left.keys() == right.keys() and all(same(value, right[key]) for key, value in left.items())
+            return left == right
+
+        return same(read(actual), read(expected))
     return actual == expected
 
 
@@ -203,6 +216,9 @@ if __name__ == "__main__":
             parser.error("--manifest requires --sources and --profiles")
         print("Compiled / templates / Off", check_manifest(args.manifest, args.sources, args.profiles))
     if args.check_logs:
+        assert equivalent_value('json/{"x":[1.000, true]}', 'json/{"x":[1e0,true]}')
+        assert not equivalent_value('json/[true,{"x":false}]', 'json/[1,{"x":0}]')
+        assert not equivalent_value("json/9007199254740992.0", "json/9007199254740993.0")
         pg, _ = outcomes(args.check_logs / "PostgreSql.log", "reference")
         differences = []
         for family in ("PostgreSql", "MySql", "MariaDb"):
