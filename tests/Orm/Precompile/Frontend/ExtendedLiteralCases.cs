@@ -68,6 +68,8 @@ internal static class ExtendedLiteralCases
         Add(Sql.Literal(SqlXml.OrNull(null)));
         Add(Sql.Value(SqlXml.ValueOf("<node/>")), 1);
         Add(Sql.Value((SqlXml?)null), 1);
+        Reject("Sql.LiteralAs(4, StaticConversion<int,int>.Create(\"plus\", SqlTypes.Int32, SqlTypes.Int32, static n => n - 1, static n => n + 1))", "ORMPC004");
+        Reject("Sql.Literal(3).WithValue(opaque.Length)", "ORMPC004");
         Reject("Sql.LiteralAs<int>((object)(short)7, SqlTypes.Int32)", "ORMPC008");
         Reject("Sql.LiteralAs((object)opaque, SqlTypes.Text)", "ORMPC004");
         Reject("Korda.Orm.Compilation.CompiledSqlValues.FromCaptured(default(CapturedParameter<int>))", "ORMPC004");
