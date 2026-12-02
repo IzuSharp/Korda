@@ -124746,6 +124746,11 @@
           "ReceiverKind": "ReferenceDomain",
           "OperationId": "pg-type.domain",
           "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "TextEnum",
+          "OperationId": "pg-type.enum",
+          "AvailabilityId": "default"
         }
       ]
     },
@@ -124862,6 +124867,11 @@
         {
           "ReceiverKind": "ReferenceDomain",
           "OperationId": "pg-type.domain",
+          "AvailabilityId": "default"
+        },
+        {
+          "ReceiverKind": "TextEnum",
+          "OperationId": "pg-type.enum",
           "AvailabilityId": "default"
         }
       ]

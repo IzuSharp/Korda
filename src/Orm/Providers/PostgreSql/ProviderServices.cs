@@ -129,6 +129,12 @@ public sealed class PostgreSqlServices : ProviderServices
                 if (carrier is not null) throw ProviderCodecCatalog.MissingRead();
                 carrier = entry.ClrType;
             }
+            const string textLabels = "postgresql.enum.text-labels.v1";
+            if (codecs.Reads.GetValueOrDefault(new(id, textLabels), []).Any(entry => entry.ClrType == typeof(string)))
+            {
+                if (carrier is not null) throw ProviderCodecCatalog.MissingRead();
+                return BindDynamicReader(new(id, typeof(string), SqlNullability.Nullable, new()), textLabels);
+            }
             if (carrier is null) throw ProviderCodecCatalog.MissingRead();
             return BindDynamicReader(new(id, carrier, SqlNullability.Nullable, new()), "enum.labels");
         }
