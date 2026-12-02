@@ -106,7 +106,7 @@ internal static class DegreeSourceCases
                     site.Plan.StructuralQuery?.ReceiverOperations.Values.Contains(selected) != true &&
                     site.Plan.Ddl?.ReceiverOperations.Values.Contains(selected) != true)
                     failures.Add(row.Source + " did not select its declared receiver operation " + selected);
-                if ((row.SelectedOperation is not null || manifest == "insert-models.json") &&
+                if ((row.SelectedOperation is not null || manifest is "insert-models.json" or "numeric-field-sources.json") &&
                     !CompiledSiteEmitter.TryEmit(compilation, site.Plan, out _, out var miss))
                     failures.Add(row.Source + " could not replay its selected metadata calls: " + miss);
                 if (row.Distinct is bool distinct && site.Plan.Variants.Single().Templates.Values.Any(template =>
