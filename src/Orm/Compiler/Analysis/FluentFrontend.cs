@@ -128,6 +128,9 @@ internal static class FluentFrontend
             }
             var mutation = terminal.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value;
             if (mutation is IConversionOperation { IsImplicit: true, Conversion.IsReference: true } upcast) mutation = upcast.Operand;
+            var command = SchemaCommandCompiler.Prove(mutation, matcher, schemas, out var reason);
+            if (command is not null)
+                return Lower(rejected => SchemaCommandCompiler.Compile(model, site, terminal, endpoint, command, matcher, profiles, rejected, token), command.Target);
             if (mutation is IInvocationOperation builder && matcher.Match(builder.TargetMethod).Binding is { } recipe &&
                 (recipe.OperationId == "insert.defaults" || recipe.ResultRuleId is "mutation.returning-model" or "mutation.closed-source" or "cte.mutation-body" or "merge.declaration" or "insert.closed-rows" or "merge.action-model" or "mutation.captured-limit" or "mutation.captured-set" or "mutation.typed-values" or "insert.closed-model" or "mutation.assignment-stage" or "mutation.condition" or "mutation.guarded-write" or "mutation.write-model" ||
                     recipe.OperationId is "delete.where" or "update.confirm-all-rows" ||
@@ -162,9 +165,7 @@ internal static class FluentFrontend
                 if (sourceMutation || capturedSet || recipe.OperationId is not ("insert.defaults" or "update.confirm-all-rows" or "delete.where") || recipe.ResultRuleId == "mutation.condition" || diagnostic == "ORMPC008")
                     return Reject(site, builder, diagnostic, "This mutation requires retained relations and closed typed inputs.");
             }
-            var command = SchemaCommandCompiler.Prove(mutation, matcher, schemas, out var reason);
-            return command is null ? Reject(site, terminal, reason, "This command needs a verified schema target and mutation recipe.") :
-                Lower(rejected => SchemaCommandCompiler.Compile(model, site, terminal, endpoint, command, matcher, profiles, rejected, token), command.Target);
+            return Reject(site, terminal, reason, "This command needs a verified schema target and mutation recipe.");
         }
         if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var scalarTerminal) ||
             endpoint!.OperationId != scalarTerminal.OperationId)
