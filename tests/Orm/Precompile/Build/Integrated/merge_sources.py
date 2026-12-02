@@ -32,6 +32,18 @@ def verify(root, config, project, env, run):
     shutil.copyfile(corpus / "MergeKeyOnlyConsumer.cs.txt", app / "MergeKeyOnlyConsumer.cs")
     counts = {group: sum(row["group"] == group for row in rows) for group in groups}
     counts["MergeModelScalar"] = sum(row["group"] == "MergeModelScalar" for row in models)
+    invocations = []
+    for family, consumer in (("predicates", "MergePredicate"), ("assignments", "MergeAssignment")):
+        subprocess.run([sys.executable, corpus / ("merge_" + family + ".py"), directory], check=True)
+        cases = json.loads((directory / ("merge-" + family + ".json")).read_bytes())
+        shutil.copyfile(corpus / (consumer + "Consumer.cs.txt"), app / (consumer + "Consumer.cs"))
+        invocations.append(consumer + "Consumer.Prepare(connection);")
+        for group in sorted({row["group"] for row in cases}):
+            source = (directory / (group + ".cs")).read_text()
+            # This consumer installs the SQLite profile only. Keep a mismatched profile for fragment validation.
+            (app / (group + ".cs")).write_text(source.replace("PostgreSqlProfile.Create()", "SqliteProfile.Create(41)"))
+            counts[group] = sum(row["group"] == group for row in cases)
+            invocations.append(group + "Controls.Run(Check" + consumer + ");")
     (app / "Program.cs").write_text('''using Korda.Orm;
 using Korda.Orm.Sqlite;
 using Korda.Orm.Execution;
@@ -51,7 +63,11 @@ void CheckModel(string id, string kind, string result, string refusal, Func<OrmS
 MergeModelScalarControls.Run(CheckModel);
 MergeKeyOnlyConsumer.Verify(connection, session, MergeKeyOnly.KeyedSelect);
 MergeKeyOnlyConsumer.Verify(connection, session, OrdinaryMergeKeyOnly.KeyedSelect);
-''')
+void CheckMergePredicate(string id, string stage, string result, string refusal, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary) =>
+    MergePredicateConsumer.Verify(connection, session, profile.Family, id, stage, result, refusal, compiled, ordinary);
+void CheckMergeAssignment(string id, string stage, string result, string refusal, Func<OrmSession,int> compiled, Func<OrmSession,int> ordinary) =>
+    MergeAssignmentConsumer.Verify(connection, session, profile.Family, id, stage, result, refusal, compiled, ordinary);
+''' + "\n".join(invocations))
     run("dotnet", "run", "--project", app / "Consumer.csproj", "-c", "Release", "-p:KordaOrmPrecompileMode=Auto", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
@@ -72,4 +88,4 @@ def check_manifest(manifest, counts):
             assert not site["templates"] and site["classification"] == "RuntimeProfileUnknown"
             assert site["missReasons"] == ["ORMPC027"]
             candidate, = site["candidates"]
-            assert candidate["rejectionReason"] == "Merge"
+            assert candidate["rejectionReason"] in {"Merge", "Sql.Fragment"}

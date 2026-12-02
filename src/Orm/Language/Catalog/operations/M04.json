@@ -2202,7 +2202,7 @@
         "KeyedCases",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -2282,7 +2282,7 @@
         "KeyedCases",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -2845,9 +2845,8 @@
         "KeyedCases",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify",
         "tests/Orm/Precompile/Corpus/merge_key_only.py#write",
-        "tests/Orm/Precompile/Corpus/MergeKeyOnlyConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -5051,7 +5050,7 @@
         "KeyedCases",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -9423,7 +9422,7 @@
         "KeyedCases",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -9629,7 +9628,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -9835,7 +9834,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -9938,7 +9937,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -10029,7 +10028,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -10131,7 +10130,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -12349,7 +12348,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -16720,7 +16719,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -16926,7 +16925,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -16976,7 +16975,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17026,7 +17025,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17074,7 +17073,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17122,7 +17121,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17170,7 +17169,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17218,7 +17217,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17266,7 +17265,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17314,7 +17313,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17362,7 +17361,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17402,7 +17401,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17442,7 +17441,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17482,7 +17481,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17530,7 +17529,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17578,7 +17577,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17626,7 +17625,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17666,7 +17665,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17706,7 +17705,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17746,7 +17745,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17794,7 +17793,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17842,7 +17841,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17890,7 +17889,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17930,7 +17929,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -17970,7 +17969,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18010,7 +18009,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18058,7 +18057,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18106,7 +18105,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18154,7 +18153,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18209,7 +18208,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18264,7 +18263,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18319,7 +18318,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18374,7 +18373,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18429,7 +18428,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -18484,7 +18483,7 @@
         "Insert/verify.py",
         "tests/Orm/Precompile/Corpus/merge_models.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeModelConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -20703,7 +20702,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_degrees.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -20987,7 +20986,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21194,7 +21193,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21251,7 +21250,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21354,7 +21353,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21411,7 +21410,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21618,7 +21617,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21675,7 +21674,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21778,7 +21777,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -21835,7 +21834,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22574,7 +22573,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_assignments.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeAssignmentConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22654,7 +22653,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_assignments.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergeAssignmentConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22794,7 +22793,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22866,7 +22865,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22931,7 +22930,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
@@ -22981,7 +22980,7 @@
         "LANGX-14",
         "tests/Orm/Precompile/Corpus/merge_predicates.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/MergePredicateConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Build/Integrated/merge_sources.py#verify"
       ]
     },
     {
