@@ -93,6 +93,25 @@ internal static class ExplicitBindingCases
         Check(SqlTypes.Float64, "ExplicitFloat64");
         Check(SqlTypes.NullableFloat64, "ExplicitNullableDouble");
 
+        var pair = sites.Single(s => model.GetEnclosingSymbol(s.Site.SourceSpan.Start)?.Name == "DistinctExplicitScalars");
+        var distinct = pair.Plan ?? throw new Exception(pair.Diagnostic?.Message);
+        if (distinct.ExplicitInputs.Length != 2 || distinct.ExplicitInputs.Any(i => i.Descriptor != SqlTypes.Int32.Descriptor))
+            throw new Exception("Same-label scalar parameters need two independent Int32 origins.");
+        var left = Sql.Param("same", SqlTypes.Int32);
+        var right = Sql.Param("same", SqlTypes.Int32);
+        var ordinary = Sql.Select(Sql.BitXor(Sql.Value(left), Sql.Value(right)));
+        foreach (var profile in profiles)
+        {
+            var expected = SqlRenderer.Render(ordinary, profile.Profile);
+            var template = distinct.Variants.Single().Templates[profile.Name];
+            var layout = distinct.BindingBoundaries.Single().Layouts[new(0, profile.Name)];
+            var sourceOrdinals = expected.Parameters.Select(p => p.Slot == left.Id ? 0 : p.Slot == right.Id ? 1 :
+                throw new InvalidOperationException("The ordinary renderer used a foreign handle."));
+            if (template.TemplateId != expected.Id || template.Sql != expected.Sql ||
+                !layout.OccurrenceTokenMap.Select(p => p.SourceId).SequenceEqual(sourceOrdinals))
+                throw new Exception($"The two original handles changed in {profile.Name}'s physical parameter layout.");
+        }
+
         void Check<T>(SqlType<T> type, string method)
         {
             var site = sites.Single(s => model.GetEnclosingSymbol(s.Site.SourceSpan.Start)?.Name == method);

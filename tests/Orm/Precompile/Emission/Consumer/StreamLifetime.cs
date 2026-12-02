@@ -15,6 +15,7 @@ internal static partial class Program
         internal int Created;
         internal int Released;
         internal Action? OnCreate;
+        internal Action<DbParameterCollection>? ObserveParameters;
         internal Exception? DisposeFailure;
 
         protected override DbCommand CreateDbCommand()
@@ -26,6 +27,12 @@ internal static partial class Program
 
         private sealed class TrackedCommand(TrackedConnection owner) : SqliteCommand("", owner)
         {
+            protected override DbDataReader ExecuteDbDataReader(System.Data.CommandBehavior behavior)
+            {
+                owner.ObserveParameters?.Invoke(Parameters);
+                return base.ExecuteDbDataReader(behavior);
+            }
+
             protected override void Dispose(bool disposing)
             {
                 if (disposing) owner.Released++;
