@@ -145,6 +145,8 @@ if (suite is "all" or "semantics" or "joins")
     StructuralJoinCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "filters")
     StructuralJoinCases.VerifyFilters(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "grouping")
+    StructuralJoinCases.VerifyGrouping(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "sources")
     StructuralJoinCases.VerifySources(compilation.RemoveAllSyntaxTrees(), profiles);
 

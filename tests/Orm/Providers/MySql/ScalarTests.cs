@@ -188,6 +188,16 @@ internal static class ScalarTests
 
         if (profile.Family != DatabaseFamily.MySql) return;
         await using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE grouping_flags_test(k INTEGER NOT NULL)";
+        await command.ExecuteNonQueryAsync();
+        command.CommandText = "INSERT INTO grouping_flags_test VALUES (1), (1), (2)";
+        await command.ExecuteNonQueryAsync();
+        var groups = Table.Define(Sql.Name("grouping_flags_test"));
+        var key = groups.Column("k", SqlTypes.Int32);
+        var indicator = Sql.Select(Sql.Grouping(key)).From(groups).GroupBy(Sql.Rollup(key));
+        if (SqlRenderer.Render(indicator, profile).Result.Columns[0].ConversionId != "cast.int32.checked" ||
+            !(await indicator.ToListAsync(session)).Order().SequenceEqual([0, 0, 1]))
+            throw new InvalidOperationException("MySQL GROUPING lost a group or subtotal mask.");
         command.CommandText = "SELECT CAST(18446744073709551615 AS UNSIGNED) AS oversized, CAST(-1 AS SIGNED) AS signed_value";
         await using var reader = await command.ExecuteReaderAsync();
         if (!await reader.ReadAsync()) throw new InvalidOperationException("Missing rank width controls.");
