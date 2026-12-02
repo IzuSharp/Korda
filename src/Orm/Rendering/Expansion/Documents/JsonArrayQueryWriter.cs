@@ -15,8 +15,7 @@ internal static class JsonArrayQueryWriter
             var type = node.Returning ?? node.ResultType;
             bool bytes = JsonConstructorResult.Binary(type);
             bool serialize = bytes || JsonConstructorResult.CharacterLimit(type) is not null;
-            if (!bytes && type.Id.Value is not ("json" or "pg.jsonb" or "text")) throw Unsupported("returning");
-            string target = JsonConstructorResult.PostgresType(type);
+            string target = JsonConstructorResult.PostgresType(type, writer.Profile);
             if (node.NullPolicy != DocumentNullPolicy.Null)
             {
                 writer.Write("COALESCE(JSON_ARRAY(");

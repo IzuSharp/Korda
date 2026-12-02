@@ -241,7 +241,7 @@ internal static class JsonFunctionWriter
             {
                 if (node.NullPolicy == DocumentNullPolicy.Absent) writer.Write(" ABSENT ON NULL");
                 else writer.Write(" NULL ON NULL");
-                writer.Write(" RETURNING " + JsonConstructorResult.PostgresType(node.Returning ?? node.ResultType));
+                writer.Write(" RETURNING " + JsonConstructorResult.PostgresType(node.Returning ?? node.ResultType, writer.Profile));
             }
             writer.Write(")");
         }
