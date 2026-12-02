@@ -77,7 +77,8 @@ internal static class RoutineValueInputs
                     RoutineValues = ordered,
                     ReceiverOperations = reader.ReceiverOperations.ToImmutable(),
                     SurroundingTables = [.. reader.TableReads],
-                    DtoResultType = multiset?.Mapping.ResultTypeName ?? mapping?.TypeName
+                    DtoResultType = multiset?.Mapping.ResultTypeName ?? mapping?.TypeName,
+                    NestedMapping = multiset?.Mapping
                 };
         }
         catch (StructuralSqlOperand.Unproved error) { problem = error.Problem; }

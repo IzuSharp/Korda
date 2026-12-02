@@ -33,6 +33,7 @@ internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocati
 {
     internal ImmutableArray<RecordNavigationCell> NavigationCells { get; init; }
     internal string? DtoResultType { get; init; }
+    internal DtoProjection? NestedMapping { get; init; }
     internal ImmutableArray<IInvocationOperation> RoutineValues { get; init; } = [];
     internal ListParameterShape? MembershipList { get; init; }
     internal SamplingInputPair? SamplingPair { get; init; }
