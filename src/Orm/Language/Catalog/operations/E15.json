@@ -110,7 +110,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -221,7 +224,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -392,7 +398,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     },
     {
@@ -435,7 +444,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/routine_composite_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#VerifyDeclaredValues",
+        "tests/Orm/Precompile/Corpus/declared_value_consumer.py#prepare"
       ]
     }
   ],
@@ -478,7 +490,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.aggregate.6c80559fc57b3ef410ab73e7",
@@ -518,7 +530,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.aggregate.b4b5ef427217ffe41096b18c",
@@ -558,7 +570,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.aggregate.bffc0ecefd0e879f64cfe5cb",
@@ -598,7 +610,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.aggregateDistinct.483ca3412cdf2bb4bf7b05c1",
@@ -638,7 +650,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.aggregateDistinct.66058880e09e4c26f5d52958",
@@ -678,7 +690,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.aggregateDistinct.c53a50076b4e2694091759d6",
@@ -718,7 +730,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.aggregateDistinct.f8160322ccd94be56aecb3e0",
@@ -758,7 +770,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.function.2df7e91d252c8ccc25441424",
@@ -798,7 +810,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.function.57d68c7685bc598727ae180e",
@@ -838,7 +850,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.function.5a6e8032bff5fed487a1c3bf",
@@ -878,7 +890,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.function.620c57c61420932f8c4591f9",
@@ -918,7 +930,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.function.752c0c8506f96b4b73ea8664",
@@ -958,7 +970,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.function.ab1caf758bc09cd5d536eb28",
@@ -998,7 +1010,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.function.ade0552c4c3f500e78a9004c",
@@ -1038,7 +1050,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.function.dd161b7ef041a27322e4eda2",
@@ -1078,7 +1090,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.Function.$args.0e7c25e86a6b8b0d13455677",
@@ -1104,7 +1116,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

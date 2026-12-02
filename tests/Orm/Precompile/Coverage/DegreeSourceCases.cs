@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 using System.Text.Json;
+using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
 using Korda.Orm.Compiler.Emission;
@@ -16,12 +17,23 @@ internal static class DegreeSourceCases
         bool? Distinct, string? SelectedOperation, bool NoSupportedProfile, int MaterializedRecordProducers,
         string? Scenario, bool RenderAndBind, string? ExpectedDiagnostic);
 
-    internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog)
+    internal static void VerifyDeclaredValues(string directory, CSharpCompilation basis, MethodBindingCatalog catalog)
+    {
+        var pair = new SqlFunctionSignature<int>(Sql.Name("korda_fixture_pair"), SqlTypes.Int32, "fixture.pair",
+            RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor, SqlTypes.Int32.Descriptor);
+        var count = new SqlFunctionSignature<long>(Sql.UnquotedName("count"), SqlTypes.Int64, "fixture.count",
+            RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor);
+        Verify(directory, "routine-composite-sources.json", basis, catalog,
+            profile => profile.WithScalarRoutine(pair).WithAggregateRoutine(count, allowDistinct: true));
+    }
+
+    internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog,
+        Func<SqlProfile, SqlProfile>? configure = null)
     {
         var cases = JsonSerializer.Deserialize<Case[]>(File.ReadAllBytes(Path.Combine(directory, manifest)),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
         var symbols = catalog.Bindings.ToDictionary(binding => binding.DocumentationId);
-        var profiles = MathProfileCases.Profiles(false).Select(p => p with { Opportunistic = true }).ToImmutableArray();
+        var profiles = MathProfileCases.Profiles(false).Select(p => p with { Opportunistic = true, Profile = configure?.Invoke(p.Profile) ?? p.Profile }).ToImmutableArray();
         var failures = new List<string>();
         foreach (var group in cases.GroupBy(row => row.Group))
         {
