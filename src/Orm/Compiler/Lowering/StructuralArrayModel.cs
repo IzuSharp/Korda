@@ -199,6 +199,8 @@ internal static class StructuralArrayModel
         IField Read<T>(SqlType<T> type) => operand.AsField(SqlTypes.Define(requested, type));
         return (requested.Id.Value, requested.Nullability) switch
         {
+            ("uuid", SqlNullability.NonNull) => Read(SqlTypes.Uuid),
+            ("uuid", SqlNullability.Nullable) => Read(SqlTypes.NullableUuid),
             ("binary", SqlNullability.NonNull) => Read(SqlTypes.Binary),
             ("binary", SqlNullability.Nullable) => Read(SqlTypes.NullableBinary),
             ("xml", _) when requested.RuntimeClrType == typeof(SqlXml) => Read(SqlXml.Type),

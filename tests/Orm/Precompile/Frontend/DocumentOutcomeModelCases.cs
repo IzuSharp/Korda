@@ -55,6 +55,24 @@ internal static partial class ArrayQueryCases
                 Sql.One().Desc(), Sql.Two().Asc(NullOrder.First)])))] = ["document.aggregate-order"]
         };
         VerifyCases(basis, profiles, ordered.Keys, [], "JsonAggregateOrder", receiverRoutes: ordered);
+        const string uuidQuery = """
+            using Korda.Orm; using Korda.Orm.Execution;
+            class UuidOutcome {
+                System.Guid? Read(OrmSession session, JsonText? document, System.Guid? alternate) =>
+                    Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableUuid)
+                        .WithConditionalWrapper().DefaultOnError(Sql.Value(alternate))).Single(session);
+            }
+            """;
+        var uuidSource = SourceText.From(uuidQuery, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var uuidTree = CSharpSyntaxTree.ParseText(uuidSource, path: Path.GetFullPath("UuidOutcome.cs"));
+        var sqlite = profiles.Single(candidate => candidate.Profile.Family == DatabaseFamily.Sqlite);
+        var uuidCompilation = basis.AddSyntaxTrees(uuidTree);
+        var uuid = FluentFrontend.Analyze(uuidCompilation, uuidTree, uuidTree.FilePath,
+            Convert.ToHexStringLower(uuidSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, [sqlite],
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).Single();
+        if (uuid.Plan is null || uuid.Plan.Variants.Single().Templates.Count != 1 ||
+            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(uuidCompilation, uuid.Plan, out _, out _))
+            throw new InvalidDataException("A captured nullable UUID default must retain its SQL/JSON result and wrapper: " + uuid.Diagnostic);
         const string rejected = """
             using Korda.Orm; using Korda.Orm.Execution;
             class BadOutcome {
