@@ -1,0 +1,78 @@
+using System.Data;
+using System.Data.Common;
+using System.Diagnostics.CodeAnalysis;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed record PhysicalCommand(string Sql, (string Name, object? Value)[] Parameters);
+
+internal sealed class ObservedConnection(DbConnection driver) : DbConnection
+{
+    internal DbConnection Driver => driver;
+    internal List<PhysicalCommand> Executions { get; } = [];
+    [AllowNull] public override string ConnectionString { get => driver.ConnectionString; set => driver.ConnectionString = value; }
+    public override string Database => driver.Database;
+    public override string DataSource => driver.DataSource;
+    public override string ServerVersion => driver.ServerVersion;
+    public override ConnectionState State => driver.State;
+    public override void ChangeDatabase(string databaseName) => driver.ChangeDatabase(databaseName);
+    public override void Close() => driver.Close();
+    public override void Open() => driver.Open();
+    protected override DbTransaction BeginDbTransaction(IsolationLevel level) => driver.BeginTransaction(level);
+    protected override DbCommand CreateDbCommand() => new Command(this, driver.CreateCommand());
+
+    private sealed class Command(ObservedConnection owner, DbCommand actual) : DbCommand
+    {
+        [AllowNull] public override string CommandText { get => actual.CommandText; set => actual.CommandText = value; }
+        public override int CommandTimeout { get => actual.CommandTimeout; set => actual.CommandTimeout = value; }
+        public override CommandType CommandType { get => actual.CommandType; set => actual.CommandType = value; }
+        public override bool DesignTimeVisible { get => actual.DesignTimeVisible; set => actual.DesignTimeVisible = value; }
+        public override UpdateRowSource UpdatedRowSource { get => actual.UpdatedRowSource; set => actual.UpdatedRowSource = value; }
+        protected override DbConnection? DbConnection { get => owner; set => actual.Connection = value is ObservedConnection o ? o.Driver : value; }
+        protected override DbTransaction? DbTransaction { get => actual.Transaction; set => actual.Transaction = value; }
+        protected override DbParameterCollection DbParameterCollection => actual.Parameters;
+        protected override DbParameter CreateDbParameter() => actual.CreateParameter();
+        public override void Cancel() => actual.Cancel();
+        public override void Prepare() => actual.Prepare();
+        private void Record() => owner.Executions.Add(new(actual.CommandText,
+            [.. actual.Parameters.Cast<DbParameter>().Select(p => (p.ParameterName, p.Value))]));
+        public override int ExecuteNonQuery() { Record(); return actual.ExecuteNonQuery(); }
+        public override object? ExecuteScalar() { Record(); return actual.ExecuteScalar(); }
+        protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior) { Record(); return actual.ExecuteReader(behavior); }
+        protected override void Dispose(bool disposing) { if (disposing) actual.Dispose(); base.Dispose(disposing); }
+    }
+}
+
+// Resolve each real provider operation against its native connection. The observer forwards
+// the exact writer, reader and parameter collection to the underlying driver.
+internal sealed class ObservedServices(ProviderServices provider) : ProviderServices
+{
+    internal int WritersResolved { get; private set; }
+    internal int ReadersCalled { get; private set; }
+    private static DbConnection Driver(DbConnection c) => c is ObservedConnection o ? o.Driver : c;
+    public override SqlProfile Profile => provider.Profile;
+    public override ProviderCapabilities Capabilities => provider.Capabilities;
+    public override Dapper.CommandFactory<BoundArguments> Commands => provider.Commands;
+    public override ParameterEncoder Parameters => provider.Parameters;
+    public override void ValidateConnection(DbConnection c, DbTransaction? tx) => provider.ValidateConnection(Driver(c), tx);
+    public override ProviderExecutionCapabilities GetExecutionCapabilities(DbConnection c) => provider.GetExecutionCapabilities(Driver(c));
+    public override int GetDefaultCommandTimeout(DbConnection c) => provider.GetDefaultCommandTimeout(Driver(c));
+    public override void ValidateParameter(SqlTypeDescriptor t) => provider.ValidateParameter(t);
+    public override void ValidateValue<T>(SqlType<T> t, T value, ParameterOccurrence p) => provider.ValidateValue(t, value, p);
+    public override void ValidateResult(ResultColumn c, RowMember m) => provider.ValidateResult(c, m);
+    public override Func<DbDataReader, int, T> BindReader<T>(SqlTypeDescriptor type, string? conversionId = null)
+    {
+        var read = provider.BindReader<T>(type, conversionId);
+        return (r, i) => { ReadersCalled++; return read(r, i); };
+    }
+    public override Func<DbDataReader, int, DynamicCell> BindDynamicReader(SqlTypeDescriptor t, string? conversionId = null) =>
+        provider.BindDynamicReader(t, conversionId);
+    public override Func<DbDataReader, int, T> BindRawReader<T>(DbDataReader r, int i, RowMember m) => provider.BindRawReader<T>(r, i, m);
+    public override Func<DbDataReader, int, DynamicCell> BindRawDynamicReader(DbDataReader r, int i) => provider.BindRawDynamicReader(r, i);
+    public override void ValidateReaderColumn(DbDataReader r, int i, ResultColumn c, RowMember m) => provider.ValidateReaderColumn(r, i, c, m);
+    public override PreparedParameterWriter<T> PrepareWriter<T>(SqlType<T> t) { WritersResolved++; return provider.PrepareWriter(t); }
+    public override ParameterNameRules GetParameterNameRules(CommandType t) => provider.GetParameterNameRules(t);
+    public override DbParameter CreateBatchParameter(DbBatchCommand c) => provider.CreateBatchParameter(c);
+    public override void ValidateOutput<T>(SqlType<T> t, ParameterDirection d) => provider.ValidateOutput(t, d);
+    public override T ReadOutput<T>(DbParameter p, SqlType<T> t) => provider.ReadOutput(p, t);
+}

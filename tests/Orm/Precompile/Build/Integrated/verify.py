@@ -22,6 +22,7 @@ import missing_binding_modes
 import schema_projection
 import schema_diagnostic_sites
 import schema_profile_selection
+import physical_parameters
 import seek_writers
 import foreign_keys
 import profile_dispositions
@@ -223,6 +224,7 @@ def verify(root):
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
+    physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     correlated_grouping.verify(root, app / "NuGet.Config", VERSION, env, run)
     repeat_emission.verify(root, app / "NuGet.Config", VERSION, env, run)

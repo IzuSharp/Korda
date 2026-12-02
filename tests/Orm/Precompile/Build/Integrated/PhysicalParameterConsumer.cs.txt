@@ -1,0 +1,44 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class PhysicalParameterConsumer
+{
+    internal delegate int Query(Func<int> operand, Func<OrmSession> session);
+
+    internal static void Verify(DbConnection driver, ProviderServices provider, Query compiled, Query ordinary)
+    {
+        using var sql = driver.CreateCommand();
+        sql.CommandText = "CREATE TEMPORARY TABLE physical_pair(a INTEGER NOT NULL, b INTEGER NOT NULL)";
+        sql.ExecuteNonQuery();
+        var observation = new ObservedConnection(driver);
+        var services = new ObservedServices(provider);
+        var session = OrmSession.Borrow(observation, services.Profile, services);
+        bool positional = provider.Profile.Family == DatabaseFamily.PostgreSql;
+        string[] names = positional ? ["", ""] : ["p0", "p1"];
+        string statement = "INSERT INTO physical_pair(a, b) VALUES (" + (positional ? "$1, $2" : "@p0, @p1") + ")";
+        foreach (var (call, value) in new[] { (compiled, 37), (ordinary, -9) })
+        {
+            observation.Executions.Clear();
+            var events = new List<string>();
+            int source = value;
+            int Read() { events.Add("value"); return source; }
+            OrmSession GetSession() { events.Add("session"); source = 150; return session; }
+            if (call(Read, GetSession) != 1 || !events.SequenceEqual(["value", "session"]))
+                throw new Exception("The repeated binding changed its capture count or source order.");
+            var command = observation.Executions.Single();
+            if (command.Sql != statement || !command.Parameters.Select(p => p.Name).SequenceEqual(names) ||
+                !command.Parameters.Select(p => Convert.ToInt32(p.Value)).SequenceEqual([value, value]))
+                throw new Exception($"Wrong physical SQL or driver parameter sequence: {command.Sql} {string.Join(",", command.Parameters)}");
+        }
+        sql.CommandText = "SELECT a,b FROM physical_pair ORDER BY a";
+        using (var reader = sql.ExecuteReader())
+        {
+            foreach (int expected in new[] { -9, 37 })
+                if (!reader.Read() || reader.GetInt32(0) != expected || reader.GetInt32(1) != expected)
+                    throw new Exception("The persisted row did not retain its single captured source.");
+            if (reader.Read()) throw new Exception("An extra row was sent to the database.");
+        }
+        session.DisposeAsync().GetAwaiter().GetResult();
+    }
+}
