@@ -42,6 +42,13 @@ internal sealed partial class StructuralSqlOperand
                 value = result.Columns.Length;
                 return true;
             }
+            if (collection is IInvocationOperation distinct && matcher.Match(distinct.TargetMethod).Binding is
+                { OperationId: "query.distinct-on", ReplayRecipeId: "Korda.Orm.SelectListOperations.GetDistinctOn" } &&
+                Read(distinct, distinct.Type!) is ImmutableArray<SqlFieldOperand> keys)
+            {
+                value = keys.Length;
+                return true;
+            }
             if (collection is IInvocationOperation list && matcher.Match(list.TargetMethod).Binding is
                 { OperationId: "relation.rows-from.get-tables" } && Read(list, list.Type!) is ImmutableArray<TableFunction> tables)
             {

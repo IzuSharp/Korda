@@ -277,6 +277,8 @@ internal static class FluentFrontend
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             var schema = SchemaProjectionCompiler.Prove(select, projection, matcher, schemas, out var reason);
+            if (schema is null && reason == "ORMPC003" && StructuralQueryCompiler.Prove(select, matcher, out _) is { } declaredFrom)
+                return LowerStructural(select, declaredFrom);
             if (schema is null) return Reject(site, select, reason, "The FROM and projected column require one verified generated schema relation.");
             return Lower(rejected => SchemaProjectionCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, schema,
                 profiles, rejected, token), select);
