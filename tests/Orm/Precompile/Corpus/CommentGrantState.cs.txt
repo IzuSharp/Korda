@@ -1,0 +1,177 @@
+using System;
+using System.Data.Common;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using Korda.Orm;
+
+internal sealed class CommentGrantState(DbConnection db, DatabaseFamily family)
+{
+    private const string Table = "ddl_d08_target", View = "ddl_d08_view", Mat = "ddl_d08_mat", Function = "ddl_d08_function",
+                         Procedure = "ddl_d08_proc", Inspector = "ddl_d02_inspection", User = "ddl_d09_consumer", Role = "ddl_d09_reader";
+    private const string Note = "reader's annotation";
+    private bool Pg => family == DatabaseFamily.PostgreSql;
+    private bool Lite => family == DatabaseFamily.Sqlite;
+    private bool Maria => family == DatabaseFamily.MariaDb;
+    private bool initialized;
+    private string? active;
+    private bool principal;
+    private bool CanUsePublic => Pg || Maria;
+    private static bool Privilege(string scenario) =>
+        scenario.StartsWith("Grant", StringComparison.Ordinal) || scenario.StartsWith("Revoke", StringComparison.Ordinal);
+
+    private bool Exists(string name) =>
+        Number(Pg     ? $"SELECT count(*) FROM pg_class WHERE oid=to_regclass('{name}')"
+               : Lite ? $"SELECT count(*) FROM sqlite_schema WHERE name='{name}'"
+                      : $"SELECT count(*) FROM information_schema.tables WHERE table_schema=database() AND table_name='{name}'") != 0;
+    internal void Prepare(string scenario)
+    {
+        if (!initialized)
+        {
+            foreach (string name in new[] { Table, View, Mat, Inspector })
+                if (Exists(name))
+                    throw new InvalidDataException("Expected unused relation name: " + name);
+            if (Pg &&
+                Number(
+                    $"SELECT count(*) FROM pg_proc WHERE pronamespace=current_schema()::regnamespace AND proname IN ('{Procedure}','{Function}')") !=
+                    0)
+                throw new InvalidDataException("Routine names already in use.");
+            if (!Lite && Number(Pg ? $"SELECT count(*) FROM pg_roles WHERE rolname IN ('{User}','{Role}')"
+                                   : $"SELECT count(*) FROM mysql.user WHERE user IN ('{User}','{Role}')") != 0)
+                throw new InvalidDataException("Principals already in use.");
+            initialized = true;
+        }
+        active = scenario;
+        if (scenario == "Inspect")
+        {
+            Execute($"CREATE TABLE {Inspector}(id INTEGER)");
+            Execute($"INSERT INTO {Inspector} VALUES(71)");
+            return;
+        }
+        Execute($"CREATE TABLE {Table}(id INTEGER)");
+        if (Privilege(scenario))
+        {
+            if (Lite)
+                return;
+            bool role = scenario.EndsWith("Role", StringComparison.Ordinal), pub = scenario.EndsWith("Public", StringComparison.Ordinal);
+            string target = pub ? "PUBLIC" : role ? Role : User;
+            if (!pub)
+            {
+                Execute(Pg || role ? $"CREATE ROLE {target}" : $"CREATE USER {target}");
+                principal = true;
+            }
+            if (scenario.StartsWith("Revoke", StringComparison.Ordinal) && (!pub || CanUsePublic))
+                Execute($"GRANT SELECT,UPDATE ON {Table} TO {target}" + (scenario == "RevokeGrantOptionFor" ? " WITH GRANT OPTION" : ""));
+            return;
+        }
+        if (scenario == "View")
+            Execute($"CREATE VIEW {View} AS SELECT id FROM {Table}");
+        if (scenario == "MaterializedView" && Pg)
+            Execute($"CREATE MATERIALIZED VIEW {Mat} AS SELECT id FROM {Table}");
+        if (scenario == "Function" && Pg)
+        {
+            Execute($"CREATE FUNCTION {Function}(integer) RETURNS integer LANGUAGE SQL RETURN 71");
+            Execute($"CREATE FUNCTION {Function}(text) RETURNS integer LANGUAGE SQL RETURN 45");
+        }
+        if (scenario == "Procedure" && Pg)
+            Execute($"CREATE PROCEDURE {Procedure}() LANGUAGE SQL AS 'SELECT 3'");
+    }
+    internal void Finish()
+    {
+        string? scenario = active;
+        active = null;
+        if (scenario == null)
+            return;
+        if (scenario == "Inspect")
+        {
+            Execute($"DROP TABLE IF EXISTS {Inspector}");
+            return;
+        }
+        if (scenario == "View")
+            Execute($"DROP VIEW IF EXISTS {View}");
+        if (Pg && scenario == "MaterializedView")
+            Execute($"DROP MATERIALIZED VIEW IF EXISTS {Mat}");
+        if (Pg && scenario == "Function")
+        {
+            Execute($"DROP FUNCTION IF EXISTS {Function}(integer)");
+            Execute($"DROP FUNCTION IF EXISTS {Function}(text)");
+        }
+        if (Pg && scenario == "Procedure")
+            Execute($"DROP PROCEDURE IF EXISTS {Procedure}()");
+        if (Maria && scenario.EndsWith("Public", StringComparison.Ordinal) && Grants(scenario).Length != 0)
+            Execute($"REVOKE SELECT,UPDATE ON {Table} FROM PUBLIC");
+        Execute($"DROP TABLE IF EXISTS {Table}");
+        if (principal)
+        {
+            bool role = scenario.EndsWith("Role", StringComparison.Ordinal);
+            Execute(Pg || role ? $"DROP ROLE {GetPrincipal(scenario)}" : $"DROP USER {User}");
+            principal = false;
+        }
+    }
+    private static string GetPrincipal(string scenario) => scenario.EndsWith("Role", StringComparison.Ordinal)     ? Role
+                                                           : scenario.EndsWith("Public", StringComparison.Ordinal) ? "PUBLIC"
+                                                                                                                   : User;
+    private string Grants(string scenario)
+    {
+        if (Lite || scenario.EndsWith("Public", StringComparison.Ordinal) && !CanUsePublic)
+            return "";
+        string target = GetPrincipal(scenario);
+        string sql =
+            Pg ? $"SELECT privilege_type,is_grantable FROM information_schema.table_privileges WHERE table_schema=current_schema() AND table_name='{Table}' AND grantee='{target}' ORDER BY privilege_type"
+               : $"SELECT privilege_type,is_grantable FROM information_schema.table_privileges WHERE table_schema=database() AND table_name='{Table}' AND substring_index(replace(grantee,char(39),''),'@',1)='{target}' ORDER BY privilege_type";
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = sql;
+        using var rd = cmd.ExecuteReader();
+        var result = new System.Collections.Generic.List<string>();
+        while (rd.Read())
+            result.Add(rd.GetString(0) + "/" + rd.GetString(1));
+        return string.Join(",", result);
+    }
+    private string Comment(string scenario)
+    {
+        if (!Pg)
+            return Lite || scenario != "Table"
+                       ? ""
+                       : Text(
+                             $"SELECT table_comment FROM information_schema.tables WHERE table_schema=database() AND table_name='{Table}'");
+        string? query = scenario switch { "Table" => $"SELECT obj_description('{Table}'::regclass,'pg_class')",
+                                          "Column" or "BareColumn" => $"SELECT col_description('{Table}'::regclass,1)",
+                                          "View" => $"SELECT obj_description('{View}'::regclass,'pg_class')",
+                                          "MaterializedView" => $"SELECT obj_description('{Mat}'::regclass,'pg_class')",
+                                          "Function" => $"SELECT obj_description('{Function}(integer)'::regprocedure,'pg_proc')",
+                                          "Procedure" => $"SELECT obj_description('{Procedure}()'::regprocedure,'pg_proc')",
+                                          _ => null };
+        return query == null ? "" : Text(query);
+    }
+    internal string Snapshot(string scenario) => scenario == "Inspect" ? Text($"SELECT id FROM {Inspector}")
+                                                 : Privilege(scenario) ? Grants(scenario)
+                                                                       : Comment(scenario);
+    internal void Check(string scenario)
+    {
+        string actual = Snapshot(scenario);
+        string expected = scenario switch { "Inspect" => "71",
+                                            "GrantOption" => "SELECT/YES,UPDATE/YES",
+                                            "RevokeGrantOptionFor" => "SELECT/NO,UPDATE/NO",
+                                            _ when scenario.StartsWith("Grant", StringComparison.Ordinal) => "SELECT/NO,UPDATE/NO",
+                                            _ when scenario.StartsWith("Revoke", StringComparison.Ordinal) => "",
+                                            _ => Note };
+        if (actual != expected)
+            throw new InvalidDataException($"Expected '{expected}', got '{actual}' for {scenario}.");
+        if (scenario == "Function" && Text($"SELECT obj_description('{Function}(text)'::regprocedure,'pg_proc')") != "")
+            throw new InvalidDataException("Comment modified another overload.");
+    }
+    private void Execute(string sql)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = sql;
+        command.ExecuteNonQuery();
+    }
+    private object? Scalar(string sql)
+    {
+        using var command = db.CreateCommand();
+        command.CommandText = sql;
+        return command.ExecuteScalar();
+    }
+    private long Number(string sql) => Convert.ToInt64(Scalar(sql), CultureInfo.InvariantCulture);
+    private string Text(string sql) => Convert.ToString(Scalar(sql), CultureInfo.InvariantCulture) ?? "";
+}

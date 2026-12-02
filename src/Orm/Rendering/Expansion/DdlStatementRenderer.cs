@@ -748,6 +748,7 @@ internal sealed partial class DdlStatementRenderer
         }
         Need(Pg, "comment.on");
         Need(c.Target != DdlTargetKind.Constraint, "comment.constraint-owner");
+        Need(c.Target != DdlTargetKind.Column || d.Name!.Segments.Length >= 2, "comment.column.qualified");
         string target = c.Target switch
         {
             DdlTargetKind.MaterializedView => "MATERIALIZED VIEW", DdlTargetKind.Table => "TABLE", DdlTargetKind.View => "VIEW",

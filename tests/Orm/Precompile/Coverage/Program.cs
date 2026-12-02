@@ -206,6 +206,12 @@ if (args is [_, _, "index-view-ddl-sources", var indexViews])
         DegreeSourceCases.Verify(indexViews, family + "-index-view-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "comment-grant-sources", var commentGrants])
+{
+    foreach (string family in new[] { "d08", "d09" })
+        DegreeSourceCases.Verify(commentGrants, family + "-comment-grant-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 
 if (args is [_, _, "sequence-constraint-sources", var sequenceConstraints])
 {
@@ -316,6 +322,8 @@ foreach (string family in new[] { "d02", "d03" })
     DegreeSourceCases.Verify(args[3], family + "-object-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 foreach (string family in new[] { "d04", "d05" })
     DegreeSourceCases.Verify(args[3], family + "-index-view-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+foreach (string family in new[] { "d08", "d09" })
+    DegreeSourceCases.Verify(args[3], family + "-comment-grant-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 foreach (string name in new[] { "sequence-sources.json", "constraint-sources.json", "implicit-key-sources.json" })
     DegreeSourceCases.Verify(args[3], name, compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "case-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
