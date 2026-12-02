@@ -1098,6 +1098,29 @@ internal static partial class Program
     private static int? EmptyChoices(OrmSession session, long index) =>
         Sql.Select(Sql.Choose<int, int?>(Sql.Value(checked((int)Read(index, "index"))), SqlTypes.NullableInt32)).First(Read(session, "session"));
 
+    private static ExecutionCommand BoundEntryRow(int limit, int value, bool missing, CommandOptions options, CompiledMapping<int> mapping)
+    {
+        var n = Sql.Param("input", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Value(n)), SqliteProfile.Create(Read(limit, "profile")))
+            .Bind(EntryValues(n, value, missing)).AsCommand(mapping: Read(mapping, "mapping"), options: Read(options, "options"));
+    }
+
+    private static ExecutionCommand CombinedEntryRow(int limit, int value, bool missing, CommandOptions options, CompiledMapping<int> mapping)
+    {
+        var n = Sql.Param("input", SqlTypes.Int32);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.Value(n)), SqliteProfile.Create(Read(limit, "profile")),
+            EntryValues(n, value, missing)).AsCommand(mapping: Read(mapping, "mapping"), options: Read(options, "options"));
+    }
+
+    private static ExecutionCommand BoundEntryMutation(int limit, int value, bool missing, CommandOptions options)
+    {
+        var table = Table.Define(Sql.Name("entry_transfer"));
+        var field = table.Column("v", SqlTypes.Int32);
+        var n = Sql.Param("input", SqlTypes.Int32);
+        return SqlRenderer.RenderAndBind(Sql.Update(table).Set(field, n).AllRows(), SqliteProfile.Create(Read(limit, "profile")),
+            EntryValues(n, value, missing)).AsCommand(Read(options, "options"));
+    }
+
     private static int IntegrityQuery(OrmSession session) =>
         Sql.Select(Sql.Value(Read(7, "value"), SqlTypes.Int32)).First(Read(session, "session"));
 
@@ -1138,6 +1161,7 @@ internal static partial class Program
         {
             var services = new SqliteServices(SqliteProfile.Create(limit), SqliteServices.DefaultCodecs);
             if (limit == 32766) CheckCorruptDispatch(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));
+            CheckBoundEntries(connection, OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckFrozenWrites(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), connection, limit == 32766);
             CheckCaptureSequencing(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services), limit);
             CheckConditionalFieldList(OrmSession.Borrow(connection, SqliteProfile.Create(limit), services));

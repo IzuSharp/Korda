@@ -196,6 +196,8 @@ if (suite is "all" or "semantics" or "mutation-collections")
     MutationCollectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "assignment-inputs")
     MutationAssignmentInputCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "command-entries")
+    BoundCommandEntryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "explicit-mutations")
     ExplicitMutationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "mutation-limits")

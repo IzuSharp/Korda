@@ -10,7 +10,7 @@ internal static partial class ExplicitBindingProof
     private static ExplicitScalarBinding? RecognizeMutation(IInvocationOperation terminal, SemanticModel model,
         KnownMethodMatcher matcher, CancellationToken token)
     {
-        if (!Receiver(terminal, out var bind) || !Positional(terminal) || !Positional(bind) ||
+        if (!Receiver(terminal, out var bind) || !TerminalOrder(terminal) || !Positional(bind) ||
             matcher.Match(bind.TargetMethod).Binding is not { } bindMethod) return null;
         bool combined = bindMethod.OperationId == "execution.render-and-bind";
         var render = combined ? bind : bind.Instance as IInvocationOperation;

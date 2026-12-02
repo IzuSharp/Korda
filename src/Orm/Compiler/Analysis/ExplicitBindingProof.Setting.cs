@@ -13,7 +13,7 @@ internal static partial class ExplicitBindingProof
         CancellationToken token, out ScalarProblem? problem)
     {
         problem = null;
-        if (!Receiver(terminal, out var bind) || !Positional(terminal) || !Positional(bind) ||
+        if (!Receiver(terminal, out var bind) || !TerminalOrder(terminal) || !Positional(bind) ||
             matcher.Match(bind.TargetMethod).Binding is not { OperationId: "execution.bind", ReplayRecipeId: "Korda.Orm.RenderedMutationTemplate.Bind" } bindMethod ||
             bind.Instance is not IInvocationOperation render || !Positional(render) ||
             matcher.Match(render.TargetMethod).Binding is not { OperationId: "execution.render", ReplayRecipeId: "Korda.Orm.SqlRenderer.Render" } renderMethod ||

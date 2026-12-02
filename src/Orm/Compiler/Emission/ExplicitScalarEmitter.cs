@@ -40,12 +40,6 @@ internal static partial class ExplicitScalarEmitter
         string planType = command ? Exec + "CompiledCommand<Args>" : $"{Exec}CompiledQuery<Args,{row}>";
         string boundType = command ? Orm + "BoundMutation" : $"{Orm}BoundCommand<{row}>";
         var endpoint = ((IInvocationOperation)plan.Site.Root).TargetMethod;
-        string terminal = endpoint.Name;
-        string returnType = endpoint.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
-            SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier));
-        bool asynchronous = endpoint.Parameters.Length == 3;
-        string tokenParameter = asynchronous ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
-        string tokenArgument = asynchronous ? ", cancellationToken" : "";
         string name = "Site_" + plan.Site.SiteId;
         string owner = Orm + "Generated." + name;
         var render = (InvocationExpressionSyntax)binding.Render.Syntax;
@@ -118,9 +112,12 @@ internal static partial class ExplicitScalarEmitter
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
             fields.AppendLine($"    private static readonly {planType} Plan{i} = {ParameterFactoryEmitter.IdentityGuard(i, template, layout)}new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));
-            profiles.AppendLine(combined
-                ? $"        if (profile == Profile{i}) return new(Plan{i}, BindWindow{i}(query, values ?? {Orm}ParameterValues.Empty), null);"
-                : $"        if (profile == Profile{i}) return new({sourceHandle}, {i}, null);");
+            if (!combined)
+                profiles.AppendLine($"        if (profile == Profile{i}) return new({sourceHandle}, {i}, null);");
+            else if (binding.ParameterGroup is not null)
+                profiles.AppendLine($"        if (profile == Profile{i}) return new(Plan{i}, BindWindow{i}(query, values ?? {Orm}ParameterValues.Empty), null);");
+            else
+                profiles.AppendLine($"        if (profile == Profile{i}) {{ var args = new Args((values ?? {Orm}ParameterValues.Empty).GetCaptured({sourceHandle})); Validate{i}(in args); return new(Plan{i}, args, null); }}");
             if (binding.ParameterGroup is not null)
             {
                 fields.AppendLine(BindWindow(i, template, layout, plan.ExplicitInputs.Length + plan.Captures.Length));
@@ -148,9 +145,8 @@ internal static partial class ExplicitScalarEmitter
             replayQuery = "query.Replay(query.Handle)";
         }
         string fallbackBind = command ? "fallback.Bind(values)" : Orm + "TemplateBindingExtensions.Bind(fallback, values)";
-        string fallbackExecution = Exec + (command ? "MutationExecutionExtensions" : "QueryExecutionExtensions");
         string renderBody = combined ? $$"""
-                internal static Invocation RenderAndBind({{origin}} query, {{Orm}}SqlProfile profile, {{Orm}}ParameterValues? values)
+                internal static Invocation RenderAndBind({{origin}} query, {{Orm}}SqlProfile profile, {{Orm}}ParameterValues? values = null)
                 {
             {{profiles}}
                     return new(null, default, {{Orm}}SqlRenderer.RenderAndBind({{replayQuery}}, profile, values));
@@ -187,12 +183,29 @@ internal static partial class ExplicitScalarEmitter
                 {{renderBody}}
                 internal readonly struct Invocation({{planType}}? plan, Args args, {{boundType}}? fallback)
                 {
-                    internal {{returnType}} {{terminal}}({{Exec}}OrmSession session{{tokenParameter}}) =>
-                        plan != null ? plan.{{terminal}}(session, args{{tokenArgument}}) :
-                        {{fallbackExecution}}.{{terminal}}(fallback!, session{{tokenArgument}});
+                    {{InvocationTerminal(endpoint, row, binding.IsCommand)}}
                 }
             }
             """;
         return new(original, replacement.WithTriviaFrom(original), name + ".g.cs", generated);
+    }
+
+    internal static string InvocationTerminal(IMethodSymbol endpoint, string row, bool mutation)
+    {
+        if (endpoint.Name == "AsCommand")
+        {
+            string mapper = mutation ? "" : $", {Exec}CompiledMapping<{row}>? mapping = null";
+            string passMapper = mutation ? "" : ", mapping";
+            return $"internal {Exec}ExecutionCommand AsCommand({Exec}CommandOptions? options = null{mapper}) => " +
+                $"plan != null ? plan.AsCommand(in args, options{passMapper}) : {Exec}ExecutionCommandExtensions.AsCommand(fallback!, options{passMapper});";
+        }
+        string returns = endpoint.ReturnType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat.WithMiscellaneousOptions(
+            SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier));
+        bool asynchronous = endpoint.Name.EndsWith("Async", StringComparison.Ordinal);
+        string cancel = asynchronous ? ", global::System.Threading.CancellationToken cancellationToken = default" : "";
+        string pass = asynchronous ? ", cancellationToken" : "";
+        string ordinary = Exec + (mutation ? "MutationExecutionExtensions" : "QueryExecutionExtensions");
+        return $"internal {returns} {endpoint.Name}({Exec}OrmSession session{cancel}) => " +
+            $"plan != null ? plan.{endpoint.Name}(session, args{pass}) : {ordinary}.{endpoint.Name}(fallback!, session{pass});";
     }
 }
