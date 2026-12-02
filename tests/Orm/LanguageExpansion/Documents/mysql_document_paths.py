@@ -85,6 +85,23 @@ def verify(client, family, directory, env=None):
             else:
                 assert actual == expected, (label, document, expected, actual)
 
+    for name, key in [('empty', ''), ('dot', 'a.b'), ('quote', 'quoted"name'), ('backslash', 'reverse\\slash'), ('apostrophe', "it's"), ('accent', 'é'), ('unicode', '🙂/key'), ('punct', 'punct[0]'), ('escaped-n', 'n')]:
+        token = json.dumps(key, ensure_ascii=False)
+        alternate = json.dumps(key, ensure_ascii=True)
+        single = "{" + token + ":13," + alternate + ":17}"
+        array = "[" + single + ", {" + token + ":23}]"
+        for mode in ("lax", "strict"):
+            for document, value, query in ((single, "17", "17"), (array, "invalid", "[17,23]" if mode == "lax" else "invalid"),
+                                           ("{}", "missing" if mode == "lax" else "invalid", "missing" if mode == "lax" else "invalid")):
+                for role, expected in (("value", value), ("query", query)):
+                    result = execute(f"quoted-{role}-{mode}-{name}", document, raw=True)
+                    assert result.returncode == 0, (name, mode, role, result.stderr)
+                    actual = result.stdout.rstrip("\n")
+                    if expected.startswith("["):
+                        assert json.loads(actual) == json.loads(expected), (name, mode, role, document, actual)
+                    else:
+                        assert actual == expected, (name, mode, role, document, actual, expected)
+
     for mode in ("lax", "strict"):
         for doc, value, query in [
             ('{"n":1,"n":3}', '3', '3'), ('{"n":null}', 'NULL', 'null'),
