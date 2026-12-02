@@ -1906,7 +1906,10 @@
       ],
       "Fixtures": [
         "SCALAR-NUMERIC",
-        "EXPRESSIONS-ARITHMETIC"
+        "EXPRESSIONS-ARITHMETIC",
+        "tests/Orm/Precompile/Corpus/numeric_field_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_fields.py#verify"
       ]
     },
     {
@@ -3592,7 +3595,10 @@
       ],
       "Fixtures": [
         "SCALAR-NUMERIC",
-        "EXPRESSIONS-ARITHMETIC"
+        "EXPRESSIONS-ARITHMETIC",
+        "tests/Orm/Precompile/Corpus/numeric_field_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_fields.py#verify"
       ]
     },
     {
@@ -6138,7 +6144,10 @@
       ],
       "Fixtures": [
         "SCALAR-NUMERIC",
-        "EXPRESSIONS-ARITHMETIC"
+        "EXPRESSIONS-ARITHMETIC",
+        "tests/Orm/Precompile/Corpus/numeric_field_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_fields.py#verify"
       ]
     },
     {
@@ -6359,7 +6368,10 @@
       ],
       "Fixtures": [
         "SCALAR-NUMERIC",
-        "EXPRESSIONS-ARITHMETIC"
+        "EXPRESSIONS-ARITHMETIC",
+        "tests/Orm/Precompile/Corpus/numeric_field_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_fields.py#verify"
       ]
     },
     {
@@ -8045,7 +8057,10 @@
       ],
       "Fixtures": [
         "SCALAR-NUMERIC",
-        "EXPRESSIONS-ARITHMETIC"
+        "EXPRESSIONS-ARITHMETIC",
+        "tests/Orm/Precompile/Corpus/numeric_field_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_fields.py#verify"
       ]
     },
     {
@@ -8088,7 +8103,10 @@
         }
       ],
       "Fixtures": [
-        "SCALAR-UNARY-IDENTITY"
+        "SCALAR-UNARY-IDENTITY",
+        "tests/Orm/Precompile/Corpus/numeric_field_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/numeric_fields.py#verify"
       ]
     },
     {
@@ -19612,7 +19630,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.add.718e583fbe8b3c95cfcd9daf. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.add.718e583fbe8b3c95cfcd9daf",
@@ -20174,7 +20193,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.asin.04a96958ad26003f25792cd2",
@@ -21184,7 +21203,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.div.e92cd0922b1643e046108e84",
@@ -21746,7 +21765,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.div.c97c2642ec8ecd599fa712bf. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.divide.64e5177923dad346675d44cd",
@@ -22308,7 +22328,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.div.c97c2642ec8ecd599fa712bf. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.divide.a9f2d9c3f0028cda49de2472",
@@ -22870,7 +22891,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.div.e92cd0922b1643e046108e84. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.exp.cc04ce828738de0adbe36808",
@@ -23614,7 +23636,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.sub.fbe691e376680e9b38c4910c. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.minus.4a7f112da7ed6376e05b8572",
@@ -24176,7 +24199,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.sub.d857d9af231ae54bab892ac9. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.mod.03780ea22485be0e5fe91504",
@@ -25884,7 +25908,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.mul.1c5f2b8f84edc9aa873bc161",
@@ -26446,7 +26470,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.mul.0c49ff9622a5b0bc73d80698. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.multiply.205a2f69a6c25521db5487de",
@@ -27008,7 +27033,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.mul.0c49ff9622a5b0bc73d80698. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.multiply.3aa672a995c8ecceb4892960",
@@ -27570,7 +27596,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.mul.1c5f2b8f84edc9aa873bc161. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.neg.0e3cab0e7e2b66ced1ed80db",
@@ -28174,7 +28201,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.add.68e865aaf4143f429fdc3004. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.plus.d1afc8c63528fb4e23fb5ca1",
@@ -28736,7 +28764,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.add.718e583fbe8b3c95cfcd9daf. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.pow.eb603210844bf869c4a0cd0f",
@@ -30404,7 +30433,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.sub.fbe691e376680e9b38c4910c. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.sub.fbe691e376680e9b38c4910c",
@@ -30966,7 +30996,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.subtract.3892eb0cc0ccf8c9a0453f0b",
@@ -31528,7 +31558,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.sub.fbe691e376680e9b38c4910c. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.subtract.c977cd0969930f6d607d3fa2",
@@ -32090,7 +32121,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.sub.d857d9af231ae54bab892ac9. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.tan.b5d8e80733459bd6ee212f0a",
@@ -32736,7 +32768,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.mul.1c5f2b8f84edc9aa873bc161. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.times.5aa3444a72e3281e72304b51",
@@ -33298,7 +33331,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.mul.0c49ff9622a5b0bc73d80698. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.unaryMinus.11297506f0f28c4a30eb1940",
@@ -33500,7 +33534,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Decimal>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its operands to org.jooq.Field.neg.0e3cab0e7e2b66ced1ed80db. The numeric source corpus covers the registered typed adaptation."
     },
     {
       "Id": "org.jooq.Field.unaryPlus.66baa7cd5f58d9b1163215b2",
@@ -33526,7 +33561,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.abs.0ee0969bee7b272cf7fa846d",
