@@ -18,7 +18,7 @@ internal static partial class Program
         Check(rendered.Parameters[0].Name == "p0" && rendered.Parameters[1].Name == "p1");
         Check(await rendered.Bind(ParameterValues.Empty.With(key, 2L)).SingleAsync(session) == 2L);
         var jsonPath = Sql.Param("path", SqlTypes.Text);
-        var jsonDoc = Sql.Param("doc", Sql.JsonType);
+        var jsonDoc = Sql.Param("doc", Sql.GetDataType<JsonText>());
         var extracted = Sql.JsonValue(Sql.Value(jsonDoc), Sql.Value(jsonPath))
             .Returning(SqlTypes.NullableInt32).ErrorOnError();
         var pathTemplate = SqlRenderer.Render(Sql.Select(extracted), services.Profile);
