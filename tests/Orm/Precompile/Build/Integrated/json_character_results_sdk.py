@@ -32,7 +32,7 @@ foreach (string encoding in new[] { "UTF-8", "UTF-16le", "UTF-16be" })
         throw new InvalidDataException(encoding);
     var profile = SqliteProfile.Create(32766);
     await using var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
-    CharacterResultChecks.Run(session, DatabaseFamily.Sqlite);
+    CharacterResultChecks.Run(session, DatabaseFamily.Sqlite, db);
 }
 ''')
     run("dotnet", "run", "--project", project, "-c", "Release", env=env)

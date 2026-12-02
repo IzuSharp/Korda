@@ -34,16 +34,25 @@ def write(directory: Path):
             cmd.ExecuteNonQuery();
         }
     }
-    internal static void Run(OrmSession session, DatabaseFamily family)
-    {''']
+    internal static void Run(OrmSession session, DatabaseFamily family, DbConnection db)
+    {
+        bool octets = false;
+        if (family == DatabaseFamily.PostgreSql)
+        {
+            using var encoding = db.CreateCommand();
+            encoding.CommandText = "SHOW server_encoding";
+            octets = string.Equals(encoding.ExecuteScalar() as string, "SQL_ASCII", StringComparison.Ordinal);
+        }
+        int Width(string value) => octets ? Encoding.UTF8.GetByteCount(value) : value.EnumerateRunes().Count();''']
     for shape in forms:
         result.append(f'        Compare(ReferenceCharacters.{shape}, BoundedCharacters.{shape}, OriginalBoundedCharacters.{shape});')
     result += ['''        void Compare(Func<OrmSession,string,string> reference, params Func<OrmSession,string,string>[] readers)
         {
-            int fixedWidth = reference(session, "x").EnumerateRunes().Count() - 1;
-            string atLimit = string.Concat(Enumerable.Repeat("🦆", 24 - fixedWidth));
+            int remaining = 24 - (Width(reference(session, "x")) - 1);
+            int duckWidth = Width("🦆");
+            string atLimit = string.Concat(Enumerable.Repeat("🦆", remaining / duckWidth)) + new string('x', remaining % duckWidth);
             string expected = reference(session, atLimit);
-            if (expected.EnumerateRunes().Count() != 24) throw new InvalidDataException(expected);
+            if (Width(expected) != 24) throw new InvalidDataException(expected);
             foreach (var read in readers)
             {
                 if (read(session, atLimit) != expected) throw new InvalidDataException("A fitting JSON result was changed.");
