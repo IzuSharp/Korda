@@ -7,7 +7,7 @@ internal static class MergeAssignmentConsumer
     internal static void Prepare(DbConnection db)
     {
         using var command = db.CreateCommand();
-        command.CommandText = "CREATE TEMPORARY TABLE merge_assignment_target (id INTEGER DEFAULT 201 PRIMARY KEY, score INTEGER DEFAULT 41, label VARCHAR(32) DEFAULT 'keep', marker INTEGER DEFAULT 31)";
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS merge_assignment_target (id INTEGER DEFAULT 201 PRIMARY KEY, score INTEGER DEFAULT 41, label VARCHAR(32) DEFAULT 'keep', marker INTEGER DEFAULT 31)";
         command.ExecuteNonQuery();
         command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS merge_predicate_input (id INTEGER PRIMARY KEY)";
         command.ExecuteNonQuery();
