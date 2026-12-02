@@ -151,9 +151,28 @@ internal static class CoreSqlWriter
     private static void WriteProjection(ImmutableArray<ProjectionItem> projection, RenderContext w) =>
         Sequence(projection, item =>
         {
-            w.Visit(SqlSemanticBuilder.Unalias(item.Expression), 0);
+            var value = SqlSemanticBuilder.Unalias(item.Expression);
+            if (value is ParameterNode parameter && w.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
+                WriteMySqlProjectedParameter(parameter, w);
+            else w.Visit(value, 0);
             As(item.Alias, w);
         }, w);
+
+    private static void WriteMySqlProjectedParameter(ParameterNode input, RenderContext writer)
+    {
+        var type = input.Type;
+        if (type == SqlTypes.Float32.Descriptor || type == SqlTypes.NullableFloat32.Descriptor)
+        {
+            ValuesSqlWriter.WriteSingle(input, writer);
+            return;
+        }
+        // Without a SQL type context the connector can return DECIMAL for a Double or DATETIME for a DateOnly.
+        var target = type == SqlTypes.Float64.Descriptor || type == SqlTypes.NullableFloat64.Descriptor ? "DOUBLE" :
+            type == SqlTypes.Date.Descriptor || type == SqlTypes.NullableDate.Descriptor ? "DATE" : null;
+        if (target is not null) writer.Write("CAST(");
+        writer.Visit(input, 0);
+        if (target is not null) writer.Write(" AS " + target + ")");
+    }
 
     private static void Sequence<T>(ImmutableArray<T> items, Action<T> write, RenderContext w)
     {

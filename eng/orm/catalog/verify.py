@@ -204,7 +204,7 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
     kinds = ("delete", "insert", "update")
     pairs = [{"ReceiverKind": kind, "OperationId": f"returning.{kind}.fixed", "AvailabilityId": f"returning.{kind}.fixed"}
              for kind in kinds]
-    expected = {entry["OperationId"] for entry in pairs}
+    fixed_returning_operations = {entry["OperationId"] for entry in pairs}
     declared_receivers = [
         {"ReceiverKind": member, "OperationId": "pg-type." + family, "AvailabilityId": schema + "." + member.lower()}
         for member, family, schema in (("Cidr", "cidr", "pg_catalog"), ("Citext", "citext", "public"),
@@ -546,8 +546,8 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     row["ReceiverOperations"] != arms or any((op, op) not in cells for op in source_ops for cells in profile_cells.values())):
                 raise ValueError(f"ORMPC026 incorrect RETURNING model receiver or availability {row['DocumentationId']}")
             continue
-        if operations.get(key) == expected or "ReceiverOperations" in row:
-            if (operations.get(key) != expected or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or
+        if operations.get(key) == fixed_returning_operations or "ReceiverOperations" in row:
+            if (operations.get(key) != fixed_returning_operations or row["ReceiverRole"] != "Mutation" or row["OperationId"] is not None or
                     row["AvailabilityId"] is not None or row.get("ReceiverOperations") != pairs or
                     any((entry["OperationId"], entry["AvailabilityId"]) not in cells for cells in profile_cells.values() for entry in pairs)):
                 raise ValueError(f"ORMPC026 invalid RETURNING receiver entries {row['DocumentationId']}")

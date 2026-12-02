@@ -1,0 +1,102 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class ValueCastSourceConsumer
+{
+    internal static void Prepare(DbConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TEMPORARY TABLE IF NOT EXISTS value_defaults (score INTEGER DEFAULT 37)";
+        command.ExecuteNonQuery();
+    }
+
+    internal static (string Code, string Operation)? Refusal(DatabaseFamily family, string kind, bool changedProfile)
+    {
+        if (kind == "OffsetOutsideUtcContract") return ("KORM-BIND-005", "Capture");
+        if (kind == "Domain" && family != DatabaseFamily.PostgreSql)
+            return ("KORM-DIALECT-004", "create.postgresql-object");
+        if (kind == "Default" && family == DatabaseFamily.Sqlite) return ("KORM-DIALECT-001", "value.default");
+        if (kind == "TryCast" && family != DatabaseFamily.PostgreSql) return ("KORM-DIALECT-001", "cast.try");
+        if (kind == "Sqlite" && family == DatabaseFamily.Sqlite && changedProfile)
+            return ("KORM-EXEC-001", "Execute");
+        if (kind is "ValueUInt64" or "ValueUInt64Null" && family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite)
+            return ("KORM-BIND-005", "Bind");
+        if (kind is "LiteralUInt64" or "LiteralUInt64Null" && family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite)
+            return family == DatabaseFamily.PostgreSql && kind == "LiteralUInt64Null"
+                ? ("KORM-TYPE-006", "Cast.Type") : ("KORM-MAP-002", "Bind");
+        if (family == DatabaseFamily.PostgreSql) return null;
+        if (kind == "ValueSqlXml") return ("KORM-BIND-005", "Bind");
+        if (kind == "LiteralSqlXml") return ("KORM-DIALECT-001", "document.literal.xml");
+        bool binaryJson = kind is "LiteralJsonbText" or "LiteralJsonbTextNull" or "ValueJsonbText" or "ValueJsonbTextNull";
+        bool offsetLiteral = kind is "LiteralSqlOffsetTime" or "LiteralSqlOffsetTimeNull";
+        bool offsetValue = kind is "ValueSqlOffsetTime" or "ValueSqlOffsetTimeNull";
+        if (binaryJson || family == DatabaseFamily.MariaDb && (offsetLiteral || offsetValue))
+        {
+            string operation = family switch
+            {
+                DatabaseFamily.MySql => "mysql.type",
+                DatabaseFamily.MariaDb => "mariadb.type",
+                DatabaseFamily.Sqlite => "Sqlite.Type",
+                _ => throw new ArgumentOutOfRangeException(nameof(family))
+            };
+            return ("KORM-DIALECT-001", operation);
+        }
+        if (offsetLiteral) return ("KORM-DIALECT-001", "atom.a02.literal.timetz");
+        if (offsetValue) return ("KORM-BIND-005", "Bind");
+        return null;
+    }
+
+    internal static void Verify(DbConnection connection, OrmSession session, DatabaseFamily family, string source,
+        string scenario, int expected, (string Code, string Operation)? rejection,
+        Func<OrmSession, int> compiled, Func<OrmSession, int> ordinary)
+    {
+        if (scenario is "PostgreSql" or "Sqlite" or "MySql" or "MariaDb" && scenario != family.ToString()) return;
+        Run(ordinary);
+        Run(compiled);
+
+        void Run(Func<OrmSession, int> execute)
+        {
+            if (scenario == "Default") Execute("DELETE FROM value_defaults");
+            if (scenario == "Domain" && family == DatabaseFamily.PostgreSql) Execute("DROP DOMAIN IF EXISTS value_source_domain");
+            int actual;
+            try
+            {
+                actual = execute(session);
+            }
+            catch (KordaOrmException error) when (rejection is { } refused && error.Code == refused.Code && error.Operation == refused.Operation)
+            {
+                if (scenario == "Default" && Scalar("SELECT COUNT(*) FROM value_defaults") != 0)
+                    throw new InvalidDataException($"{source} modified the table before rejecting DEFAULT on {family}.");
+                return;
+            }
+            if (rejection is not null || actual != expected)
+                throw new InvalidDataException($"{source} on {family}: expected {rejection?.Code ?? expected.ToString()}, received {actual}.");
+            if (scenario == "Default" && Scalar("SELECT score FROM value_defaults") != 37)
+                throw new InvalidDataException($"{source} did not store the declared default.");
+            if (scenario != "Domain") return;
+            if (Scalar("SELECT CAST(37 AS value_source_domain)") != 37)
+                throw new InvalidDataException($"{source} rejected a valid domain input.");
+            try
+            {
+                Scalar("SELECT CAST(-1 AS value_source_domain)");
+                throw new InvalidDataException($"{source} admitted a value below the domain bound.");
+            }
+            catch (DbException error) when (error.SqlState == "23514") { }
+        }
+
+        int Scalar(string sql)
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = sql;
+            return Convert.ToInt32(command.ExecuteScalar());
+        }
+
+        void Execute(string sql)
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = sql;
+            command.ExecuteNonQuery();
+        }
+    }
+}
