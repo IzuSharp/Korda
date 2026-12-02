@@ -62,6 +62,11 @@ if (args is [_, _, "insert-degrees", var insertDegrees])
     DegreeSourceCases.Verify(insertDegrees, "insert-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "scalar-selects", var scalarSelects])
+{
+    DegreeSourceCases.Verify(scalarSelects, "scalar-select.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "select-degrees", var selectDegrees])
 {
     DegreeSourceCases.Verify(selectDegrees, "select-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -118,6 +123,7 @@ DocumentSourceCases.Verify(Path.Combine(args[3], "document-tables"), compilation
 NestedRowMappingCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 TableLikeSourceCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 SelectRecordBoundCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "scalar-select.json", compilation.RemoveAllSyntaxTrees(), catalog);
 SerializedSourceCases.Verify(Path.Combine(args[3], "serialized"), compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "select-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "insert-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);

@@ -7,11 +7,12 @@ using Korda.Orm.Compiler.Emission;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
 
 internal static class DegreeSourceCases
 {
-    private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended, bool? Distinct, string? SelectedOperation);
+    private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended, bool? Distinct, string? SelectedOperation, int MaterializedRecordProducers);
 
     internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog)
     {
@@ -37,6 +38,17 @@ internal static class DegreeSourceCases
                 .Members.OfType<MethodDeclarationSyntax>().ToDictionary(m => m.Identifier.ValueText);
             var sites = FluentFrontend.Analyze(compilation, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 Korda.Orm.SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
+            var expectedProducers = group.Sum(row => row.MaterializedRecordProducers);
+            if (expectedProducers > 0)
+            {
+                var producers = sites.Where(site => site.Site.Root is IInvocationOperation { TargetMethod.Name: "First" } &&
+                    site.Site.Root.Syntax.Ancestors().OfType<LocalDeclarationStatementSyntax>().Any()).ToArray();
+                if (producers.Count(site => site.Site.Policy == Korda.Orm.SqlPrecompilePolicy.Off) != expectedProducers ||
+                    producers.Length != 2 * expectedProducers || producers.Any(site => site.Site.Policy != Korda.Orm.SqlPrecompilePolicy.Off &&
+                        site.Plan is null && site.Diagnostic?.Code != "ORMPC012"))
+                    throw new InvalidDataException("The expected physical record producers changed.");
+                sites = [.. sites.Except(producers)];
+            }
             if (sites.Length != 2 * group.Count() || sites.Count(s => s.Site.Policy == Korda.Orm.SqlPrecompilePolicy.Off) != group.Count())
                 throw new InvalidDataException("A compiled declaration lost its ordinary control.");
             foreach (var row in group)

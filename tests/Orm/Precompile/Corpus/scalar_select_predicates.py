@@ -101,7 +101,8 @@ def write(destination):
                 group = f"ScalarSelect{len(manifest)//32:02}"
                 name = "Probe" + row["Id"].split(".")[-1] + f"_{index}_{variant}"
                 groups[group].append((name, setup, condition, int(expected)))
-                manifest.append(dict(group=group, method=name, source=row["Id"], symbol=documentation_id(method), expected=int(expected)))
+                manifest.append(dict(group=group, method=name, source=row["Id"], symbol=documentation_id(method), expected=int(expected),
+                                     materializedRecordProducers=sum("Sql.SelectDynamic(" in line for line in setup)))
     assert len({r["source"] for r in manifest}) == 60
     for group,cases in groups.items():
         source = ["using System;", "using Korda.Orm;", "using Korda.Orm.Execution;"]
