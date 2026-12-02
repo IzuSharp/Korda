@@ -19,6 +19,22 @@ internal static class BoundFrameEvaluation
             .Bind(values(offset)).ToListAsync(session(), cancellation());
     }
 
+    internal static Task<List<long>> SelectFrame(Func<bool> keep, Func<Param<long>, ParameterValues> values,
+        Func<OrmSession> session, Func<CancellationToken> cancellation)
+    {
+        var book = Table.Define(Sql.Name("pcov_frame_books"));
+        var distance = Sql.Param("distance", SqlTypes.Int64);
+        if (keep())
+            return SqlRenderer.Render(Sql.Select(Sql.Count().Over(Sql.Window().OrderBy(book.Column("id", SqlTypes.Int64).Asc())
+                        .RowsBetween(WindowBound.Preceding(distance), WindowBound.CurrentRow)))
+                    .From(book).Where(book.Column("id", SqlTypes.Int64).Gt(distance)).OrderBy(book.Column("id", SqlTypes.Int64).Asc()),
+                    PostgreSqlProfile.Create()).Bind(values(distance)).ToListAsync(session(), cancellation());
+        return SqlRenderer.Render(Sql.Select(Sql.Count().Over(Sql.Window().OrderBy(book.Column("id", SqlTypes.Int64).Asc())
+                    .RowsBetween(WindowBound.Preceding(distance), WindowBound.CurrentRow).WithFrameUnits(null)))
+                .From(book).Where(book.Column("id", SqlTypes.Int64).Gt(distance)).OrderBy(book.Column("id", SqlTypes.Int64).Asc()),
+                PostgreSqlProfile.Create()).Bind(values(distance)).ToListAsync(session(), cancellation());
+    }
+
     internal static Task<List<long>> DirectCombined(Func<Param<long>, ParameterValues> values, Func<OrmSession> session, Func<CancellationToken> cancellation)
     {
         var book = Table.Define(Sql.Name("pcov_frame_books"));
