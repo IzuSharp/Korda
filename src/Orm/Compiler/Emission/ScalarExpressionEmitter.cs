@@ -654,8 +654,9 @@ internal sealed partial class ScalarExpressionEmitter
                 !proved.Snapshots.SequenceEqual(inspection.Snapshots))
                 throw RewriteVerifier.Invalid("The original parameter inspection changed.");
             var carrier = ScalarValueType.Find(method.Parameters[0].Type)!;
-            string sqlType = ScalarValueType.UsesInferredReference(node.Binding, method) ? Orm + "Sql.GetDataType<" + carrier.Keyword + ">()" : Orm + "SqlTypes." + carrier.Member;
-            string literal = proved.Value is null ? "(" + carrier.Keyword + "?)null" : LiteralOperand(proved.Value);
+            string keyword = carrier.SourceKeyword(method.Parameters[0].Type);
+            string sqlType = ScalarValueType.UsesInferredReference(node.Binding, method) ? Orm + "Sql.GetDataType<" + keyword + ">()" : Orm + "SqlTypes." + carrier.Member;
+            string literal = proved.Value is null ? "(" + keyword + ")null!" : LiteralOperand(proved.Value);
             string input = literal;
             for (int i = proved.Snapshots.Length - 1; i >= 0; i--) input = "(" + proved.Snapshots[i] + ", " + input + ").Item2";
             edits.Add(new(RuntimeValuePlanner.SourceExpression(argument).Span, input));
