@@ -1,0 +1,68 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class TextPatternConsumer
+{
+    internal static void Verify(OrmSession session, DatabaseFamily family, bool matchesDefault)
+    {
+        foreach (bool compiled in new[] { false, true })
+        {
+            if (matchesDefault) TextPatternHandles.Verify(session, family, compiled);
+            var events = new List<string>();
+            string Read(string tag, string value) { events.Add(tag); return value; }
+            OrmSession Session() { events.Add("session"); return session; }
+            string? Joined(Func<string?> first) => compiled
+                ? CompiledTextPatterns.Joined(() => Read("separator", "|"), first, () => Read("last", "b"), Session)
+                : OrdinaryTextPatterns.Joined(() => Read("separator", "|"), first, () => Read("last", "b"), Session);
+            if (Joined(() => Read("first", "a")) != "a|b" || string.Join(",", events) != "separator,first,last,session")
+                throw new Exception("CONCAT_WS lost its source evaluation order, NULL skipping or ordered separator.");
+            events.Clear();
+            try { Joined(() => throw new InvalidOperationException("first")); throw new Exception("A failing operand returned."); }
+            catch (InvalidOperationException e) when (e.Message == "first") { }
+            if (string.Join(",", events) != "separator") throw new Exception("The later operand or the session ran after a failing input.");
+            if ((compiled ? CompiledTextPatterns.Empty(session) : OrdinaryTextPatterns.Empty(session)) is not null ||
+                (compiled ? CompiledTextPatterns.NullJoined(session) : OrdinaryTextPatterns.NullJoined(session)) is not null ||
+                (compiled ? CompiledTextPatterns.NullConcat(session, "suffix") : OrdinaryTextPatterns.NullConcat(session, "suffix")) is not null)
+                throw new Exception("Text concatenation changed its NULL semantics.");
+            events.Clear();
+            char[] Characters() => Read("chars", "😀").ToCharArray();
+            if ((compiled ? CompiledTextPatterns.CharSuffix(Characters, Session) : OrdinaryTextPatterns.CharSuffix(Characters, Session)) != "x😀" ||
+                string.Join(",", events) != "chars,session") throw new Exception("The UTF-16 character suffix was split or read twice.");
+            events.Clear();
+            try
+            {
+                if (compiled) CompiledTextPatterns.CharSuffix(() => null!, Session);
+                else OrdinaryTextPatterns.CharSuffix(() => null!, Session);
+                throw new Exception("A null character sequence returned.");
+            }
+            catch (ArgumentNullException e) when (e.ParamName == "characters") { }
+            if (events.Count != 0) throw new Exception("Session ran before validation of the character sequence.");
+            if ((compiled ? CompiledTextPatterns.Separator(session) : OrdinaryTextPatterns.Separator(session)) != ":" ||
+                (compiled ? CompiledTextPatterns.Value(session) : OrdinaryTextPatterns.Value(session)) != "second" ||
+                (compiled ? CompiledTextPatterns.CharLength(session) : OrdinaryTextPatterns.CharLength(session)) != 3 ||
+                (compiled ? CompiledTextPatterns.ReplaceQuantifier(session) : OrdinaryTextPatterns.ReplaceQuantifier(session)) != true ||
+                (compiled ? CompiledTextPatterns.ReadQuantifier(session) : OrdinaryTextPatterns.ReadQuantifier(session)) != (int)Quantifier.All ||
+                !(compiled ? CompiledTextPatterns.ReadEscape(session) : OrdinaryTextPatterns.ReadEscape(session)))
+                throw new Exception("Text model reconstruction or the physical length carrier changed.");
+            byte[] pattern = [97, 37];
+            byte[] Pattern() { events.Add("pattern"); return pattern; }
+            OrmSession Mutate() { events.Add("session"); pattern[0] = 122; return session; }
+            bool? Binary() => compiled ? CompiledTextPatterns.Binary(Pattern, Mutate) : OrdinaryTextPatterns.Binary(Pattern, Mutate);
+            bool? Any() => compiled ? CompiledTextPatterns.QuantifiedBinary(session) : OrdinaryTextPatterns.QuantifiedBinary(session);
+            if (family == DatabaseFamily.Sqlite)
+            {
+                Refused(Binary);
+                Refused(Any);
+            }
+            else if (Binary() != true || Any() != true) throw new Exception("Binary LIKE lost its captured bytes or quantifier.");
+            if (string.Join(",", events) != "pattern,session") throw new Exception("Binary LIKE failed to evaluate and freeze its array before selecting the session.");
+        }
+    }
+
+    private static void Refused(Func<bool?> run)
+    {
+        try { run(); }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "pattern.binary") { return; }
+        throw new Exception("SQLite accepted binary LIKE.");
+    }
+}

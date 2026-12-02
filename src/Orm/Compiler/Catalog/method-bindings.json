@@ -539317,6 +539317,1521 @@
       "EvaluationRecipeId": "evaluate.in-source-order",
       "ReplayRecipeId": "Korda.Orm.SqlModelPair.get_Second",
       "AvailabilityId": "model.a00.sqlmodelpair.second"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PatternModel.GetPatternEscape(Korda.Orm.Condition)",
+      "DeclaringType": "Korda.Orm.PatternModel",
+      "MethodName": "GetPatternEscape",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Condition"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Nullable`1<System.Char>",
+      "OperationId": "model.a06.patternmodel.getpatternescape",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PatternModel.GetPatternEscape",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.PatternModel.GetPatternEscape",
+      "AvailabilityId": "model.a06.patternmodel.getpatternescape"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PatternModel.GetQuantifiedPattern``1(Korda.Orm.Condition,Korda.Orm.SqlType{``0})",
+      "DeclaringType": "Korda.Orm.PatternModel",
+      "MethodName": "GetQuantifiedPattern",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.SqlType`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.QuantifiedQuery`1<!!0>",
+      "OperationId": "model.a06.patternmodel.getquantifiedpattern",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlTypeReference",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PatternModel.GetQuantifiedPattern",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.PatternModel.GetQuantifiedPattern",
+      "AvailabilityId": "model.a06.patternmodel.getquantifiedpattern"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PatternModel.WithQuantifiedPattern``1(Korda.Orm.Condition,Korda.Orm.QuantifiedQuery{``0})",
+      "DeclaringType": "Korda.Orm.PatternModel",
+      "MethodName": "WithQuantifiedPattern",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Condition",
+        "Korda.Orm.QuantifiedQuery`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "model.a06.patternmodel.withquantifiedpattern",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PatternModel.WithQuantifiedPattern",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.PatternModel.WithQuantifiedPattern",
+      "AvailabilityId": "model.a06.patternmodel.withquantifiedpattern"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PatternPredicates.BinaryLike(Korda.Orm.Field{System.Byte[]},Korda.Orm.Field{System.Byte[]})",
+      "DeclaringType": "Korda.Orm.PatternPredicates",
+      "MethodName": "BinaryLike",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Byte[]>",
+        "Korda.Orm.Field`1<System.Byte[]>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a06.binaryLike",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PatternPredicates.BinaryLike",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.PatternPredicates.BinaryLike",
+      "AvailabilityId": "atom.a06.binaryLike"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PatternPredicates.BinaryLike(Korda.Orm.Field{System.Byte[]},Korda.Orm.QuantifiedQuery{System.Byte[]})",
+      "DeclaringType": "Korda.Orm.PatternPredicates",
+      "MethodName": "BinaryLike",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Byte[]>",
+        "Korda.Orm.QuantifiedQuery`1<System.Byte[]>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a06.binaryLike.quantified",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PatternPredicates.BinaryLike",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.PatternPredicates.BinaryLike",
+      "AvailabilityId": "atom.a06.binaryLike.quantified"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PatternPredicates.BinaryLike(Korda.Orm.Field{System.Byte[]},System.Byte[])",
+      "DeclaringType": "Korda.Orm.PatternPredicates",
+      "MethodName": "BinaryLike",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Byte[]>",
+        "System.Byte[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a06.binaryLike",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PatternPredicates.BinaryLike",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.PatternPredicates.BinaryLike",
+      "AvailabilityId": "atom.a06.binaryLike"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PatternPredicates.NotBinaryLike(Korda.Orm.Field{System.Byte[]},Korda.Orm.Field{System.Byte[]})",
+      "DeclaringType": "Korda.Orm.PatternPredicates",
+      "MethodName": "NotBinaryLike",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Byte[]>",
+        "Korda.Orm.Field`1<System.Byte[]>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a06.notBinaryLike",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PatternPredicates.NotBinaryLike",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.PatternPredicates.NotBinaryLike",
+      "AvailabilityId": "atom.a06.notBinaryLike"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PatternPredicates.NotBinaryLike(Korda.Orm.Field{System.Byte[]},Korda.Orm.QuantifiedQuery{System.Byte[]})",
+      "DeclaringType": "Korda.Orm.PatternPredicates",
+      "MethodName": "NotBinaryLike",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Byte[]>",
+        "Korda.Orm.QuantifiedQuery`1<System.Byte[]>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a06.notBinaryLike.quantified",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PatternPredicates.NotBinaryLike",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.PatternPredicates.NotBinaryLike",
+      "AvailabilityId": "atom.a06.notBinaryLike.quantified"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.PatternPredicates.NotBinaryLike(Korda.Orm.Field{System.Byte[]},System.Byte[])",
+      "DeclaringType": "Korda.Orm.PatternPredicates",
+      "MethodName": "NotBinaryLike",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.Byte[]>",
+        "System.Byte[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a06.notBinaryLike",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.PatternPredicates.NotBinaryLike",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.PatternPredicates.NotBinaryLike",
+      "AvailabilityId": "atom.a06.notBinaryLike"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetConcatWsSeparator``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetConcatWsSeparator",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlFieldOperand",
+      "OperationId": "model.scalar.getConcatWsSeparator",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetConcatWsSeparator",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetConcatWsSeparator",
+      "AvailabilityId": "model.scalar.getConcatWsSeparator"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.GetConcatWsValues``1(Korda.Orm.Field{``0})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "GetConcatWsValues",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>",
+      "OperationId": "model.scalar.getConcatWsValues",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.GetConcatWsValues",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.GetConcatWsValues",
+      "AvailabilityId": "model.scalar.getConcatWsValues"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.WithConcatWsSeparator``2(Korda.Orm.Field{``0},Korda.Orm.Field{``1})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "WithConcatWsSeparator",
+      "GenericArity": 2,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "Korda.Orm.Field`1<!!1>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.scalar.withConcatWsSeparator",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.WithConcatWsSeparator",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.WithConcatWsSeparator",
+      "AvailabilityId": "model.scalar.withConcatWsSeparator"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.ScalarModelOperations.WithConcatWsValues``1(Korda.Orm.Field{``0},System.Collections.Generic.IReadOnlyCollection{Korda.Orm.Field{System.String}})",
+      "DeclaringType": "Korda.Orm.ScalarModelOperations",
+      "MethodName": "WithConcatWsValues",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<!!0>",
+        "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.Field`1<System.String>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<!!0>",
+      "OperationId": "model.scalar.withConcatWsValues",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.ScalarModelOperations.WithConcatWsValues",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.ScalarModelOperations.WithConcatWsValues",
+      "AvailabilityId": "model.scalar.withConcatWsValues"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Concat",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.Sql.Concat",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Concat(Korda.Orm.Field{System.String},Korda.Orm.Field{System.String}[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Field`1<System.String>[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Concat",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Concat(Korda.Orm.Field{System.String},System.Char[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.Char[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Concat",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Concat(Korda.Orm.Field{System.String},System.String[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Concat",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Concat(Korda.Orm.Field{System.String}[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Concat",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Concat(System.String[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Concat",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ConcatWs(Korda.Orm.Field{System.String},Korda.Orm.Field{System.String}[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ConcatWs",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Field`1<System.String>[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concatWs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "AvailabilityId": "scalar.concatWs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ConcatWs(Korda.Orm.Field{System.String},System.Collections.Generic.IReadOnlyCollection{Korda.Orm.Field{System.String}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ConcatWs",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.Field`1<System.String>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concatWs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "AvailabilityId": "scalar.concatWs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ConcatWs(Korda.Orm.Field{System.String},System.String[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ConcatWs",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concatWs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "AvailabilityId": "scalar.concatWs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ConcatWs(System.String,Korda.Orm.Field{System.String}[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ConcatWs",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.Field`1<System.String>[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concatWs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "AvailabilityId": "scalar.concatWs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ConcatWs(System.String,System.Collections.Generic.IReadOnlyCollection{Korda.Orm.Field{System.String}})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ConcatWs",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Collections.Generic.IReadOnlyCollection`1<Korda.Orm.Field`1<System.String>>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concatWs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "AvailabilityId": "scalar.concatWs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.ConcatWs(System.String,System.String[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "ConcatWs",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.String[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concatWs",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValueList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.Sql.ConcatWs",
+      "AvailabilityId": "scalar.concatWs"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.Concat(Korda.Orm.Field{System.String},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.Concat",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.TextFields.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.Concat(Korda.Orm.Field{System.String},Korda.Orm.Param{System.String})",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Param`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.Concat",
+      "ResultRuleId": "text.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.TextFields.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.Concat(Korda.Orm.Field{System.String},System.String)",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.Concat",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.TextFields.Concat",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.ConcatNullable(Korda.Orm.Field{System.String},Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "ConcatNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.ConcatNullable",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.TextFields.ConcatNullable",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.ConcatNullable(Korda.Orm.Field{System.String},Korda.Orm.Param{System.String})",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "ConcatNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Param`1<System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.ConcatNullable",
+      "ResultRuleId": "text.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.TextFields.ConcatNullable",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.ConcatNullable(Korda.Orm.Field{System.String},System.String)",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "ConcatNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "System.String"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.concat",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "RuntimeValue",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.ConcatNullable",
+      "ResultRuleId": "text.captured",
+      "EvaluationRecipeId": "evaluate-arguments-then-freeze-in-parameter-order",
+      "ReplayRecipeId": "Korda.Orm.TextFields.ConcatNullable",
+      "AvailabilityId": "scalar.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.Length(Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "Length",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Int64>",
+      "OperationId": "text.charLength64",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.Length",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.TextFields.Length",
+      "AvailabilityId": "text.charLength64"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.LengthNullable(Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "LengthNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>",
+      "OperationId": "text.charLength64",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.LengthNullable",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.TextFields.LengthNullable",
+      "AvailabilityId": "text.charLength64"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.Like(Korda.Orm.Field{System.String},Korda.Orm.Param{System.String},System.Char)",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "Like",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Param`1<System.String>",
+        "System.Char"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a06.like",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "pattern.escape"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.Like",
+      "ResultRuleId": "text.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.TextFields.Like",
+      "AvailabilityId": "atom.a06.like"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.LikeNullable(Korda.Orm.Field{System.String},Korda.Orm.Param{System.String},System.Char)",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "LikeNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Param`1<System.String>",
+        "System.Char"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a06.like",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "pattern.escape"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.LikeNullable",
+      "ResultRuleId": "text.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.TextFields.LikeNullable",
+      "AvailabilityId": "atom.a06.like"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.Lower(Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "Lower",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.lower",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.Lower",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.TextFields.Lower",
+      "AvailabilityId": "scalar.lower"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.LowerNullable(Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "LowerNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.lower",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.LowerNullable",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.TextFields.LowerNullable",
+      "AvailabilityId": "scalar.lower"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.NotLike(Korda.Orm.Field{System.String},Korda.Orm.Param{System.String},System.Char)",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "NotLike",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Param`1<System.String>",
+        "System.Char"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a06.notLike",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "pattern.escape"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.NotLike",
+      "ResultRuleId": "text.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.TextFields.NotLike",
+      "AvailabilityId": "atom.a06.notLike"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.NotLikeNullable(Korda.Orm.Field{System.String},Korda.Orm.Param{System.String},System.Char)",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "NotLikeNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>",
+        "Korda.Orm.Param`1<System.String>",
+        "System.Char"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Condition",
+      "OperationId": "atom.a06.notLike",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "pattern.escape"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.NotLikeNullable",
+      "ResultRuleId": "text.parameter",
+      "EvaluationRecipeId": "parameter.reference",
+      "ReplayRecipeId": "Korda.Orm.TextFields.NotLikeNullable",
+      "AvailabilityId": "atom.a06.notLike"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.Upper(Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "Upper",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.upper",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.Upper",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.TextFields.Upper",
+      "AvailabilityId": "scalar.upper"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.TextFields.UpperNullable(Korda.Orm.Field{System.String})",
+      "DeclaringType": "Korda.Orm.TextFields",
+      "MethodName": "UpperNullable",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.Field`1<System.String>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Field`1<System.String>",
+      "OperationId": "scalar.upper",
+      "ReceiverRole": "Field",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.TextFields.UpperNullable",
+      "ResultRuleId": "text.closed-model",
+      "EvaluationRecipeId": "evaluate.in-source-order",
+      "ReplayRecipeId": "Korda.Orm.TextFields.UpperNullable",
+      "AvailabilityId": "scalar.upper"
     }
   ]
 }

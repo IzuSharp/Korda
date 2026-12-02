@@ -1,0 +1,119 @@
+using System.Collections.Immutable;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Operations;
+
+namespace Korda.Orm.Compiler.Lowering;
+
+internal sealed partial class StructuralSqlOperand
+{
+    private bool TryReadText(IOperation input, out object? result)
+    {
+        result = null;
+        if (input is IPropertyReferenceOperation { Instance: IInvocationOperation getter } property &&
+            property.Property.ContainingType.OriginalDefinition.ToDisplayString() == "System.Collections.Immutable.ImmutableArray<T>" &&
+            property.Property.ContainingAssembly.Name == "System.Collections.Immutable" &&
+            matcher.Match(getter.TargetMethod).Binding?.ReplayRecipeId == "Korda.Orm.ScalarModelOperations.GetConcatWsValues" &&
+            Read(getter, getter.Type!) is ImmutableArray<SqlFieldOperand> members)
+        {
+            result = (property.Property.Name, property.Arguments) switch
+            {
+                ("Length", []) => members.Length,
+                (_, [{ Value.ConstantValue.Value: int i }]) when property.Property.IsIndexer =>
+                    (uint)i < (uint)members.Length ? members[i] : throw new Unproved(property, "ORMPC008", new IndexOutOfRangeException().Message),
+                _ => throw UnknownText(input)
+            };
+            return true;
+        }
+        if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding) return false;
+        var method = call.TargetMethod;
+        var owner = method.ContainingType.Name;
+        if (binding.ReplayRecipeId != binding.SemanticRecipeId || binding.ReplayRecipeId != $"Korda.Orm.{owner}.{method.Name}") return false;
+        if (TryCaptureText(call, binding, out result)) return true;
+        bool patternProducer = owner == nameof(PatternPredicates) && method.Name is nameof(PatternPredicates.Like) or nameof(PatternPredicates.NotLike) &&
+            method.Parameters[1].Type is INamedTypeSymbol { Name: nameof(Field<int>) or "QuantifiedQuery" };
+        if (!patternProducer && binding.ResultRuleId != "text.closed-model" &&
+            !(binding.ResultRuleId == "text.parameter" && windowHandles is not null)) return false;
+        var args = new object?[method.Parameters.Length];
+        foreach (var arg in call.Arguments)
+        {
+            var formal = arg.Parameter!;
+            args[formal.Ordinal] = formal.Type switch
+            {
+                INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IReadOnlyCollection_T } or IArrayTypeSymbol
+                    when formal.Type is not IArrayTypeSymbol { ElementType.SpecialType: SpecialType.System_Byte } =>
+                        ReadTextFields(arg.Value),
+                { SpecialType: SpecialType.System_Char } when arg.Value.ConstantValue.Value is char c => c,
+                _ => ReadOperatorOperand(arg.Value, formal.Type)
+            };
+        }
+        result = (owner, method.Name, args) switch
+        {
+            (nameof(Sql), nameof(Sql.Concat), []) => Sql.Concat(),
+            (nameof(Sql), nameof(Sql.Concat), [Field<string?>[] fields]) => Sql.Concat(fields),
+            (nameof(Sql), nameof(Sql.Concat), [Field<string?> first, Field<string?>[] rest]) => Sql.Concat(first, rest),
+            (nameof(Sql), nameof(Sql.ConcatWs), [Field<string?> separator, Field<string?>[] fields]) =>
+                method.Parameters[1].Type is IArrayTypeSymbol ? Sql.ConcatWs(separator, fields) : Sql.ConcatWs(separator, (IReadOnlyCollection<Field<string?>>)fields),
+            (nameof(ScalarModelOperations), nameof(ScalarModelOperations.GetConcatWsValues), [Field<string?> field]) => field.GetConcatWsValues(),
+            (nameof(ScalarModelOperations), nameof(ScalarModelOperations.GetConcatWsSeparator), [Field<string?> field]) => field.GetConcatWsSeparator(),
+            (nameof(ScalarModelOperations), nameof(ScalarModelOperations.WithConcatWsValues), [Field<string?> field, Field<string?>[] values]) => field.WithConcatWsValues(values),
+            (nameof(ScalarModelOperations), nameof(ScalarModelOperations.WithConcatWsSeparator), [Field<string?> field, IField separator]) =>
+                StructuralFieldDispatch.Visit(separator, new ReplaceSeparator(field), call),
+            (nameof(TextFields), nameof(TextFields.Lower), [Field<string> field]) => field!.Lower(),
+            (nameof(TextFields), nameof(TextFields.Upper), [Field<string> field]) => field!.Upper(),
+            (nameof(TextFields), nameof(TextFields.Length), [Field<string> field]) => field!.Length(),
+            (nameof(TextFields), nameof(TextFields.LowerNullable), [Field<string?> field]) => field.LowerNullable(),
+            (nameof(TextFields), nameof(TextFields.UpperNullable), [Field<string?> field]) => field.UpperNullable(),
+            (nameof(TextFields), nameof(TextFields.LengthNullable), [Field<string?> field]) => field.LengthNullable(),
+            (nameof(TextFields), nameof(TextFields.Concat), [Field<string> field, Field<string> arg]) => field!.Concat(arg!),
+            (nameof(TextFields), nameof(TextFields.ConcatNullable), [Field<string?> field, Field<string?> arg]) => field.ConcatNullable(arg!),
+            (nameof(TextFields), nameof(TextFields.Like), [Field<string> field, Field<string> pattern, char escape]) => field!.Like(pattern!, escape),
+            (nameof(TextFields), nameof(TextFields.NotLike), [Field<string> field, Field<string> pattern, char escape]) => field!.NotLike(pattern!, escape),
+            (nameof(TextFields), nameof(TextFields.LikeNullable), [Field<string?> field, Field<string?> pattern, char escape]) => field.LikeNullable(pattern!, escape),
+            (nameof(TextFields), nameof(TextFields.NotLikeNullable), [Field<string?> field, Field<string?> pattern, char escape]) => field.NotLikeNullable(pattern!, escape),
+            (nameof(PatternPredicates), nameof(PatternPredicates.BinaryLike), [Field<byte[]> field, Field<byte[]> pattern]) => field.BinaryLike(pattern),
+            (nameof(PatternPredicates), nameof(PatternPredicates.NotBinaryLike), [Field<byte[]> field, Field<byte[]> pattern]) => field.NotBinaryLike(pattern),
+            (nameof(PatternPredicates), nameof(PatternPredicates.BinaryLike), [Field<byte[]> field, QuantifiedQuery<object> pattern]) => field.BinaryLike(QuantifiedAs<byte[]>(pattern)),
+            (nameof(PatternPredicates), nameof(PatternPredicates.NotBinaryLike), [Field<byte[]> field, QuantifiedQuery<object> pattern]) => field.NotBinaryLike(QuantifiedAs<byte[]>(pattern)),
+            (nameof(PatternPredicates), nameof(PatternPredicates.Like), [Field<string> field, Field<string> pattern]) => field!.Like(pattern!),
+            (nameof(PatternPredicates), nameof(PatternPredicates.NotLike), [Field<string> field, Field<string> pattern]) => field!.NotLike(pattern!),
+            (nameof(PatternPredicates), nameof(PatternPredicates.Like), [Field<string> field, QuantifiedQuery<object> pattern]) => field!.Like(QuantifiedAs<string>(pattern)),
+            (nameof(PatternPredicates), nameof(PatternPredicates.NotLike), [Field<string> field, QuantifiedQuery<object> pattern]) => field!.NotLike(QuantifiedAs<string>(pattern)),
+            (nameof(PatternModel), nameof(PatternModel.GetPatternEscape), [Condition condition]) => condition.GetPatternEscape(),
+            (nameof(PatternModel), nameof(PatternModel.WithQuantifiedPattern), [Condition condition, QuantifiedQuery<object> pattern]) => condition.WithQuantifiedPattern(pattern),
+            (nameof(PatternModel), nameof(PatternModel.GetQuantifiedPattern), [Condition condition, SqlTypeDescriptor type]) =>
+                StructuralDocumentConstructor.WithType(type, new PatternQuery(condition), call),
+            _ => throw UnknownText(input)
+        };
+        recipes.Add(binding.ReplayRecipeId);
+        IncludesStructuralQuery = true;
+        return true;
+    }
+
+    private Field<string?>[] ReadTextFields(IOperation source) =>
+        Parts<Field<string?>>(CollectionElements(source), source)?.ToArray()!;
+
+    private sealed record ReplaceSeparator(Field<string?> Original) : IStructuralFieldOperation
+    {
+        public object Run<T>(Field<T> field) => Original.WithConcatWsSeparator(field);
+    }
+
+    private sealed record PatternQuery(Condition Condition) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type)
+        {
+            var q = Condition.GetQuantifiedPattern(type);
+            var query = PreserveShape(q.GetQuery());
+            return q.GetQuantifier() == Quantifier.Any ? Sql.Any(query) : Sql.All(query);
+        }
+    }
+
+    private static QuantifiedQuery<T> QuantifiedAs<T>(QuantifiedQuery<object> pattern)
+    {
+        var source = pattern.GetQuery();
+        var typed = new Query<T>(new(source.Projection.Shape, source.Projection.Fields), source.Node, source.Captured);
+        return pattern.GetQuantifier() == Quantifier.Any ? Sql.Any(typed) : Sql.All(typed);
+    }
+
+    private static Unproved UnknownText(IOperation at) =>
+        new(at, "ORMPC004", "The text operation requires its declared fields, query or fixed ordered operands.");
+}
