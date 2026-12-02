@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+ALIASES = {"eq": "equal", "ne": "notEqual", "le": "lessOrEqual", "lt": "lessThan", "ge": "greaterOrEqual", "gt": "greaterThan"}
 FAMILY = Path(__file__).resolve().parents[4] / "src/Orm/Language/Catalog/operations/N01.json"
 # The abbreviated upstream names forward to the corresponding long form in RowImplN.
 METHODS = {
@@ -48,10 +49,36 @@ def cases():
             expected.extend(("v" if shape == "Raw" else "f") + str(i) for i in range(1, degree + 1))
         owner = ("Korda.Orm.RowOperations" if METHODS[name] in {"Eq", "Ne", "Lt", "Le", "Gt", "Ge"} and shape in {"Row", "Record"}
                  else "Korda.Orm.ExtendedRowOperations")
+        generic = f"`{degree}<" + ",".join("!!" + str(i) for i in range(degree)) + ">"
+        types = ["Korda.Orm.RowExpression" + generic] + (["Korda.Orm.ComparisonKind"] if name == "compare" else [])
+        if shape in {"Row", "Record"}:
+            types.append(("Korda.Orm.RowExpression" if shape == "Row" else "Korda.Orm.Row") + generic)
+        elif shape == "Raw":
+            types.extend("!!" + str(i) for i in range(degree))
+        else:
+            types.extend("Korda.Orm.Field`1<!!" + str(i) + ">" for i in range(degree))
         if (method["DeclaringType"] != owner or method["MethodName"] != METHODS[name]
+                or method["ReturnType"] != "Korda.Orm.Condition" or [p["Type"] for p in params] != types
                 or method["GenericArity"] != degree or [p["Name"] for p in params] != expected):
             raise ValueError(source["Id"])
         yield degree, shape, name, method["MethodName"], source["Id"]
+
+
+def verify_aliases(upstream):
+    sources = range(1, 23)
+    for degree in sources:
+        path = upstream / f"jOOQ/src/main/java/org/jooq/impl/RowImpl{degree}.java"
+        code = path.read_text()
+        for alias, target in ALIASES.items():
+            implementations = re.findall(r"public final Condition " + alias + r"\(([^)]*)\)\s*\{\s*return ([^;]*);\s*\}", code)
+            for shape, first_type in (("Row", f"Row{degree} "), ("Record", f"Record{degree} "), ("Raw", "T1 "), ("Fields", "Field ")):
+                candidates = [(p, body) for p, body in implementations if p.startswith(first_type)]
+                if len(candidates) != 1:
+                    raise ValueError(f"Missing {path.name} {alias} {shape} alias")
+                parameters, body = candidates[0]
+                names = [part.strip().split()[-1] for part in parameters.split(",")]
+                if body != target + "(" + ", ".join(names) + ")":
+                    raise ValueError(f"{path.name} {alias} {shape} did not forward its complete original argument list")
 
 
 def write(directory, degrees):
@@ -67,6 +94,8 @@ def write(directory, degrees):
         # ordering test. The raw record holds values, while SQL rows hold fields.
         prefix = [f"(int?){80 + i}" for i in range(1, degree)]
         lv = [*prefix, "left"]
+        if degree > 1:
+            lv[0] = "(int?)leading"
         rv = [*prefix, "right"]
         def fields(values):
             return ", ".join("Sql.Value(" + x + ", SqlTypes.NullableInt32)" for x in values)
@@ -77,11 +106,17 @@ def write(directory, degrees):
             op = "Lt" if method == "Compare" else method
             args = ("ComparisonKind.Lt, " if method == "Compare" else "") + operands[shape]
             name = method + shape
-            methods.append(f"    internal static int {name}(int? left, int? right, OrmSession s) => "
+            leading = ", int leading = 81" if degree > 1 else ""
+            methods.append(f"    internal static int {name}(int? left, int? right, OrmSession s{leading}) => "
                            f"Sql.Select(Sql.One()).Where({left}.{method}({args})).FirstOrDefault(s);")
             operands_to_try = [("3", "7"), ("7", "7"), ("7", "3"), ("null", "2"), ("null", "null")]
             calls = [f"{{0}}.{name}({a}, {b}, s) != {expected}"
                      for (a, b), expected in zip(operands_to_try, TRUTH[op], strict=True)]
+            if degree > 1:
+                # A difference in the first field dominates a contrary final comparison,
+                # including a trailing SQL NULL.
+                calls.extend([f"{{0}}.{name}(7, 3, s, 80) != {TRUTH[op][0]}",
+                              f"{{0}}.{name}(null, 7, s, 82) != {TRUTH[op][2]}"])
             checks.append("        if (" + " || ".join(calls) + f') throw new System.Exception("Row{degree}.{name}");')
         source = ["using Korda.Orm;", "using Korda.Orm.Execution;"]
         for mode in ("Compiled", "Original"):
@@ -98,5 +133,8 @@ def write(directory, degrees):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--upstream", type=Path, help="verify every direct alias in the pinned RowImpl implementations")
     args = parser.parse_args()
+    if args.upstream:
+        verify_aliases(args.upstream)
     write(args.directory, range(1, 23))
