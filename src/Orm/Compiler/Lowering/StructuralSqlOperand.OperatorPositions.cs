@@ -18,20 +18,25 @@ internal sealed partial class StructuralSqlOperand
         public object Run<T>(SqlType<T> type) => ScalarFunctions.Create(Operation, type, Fields);
     }
 
-    private object? ReadOperatorOperand(IOperation source, ITypeSymbol type)
+    private object? ReadOperatorOperand(IOperation source, ITypeSymbol type) =>
+        TryReadOperatorScalar(source, out var result) ? result : Read(source, type);
+
+    private bool TryReadOperatorScalar(IOperation source, out object? result)
     {
+        result = null;
         if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding ||
             !ScalarFunctionRecipes.TryGet(binding, out var function) || binding.ParameterRoles.Any(p => p.Role != Model.ArgumentRole.SqlChild) ||
             ScalarFunctionRecipes.Signature(function, call.TargetMethod) is not { Variadic: false } signature ||
             call.TargetMethod.ReturnType is not INamedTypeSymbol { TypeArguments: [var carrier] })
-            return Read(source, type);
+            return false;
         var operands = new IField[call.TargetMethod.Parameters.Length];
         foreach (var arg in call.Arguments)
             operands[arg.Parameter!.Ordinal] = ReadOperatorOperand(arg.Value, arg.Parameter.Type) as IField ?? throw StructuralOperatorView.Unproved(arg.Value);
         bool nullable = carrier.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T || carrier.NullableAnnotation == NullableAnnotation.Annotated;
         var descriptor = ScalarFunctions.Descriptor(signature.Result, nullable);
         recipes.Add(binding.ReplayRecipeId!);
-        return StructuralDocumentConstructor.WithType(descriptor, new ScalarProducer(function, [.. ScalarFunctionRecipes.SqlOperandOrder(call.TargetMethod, operands.ToImmutableArray())]), source);
+        result = StructuralDocumentConstructor.WithType(descriptor, new ScalarProducer(function, [.. ScalarFunctionRecipes.SqlOperandOrder(call.TargetMethod, operands.ToImmutableArray())]), source);
+        return true;
     }
 
     private bool TryReadOperatorPosition(IOperation input, out object? result)
@@ -71,6 +76,10 @@ internal sealed partial class StructuralSqlOperand
         }
 
         if (input is not IInvocationOperation call) return false;
+        // Construct the registered SQL node even when it is a sibling of the operator model.
+        // Its evaluation, including each occurrence of RAND(), remains in the database.
+        if (call.Arguments.IsEmpty && matcher.Match(call.TargetMethod).Binding?.ResultRuleId == "scalar.zero-operand" &&
+            TryReadOperatorScalar(call, out result)) return true;
         if (call.TargetMethod.MethodKind == MethodKind.DelegateInvoke && call.Instance is IInvocationOperation get &&
             matcher.Match(get.TargetMethod).Binding?.OperationId == "model.operator-constructor" &&
             Read(get, get.Type!) is OperatorConstructor constructor && call.Arguments is [var argument])
