@@ -23,6 +23,7 @@ internal static class MySqlJsonScalarScope
 
         bool Shadows(string? name) => name is not null &&
             (name.Equals(prefix + "j", StringComparison.OrdinalIgnoreCase) ||
+             name.Equals(prefix + "f", StringComparison.OrdinalIgnoreCase) ||
              name.Equals(prefix + "s", StringComparison.OrdinalIgnoreCase) ||
              name.Equals(prefix + "k", StringComparison.OrdinalIgnoreCase));
     }

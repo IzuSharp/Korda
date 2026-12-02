@@ -2721,7 +2721,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_query_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_queries.py#verify"
       ]
     },
     {
@@ -20650,7 +20653,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_query_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_queries.py#verify"
       ]
     },
     {
@@ -20699,7 +20705,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_query_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_queries.py#verify"
       ]
     },
     {
@@ -20740,7 +20749,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_query_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_queries.py#verify"
       ]
     },
     {
@@ -20789,7 +20801,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_query_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_queries.py#verify"
       ]
     },
     {
@@ -20830,7 +20845,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_query_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_queries.py#verify"
       ]
     },
     {
@@ -20871,7 +20889,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_query_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_queries.py#verify"
       ]
     },
     {
@@ -20912,7 +20933,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_query_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_queries.py#verify"
       ]
     },
     {
@@ -25655,7 +25679,10 @@
       ],
       "Fixtures": [
         "Compounds/Program.cs",
-        "Compounds/verify.py"
+        "Compounds/verify.py",
+        "tests/Orm/Precompile/Corpus/with_query_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/with_queries.py#verify"
       ]
     },
     {
@@ -25892,7 +25919,7 @@
           "ReturnType": "Korda.Orm.DerivedColumnList"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.CommonTableExpression.$materialized.79e2ed0c229fbe86c1de58eb",
@@ -25918,7 +25945,7 @@
           "ReturnType": "Korda.Orm.CteMaterialization"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.CommonTableExpression.$query.9b7f0e9014dd012e79c1e870",
@@ -25944,7 +25971,7 @@
           "ReturnType": "Korda.Orm.CteQueryBody`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.with.015b8b12f4896d986cec4f04",
@@ -36044,7 +36071,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlName>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DerivedColumnList.$tableName.33ecdcfa795421359d81b907",
@@ -36062,7 +36089,7 @@
           "ReturnType": "Korda.Orm.SqlName"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DerivedColumnList.as.39758f32b300e74fdd70b1b7",
@@ -49237,7 +49264,7 @@
           "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.selectFrom.23033adf20744dc083dfe9cc",
@@ -49270,7 +49297,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.selectFrom.3ad10dacca4d235621c9a36a",
@@ -49324,7 +49351,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.selectFrom.4e1780c4cd77895a5c569b10",
@@ -49385,7 +49412,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.selectFrom.53e375af7cc8a3baa73d75f9",
@@ -49439,7 +49466,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.selectFrom.5672966b88ae93747a9df2d4",
@@ -49479,7 +49506,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.WithStep.selectOne.0a350af7c72b79972e639813",
@@ -64473,7 +64500,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Cte>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -64527,7 +64554,7 @@
           "ReturnType": "Korda.Orm.WithClause"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     },
     {
@@ -64546,7 +64573,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
     }
   ],

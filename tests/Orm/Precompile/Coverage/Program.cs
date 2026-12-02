@@ -167,9 +167,34 @@ if (args is [_, _, "order-declarations", var orderDeclarations])
     DegreeSourceCases.Verify(orderDeclarations, "order-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "series-declarations", var seriesDeclarations])
+{
+    DegreeSourceCases.Verify(seriesDeclarations, "series-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "seek-declarations", var seekDeclarations])
 {
     DegreeSourceCases.Verify(seekDeclarations, "seek-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "with-query-sources", var withQueries])
+{
+    DegreeSourceCases.Verify(withQueries, "with-query-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "value-relation-sources", var valueRelations])
+{
+    DegreeSourceCases.Verify(valueRelations, "value-relation-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "sample-declarations", var samples])
+{
+    DegreeSourceCases.Verify(samples, "sample-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+if (args is [_, _, "table-alias-hint-sources", var aliasHints])
+{
+    DegreeSourceCases.Verify(aliasHints, "table-alias-hint-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
 if (args is [_, _, "with-mutation-sources", var withMutations])
@@ -215,6 +240,12 @@ if (args is [_, _, "qualified-joins", var joins])
 if (args is [_, _, "aggregate-factories", var factories])
 {
     DegreeSourceCases.Verify(factories, "aggregate-factories.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
+
+if (args is [_, _, "document-models", var documentModels])
+{
+    DegreeSourceCases.Verify(documentModels, "document-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
 
@@ -370,6 +401,7 @@ SelectRecordBoundCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catal
 DegreeSourceCases.Verify(args[3], "field-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "document-operands.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "document-functions.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "document-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "aggregate-factories.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "unique-constraints.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -383,6 +415,11 @@ DegreeSourceCases.Verify(args[3], "compound-sources.json", compilation.RemoveAll
 DegreeSourceCases.Verify(args[3], "order-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "sort-keys.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "with-mutation-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "with-query-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "series-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "value-relation-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "table-alias-hint-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(args[3], "sample-declarations.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "insert-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "merge-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "merge-predicates.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -677,6 +714,16 @@ var jsonNull = rows.Single(row => (string?)row!["MethodName"] == "WithJsonNullOp
 var jsonNullTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonNull) };
 jsonNull["ReceiverOperations"]!.AsArray().RemoveAt(2);
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(jsonNullTable.ToJsonString())), "JSON array subqueries require their own null-option route");
+
+var jsonPolarity = rows.Single(row => (string?)row!["MethodName"] == "GetIsJsonField")!.DeepClone();
+var polarityTable = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(jsonPolarity) };
+jsonPolarity["ReceiverOperations"]![1]!["OperationId"] = "model.e13.isjson.read-field";
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(polarityTable.ToJsonString())), "The negated JSON predicate requires its own operand identity.");
+
+var resultPolicy = rows.Single(row => (string?)row!["DocumentationId"] == JsonOutcomeBinding.ReturningId)!.DeepClone();
+var resultPolicies = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(resultPolicy) };
+resultPolicy["ReceiverOperations"]!.AsArray().RemoveAt(3);
+Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(resultPolicies.ToJsonString())), "JSON RETURNING must preserve the array query receiver.");
 
 var first = tree.GetRoot().DescendantNodes().OfType<InvocationExpressionSyntax>()
     .First(call => call.Expression.ToString().EndsWith(".First", StringComparison.Ordinal));

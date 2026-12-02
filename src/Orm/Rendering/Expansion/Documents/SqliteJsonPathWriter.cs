@@ -11,24 +11,26 @@ internal static class SqliteJsonPathWriter
             throw Reject("profile", "This lowering requires the SQLite 3.45 JSON1 profile.");
         bool query = node.Operation == FunctionId.JsonQuery;
         bool text = node.ResultType == SqlTypes.NullableText.Descriptor;
-        bool boolean = !query && node.ResultType == SqlTypes.NullableBoolean.Descriptor;
-        if (!text && !boolean && node.ResultType != Sql.NullableJsonType.Descriptor)
+        bool boolean = node.ResultType == SqlTypes.NullableBoolean.Descriptor;
+        var bounds = SqliteJsonIntegerWriter.Bounds(node.ResultType);
+        bool integral = boolean || bounds.HasValue;
+        bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor;
+        bool typedScalar = integral || uuid;
+        if (!text && !typedScalar && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
             || pathNode.Type != SqlTypes.Text.Descriptor)
             throw Reject("path", "A literal SQL/JSON path is required.");
-        bool sequence = path.Value.EndsWith("[*]", StringComparison.Ordinal);
-        if (SingleTargetJsonPath.Normalize(sequence ? path.Value[..^3] : path.Value, writer.Profile.Family) is not { } sqlitePath)
-            throw Reject("path", "The path requires fixed members and array indices, optionally ending in [*].");
+        if (SqliteJsonSequenceWriter.Parse(path.Value) is not { } steps)
+            throw Reject("path", "The path requires fixed member names, array indices or array wildcards.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
         // An uncorrelated SQLite scalar subquery can be reused across outer rows. A
-        // direct column argument makes a scalar routine correlated, including a volatile
-        // routine. Other inputs require a proof that reuse is unobservable.
-        bool correlatedRoutine = document is NamedFunctionNode { Category: FunctionCategory.Scalar } routine
-            && routine.Arguments.Any(a => a is ColumnNode)
-            && routine.Arguments.All(a => a is LiteralNode or ParameterNode or ColumnNode);
+        // column in a scalar routine argument keeps even a volatile call correlated.
+        // Other inputs require a proof that reuse is unobservable.
+        bool column = false;
+        bool correlatedRoutine = document is NamedFunctionNode && RoutineInput(document, ref column) && column;
         if (!correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
@@ -41,18 +43,25 @@ internal static class SqliteJsonPathWriter
         // and integer 1 an error. A SQL NULL match denotes a missing path. These markers
         // cannot collide with text such as '0', '1' or ''. Apply fallbacks outside the
         // derived tables to retain their outer scope and evaluate only the selected branch.
-        if (boolean) writer.Write("CAST(");
+        if (integral) writer.Write("CAST(");
         writer.Write("nullif(coalesce(nullif(coalesce((SELECT CASE WHEN d IS NULL THEN 0 " +
             "WHEN typeof(d) <> 'text' OR instr(d, char(0)) <> 0 OR NOT json_valid(d) THEN 1 ELSE (SELECT ");
-        if (sequence)
-        {
-            // Many matches require a wrapper for JSON_QUERY. JSON_VALUE accepts at most one.
-            bool wrapsMany = query && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
-            writer.Write(wrapsMany ? "CASE WHEN many IS NOT NULL THEN many ELSE " : "CASE WHEN many IS NOT NULL THEN 1 ELSE ");
-        }
-        if (query)
+        bool wrapsMany = query && !typedScalar && node.Wrapper is JsonWrapper.Unconditional or JsonWrapper.Conditional;
+        writer.Write(wrapsMany ? "CASE WHEN many IS NOT NULL THEN many ELSE " : "CASE WHEN many IS NOT NULL THEN 1 ELSE ");
+        if (query && !typedScalar)
             writer.Write(node.Wrapper == JsonWrapper.Unconditional ? "'[' || j || ']'" : "j");
-        else if (boolean) writer.Write(BooleanValue);
+        else if (query && node.Wrapper == JsonWrapper.Unconditional)
+            writer.Write("CASE WHEN j IS NULL THEN NULL ELSE 1 END");
+        else if (typedScalar)
+        {
+            // JSON_QUERY coerces the serialized JSON item. Quoted strings and the JSON
+            // null token are invalid typed inputs, including a singleton null.
+            if (query) writer.Write("CASE WHEN json_type(j) IN ('text','null') THEN 1 ELSE ");
+            if (boolean) writer.Write(BooleanValue);
+            else if (uuid) writer.Write(UuidValue);
+            else SqliteJsonIntegerWriter.Write(bounds!.Value, writer);
+            if (query) writer.Write(" END");
+        }
         else
         {
             writer.Write("CASE json_type(j) WHEN 'null' THEN 0 WHEN 'array' THEN 1 WHEN 'object' THEN 1 ");
@@ -61,24 +70,16 @@ internal static class SqliteJsonPathWriter
         }
         // OFFSET prevents flattening: the document and extracted item each evaluate once.
         // The derived-table aliases aren't in scope inside their input SELECTs.
-        if (sequence)
-        {
-            // In lax mode a non-array is a singleton. Preserve the JSON lexemes, including
-            // strings, JSON null and numbers larger than SQLite's numeric representations.
-            writer.Write(" END FROM (SELECT CASE WHEN json_type(items) = 'array' THEN items -> 0 ELSE items END AS j, " +
-                "CASE WHEN json_type(items) = 'array' AND json_array_length(items) > 1 THEN items END AS many FROM (SELECT d -> ");
-        }
-        else writer.Write(" FROM (SELECT d -> ");
-        writer.Visit(pathNode with { Value = new TypedLiteral.TextValue(sqlitePath) }, 0);
-        writer.Write(sequence ? " AS items LIMIT 1 OFFSET 0) LIMIT 1 OFFSET 0)) END FROM (SELECT " :
-            " AS j LIMIT 1 OFFSET 0)) END FROM (SELECT ");
+        writer.Write(" END FROM (");
+        SqliteJsonSequenceWriter.Write(steps, pathNode, wrapsMany, writer);
+        writer.Write(")) END FROM (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS d LIMIT 1 OFFSET 0)), coalesce(");
         Outcome(node.OnEmpty, "empty");
         writer.Write(", 0)), 1), ");
         Outcome(node.OnError, "error");
         writer.Write("), 0)");
-        if (boolean) writer.Write(" AS INTEGER)");
+        if (integral) writer.Write(" AS INTEGER)");
 
         void Outcome(DocumentOutcome outcome, string role)
         {
@@ -87,10 +88,11 @@ internal static class SqliteJsonPathWriter
                 case DocumentOnOutcome.Default:
                 case DocumentOnOutcome.Null: writer.Write("NULL"); break;
                 case DocumentOnOutcome.Value:
-                    if (boolean) writer.Write("CAST(");
+                    if (integral) writer.Write("CAST(");
                     writer.Visit(outcome.DefaultValue!, 0);
-                    if (boolean) writer.Write(" AS TEXT)");
+                    if (integral) writer.Write(" AS TEXT)");
                     break;
+                case DocumentOnOutcome.EmptyArray or DocumentOnOutcome.EmptyObject when query && typedScalar:
                 case DocumentOnOutcome.Error:
                     // SQLite RAISE() is limited to triggers. json() raises SQLITE_ERROR
                     // only when this selected branch is evaluated.
@@ -108,7 +110,7 @@ internal static class SqliteJsonPathWriter
 
     // JSON numbers use their original decimal lexeme. SQLite's conversion through REAL
     // would lose scale, precision and the distinction between 1e0 and 1.0e0.
-    private const string BooleanValue = """
+    private const string BooleanValue = $$"""
         CASE WHEN j IS NULL THEN NULL ELSE CASE json_type(j)
           WHEN 'null' THEN 0 WHEN 'true' THEN '1' WHEN 'false' THEN '0'
           WHEN 'object' THEN 1 WHEN 'array' THEN 1
@@ -116,17 +118,50 @@ internal static class SqliteJsonPathWriter
             WHEN word IN ('1','t','tr','tru','true','y','ye','yes','on') THEN '1'
             WHEN word IN ('0','f','fa','fal','fals','false','n','no','of','off') THEN '0' ELSE 1 END
             FROM (SELECT lower(trim(j ->> '$', char(9,10,11,12,13,32))) COLLATE BINARY AS word))
-          ELSE (SELECT CASE
-            WHEN exponent < fraction THEN 1
-            WHEN digits = '' THEN '0'
-            WHEN digits = '1' AND substr(j,1,1) <> '-' AND exponent = fraction THEN '1' ELSE 1 END
-            FROM (SELECT ltrim(replace(ltrim(mantissa,'-'),'.',''),'0') AS digits, exponent,
-                         CASE WHEN instr(mantissa,'.') = 0 THEN 0 ELSE length(mantissa) - instr(mantissa,'.') END AS fraction
-                  FROM (SELECT CASE WHEN marker = 0 THEN j ELSE substr(j,1,marker-1) END AS mantissa,
-                               CASE WHEN marker = 0 THEN 0 ELSE CAST(substr(j,marker+1) AS INTEGER) END AS exponent
-                        FROM (SELECT instr(lower(j),'e') AS marker))))
+          ELSE (WITH {{SqliteJsonIntegerWriter.DecimalParts}}
+            SELECT CASE WHEN exponent < fraction THEN 1 WHEN coefficient = '' THEN '0'
+              WHEN coefficient = '1' AND NOT negative AND exponent = fraction THEN '1' ELSE 1 END FROM decimal_parts)
         END END
         """;
+
+    // The underlying UUID reader consumes canonical D format. A valid input may use
+    // braces and an optional hyphen after each complete four-hex-digit group.
+    private const string UuidValue = $$"""
+        CASE WHEN j IS NULL THEN NULL WHEN json_type(j) = 'null' THEN 0 WHEN json_type(j) NOT IN ('integer','real','text') THEN 1
+        ELSE (WITH RECURSIVE
+          {{SqliteJsonIntegerWriter.DecimalParts}},
+          word(value) AS (
+            SELECT lower(j ->> '$') WHERE json_type(j) = 'text' UNION ALL
+            SELECT coefficient || substr('00000000000000000000000000000000',1,exponent-fraction)
+            FROM decimal_parts WHERE NOT negative AND length(coefficient) BETWEEN 1 AND 32
+              AND exponent >= fraction AND exponent = 32 - length(coefficient) + fraction
+          ),
+          body(value) AS (
+            SELECT CASE WHEN substr(value,1,1) = '{' AND substr(value,-1) = '}' THEN substr(value,2,length(value)-2) ELSE value END
+            FROM word WHERE instr(value,char(0)) = 0 AND length(value) BETWEEN 32 AND 41
+          ),
+          groups(rest,digits,step) AS (
+            SELECT value,'',0 FROM body UNION ALL
+            SELECT substr(rest,5+(substr(rest,5,1)='-')),digits||substr(rest,1,4),step+1 FROM groups
+            WHERE step < 8 AND length(rest)>=4 AND substr(rest,1,4) NOT GLOB '*[^0-9a-f]*'
+              AND (step < 7 OR substr(rest,5,1)<>'-')
+          )
+          SELECT coalesce((SELECT substr(digits,1,8)||'-'||substr(digits,9,4)||'-'||substr(digits,13,4)||'-'||substr(digits,17,4)||'-'||substr(digits,21)
+            FROM groups WHERE step=8 AND rest=''),1))
+        END
+        """;
+
+    // A scalar routine consumes all of its arguments. An outer column anywhere in that
+    // routine chain keeps the scalar subquery correlated even if the outer values repeat.
+    private static bool RoutineInput(SqlNode value, ref bool column)
+    {
+        if (value is ColumnNode) { column = true; return true; }
+        if (value is LiteralNode or ParameterNode) return true;
+        if (value is not NamedFunctionNode { Category: FunctionCategory.Scalar } call) return false;
+        foreach (var argument in call.Arguments)
+            if (!RoutineInput(argument, ref column)) return false;
+        return true;
+    }
 
     // CASE/COALESCE are lazy for scalar values. An aggregate or window expression
     // may evaluate its arguments before the selected result branch, even outside a subquery.
@@ -135,9 +170,11 @@ internal static class SqliteJsonPathWriter
 
     private static bool Scalar(SqlNode node) => node switch
     {
-        LiteralNode or ParameterNode or ColumnNode => true,
-        AliasNode alias => Scalar(alias.Expression),
-        NullabilityNode nullable => Scalar(nullable.Value),
+        LiteralNode or ParameterNode or ColumnNode or TruthNode => true,
+        AliasNode or NullabilityNode or CastNode or CaseNode or CompareNode or NullTestNode or
+            NotNode or JunctionNode or ArithmeticNode or BetweenNode => QueryExpressions.Children(node).All(Scalar),
+        FunctionNode { Function: FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length } call =>
+            call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
         JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>
             json.Arguments.All(Scalar) && json.Members.All(m => Scalar(m.Key!) && Scalar(m.Value)),

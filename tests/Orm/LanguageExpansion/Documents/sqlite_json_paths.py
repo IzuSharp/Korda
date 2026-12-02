@@ -5,7 +5,7 @@ import sqlite3
 
 def verify(db, directory):
     calls = []
-    for name in ("doc", "empty", "error"):
+    for name in ("doc", "empty", "error", "first", "next", "inner"):
         def tick(value, label=name):
             calls.append(label)
             return value
@@ -19,6 +19,15 @@ def verify(db, directory):
         value = db.execute(sql(case), params).fetchone()[0]
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
+
+    check("composed-case", ('{}', 1, "left", "right", "bad"), "left", ("doc", "first"))
+    check("composed-case", ('{}', 0, "left", "right", "bad"), "right", ("doc", "next"))
+    check("composed-case", ('{"n":"present"}', 0, "left", "right", "bad"), "present")
+    check("composed-case", ('invalid', 0, "left", "right", "bad"), "bad", ("doc", "error"))
+    check("composed-coalesce", ('{}', "left", "right"), "left", ("doc", "first"))
+    check("composed-coalesce", ('{}', None, "right"), "right", ("doc", "first", "next"))
+    check("composed-coalesce", ('{"n":null}', None, "right"), None)
+    check("nested-volatile", ('{"n":"outer"}',), "outer", ("inner", "doc"))
 
     for case in ("boolean", "boolean-sequence"):
         sequence = case.endswith("sequence")
@@ -51,6 +60,129 @@ def verify(db, directory):
                 raise AssertionError((case, label, value))
         check(case + "-error-empty", (document('"bad"'),), None)
         check(case + "-error-error", ('{}',), None)
+
+    uuid = "12345678-90ab-cdef-abcd-ef1234567890"
+    compact = uuid.replace("-", "")
+    for sequence in (False, True):
+        case = "uuid-sequence" if sequence else "uuid"
+
+        def document(token):
+            return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+        for value in (uuid, compact, "{" + compact.upper() + "}", "-".join(compact[i:i+4] for i in range(0, 32, 4))):
+            check(case + "-defaults", (document(json.dumps(value)), None, None), uuid)
+        for value in (compact[:-1], compact + "-", compact[:3] + "-" + compact[3:], " " + compact, compact + "\0", "g" * 32):
+            check(case + "-defaults", (document(json.dumps(value)), None, uuid), uuid, ("doc", "error"))
+        check(case + "-defaults", (document("null"), uuid, uuid), None)
+        check(case + "-defaults", ("{}", uuid, None), uuid, ("doc", "empty"))
+        check(case + "-defaults", (document("false"), uuid, None), None, ("doc", "error"))
+        if sequence:
+            check(case + "-defaults", ('{"n":[]}', uuid, None), uuid, ("doc", "empty"))
+            check(case + "-defaults", ('{"n":[null,null]}', None, uuid), uuid, ("doc", "error"))
+
+        # A 32-digit integral JSON number is valid UUID input even near a binary-float
+        # rounding boundary. JSON_QUERY serializes quoted UUID strings with their quotes.
+        numeric = (("12345678901234567890123456789012", "12345678-9012-3456-7890-123456789012"),
+                   ("1.23e31", "12300000-0000-0000-0000-000000000000"),
+                   ("0.001e34", "10000000-0000-0000-0000-000000000000"),
+                   ("90071992547409939999999999999999", "90071992-5474-0993-9999-999999999999"))
+        for token, expected in numeric:
+            check(case + "-defaults", (document(token), uuid, None), expected)
+            for wrapper in ("plain", "conditional"):
+                check("query-" + case + "-" + wrapper, (document(token), uuid, None), expected)
+            check("query-" + case + "-unconditional", (document(token), uuid, None), None, ("doc", "error"))
+        for token in ("-1e31", "1e32", "10000000000000000000000000000000.0", "0e2500"):
+            check(case + "-defaults", (document(token), None, uuid), uuid, ("doc", "error"))
+        for wrapper in ("plain", "conditional", "unconditional"):
+            q = "query-" + case + "-" + wrapper
+            check(q, (document(json.dumps(uuid)), uuid, None), None, ("doc", "error"))
+            check(q, (document("null"), None, uuid), uuid, ("doc", "error"))
+            check(q, ('{}', uuid, None), uuid, ("doc", "empty"))
+            check(q, (None, uuid, uuid), None)
+            if sequence:
+                check(q, ('{"n":[]}', uuid, None), uuid, ("doc", "empty"))
+                check(q, ('{"n":[0,1]}', None, uuid), uuid, ("doc", "error"))
+
+    for width in (16, 32, 64):
+        lower, upper = -(1 << (width - 1)), (1 << (width - 1)) - 1
+        for sequence in (False, True):
+            case = f"int{width}" + ("-sequence" if sequence else "")
+
+            def document(token):
+                return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+            for token, value in ((str(lower), lower), (str(upper), upper), (json.dumps(hex(lower)), lower),
+                                 (json.dumps(bin(upper)), upper), ('"0O_17"', 15), ('" +0X_fF "', 255),
+                                 ('"01_02"', 102), ("0.01e2", 1), ("10.0e1", 100), ("0e999", 0), ("null", None)):
+                check(case + "-defaults", (document(token), 2, 3), value)
+            for token in (str(lower - 1), str(upper + 1), json.dumps(hex(upper + 1)), "0e-1", "10e-1", "true",
+                          "false", "9e999", "[]", "{}", '"1__0"', '"1_"', '"_1"', '"0b_2"', '"+ 1"', '"1e0"', '"1.0"'):
+                check(case + "-defaults", (document(token), 2, 3), 3, ("doc", "error"))
+            for value in (lower, 0, upper, None):
+                check(case + "-defaults", ("{}", value, 3), value, ("doc", "empty"))
+                check(case + "-defaults", ("invalid", 2, value), value, ("doc", "error"))
+            check(case + "-defaults", (None, 2, 3), None)
+            if sequence:
+                check(case + "-defaults", ('{"n":[]}', 2, 3), 2, ("doc", "empty"))
+                check(case + "-defaults", ('{"n":[1,2]}', 2, 3), 3, ("doc", "error"))
+            calls.clear()
+            try:
+                db.execute(sql(case + "-error"), (document(str(upper + 1)),)).fetchone()
+            except sqlite3.OperationalError as error:
+                assert str(error) == "malformed JSON" and calls == ["doc"], (case, error, calls)
+            else:
+                raise AssertionError((case, upper + 1))
+
+    for kind in ("boolean", "int16", "int32", "int64"):
+        boolean = kind == "boolean"
+        for sequence in (False, True):
+            base = "query-" + kind + ("-sequence" if sequence else "")
+            def document(token):
+                return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+            for wrapper in ("plain", "conditional", "unconditional"):
+                case = base + "-" + wrapper
+                for token, value in (("1", 1), ("0", 0), ("0.01e2", 1), ("true", 1 if boolean else None),
+                                     ("false", 0 if boolean else None), ("10.0e1", None if boolean else 100),
+                                     ("null", None), ('"1"', None), ('"true"', None), ("1.0", None), ("{}", None), ("[]", None)):
+                    error = wrapper == "unconditional" or value is None
+                    check(case, (document(token), 0, 1), 1 if error else value, ("doc", "error") if error else ("doc",))
+                check(case, ('{}', 0, 1), 0, ("doc", "empty"))
+                check(case, (None, 0, 1), None)
+                if sequence:
+                    check(case, ('{"n":[]}', 0, 1), 0, ("doc", "empty"))
+                    check(case, ('{"n":[0,1]}', 0, 1), 1, ("doc", "error"))
+            check(base + "-containers", (document("1"),), 1)
+            for invalid in ("{}", document("null")):
+                calls.clear()
+                try:
+                    db.execute(sql(base + "-containers"), (invalid,)).fetchone()
+                except sqlite3.OperationalError as error:
+                    assert str(error) == "malformed JSON" and calls == ["doc"], (base, error, calls)
+                else:
+                    raise AssertionError((base, invalid, "selected incompatible container outcome"))
+
+    for label, document, serialized, scalar in (
+        ("members", '[{"n":4},{"n":3}]', "[4,3]", 19),
+        ("members", '[{},{"n":null}]', "null", None),
+        ("members", '[[{"n":7}]]', None, 17),
+        ("members", '{"n":1,"\\u006e":3.200e1}', "3.200e1", 19),
+        ("members", '{"n":1,"n":2,"n":null}', "null", None),
+        ("wildcard-members", '[{"n":1.200e+2},{"n":9007199254740993001}]', "[1.200e+2,9007199254740993001]", 19),
+        ("nested-member", '[{"n":[{"v":5}]},{"n":{"v":7}}]', "[5,7]", 19),
+        ("first", '{"n":"37"}', '"37"', 37),
+        ("last", '{"n":null}', 'null', None),
+        ("prior", '{"n":1}', None, 17),
+        ("mixed", '{"n":[{"v":7},{"v":1},{"z":0}]}', "[7,1]", 19),
+        ("nested-arrays", '{"n":[[{"v":2},{"v":1}],[{"v":3}]]}', "[2,1,3]", 19),
+    ):
+        check("lax-" + label, (document,), serialized)
+        check("lax-scalar-" + label, (document,), scalar)
+
+    many = list(range(12, -1, -1))
+    grouped = json.dumps([{"n": value} for value in many])
+    check("lax-wildcard-members", (grouped,), json.dumps(many, separators=(",", ":")))
+    check("lax-scalar-wildcard-members", (grouped,), 19)
 
     for label, results in (
         ("plain", ("\"hi\"", "null", "[1,2]", "error")),
@@ -163,3 +295,7 @@ def verify(db, directory):
     result = db.execute(sql("correlated") + " FROM outer_rows ORDER BY rowid").fetchall()
     assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
     assert calls == ["doc", "doc", "empty", "doc", "empty", "doc"], calls
+    calls.clear()
+    result = db.execute(sql("correlated-nested") + " FROM outer_rows ORDER BY rowid").fetchall()
+    assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
+    assert calls == ["inner", "doc", "inner", "doc", "empty", "inner", "doc", "empty", "inner", "doc"], calls

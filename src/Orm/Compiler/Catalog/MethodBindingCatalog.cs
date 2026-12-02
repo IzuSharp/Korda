@@ -87,12 +87,12 @@ internal sealed class MethodBindingCatalog
                 bool quantified = QuantifiedSubqueryBinding.Requires(signature);
                 bool aggregateOperand = AggregateOperandBinding.Requires(signature);
                 bool compositeQualifier = CompositeQualifierBinding.Requires(signature);
-                bool xmlModel = XmlDocumentBinding.NeedsReceivers(signature);
-                if (!contextual && (mutationPrefix || fragmentField || quantified || aggregateOperand || documentTable || sequenceOptions || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || ddlModel || indexInspection || mergeAction || constraintModel || constraintMetadata || domainChecks || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningModelBinding.Requires(signature) || ReturningBinding.IsFixed(signature)))
+                bool documentTest = DocumentTestBinding.NeedsReceivers(signature);
+                if (!contextual && (mutationPrefix || fragmentField || quantified || aggregateOperand || documentTable || sequenceOptions || compositeQualifier || sharedData || documentTest || declaredValue || ddl || ddlModel || indexInspection || mergeAction || constraintModel || constraintMetadata || domainChecks || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningModelBinding.Requires(signature) || ReturningBinding.IsFixed(signature)))
                     throw CatalogValidator.Invalid("The operation requires its receiver table.");
                 var receivers = !contextual ? [] : mutationPrefix ? ReadMutationPrefix(row, signature) : fragmentField ? DeclaredFragmentFieldBinding.Read(row, signature) : quantified ? QuantifiedSubqueryBinding.Read(row, signature) : aggregateOperand ? AggregateOperandBinding.Read(row, signature) : declaredValue ? PostgresValueBinding.Read(row, signature) :
                     ddl ? DdlReceiverBinding.Read(row, signature) : ddlModel ? DdlModelBinding.Read(row, signature) : indexInspection ? IndexInspectionBinding.Read(row, signature) : mergeAction ? MergeActionBinding.Read(row, signature) : constraintModel ? ConstraintModelBinding.Read(row, signature) : constraintMetadata ? ConstraintMetadataBinding.Read(row, signature) : domainChecks ? DomainChecksBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) :
-                    documentTable ? DocumentTableBinding.Read(row, signature) : wrapper ? JsonWrapperBinding.Read(row, signature) : sequenceOptions ? SequenceOptionsBinding.Read(row, signature) : compositeQualifier ? CompositeQualifierBinding.Read(row, signature) : sharedData ? SharedDataBinding.Read(row, signature) : xmlModel ? XmlDocumentBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) :
+                    documentTable ? DocumentTableBinding.Read(row, signature) : wrapper ? JsonWrapperBinding.Read(row, signature) : sequenceOptions ? SequenceOptionsBinding.Read(row, signature) : compositeQualifier ? CompositeQualifierBinding.Read(row, signature) : sharedData ? SharedDataBinding.Read(row, signature) : documentTest ? DocumentTestBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) :
                     jsonOutcome ? JsonOutcomeBinding.Read(row, signature) : ReturningModelBinding.Requires(signature) ? ReturningModelBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
                 var sourceAliases = ForeignKeyReferenceAliases.TargetKind(signature.DocumentationId) is { } targetKind
                     ? ForeignKeyReferenceAliases.Read(row, signature, aliased, targetKind)
@@ -101,9 +101,10 @@ internal sealed class MethodBindingCatalog
                     : RowModelSourceAliases.Find(signature.DocumentationId) is { } rowModel
                         ? RowModelSourceAliases.Read(row, signature, aliased, rowModel)
                     : QualifiedRecordOriginBinding.Read(row, signature, aliased);
-                entries.Add((new(contextual ? null : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
+                var primary = signature.DocumentationId == JsonOutcomeBinding.ReturningId ? receivers[0] : null;
+                entries.Add((new(contextual ? primary?.OperationId : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
                     CatalogValidator.EnumValue<ReceiverRole>(row.GetProperty("ReceiverRole")), roles, Get("SemanticRecipeId"),
-                    Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, contextual ? null : Get("AvailabilityId")) { ReceiverOperations = receivers, SourceAliases = sourceAliases }, signature));
+                    Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, contextual ? primary?.AvailabilityId : Get("AvailabilityId")) { ReceiverOperations = receivers, SourceAliases = sourceAliases }, signature));
             }
             return new(entries);
         }

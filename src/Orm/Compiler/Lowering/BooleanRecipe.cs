@@ -21,8 +21,8 @@ internal static class BooleanRecipe
     internal static int? Arity(string? operation) => operation switch
     {
         "declared.condition" or "declared.template-child" => 1,
-        "document.is-json" or "document.is-not-json" or "model.e13.isjson.read-field" => 1,
-        "model.e13.isjson.replace-field" => 2,
+        "document.is-json" or "document.is-not-json" or "model.e13.isjson.read-field" or "model.e13.isnotjson.read-field" => 1,
+        "model.e13.isjson.replace-field" or "model.e13.isnotjson.replace-field" => 2,
         "model.a04.conditionoperations.and.template" or "model.a04.conditionoperations.or.template" or
         "model.a04.conditionoperations.xor.template" => 2,
         "model.a00.field-operand.capture" or "model.a00.field-operand.typed" or "model.a04.conditionoperations.getbooleanfield" or

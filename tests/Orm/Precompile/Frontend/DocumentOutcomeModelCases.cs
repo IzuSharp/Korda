@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Text;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using Korda.Orm;
 using Korda.Orm.Compiler.Model;
@@ -16,7 +17,7 @@ internal static partial class ArrayQueryCases
         {
             string returned = source + ".Returning(SqlTypes.NullableText)";
             cases.Add(Case(() => Sql.Select(Sql.Literal(field.Returning(SqlTypes.NullableText).GetJsonReturning()!.Id.Value)),
-                "() => Sql.Select(Sql.Literal(" + returned + ".GetJsonReturning()!.Id.Value))"), [$"model.e13.{kind}.read-returning"]);
+                "() => Sql.Select(Sql.Literal(" + returned + ".GetJsonReturning()!.Id.Value))"), [$"model.e13.{kind}.replace-returning", $"model.e13.{kind}.read-returning"]);
             cases.Add(Case(() => Sql.Select(field.Returning(SqlTypes.NullableText).WithoutJsonReturning(type)),
                 "() => Sql.Select(" + returned + ".WithoutJsonReturning(" + descriptor + "))"), [$"model.e13.{kind}.replace-returning"]);
         }
@@ -44,7 +45,7 @@ internal static partial class ArrayQueryCases
         cases.Add(Case(() => Sql.Select(Sql.Literal((int)Sql.JsonbQuery(Sql.JsonbArray(Sql.One()), Sql.Literal("$"))
             .WithJsonOnEmpty(JsonPathOutcome.EmptyArray).GetJsonOnEmpty()))), ["model.e13.jsonquery.replace-onempty", "model.e13.jsonquery.read-onempty"]);
         cases.Add(Case(() => Sql.Select(Sql.Literal((int)Sql.JsonValue(Sql.JsonArray(Sql.One()), Sql.Literal("$"))
-            .Returning(SqlTypes.NullableInt32).Default(Sql.Literal((int?)3)).OnError().GetJsonOnError()))), ["model.e13.jsonvalue.read-onerror"]);
+            .Returning(SqlTypes.NullableInt32).Default(Sql.Literal((int?)3)).OnError().GetJsonOnError()))), ["model.e13.jsonvalue.replace-returning", "model.e13.jsonvalue.read-onerror"]);
         VerifyCases(basis, profiles, cases.Keys, ["document.closed-outcome"], "JsonOutcomeModels", receiverRoutes: cases);
         var ordered = new Dictionary<ArrayCase, string[]>
         {
@@ -55,6 +56,44 @@ internal static partial class ArrayQueryCases
                 Sql.One().Desc(), Sql.Two().Asc(NullOrder.First)])))] = ["document.aggregate-order"]
         };
         VerifyCases(basis, profiles, ordered.Keys, [], "JsonAggregateOrder", receiverRoutes: ordered);
+        const string uuidQuery = """
+            using Korda.Orm; using Korda.Orm.Execution;
+            class UuidOutcome {
+                System.Guid? Read(OrmSession session, JsonText? document, System.Guid? alternate) =>
+                    Sql.Select(Sql.JsonQuery(Sql.Value(document), Sql.Literal("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableUuid)
+                        .WithConditionalWrapper().DefaultOnError(Sql.Value(alternate))).Single(session);
+            }
+            """;
+        var uuidSource = SourceText.From(uuidQuery, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var uuidTree = CSharpSyntaxTree.ParseText(uuidSource, path: Path.GetFullPath("UuidOutcome.cs"));
+        var sqlite = profiles.Single(candidate => candidate.Profile.Family == DatabaseFamily.Sqlite);
+        var uuidCompilation = basis.AddSyntaxTrees(uuidTree);
+        var uuid = FluentFrontend.Analyze(uuidCompilation, uuidTree, uuidTree.FilePath,
+            Convert.ToHexStringLower(uuidSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, [sqlite],
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).Single();
+        if (uuid.Plan is null || uuid.Plan.Variants.Single().Templates.Count != 1 ||
+            !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(uuidCompilation, uuid.Plan, out _, out _))
+            throw new InvalidDataException("A captured nullable UUID default must retain its SQL/JSON result and wrapper: " + uuid.Diagnostic);
+        const string composed = """
+            #nullable enable
+            using Korda.Orm; using Korda.Orm.Execution;
+            class TextOutcome {
+                string? Read(OrmSession session, JsonText? document, string? first, string? second) =>
+                    Sql.Select(Sql.JsonValue(Sql.Value(document), Sql.Literal("$.n", SqlTypes.Text)).Returning(SqlTypes.NullableText)
+                        .DefaultOnEmpty(Sql.Coalesce(Sql.Value(first, SqlTypes.NullableText), Sql.Value(second, SqlTypes.NullableText))
+                            .Cast(SqlTypes.NullableText))).Single(session);
+            }
+            """;
+        var textSource = SourceText.From(composed, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var textTree = CSharpSyntaxTree.ParseText(textSource, path: Path.GetFullPath("TextOutcome.cs"));
+        var textCompilation = basis.WithOptions(basis.Options.WithSpecificDiagnosticOptions(
+            basis.Options.SpecificDiagnosticOptions.SetItem("CS8620", ReportDiagnostic.Error))).AddSyntaxTrees(textTree);
+        var typed = FluentFrontend.Analyze(textCompilation, textTree, textTree.FilePath,
+            Convert.ToHexStringLower(textSource.GetChecksum().AsSpan()), SqlPrecompilePolicy.Require, [sqlite],
+            MethodBindingCatalog.Core.Bindings, MethodBindingCatalog.Core.Matches, default).Single();
+        if (typed.Plan is null || !Korda.Orm.Compiler.Emission.CompiledSiteEmitter.TryEmit(textCompilation, typed.Plan, out var typedEdit, out _))
+            throw new InvalidDataException("A nullable text fallback must retain its cast: " + typed.Diagnostic);
+        Korda.Orm.Compiler.Rewrite.RewriteVerifier.Apply(textCompilation, [typedEdit]);
         const string rejected = """
             using Korda.Orm; using Korda.Orm.Execution;
             class BadOutcome {

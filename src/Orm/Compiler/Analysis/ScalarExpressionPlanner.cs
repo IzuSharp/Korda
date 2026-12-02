@@ -69,7 +69,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         }
         if (id is "atom.a04.true" or "atom.a04.false" or "atom.a04.unknown" or "atom.a04.noCondition" && call.Arguments.IsEmpty)
             return new(binding, call, null, null, [], []);
-        if (id is "document.is-json" or "document.is-not-json" or "model.e13.isjson.replace-field" &&
+        if ((id is "document.is-json" or "document.is-not-json" ||
+            binding.SemanticRecipeId == "Korda.Orm.JsonModelOperations.WithIsJsonField") &&
             call.TargetMethod.TypeArguments is [var documentOperand] && documentOperand.SpecialType != SpecialType.System_String && DocumentScalar.Find(documentOperand) is null)
             return Reject(call, "ORMPC012", "The JSON test requires a proved text or document operand.");
         if (id is "atom.a04.isTrue" or "atom.a04.isFalse" &&
@@ -268,10 +269,12 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                 "document.jsonb-array-length" or "document.jsonb-key-exists" or
                 "model.e13.jsonbarraylength.replace-field" or "model.e13.jsonbkeyexists.replace-key" or
                 "model.e13.jsonbkeyexists.replace-json" => "jsonb",
+                "document.is-json" or "model.e13.isjson.replace-field" => "isjson",
+                "document.is-not-json" or "model.e13.isnotjson.replace-field" => "isnotjson",
                 _ => null
             };
-            if (documentReceiver is null) return Reject(call, "ORMPC008", "The receiver is not a JSON array length or key test.");
-            var route = binding.ReceiverOperations.Single(item => item.ReceiverKind == documentReceiver);
+            var route = binding.ReceiverOperations.SingleOrDefault(item => item.ReceiverKind == documentReceiver);
+            if (route is null) return Reject(call, "ORMPC008", "This document accessor cannot inspect the proved receiver.");
             return modelPlan with { Binding = binding with { OperationId = route.OperationId, AvailabilityId = route.AvailabilityId } };
         }
         if (DocumentScalar.ModelRead(id) || DocumentScalar.ModelReplace(id))
@@ -301,7 +304,22 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
                     return Reject(descriptor.Value, "ORMPC004", "SQL/JSON RETURNING needs a known SQL type.");
             }
             var option = Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);
-            return option is null ? null : option with { ConstantValue = new DocumentOption(source, member) };
+            if (option is null) return null;
+            string? receiverOperation = null;
+            if (id == "document.returning")
+            {
+                var compiler = new ScalarFieldCompiler(Captures.ToImmutable(), Int32Descriptor, TextDescriptor);
+                try
+                {
+                    var receiver = compiler.ProjectedField(option.Operands[0], source, null);
+                    var documentKind = StructuralDocumentConstructor.ReceiverKind(receiver, call);
+                    var route = binding.ReceiverOperations.Single(item => item.ReceiverKind == documentKind);
+                    receiverOperation = route.OperationId;
+                }
+                catch (StructuralSqlOperand.Unproved invalid) { return Reject(call, "ORMPC008", invalid.Message); }
+                catch (ScalarValidationException invalid) { return Reject(invalid.Origin, "ORMPC008", invalid.Message); }
+            }
+            return option with { ConstantValue = new DocumentOption(source, member, receiverOperation) };
         }
         if (DocumentScalar.Function(id).HasValue)
             return Composite(call, binding, null, call.TargetMethod.Parameters.Length, false, parentGroup);

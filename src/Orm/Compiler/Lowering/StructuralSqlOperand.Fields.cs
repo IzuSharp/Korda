@@ -31,6 +31,8 @@ internal sealed partial class StructuralSqlOperand
         Field<double?> f => Select(f, second),
         Field<decimal> f => Select(f, second),
         Field<decimal?> f => Select(f, second),
+        Field<Guid> f => Select(f, second),
+        Field<Guid?> f => Select(f, second),
         Field<DateOnly> f => Select(f, second),
         Field<DateOnly?> f => Select(f, second),
         Field<TimeOnly?> f => Select(f, second),

@@ -6,12 +6,28 @@ namespace Korda.Orm.Compiler.Catalog;
 
 internal static class JsonOutcomeBinding
 {
-    internal static bool NeedsReceivers(SignatureIdentity method) => method.DeclaringType == "Korda.Orm.JsonModelOperations" && method.MethodName is
+    internal const string ReturningId = "M:Korda.Orm.Sql.Returning``2(Korda.Orm.Field{``0},Korda.Orm.SqlType{``1})";
+    internal static bool NeedsReceivers(SignatureIdentity method) => method.DocumentationId == ReturningId || method.DeclaringType == "Korda.Orm.JsonModelOperations" && method.MethodName is
         "GetJsonOnEmpty" or "WithJsonOnEmpty" or "GetJsonOnError" or "WithJsonOnError" or "GetJsonReturning" or "WithoutJsonReturning";
 
     internal static ImmutableArray<ReceiverOperation> Read(JsonElement row, SignatureIdentity method)
     {
         const string field = "Korda.Orm.Field`1<!!0>";
+        if (method.DocumentationId == ReturningId)
+        {
+            const string recipe = "Korda.Orm.Sql.Returning";
+            if (method.Assembly != typeof(Sql).Assembly.FullName || method.DeclaringType != "Korda.Orm.Sql" ||
+                method.MethodName != "Returning" || method.GenericArity != 2 ||
+                !method.ParameterTypes.SequenceEqual([field, "Korda.Orm.SqlType`1<!!1>"]) ||
+                !method.RefKinds.SequenceEqual(["none", "none"]) || method.ReturnType != "Korda.Orm.Field`1<!!1>" ||
+                row.GetProperty("ReceiverRole").GetString() != "Field" || row.GetProperty("ResultRuleId").GetString() != "field.target-descriptor" ||
+                row.GetProperty("SemanticRecipeId").GetString() != recipe || row.GetProperty("ReplayRecipeId").GetString() != recipe ||
+                row.GetProperty("OperationId").ValueKind != JsonValueKind.Null || row.GetProperty("AvailabilityId").ValueKind != JsonValueKind.Null)
+                throw CatalogValidator.Invalid("SQL/JSON RETURNING requires its declared result type and model receivers.");
+            return JsonAccessBinding.ReadRoutes(row, ["field", "jsonarray", "jsonarrayagg", "jsonarrayquery", "jsonobject", "jsonobjectagg", "jsonquery", "jsonvalue"],
+                kind => kind == "field" ? "document.returning" : "model.e13." + kind + ".replace-returning",
+                kind => kind == "field" ? "default" : "model.e13." + kind + ".replace-returning");
+        }
         bool returning = method.MethodName.EndsWith("Returning", StringComparison.Ordinal);
         bool write = !method.MethodName.StartsWith("Get", StringComparison.Ordinal);
         bool clear = returning && write;

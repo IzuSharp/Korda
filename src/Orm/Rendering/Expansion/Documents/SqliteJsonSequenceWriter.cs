@@ -1,0 +1,95 @@
+using System.Globalization;
+
+namespace Korda.Orm;
+
+internal static class SqliteJsonSequenceWriter
+{
+    internal readonly record struct Step(char Kind, string Path);
+
+    // SQL/JSON lax member access unwraps one array level. Numeric access wraps a
+    // non-array as a singleton. An explicit wildcard consumes one array level.
+    internal static List<Step>? Parse(string path)
+    {
+        if (path.Length == 0 || path[0] != '$') return null;
+        var steps = new List<Step>();
+        for (int i = 1; i < path.Length;)
+        {
+            int start = i;
+            if (path[i++] == '.')
+            {
+                if (i < path.Length && path[i] == '"')
+                {
+                    i++;
+                    while (i < path.Length && path[i] != '"')
+                    {
+                        if (path[i++] == '\\' && i < path.Length) i++;
+                    }
+                    if (i >= path.Length) return null;
+                    i++;
+                }
+                else while (i < path.Length && path[i] is not ('.' or '[')) i++;
+            }
+            else if (path[start] == '[')
+            {
+                int end = path.IndexOf(']', i);
+                if (end < 0) return null;
+                i = end + 1;
+                if (path.AsSpan(start, i - start).SequenceEqual("[*]"))
+                {
+                    steps.Add(new('*', ""));
+                    continue;
+                }
+            }
+            else return null;
+            string? step = SingleTargetJsonPath.Normalize("$" + path[start..i], DatabaseFamily.Sqlite);
+            if (step is null) return null;
+            steps.Add(new(path[start], step));
+        }
+        return steps;
+    }
+
+    // Walk JSON lexemes. json_each provides array indices only, because its SQL
+    // value column rounds large numbers and removes the quotes around strings.
+    internal static void Write(IReadOnlyList<Step> steps, LiteralNode path, bool wrapMultiple, ISqlWriter writer)
+    {
+        if (steps.Count == 0)
+        {
+            writer.Write("SELECT d AS j, NULL AS many");
+            return;
+        }
+        writer.Write("WITH RECURSIVE steps(i, op, p) AS (VALUES ");
+        for (int i = 0; i < steps.Count; i++)
+        {
+            if (i != 0) writer.Write(",");
+            var step = steps[i];
+            writer.Write("(" + i.ToString(CultureInfo.InvariantCulture) + ",'" + step.Kind + "',");
+            writer.Visit(path with { Value = new TypedLiteral.TextValue(step.Path) }, 0);
+            writer.Write(")");
+        }
+        // Duplicate object names follow the last matching member. Removing an
+        // earlier match preserves both the next member and its original JSON number.
+        writer.Write("""
+            ), walk(i, item, ord) AS (
+              SELECT 0,d,''
+              UNION ALL
+              SELECT w.i+1, CASE s.op
+                WHEN '.' THEN (WITH RECURSIVE member(doc, n) AS (
+                  SELECT CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END,0
+                  UNION ALL SELECT json_remove(doc,s.p),n+1 FROM member WHERE json_remove(doc,s.p) -> s.p IS NOT NULL
+                ) SELECT doc -> s.p FROM member ORDER BY n DESC LIMIT 1)
+                WHEN '*' THEN CASE WHEN json_type(w.item)='array' THEN w.item -> CAST(a.key AS INTEGER) ELSE w.item END
+                ELSE CASE WHEN json_type(w.item)='array' THEN w.item -> s.p WHEN s.p IN ('$[0]','$[#-1]') THEN w.item END END,
+                w.ord || printf('%010d',a.key)
+              FROM walk w JOIN steps s ON s.i=w.i
+              JOIN json_each(CASE WHEN s.op IN ('.','*') AND json_type(w.item)='array' THEN w.item ELSE '[0]' END) a
+              WHERE w.item IS NOT NULL
+            )
+            """);
+        if (wrapMultiple)
+            writer.Write(" SELECT min(item) AS j, CASE WHEN count(*)>1 THEN '[' || group_concat(item, ',' ORDER BY ord) || ']' END AS many FROM walk");
+        else
+            writer.Write(" SELECT min(item) AS j, CASE WHEN count(*)>1 THEN 1 END AS many FROM (SELECT item FROM walk");
+        writer.Write(" WHERE item IS NOT NULL AND i=" + steps.Count.ToString(CultureInfo.InvariantCulture));
+        if (!wrapMultiple) writer.Write(" LIMIT 2)");
+    }
+}

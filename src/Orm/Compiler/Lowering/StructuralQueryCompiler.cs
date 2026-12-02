@@ -13,6 +13,13 @@ internal static class StructuralQueryCompiler
     internal static MethodBinding? InputBinding(IInvocationOperation call, KnownMethodMatcher matcher)
     {
         var binding = matcher.Match(call.TargetMethod).Binding;
+        if (binding is { ResultRuleId: "document.nullable-value", ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.SqlChild }] } &&
+            call.TargetMethod.Name is nameof(Sql.JsonValue) or nameof(Sql.JsonbValue) &&
+            call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is IInvocationOperation value &&
+            value.Arguments is [var raw] && DocumentScalar.Find(raw.Parameter!.Type) is not null &&
+            matcher.Match(value.TargetMethod).Binding is { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs",
+                ReplayRecipeId: "Korda.Orm.Compilation.CompiledSqlValues.FromCaptured" })
+            return binding with { ResultRuleId = "document.captured-query" };
         if (binding is not { ResultRuleId: "condition.three-valued", EvaluationRecipeId: "capture.after-inputs",
                 ParameterRoles: [{ Role: ArgumentRole.SqlChild }, { Role: ArgumentRole.RuntimeValue }] } ||
             call.TargetMethod.ContainingType.Name != nameof(FieldOperations) ||
@@ -66,7 +73,11 @@ internal static class StructuralQueryCompiler
                 call.Arguments.Any(a => a.Parameter is { Ordinal: 1, Type.SpecialType: SpecialType.System_String } &&
                 !a.Value.ConstantValue.HasValue)) structuralField = true;
             if (rule == "operator.closed") operatorModel = true;
-            if (rule is "routine.closed" or "aggregate.filter" or "document.closed-query" or "document.closed-access" or "document.closed-change" || nested?.OperationId == "query.qualify") valueInputs = true;
+            if (rule is "routine.closed" or "aggregate.filter" or "document.closed-query" or "document.closed-access" or
+                "document.closed-change" or "document.closed-outcome" || nested?.OperationId == "query.qualify" ||
+                DocumentScalar.OptionalDefault(nested?.OperationId) && call.Arguments.Any(a =>
+                    a.Parameter?.Ordinal == 1 && a.Value.ConstantValue is not { HasValue: true, Value: null }))
+                valueInputs = true;
             if (nested?.OperationId == "atom.a02.value" && (WithinJoinTemplate(call, matcher) || WithinFilterBindings(call, matcher)))
                 valueInputs = true;
             if (nested?.OperationId == "atom.a05.in.fields") valueInputs = true;
