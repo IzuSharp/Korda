@@ -57,13 +57,23 @@ internal static class MySqlJsonPathDefaults
         }
         writer.Write(" END");
         if (text) writer.Write(" AS CHAR CHARACTER SET utf8mb4)");
-        writer.Write(" FROM JSON_TABLE(");
-        if (mysql) writer.Write("CAST(");
-        if (ranges is null) writer.Visit(document, 0);
-        else MySqlJsonSubscriptWriter.Write(document, ranges, writer);
-        if (mysql) writer.Write(" AS JSON)");
-        writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
-            "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + ")");
+        if (ranges is null)
+        {
+            writer.Write(" FROM JSON_TABLE(");
+            if (mysql) writer.Write("CAST(");
+            writer.Visit(document, 0);
+            if (mysql) writer.Write(" AS JSON)");
+            writer.Write(", '$' COLUMNS(present INT EXISTS PATH '" + path + "', v JSON PATH '" + path +
+                "' NULL ON EMPTY ERROR ON ERROR)) AS " + alias + ")");
+        }
+        else
+        {
+            // A computed range is already a JSON array. MySQL does not accept a scalar
+            // subquery as a JSON_TABLE argument. Keep SQL NULL documents as zero input rows.
+            writer.Write(" FROM (SELECT 1 AS present, d.a AS v FROM (SELECT ");
+            MySqlJsonSubscriptWriter.Write(document, ranges, writer);
+            writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + ")");
+        }
         if (!text) writer.Write(", '$')");
 
         void Checked(string value, bool wrap, bool json)
