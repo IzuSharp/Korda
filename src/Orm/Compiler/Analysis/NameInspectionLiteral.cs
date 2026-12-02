@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
@@ -73,6 +74,23 @@ internal static partial class NameInspectionLiteral
 
     private static SqlName? Name(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
+        if (operand is IInvocationOperation alias && matcher.Match(alias.TargetMethod).Binding is
+            { OperationId: "relation.table-alias-model", ReplayRecipeId: "Korda.Orm.TableAliases.GetAlias" })
+        {
+            var recipes = ImmutableArray.CreateBuilder<string>();
+            var reader = new StructuralSqlOperand(matcher, recipes);
+            try
+            {
+                if (reader.Read(alias, alias.Type!) is not SqlName name || reader.TableReads.Count != 0)
+                    throw new UnprovenOperand();
+                var proved = recipes.ToHashSet(StringComparer.Ordinal);
+                foreach (var callInAlias in alias.DescendantsAndSelf().OfType<IInvocationOperation>().Reverse())
+                    if (matcher.Match(callInAlias.TargetMethod).Binding is { ReplayRecipeId: { } recipe } selected && proved.Contains(recipe))
+                        bindings.Add(selected);
+                return name;
+            }
+            catch (StructuralSqlOperand.Unproved) { throw new UnprovenOperand(); }
+        }
         if (operand is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.identifier" } operation)
             return Declaration(operand, matcher, bindings) as SqlName;
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();

@@ -12,6 +12,16 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
     private readonly Dictionary<NestedShapeDescriptor, byte[]> nestedHashes = new(ReferenceEqualityComparer.Instance);
     private static readonly UTF8Encoding Utf8 = new(false, true);
 
+    internal static string TableRoutine(TableRoutineDeclaration routine)
+    {
+        using var bytes = new MemoryStream();
+        using var writer = new BinaryWriter(bytes, Utf8);
+        var signature = new TemplateFingerprint(writer);
+        signature.Text("declared-table-routine-v1");
+        signature.Fields(routine.Name, routine.ParameterTypes, routine.Columns, routine.Volatility, routine.CapabilityId);
+        return Convert.ToHexStringLower(SHA256.HashData(bytes.GetBuffer().AsSpan(0, checked((int)bytes.Length))));
+    }
+
     internal static string Routine(SqlName name, FunctionCategory category, bool distinct, ImmutableArray<SqlTypeDescriptor> parameters,
         SqlTypeDescriptor result, SqlVolatility volatility, string capability)
     {
@@ -314,6 +324,7 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
                 return;
             case CastNode n:
                 Fields(n.Value, n.ResultType, n.ConversionId, n.ValuesParameterType);
+                if (n.SerializeJsonResult) Fields(nameof(n.SerializeJsonResult));
                 return;
             case ChangeColumnDefinition n:
                 Fields(nameof(ChangeColumnDefinition), n.OldName, n.Column, n.Existence, n.IfColumnExists);
@@ -762,6 +773,7 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
             case TableFunctionNode n:
                 Fields(n.Name, n.Operation, n.WithOrdinality, n.OrdinalityColumn, n.Lateral, n.Alias,
                     n.Relation, n.CapabilityId, n.Arguments, n.Columns);
+                if (n.Routine is { } declaration) Text(TableRoutine(declaration));
                 return;
             case TableIndexElement n:
                 Fields(nameof(TableIndexElement), n.Name, n.Definition);

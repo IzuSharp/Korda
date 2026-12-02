@@ -38,7 +38,7 @@ def verify_constraints(family, directory, execute=None, prefix=None):
         sql += ["DROP TABLE ddl_wide_child", "DROP TABLE ddl_wide_parent"]
 
     sql += ["CREATE TABLE ddl_fk_p(id INTEGER PRIMARY KEY)", "INSERT INTO ddl_fk_p VALUES (1),(2)"]
-    if family != "MySql":
+    if family not in {"MySql", "MariaDb"}:
         sql += [read(".implicit-fk.sql")[0], "INSERT INTO ddl_implicit_fk VALUES(2)",
                 modify("INSERT INTO ddl_implicit_fk VALUES (999)")]
         expect("SELECT count(*) FROM ddl_implicit_fk", 1)

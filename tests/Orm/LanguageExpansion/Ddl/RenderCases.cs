@@ -582,11 +582,12 @@ internal static partial class RenderCases
             throw new InvalidOperationException($"Expected {family} '{expected}', got '{w.Sql}'.");
     }
 
-    private static void Reject(DatabaseFamily family, SqlNode node)
+    private static void Reject(DatabaseFamily family, SqlNode node, string? operation = null)
     {
         var w = new Writer(family);
         try { DdlStatementRenderer.TryWrite(node, w); }
-        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-004" && e.Profile == w.Profile && w.Sql.Length == 0) { return; }
+        catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-004" && e.Profile == w.Profile && w.Sql.Length == 0 &&
+            (operation is null || e.Operation == operation)) { return; }
         throw new InvalidOperationException("Unsupported grammar reached the writer.");
     }
 

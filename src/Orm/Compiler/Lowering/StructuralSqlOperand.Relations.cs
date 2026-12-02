@@ -80,7 +80,10 @@ internal sealed partial class StructuralSqlOperand
         }
         if (binding.OperationId == "select.from" && method.ContainingType.Name == nameof(QueryOperations) &&
             ReadArguments() is [Query<object> select, TableLike relation])
+        {
             result = select.From(relation);
+            IncludesStructuralQuery = true;
+        }
         else if (binding.OperationId is "declared.template-child" or "identifier.keyword-part" or "identifier.template-part" &&
             id == "Korda.Orm.SqlTemplatePart.From" &&
             call.Arguments is [var child])
@@ -183,6 +186,15 @@ internal sealed partial class StructuralSqlOperand
                 result = filteredSelect.Where(predicate);
                 IncludesStructuralQuery = true;
             }
+        }
+        else if (binding.OperationId == "query.order" && id == "Korda.Orm.OrderFields.OrderBy" &&
+            method.Parameters is [_, { Type: IArrayTypeSymbol { ElementType.SpecialType: SpecialType.System_Int32 } }])
+        {
+            var source = call.Arguments.Single(a => a.Parameter!.Ordinal == 0);
+            var positions = call.Arguments.Single(a => a.Parameter!.Ordinal == 1);
+            if (Read(source.Value, source.Parameter!.Type) is Query<object> ordered &&
+                Elements(positions.Value) is { } indexes && indexes.All(i => i.ConstantValue is { HasValue: true, Value: int }))
+                result = ordered.OrderBy(indexes.Select(i => (int)i.ConstantValue.Value!).ToArray());
         }
         else if (binding.OperationId == "query.order" && id == "Korda.Orm.QueryOperations.OrderBy" &&
             ReadArguments() is [Query<object> sorted, SortField[] order])

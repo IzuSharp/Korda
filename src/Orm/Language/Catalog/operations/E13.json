@@ -48,7 +48,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -124,7 +127,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -313,7 +319,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -408,7 +417,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -553,7 +565,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -596,7 +611,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -661,7 +679,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -707,7 +728,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -753,7 +777,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -882,7 +909,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -957,7 +987,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -1172,7 +1205,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2641,7 +2677,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -2749,7 +2788,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -3668,7 +3710,8 @@
         "Documents/sqlite_json_paths.py#verify",
         "tests/Orm/Precompile/Corpus/document_function_sources.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write"
       ]
     },
     {
@@ -3733,7 +3776,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -3779,7 +3825,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -3825,7 +3874,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -3954,7 +4006,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -4029,7 +4084,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -5498,7 +5556,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -5606,7 +5667,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -6571,7 +6635,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -6722,7 +6789,10 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Documents/verify.py"
+        "tests/Orm/LanguageExpansion/Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -6780,7 +6850,13 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py",
         "Documents/SqliteJsonPathCases.cs#Run",
-        "Documents/sqlite_json_paths.py#verify"
+        "Documents/sqlite_json_paths.py#verify",
+        "tests/Orm/Precompile/Corpus/json_constructor_returns.py#write",
+        "tests/Orm/Precompile/Corpus/json_aggregate_returns.py#write",
+        "tests/Orm/Precompile/Corpus/json_returning_profiles.py#write",
+        "tests/Orm/Precompile/Corpus/json_binary_results.py#write",
+        "tests/Orm/Precompile/Corpus/json_character_results.py#write",
+        "tests/Orm/Precompile/Corpus/sqlite_json_temporal_carriers.py#write"
       ]
     },
     {
@@ -6823,7 +6899,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -6874,7 +6953,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -6917,7 +6999,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -6968,7 +7053,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7011,7 +7099,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7054,7 +7145,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7097,7 +7191,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7140,7 +7237,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7191,7 +7291,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7242,7 +7345,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7317,7 +7423,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7368,7 +7477,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7411,7 +7523,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7454,7 +7569,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7497,7 +7615,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7540,7 +7661,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7591,7 +7715,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7642,7 +7769,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7717,7 +7847,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7860,7 +7993,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7903,7 +8039,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7954,7 +8093,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -7997,7 +8139,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8048,7 +8193,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8123,7 +8271,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8174,7 +8325,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -8225,7 +8379,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -10576,7 +10733,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12019,7 +12179,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12062,7 +12225,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12105,7 +12271,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12148,7 +12317,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12199,7 +12371,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12250,7 +12425,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12325,7 +12503,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12376,7 +12557,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12419,7 +12603,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12462,7 +12649,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12505,7 +12695,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12556,7 +12749,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12607,7 +12803,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12682,7 +12881,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12771,7 +12973,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12814,7 +13019,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12903,7 +13111,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -12946,7 +13157,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13051,7 +13265,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13102,7 +13319,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13231,7 +13451,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -13282,7 +13505,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14171,7 +14397,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14214,7 +14443,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14257,7 +14489,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14300,7 +14535,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14389,7 +14627,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14432,7 +14673,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14537,7 +14781,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14588,7 +14835,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14639,7 +14889,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14690,7 +14943,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14819,7 +15075,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     },
     {
@@ -14870,7 +15129,10 @@
         }
       ],
       "Fixtures": [
-        "Documents/verify.py"
+        "Documents/verify.py",
+        "tests/Orm/Precompile/Corpus/document_model_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/value_cast_wire.py#verify"
       ]
     }
   ],
@@ -14899,7 +15161,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.Field.isNotJson.e76d9c5630a2e35d702d14b8",
@@ -14925,7 +15188,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSON.data.900e8f911b6d6c81b28191ae",
@@ -14951,8 +15215,8 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The reviewed Contracts carrier accepts one complete strict JSON value within its budgets. Upstream accepts malformed lexical inputs; that permissive standalone Java wrapper is outside the reviewed product contract. data() returns the preserved original validated text."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSON.json.ca2033531ad108b490a1e38a",
@@ -14978,8 +15242,8 @@
           "ReturnType": "Korda.Orm.JsonText"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The reviewed Contracts carrier accepts one complete strict JSON value within its budgets. Upstream accepts malformed lexical inputs; that permissive standalone Java wrapper is outside the reviewed product contract. data() returns the preserved original validated text."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSON.jsonOrNull.4d01fb0c4a189060b11b6328",
@@ -15005,8 +15269,8 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The reviewed Contracts carrier accepts one complete strict JSON value within its budgets. Upstream accepts malformed lexical inputs; that permissive standalone Java wrapper is outside the reviewed product contract. data() returns the preserved original validated text."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSON.valueOf.528a8886891a29ee0c76a833",
@@ -15032,8 +15296,8 @@
           "ReturnType": "Korda.Orm.JsonText"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The reviewed Contracts carrier accepts one complete strict JSON value within its budgets. Upstream accepts malformed lexical inputs; that permissive standalone Java wrapper is outside the reviewed product contract. data() returns the preserved original validated text."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONArrayAggNullStep.absentOnNull.641c0d921c77e536793774a7",
@@ -15059,7 +15323,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONArrayAggNullStep.nullOnNull.4b100df46389d884a65ced8a",
@@ -15085,7 +15350,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONArrayAggOrderByStep.orderBy.ee21f992ee88f85f4204aae0",
@@ -15164,7 +15430,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONArrayAggOrderByStep.orderBy.fa55ba68d1de5eb33875fbc3",
@@ -15197,7 +15464,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONArrayAggReturningStep.returning.0ce4f4be4eb3c2b41e2e1be6",
@@ -15230,7 +15498,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONArrayAgg receiver preserves its explicit result descriptor in its own SQL/JSON semantic node. Four-engine compiled and ordinary consumers check JSON and JSONB identity, text, bounded character results, UTF-8 binary output, SQL NULL and unsupported profile/type combinations."
     },
     {
       "Id": "org.jooq.JSONArrayNullStep.absentOnNull.f658cf8fb0414a15f2abda2b",
@@ -15256,7 +15525,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONArrayNullStep.nullOnNull.5f9b2d44e804a1ad70a4be4c",
@@ -15282,7 +15552,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONArrayQueryNullStep.absentOnNull.fb7f2176f0e259be36d05a55",
@@ -15308,7 +15579,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONArrayQueryNullStep.nullOnNull.a07be323bff71f796b0eace0",
@@ -15334,7 +15606,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONArrayQueryReturningStep.returning.123abae578f565e46045ae17",
@@ -15367,7 +15640,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONArrayQuery receiver preserves its explicit result descriptor in its own SQL/JSON semantic node. Four-engine compiled and ordinary consumers check JSON and JSONB identity, text, bounded character results, UTF-8 binary output, SQL NULL and unsupported profile/type combinations."
     },
     {
       "Id": "org.jooq.JSONArrayReturningStep.returning.123abae578f565e46045ae17",
@@ -15400,7 +15674,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONArray receiver preserves its explicit result descriptor in its own SQL/JSON semantic node. Four-engine compiled and ordinary consumers check JSON and JSONB identity, text, bounded character results, UTF-8 binary output, SQL NULL and unsupported profile/type combinations."
     },
     {
       "Id": "org.jooq.JSONB.data.900e8f911b6d6c81b28191ae",
@@ -15426,8 +15701,8 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The reviewed Contracts carrier accepts one complete strict JSON value within its budgets. Upstream accepts malformed lexical inputs; that permissive standalone Java wrapper is outside the reviewed product contract. data() returns the preserved original validated text."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONB.jsonb.132857a666894f65c6e2699d",
@@ -15453,8 +15728,8 @@
           "ReturnType": "Korda.Orm.JsonbText"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The reviewed Contracts carrier accepts one complete strict JSON value within its budgets. Upstream accepts malformed lexical inputs; that permissive standalone Java wrapper is outside the reviewed product contract. data() returns the preserved original validated text."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONB.jsonbOrNull.805ec255731d19fc11a653cc",
@@ -15480,8 +15755,8 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The reviewed Contracts carrier accepts one complete strict JSON value within its budgets. Upstream accepts malformed lexical inputs; that permissive standalone Java wrapper is outside the reviewed product contract. data() returns the preserved original validated text."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONB.valueOf.951ef45c90b67f817baeb9c7",
@@ -15507,8 +15782,8 @@
           "ReturnType": "Korda.Orm.JsonbText"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The reviewed Contracts carrier accepts one complete strict JSON value within its budgets. Upstream accepts malformed lexical inputs; that permissive standalone Java wrapper is outside the reviewed product contract. data() returns the preserved original validated text."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONEntry.$key.28ead7658f6abec386d2d56c",
@@ -15542,7 +15817,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONEntry.$value.eb993d3a66d1cda5844eef9c",
@@ -15576,7 +15852,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONEntry.key.dbdbfebb9a7d329c188a8c10",
@@ -15610,7 +15887,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONEntry.value.75e494a0c2c989e0c1865485",
@@ -15644,7 +15922,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONEntryValueStep.value.6233a7ec84034516fa5f3959",
@@ -15677,7 +15956,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.JSONEntryValueStep.value.d1889aefdfe77af0150249bf, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.JSONEntryValueStep.value.97809d7fb192315a34867bca",
@@ -15710,7 +15990,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.JSONEntryValueStep.value.d1889aefdfe77af0150249bf, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.JSONEntryValueStep.value.d1889aefdfe77af0150249bf",
@@ -15736,7 +16017,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONObjectAggNullStep.absentOnNull.629740ebc037266c56226ad5",
@@ -15762,7 +16044,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONObjectAggNullStep.nullOnNull.c0b5ae7e3a3ca877385e4f96",
@@ -15788,7 +16071,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONObjectAggReturningStep.returning.0ce4f4be4eb3c2b41e2e1be6",
@@ -15821,7 +16105,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONObjectAgg receiver preserves its explicit result descriptor in its own SQL/JSON semantic node. Four-engine compiled and ordinary consumers check JSON and JSONB identity, text, bounded character results, UTF-8 binary output, SQL NULL and unsupported profile/type combinations."
     },
     {
       "Id": "org.jooq.JSONObjectNullStep.absentOnNull.d1b3e4afab5bd8ab7a1e091e",
@@ -15847,7 +16132,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONObjectNullStep.nullOnNull.83de6568aafe93e1a30fcf27",
@@ -15873,7 +16159,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONObjectReturningStep.returning.123abae578f565e46045ae17",
@@ -15906,7 +16193,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONObject receiver preserves its explicit result descriptor in its own SQL/JSON semantic node. Four-engine compiled and ordinary consumers check JSON and JSONB identity, text, bounded character results, UTF-8 binary output, SQL NULL and unsupported profile/type combinations."
     },
     {
       "Id": "org.jooq.JSONQueryOnStep.errorOnEmpty.6636f29ec5c1bdbdc35ef017",
@@ -16112,7 +16400,8 @@
           "ReturnType": "Korda.Orm.JsonValueDefaultStep`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.JSONValueOnStep.errorOnEmpty.111d2a66a6263e0f3d44da25",
@@ -16275,7 +16564,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonArray.0267da581901b1917cb13f4a",
@@ -16301,7 +16591,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonArray.4a53a002748eb400ca8c68a2",
@@ -16327,7 +16618,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonArrayAgg.b8bb748dee3a676df6febfec",
@@ -16353,7 +16645,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonArrayAggDistinct.45f7abde94dc46eb1e0ddf02",
@@ -16379,7 +16672,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonArrayLength.37987ca7bf83e05a58e265f4",
@@ -16489,7 +16783,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonEntry.4f08b6d0714b7ab693c3cf2b, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonEntry.4f08b6d0714b7ab693c3cf2b",
@@ -16522,7 +16817,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonEntry.5ad4f8d296fd0d000f10b3fe",
@@ -16555,7 +16851,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonEntry.4f08b6d0714b7ab693c3cf2b, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonEntry.85e4b5dfaaff22a8390e97dd",
@@ -16581,7 +16878,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonEntry.4f08b6d0714b7ab693c3cf2b, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonEntry.b77188246f0daae47abf9dde",
@@ -16621,7 +16919,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonEntry.4f08b6d0714b7ab693c3cf2b, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonEntry.c403c8ed0fa2342f457ec6ec",
@@ -16661,7 +16960,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonEntry.4f08b6d0714b7ab693c3cf2b, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonEntry.f8d98a1ae9f4bdf218a07b84",
@@ -16701,7 +17001,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonEntry.4f08b6d0714b7ab693c3cf2b, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonExists.0a1b52dd967df7f4ab8fae46",
@@ -18059,7 +18360,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObject.2f2b47ff1e2bba1170a239a1",
@@ -18085,7 +18387,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObject.56c7765a1b14b07fe73d5d94",
@@ -18125,7 +18428,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonObject.2f2b47ff1e2bba1170a239a1, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObject.789794393561da45648aa408",
@@ -18158,7 +18462,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonObject.2f2b47ff1e2bba1170a239a1, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObject.b92f3dc880ba3455a1490f19",
@@ -18184,7 +18489,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonObject.2f2b47ff1e2bba1170a239a1, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObject.c975a513b1ea00d1e1a35ddb",
@@ -18210,7 +18516,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObject.fb06d388d272794a20239241",
@@ -18243,7 +18550,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonObject.2f2b47ff1e2bba1170a239a1, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObjectAgg.15be32cd59ad8ce818eadb98",
@@ -18269,7 +18577,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObjectAgg.74b10d3750aa94126ac08bc5",
@@ -18302,7 +18611,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonObjectAgg.15be32cd59ad8ce818eadb98, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObjectAgg.82740e70f52f41006740b9ec",
@@ -18335,7 +18645,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonObjectAgg.15be32cd59ad8ce818eadb98, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonObjectAgg.f70c3e2d4edfbee6c97cb64e",
@@ -18361,7 +18672,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonObjectAgg.15be32cd59ad8ce818eadb98, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonQuery.7999623b0e7923ac1f113cf1",
@@ -19205,7 +19517,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbArray.c16394c8eb34fbac9df03f80",
@@ -19231,7 +19544,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbArray.ff4b041a9231270251b827d2",
@@ -19257,7 +19571,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbArrayAgg.610fd60370ae26b959911c15",
@@ -19283,7 +19598,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbArrayAggDistinct.2b5ad3ded9e192a0d250c73d",
@@ -19309,7 +19625,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbArrayLength.3d79bff560012793a0da14d3",
@@ -20737,7 +21054,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonbObject.b959b7f22080c33e280081b9, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObject.877f8a3ac2b19ac5c32850ce",
@@ -20777,7 +21095,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonbObject.b959b7f22080c33e280081b9, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObject.ae50c9458234da56a4298ec7",
@@ -20810,7 +21129,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonbObject.b959b7f22080c33e280081b9, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObject.b959b7f22080c33e280081b9",
@@ -20836,7 +21156,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObject.c2e9948b983f456761c52e33",
@@ -20869,7 +21190,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonbObject.b959b7f22080c33e280081b9, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObject.e595d1275adc52b554984324",
@@ -20895,7 +21217,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObject.f983176a08e1542360398af7",
@@ -20921,7 +21244,8 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.JsonbText>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObjectAgg.8191cc3555a14e4751fc92fd",
@@ -20954,7 +21278,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonbObjectAgg.d2e7ba26d4954e029706c2ca, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObjectAgg.86e903232049ec16376ced07",
@@ -20980,7 +21305,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonbObjectAgg.d2e7ba26d4954e029706c2ca, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObjectAgg.d2e7ba26d4954e029706c2ca",
@@ -21006,7 +21332,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbObjectAgg.d6e71147f00301047716bfbb",
@@ -21039,7 +21366,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<Korda.Orm.JsonbText>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.jsonbObjectAgg.d2e7ba26d4954e029706c2ca, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.jsonbQuery.73610ddf350798baa480bde4",
@@ -21883,7 +22211,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.noJsonEntry.939ac0c32b25e3852707efe4, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.noJsonEntry.2a7e0801afcc0d7f03be5f9f",
@@ -21901,7 +22230,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.noJsonEntry.939ac0c32b25e3852707efe4",
@@ -21927,7 +22257,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.DSL.noJsonEntry.ff9f92e3cc587b4c304ed8ff",
@@ -21953,7 +22284,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to org.jooq.impl.DSL.noJsonEntry.939ac0c32b25e3852707efe4, preserving the ordered entry, field, query or type argument. Both mapped call shapes execute in the source catalog fixture."
     },
     {
       "Id": "org.jooq.impl.QOM.IsJson.$field.3d3cd70220824845b2b9e617",
@@ -21986,8 +22318,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.IsJson.$field.82a443b4a0aa10349a8be634",
@@ -22013,8 +22345,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.IsNotJson.$field.82a443b4a0aa10349a8be634",
@@ -22040,8 +22372,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.IsNotJson.$field.c688b3f3cee58e9a85280c7f",
@@ -22074,8 +22406,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArray.$fields.9a9ff0689ea7b15e251c54bf",
@@ -22108,8 +22440,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArray.$fields.eb4c1ee791fff8e26d82468e",
@@ -22135,8 +22467,8 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlFieldOperand>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArray.$onNull.61d3f85620dceb5405c8e395",
@@ -22162,8 +22494,8 @@
           "ReturnType": "Korda.Orm.JsonNullOption"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArray.$onNull.7fa2a1eae9f6c1a0316a9ca6",
@@ -22196,8 +22528,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArray.$returning.7be332ec42a9522a9f5681b3",
@@ -22223,8 +22555,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArray.$returning.c0914ff45742bc480e030303",
@@ -22280,8 +22612,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArray.$type.46381305e2cc461ea95975d1",
@@ -22314,8 +22646,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArray.$type.968092c0a9ec2d4b7dcc7ee1",
@@ -22341,8 +22673,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayAgg.$distinct.dab3d5d625600d7386a12bb7",
@@ -22368,8 +22700,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayAgg.$field.2c1c9f3e3ceef9802ece73e9",
@@ -22402,8 +22734,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayAgg.$field.82a443b4a0aa10349a8be634",
@@ -22429,8 +22761,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayAgg.$onNull.0ff221f3b5aca88099804013",
@@ -22463,8 +22795,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayAgg.$onNull.61d3f85620dceb5405c8e395",
@@ -22490,8 +22822,8 @@
           "ReturnType": "Korda.Orm.JsonNullOption"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayAgg.$returning.7be332ec42a9522a9f5681b3",
@@ -22517,8 +22849,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayAgg.$returning.813719771a076233b9486e57",
@@ -22574,8 +22906,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayLength.$field.44acf923118703e7ba5c0027",
@@ -22669,8 +23001,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayQuery.$onNull.61d3f85620dceb5405c8e395",
@@ -22696,8 +23028,8 @@
           "ReturnType": "Korda.Orm.JsonNullOption"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayQuery.$returning.7be332ec42a9522a9f5681b3",
@@ -22723,8 +23055,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayQuery.$returning.c3069678387d4f5c1ea750a7",
@@ -22780,8 +23112,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayQuery.$select.3f6db4a62abc5589baba534d",
@@ -22814,8 +23146,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayQuery.$select.a94402800f38c3caa4d41d9d",
@@ -22848,8 +23180,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayQuery.$type.14fb0e3bb43fa4003573aca5",
@@ -22882,8 +23214,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONArrayQuery.$type.968092c0a9ec2d4b7dcc7ee1",
@@ -22909,8 +23241,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONBArrayLength.$field.53ad170114f3f9ade71295fb",
@@ -25193,8 +25525,8 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlJsonEntry>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObject.$entries.77117a73d5e530a26e5e7832",
@@ -25227,8 +25559,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObject.$onNull.61d3f85620dceb5405c8e395",
@@ -25254,8 +25586,8 @@
           "ReturnType": "Korda.Orm.JsonNullOption"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObject.$onNull.8f33574a4c0da0ca66384693",
@@ -25288,8 +25620,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObject.$returning.494e7fa7249e68a883332942",
@@ -25345,8 +25677,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObject.$returning.7be332ec42a9522a9f5681b3",
@@ -25372,8 +25704,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObject.$type.5cd55e3e0758a5218fdef90f",
@@ -25406,8 +25738,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObject.$type.968092c0a9ec2d4b7dcc7ee1",
@@ -25433,8 +25765,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObjectAgg.$entry.6de92570328da44ab559c1e4",
@@ -25467,8 +25799,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObjectAgg.$entry.87e90fb2162af847b3df833a",
@@ -25494,8 +25826,8 @@
           "ReturnType": "Korda.Orm.SqlJsonEntry"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObjectAgg.$onNull.61d3f85620dceb5405c8e395",
@@ -25521,8 +25853,8 @@
           "ReturnType": "Korda.Orm.JsonNullOption"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObjectAgg.$onNull.f488dd6872bdad23e41f14e4",
@@ -25555,8 +25887,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObjectAgg.$returning.0a26ba5bbd5c8f9753f9f9b9",
@@ -25612,8 +25944,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONObjectAgg.$returning.7be332ec42a9522a9f5681b3",
@@ -25639,8 +25971,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$json.806508a74162b8666b52c4e9",
@@ -25734,8 +26066,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$onEmpty.92626ded93a01b17a669d696",
@@ -25761,8 +26093,8 @@
           "ReturnType": "Korda.Orm.JsonPathOutcome"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$onError.36b65b8619640ca7750b50e7",
@@ -25795,8 +26127,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$onError.e47bceaf6092d2db2f0094cd",
@@ -25822,8 +26154,8 @@
           "ReturnType": "Korda.Orm.JsonPathOutcome"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$path.14bb8cb2eecb2aff6aa0627d",
@@ -25910,8 +26242,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$returning.f341a6ca9651d27d884bcfd9",
@@ -25967,8 +26299,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$type.968092c0a9ec2d4b7dcc7ee1",
@@ -25994,8 +26326,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONQuery.$type.bbcd07edbbd4abb4e65c2e8d",
@@ -26028,8 +26360,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONRemove.$field.a275da14fe75d511282704e2",
@@ -26604,8 +26936,8 @@
           "ReturnType": "Korda.Orm.JsonPathOutcome"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$onEmpty.b8534dd2a7947a10c6e70e8f",
@@ -26638,8 +26970,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$onEmptyDefault.a1d469cde0a4420064e809e3",
@@ -26665,8 +26997,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$onEmptyDefault.f946ded03ce49076291718ad",
@@ -26699,8 +27031,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$onError.9a4e7f3c77deb8b9b2f1e8cb",
@@ -26733,8 +27065,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$onError.b8455a038d73a0df45b221b5",
@@ -26760,8 +27092,8 @@
           "ReturnType": "Korda.Orm.JsonPathOutcome"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$onErrorDefault.a6b6931ad89dea7c6efd98f6",
@@ -26787,8 +27119,8 @@
           "ReturnType": "Korda.Orm.SqlFieldOperand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$onErrorDefault.b07f02e654f31d68410f3ceb",
@@ -26821,8 +27153,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$path.32a70d5bf134d0446ed382d8",
@@ -26909,8 +27241,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$returning.cd1139ee482216eb6164acdc",
@@ -26966,8 +27298,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$type.968092c0a9ec2d4b7dcc7ee1",
@@ -26993,8 +27325,8 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     },
     {
       "Id": "org.jooq.impl.QOM.JSONValue.$type.ff6bf57a5d230b318f27a339",
@@ -27027,8 +27359,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Declared QOM operand, accessor or structural helper. Inherited members resolve through the recorded parameterized supertype edges."
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped constructor, path policy or receiver operation and its resulting document, scalar or SQL type on each mandatory profile."
     }
   ],
   "SourceEntries": [

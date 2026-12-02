@@ -1,9 +1,11 @@
 using System.Collections.Immutable;
 using System.Text;
 using System.Text.Json;
+using Korda.Orm;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Catalog;
 using Korda.Orm.Compiler.Emission;
+using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -14,14 +16,39 @@ internal static class DegreeSourceCases
 {
     private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended,
         bool? Distinct, string? SelectedOperation, bool NoSupportedProfile, int MaterializedRecordProducers,
-        string? Scenario, bool RenderAndBind, string? ExpectedDiagnostic);
+        string? Scenario, bool RenderAndBind, string? ExpectedDiagnostic, bool ReversedOperands);
 
-    internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog)
+    internal static void VerifyDeclaredValues(string directory, CSharpCompilation basis, MethodBindingCatalog catalog)
+    {
+        var pair = new SqlFunctionSignature<int>(Sql.Name("korda_fixture_pair"), SqlTypes.Int32, "fixture.pair",
+            RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor, SqlTypes.Int32.Descriptor);
+        var count = new SqlFunctionSignature<long>(Sql.UnquotedName("count"), SqlTypes.Int64, "fixture.count",
+            RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor);
+        Verify(directory, "routine-composite-sources.json", basis, catalog,
+            profile => profile.WithScalarRoutine(pair).WithAggregateRoutine(count, allowDistinct: true));
+    }
+
+    internal static void VerifyResultFunctions(string directory, CSharpCompilation basis, MethodBindingCatalog catalog)
+    {
+        var function = new SqlTableFunctionSignature<DynamicRecord>(Sql.Name("set routines", "numbers"),
+            Sql.RecordType(new IField[] { Sql.Zero().As("reading"), Sql.Literal<string?>(null, SqlTypes.NullableText).As("label") }),
+            "fixture.result-function", RoutineVolatility.Immutable, SqlTypes.Int32.Descriptor);
+        var baseline = MathProfileCases.Profiles(false).Single(candidate => candidate.Profile.Family == DatabaseFamily.PostgreSql).Profile;
+        var declaration = baseline.WithTableRoutine(function).Settings.Single(setting => setting.Value == "table");
+        if (declaration.Key != "korda.routine.v1.be82c7226016ec94dc444254098d30d2d91872ddc6c2390245ca654218a4b931")
+            throw new InvalidDataException($"The set-returning declaration changed its profile identity: {declaration.Key}");
+        Verify(directory, "result-function-sources.json", basis, catalog,
+            profile => profile.Family == DatabaseFamily.PostgreSql ? profile.WithTableRoutine(function) : profile);
+    }
+
+    internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog,
+        Func<SqlProfile, SqlProfile>? configure = null, ImmutableArray<ProfileCandidate> selectedProfiles = default)
     {
         var cases = JsonSerializer.Deserialize<Case[]>(File.ReadAllBytes(Path.Combine(directory, manifest)),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
         var symbols = catalog.Bindings.ToDictionary(binding => binding.DocumentationId);
-        var profiles = MathProfileCases.Profiles(false).Select(p => p with { Opportunistic = true }).ToImmutableArray();
+        var availableProfiles = selectedProfiles.IsDefault ? MathProfileCases.Profiles(false) : selectedProfiles;
+        var profiles = availableProfiles.Select(p => p with { Opportunistic = true, Profile = configure?.Invoke(p.Profile) ?? p.Profile }).ToImmutableArray();
         var failures = new List<string>();
         foreach (var group in cases.GroupBy(row => row.Group))
         {
@@ -47,19 +74,33 @@ internal static class DegreeSourceCases
                     site.Site.Root.Syntax.Ancestors().OfType<LocalDeclarationStatementSyntax>().Any()).ToArray();
                 if (producers.Count(site => site.Site.Policy == Korda.Orm.SqlPrecompilePolicy.Off) != expectedProducers ||
                     producers.Length != 2 * expectedProducers || producers.Any(site => site.Site.Policy != Korda.Orm.SqlPrecompilePolicy.Off &&
-                        site.Plan is null && site.Diagnostic?.Code != "ORMPC012"))
-                    throw new InvalidDataException("The expected physical record producers changed.");
+                        site.Plan is null && (manifest == "routine-composite-sources.json" || site.Diagnostic?.Code != "ORMPC012")))
+                    throw new InvalidDataException("The expected physical record producers changed: " +
+                        string.Join(", ", producers.Select(p => p.Diagnostic?.ToString() ?? p.Site.Policy.ToString())));
                 sites = [.. sites.Except(producers)];
             }
             int boundQueries = group.Count(row => row.Scenario is "PostgreSql" or "Sqlite" or "MySql" or "MariaDb");
             if (boundQueries != 0)
             {
                 var helpers = sites.Where(IsExplicitBindingHelper).ToArray();
+                // A refused, explicitly selected setting profile leaves the two original helper
+                // calls outside an executable replacement. Neither may publish its own plan.
+                if (manifest == "explicit-setting-sources.json")
+                {
+                    var refused = group.Where(row => row.ExpectedDiagnostic == "ORMPC009")
+                        .Select(row => declarations[row.Method].Span).ToArray();
+                    var retained = helpers.Where(h => h.Site.Policy != Korda.Orm.SqlPrecompilePolicy.Off).ToArray();
+                    if (retained.Any(h => h.Plan is not null || h.Diagnostic?.Code != "ORMPC012") ||
+                        refused.Any(span => retained.Count(h => span.Contains(h.Site.SourceSpan)) != 2) ||
+                        retained.Length != 2 * refused.Length)
+                        throw new InvalidDataException("The refused setting lost its original render or bind boundary.");
+                    helpers = [.. helpers.Except(retained)];
+                }
                 int combined = group.Count(row => row.RenderAndBind);
                 int singleCall = helpers.Count(item => item.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.RenderAndBind``", StringComparison.Ordinal));
                 if (singleCall != combined || helpers.Length != 2 * boundQueries - combined ||
                     helpers.Any(item => item.Site.Policy != Korda.Orm.SqlPrecompilePolicy.Off))
-                    throw new InvalidDataException("The ordinary bound query lost its original render and bind operations.");
+                    throw new InvalidDataException($"The original render/bind operations of {group.Key} changed. Expected {boundQueries} bound declarations, observed " + string.Join(", ", helpers.GroupBy(h => (h.Site.TerminalSymbolId, h.Site.Policy, h.Diagnostic?.Code)).Select(g => $"{g.Key} x{g.Count()}")));
                 sites = [.. sites.Where(site => !IsExplicitBindingHelper(site))];
             }
             if (sites.Length != 2 * group.Count() || sites.Count(s => s.Site.Policy == Korda.Orm.SqlPrecompilePolicy.Off) != group.Count())
@@ -88,12 +129,23 @@ internal static class DegreeSourceCases
                         string.Join(", ", candidates.Select(m => m.GetDocumentationCommentId())));
                     continue;
                 }
+                if (row.ReversedOperands)
+                {
+                    foreach (var template in site.Plan.Variants.Single().Templates.Values)
+                    {
+                        var numbers = System.Text.RegularExpressions.Regex.Matches(template.Sql, @"\b(11|22)\b");
+                        if (!numbers.Select(number => number.Value).SequenceEqual(["22", "11"]))
+                            failures.Add($"{row.Source} lost its reversed operands: {template.Sql}");
+                    }
+                }
+                if (manifest == "implicit-key-sources.json")
+                    ForeignKeyDegreeCases.CheckImplicitProfile(row.Scenario!, site, profiles);
                 if (row.SelectedOperation is { } selected &&
                     site.Plan.ScalarExpression?.SelectedMetadataOperations().Contains(selected) != true &&
                     site.Plan.StructuralQuery?.ReceiverOperations.Values.Contains(selected) != true &&
                     site.Plan.Ddl?.ReceiverOperations.Values.Contains(selected) != true)
                     failures.Add(row.Source + " did not select its declared receiver operation " + selected);
-                if ((row.SelectedOperation is not null || manifest == "insert-models.json") &&
+                if ((row.SelectedOperation is not null || manifest is "insert-models.json" or "numeric-field-sources.json") &&
                     !CompiledSiteEmitter.TryEmit(compilation, site.Plan, out _, out var miss))
                     failures.Add(row.Source + " could not replay its selected metadata calls: " + miss);
                 if (row.Distinct is bool distinct && site.Plan.Variants.Single().Templates.Values.Any(template =>
@@ -114,6 +166,8 @@ internal static class DegreeSourceCases
     }
 
     private static bool IsExplicitBindingHelper(FrontendSite site) =>
+        site.Site.TerminalSymbolId is "M:Korda.Orm.RenderedMutationTemplate.Bind(Korda.Orm.ParameterValues)"
+            or "M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)" ||
         site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.TemplateBindingExtensions.Bind``", StringComparison.Ordinal) ||
         site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.Render``", StringComparison.Ordinal) ||
         site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.SqlRenderer.RenderAndBind``", StringComparison.Ordinal);

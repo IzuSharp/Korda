@@ -21,13 +21,35 @@ import failed_host
 import generated_input
 import missing_binding_modes
 import schema_projection
+import sqlite_json_temporal_results
 import schema_diagnostic_sites
 import schema_profile_selection
 import physical_parameters
 import seek_writers
+import vendor_binary
+import numeric_fields
+import numeric_scalars
 import foreign_keys
 import write_sources
 import with_mutations
+import grouping_declarations
+import temporal_session
+import select_models
+import with_queries
+import series_sources
+import value_relations
+import routine_controls
+import explicit_settings
+import alias_hints
+import sample_sources
+import filtered_tables
+import locator_declarations
+import json_aggregate_results
+import json_binary_results_sdk
+import json_character_results_sdk
+import json_returning_profile_results
+import json_constructor_results
+import table_function_declarations
 import profile_dispositions
 import query_work
 import rejected_outputs
@@ -232,15 +254,37 @@ def verify(root):
         run("dotnet", "run", "--file", reader, "--", app / "bin/Release/net11.0/linux-x64/Consumer.pdb", source_folder, algorithm)
     check_pdb()
     missing_binding_modes.verify(root, app / "NuGet.Config", VERSION, run)
+    sqlite_json_temporal_results.verify(root, app / "NuGet.Config", VERSION, env, run)
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
     schema_diagnostic_sites.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     site_input_changes.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
+    vendor_binary.verify(root, app / "NuGet.Config", VERSION, env, run)
+    numeric_fields.verify(root, app / "NuGet.Config", VERSION, env, run)
+    numeric_scalars.verify(root, app / "NuGet.Config", VERSION, env, run)
     compound_queries.verify(root, app / "NuGet.Config", VERSION, env, run)
     foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
     write_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     with_mutations.verify(root, app / "NuGet.Config", VERSION, env, run)
+    grouping_declarations.verify(root, app / "NuGet.Config", VERSION, env, run)
+    with_queries.verify(root, app / "NuGet.Config", VERSION, env, run)
+    select_models.verify(root, app / "NuGet.Config", VERSION, env, run)
+    temporal_session.verify(root, app / "NuGet.Config", VERSION, env, run)
+    series_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
+    value_relations.verify(root, app / "NuGet.Config", VERSION, env, run)
+    routine_controls.verify(root, app / "NuGet.Config", VERSION, env, run)
+    explicit_settings.verify(root, app / "NuGet.Config", VERSION, env, run)
+    alias_hints.verify(root, app / "NuGet.Config", VERSION, env, run)
+    sample_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
+    filtered_tables.verify(root, app / "NuGet.Config", VERSION, env, run)
+    locator_declarations.verify(root, app / "NuGet.Config", VERSION, env, run)
+    json_returning_profile_results.verify(root, app / "NuGet.Config", VERSION, env, run)
+    json_character_results_sdk.verify(root, app / "NuGet.Config", VERSION, env, run)
+    json_binary_results_sdk.verify(root, app / "NuGet.Config", VERSION, env, run)
+    json_aggregate_results.verify(root, app / "NuGet.Config", VERSION, env, run)
+    json_constructor_results.verify(root, app / "NuGet.Config", VERSION, env, run)
+    table_function_declarations.verify(root, app / "NuGet.Config", VERSION, env, run)
     physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
     table_ddl_wire.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_cast_wire.verify(root, app / "NuGet.Config", VERSION, env, run)

@@ -1084,34 +1084,34 @@ public static partial class Sql
     public static Field<T> UnaryPlus<T>(Field<T> value) => SqlSemanticBuilder.UnaryPlus(value);
 
     /// <summary>Truncates the SQL temporal value at the structural calendar boundary.</summary>
-    public static Field<DateOnly> Trunc(DateOnly value, SqlDatePart part) =>
+    public static Field<DateOnly> Trunc(DateOnly value, SqlDatePart part = SqlDatePart.Day) =>
         TemporalParts.Truncate(ExpressionOperand.Capture(value, SqlTypes.Date), part);
 
     /// <summary>Truncates the SQL temporal value at the structural calendar boundary.</summary>
-    public static Field<DateOnly> Trunc(Field<DateOnly> value, SqlDatePart part) =>
+    public static Field<DateOnly> Trunc(Field<DateOnly> value, SqlDatePart part = SqlDatePart.Day) =>
         TemporalParts.Truncate(value, part);
 
     /// <summary>Truncates the SQL temporal value at the structural calendar boundary.</summary>
-    public static Field<DateOnly?> TruncNullable(DateOnly? value, SqlDatePart part) =>
+    public static Field<DateOnly?> TruncNullable(DateOnly? value, SqlDatePart part = SqlDatePart.Day) =>
         TemporalParts.Truncate(ExpressionOperand.Capture(value, SqlTypes.NullableDate), part);
 
     /// <summary>Truncates the SQL temporal value at the structural calendar boundary.</summary>
-    public static Field<DateOnly?> TruncNullable(Field<DateOnly?> value, SqlDatePart part) =>
+    public static Field<DateOnly?> TruncNullable(Field<DateOnly?> value, SqlDatePart part = SqlDatePart.Day) =>
         TemporalParts.Truncate(value, part);
 
     /// <summary>Truncates the SQL temporal value at the structural calendar boundary.</summary>
-    public static Field<DateTime> Trunc(DateTime value, SqlDatePart part) =>
+    public static Field<DateTime> Trunc(DateTime value, SqlDatePart part = SqlDatePart.Day) =>
         TemporalParts.Truncate(ExpressionOperand.Capture(value, SqlTypes.Timestamp), part);
 
     /// <summary>Truncates the SQL temporal value at the structural calendar boundary.</summary>
-    public static Field<DateTime> Trunc(Field<DateTime> value, SqlDatePart part) =>
+    public static Field<DateTime> Trunc(Field<DateTime> value, SqlDatePart part = SqlDatePart.Day) =>
         TemporalParts.Truncate(value, part);
 
     /// <summary>Truncates the SQL temporal value at the structural calendar boundary.</summary>
-    public static Field<DateTime?> TruncNullable(DateTime? value, SqlDatePart part) =>
+    public static Field<DateTime?> TruncNullable(DateTime? value, SqlDatePart part = SqlDatePart.Day) =>
         TemporalParts.Truncate(ExpressionOperand.Capture(value, SqlTypes.NullableTimestamp), part);
 
     /// <summary>Truncates the SQL temporal value at the structural calendar boundary.</summary>
-    public static Field<DateTime?> TruncNullable(Field<DateTime?> value, SqlDatePart part) =>
+    public static Field<DateTime?> TruncNullable(Field<DateTime?> value, SqlDatePart part = SqlDatePart.Day) =>
         TemporalParts.Truncate(value, part);
 }

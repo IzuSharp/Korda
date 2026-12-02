@@ -13,19 +13,20 @@ internal static class JsonArrayQueryWriter
         if (writer.Profile.Family == DatabaseFamily.PostgreSql)
         {
             var type = node.Returning ?? node.ResultType;
-            if (type.Id.Value is not ("json" or "pg.jsonb" or "text")) throw Unsupported("returning");
-            string target = JsonFunctionWriter.ReturningType(type);
+            bool bytes = JsonConstructorResult.Binary(type);
+            bool serialize = bytes || JsonConstructorResult.CharacterLimit(type) is not null;
+            string target = JsonConstructorResult.PostgresType(type, writer.Profile);
             if (node.NullPolicy != DocumentNullPolicy.Null)
             {
                 writer.Write("COALESCE(JSON_ARRAY(");
                 writer.Visit(query, 0);
-                writer.Write(" RETURNING " + target + "), CAST('[]' AS " + target + "))");
+                writer.Write(" RETURNING " + target + "), " + (serialize ? "JSON_SERIALIZE('[]'::json RETURNING " : "CAST('[]' AS ") + target + "))");
                 return;
             }
             if (item.Type.Id.Value == "array") throw Unsupported("nullable-array-input");
-            writer.Write("CAST(" + (binary ? "to_jsonb" : "to_json") + "(ARRAY(");
+            writer.Write((serialize ? "JSON_SERIALIZE(" : "CAST(") + (binary ? "to_jsonb" : "to_json") + "(ARRAY(");
             writer.Visit(query, 0);
-            writer.Write(")) AS " + target + ")");
+            writer.Write((serialize ? ")) RETURNING " : ")) AS ") + target + ")");
             return;
         }
         if (binary || node.Returning != null) throw Unsupported("returning");

@@ -10,6 +10,11 @@ def verify(root, config, version, env, run):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     sys.path.insert(0, str(corpus))
     try:
+        from text_function_sources import write as write_text_functions
+        from text_function_consumer import prepare as prepare_text_functions
+        from operator_model_sources import write as write_operators
+        from declared_fragment_sources import write as write_fragments
+        from operator_fragment_consumer import prepare as prepare_operators_and_fragments
         from aggregate_factories import write as write_aggregates
         from aggregate_factory_consumer import prepare as prepare_aggregates
         from value_cast_consumer import prepare
@@ -17,10 +22,14 @@ def verify(root, config, version, env, run):
         from pattern_sources import write as write_patterns
         from document_operand_sources import write as write_document_operands
         from document_function_sources import write as write_document_functions
+        from document_model_sources import write as write_document_models
         from document_operand_consumer import prepare as prepare_document_operands
         from array_declarations import write as write_arrays
         from xml_declarations import write as write_xml
         from array_xml_consumer import prepare as prepare_documents
+        from analytic_sources import write as write_analytics
+        from window_frame_sources import write as write_windows
+        from window_source_consumer import prepare as prepare_windows
         from condition_sources import write as write_conditions
         from condition_consumer import prepare as prepare_conditions
         from case_sources import write as write_cases
@@ -56,12 +65,6 @@ def verify(root, config, version, env, run):
     auto_attribute = "    [SqlPrecompile(SqlPrecompilePolicy.Auto)]\n"
     unavailable = [r for r in controls if rejection_key(r) == "Similar"]
     assert len(unavailable) == 2
-    for row in unavailable:
-        path = app / (row["group"] + ".cs")
-        text = path.read_text()
-        signature = f'    internal static int {row["method"]}('
-        assert text.count(signature) == 2
-        path.write_text(text.replace(signature, auto_attribute + signature, 1))
     # The installed archive supplies only the SQLite dialect and its profile factory.
     write_conditions(sources, profiles={"Sqlite"}, only={
         "org.jooq.impl.DSL.condition.583ca371a3adfd43c866f9d9",
@@ -102,6 +105,53 @@ def verify(root, config, version, env, run):
     })
     functions = json.loads((sources / "document-functions.json").read_bytes())
     prepare_document_operands(sources, app, sorted({r["group"] for r in functions}), "document-functions.json", "DocumentFunctionChecks")
+    write_document_models(sources, only={
+        "org.jooq.impl.QOM.JSONValue.$onEmptyDefault.a1d469cde0a4420064e809e3",
+        "org.jooq.impl.QOM.JSONArray.$fields.9a9ff0689ea7b15e251c54bf",
+        "org.jooq.impl.QOM.JSONObjectAgg.$entry.6de92570328da44ab559c1e4",
+        "org.jooq.impl.DSL.jsonEntry.4eca8664ef97f6d201399bc3",
+        "org.jooq.impl.QOM.IsNotJson.$field.82a443b4a0aa10349a8be634",
+    })
+    models = json.loads((sources / "document-models.json").read_bytes())
+    assert len({item["source"] for item in models}) == 5
+    prepare_document_operands(sources, app, sorted({item["group"] for item in models}), "document-models.json", "DocumentModelChecks")
+    write_windows(sources, only={"org.jooq.WindowRowsStep.rowsBetweenPreceding.4553caa1cff0b0ecb4b72b80"})
+    write_analytics(sources, "E00", {"org.jooq.AggregateFilterStep.filterWhere.695325f8c7577ce431d6b9c1"})
+    write_analytics(sources, "E10", {"org.jooq.impl.DSL.rowNumber.39b4d4628737fc0a13b79658"})
+    windows = [row for path in ("window-frame-sources.json", "e00-analytic-sources.json", "e10-analytic-sources.json")
+               for row in json.loads((sources / path).read_bytes())]
+    prepare_windows(sources, app, sorted({r["group"] for r in windows}))
+    write_operators(sources, only={
+        "org.jooq.impl.QOM.UOperator1.$constructor.ae522cfac20fbb40bc0e81f5",
+        "org.jooq.impl.QOM.UOperator8.$constructor.da6a7292684f01061e988a9e",
+    })
+    write_fragments(sources, only_families=("Sqlite",), only={
+        "org.jooq.CreateTableStorageStep.storage.597c4ea9e043f010b82f532f",
+        "org.jooq.impl.DSL.list.188e0e9b38f4afa12cdba3a8",
+        "org.jooq.impl.DSL.raw.d40ad2566896675fcd9d1a14",
+    })
+    declared_models = prepare_operators_and_fragments(sources, app)
+    assert len(declared_models) == 5
+    write_text_functions(sources, only={
+        "org.jooq.Field.concat.415c79655e658eca2fa8414a",
+        "org.jooq.impl.DSL.concatWs.491244dfe918f14106e733c8",
+        "org.jooq.impl.DSL.md5.c24259eb21a9032d460e1291",
+        "org.jooq.impl.DSL.regexpReplaceFirst.9e5ea99b7c14ad4141e8fd08",
+    })
+    text_functions = prepare_text_functions(sources, app)
+    text_reasons = {"scalar.md5": "sqlite.digest.md5-unavailable",
+                    "scalar.regexpReplaceFirst": "sqlite.regex.replacement-unavailable"}
+    expected_rejections = {row["method"]: text_reasons[row["operation"]] for row in text_functions
+                           if row["operation"] in text_reasons}
+    expected_rejections.update({row["method"]: "pattern.similar" for row in unavailable})
+    for row in controls + text_functions:
+        if row["method"] not in expected_rejections:
+            continue
+        path = app / (row["group"] + ".cs")
+        text = path.read_text()
+        signature = f'    internal static int {row["method"]}('
+        assert text.count(signature) == 2
+        path.write_text(text.replace(signature, auto_attribute + signature, 1))
     shutil.copyfile(config, app / "NuGet.Config")
     (app / "Consumer.csproj").write_text(f"""<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
 <OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable>
@@ -126,6 +176,10 @@ foreach (int limit in new[] {32766, 41})
     AggregateFactoryConsumer.Verify(session, profile.Family);
     DocumentOperandChecks.Verify(session, profile.Family);
     DocumentFunctionChecks.Verify(session, profile.Family);
+    DocumentModelChecks.Verify(session, profile.Family);
+    WindowSourceConsumer.Run(connection, session, profile.Family, limit == 41);
+    TextFunctionChecks.Run(session, profile.Family, limit == 41);
+    OperatorFragmentSourceChecks.Run(connection, session, profile.Family, limit == 41);
 }
 """)
     run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Auto", env=env)
@@ -135,18 +189,18 @@ foreach (int limit in new[] {32766, 41})
     seed, = [site for site in sites if Path(site["source"]["logicalPath"]).name == "ConditionConsumer.cs"]
     assert seed["classification"] == "RuntimeExplicit"
     declarations = [site for site in sites if site is not seed]
-    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + 1
+    expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates) + len(operands) + len(functions) + len(models) + len(windows) + len(declared_models) + len(text_functions) + 1
     rejected = [site for site in declarations if site["classification"] == "RuntimeProfileUnknown"]
     rejected_names = set()
     for site in rejected:
         loc = site["source"]
         line = (app / loc["logicalPath"]).read_text().splitlines()[loc["startLine"] - 1]
-        method, = [r["method"] for r in unavailable if r["method"] + "(" in line]
+        method, = [method for method in expected_rejections if method + "(" in line]
         rejected_names.add(method)
         assert site["missReasons"] == ["ORMPC027"] and not site["templates"]
         candidate, = site["candidates"]
-        assert candidate["rejectionReason"] == "pattern.similar", candidate
-    assert rejected_names == {r["method"] for r in unavailable} and len(rejected) == len(unavailable)
+        assert candidate["rejectionReason"] == expected_rejections[method], candidate
+    assert rejected_names == expected_rejections.keys() and len(rejected) == len(expected_rejections)
     assert sum(site["classification"] == "Compiled" for site in declarations) == expected - len(rejected)
     assert sum(site["classification"] == "RuntimeExplicit" for site in declarations) == expected
     # Require must report those exact original sites and preserve the last valid generation.

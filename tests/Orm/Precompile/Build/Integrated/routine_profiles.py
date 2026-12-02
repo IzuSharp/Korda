@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import shutil
+import sys
 
 
 # Produced by Register in RoutineConsumer. The exact native profile hit below checks
@@ -33,6 +34,11 @@ def write_sources(app):
     suite = Path(__file__).parent
     shutil.copyfile(suite / "RoutineConsumer.cs.txt", app / "RoutineConsumer.cs")
     shutil.copyfile(suite / "RoutineDispatchCases.cs.txt", app / "RoutineDispatchCases.cs")
+    shutil.copyfile(suite / "RawComparisonChecks.cs.txt", app / "RawComparisonChecks.cs")
+    comparisons = (suite / "RawComparisonQueries.cs.txt").read_text()
+    (app / "CompiledRawComparisonQueries.cs").write_text(comparisons)
+    (app / "OriginalRawComparisonQueries.cs").write_text(comparisons.replace("internal static class CompiledRawComparisonQueries",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare raw operand evaluation and original SQL rows.")]\ninternal static class OriginalRawComparisonQueries'))
     queries = (suite / "RoutineQueries.cs.txt").read_text()
     (app / "CompiledRoutineQueries.cs").write_text(queries)
     (app / "OrdinaryRoutineQueries.cs").write_text(queries.replace("internal static class CompiledRoutineQueries",
@@ -49,6 +55,11 @@ def inspect_manifest(app, profile_count):
     assert sum("function.scalar.read-arguments" in s["bindingIds"] for s in routes) == 1
     assert sum("function.aggregate" in s["bindingIds"] for s in routes) == 1
     assert sum("function.aggregate-distinct" in s["bindingIds"] for s in routes) == 1
+    predicates = [site for site in sites if site["source"]["logicalPath"] == "CompiledRawComparisonQueries.cs"]
+    controls = [site for site in sites if site["source"]["logicalPath"] == "OriginalRawComparisonQueries.cs"]
+    assert len(predicates) == len(controls) == 2 and all(site["classification"] == "RuntimeExplicit" for site in controls)
+    assert all(site["classification"] == "Compiled" and len(site["templates"]) == profile_count for site in predicates)
+    assert {operation for site in predicates for operation in site["bindingIds"] if operation in ("atom.a05.ne", "atom.a05.eq")} == {"atom.a05.eq", "atom.a05.ne"}
     return routes
 
 
@@ -57,6 +68,21 @@ def verify(root, config, version, env, run):
     app.mkdir()
     shutil.copyfile(config, app / "NuGet.Config")
     write_sources(app)
+    corpus = Path(__file__).resolve().parents[2] / "Corpus"
+    sys.path.insert(0, str(corpus))
+    try:
+        from routine_composite_sources import write
+        from declared_value_consumer import prepare
+    finally:
+        sys.path.remove(str(corpus))
+    sources = root / "declared-routine-sources"
+    write(sources, only={
+        "org.jooq.impl.QOM.Function.$args.0e7c25e86a6b8b0d13455677",
+        "org.jooq.impl.DSL.function.752c0c8506f96b4b73ea8664",
+        "org.jooq.Lambda1.$result.c8330ed04cd9f264d0bc16d1",
+        "org.jooq.UDTRecord.getUDT.a5968f75a6a816e18dc0de8d",
+    })
+    declarations = prepare(sources, app)
     asset = root / "payload/tools/net11.0/any/catalog/profiles/sqlite-3.45.json"
     domain = json.loads(asset.read_bytes())["ProfileDomain"]
     (app / "korda-orm.profiles.json").write_text(json.dumps(configuration([("Sqlite", domain)])))
@@ -74,7 +100,9 @@ foreach (var profile in new[] { RoutineConsumer.Register(standard), RoutineConsu
 {
     var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
     RoutineConsumer.Verify(session, profile != standard, profile == RoutineConsumer.Register(standard));
+    RawComparisonChecks.Run(session);
     RoutineDispatchCases.Verify(session, profile != standard, profile == RoutineConsumer.Register(standard), physicalCalls);
+    RegisteredValueChecks.Run(db, session, profile.Family, profile != standard);
     session.DisposeAsync().GetAwaiter().GetResult();
 }
 """)
@@ -86,4 +114,11 @@ foreach (var profile in new[] { RoutineConsumer.Register(standard), RoutineConsu
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>''')
     run("dotnet", "publish", project, "-c", "Release", "-m:1", env=env)
     inspect_manifest(app, 1)
+    pointer, = (app / "obj").rglob("KordaOrm/current.json")
+    generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
+    groups = {item["group"] + ".cs" for item in declarations}
+    members = [s for s in json.loads((generation / "manifest.json").read_bytes())["sites"] if s["source"]["logicalPath"] in groups]
+    assert len(members) == len(declarations) * 2
+    assert sum(s["classification"] == "Compiled" and len(s["templates"]) == 1 for s in members) == len(declarations)
+    assert sum(s["classification"] == "RuntimeExplicit" for s in members) == len(declarations)
     run(app / "bin/Release/net11.0/linux-x64/publish/Consumer", env=env)

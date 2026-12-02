@@ -114,7 +114,10 @@
       ],
       "Fixtures": [
         "X01-ROLES",
-        "Templates.RoleCases"
+        "Templates.RoleCases",
+        "tests/Orm/Precompile/Corpus/declared_fragment_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/operator_fragment_consumer.py#prepare"
       ]
     },
     {
@@ -188,7 +191,10 @@
       "Fixtures": [
         "X01-QUOTED-HOLES",
         "X01-UNKNOWN-SLOT",
-        "X01-PROFILE-SCOPE"
+        "X01-PROFILE-SCOPE",
+        "tests/Orm/Precompile/Corpus/declared_fragment_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/operator_fragment_consumer.py#prepare"
       ]
     },
     {
@@ -237,7 +243,10 @@
       "Fixtures": [
         "X01-QUOTED-HOLES",
         "X01-UNKNOWN-SLOT",
-        "X01-PROFILE-SCOPE"
+        "X01-PROFILE-SCOPE",
+        "tests/Orm/Precompile/Corpus/declared_fragment_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/operator_fragment_consumer.py#prepare"
       ]
     },
     {
@@ -300,7 +309,10 @@
       "Fixtures": [
         "X01-QUOTED-HOLES",
         "X01-UNKNOWN-SLOT",
-        "X01-PROFILE-SCOPE"
+        "X01-PROFILE-SCOPE",
+        "tests/Orm/Precompile/Corpus/declared_fragment_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/operator_fragment_consumer.py#prepare"
       ]
     },
     {
@@ -363,7 +375,10 @@
       ],
       "Fixtures": [
         "X01-ROLES",
-        "Templates.RoleCases"
+        "Templates.RoleCases",
+        "tests/Orm/Precompile/Corpus/declared_fragment_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/operator_fragment_consumer.py#prepare"
       ]
     },
     {
@@ -425,7 +440,10 @@
       ],
       "Fixtures": [
         "X01-ROLES",
-        "Templates.RoleCases"
+        "Templates.RoleCases",
+        "tests/Orm/Precompile/Corpus/declared_fragment_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/operator_fragment_consumer.py#prepare"
       ]
     },
     {
@@ -479,7 +497,10 @@
       ],
       "Fixtures": [
         "X01-ROLES",
-        "Templates.RoleCases"
+        "Templates.RoleCases",
+        "tests/Orm/Precompile/Corpus/declared_fragment_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/operator_fragment_consumer.py#prepare"
       ]
     },
     {
@@ -590,7 +611,10 @@
       "Fixtures": [
         "X01-DECLARED-QUERY",
         "X01-QUERY-ROLE",
-        "D05-DECLARED-VIEW"
+        "D05-DECLARED-VIEW",
+        "tests/Orm/Precompile/Corpus/declared_fragment_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/operator_fragment_consumer.py#prepare"
       ]
     },
     {
@@ -727,7 +751,10 @@
       ],
       "Fixtures": [
         "X01-ROLES",
-        "Templates.RoleCases"
+        "Templates.RoleCases",
+        "tests/Orm/Precompile/Corpus/declared_fragment_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/operator_fragment_consumer.py#prepare"
       ]
     },
     {
@@ -785,7 +812,10 @@
         "X01-TABLE-SHAPE",
         "X01-TABLE-SIBLING",
         "X01-TABLE-LATERAL",
-        "X01-TABLE-BARE"
+        "X01-TABLE-BARE",
+        "tests/Orm/Precompile/Corpus/declared_fragment_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/operator_fragment_consumer.py#prepare"
       ]
     },
     {
@@ -892,8 +922,8 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Native subset covers PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL/MariaDB InnoDB in a single standalone table definition. Arbitrary storage text and other clause combinations remain pending."
+      "Disposition": "accepted",
+      "DispositionReason": "The declared grammar validates PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL or MariaDB InnoDB. A bound fillfactor uses a typed integer literal. Unsupported clauses fail with KORM-DIALECT-004 at construction."
     },
     {
       "Id": "org.jooq.CreateTableStorageStep.storage.300b2bf220e47dc3fc7550e2",
@@ -947,8 +977,8 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Native subset covers PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL/MariaDB InnoDB in a single standalone table definition. Arbitrary storage text and other clause combinations remain pending."
+      "Disposition": "accepted",
+      "DispositionReason": "The declared grammar validates PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL or MariaDB InnoDB. A bound fillfactor uses a typed integer literal. Unsupported clauses fail with KORM-DIALECT-004 at construction."
     },
     {
       "Id": "org.jooq.CreateTableStorageStep.storage.597c4ea9e043f010b82f532f",
@@ -981,8 +1011,8 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Native subset covers PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL/MariaDB InnoDB in a single standalone table definition. Arbitrary storage text and other clause combinations remain pending."
+      "Disposition": "accepted",
+      "DispositionReason": "The declared grammar validates PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL or MariaDB InnoDB. A bound fillfactor uses a typed integer literal. Unsupported clauses fail with KORM-DIALECT-004 at construction."
     },
     {
       "Id": "org.jooq.CreateTableStorageStep.storage.ed2c235e52a18c89472da3a3",
@@ -1029,8 +1059,8 @@
           "ReturnType": "Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Table>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Native subset covers PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL/MariaDB InnoDB in a single standalone table definition. Arbitrary storage text and other clause combinations remain pending."
+      "Disposition": "accepted",
+      "DispositionReason": "The declared grammar validates PostgreSQL fillfactor, SQLite WITHOUT ROWID and MySQL or MariaDB InnoDB. A bound fillfactor uses a typed integer literal. Unsupported clauses fail with KORM-DIALECT-004 at construction."
     },
     {
       "Id": "org.jooq.DSLContext.query.447283f52070be4f0c2534f3",
@@ -1077,7 +1107,7 @@
           "ReturnType": "Korda.Orm.DeclaredSqlCommand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
@@ -1118,8 +1148,8 @@
           "ReturnType": "Korda.Orm.DeclaredSqlCommand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.DSLContext.query.447283f52070be4f0c2534f3. Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.DSLContext.query.92bff4223f1bf86c24a26bb5",
@@ -1145,7 +1175,7 @@
           "ReturnType": "Korda.Orm.DeclaredSqlCommand"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
@@ -1186,8 +1216,8 @@
           "ReturnType": "Korda.Orm.DeclaredSqlCommand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.DSLContext.query.447283f52070be4f0c2534f3. Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.DSLContext.resultQuery.259bf07b5dc81bea2570aa0d",
@@ -1220,7 +1250,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.resultQuery.4dedf0670a9cf6b4553f8b70",
@@ -1267,7 +1297,7 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DSLContext.resultQuery.6eacad0676b4627abcad114a",
@@ -1314,7 +1344,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.DSLContext.resultQuery.4dedf0670a9cf6b4553f8b70."
     },
     {
       "Id": "org.jooq.DSLContext.resultQuery.7d359d0d3205d9155a2526e1",
@@ -1361,7 +1392,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.DSLContext.resultQuery.4dedf0670a9cf6b4553f8b70."
     },
     {
       "Id": "org.jooq.impl.DSL.condition.0f41d969e2d8b36fdfa7599b",
@@ -1379,7 +1411,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.condition.5e0c7dacf05923649b56b095",
@@ -1397,7 +1429,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.condition.fc1092775344c451bc0a74dc."
     },
     {
       "Id": "org.jooq.impl.DSL.condition.da6223a5fe97c2c3f25c15a1",
@@ -1415,7 +1448,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.condition.fc1092775344c451bc0a74dc."
     },
     {
       "Id": "org.jooq.impl.DSL.condition.fc1092775344c451bc0a74dc",
@@ -1433,7 +1467,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.field.274178e509d82f0ba5caa43f",
@@ -1451,7 +1485,7 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "An Object-returning source signature has a deterministic strict candidate only for a single typed scalar hole; opaque text with unknown physical result metadata is rejected."
     },
     {
@@ -1486,8 +1520,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.field.7346b45490b1fe6ed3b6e5a7. A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
     },
     {
       "Id": "org.jooq.impl.DSL.field.6835c259a322b20dbd401e50",
@@ -1513,7 +1547,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.field.6be15fe71cdf6321c73ffac6",
@@ -1547,8 +1581,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.field.6835c259a322b20dbd401e50. A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
     },
     {
       "Id": "org.jooq.impl.DSL.field.7346b45490b1fe6ed3b6e5a7",
@@ -1574,7 +1608,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.field.745e302c9a1db9d12503088a",
@@ -1592,7 +1626,7 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "An Object-returning source signature has a deterministic strict candidate only for a single typed scalar hole; opaque text with unknown physical result metadata is rejected."
     },
     {
@@ -1611,8 +1645,8 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "An Object-returning source signature has a deterministic strict candidate only for a single typed scalar hole; opaque text with unknown physical result metadata is rejected."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.field.745e302c9a1db9d12503088a. An Object-returning source signature has a deterministic strict candidate only for a single typed scalar hole; opaque text with unknown physical result metadata is rejected."
     },
     {
       "Id": "org.jooq.impl.DSL.field.b8b1efb500916f32861bce0a",
@@ -1646,8 +1680,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.field.6835c259a322b20dbd401e50. A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
     },
     {
       "Id": "org.jooq.impl.DSL.field.bde8ca7fb57877268ae70e42",
@@ -1673,7 +1707,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.field.c8e727e38e1421ea5f426f36",
@@ -1699,7 +1733,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.field.6835c259a322b20dbd401e50."
     },
     {
       "Id": "org.jooq.impl.DSL.field.e421fc3aa355e08f5b3ba548",
@@ -1733,8 +1768,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.field.b8b1efb500916f32861bce0a. A verified typed single-hole expression retains its closed carrier, facets and conversions. A Class<T> alone cannot establish physical SQL metadata for opaque text: supply SqlType<T>."
     },
     {
       "Id": "org.jooq.impl.DSL.field.e9066a251447942f9828f354",
@@ -1752,8 +1787,8 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "An Object-returning source signature has a deterministic strict candidate only for a single typed scalar hole; opaque text with unknown physical result metadata is rejected."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.field.745e302c9a1db9d12503088a. An Object-returning source signature has a deterministic strict candidate only for a single typed scalar hole; opaque text with unknown physical result metadata is rejected."
     },
     {
       "Id": "org.jooq.impl.DSL.list.188e0e9b38f4afa12cdba3a8",
@@ -1779,7 +1814,7 @@
           "ReturnType": "Korda.Orm.SqlTemplatePart"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Ordered verified scalar, predicate and nested-list part API; parts with additional unimplemented language roles stay pending."
     },
     {
@@ -1806,8 +1841,8 @@
           "ReturnType": "Korda.Orm.SqlTemplatePart"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Ordered verified scalar, predicate and nested-list part API; parts with additional unimplemented language roles stay pending."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.list.188e0e9b38f4afa12cdba3a8. Ordered verified scalar, predicate and nested-list part API; parts with additional unimplemented language roles stay pending."
     },
     {
       "Id": "org.jooq.impl.DSL.query.447283f52070be4f0c2534f3",
@@ -1854,8 +1889,8 @@
           "ReturnType": "Korda.Orm.DeclaredSqlCommand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL calls the matching DSLContext overload and preserves the order of the SQL parts. The forwarding target is org.jooq.DSLContext.query.447283f52070be4f0c2534f3. Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.impl.DSL.query.7276614a63ad4ca5957f2ac2",
@@ -1895,8 +1930,8 @@
           "ReturnType": "Korda.Orm.DeclaredSqlCommand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL calls the matching DSLContext overload and preserves the order of the SQL parts. The forwarding target is org.jooq.DSLContext.query.7276614a63ad4ca5957f2ac2. Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.impl.DSL.query.92bff4223f1bf86c24a26bb5",
@@ -1922,8 +1957,8 @@
           "ReturnType": "Korda.Orm.DeclaredSqlCommand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL calls the matching DSLContext overload and preserves the order of the SQL parts. The forwarding target is org.jooq.DSLContext.query.92bff4223f1bf86c24a26bb5. Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.impl.DSL.query.bf9b435c556c292b5886c655",
@@ -1963,8 +1998,8 @@
           "ReturnType": "Korda.Orm.DeclaredSqlCommand"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL calls the matching DSLContext overload and preserves the order of the SQL parts. The forwarding target is org.jooq.DSLContext.query.bf9b435c556c292b5886c655. Candidate proves bare, guarded nonreturning INSERT/UPDATE/DELETE. Generic opaque RowCountQuery also wraps unverified DDL, session, procedure and WITH statements. Those roles and downstream strict/compiler and driver protocol proof remain pending."
     },
     {
       "Id": "org.jooq.impl.DSL.raw.d40ad2566896675fcd9d1a14",
@@ -1997,7 +2032,7 @@
           "ReturnType": "Korda.Orm.SqlFragment"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Fixed literal-only SQL preserves text, quotes and operators in the declared profile. Unknown physical bindings and unrestricted dynamic SQL remain outside strict composition."
     },
     {
@@ -2031,7 +2066,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL calls the matching DSLContext overload and preserves the order of the SQL parts. The forwarding target is org.jooq.DSLContext.resultQuery.259bf07b5dc81bea2570aa0d."
     },
     {
       "Id": "org.jooq.impl.DSL.resultQuery.4dedf0670a9cf6b4553f8b70",
@@ -2078,7 +2114,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL calls the matching DSLContext overload and preserves the order of the SQL parts. The forwarding target is org.jooq.DSLContext.resultQuery.4dedf0670a9cf6b4553f8b70."
     },
     {
       "Id": "org.jooq.impl.DSL.resultQuery.6eacad0676b4627abcad114a",
@@ -2125,7 +2162,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL calls the matching DSLContext overload and preserves the order of the SQL parts. The forwarding target is org.jooq.DSLContext.resultQuery.6eacad0676b4627abcad114a."
     },
     {
       "Id": "org.jooq.impl.DSL.resultQuery.7d359d0d3205d9155a2526e1",
@@ -2172,7 +2210,8 @@
           "ReturnType": "Korda.Orm.Query`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL calls the matching DSLContext overload and preserves the order of the SQL parts. The forwarding target is org.jooq.DSLContext.resultQuery.7d359d0d3205d9155a2526e1."
     },
     {
       "Id": "org.jooq.impl.DSL.sql.26876006156cb093cb7f007f",
@@ -2212,7 +2251,7 @@
           "ReturnType": "Korda.Orm.SqlFragment"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.sql.470b3251fc347d64b65cf83e",
@@ -2252,7 +2291,8 @@
           "ReturnType": "Korda.Orm.SqlFragment"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.sql.26876006156cb093cb7f007f."
     },
     {
       "Id": "org.jooq.impl.DSL.sql.ab2d159fd263e5fbedb34e6c",
@@ -2292,7 +2332,8 @@
           "ReturnType": "Korda.Orm.SqlFragment"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.sql.26876006156cb093cb7f007f."
     },
     {
       "Id": "org.jooq.impl.DSL.table.496d36d2127ecb794e2fdd82",
@@ -2325,7 +2366,7 @@
           "ReturnType": "Korda.Orm.SqlFragmentTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.table.90a8a84267ee13ff451b288c",
@@ -2358,7 +2399,8 @@
           "ReturnType": "Korda.Orm.SqlFragmentTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.table.496d36d2127ecb794e2fdd82."
     },
     {
       "Id": "org.jooq.impl.DSL.table.bc5d5934d4a628ce2da27cb0",
@@ -2391,7 +2433,8 @@
           "ReturnType": "Korda.Orm.SqlFragmentTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards to this overload with its ordered bindings or resolved SQL type. The forwarding target is org.jooq.impl.DSL.table.496d36d2127ecb794e2fdd82."
     },
     {
       "Id": "org.jooq.impl.DSL.table.efaf359050e196b44669d180",
@@ -2424,7 +2467,7 @@
           "ReturnType": "Korda.Orm.SqlFragmentTable"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     }
   ],
   "SourceEntries": [

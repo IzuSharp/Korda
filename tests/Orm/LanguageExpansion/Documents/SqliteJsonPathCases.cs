@@ -42,6 +42,54 @@ internal static class SqliteJsonPathCases
             Emit(name + "-error-empty", flag.ErrorOnEmpty().NullOnError(), doc);
             Emit(name + "-error-error", flag.NullOnEmpty().ErrorOnError(), doc);
         }
+        TypedValue("uuid", SqlTypes.NullableUuid);
+        TypedValue("int16", SqlTypes.NullableInt16);
+        TypedValue("int32", SqlTypes.NullableInt32);
+        TypedValue("int64", SqlTypes.NullableInt64);
+        void TypedValue<T>(string name, SqlType<T> resultType)
+        {
+            var onEmpty = Sql.Value(Sql.Param("empty_" + name, resultType));
+            var onError = Sql.Value(Sql.Param("error_" + name, resultType));
+            foreach (var (label, literal) in new[] { (name, "$.n"), (name + "-sequence", "$.n[*]") })
+            {
+                var result = Sql.JsonValue(input, Sql.Literal(literal, SqlTypes.Text)).Returning(resultType);
+                Emit(label + "-defaults", result.DefaultOnEmpty(Tick("tick_empty", onEmpty)).DefaultOnError(Tick("tick_error", onError)),
+                    doc, onEmpty, onError);
+                Emit(label + "-error", result.ErrorOnError(), doc);
+            }
+        }
+        TypedQuery("uuid", SqlTypes.NullableUuid);
+        TypedQuery("boolean", SqlTypes.NullableBoolean);
+        TypedQuery("int16", SqlTypes.NullableInt16);
+        TypedQuery("int32", SqlTypes.NullableInt32);
+        TypedQuery("int64", SqlTypes.NullableInt64);
+        void TypedQuery<T>(string name, SqlType<T> resultType)
+        {
+            var onEmpty = Sql.Value(Sql.Param("empty_" + name, resultType));
+            var onError = Sql.Value(Sql.Param("error_" + name, resultType));
+            foreach (var (label, literal) in new[] { (name, "$.n"), (name + "-sequence", "$.n[*]") })
+            {
+                var result = Sql.JsonQuery(input, Sql.Literal(literal, SqlTypes.Text)).Returning(resultType);
+                foreach (var (wrapper, wrapped) in new[] { ("conditional", result.WithConditionalWrapper()), ("plain", result.WithoutWrapper()),
+                    ("unconditional", result.WithUnconditionalWrapper()) })
+                    Emit("query-" + label + "-" + wrapper, wrapped.DefaultOnEmpty(Tick("tick_empty", onEmpty)).DefaultOnError(Tick("tick_error", onError)),
+                        doc, onEmpty, onError);
+                Emit("query-" + label + "-containers", result.WithJsonOnEmpty(JsonPathOutcome.EmptyArray).WithJsonOnError(JsonPathOutcome.EmptyObject), doc);
+            }
+        }
+        var emptyWord = Tick("tick_empty", emptyText);
+        var errorWord = Tick("tick_error", errorText);
+        Emit("word-fallbacks", text.DefaultOnEmpty(Sql.TrimNullable(emptyWord))
+            .DefaultOnError(Sql.ReplaceNullable(errorWord, Sql.Literal((string?)"x", SqlTypes.NullableText))), doc, emptyText, errorText);
+        Emit("length-fallbacks", Sql.JsonValue(input, path).Returning(SqlTypes.NullableInt32)
+            .DefaultOnEmpty(Sql.CharLengthNullable(emptyWord)).DefaultOnError(Sql.CharLengthNullable(errorWord)), doc, emptyText, errorText);
+        var pick = Sql.Value(Sql.Param("pick", SqlTypes.Int32));
+        var first = Tick("tick_first", emptyText);
+        var next = Tick("tick_next", errorText);
+        var choice = Sql.Case().When(pick.Gt(Sql.Literal(0)), first).Else(next);
+        Emit("composed-case", text.DefaultOnEmpty(choice).DefaultOnError(Tick("tick_error", errorText)), doc, pick, emptyText, errorText, errorText);
+        Emit("composed-coalesce", text.DefaultOnEmpty(Sql.Coalesce(first, next).Cast(SqlTypes.NullableText)), doc, emptyText, errorText);
+        Emit("nested-volatile", Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", vector)), path).Returning(SqlTypes.NullableText), doc);
         var serialized = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableText);
         Emit("serialized-defaults", serialized.DefaultOnEmpty(Tick("tick_empty", emptyText)).DefaultOnError(Tick("tick_error", errorText)),
             doc, emptyText, errorText);
@@ -82,12 +130,156 @@ internal static class SqliteJsonPathCases
         var d = outer.Column("d", type);
         var j = outer.Column("j", type);
         Emit("bound", Sql.JsonQuery(doc, path).WithUnconditionalWrapper(), doc);
+        var parent = Table.Define(Sql.Name("default_parent"));
+        var child = Table.Define(Sql.Name("default_child"));
+        var threshold = parent.Column("parent_key", SqlTypes.Int32);
+        var key = child.Column("child_key", SqlTypes.Int32);
+        var childText = child.Column("child_word", SqlTypes.NullableText);
+        var selected = Sql.Select(Tick("tick_child", childText)).From(child).Where(key.Gt(threshold))
+            .OrderBy(key.Asc()).LimitLiteral(1);
+        var parentValue = Sql.JsonValue(parent.Column("parent_doc", type), path).Returning(SqlTypes.NullableText);
+        Emit("correlated-scalar", parentValue.DefaultOnEmpty(Sql.ScalarReference(selected))
+            .DefaultOnError(Sql.Literal((string?)"invalid", SqlTypes.NullableText)));
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(Tick("tick_child", childText))
+            .From(child).OrderBy(key.Asc()).LimitLiteral(1))), "default");
+        var keyed = Table.Define(Sql.Name("default_child"), [new TableKeyDefinition(["child_key"], true, true)]);
+        var keyedId = keyed.Column("child_key", SqlTypes.Int32);
+        var keyedWord = keyed.Column("child_word", SqlTypes.NullableText);
+        var word = Sql.ScalarReference(Sql.Select(emptyText));
+        var exact = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).Where(keyedId.Eq(Sql.Literal(2))));
+        var ordered = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).OrderBy(keyedId.Asc()).LimitLiteral(1));
+        var none = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).LimitLiteral(0));
+        Emit("independent-empty", parentValue.DefaultOnEmpty(word).DefaultOnError(exact), emptyText);
+        Emit("independent-error", parentValue.DefaultOnEmpty(none).DefaultOnError(ordered));
+        Emit("independent-query", Sql.JsonQuery(parent.Column("parent_doc", type), path).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(exact).DefaultOnError(word), emptyText);
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(childText).From(child)
+            .OrderBy(key.Asc()).LimitLiteral(1))), "default");
+        var words = Table.Define(Sql.Name("default_ties"), [new TableKeyDefinition(["word"], false, true)]);
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(words.Column("result", SqlTypes.NullableText)).From(words)
+            .OrderBy(words.Column("word", SqlTypes.Text).Asc()).LimitLiteral(1))), "default");
+        Reject(parentValue.DefaultOnEmpty(Sql.ScalarReference(Sql.Select(words.Column("result", SqlTypes.NullableText)).From(words)
+            .Where(words.Column("word", SqlTypes.Text).Eq(Sql.Literal("a"))))), "default");
+        Reject(parentValue.DefaultOnError(Sql.ScalarReference(Sql.Select(Tick("tick_child", keyedWord)).From(keyed)
+            .Where(keyedId.Eq(Sql.Literal(1))))), "default");
         Emit("correlated", Sql.JsonValue(Tick("tick_doc", d), path).DefaultOnEmpty(Tick("tick_empty", j)));
+        Emit("correlated-nested", Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", d)), path)
+            .Returning(SqlTypes.NullableText).DefaultOnEmpty(Tick("tick_empty", outer.Column("j", SqlTypes.NullableText))));
 
-        foreach (var invalid in new[] { "$.items[*].x", "$[*][*]", "$.*", "$[0,1]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[last-2147483647]", "$[#-1]", "$[last to 3]" })
+        foreach (var (label, expression) in new[] {
+            ("members", "$.n"), ("nested-member", "$.n.v"), ("wildcard-members", "$[*].n"),
+            ("mixed", "$.n[*].v"), ("nested-arrays", "$.n[*][*].v"),
+            ("first", "$.n[0]"), ("last", "$.n[last]"), ("prior", "$.n[last-1]") })
+        {
+            var source = Sql.Literal(expression, SqlTypes.Text);
+            Emit("lax-" + label, Sql.JsonQuery(input, source).WithConditionalWrapper().Returning(type), doc);
+            Emit("lax-scalar-" + label, Sql.JsonValue(input, source).Returning(SqlTypes.NullableInt32)
+                .DefaultOnEmpty(Sql.Literal((int?)17, SqlTypes.NullableInt32))
+                .DefaultOnError(Sql.Literal((int?)19, SqlTypes.NullableInt32)), doc);
+        }
+        foreach (var (label, expression) in new[] {
+            ("first", "$[0 to 2]"), ("tail", "$[last-1 to last]"), ("clipped", "$[last-7 to 2]"),
+            ("reversed", "$[1 to 0]"), ("duplicates", "$[0,0,1]"), ("list", "$[2,0 to 1,last-1]"),
+            ("negative", "$[-1 to 1]"), ("overflow-edge", "$[last-2147483647]"),
+            ("member", " lax $.n[0 TO last] "), ("nested", "$.n[0 to 2].v") })
+        {
+            var source = Sql.Literal(expression, SqlTypes.Text);
+            Emit("range-" + label, Sql.JsonQuery(input, source).WithConditionalWrapper().Returning(type), doc);
+            Emit("range-scalar-" + label, Sql.JsonValue(input, source).Returning(SqlTypes.NullableInt32)
+                .DefaultOnEmpty(Sql.Literal((int?)-19, SqlTypes.NullableInt32))
+                .DefaultOnError(Sql.Literal((int?)-17, SqlTypes.NullableInt32)), doc);
+        }
+        foreach (var (label, expression) in new[] {
+            ("member", " StRiCt $.n "), ("mixed", "strict $[*].n"), ("element", "strict $[0]"),
+            ("array", "strict $[*]"), ("range", "strict $[0 to last]"), ("invalid-range", "strict $[1 to 0]"),
+            ("list", "strict $[0,2,0]"), ("nested", "strict $.n[*].v"),
+            ("item-types", "$[*].TyPe()"), ("strict-item-sizes", "strict $[*].size()"),
+            ("item-size", "$.size()"), ("item-size-type", "$.size().type()"),
+            ("item-type-key", "$.\"type()\""),
+            ("object-members", "$.*"), ("strict-object-members", "strict $.*"),
+            ("names-in-arrays", "$.n[*].*"), ("strict-names-in-arrays", "strict $.n[*].*"),
+            ("absolute", "$.AbS()"), ("floor", "$.floor()"), ("ceiling", "strict $.ceiling()"),
+            ("numeric-members", "$.n.*.floor()"), ("numeric-failure", "$[*].ceiling().type()"),
+            ("to-string-lax", "$.string()"), ("to-string", "strict $.string()"), ("to-boolean", "strict $.boolean()"),
+            ("to-int", "strict $.integer()"), ("to-bigint", "strict $.bigint()"),
+            ("array-int", "$.integer()"), ("mixed-methods", "$[*].floor().string()"),
+            ("has-a", "$ ? (exists (@.a))"), ("missing-a", "$ ? (!(exists (@.a)))"),
+            ("strict-has-a", "strict $ ? (exists (@.a))"), ("strict-missing-a", "strict $ ? (!exists (@.a))"),
+            ("filtered-value", "$[*] ? (exists (@.\"a.b\")).\"a.b\""),
+            ("numeric-filter", "$ ? (@.type() == \"number\")"), ("filter-chain", "$ ? (@.type() <> \"number\") ? (((exists (@.a))))"),
+            ("filter-null", "$ ? (@ == null)"), ("filter-present", "$ ? (@ != null)"),
+            ("filter-true", "$ ? (@ == true)"), ("filter-unequal", "$ ? (@ != true)"),
+            ("filter-negated", "$ ? (!(@ == true))"), ("filter-unknown", "$ ? ((@ == true) is unknown)"),
+            ("strict-filter-unknown", "strict $ ? ((@ == true) IS UNKNOWN)"),
+            ("known-bool", "$ ? (!((@ == true) is unknown))"),
+            ("decimal-equal", "$ ? (@ == 9007199254740993.000000004)"),
+            ("decimal-order", "$ ? (@ > -0.0300)"), ("text-before", "$ ? (@ < \"é\")"),
+            ("text-after", "$ ? (@ > \"😀\")"), ("unknown-number", "$ ? ((@ == 12) is unknown)"),
+            ("known-word", "$ ? (!((@ < \"a\") is unknown))"),
+            ("number-after-null", "$ ? (@ != null) ? (@ >= 1.2500)"),
+            ("member-number", "$ ? (@.n > 1.2500)"), ("strict-member-number", "strict $ ? (@.n > 1.2500)"),
+            ("member-text", "$ ? (@.n <= \"pear\")"), ("member-bool", "$ ? (@.n != true)"),
+            ("member-null", "$ ? (@.n == null)"), ("member-negative", "$ ? (!(@.n > 1.2500))"),
+            ("strict-member-unknown", "strict $ ? ((@.n > 1.2500) is unknown)"),
+            ("member-quoted", "$ ? (@.\"q\\\"name\" == 17)"), ("member-type-name", "$ ? (@.type == \"word\")"),
+            ("nested-member-filter", "$.n[*] ? (@.score >= 9007199254740993.000000004)"),
+            ("member-and-item", "$ ? (@.n > 0) ? (@.type() == \"object\") ? (@ != null)"),
+            ("strict-known-member", "strict $ ? (!((exists (@.a)) is unknown))"),
+            ("unknown-negated", "strict $ ? ((!exists (@.a)) is unknown)"),
+            ("strict-unknown-member", "strict $ ? ((exists (@.a)) is unknown)"),
+            ("filter-int", "$ ? (exists (@.a)).a.integer()"),
+            ("strict-array-filter", "strict $ ? (@.type() == \"array\")") })
+        {
+            var source = Sql.Literal(expression, SqlTypes.Text);
+            Emit("strict-" + label, Sql.JsonQuery(input, source).WithUnconditionalWrapper().Returning(type)
+                .WithJsonOnEmpty(JsonPathOutcome.EmptyArray).WithJsonOnError(JsonPathOutcome.EmptyObject), doc);
+            Emit("strict-scalar-" + label, Sql.JsonValue(input, source).Returning(SqlTypes.NullableInt32)
+                .DefaultOnEmpty(Sql.Literal((int?)-19, SqlTypes.NullableInt32))
+                .DefaultOnError(Sql.Literal((int?)-17, SqlTypes.NullableInt32)), doc);
+        }
+        Emit("absolute-number-spelling", Sql.JsonValue(input, Sql.Literal("$.abs()", SqlTypes.Text))
+            .Returning(SqlTypes.NullableText), doc);
+        foreach (var invalid in new[] { "$ ? (@ == 01)", "$ ? (@ >= 1E+)", "$ ? (@ >= 1e131072)", "$ ? (@ >= true)", "$ ? (@ == TRUE)", "$ ? (!@ == true)", "$ ? (@ == true is unknown)", "$ ? ((@ == true) isunknown)", "$ ? (exists(@.1))", "$ ? (@.type() == \"a\\u0000b\")", "$ ? (exists(@.a)", "$ ? (@.type() = 0)", "$.integer(3)", "$.boolean(1)", "$.abs(3)", "$.floor(1)", "$.**", "$[*].**", "$[**]", "$.type(1)", "$.typo()", "$.n[*].", "$[0,]", "$[,0]", "$[1to2]", "$[0 TOlast]", "$..x", "$[01]", "$[4294967296]", "!", "$[x]", "$[ ]", "$[last+1]", "$[last--1]", "$[last-01]", "$[#-1]" })
             Reject(Sql.JsonQuery(input, Sql.Literal(invalid, SqlTypes.Text)).NullOnEmpty(), "path");
-        Reject(Sql.JsonValue(input, Sql.Value("$.n", SqlTypes.Text)).Returning(type), "path");
-        Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableInt32), "returning");
+        var parameterPath = Sql.Value(Sql.Param("path", SqlTypes.Text));
+        var boundValue = Sql.JsonValue(input, parameterPath).Returning(SqlTypes.NullableText)
+            .DefaultOnEmpty(Sql.Literal((string?)"empty", SqlTypes.NullableText))
+            .DefaultOnError(Sql.Literal((string?)"error", SqlTypes.NullableText));
+        Emit("parameter-value", boundValue, doc, parameterPath);
+        Emit("parameter-query", Sql.JsonQuery(input, parameterPath).WithConditionalWrapper().Returning(type), doc, parameterPath);
+        Reject(Sql.JsonValue(input, Table.Define(Sql.Name("paths")).Column("path", SqlTypes.Text)).Returning(type), "path");
+        Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
+        Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Value("not a timestamp")), Sql.Literal("$[0]"))
+            .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        var stamp = Sql.Value(Sql.Param("stamp", SqlTypes.NullableTimestamp));
+        var nested = Sql.JsonObject(
+            Sql.JsonEntry(Sql.Literal("v.key"), Sql.JsonArray(Sql.Literal("other"), stamp)),
+            Sql.JsonEntry(Sql.Literal("v"), Sql.Literal("unverified")));
+        foreach (var (label, lookup) in new[] { ("index", "$.\"v.key\"[1]"), ("last", "strict $.\"v.key\"[last]") })
+        {
+            var selectedValue = Sql.JsonValue(nested, Sql.Literal(lookup)).Returning(SqlTypes.NullableTimestamp.Precision(3));
+            var selectedQuery = Sql.JsonQuery(nested, Sql.Literal(lookup)).Returning(SqlTypes.NullableTimestamp.Precision(3))
+                .WithConditionalWrapper();
+            var slots = new List<ParameterNode>();
+            var nestedWriter = new TestWriter(profile, slots.Add);
+            File.WriteAllText(Path.Combine(directory, "sqlite-path-temporal-" + label + ".sql"), "SELECT " + nestedWriter.Render(selectedValue.Node));
+            File.WriteAllText(Path.Combine(directory, "sqlite-path-temporal-query-" + label + ".sql"), "SELECT " + nestedWriter.Render(selectedQuery.Node));
+            if (slots.Count != 2 || slots.Any(slot => slot != stamp.Node))
+                throw new InvalidOperationException("Each temporal expression must bind the selected parameter once.");
+        }
+        Reject(Sql.JsonValue(nested, Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        Reject(Sql.JsonValue(Sql.JsonArray(stamp, Sql.Literal("other")), Sql.Literal("$[*]"))
+            .Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        Reject(Sql.JsonQuery(Sql.JsonArray(Sql.Literal((string?)null, SqlTypes.NullableText), stamp).AbsentOnNull(),
+            Sql.Literal("$[1]")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        Reject(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), stamp), Sql.JsonEntry(Sql.Literal("v"), Sql.Literal("other"))),
+            Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        Reject(Sql.JsonValue(Sql.JsonObject(Sql.JsonEntry(Sql.Literal("v"), stamp), Sql.JsonEntry(Sql.Literal("other"), Tick("unused", stamp))),
+            Sql.Literal("$.v")).Returning(SqlTypes.NullableTimestamp), "temporal-domain");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat64), "returning");
+        Reject(Sql.JsonValue(input, path).Returning(SqlTypes.Int64), "returning");
         foreach (var invalid in new[] { "$.\"unterminated", "$.\"x\\q\"", "$.\"\\uD800\"", "$.\"a\nb\"", "$.\"one\"two" })
             Reject(Sql.JsonValue(input, Sql.Literal(invalid, SqlTypes.Text)).Returning(type), "path");
         Reject(Sql.JsonValue(input, path).Returning(Sql.JsonType), "returning");
@@ -95,17 +287,24 @@ internal static class SqliteJsonPathCases
         var aggregate = Sql.Aggregate(new SqlFunctionSignature<JsonText?>(Sql.Name("group_json"), type, "fixture.tick",
             RoutineVolatility.Volatile, type.Descriptor), doc);
         Reject(value.DefaultOnError(aggregate), "default");
+        Reject(value.DefaultOnError(Sql.Coalesce(aggregate, empty)), "default");
+        Reject(Sql.JsonValue(Tick("tick_doc", Tick("tick_inner", doc)), path).Returning(type), "evaluation");
         Reject(value, "profile", profile with { MinimumVersion = new Version(3, 40) });
         var caps = ExpansionCatalog.Describe(profile);
         foreach (var id in new[] { "document.json-value", "document.json-query", "document.returning", "document.null-on-empty",
             "document.error-on-empty", "document.default-on-empty", "document.null-on-error", "document.error-on-error", "document.default-on-error" })
         {
-            foreach (string pathScope in new[] { "single-target", "terminal-array" })
+            if (id != "document.json-value" && caps.Require(id, "sqlite.json-query.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated ||
+                id != "document.json-query" && caps.Require(id, "sqlite.json-value.bound-member-index.nullable-text").State != SqlCapabilityState.Emulated)
+                throw new InvalidOperationException("Missing bound SQLite JSON path capability for " + id);
+            foreach (string pathScope in new[] { "single-target", "terminal-array", "array-steps", "array-subscripts", "strict-steps" })
             {
                 if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||
-                    id != "document.json-value" && caps.Require(id, "sqlite.json-query." + pathScope + ".nullable-text").State != SqlCapabilityState.Emulated ||
+                    id != "document.json-value" && new[] { "text", "boolean", "int16", "int32", "int64", "uuid" }.Any(typeId =>
+                        caps.Require(id, "sqlite.json-query." + pathScope + ".nullable-" + typeId).State != SqlCapabilityState.Emulated) ||
                     id != "document.json-query" && (caps.Require(id, "sqlite.json-value." + pathScope + ".nullable-text").State != SqlCapabilityState.Emulated ||
-                        caps.Require(id, "sqlite.json-value." + pathScope + ".nullable-boolean").State != SqlCapabilityState.Emulated))
+                        new[] { "boolean", "int16", "int32", "int64", "uuid" }.Any(typeId =>
+                            caps.Require(id, "sqlite.json-value." + pathScope + ".nullable-" + typeId).State != SqlCapabilityState.Emulated)))
                     throw new InvalidOperationException("Missing SQLite JSON1 capability for " + id);
             }
         }
@@ -114,13 +313,21 @@ internal static class SqliteJsonPathCases
         {
             var slots = new List<ParameterNode>();
             var writer = new TestWriter(profile, slots.Add);
-            bool useVector = label is not ("correlated" or "bound");
+            bool useVector = !label.StartsWith("independent-", StringComparison.Ordinal) &&
+                label is not ("correlated" or "correlated-nested" or "correlated-scalar" or "bound");
             var sql = useVector
                 ? "WITH input_rows(v) AS (SELECT " + writer.Render(doc.Node) + ") SELECT " + writer.Render(field.Node) + " FROM input_rows"
                 : "SELECT " + writer.Render(field.Node);
             var expectedType = typeof(T) == typeof(string) ? SqlTypes.NullableText.Descriptor :
-                typeof(T) == typeof(bool?) ? SqlTypes.NullableBoolean.Descriptor : type.Descriptor;
-            if (field.TypeDescriptor != expectedType || !slots.SequenceEqual(parameters.Select(f => QueryProjection.Payload(f).Node)))
+                typeof(T) == typeof(bool?) ? SqlTypes.NullableBoolean.Descriptor :
+                typeof(T) == typeof(short?) ? SqlTypes.NullableInt16.Descriptor :
+                typeof(T) == typeof(int?) ? SqlTypes.NullableInt32.Descriptor :
+                typeof(T) == typeof(long?) ? SqlTypes.NullableInt64.Descriptor :
+                typeof(T) == typeof(Guid?) ? SqlTypes.NullableUuid.Descriptor : type.Descriptor;
+            var expectedSlots = parameters.Select(f => (ParameterNode)QueryProjection.Payload(f).Node).ToArray();
+            if (label.StartsWith("parameter-", StringComparison.Ordinal))
+                expectedSlots[1] = expectedSlots[1] with { Constraint = ParameterValueConstraint.SqliteJsonMemberIndexPath };
+            if (field.TypeDescriptor != expectedType || !slots.SequenceEqual(expectedSlots))
                 throw new InvalidOperationException("SQLite JSON output descriptor or physical parameter sequence changed: " + label);
             File.WriteAllText(Path.Combine(directory, "sqlite-path-" + label + ".sql"), sql);
         }

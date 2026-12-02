@@ -1,0 +1,58 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal sealed class NumericScalarSourceConsumer(OrmSession session, DatabaseFamily family)
+{
+    private static readonly DateOnly LeapDay = new(2024, 2, 29);
+    private static readonly DateTime Late = new(2024, 2, 29, 23, 59, 59, 987);
+
+    internal void Check(string source, string operation, bool nullable, bool defaultDay, bool date, int arity,
+        string refusal, Func<OrmSession,double?,int,DateOnly?,DateTime?,object?> compiled,
+        Func<OrmSession,double?,int,DateOnly?,DateTime?,object?> ordinary)
+    {
+        foreach (var read in new[] { ordinary, compiled })
+        {
+            if (operation.StartsWith("scalar.cubrid", StringComparison.Ordinal) || family == DatabaseFamily.Sqlite && refusal.Length > 0)
+            {
+                try { read(session, -12.789, 2, LeapDay, Late); }
+                catch (KordaOrmException error) when (error.Code == "KORM-DIALECT-001" && error.Operation == refusal) { continue; }
+                throw new InvalidDataException($"{source} did not reject {refusal} on {family}.");
+            }
+            if (nullable && read(session, null, 2, null, null) is not null)
+                throw new InvalidDataException(source + " did not preserve SQL NULL.");
+            if (operation == "temporal.trunc")
+            {
+                object? value = read(session, null, 2, LeapDay, Late);
+                object expected = date ? (object)(defaultDay ? LeapDay : new DateOnly(2024, 2, 1))
+                    : defaultDay ? Late.Date : new DateTime(2024, 2, 1);
+                if (!Equals(expected, value))
+                    throw new InvalidDataException($"{source} returned {value} instead of {expected} on {family}.");
+                continue;
+            }
+            if (operation == "scalar.widthBucket")
+            {
+                foreach (var (value, expected) in new[] { (-0.1, 0), (0D, 1), (5.1, 3), (10D, 6) })
+                    if (read(session, value, 2, null, null) is not int bucket || bucket != expected)
+                        throw new InvalidDataException($"{source} chose the wrong bucket for {value} on {family}.");
+                continue;
+            }
+            if (read(session, -12.789, 2, null, null) is not double result || !double.IsFinite(result))
+                throw new InvalidDataException($"{source} lost its finite double result on {family}.");
+            if (operation == "scalar.rand")
+            {
+                if (family != DatabaseFamily.Sqlite && (result < 0 || result >= 1))
+                    throw new InvalidDataException($"{source} returned {result} outside the server's random range.");
+                continue;
+            }
+            double valueExpected = operation switch
+            {
+                "scalar.deg" => -12.789 * 180 / Math.PI, "scalar.rad" => -12.789 * Math.PI / 180,
+                "scalar.e" => Math.E, "scalar.pi" => Math.PI, "scalar.tau" => Math.Tau,
+                "scalar.round" => arity == 1 ? -13.0 : -12.79, "scalar.trunc" => arity == 1 ? -12.0 : -12.78,
+                _ => throw new ArgumentException(operation)
+            };
+            if (Math.Abs(result - valueExpected) > 1e-9 * Math.Max(1, Math.Abs(valueExpected)))
+                throw new InvalidDataException($"{source} returned {result} instead of {valueExpected} on {family}.");
+        }
+    }
+}

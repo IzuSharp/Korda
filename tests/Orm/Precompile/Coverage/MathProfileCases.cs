@@ -21,7 +21,11 @@ internal static class MathProfileCases
 
     internal static void WriteConfiguration(string path)
     {
-        var profiles = Profiles(true);
+        WriteConfiguration(path, Profiles(true), MathOption);
+    }
+
+    internal static void WriteConfiguration(string path, ImmutableArray<ProfileCandidate> profiles, string invalidSetting)
+    {
         var file = new
         {
             formatVersion = 1,
@@ -43,10 +47,9 @@ internal static class MathProfileCases
                 [.. p.Settings.Select(pair => new SchemaSetting(pair.Key, pair.Value))]);
             if (ProfileResolver.Infer(Facts(profile)) != profile)
                 throw new InvalidDataException("The schema omitted the configured scalar profile.");
-            var invalid = profile with { Settings = profile.Settings.SetItem(MathOption,
-                profile.Family == DatabaseFamily.Sqlite ? "yes" : "1") };
+            var invalid = profile with { Settings = profile.Settings.SetItem(invalidSetting, "invalid") };
             if (ProfileResolver.Infer(Facts(invalid)) is not null)
-                throw new InvalidDataException("Invalid SQLite math capabilities must stay outside schema inference.");
+                throw new InvalidDataException("An invalid capability was accepted during schema inference.");
             try
             {
                 ProfilesConfigurationReader.Bind(new(candidate.Name, invalid.Family.ToString(), invalid.MinimumVersion.ToString(),
@@ -56,7 +59,7 @@ internal static class MathProfileCases
             {
                 continue;
             }
-            throw new InvalidDataException("The explicit profile accepted an invalid SQLite math capability.");
+            throw new InvalidDataException("The explicit profile accepted an invalid capability.");
         }
     }
 }

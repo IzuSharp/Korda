@@ -90,6 +90,8 @@ JsonModelCases.Run(args[0], pg, sqlite);
 DocumentProfileCases.Run(args[0], pg);
 MySqlJsonValueCases.Run(args[0]);
 SqliteJsonPathCases.Run(args[0]);
+SqliteJsonRegexCases.Run(args[0]);
+PostgresJsonValueCases.Run(args[0]);
 MySqlDocumentPathCases.Run(args[0], DatabaseFamily.MySql, DatabaseFamily.MariaDb);
 MySqlTemporalPrecisionCases.Run(args[0], DatabaseFamily.MySql);
 MySqlTemporalPrecisionCases.Run(args[0], DatabaseFamily.MariaDb);
@@ -154,8 +156,9 @@ internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? docu
             case TableFunctionNode function when TableFunctionWriter.TryWrite(function, this): break;
             case NullTestNode test: Write("("); Visit(test.Expression, 0); Write(test.Negated ? " IS NOT NULL)" : " IS NULL)"); break;
             case ExistsNode exists: Write("EXISTS ("); Visit(exists.Query, 0); Write(")"); break;
-            case CompareNode { Comparison: ComparisonKind.Gt } comparison:
-                Write("("); Visit(comparison.Left, 0); Write(" > "); Visit(comparison.Right, 0); Write(")"); break;
+            case CompareNode { Comparison: ComparisonKind.Gt or ComparisonKind.Eq } comparison:
+                Write("("); Visit(comparison.Left, 0); Write(comparison.Comparison == ComparisonKind.Eq ? " = " : " > ");
+                Visit(comparison.Right, 0); Write(")"); break;
             case CaseNode choice:
                 Write("CASE");
                 foreach (var branch in choice.Branches) { Write(" WHEN "); Visit(branch.Test, 0); Write(" THEN "); Visit(branch.Result, 0); }
@@ -168,6 +171,7 @@ internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? docu
             case NotNode negated: Write("(NOT "); Visit(negated.Expression, 0); Write(")"); break;
             case CastNode { ResultType.Id.Value: "int64" } cast when Profile.Family == DatabaseFamily.MariaDb:
                 Write("CAST("); Visit(cast.Value, 0); Write(" AS SIGNED)"); break;
+            case CastNode or FunctionNode { Function: FunctionId.Coalesce } when AtomSqlWriter.TryWrite(node, this): break;
             case ArithmeticNode arithmetic: ArithmeticScalarWriter.Write(arithmetic, this); break;
             case NamedFunctionNode { CapabilityId: "fixture.tick" } named:
                 var capabilities = new DialectCapabilitySet("fixtures", "1", Profile,
@@ -178,6 +182,7 @@ internal sealed class TestWriter(SqlProfile profile, Action<ParameterNode>? docu
             case AggregateCallNode aggregate: DocumentAggregateWriter.Write(aggregate, this); break;
             case PredicateNode predicate: DocumentPredicateWriter.Write(predicate, this); break;
             case FunctionNode { Function: FunctionId.Xmlcomment or FunctionId.Xmlconcat } function: XmlFunctionWriter.Write(function, this); break;
+            case FunctionNode function when ScalarFunctionWriter.TryWrite(function, this): break;
             case FunctionNode function: ArrayFunctionWriter.Write(function, this); break;
             default: throw new InvalidOperationException("Unexpected child " + node.Kind);
         }

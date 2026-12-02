@@ -335,7 +335,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E06"
+        "SCALAR-E06",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -371,7 +374,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E06"
+        "SCALAR-E06",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -407,7 +413,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E06"
+        "SCALAR-E06",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -443,7 +452,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E06"
+        "SCALAR-E06",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     },
     {
@@ -537,7 +549,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E06"
+        "SCALAR-E06",
+        "tests/Orm/LanguageExpansion/Scalar/Program.cs#Main",
+        "tests/Orm/Precompile/Corpus/temporal_session_sources.py#write",
+        "tests/Orm/Precompile/Build/Integrated/temporal_session.py#verify"
       ]
     }
   ],
@@ -642,7 +657,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentSchema.4e3f42825ec765ef73887add",
@@ -660,7 +675,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.currentUser.adfde68b6a6244fe52bfb57c",
@@ -678,7 +693,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.uuid.ae18a42928b733679c7dcb1a",
@@ -696,7 +711,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Guid>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.uuidToBin.bc2f111a74a6352a1908449d",
@@ -738,7 +753,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.uuidToBin.cfabd70a862074a0f4bd8436",
@@ -780,7 +795,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Byte[]>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.QOM.BinToUuid.$bytes.2fb2722bd96694b436f5959a",

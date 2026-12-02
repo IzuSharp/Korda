@@ -42,6 +42,10 @@ internal static partial class StructuralJoinCases
         VerifyCases(basis, profiles, [
             Case((left, right) => Sql.SelectOne()),
             Case((left, right) => Sql.SelectZero()),
+            Case((left, right) => Sql.Select(Sql.Literal(Sql.SelectFrom(left.WithColumns(
+                left.Column("id", SqlTypes.Int32), left.Column("label", SqlTypes.Text))).GetSelectParts().Length))),
+            Case((left, right) => Sql.Select(Sql.Literal(Sql.Select(left.Asterisk(
+                left.Column("id", SqlTypes.Int32), left.Column("label", SqlTypes.Text))).From(left).GetSelectParts().Length))),
             Case((left, right) => SelectListOperations.WithSelect(Sql.SelectCount(), Sql.SelectOne().Projection)),
             Case((left, right) => SelectListOperations.WithSelect(Sql.SelectCountLarge(), Sql.SelectOne().Projection)),
             Case((left, right) => Sql.Select().Select(Sql.SelectOne().Projection)),

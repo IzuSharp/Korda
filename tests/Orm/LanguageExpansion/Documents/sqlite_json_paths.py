@@ -4,8 +4,11 @@ import sqlite3
 
 
 def verify(db, directory):
+    # SQLite converts a bound IEEE NaN into SQL NULL. An unrestricted floating
+    # JSON_VALUE target cannot preserve the two results in a REAL projection.
+    assert db.execute("SELECT typeof(?1), ?1 IS NULL", (float("nan"),)).fetchone() == ("null", 1)
     calls = []
-    for name in ("doc", "empty", "error"):
+    for name in ("doc", "empty", "error", "first", "next", "inner"):
         def tick(value, label=name):
             calls.append(label)
             return value
@@ -19,6 +22,46 @@ def verify(db, directory):
         value = db.execute(sql(case), params).fetchone()[0]
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
+
+    for shape in ("index", "last", "query-index", "query-last"):
+        for raw, expected in ((None, None), ("2024-02-29T23:59:59.999999", "2024-03-01T00:00:00.000000"),
+                              ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000")):
+            check("temporal-" + shape, (raw,), expected, ())
+
+    for path, document, value, wrapped in (
+        ("$.items[0]", '{"items":["abc"]}', "abc", '"abc"'),
+        ("$", 'null', None, 'null'),
+        ("$.items[0]", '{"items":9}', "9", "9"),
+        ("$.items[1]", '{"items":9}', "empty", None),
+        ("STRict\t$.items[0]", '{"items":9}', "error", None),
+        ("lax $.items[0].v", '[{"items":[{"v":3}]},{"items":{"v":7}}]', "error", '[3,7]'),
+        ("strict $.items[0].v", '{"items":[{}]}', "error", None),
+        ("$.items[0]", '{"items":[1],"i\\u0074ems":[9007199254740993123456789]}',
+         "9007199254740993123456789", "9007199254740993123456789"),
+        ("$[0].n", '[{"n":null}]', None, "null"),
+        ("$[2147483647]", '[]', "empty", None),
+        ("$.n", '[[],{}]', "empty", None),
+        ("$.n", None, None, None),
+    ):
+        check("parameter-value", (document, path), value)
+        check("parameter-query", (document, path), wrapped)
+
+    check("word-fallbacks", ('{}', "  empty ", "xx!"), "empty", ("doc", "empty"))
+    check("word-fallbacks", ('{"n":[]}', "  empty ", "xx!"), "!", ("doc", "error"))
+    check("word-fallbacks", ('{"n":"actual"}', "  empty ", "xx!"), "actual")
+    check("word-fallbacks", ('{"n":null}', "  empty ", "xx!"), None)
+    check("length-fallbacks", ('{}', "é😀", None), 2, ("doc", "empty"))
+    check("length-fallbacks", ('{}', "", None), 0, ("doc", "empty"))
+    check("length-fallbacks", ('{"n":[]}', "é😀", None), None, ("doc", "error"))
+    check("length-fallbacks", ('{"n":17}', "é😀", None), 17)
+    check("composed-case", ('{}', 1, "left", "right", "bad"), "left", ("doc", "first"))
+    check("composed-case", ('{}', 0, "left", "right", "bad"), "right", ("doc", "next"))
+    check("composed-case", ('{"n":"present"}', 0, "left", "right", "bad"), "present")
+    check("composed-case", ('invalid', 0, "left", "right", "bad"), "bad", ("doc", "error"))
+    check("composed-coalesce", ('{}', "left", "right"), "left", ("doc", "first"))
+    check("composed-coalesce", ('{}', None, "right"), "right", ("doc", "first", "next"))
+    check("composed-coalesce", ('{"n":null}', None, "right"), None)
+    check("nested-volatile", ('{"n":"outer"}',), "outer", ("inner", "doc"))
 
     for case in ("boolean", "boolean-sequence"):
         sequence = case.endswith("sequence")
@@ -51,6 +94,267 @@ def verify(db, directory):
                 raise AssertionError((case, label, value))
         check(case + "-error-empty", (document('"bad"'),), None)
         check(case + "-error-error", ('{}',), None)
+
+    uuid = "12345678-90ab-cdef-abcd-ef1234567890"
+    compact = uuid.replace("-", "")
+    for sequence in (False, True):
+        case = "uuid-sequence" if sequence else "uuid"
+
+        def document(token):
+            return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+        for value in (uuid, compact, "{" + compact.upper() + "}", "-".join(compact[i:i+4] for i in range(0, 32, 4))):
+            check(case + "-defaults", (document(json.dumps(value)), None, None), uuid)
+        for value in (compact[:-1], compact + "-", compact[:3] + "-" + compact[3:], " " + compact, compact + "\0", "g" * 32):
+            check(case + "-defaults", (document(json.dumps(value)), None, uuid), uuid, ("doc", "error"))
+        check(case + "-defaults", (document("null"), uuid, uuid), None)
+        check(case + "-defaults", ("{}", uuid, None), uuid, ("doc", "empty"))
+        check(case + "-defaults", (document("false"), uuid, None), None, ("doc", "error"))
+        if sequence:
+            check(case + "-defaults", ('{"n":[]}', uuid, None), uuid, ("doc", "empty"))
+            check(case + "-defaults", ('{"n":[null,null]}', None, uuid), uuid, ("doc", "error"))
+
+        # A 32-digit integral JSON number is valid UUID input even near a binary-float
+        # rounding boundary. JSON_QUERY serializes quoted UUID strings with their quotes.
+        numeric = (("12345678901234567890123456789012", "12345678-9012-3456-7890-123456789012"),
+                   ("1.23e31", "12300000-0000-0000-0000-000000000000"),
+                   ("0.001e34", "10000000-0000-0000-0000-000000000000"),
+                   ("90071992547409939999999999999999", "90071992-5474-0993-9999-999999999999"))
+        for token, expected in numeric:
+            check(case + "-defaults", (document(token), uuid, None), expected)
+            for wrapper in ("plain", "conditional"):
+                check("query-" + case + "-" + wrapper, (document(token), uuid, None), expected)
+            check("query-" + case + "-unconditional", (document(token), uuid, None), None, ("doc", "error"))
+        for token in ("-1e31", "1e32", "10000000000000000000000000000000.0", "0e2500"):
+            check(case + "-defaults", (document(token), None, uuid), uuid, ("doc", "error"))
+        for wrapper in ("plain", "conditional", "unconditional"):
+            q = "query-" + case + "-" + wrapper
+            check(q, (document(json.dumps(uuid)), uuid, None), None, ("doc", "error"))
+            check(q, (document("null"), None, uuid), uuid, ("doc", "error"))
+            check(q, ('{}', uuid, None), uuid, ("doc", "empty"))
+            check(q, (None, uuid, uuid), None)
+            if sequence:
+                check(q, ('{"n":[]}', uuid, None), uuid, ("doc", "empty"))
+                check(q, ('{"n":[0,1]}', None, uuid), uuid, ("doc", "error"))
+
+    for width in (16, 32, 64):
+        lower, upper = -(1 << (width - 1)), (1 << (width - 1)) - 1
+        for sequence in (False, True):
+            case = f"int{width}" + ("-sequence" if sequence else "")
+
+            def document(token):
+                return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+            for token, value in ((str(lower), lower), (str(upper), upper), (json.dumps(hex(lower)), lower),
+                                 (json.dumps(bin(upper)), upper), ('"0O_17"', 15), ('" +0X_fF "', 255),
+                                 ('"01_02"', 102), ("0.01e2", 1), ("10.0e1", 100), ("0e999", 0), ("null", None)):
+                check(case + "-defaults", (document(token), 2, 3), value)
+            for token in (str(lower - 1), str(upper + 1), json.dumps(hex(upper + 1)), "0e-1", "10e-1", "true",
+                          "false", "9e999", "[]", "{}", '"1__0"', '"1_"', '"_1"', '"0b_2"', '"+ 1"', '"1e0"', '"1.0"'):
+                check(case + "-defaults", (document(token), 2, 3), 3, ("doc", "error"))
+            for value in (lower, 0, upper, None):
+                check(case + "-defaults", ("{}", value, 3), value, ("doc", "empty"))
+                check(case + "-defaults", ("invalid", 2, value), value, ("doc", "error"))
+            check(case + "-defaults", (None, 2, 3), None)
+            if sequence:
+                check(case + "-defaults", ('{"n":[]}', 2, 3), 2, ("doc", "empty"))
+                check(case + "-defaults", ('{"n":[1,2]}', 2, 3), 3, ("doc", "error"))
+            calls.clear()
+            try:
+                db.execute(sql(case + "-error"), (document(str(upper + 1)),)).fetchone()
+            except sqlite3.OperationalError as error:
+                assert str(error) == "malformed JSON" and calls == ["doc"], (case, error, calls)
+            else:
+                raise AssertionError((case, upper + 1))
+
+    for kind in ("boolean", "int16", "int32", "int64"):
+        boolean = kind == "boolean"
+        for sequence in (False, True):
+            base = "query-" + kind + ("-sequence" if sequence else "")
+            def document(token):
+                return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+            for wrapper in ("plain", "conditional", "unconditional"):
+                case = base + "-" + wrapper
+                for token, value in (("1", 1), ("0", 0), ("0.01e2", 1), ("true", 1 if boolean else None),
+                                     ("false", 0 if boolean else None), ("10.0e1", None if boolean else 100),
+                                     ("null", None), ('"1"', None), ('"true"', None), ("1.0", None), ("{}", None), ("[]", None)):
+                    error = wrapper == "unconditional" or value is None
+                    check(case, (document(token), 0, 1), 1 if error else value, ("doc", "error") if error else ("doc",))
+                check(case, ('{}', 0, 1), 0, ("doc", "empty"))
+                check(case, (None, 0, 1), None)
+                if sequence:
+                    check(case, ('{"n":[]}', 0, 1), 0, ("doc", "empty"))
+                    check(case, ('{"n":[0,1]}', 0, 1), 1, ("doc", "error"))
+            check(base + "-containers", (document("1"),), 1)
+            for invalid in ("{}", document("null")):
+                calls.clear()
+                try:
+                    db.execute(sql(base + "-containers"), (invalid,)).fetchone()
+                except sqlite3.OperationalError as error:
+                    assert str(error) == "malformed JSON" and calls == ["doc"], (base, error, calls)
+                else:
+                    raise AssertionError((base, invalid, "selected incompatible container outcome"))
+
+    for label, document, serialized, scalar in (
+        ("members", '[{"n":4},{"n":3}]', "[4,3]", 19),
+        ("members", '[{},{"n":null}]', "null", None),
+        ("members", '[[{"n":7}]]', None, 17),
+        ("members", '{"n":1,"\\u006e":3.200e1}', "3.200e1", 19),
+        ("members", '{"n":1,"n":2,"n":null}', "null", None),
+        ("wildcard-members", '[{"n":1.200e+2},{"n":9007199254740993001}]', "[1.200e+2,9007199254740993001]", 19),
+        ("nested-member", '[{"n":[{"v":5}]},{"n":{"v":7}}]', "[5,7]", 19),
+        ("first", '{"n":"37"}', '"37"', 37),
+        ("last", '{"n":null}', 'null', None),
+        ("prior", '{"n":1}', None, 17),
+        ("mixed", '{"n":[{"v":7},{"v":1},{"z":0}]}', "[7,1]", 19),
+        ("nested-arrays", '{"n":[[{"v":2},{"v":1}],[{"v":3}]]}', "[2,1,3]", 19),
+    ):
+        check("lax-" + label, (document,), serialized)
+        check("lax-scalar-" + label, (document,), scalar)
+
+    many = list(range(12, -1, -1))
+    grouped = json.dumps([{"n": value} for value in many])
+    check("lax-wildcard-members", (grouped,), json.dumps(many, separators=(",", ":")))
+    check("lax-scalar-wildcard-members", (grouped,), 19)
+
+    for label, document, sequence, value in (
+        ("first", "[9,8,7,6]", "[9,8,7]", -17),
+        ("tail", "[9,8,7,6]", "[7,6]", -17),
+        ("tail", "9", "9", 9),
+        ("clipped", "[3,1]", "[3,1]", -17),
+        ("reversed", "[3,1]", None, -19),
+        ("duplicates", "7", "[7,7]", -17),
+        ("list", "[3,2,1,0]", "[1,3,2,1]", -17),
+        ("negative", "[null,4,7]", "[null,4]", -17),
+        ("overflow-edge", "[3,1]", None, -19),
+        ("member", '{"n":[[1],2]}', "[[1],2]", -17),
+        ("nested", '{"n":[{"v":3},{"v":1}]}', "[3,1]", -17),
+    ):
+        check("range-" + label, (document,), sequence)
+        check("range-scalar-" + label, (document,), value)
+
+    for label, document, wrapped, value in (
+        ("member", '{"n":null}', "[null]", None),
+        ("member", '{"n":1,"n":17}', "[17]", 17),
+        ("member", '{"other":1}', "{}", -17),
+        ("mixed", '[{"n":1},{"n":3},{}]', "{}", -17),
+        ("mixed", '[{"n":7},{"n":1}]', "[7,1]", -17),
+        ("element", "8", "{}", -17),
+        ("element", "[8]", "[8]", 8),
+        ("array", "[]", "[]", -19),
+        ("array", "null", "{}", -17),
+        ("range", "[9,3]", "[9,3]", -17),
+        ("range", "[]", "{}", -17),
+        ("invalid-range", "[9,4,2]", "{}", -17),
+        ("list", "[8,2,3]", "[8,3,8]", -17),
+        ("list", "[8]", "{}", -17),
+        ("nested", '{"n":[{},{"v":3}]}', "{}", -17),
+        ("nested", '{"n":[]}', "[]", -19),
+        ("item-types", '[22,true,false,null,"x",[],{}]', '["number","boolean","boolean","null","string","array","object"]', -17),
+        ("strict-item-sizes", "[[],[0,1]]", "[0,2]", -17),
+        ("strict-item-sizes", "[[],1]", "{}", -17),
+        ("item-size", "null", "[1]", 1),
+        ("item-size", "[1,2]", "[2]", 2),
+        ("item-size-type", "[2,3]", '["number"]', -17),
+        ("item-type-key", '{"type()":32}', "[32]", 32),
+        ("object-members", '{"ab":3,"a":9,"ab":2,"z":12345678901234567890123}', "[9,12345678901234567890123,2]", -17),
+        ("object-members", '[{"long":4,"s":7},null,{"k":3}]', "[7,4,3]", -17),
+        ("strict-object-members", '[]', "{}", -17),
+        ("strict-object-members", '{}', "[]", -19),
+        ("names-in-arrays", '{"n":[{"a":4},{"b":5},8]}', "[4,5]", -17),
+        ("strict-names-in-arrays", '{"n":[{"a":4},{"b":5},8]}', "{}", -17),
+        ("absolute", "[-1.20,3]", "[1.20,3]", -17),
+        ("absolute", "[]", "[]", -19),
+        ("floor", "-99999999999999999999.0001", "[-100000000000000000000]", -17),
+        ("ceiling", "9007199254740993.000000004", "[9007199254740994]", -17),
+        ("ceiling", "[1.25]", "{}", -17),
+        ("numeric-members", '{"n":{"short":2.7,"z":-0.1}}', "[-1,2]", -17),
+        ("numeric-failure", '[4,5,"bad"]', "{}", -17),
+        ("floor", "1e131072", "{}", -17),
+        ("floor", "-0e1073741823", "[0]", 0),
+        ("floor", "0e1073741824", "{}", -17),
+        ("to-string-lax", "null", "{}", -17),
+        ("to-string-lax", "33", '["33"]', 33),
+        ("to-string", "-4.50", '["-4.50"]', -17),
+        ("to-string", "true", '["true"]', -17),
+        ("to-boolean", "81", "[true]", -17),
+        ("to-boolean", '"off"', "[false]", -17),
+        ("to-boolean", '" of "', "{}", -17),
+        ("to-boolean", "1.0", "{}", -17),
+        ("to-boolean", "2147483648", "{}", -17),
+        ("to-int", "-4.50", "[-5]", -5),
+        ("to-int", '"0x2a"', "[42]", 42),
+        ("to-int", "2147483647.50", "{}", -17),
+        ("to-bigint", "9223372036854775807", "[9223372036854775807]", -17),
+        ("to-bigint", "-9223372036854775809", "{}", -17),
+        ("array-int", '[2.5,"0b_10"]', "[3,2]", -17),
+        ("array-int", '[2.5,"bad"]', "{}", -17),
+        ("mixed-methods", "[2.7,-3.3]", '["2","-4"]', -17),
+        ("has-a", '[{"a":null},3,{"b":1}]', '[{"a":null}]', -17),
+        ("has-a", '[[{"a":7}],[]]', '[[{"a":7}]]', -17),
+        ("missing-a", '[{"a":null},3,{"b":1}]', '[3,{"b":1}]', -17),
+        ("strict-has-a", '{"a":null}', '[{"a":null}]', -17),
+        ("strict-missing-a", '{}', '[]', -19),
+        ("filtered-value", '[{"a.b":19},{}]', '[19]', 19),
+        ("numeric-filter", '[3,true,[7]]', '[3]', 3),
+        ("numeric-filter", '[-0.0300,true,999999999999999999999.50]', '[-0.0300,999999999999999999999.50]', -17),
+        ("filter-chain", '[{"a":null},3,{"b":1}]', '[{"a":null}]', -17),
+        ("filter-null", '[null,false,{}]', '[null]', None),
+        ("filter-present", '[null,false,{}]', '[false,{}]', -17),
+        ("filter-true", '[[true,false],[false,null],7]', '[[true,false]]', -17),
+        ("filter-unequal", '[[true,false],[false,null],7]', '[[true,false],[false,null]]', -17),
+        ("filter-negated", '[[],[true,false],[false,null],7]', '[[],[false,null]]', -17),
+        ("filter-unknown", '[true,false,7,"word",null]', '[7,"word"]', -17),
+        ("known-bool", '[true,false,7,null]', '[true,false,null]', -17),
+        ("decimal-equal", '[9007199254740993.000000004,9007199254740993.000000005]', '[9007199254740993.000000004]', -17),
+        ("decimal-order", '[-0.030001,-0.0300,-0.029999]', '[-0.029999]', -17),
+        ("text-before", '["é","é","z","😀"]', '["é","z"]', -17),
+        ("text-after", '["😀","😁","🀄"]', '["😁"]', -17),
+        ("unknown-number", '[12,"x",null,{},[12,"s"]]', '["x",{}]', -17),
+        ("known-word", '[true,null,"a",{},1]', '[null,"a"]', -17),
+        ("number-after-null", '[null,1.2500,2,"z",true]', '[1.2500,2]', -17),
+        ("member-number", '[{"n":1.25},{"n":4},{"n":"pear"}]', '[{"n":4}]', -17),
+        ("member-number", '{"n":0,"n":2.500}', '[{"n":0,"n":2.500}]', -17),
+        ("strict-member-number", '{"n":[7]}', '[]', -19),
+        ("member-text", '{"n":[1,"pear"]}', '[{"n":[1,"pear"]}]', -17),
+        ("member-bool", '[{"n":null},{"n":true},{"n":"false"}]', '[{"n":null}]', -17),
+        ("member-null", '[{},{"n":null},{"n":[null,9]}]', '[{"n":null},{"n":[null,9]}]', -17),
+        ("member-negative", '[{},{"n":[0,"wrong"]},{"n":null}]', '[{},{"n":null}]', -17),
+        ("strict-member-unknown", '{}', '[{}]', -17),
+        ("strict-member-unknown", '{"n":[]}', '[{"n":[]}]', -17),
+        ("member-quoted", '{"q\\"name":17}', '[{"q\\"name":17}]', -17),
+        ("member-type-name", '{"type":"word"}', '[{"type":"word"}]', -17),
+        ("nested-member-filter", '{"n":[{"score":9007199254740993.000000004},{"score":9007199254740993.000000002}]}',
+         '[{"score":9007199254740993.000000004}]', -17),
+        ("member-and-item", '[null,3,{"n":-2},{"n":1.500}]', '[{"n":1.500}]', -17),
+        ("strict-known-member", '{"a":null}', '[{"a":null}]', -17),
+        ("unknown-negated", '{}', '[{}]', -17),
+        ("strict-filter-unknown", '[]', '[[]]', -17),
+        ("strict-unknown-member", '42', '[42]', 42),
+        ("strict-unknown-member", '{"a":null}', '[]', -19),
+        ("filter-int", '[{"a":1},{"b":9},{"a":"wrong"}]', '{}', -17),
+        ("filter-int", '[{"a":1},{"b":9}]', '[1]', 1),
+        ("strict-array-filter", '[1,2]', '[[1,2]]', -17),
+    ):
+        check("strict-" + label, (document,), wrapped)
+        check("strict-scalar-" + label, (document,), value)
+
+    check("absolute-number-spelling", ("-0.0300",), "0.0300")
+    check("absolute-number-spelling", ("1.2e60",), "12" + "0" * 59)
+
+    # The reference JSONB key order and duplicate resolution must also hold when
+    # SQLite stores its text in UTF-16. Keep the original large-number lexeme.
+    for encoding in ("UTF-8", "UTF-16le", "UTF-16be"):
+        with sqlite3.connect(":memory:") as encoded:
+            encoded.execute(f"PRAGMA encoding='{encoding}'")
+            encoded.execute("CREATE TABLE storage(k TEXT)")
+            encoded.create_function("tick_doc", 1, lambda value: value)
+            value = '["é","é","😁","😀","","🀄"]'
+            assert encoded.execute(sql("strict-text-before"), (value,)).fetchone()[0] == '["é"]'
+            assert encoded.execute(sql("strict-text-after"), (value,)).fetchone()[0] == '["😁"]'
+            members = '{"𐀀":1,"aa":2,"α":3,"â":4,"z":5,"aa":20,"aé":6,"x\\u0000":7,"x":8}'
+            assert encoded.execute(sql("strict-object-members"), (members,)).fetchone()[0] == "[8,5,20,7,4,3,6,1]"
 
     for label, results in (
         ("plain", ("\"hi\"", "null", "[1,2]", "error")),
@@ -163,3 +467,37 @@ def verify(db, directory):
     result = db.execute(sql("correlated") + " FROM outer_rows ORDER BY rowid").fetchall()
     assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
     assert calls == ["doc", "doc", "empty", "doc", "empty", "doc"], calls
+    calls.clear()
+    result = db.execute(sql("correlated-nested") + " FROM outer_rows ORDER BY rowid").fetchall()
+    assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
+    assert calls == ["inner", "doc", "inner", "doc", "empty", "inner", "doc", "empty", "inner", "doc"], calls
+
+    calls.clear()
+    db.create_function("tick_child", 1, lambda word: calls.append(word) or word)
+    db.execute("CREATE TABLE default_parent(parent_key INTEGER,parent_doc TEXT)")
+    db.execute("CREATE TABLE default_child(child_key INTEGER,child_word TEXT)")
+    db.executemany("INSERT INTO default_parent VALUES (?,?)", [
+        (0, '{}'), (1, '{}'), (3, '{}'), (0, '{"n":"actual"}'),
+        (0, '{"n":null}'), (0, '{"n":[]}'), (0, None)])
+    db.executemany("INSERT INTO default_child VALUES (?,?)", [(1, 'first'), (2, 'next')])
+    db.execute("CREATE UNIQUE INDEX child_key_order ON default_child(child_key)")
+    rows = db.execute(sql("correlated-scalar") + " FROM default_parent ORDER BY rowid").fetchall()
+    assert rows == [('first',), ('next',), (None,), ('actual',), (None,), ('invalid',), (None,)], rows
+    assert calls == ['first', 'next'], calls
+
+    stable = " FROM default_parent ORDER BY rowid"
+    cases = (("independent-empty", ("captured",), ["captured", "captured", "captured", "actual", None, "next", None]),
+             ("independent-empty", (None,), [None, None, None, "actual", None, "next", None]),
+             ("independent-error", (), [None, None, None, "actual", None, "first", None]),
+             ("independent-query", ("bad",), ["next", "next", "next", '"actual"', "null", "[]", None]))
+    for case, args, expected in cases:
+        assert [row[0] for row in db.execute(sql(case) + stable, args)] == expected, (case, args)
+    db.execute("UPDATE default_child SET child_word='changed' WHERE child_key=2")
+    assert db.execute(sql("independent-empty") + " FROM default_parent WHERE parent_key=0 AND parent_doc=?", ("x", '{"n":[]}')).fetchone() == ("changed",)
+
+    db.execute("CREATE TABLE default_ties(word TEXT COLLATE NOCASE NOT NULL,result TEXT)")
+    db.execute("CREATE UNIQUE INDEX default_spelling ON default_ties(word COLLATE BINARY)")
+    db.executemany("INSERT INTO default_ties VALUES (?,?)", [("a", "lower"), ("A", "upper")])
+    rows = db.execute("SELECT rank() OVER (ORDER BY word),result FROM default_ties ORDER BY result").fetchall()
+    assert rows == [(1, "lower"), (1, "upper")], rows
+    assert db.execute("SELECT count(*) FROM default_ties WHERE word='a'").fetchone() == (2,)

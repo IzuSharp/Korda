@@ -244,7 +244,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -319,7 +322,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -394,7 +400,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -439,7 +448,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -484,7 +496,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -529,7 +544,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -566,7 +584,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -603,7 +624,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -640,7 +664,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     },
     {
@@ -677,7 +704,10 @@
         }
       ],
       "Fixtures": [
-        "Ddl/StatementCases.cs#Run"
+        "Ddl/StatementCases.cs#Run",
+        "tests/Orm/Precompile/Corpus/routine_control_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Build/Integrated/routine_controls.py#verify"
       ]
     }
   ],
@@ -706,7 +736,8 @@
           "ReturnType": "Korda.Orm.RoutineParameterMode"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.Parameter.isDefaulted.162191bbdebf2d9043ff3379",
@@ -732,7 +763,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.Parameter.isUnnamed.cab8d86b225d544f59a68671",
@@ -758,7 +790,8 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.Routine.getInParameters.d2f36781e334119639e0c7dc",
@@ -776,7 +809,8 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RoutineParameterMetadata>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.Routine.getOutParameters.15466353e5fd2a530309267c",
@@ -794,7 +828,8 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RoutineParameterMetadata>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.Routine.getParameters.33cdd9a92886900cebab22c2",
@@ -812,7 +847,8 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.RoutineParameterMetadata>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.Routine.getReturnParameter.5dca6045267abd4edd13fad1",
@@ -830,7 +866,8 @@
           "ReturnType": "Korda.Orm.RoutineParameterMetadata"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.DSL.in.6b07a1d4da3a51c100059d43",
@@ -863,7 +900,8 @@
           "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.impl.DSL.in.ad926c7b69b72dbe36279d11. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.in.ad926c7b69b72dbe36279d11",
@@ -896,7 +934,8 @@
           "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.DSL.inOut.62d5ab00d50b7a8944b89f95",
@@ -929,7 +968,8 @@
           "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.impl.DSL.inOut.b944330652a46573082396eb. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     },
     {
       "Id": "org.jooq.impl.DSL.inOut.b944330652a46573082396eb",
@@ -962,7 +1002,8 @@
           "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.DSL.out.224a289555f76d27259efd56",
@@ -995,7 +1036,8 @@
           "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The installed ordinary and compiled consumers check the mapped statement, routine metadata or model operand on each mandatory profile, including the physical transaction effects or the precise rejection."
     },
     {
       "Id": "org.jooq.impl.DSL.out.2b0580159cfbc118456dc0f8",
@@ -1028,7 +1070,8 @@
           "ReturnType": "Korda.Orm.RoutineParameter`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards the original arguments to org.jooq.impl.DSL.out.224a289555f76d27259efd56. The source-specific ordinary and compiled consumers preserve the setting, savepoint, routine parameter or block operands."
     }
   ],
   "SourceEntries": [

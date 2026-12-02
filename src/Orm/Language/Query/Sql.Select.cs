@@ -21,14 +21,16 @@ public static partial class Sql
     public static Query<T> Select<T>(Field<T> field) => Select(Project<T>(field));
 
     /// <summary>Selects an explicit run-time sequence of supported scalar fields.</summary>
-    public static Query<DynamicRecord> SelectDynamic(params IField[] fields)
+    public static Query<DynamicRecord> SelectDynamic(params IField[] fields) => Select(DynamicProjection(fields));
+
+    private static Projection<DynamicRecord> DynamicProjection(IField[] fields)
     {
         var projection = Project<DynamicRecord>(fields);
         foreach (var column in projection.Shape.Columns)
             if (!SqlSemanticBuilder.SupportsDynamicCell(column.Type))
                 throw new KordaOrmException("KORM-MAP-002", "SelectDynamic", "A dynamic cell requires a supported scalar SQL type.")
                 { ColumnOrdinal = column.Ordinal, ColumnAlias = column.Alias };
-        return Select(projection);
+        return projection;
     }
 }
 

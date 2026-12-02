@@ -26,6 +26,8 @@ internal static class DocumentScalar
     internal static FunctionId? Function(string? operation) => operation switch
     {
         "document.json-value" => FunctionId.JsonValue,
+        "document.json-query" => FunctionId.JsonQuery,
+        "document.jsonb-query" => FunctionId.JsonbQuery,
         "document.jsonb-value" => FunctionId.JsonbValue,
         "document.json-array-length" => FunctionId.JsonArrayLength,
         "document.jsonb-array-length" => FunctionId.JsonbArrayLength,
@@ -38,6 +40,7 @@ internal static class DocumentScalar
 
     internal static bool HasOperandRoutes(MethodBinding binding) => binding.ReceiverOperations.Length == 2 &&
         binding.ReceiverOperations[0].OperationId is
+            "model.e13.isjson.read-field" or "model.e13.isjson.replace-field" or
             "model.e13.jsonarraylength.read-field" or "model.e13.jsonarraylength.replace-field" or
             "model.e13.jsonkeyexists.read-json" or "model.e13.jsonkeyexists.replace-json" or
             "model.e13.jsonkeyexists.read-key" or "model.e13.jsonkeyexists.replace-key";
@@ -63,7 +66,7 @@ internal static class DocumentScalar
             TypeArguments: [var carrier] } ? Find(carrier) : null;
 }
 
-internal sealed record DocumentOption(ScalarValueType Source, string? TargetMember)
+internal sealed record DocumentOption(ScalarValueType Source, string? TargetMember, string? ReceiverOperation = null)
 {
     internal static bool DefaultStep(IMethodSymbol method) => method is
         { IsStatic: false, Parameters.Length: 0, ContainingType: { Name: nameof(JsonValueDefaultStep<int>), Arity: 1 } } &&

@@ -20,7 +20,7 @@ internal static class TemporalExtractWriter
                 row.State is not (SqlCapabilityState.Native or SqlCapabilityState.Emulated) || !row.RequiredCodecIds.Contains("postgresql.timetz.exact.v1"))
                 throw Unsupported();
         }
-        if (input.Id.Value == "timestamptz" && (!pg || !writer.Profile.Settings.TryGetValue("TimeZone", out var zone) || zone != "UTC"))
+        if (input.Id.Value == "timestamptz" && (!pg || !writer.Profile.Settings.TryGetValue(SqlProfile.PostgreSqlTimeZone, out var zone) || zone != "UTC"))
             throw Unsupported();
         bool integer = node.ResultType.Id.Value is "int16" or "int32" or "int64" or "uint64";
         string sqlType = SqlTypeSpellings.NumericCast(node.ResultType, family) ?? throw Unsupported();

@@ -66,7 +66,7 @@ internal abstract class StructuralArrayType
             {
                 if (values is [_, Query<object> query])
                 {
-                    var typed = new Query<T>(new(query.Projection.Shape, query.Projection.Fields), query.Node, query.Captured);
+                    var typed = new Query<T>(query.Projection.WithCarrier<T>(), query.Node, query.Captured);
                     return Sql.Array(type, typed);
                 }
                 if (values is [_, IEnumerable<IField> fields] && fields.All(field => field is Field<T>))

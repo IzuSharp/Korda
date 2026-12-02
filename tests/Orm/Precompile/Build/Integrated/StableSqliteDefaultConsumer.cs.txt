@@ -1,0 +1,62 @@
+#nullable enable
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class StableSqliteDefaultConsumer
+{
+    internal static void Verify(DbConnection connection, OrmSession session)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "CREATE TABLE IF NOT EXISTS stable_default_words(id INTEGER PRIMARY KEY, word TEXT)";
+        command.ExecuteNonQuery();
+        command.CommandText = "INSERT OR REPLACE INTO stable_default_words VALUES(1,'first'),(2,'second'),(3,NULL)";
+        command.ExecuteNonQuery();
+        void Equal(string? expected, string? compiled, string? ordinary)
+        {
+            if (compiled != expected || ordinary != expected)
+                throw new InvalidDataException($"SQLite SQL/JSON scalar default expected '{expected}', got '{compiled}'/'{ordinary}'.");
+        }
+        var missing = Sql.Json("{}");
+        var actual = Sql.Json("""{"n":"actual"}""");
+        var nullItem = Sql.Json("""{"n":null}""");
+        var many = Sql.Json("""{"n":[1,2]}""");
+        foreach (var (document, fallback, result) in new (JsonText?, string?, string?)[] {
+            (null,"unused",null), (missing,"captured","captured"), (missing,null,null),
+            (actual,"unused","actual"), (nullItem,"unused",null), (many,"unused",null) })
+            Equal(result, StableSqliteDefaultQueries.SingleValue(session, document, fallback),
+                OrdinaryStableSqliteDefaultQueries.SingleValue(session, document, fallback));
+        void Lookup(JsonText? document, int id, string? expected) =>
+            Equal(expected, StableSqliteDefaultQueries.KeyLookup(session, document, id),
+                OrdinaryStableSqliteDefaultQueries.KeyLookup(session, document, id));
+        Lookup(missing, 2, "second");
+        Lookup(missing, 7, null);
+        Lookup(missing, 3, null);
+        Lookup(many, 2, "first");
+        Lookup(nullItem, 2, null);
+        command.CommandText = "UPDATE stable_default_words SET word='updated' WHERE id=2";
+        command.ExecuteNonQuery();
+        Lookup(missing, 2, "updated");
+        foreach (var (document, fallback, result) in new (JsonText?, string?, string?)[] {
+            (null,"unused",null), (missing,"unused",null), (many,"multiple","multiple"),
+            (many,null,null), (actual,"unused","\"actual\""), (nullItem,"unused","null") })
+            Equal(result, StableSqliteDefaultQueries.QueryValue(session, document, fallback),
+                OrdinaryStableSqliteDefaultQueries.QueryValue(session, document, fallback));
+        foreach (var (path, first, second) in new[] {
+            ("$.items[0]", "one", "\"one\""), ("$.items[1]", "two", "\"two\""),
+            ("$.absent", "fallback", (string?)null), ("strict $.absent", (string?)null, "fallback") })
+        {
+            string? Run(Func<OrmSession, Func<JsonText?>, Func<string>, Func<string?>, string?> read)
+            {
+                var calls = new List<string>();
+                var actual = read(session, () => { calls.Add("document"); return Sql.Json("""{"items":["one","two"]}"""); },
+                    () => { calls.Add("path"); return path; }, () => { calls.Add("fallback"); return "fallback"; });
+                if (!calls.SequenceEqual(["document", "path", "fallback"]))
+                    throw new InvalidOperationException("The bound path changed C# argument evaluation.");
+                return actual;
+            }
+            Equal(first, Run(StableSqliteDefaultQueries.BoundValue), Run(OrdinaryStableSqliteDefaultQueries.BoundValue));
+            Equal(second, Run(StableSqliteDefaultQueries.BoundQuery), Run(OrdinaryStableSqliteDefaultQueries.BoundQuery));
+        }
+    }
+}

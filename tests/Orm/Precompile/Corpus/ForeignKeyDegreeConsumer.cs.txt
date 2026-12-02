@@ -15,17 +15,19 @@ internal static class ForeignKeyDegreeConsumer
         }
 
         if (family == DatabaseFamily.Sqlite) Execute("PRAGMA foreign_keys=ON");
-        bool unsupported = family == DatabaseFamily.MySql && (width > 16 || implicitTarget);
+        bool unsupported = family == DatabaseFamily.MySql && (width > 16 || implicitTarget) ||
+                           family == DatabaseFamily.MariaDb && implicitTarget;
         foreach (var create in new[] { compiled, ordinary })
         {
             Execute("DROP TABLE IF EXISTS fk_child");
             Execute("DROP TABLE IF EXISTS fk_parent");
             if (unsupported)
             {
-                string reason = width > 16 ? "mysql.index.maximum-key-parts" : "mysql.foreign-key.explicit-target-columns";
+                string reason = family == DatabaseFamily.MariaDb ? "mariadb.foreign-key.unknown-primary-key" :
+                    width > 16 ? "mysql.index.maximum-key-parts" : "mysql.foreign-key.explicit-target-columns";
                 try { create(session); }
                 catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-004" && e.Operation == reason) { continue; }
-                throw new InvalidOperationException("MySQL accepted an unsupported foreign key.");
+                throw new InvalidOperationException($"{family} accepted an unsupported foreign key.");
             }
             var positions = Enumerable.Range(1, width).ToArray();
             string prefix = implicitTarget ? "c" : "p";

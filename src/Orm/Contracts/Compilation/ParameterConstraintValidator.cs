@@ -15,6 +15,8 @@ internal static class ParameterConstraintValidator
                 occurrence.Type.ClrIdentity == Int64Identity,
             ParameterValueConstraint.NonNegativeInt32 or ParameterValueConstraint.PercentageInt32 => occurrence.Type.Id.Value == "int32" &&
                 occurrence.Type.ClrIdentity == Int32Identity,
+            ParameterValueConstraint.SqliteJsonMemberIndexPath => occurrence.Type.Id.Value == "text" &&
+                occurrence.Type.ClrIdentity == StringIdentity,
             _ => false
         };
         if (!valid || occurrence.ElementIndex != -1 || occurrence.Type.Nullability != SqlNullability.NonNull)
@@ -28,6 +30,9 @@ internal static class ParameterConstraintValidator
     private static readonly ClrTypeIdentity Int32Identity =
         ClrTypeIdentity.FromRuntime(typeof(int));
 
+    private static readonly ClrTypeIdentity StringIdentity =
+        ClrTypeIdentity.FromRuntime(typeof(string));
+
     internal static void Validate<T>(SqlType<T> type, T value, ParameterOccurrence occurrence)
     {
         if (occurrence.Constraint == ParameterValueConstraint.None)
@@ -39,6 +44,13 @@ internal static class ParameterConstraintValidator
         {
             if (Unsafe.As<T, int>(ref value) is < 0 or > 100)
                 throw new KordaOrmException("KORM-BIND-005", "Bind", "The percentage must be between zero and one hundred.");
+            return;
+        }
+        if (occurrence.Constraint == ParameterValueConstraint.SqliteJsonMemberIndexPath && value is string path)
+        {
+            if (!SqliteMemberIndexPath.Accepts(path))
+                throw new KordaOrmException("KORM-DIALECT-001", "document.sqlite.json-path.path",
+                    "The bound SQLite SQL/JSON path requires a root, named members and nonnegative array indices.");
             return;
         }
         bool negative = occurrence.Constraint switch

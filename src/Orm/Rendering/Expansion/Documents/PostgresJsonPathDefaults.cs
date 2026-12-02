@@ -1,0 +1,102 @@
+namespace Korda.Orm;
+
+// PostgreSQL 18 disallows outer columns and subqueries inside SQL/JSON DEFAULT.
+// Keep the selected default in its owning SELECT, including when it returns NULL.
+internal static class PostgresJsonPathDefaults
+{
+    internal static bool TryWrite(JsonConstructionNode node, ISqlWriter writer)
+    {
+        bool query = node.Operation is FunctionId.JsonQuery or FunctionId.JsonbQuery;
+        bool scalar = node.Operation is FunctionId.JsonValue or FunctionId.JsonbValue;
+        if ((!query && !scalar) || !(RequiresOuterScope(node.OnEmpty.DefaultValue) || RequiresOuterScope(node.OnError.DefaultValue)))
+            return false;
+        if (node.Arguments is not [var document, var path] ||
+            !SqlSemanticBuilder.Effects(document).CanDuplicate || !SqlSemanticBuilder.Effects(path).CanDuplicate)
+            return false;
+
+        string? marker = ProbeDefault(node.ResultType);
+        if (marker is null || scalar && node.Wrapper != JsonWrapper.Default) return false;
+        string result = JsonFunctionWriter.PathReturningType(node.ResultType);
+        string wrapper = node.Wrapper switch
+        {
+            JsonWrapper.Unconditional => " WITH UNCONDITIONAL WRAPPER",
+            JsonWrapper.Conditional => " WITH CONDITIONAL WRAPPER",
+            JsonWrapper.Without => " WITHOUT WRAPPER",
+            _ => ""
+        };
+        string native = (query ? "JSON_QUERY" : "JSON_VALUE") + "(d,p RETURNING " + result + wrapper;
+        // PostgreSQL json has no equality operator. Its text representation preserves
+        // the original serialization. Keep other values typed to preserve full precision.
+        string carrier = result is "json" or "jsonb" ? "text" : result;
+        string array = carrier + "[]";
+        string onError = SelectedOutcome(node.OnError, false);
+        string onEmpty = SelectedOutcome(node.OnEmpty, true);
+        string probe = "DEFAULT CAST(" + marker + " AS " + result + ")";
+        // Only probe when the native result is SQL NULL. A non-null probe default
+        // then identifies its outcome without colliding with a legitimate result,
+        // even if a successful conversion returns the marker itself or SQL NULL.
+        writer.Write("((coalesce(nullif(coalesce((SELECT CASE WHEN v IS NOT NULL THEN ARRAY[v::" + carrier + "] WHEN " +
+            native + " " + probe + " ON EMPTY NULL ON ERROR) IS NOT NULL THEN " + onEmpty + " WHEN " +
+            native + " NULL ON EMPTY " + probe + " ON ERROR) IS NOT NULL THEN " + onError + " ELSE ARRAY[v::" + carrier +
+            "] END FROM (SELECT d,p," + native + " NULL ON EMPTY NULL ON ERROR) AS v FROM (SELECT ");
+        writer.Visit(document, 0);
+        writer.Write(" AS d, CAST(");
+        writer.Visit(path, 0);
+        writer.Write(" AS jsonpath) AS p OFFSET 0) inputs OFFSET 0) collected), ARRAY[");
+        WriteDefault(node.OnEmpty);
+        writer.Write("]::" + array + "), ARRAY[]::" + array + "), ARRAY[");
+        WriteDefault(node.OnError);
+        writer.Write("]::" + array + "))[1])::" + result);
+        return true;
+
+        // A selected EMPTY ARRAY or EMPTY OBJECT can itself fail conversion
+        // for this result type. Let the server return its exact error and SQLSTATE.
+        string SelectedOutcome(DocumentOutcome outcome, bool empty)
+        {
+            string? clause = outcome.Policy switch
+            {
+                DocumentOnOutcome.Error => "ERROR",
+                DocumentOnOutcome.EmptyArray when query => "EMPTY ARRAY",
+                DocumentOnOutcome.EmptyObject when query => "EMPTY OBJECT",
+                _ => null
+            };
+            if (clause is null) return empty ? "NULL::" + array : "ARRAY[]::" + array;
+            string policies = empty ? clause + " ON EMPTY NULL ON ERROR" : "NULL ON EMPTY " + clause + " ON ERROR";
+            return "ARRAY[(" + native + " " + policies + "))::" + carrier + "]";
+        }
+
+        void WriteDefault(DocumentOutcome outcome)
+        {
+            if (outcome.DefaultValue is { } fallback)
+            {
+                writer.Write("CAST(");
+                writer.Visit(fallback, 0);
+                writer.Write(" AS " + carrier + ")");
+            }
+            else writer.Write("NULL");
+        }
+    }
+
+    private static string? ProbeDefault(SqlTypeDescriptor type)
+    {
+        if (type == Sql.NullableJsonType.Descriptor || type == Sql.NullableJsonbType.Descriptor) return "'{}'";
+        if (type == SqlTypes.NullableBinary.Descriptor || type == SqlTypes.NullableText.Descriptor ||
+            type.Nullability == SqlNullability.Nullable && JsonConstructorResult.CharacterLimit(type) is not null) return "''";
+        if (type == SqlTypes.NullableBoolean.Descriptor) return "false";
+        if (type == SqlTypes.NullableInt16.Descriptor || type == SqlTypes.NullableInt32.Descriptor ||
+            type == SqlTypes.NullableInt64.Descriptor || type == SqlTypes.NullableFloat32.Descriptor ||
+            type == SqlTypes.NullableFloat64.Descriptor) return "0";
+        if (type == SqlTypes.NullableUuid.Descriptor) return "'00000000-0000-0000-0000-000000000000'";
+        if (type == SqlTypes.NullableDate.Descriptor) return "'2000-01-01'";
+        if (type.Facets.Precision is not (>= 0 and <= 6)) return null;
+        var standard = type with { Facets = type.Facets with { Precision = 6 } };
+        if (standard == SqlTypes.NullableTime.Descriptor) return "'12:00:00'";
+        if (standard == SqlTypes.NullableOffsetTime.Descriptor) return "'12:00:00+00'";
+        if (standard == SqlTypes.NullableTimestamp.Descriptor) return "'2000-01-01 12:00:00'";
+        if (standard == SqlTypes.NullableTimestampTz.Descriptor) return "'2000-01-01 12:00:00+00'";
+        return null;
+    }
+
+    private static bool RequiresOuterScope(SqlNode? node) =>
+        node is ColumnNode or ScalarSubqueryNode || node is not null && QueryExpressions.Children(node).Any(RequiresOuterScope);
+}

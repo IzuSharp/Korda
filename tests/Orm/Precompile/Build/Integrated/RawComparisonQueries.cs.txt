@@ -1,0 +1,13 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CompiledRawComparisonQueries
+{
+    internal static string? Equal(Func<string?> text, Func<long> bound, Func<OrmSession> session) =>
+        Sql.Select(Sql.JsonArray(Sql.Select(Sql.Value(text(), SqlTypes.NullableText))
+            .Where(Sql.Literal(0).Eq(checked((int)bound())))).NullOnNull().Returning(SqlTypes.NullableText)).Single(session());
+
+    internal static string? Reordered(Func<string?> text, Func<long> bound, Func<OrmSession> session) =>
+        Sql.Select(Sql.JsonArray(Sql.Select(Sql.Value(text(), SqlTypes.NullableText))
+            .Where(FieldOperations.Ne(right: checked((int)bound()), left: Sql.Literal(1)))).NullOnNull().Returning(SqlTypes.NullableText)).Single(session());
+}

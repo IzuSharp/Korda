@@ -17,6 +17,21 @@ internal static partial class Program
         Check(rendered.Parameters.Length == 2 && rendered.Parameters[0].Slot == key.Id && rendered.Parameters[1].Slot == key.Id);
         Check(rendered.Parameters[0].Name == "p0" && rendered.Parameters[1].Name == "p1");
         Check(await rendered.Bind(ParameterValues.Empty.With(key, 2L)).SingleAsync(session) == 2L);
+        var jsonPath = Sql.Param("path", SqlTypes.Text);
+        var jsonDoc = Sql.Param("doc", Sql.GetDataType<JsonText>());
+        var extracted = Sql.JsonValue(Sql.Value(jsonDoc), Sql.Value(jsonPath))
+            .Returning(SqlTypes.NullableInt32).ErrorOnError();
+        var pathTemplate = SqlRenderer.Render(Sql.Select(extracted), services.Profile);
+        Check(pathTemplate.Parameters.Count(p => p.Constraint == ParameterValueConstraint.SqliteJsonMemberIndexPath) == 1);
+        var jsonValues = ParameterValues.Empty.With(jsonDoc, Sql.Json("""{"items":[4,9]}""")).With(jsonPath, "$.items[0]");
+        Check(await pathTemplate.Bind(jsonValues).SingleAsync(session) == 4);
+        Check(await pathTemplate.Bind(jsonValues.With(jsonPath, "strict $.items[1]")).SingleAsync(session) == 9);
+        foreach (string invalid in new[] { "$.items[*]", "$[01]", "$[2147483648]", "$.items[0]') --", "$.\0x" })
+        {
+            try { pathTemplate.Bind(jsonValues.With(jsonPath, invalid)); throw new InvalidOperationException("Expected bound path rejection"); }
+            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "document.sqlite.json-path.path") { }
+        }
+        Check(await pathTemplate.Bind(jsonValues).SingleAsync(session) == 4);
         var total = Sql.Select(Sql.Sum(id).As("Total")).From(table);
         Check(await total.SingleAsync(session) == 3m);
         Check(await total.Where(id.Eq(0L)).SingleAsync(session) == null);
