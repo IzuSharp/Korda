@@ -20,8 +20,12 @@ internal static class FixedRowComparison
     internal static bool IsInstanceRangeEnd(IMethodSymbol method) => !method.IsStatic &&
         method.ContainingType is { Name: "RowBetweenAnd", Arity: 1 } && method.Name == nameof(RowBetweenAnd<object>.And);
 
-    private static bool ScalarCarriers(INamedTypeSymbol row) => row.Name == "RowExpression" && row.Arity > 0 &&
-        row.TypeArguments.All(t => t.SpecialType != SpecialType.None && ScalarValueType.Find(t) is not null);
+    private static bool NullableScalar(ITypeSymbol type) =>
+        type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T };
+
+    private static bool ScalarCarriers(INamedTypeSymbol row, bool allowNullable = false) =>
+        row.Name == "RowExpression" && row.Arity > 0 && row.TypeArguments.All(t =>
+            (t.SpecialType != SpecialType.None || allowNullable && NullableScalar(t)) && ScalarValueType.Find(t) is not null);
 
     internal static bool IsRecord(ITypeSymbol type) => type is INamedTypeSymbol
         { Name: "Row", Arity: > 0, ContainingAssembly.Name: "Korda.Orm.Contracts", ContainingNamespace.Name: "Orm" };
@@ -160,7 +164,7 @@ internal static class FixedRowComparison
         if (binding.OperationId == "row.components" && (FieldAccessor(method) || DegreeAccessor(method))) return true;
         if (IsInstanceRangeEnd(method))
             return binding.OperationId == "row.range" && method.Parameters is [var upper] &&
-                upper.Type is INamedTypeSymbol endpoint && (ScalarCarriers(endpoint) || IsVariableRow(endpoint)) &&
+                upper.Type is INamedTypeSymbol endpoint && (ScalarCarriers(endpoint, allowNullable: true) || IsVariableRow(endpoint)) &&
                 SymbolEqualityComparer.Default.Equals(endpoint, method.ContainingType.TypeArguments[0]);
         if (method.Arity == 0 && method.Parameters.Length > 0 && (IsVariableRow(method.ReturnType) ||
             IsVariableRow(method.Parameters[0].Type) || method.Parameters[0].Type is INamedTypeSymbol { Name: "RowBetweenAnd", TypeArguments: [var t] } && IsVariableRow(t)))
@@ -171,9 +175,9 @@ internal static class FixedRowComparison
         if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty ||
             method.TypeArguments.Any(t => ScalarValueType.Find(t) is null)) return false;
         bool fixedField = IsComponent(binding.OperationId) || binding.OperationId == "row.record";
-        bool compare = binding.OperationId == "row.compare";
+        bool nullableOperands = binding.OperationId is "row.compare" or "row.range";
         if (!fixedField && method.TypeArguments.Any(t => t.SpecialType == SpecialType.None &&
-            !(compare && t is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T })))
+            !(nullableOperands && NullableScalar(t))))
             return false;
         if (binding.OperationId == "model.n01.record.read-field")
             return method.ContainingType.Name == nameof(ExtendedRowOperations) && method.Parameters is [var source] &&
@@ -186,7 +190,7 @@ internal static class FixedRowComparison
                 .SequenceEqual(method.TypeArguments, SymbolEqualityComparer.Default);
         if (binding.OperationId == "row.range" && method.Name == "And" && method.ContainingType.Name == nameof(ExtendedRowOperations))
             return method.Parameters[0].Type is INamedTypeSymbol { Name: "RowBetweenAnd", TypeArguments: [INamedTypeSymbol value] } &&
-                ScalarCarriers(value) && (FieldArguments(method) || RawArguments(method) || RecordOperand(method));
+                ScalarCarriers(value, allowNullable: true) && (FieldArguments(method) || RawArguments(method) || RecordOperand(method));
         if (method.Parameters[0].Type is not INamedTypeSymbol { Name: "RowExpression" } row ||
             row.Arity != method.Arity) return false;
         if (binding.OperationId == "row.overlaps")
