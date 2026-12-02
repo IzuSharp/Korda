@@ -31,6 +31,7 @@ internal static class StructuralQueryCompiler
     {
         bool structuralField = source.Descendants().OfType<IPropertyReferenceOperation>().Any(p =>
             p.Property.GetMethod is { } getter && matcher.Match(getter).Binding?.ResultRuleId is "declared.closed-fragment" or "relation.named-columns" or "model.collection" or "mutation.delta-table" or "composite.record-origin");
+        bool retainedAggregate = false;
         bool capturedWindow = false, valueInputs = false, operatorModel = false;
         ImmutableArray<IInvocationOperation>.Builder? values = null;
         foreach (var call in source.DescendantsAndSelf().OfType<IInvocationOperation>())
@@ -50,6 +51,10 @@ internal static class StructuralQueryCompiler
 
             if (binding.OperationId == "select.having" && nested?.SemanticRecipeId == "Korda.Orm.Sql.Cte")
                 valueInputs = true;
+            if (binding.OperationId == "select.from" && nested is not null &&
+                AggregateFieldRecipes.Function(nested) is not null &&
+                source.Arguments.Any(arg => arg.Parameter?.Ordinal == 1 && Unwrap(arg.Value) is ILocalReferenceOperation))
+                retainedAggregate = true;
             if (rule == "atom.typed-field" || nested?.OperationId == "model.e07.getAggregateFields") structuralField = true;
             if (binding.ResultRuleId != "projection.dto" && rule == "field.alias" &&
                 call.Arguments.Any(a => a.Parameter is { Ordinal: 1, Type.SpecialType: SpecialType.System_String } &&
@@ -75,7 +80,7 @@ internal static class StructuralQueryCompiler
             : []);
         if (capturedWindow) return false;
         if (binding.ResultRuleId is "query.select-model" or "query.table-coercion" or "query.grouping" or "aggregate.deferred-mode" or "aggregate.filter" or "query.operand-witness" or "aggregate.captured-separator" or "aggregate.separator-parameter" or "document.table" or "window.closed" or "array.closed" or "array.closed-lambda" or "document.closed-constructor" or "document.closed-access" or "document.closed-change" or "document.closed-query" or "comparison.closed" or "xml.closed" or "aggregate.percentile" or "aggregate.percentile-parameter" or "aggregate.captured-percentile" or "aggregate.closed-order" or "aggregate.row-count" or "aggregate.table-count" or "aggregate.closed-model" or "aggregate.stored-value" or "aggregate.boolean-value" or "aggregate.text-value" or "composite.closed" or "composite.closed-path" or "sequence.closed" or "sequence.captured-size" or "sequence.closed-options" ||
-            operatorModel && binding.OperationId == "select.from" || structuralField && binding.OperationId is "select.projection" or "select.where")
+            (operatorModel || retainedAggregate) && binding.OperationId == "select.from" || structuralField && binding.OperationId is "select.projection" or "select.where")
             return true;
         if (structuralField && binding.ResultRuleId == "metadata.cte-select") return true;
         if (binding.OperationId == "select.projection" && source.Arguments is [var projection] &&

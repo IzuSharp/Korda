@@ -72,6 +72,11 @@ if (args is [_, _, "qualified-joins", var joins])
     DegreeSourceCases.Verify(joins, "qualified-joins.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "aggregate-factories", var factories])
+{
+    DegreeSourceCases.Verify(factories, "aggregate-factories.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "aggregate-sources", var aggregates])
 {
     DegreeSourceCases.Verify(aggregates, "aggregate-sources.json", compilation.RemoveAllSyntaxTrees(), catalog);

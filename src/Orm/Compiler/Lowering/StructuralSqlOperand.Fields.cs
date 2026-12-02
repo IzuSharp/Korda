@@ -105,18 +105,7 @@ internal sealed partial class StructuralSqlOperand
             if (arguments[0].Value.ConstantValue is not { HasValue: true, Value: string column } ||
                 Read(arguments[1].Value, arguments[1].Parameter!.Type) is not SqlTypeDescriptor descriptor)
                 throw new Unproved(call, "ORMPC004", "A DDL column requires a closed name and type.");
-            return descriptor.Id.Value switch
-            {
-                "int16" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int16)),
-                "int16" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt16)),
-                "int32" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int32)),
-                "int32" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt32)),
-                "int64" when descriptor.Nullability == SqlNullability.NonNull => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Int64)),
-                "int64" when descriptor.Nullability == SqlNullability.Nullable => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.NullableInt64)),
-                "binary" => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Binary)),
-                "text" => table.Column(column, SqlTypes.Define(descriptor, SqlTypes.Text)),
-                _ => throw new Unproved(call, "ORMPC004", "The physical column has no closed DDL field recipe.")
-            };
+            return (IField)StructuralDocumentConstructor.WithType(descriptor, new ColumnOperand(table, column), call);
         }
         if (matcher.Match(method).Binding is { OperationId: "atom.a02.literal", DocumentationId:
                 "M:Korda.Orm.Sql.Literal``1(``0,Korda.Orm.SqlType{``0})", ReplayRecipeId: "Korda.Orm.Sql.Literal" } typedLiteral)
@@ -187,6 +176,11 @@ internal sealed partial class StructuralSqlOperand
         }
         return field;
     }
+    private sealed record ColumnOperand(Table Table, string Column) : StructuralDocumentConstructor.ITypeOperation
+    {
+        public object Run<T>(SqlType<T> type) => Table.Column(Column, type);
+    }
+
     private sealed record DeclaredLiteral(object? Value, IOperation Source) : StructuralDocumentConstructor.ITypeOperation
     {
         public object Run<T>(SqlType<T> type) => Value is T typed ? Sql.Literal(typed, type) :
