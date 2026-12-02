@@ -11,7 +11,7 @@ from scalar_operators import documentation_id
 def example(row, method):
     _, role, shape = row["OperationId"].split(".")
     action = "insert" if role == "store" else role
-    width = method["GenericArity"] if shape == "fixed" else 2
+    width = method["GenericArity"] if shape == "fixed" else 22 if shape == "all" else 2
     names = ["id"] + [f"c{i}" for i in range(1, width + 1)]
     columns = ",".join(f'root.Column("{n}",SqlTypes.Int32)' for n in names)
     table = 'Table.Define(Sql.Name("return_source_target"))'

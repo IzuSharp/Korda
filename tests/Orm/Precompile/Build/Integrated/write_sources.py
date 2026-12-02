@@ -11,12 +11,17 @@ def verify(root, config, version, env, run):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     cases = root / "write-source-cases"
     groups = defaultdict(dict)
-    for generator in ("write_predicates", "update_row_degrees"):
+    for generator in ("write_predicates", "update_row_degrees", "returning_sources"):
         subprocess.run([sys.executable, corpus / (generator + ".py"), cases], check=True)
         rows = json.loads((cases / (generator.replace("_", "-") + ".json")).read_bytes())
         for row in rows:
             group = row["group"]
-            family = "UpdateRow" if group.startswith("UpdateRow") else group.split("Predicate")[0] + "Predicate"
+            if generator == "returning_sources":
+                family = "Returning"
+            elif generator == "update_row_degrees":
+                family = "UpdateRow"
+            else:
+                family = group.split("Predicate")[0] + "Predicate"
             groups[family][group] = groups[family].get(group, 0) + 1
     for family, counts in groups.items():
         app = root / ("write-source-" + family)
@@ -25,15 +30,17 @@ def verify(root, config, version, env, run):
         (app / "Consumer.csproj").write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>
 <TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>''')
-        row = family == "UpdateRow"
-        consumer = "UpdateRowConsumer" if row else "WritePredicateConsumer"
+        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer"}.get(family, "WritePredicateConsumer")
         shutil.copyfile(corpus / (consumer + ".cs.txt"), app / (consumer + ".cs"))
         calls = []
         for group in sorted(counts):
             source = (cases / (group + ".cs")).read_text().replace("PostgreSqlProfile.Create()", "SqliteProfile.Create(41)")
             (app / (group + ".cs")).write_text(source)
             calls.append(group + "Controls.Run(Check);")
-        arguments = "db,session,id,initial,outcome,compiled,ordinary" if row else "db,session,profile.Family,id,initial,outcome,form,compiled,ordinary"
+        arguments = {
+            "UpdateRow": "db,session,id,initial,outcome,compiled,ordinary",
+            "Returning": "db,session,profile.Family,id,initial,compiled,ordinary",
+        }.get(family, "db,session,profile.Family,id,initial,outcome,form,compiled,ordinary")
         (app / "Program.cs").write_text(f'''using Korda.Orm; using Korda.Orm.Sqlite; using Korda.Orm.Execution; using Microsoft.Data.Sqlite;
 using var db=new SqliteConnection("Data Source=:memory:"); db.Open();
 var profile=SqliteProfile.Create();
