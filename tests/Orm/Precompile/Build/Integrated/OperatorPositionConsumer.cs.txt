@@ -52,8 +52,8 @@ internal static class OperatorPositionConsumer
                 type != SqlTypes.Int32.Descriptor.Id.Value || !noConversion || Math.Abs(euler - Math.E) > 0.000001 ||
                 text != "same" || modulo != 2 || dividend != 7 || divisor != 2)
                 throw new Exception("Collection order, typed operand metadata or reconstructed numeric operands changed.");
-            Reject(() => compiled ? CompiledOperatorQueries.DecrementColumn(session) : OrdinaryOperatorQueries.DecrementColumn(session), "vendor.profile-unavailable");
-            Reject(() => compiled ? CompiledOperatorQueries.IncrementColumn(session) : OrdinaryOperatorQueries.IncrementColumn(session), "vendor.profile-unavailable");
+            Reject(() => compiled ? CompiledOperatorQueries.DecrementColumn(session) : OrdinaryOperatorQueries.DecrementColumn(session), "CubridDecr");
+            Reject(() => compiled ? CompiledOperatorQueries.IncrementColumn(session) : OrdinaryOperatorQueries.IncrementColumn(session), "CubridIncr");
             try
             {
                 InvalidSwap(session);
