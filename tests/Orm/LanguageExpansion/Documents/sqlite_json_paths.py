@@ -94,6 +94,42 @@ def verify(db, directory):
             check("independent-float-absent", (fallback,), fallback, ())
     check("independent-float-literal", (), 0.5, ())
 
+    # Compare actual returned bits at finite rounding boundaries, including a
+    # sticky digit beyond the longest possible binary64 midpoint.
+    import struct
+    halfway = "1.00000000000000011102230246251565404236316680908203125"
+    for word, expected in [
+        ("9.75527957177886534878744040434e23", "44e9d26f3fb094fd"),
+        ("-2.622081572949530126873054674e-297", "825b6ff51a7c8243"),
+        (halfway, "3ff0000000000000"), (halfway + "0"*800 + "1", "3ff0000000000001"),
+        ("4.9406564584124654e-324", "0000000000000001"),
+        ("-1.7976931348623157e308", "ffefffffffffffff"),
+        (" \n-3.5\t ", "c00c000000000000"), ("-0.0e-7", "0000000000000000"),
+    ]:
+        value = struct.unpack(">d", bytes.fromhex(expected))[0]
+        check("float-stored", ('{"n":'+word+'}', -19.5), value)
+        check("independent-float-root", (word, -19.5), value, ())
+        check("float-stored-wrapped", ('{"n":'+word+'}', -19.5), -19.5)
+    for word in ('1e309', '1e-324', '"NaN"', '"12"', 'null', '[]', '{}'):
+        check("float-stored", ('{"n":'+word+'}', -19.5), -19.5)
+    check("float-stored", ('{}', -19.5), None)
+    check("float-stored", (None, -19.5), None)
+
+    single_half = "1.000000059604644775390625"
+    for word, bits in [(single_half, "3f800000"), (single_half+"0"*64+"1", "3f800001"),
+                       ("4611686293305294849", "5e800001"), ("-1.401298464324817e-45", "80000001"),
+                       ("3.40282346638528859811704183484516925440e38", "7f7fffff"), ("-0", "00000000")]:
+        want = struct.unpack(">f", bytes.fromhex(bits))[0]
+        check("float-single-stored", ('{"n":'+word+'}', -19.5), want)
+        check("independent-float-single-root", (word, -19.5), want, ())
+    for integer, bits in [(4611686293305294849, "5e800001"), (16777217, "4b800000"), (-(2**63), "df000000")]:
+        check("independent-single-constructed", (integer, -19.5), struct.unpack(">f", bytes.fromhex(bits))[0], ())
+    check("independent-single-constructed", (None, -19.5), None, ())
+    check("independent-single-missing", (float("inf"),), float("inf"), ())
+
+    for word in ('3.4028236e38', '1e-46', '"NaN"', 'true'):
+        check("float-single-stored", ('{"n":'+word+'}', -19.5), -19.5)
+
     for shape in ("index", "last", "query-index", "query-last"):
         for raw, expected in ((None, None), ("2024-02-29T23:59:59.999999", "2024-03-01T00:00:00.000000"),
                               ("2024-01-01T01:02:03.123499", "2024-01-01T01:02:03.123000")):

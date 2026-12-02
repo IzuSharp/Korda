@@ -18,7 +18,8 @@ internal static class SqliteJsonPathWriter
         bool integral = boolean || bounds.HasValue;
         bool uuid = node.ResultType == SqlTypes.NullableUuid.Descriptor;
         var temporal = SqliteJsonTemporalReturning.Target(node.ResultType);
-        bool floating = node.ResultType == SqlTypes.NullableFloat64.Descriptor;
+        bool single = node.ResultType == SqlTypes.NullableFloat32.Descriptor;
+        bool floating = single || node.ResultType == SqlTypes.NullableFloat64.Descriptor;
         bool typedScalar = integral || uuid || temporal is not null || floating;
         if (!text && !typedScalar && !scalarWire && node.ResultType != Sql.NullableJsonType.Descriptor)
             throw Reject("returning", "This returning descriptor is unavailable for the selected SQLite SQL/JSON operation.");
@@ -37,14 +38,16 @@ internal static class SqliteJsonPathWriter
             throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a scalar text expression with proven row evaluation.");
         if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time or local timestamp.");
-        if (floating && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
+        bool storedFloat = floating && query && document is (LiteralNode or ParameterNode or ColumnNode or NamedFunctionNode)
+            && steps.All(step => step.Kind is '.' or '[' or '*' or 'o' or 'r');
+        if (floating && !storedFloat && (dynamicPath || !SqliteJsonFloatingResult.Proves(document, steps)))
             throw Reject("floating-domain", "SQLite needs a proven numeric JSON input to preserve floating precision, overflow and NaN.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
         // A changing scalar requires a proven outer row. A fixed constructor
         // or repeatable scalar can be reused across rows without changing it.
-        if (temporal is null && !floating && !SqlSemanticBuilder.Effects(document).CanDuplicate && !CanEvaluateScalarInput(document))
+        if (temporal is null && (!floating || storedFloat) && !SqlSemanticBuilder.Effects(document).CanDuplicate && !CanEvaluateScalarInput(document))
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
             throw Reject("default", "This fallback requires an unverified SQL evaluation phase.");
@@ -82,8 +85,12 @@ internal static class SqliteJsonPathWriter
         else if (query && node.Wrapper == JsonWrapper.Unconditional)
             writer.Write($"CASE WHEN j IS NULL THEN NULL ELSE {failure} END");
         else if (floating)
+        {
+            string number = single ? SqliteJsonFloatingNumber.Single :
+                storedFloat ? SqliteJsonFloatingNumber.Double : "CAST((j ->> '$') AS REAL)";
             writer.Write($"CASE WHEN j IS NULL THEN NULL WHEN json_type(j)='null' THEN {(query ? failure : jsonNull)} " +
-                $"WHEN json_type(j) IN ('integer','real') THEN CAST((j ->> '$') AS REAL) ELSE {failure} END");
+                $"WHEN json_type(j) IN ('integer','real') THEN {number} ELSE {failure} END");
+        }
         else if (typedScalar)
         {
             // JSON_QUERY coerces the serialized JSON item. Quoted strings and the JSON
