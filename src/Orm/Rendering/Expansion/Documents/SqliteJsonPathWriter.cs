@@ -10,9 +10,9 @@ internal static class SqliteJsonPathWriter
             || !writer.Profile.Settings.TryGetValue("json", out var json) || json != "required")
             throw Reject("profile", "This lowering requires the SQLite 3.45 JSON1 profile.");
         bool query = node.Operation == FunctionId.JsonQuery;
-        bool text = !query && node.ResultType == SqlTypes.NullableText.Descriptor;
+        bool text = node.ResultType == SqlTypes.NullableText.Descriptor;
         if (!text && node.ResultType != Sql.NullableJsonType.Descriptor)
-            throw Reject("returning", "JSON_QUERY requires nullable JsonText. JSON_VALUE accepts nullable JsonText or text.");
+            throw Reject("returning", "JSON_QUERY and JSON_VALUE require nullable JsonText or text.");
         if (node.Arguments is not [var document, LiteralNode { Value: TypedLiteral.TextValue path } pathNode]
             || pathNode.Type != SqlTypes.Text.Descriptor || SingleTargetJsonPath.Normalize(path.Value, writer.Profile.Family) is not { } sqlitePath)
             throw Reject("path", "A fixed root, member or absolute or last-relative array index is required.");

@@ -20,7 +20,7 @@ def verify(db, directory):
         assert value == wanted and (value is None or isinstance(value, str)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
 
-    for kind in ("value", "query"):
+    for kind in ("value", "query", "serialized"):
         case = kind + "-defaults"
         empty, error = '"was empty"', '"was invalid"'
         check(case, (None, empty, error), None)
@@ -35,8 +35,8 @@ def verify(db, directory):
         for token in ('true', 'false', '1.200e28', '12345678901234567890123456789', '""', '"!"', '"λ"', '"a\\u0000b"'):
             check(case, ('{"n":' + token + '}', empty, error), token)
         for token in ("[]", '{"a":2}'):
-            check(case, ('{"n":' + token + '}', empty, error), token if kind == "query" else error,
-                  ("doc",) if kind == "query" else ("doc", "error"))
+            check(case, ('{"n":' + token + '}', empty, error), token if kind != "value" else error,
+                  ("doc",) if kind != "value" else ("doc", "error"))
         for label, document in (("-error-empty", "{}"), ("-error-error", "broken")):
             calls.clear()
             try:
@@ -49,6 +49,13 @@ def verify(db, directory):
         check(kind + "-error-error", ("{}",), None)
         check(kind + "-error-empty", (None,), None)
         check(kind + "-error-error", ('{"n":null}',), None if kind == "value" else 'null')
+    # JSON_QUERY returning SQL text retains JSON string quotes. Its SQL defaults are
+    # ordinary text and do not require valid JSON or conversion through a JSON codec.
+    for fallback in ('', 'not JSON', '0', '1', 'null', 'a\0b', None):
+        check("serialized-defaults", ('{}', fallback, 'unused'), fallback, ("doc", "empty"))
+        check("serialized-defaults", ('invalid', 'unused', fallback), fallback, ("doc", "error"))
+    check("serialized-wrapped", ('{"n":"λ"}',), '["λ"]')
+    check("serialized-wrapped", ('{"n":null}',), '[null]')
     text = "text-defaults"
     for token, wanted in ((r'"a\u0000b"', "a\0b"), ('""', ''), ('"!"', '!'), ('"0"', '0'), ('"1"', '1'),
                           (r'"\ud83d\ude00"', '😀'), ('true', 'true'), ('false', 'false'), ('null', None),
