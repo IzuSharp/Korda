@@ -224,6 +224,7 @@ def verify(root):
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     correlated_grouping.verify(root, app / "NuGet.Config", VERSION, env, run)
     repeat_emission.verify(root, app / "NuGet.Config", VERSION, env, run)
+    repeat_emission.verify_initialization(root, app / "NuGet.Config", VERSION, env, run)
     variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
     textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
     stream_constraints.verify(root, app / "NuGet.Config", VERSION, env, run)

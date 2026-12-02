@@ -34,3 +34,22 @@ def verify(root, config, version, env, run):
     assert first == second and before.keys() == after.keys()
     for name, contents in before.items():
         assert contents == after[name], f"Repeated identical emission changed {name}"
+
+
+def verify_initialization(root, config, version, env, run):
+    app = root / "plan-initialization"
+    app.mkdir()
+    shutil.copyfile(config, app / "NuGet.Config")
+    shutil.copyfile(Path(__file__).with_name("PlanInitialization.cs.txt"), app / "Program.cs")
+    project = app / "Initialization.csproj"
+    project.write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework>
+<OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+<KordaOrmPrecompileMode>Require</KordaOrmPrecompileMode></PropertyGroup>
+<ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>''')
+    run("dotnet", "build", project, "-c", "Release", "-m:1", cwd=app, env=env)
+    pointer, = (app / "obj").rglob("KordaOrm/current.json")
+    generation = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"]
+    manifest = json.loads((generation / "manifest.json").read_bytes())
+    assert [site["classification"] for site in manifest["sites"]] == ["Compiled", "Compiled"]
+    generated = sorted(path.name.removesuffix(".g.cs") for path in generation.glob("Site_*.g.cs"))
+    run("dotnet", app / "bin/Release/net11.0/Initialization.dll", *generated, cwd=app, env=env)

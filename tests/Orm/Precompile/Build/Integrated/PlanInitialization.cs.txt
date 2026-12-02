@@ -1,0 +1,53 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using Korda.Orm;
+using Korda.Orm.Execution;
+using Korda.Orm.Sqlite;
+using Microsoft.Data.Sqlite;
+
+internal static class PlanInitialization
+{
+    private static readonly List<string> Trace = [];
+    private static int Lower { get { Trace.Add("lower"); return 3; } }
+    private static int Upper { get { Trace.Add("upper"); return 7; } }
+    private static int Copy(int value) { Trace.Add("copy" + value); return value; }
+    private static double Number { get { Trace.Add("number"); return -12.5; } }
+    private static OrmSession Open(OrmSession session) { Trace.Add("session"); return session; }
+
+    internal static int Range(OrmSession session) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(5, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, Copy))
+            .Between(Lower, Upper)).FirstOrDefault(Open(session));
+
+    internal static double Magnitude(OrmSession session) => Sql.Select(Sql.Abs(Sql.Value(Number))).First(Open(session));
+
+    public static void Main(string[] sites)
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        db.CreateFunction<double, double>("abs", value => { Trace.Add("database"); return Math.Abs(value); });
+        var profile = SqliteProfile.Create();
+        var session = OrmSession.Borrow(db, profile, new SqliteServices(profile, SqliteServices.DefaultCodecs));
+        if (sites.Length != 2) throw new InvalidDataException("Expected the two generated query plans.");
+        foreach (string site in sites)
+        {
+            var type = typeof(PlanInitialization).Assembly.GetType("Korda.Orm.Generated." + site, throwOnError: true)!;
+            if (type.TypeInitializer is null) throw new InvalidDataException($"Missing plan initializer on {site}");
+            RuntimeHelpers.RunClassConstructor(type.TypeHandle);
+            // Reading the actual static plans also checks that the initializers constructed their immutable metadata.
+            var plans = type.GetFields(BindingFlags.NonPublic | BindingFlags.Static)
+                .Where(field => field.FieldType.IsGenericType && field.FieldType.GetGenericTypeDefinition() == typeof(CompiledQuery<,>)).ToArray();
+            if (plans.Length == 0 || plans.Any(plan => plan.GetValue(null) is null)) throw new InvalidDataException("Missing initialized plan.");
+        }
+        Check();
+        if (Range(session) != 1) throw new InvalidDataException("Wrong range result.");
+        Check("lower", "upper", "copy3", "copy7", "session");
+        if (Magnitude(session) != 12.5) throw new InvalidDataException("Wrong SQLite ABS result.");
+        Check("number", "session", "database");
+    }
+
+    private static void Check(params string[] expected)
+    {
+        if (!Trace.SequenceEqual(expected)) throw new InvalidDataException("Unexpected plan trace: " + string.Join(", ", Trace));
+        Trace.Clear();
+    }
+}
