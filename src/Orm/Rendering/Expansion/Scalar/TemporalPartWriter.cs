@@ -36,7 +36,11 @@ internal static class TemporalPartWriter
         bool date = node.ResultType.Id.Value == "date";
         if (date && part is SqlDatePart.Day or SqlDatePart.Hour or SqlDatePart.Minute or SqlDatePart.Second)
         {
+            // A text-protocol DateOnly parameter can otherwise be reported as a string result.
+            bool mysql = writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb;
+            if (mysql) writer.Write("CAST(");
             writer.Visit(node.Arguments[0], 0);
+            if (mysql) writer.Write(" AS DATE)");
             return true;
         }
         var (pg, numericFormat, characters, suffix) = part switch
