@@ -100,6 +100,8 @@ internal static class FluentFrontend
     {
         var (endpoint, error) = matcher.Match(terminal.TargetMethod);
         if (error is not null) return Reject(site, terminal, error, "The terminal needs one exact catalogue binding.");
+        if (ContextEligibility.UnprovedCapture(terminal) is { } unsupported)
+            return Reject(site, unsupported, "ORMPC005", "Dynamic dispatch or a ref-like capture cannot be safely rewritten.");
         if (endpoint!.EvaluationRecipeId == "terminal.bound-command")
         {
             if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
