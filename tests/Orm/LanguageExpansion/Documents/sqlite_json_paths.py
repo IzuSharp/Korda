@@ -45,6 +45,44 @@ def verify(db, directory):
                         raise AssertionError(name)
                 else:
                     check(name, (), "7" if state == "present" else None, ())
+    for receiver in ("value", "query"):
+        for policy, selecting in (("empty", "{}"), ("error", "invalid")):
+            case = "getter-" + receiver + "-" + policy
+            check(case, (selecting, '{"fallback":7}'), "7", ("doc", "empty"))
+            check(case, (selecting, '{"fallback":null}'), "null", ("doc", "empty"))
+            check(case, (selecting, '{}'), None, ("doc", "empty"))
+            check(case, (None, "invalid"), None)
+            check(case, ('{"n":5}', "invalid"), "5")
+            calls.clear()
+            try:
+                db.execute(sql(case), (selecting, "invalid")).fetchone()
+            except sqlite3.OperationalError as error:
+                assert "malformed JSON" in str(error) and calls == ["doc", "empty"], (case, error, calls)
+            else:
+                raise AssertionError("A selected malformed JSON getter must fail: " + case)
+    db.executescript("CREATE TABLE policy_groups(n INTEGER); INSERT INTO policy_groups VALUES(7),(9)")
+    check("independent-array-query", (), "7", ())
+    check("independent-ordered-array-query", (), "9", ())
+    observed = []
+    def group_value(item):
+        observed.append(item)
+        return item
+    db.create_function("tick_group", 1, group_value)
+    assert db.execute(sql("independent-grouped-array") + " FROM policy_groups").fetchall() == [("7",)]
+    assert observed == [7, 9], observed
+    observed.clear()
+    assert db.execute(sql("independent-grouped-array") + " FROM policy_groups WHERE 0").fetchall() == [(None,)]
+    assert not observed
+    # Moving a window or an independent aggregate into this barrier would
+    # calculate it over one row and change the outer result or cardinality.
+    for expr, direct, moved in (
+        ("json_group_array(n) OVER ()", ["[7,9]", "[7,9]"], ["[7]", "[9]"]),
+        ("json_group_array(7)", ["[7,7]"], ["[7]", "[7]"]),
+    ):
+        assert [r[0] for r in db.execute("SELECT " + expr + " FROM policy_groups")] == direct
+        assert [r[0] for r in db.execute("SELECT (SELECT d FROM (SELECT " + expr +
+                                         " AS d LIMIT 1 OFFSET 0)) FROM policy_groups")] == moved
+    check("independent-getter-input", ('{"nested":{"n":7}}',), "7", ())
     check("constructor-observed", ("7",), "7")
     for number in (0, 1, -1, 9007199254740993, -(2**63), 2**63-1, None):
         # A REAL fallback of 0 or 1 must remain distinct from the null/error markers.

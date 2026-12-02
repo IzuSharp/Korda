@@ -150,12 +150,12 @@ internal static class SqliteJsonPathCases
         var keyedId = keyed.Column("child_key", SqlTypes.Int32);
         var keyedWord = keyed.Column("child_word", SqlTypes.NullableText);
         var childDocument = keyed.Column("child_doc", type);
-        var independentDocument = Sql.ScalarReference(Sql.Select(childDocument).From(keyed).Where(keyedId.Eq(Sql.Literal(1))));
-        var rowDocument = Sql.ScalarReference(Sql.Select(Tick("tick_json_child", childDocument)).From(keyed)
+        var independentDocument = Sql.Scalar(Sql.Select(childDocument).From(keyed).Where(keyedId.Eq(Sql.Literal(1))));
+        var rowDocument = Sql.Scalar(Sql.Select(Tick("tick_json_child", childDocument)).From(keyed)
             .Where(keyedId.Eq(threshold)).LimitLiteral(1));
         Emit("independent-source-document", Sql.JsonValue(independentDocument, path).NullOnError());
         Emit("independent-row-document", Sql.JsonQuery(rowDocument, path).NullOnEmpty());
-        Reject(Sql.JsonValue(Sql.ScalarReference(Sql.Select(Tick("tick_json_child", childDocument)).From(keyed)
+        Reject(Sql.JsonValue(Sql.Scalar(Sql.Select(Tick("tick_json_child", childDocument)).From(keyed)
             .Where(keyedId.Eq(Sql.Literal(1)))), path).NullOnError(), "evaluation");
         var word = Sql.ScalarReference(Sql.Select(emptyText));
         var exact = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).Where(keyedId.Eq(Sql.Literal(2))));
@@ -310,6 +310,25 @@ internal static class SqliteJsonPathCases
         }
         Emit("constructor-observed", Sql.JsonValue(Sql.JsonArray(input), Sql.Literal("$[0]")).NullOnError(), doc);
         Reject(Sql.JsonValue(Sql.JsonArray(Tick("tick_doc", doc)), path).NullOnEmpty(), "evaluation");
+        var getter = Sql.JsonGetAttribute(Tick("tick_empty", empty), Sql.Literal("fallback"));
+        foreach (var (receiver, result) in new[] { ("value", value), ("query", query) })
+        {
+            Emit("getter-" + receiver + "-empty", result.Default(getter).OnEmpty(), doc, empty);
+            Emit("getter-" + receiver + "-error", result.Default(getter).OnError(), doc, empty);
+        }
+        var groupTable = Table.Define(Sql.Name("policy_groups"));
+        var groupValue = groupTable.Column("n", SqlTypes.Int32);
+        var firstItem = Sql.Literal("$[0]");
+        var fixedArray = Sql.JsonArray(Sql.Select(Sql.Literal(7)));
+        Emit("independent-array-query", Sql.JsonValue(fixedArray, firstItem).ErrorOnEmpty());
+        var orderedArray = Sql.JsonArray(Sql.Select(groupValue).From(groupTable).OrderBy(groupValue.Desc()));
+        Emit("independent-ordered-array-query", Sql.JsonQuery(orderedArray, firstItem).NullOnError());
+        var grouped = Sql.JsonArrayAgg(Tick("tick_group", groupValue));
+        Emit("independent-grouped-array", Sql.JsonQuery(grouped, firstItem).NullOnEmpty());
+        Reject(Sql.JsonQuery(Sql.JsonArrayAgg(Sql.Literal(7)), firstItem).NullOnEmpty(), "evaluation");
+        Reject(Sql.JsonQuery(Sql.JsonArrayAgg(groupValue).Over(), firstItem).NullOnEmpty(), "evaluation");
+        var nestedResult = Sql.JsonGetAttribute(doc, Sql.Literal("nested"));
+        Emit("independent-getter-input", Sql.JsonValue(nestedResult, path).ErrorOnEmpty(), doc);
         var integerInput = Sql.Value(Sql.Param("float_source", SqlTypes.NullableInt64));
         var fallbackReal = Sql.Value(Sql.Param("float_default", SqlTypes.NullableFloat64));
         var numericDocument = Sql.JsonObject(Sql.JsonEntry(Sql.Literal("n"), Sql.JsonArray(integerInput).NullOnNull()));
@@ -335,6 +354,7 @@ internal static class SqliteJsonPathCases
         Reject(Sql.JsonValue(Tick("tick_doc", doc), path).Returning(type), "evaluation");
         var aggregate = Sql.Aggregate(new SqlFunctionSignature<JsonText?>(Sql.Name("group_json"), type, "fixture.tick",
             RoutineVolatility.Volatile, type.Descriptor), doc);
+        Reject(value.DefaultOnEmpty(Sql.JsonGetAttribute(aggregate, Sql.Literal("fallback"))), "default");
         Reject(value.DefaultOnError(aggregate), "default");
         Reject(value.DefaultOnError(Sql.Coalesce(aggregate, empty)), "default");
         Reject(text.Default(Sql.SubstringNullable(emptyWord, Sql.Max(start))).OnEmpty(), "default");

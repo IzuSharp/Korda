@@ -195,6 +195,11 @@ internal static class SqliteJsonPathWriter
 
     private static bool CanEvaluateScalarInput(SqlNode input)
     {
+        // An aggregate with a direct outer argument keeps its original grouping
+        // level inside the single-row derived table. A window or a constant-only
+        // aggregate would instead run over the derived table's one row.
+        if (input is AggregateCallNode { Operation: AggregateId.JsonArrayAgg or AggregateId.JsonObjectAgg } group &&
+            group.Arguments.Any(HasOuterColumn)) return true;
         bool correlated = false;
         bool repeatable = ScalarInput(input);
         return repeatable || correlated && Scalar(input);
@@ -212,17 +217,17 @@ internal static class SqliteJsonPathWriter
                     if (!Scalar(operand)) return false;
                     correlated |= QuantifiedComparisons.OuterReferences(query).Count != 0;
                     return true;
-                case JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json:
-                    // Traverse every argument, even after finding a changing sibling.
-                    // A later outer reference may make the whole invocation row-local.
+                case JsonConstructionNode { Operation: FunctionId.JsonArray, Arguments: [QueryNode source] }:
+                    // The array visitor already produces a scalar subquery. Keep that
+                    // SELECT intact, with its own aggregate, ordering and correlation.
+                    correlated |= QuantifiedComparisons.OuterReferences(source).Count != 0;
+                    return true;
+                case JsonConstructionNode:
+                    // Built-in scalar JSON expressions are deterministic in their children.
+                    // Inspect both outcome arms and every sibling for an outer reference.
                     bool stableInputs = true;
-                    foreach (var member in json.Members)
-                    {
-                        stableInputs &= ScalarInput(member.Key!);
-                        stableInputs &= ScalarInput(member.Value);
-                    }
-                    foreach (var argument in json.Arguments) stableInputs &= ScalarInput(argument);
-                    return stableInputs;
+                    foreach (var child in QueryExpressions.Children(operand)) stableInputs &= ScalarInput(child);
+                    return stableInputs && Scalar(operand);
                 default:
                     if (!Scalar(operand)) return false;
                     bool stableChildren = true;
@@ -231,6 +236,13 @@ internal static class SqliteJsonPathWriter
             }
         }
     }
+
+    private static bool HasOuterColumn(SqlNode argument) => argument switch
+    {
+        ColumnNode => true,
+        QueryNode or ScalarSubqueryNode => false,
+        _ => QueryExpressions.Children(argument).Any(HasOuterColumn)
+    };
 
     // CASE/COALESCE are lazy for scalar values. An aggregate or window expression
     // may evaluate its arguments before the selected result branch, even outside a subquery.
@@ -247,8 +259,8 @@ internal static class SqliteJsonPathWriter
         ScalarSubqueryNode { Query: SelectNode { From: null or TableNode, Projection.Length: 1,
             Joins.IsEmpty: true, GroupBy.IsEmpty: true, Having: null, Qualify: null, Windows.IsEmpty: true,
             Ctes.IsEmpty: true, LockClause: null } query } => ScalarDefault(query),
-        JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>
-            json.Arguments.All(Scalar) && json.Members.All(m => Scalar(m.Key!) && Scalar(m.Value)),
+        JsonConstructionNode { Operation: FunctionId.JsonArray, Arguments: [QueryNode] } => true,
+        JsonConstructionNode => QueryExpressions.Children(node).All(Scalar),
         _ => false
     };
 
