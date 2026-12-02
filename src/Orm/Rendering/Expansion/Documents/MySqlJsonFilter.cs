@@ -31,7 +31,7 @@ internal sealed record MySqlJsonFilter(MySqlJsonMemberWriter.Selection? Member, 
             " AS (SELECT ROW_NUMBER() OVER(ORDER BY f.parent,f.part) AS pos,f.v,f.bad FROM candidates" + index +
             " AS f WHERE f.bad<>0 OR ");
         if (Member is not { } member)
-            writer.Write(Compare("f.v", strict));
+            writer.Write(Compare("f.v", strict, mysql));
         else
         {
             string unwrap = strict ? "FALSE" : "JSON_TYPE(f.v)='ARRAY'";
@@ -42,7 +42,7 @@ internal sealed record MySqlJsonFilter(MySqlJsonMemberWriter.Selection? Member, 
                 string path = "'$." + member.SqlToken + "'";
                 writer.Write(" CROSS JOIN JSON_TABLE(CASE WHEN JSON_TYPE(" + obj + ")='OBJECT' THEN " + obj +
                     " ELSE JSON_OBJECT() END,'$' COLUMNS(found INT EXISTS PATH " + path + ",v JSON PATH " +
-                    path + ")) AS k WHERE k.found=1 AND " + Compare("k.v", strict) + ")");
+                    path + ")) AS k WHERE k.found=1 AND " + Compare("k.v", strict, mysql) + ")");
             }
             else
             {
@@ -51,27 +51,42 @@ internal sealed record MySqlJsonFilter(MySqlJsonMemberWriter.Selection? Member, 
                     obj + ") ELSE '[]' END,'$[*]' COLUMNS(n FOR ORDINALITY,label LONGTEXT PATH '$[0]',v JSON PATH '$[1]'))";
                 writer.Write(" CROSS JOIN " + keys + " AS k WHERE CONVERT(k.label USING binary)=" + name +
                     " AND NOT EXISTS (SELECT 1 FROM " + keys + " AS later WHERE later.n>k.n AND " +
-                    "CONVERT(later.label USING binary)=" + name + ") AND " + Compare("k.v", strict) + ")");
+                    "CONVERT(later.label USING binary)=" + name + ") AND " + Compare("k.v", strict, mysql) + ")");
             }
         }
         writer.Write(")");
     }
 
-    private string Compare(string item, bool strict)
+    private string Compare(string item, bool strict, bool mysql)
     {
-        string expand = strict ? "FALSE" : "JSON_TYPE(" + item + ")='ARRAY'";
-        string value = "CASE WHEN " + expand + " THEN c.v ELSE " + item + " END";
-        string kind = "COALESCE(JSON_TYPE(" + value + "),'NULL')";
-        string matches;
-        if (Expected == "null")
-            matches = kind + (Equal ? "='NULL'" : "<>'NULL'");
-        else
+        if (strict) return CompareOne(item);
+        string expand = "JSON_TYPE(" + item + ")='ARRAY'";
+        if (mysql)
         {
-            string boolean = "(" + kind + "='BOOLEAN' AND JSON_UNQUOTE(" + value + ")" +
-                (Equal ? "=" : "<>") + "'" + Expected + "')";
-            matches = Equal ? boolean : "(" + kind + "='NULL' OR " + boolean + ")";
+            // Keep the inner JSON_TABLE free of outer comparison operands. MySQL's
+            // correlated EXISTS drops matches from an array-valued member otherwise.
+            string any;
+            if (Expected == "null" && !Equal)
+                any = "EXISTS (SELECT 1 FROM JSON_TABLE(" + item +
+                    ",'$[*]' COLUMNS(v JSON PATH '$')) AS c WHERE COALESCE(JSON_TYPE(c.v),'NULL')<>'NULL')";
+            else
+            {
+                string pairs = Equal ? Expected : Expected == "true" ? "[false,null]" : "[true,null]";
+                any = "JSON_OVERLAPS(" + item + ", CAST('" + pairs + "' AS JSON))";
+            }
+            return "CASE WHEN " + expand + " THEN " + any + " ELSE " + CompareOne(item) + " END";
         }
-        return "EXISTS (SELECT 1 FROM " + Items(expand, item, "c") + " WHERE " + matches + ")";
+        string value = "CASE WHEN " + expand + " THEN c.v ELSE " + item + " END";
+        return "EXISTS (SELECT 1 FROM " + Items(expand, item, "c") + " WHERE " + CompareOne(value) + ")";
+    }
+
+    private string CompareOne(string value)
+    {
+        string kind = "COALESCE(JSON_TYPE(" + value + "),'NULL')";
+        if (Expected == "null") return kind + (Equal ? "='NULL'" : "<>'NULL'");
+        string boolean = "(" + kind + "='BOOLEAN' AND JSON_UNQUOTE(" + value + ")" +
+            (Equal ? "=" : "<>") + "'" + Expected + "')";
+        return Equal ? boolean : "(" + kind + "='NULL' OR " + boolean + ")";
     }
 
     private static string Items(string expand, string value, string alias) =>
