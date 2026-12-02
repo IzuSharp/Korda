@@ -143,6 +143,14 @@ internal sealed partial class ScalarExpressionEmitter
         byte integer => "(byte)" + integer.ToString(CultureInfo.InvariantCulture),
         short integer => "(short)" + integer.ToString(CultureInfo.InvariantCulture),
         ushort integer => "(ushort)" + integer.ToString(CultureInfo.InvariantCulture),
+        ulong integer => integer.ToString(CultureInfo.InvariantCulture) + "UL",
+        Guid guid => "new global::System.Guid(\"" + guid.ToString("D") + "\")",
+        DateOnly date => FormattableString.Invariant($"global::System.DateOnly.FromDayNumber({date.DayNumber})"),
+        TimeOnly time => FormattableString.Invariant($"new global::System.TimeOnly({time.Ticks}L)"),
+        DateTime date => FormattableString.Invariant($"new global::System.DateTime({date.Ticks}L, (global::System.DateTimeKind){(int)date.Kind})"),
+        DateTimeOffset stamp => FormattableString.Invariant($"new global::System.DateTimeOffset({stamp.Ticks}L, new global::System.TimeSpan({stamp.Offset.Ticks}L))"),
+        TimeSpan span => FormattableString.Invariant($"new global::System.TimeSpan({span.Ticks}L)"),
+        SqlOffsetTime clock => FormattableString.Invariant($"new global::Korda.Orm.SqlOffsetTime({clock.NanosecondsOfDay}L, {clock.OffsetSeconds})"),
         uint integer => "(uint)" + integer.ToString(CultureInfo.InvariantCulture),
         int integer => integer.ToString(CultureInfo.InvariantCulture),
         long wide => wide.ToString(CultureInfo.InvariantCulture) + "L",
@@ -416,6 +424,8 @@ internal sealed partial class ScalarExpressionEmitter
                 parameters.Add("string " + name);
                 replayOperands.Add(Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(alias, true));
             }
+            else if (node.Binding.ResultRuleId == "literal.char-text" && parameter.Type.SpecialType == SpecialType.System_Char)
+                parameters.Add("char " + name);
             else if ((declaration?.ValueType ?? ScalarValueType.Find(parameter.Type) ??
                 (node.Binding.OperationId == "atom.a02.value" || DocumentScalar.Function(node.Binding.OperationId).HasValue ? DocumentScalar.Find(parameter.Type) : null)) is { } scalar)
             {
@@ -659,6 +669,10 @@ internal sealed partial class ScalarExpressionEmitter
                 call.Arguments.Single().Value.ConstantValue is { HasValue: true } constant && Equals(constant.Value, node.ConstantValue) =>
                 Orm + "Sql.Literal<" + ScalarValueType.Find(method.TypeArguments[0])!.Keyword + ">(" +
                 (node.ConstantValue is null ? "null!" : LiteralOperand(node.ConstantValue)) + ")",
+            "atom.a02.literal" when node.Binding.ResultRuleId == "literal.char-text" &&
+                call.Arguments is [var argument] && argument.Value.ConstantValue is { HasValue: true, Value: char character } &&
+                Equals(character.ToString(), node.ConstantValue) =>
+                Orm + "Sql.Literal(" + Microsoft.CodeAnalysis.CSharp.SymbolDisplay.FormatLiteral(character, quote: true) + ")",
             "atom.a02.literal" when recipe == "Korda.Orm.Sql.Literal" &&
                 ScalarLiteralConstant.Read(call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value, site.Site.MaxSqlBytes, out _) is { HasValue: true } constant &&
                 Equals(constant.Value, node.ConstantValue) =>

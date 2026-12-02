@@ -779,7 +779,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
     {
         var arguments = call.Arguments;
         var value = arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 0);
-        if (arguments.Length is not (1 or 2) || value?.Parameter is null || (ScalarValueType.Find(value.Parameter.Type) ?? DocumentScalar.Find(value.Parameter.Type)) != type ||
+        bool character = binding.ResultRuleId == "literal.char-text" && value?.Parameter?.Type.SpecialType == SpecialType.System_Char && type.Descriptor == SqlTypes.Text.Descriptor;
+        if (arguments.Length is not (1 or 2) || value?.Parameter is null || !character && (ScalarValueType.Find(value.Parameter.Type) ?? DocumentScalar.Find(value.Parameter.Type)) != type ||
             arguments.Any(a => a.Parameter?.RefKind != RefKind.None) ||
             arguments.Length == 2 && !KnownDescriptor(model, arguments.Single(a => a.Parameter!.Ordinal == 1).Value, type.Member))
             return Reject(call, "ORMPC012", "The built-in scalar descriptor and capture policy must be proved.");
@@ -806,7 +807,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
         {
             var constant = ScalarLiteralConstant.Read(value.Value, site.MaxSqlBytes, out bool exceedsLimit);
             if (exceedsLimit)
-                return Reject(value.Value, "ORMPC010", $"The structural integer exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
+                return Reject(value.Value, "ORMPC010", $"The structural literal exceeds KordaOrmMaxSqlBytes={site.MaxSqlBytes}.");
             if (!constant.HasValue && type.Carrier is SpecialType.System_Int32 or SpecialType.System_Boolean or SpecialType.System_String)
             {
                 var metadata = StructuralMetadataLiteral.Read(value.Value, matcher, out string? diagnostic);
@@ -821,7 +822,13 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             if (constant.Value is null && type.Descriptor.Nullability != SqlNullability.Nullable &&
                 !ScalarValueType.UsesInferredReference(binding, call.TargetMethod))
                 return Reject(value.Value, "ORMPC008", "NULL cannot be a structural literal of a required SQL type.");
-            return new(binding, call, constant.Value, null, [], []);
+            var literal = character && constant.Value is char ch ? ch.ToString() : constant.Value;
+            if (literal is not null)
+            {
+                try { ParameterCapture.ValidateValue(type.Descriptor, literal); }
+                catch (KordaOrmException invalid) { return Reject(value.Value, "ORMPC008", invalid.Message); }
+            }
+            return new(binding, call, literal, null, [], []);
         }
         int captured = FinishGroup(call, binding, operation, inputs, id, parentGroup,
             scalarType: DocumentScalar.IsDocument(type) ? type.Descriptor : null).Single().CaptureOrdinal;
