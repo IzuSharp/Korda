@@ -6419,7 +6419,10 @@
         "SCALAR-E03",
         "Scalar/Program.cs#VerifyTextFactories",
         "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
-        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/text_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/text_function_consumer.py#prepare"
       ]
     },
     {
@@ -6588,7 +6591,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E03"
+        "SCALAR-E03",
+        "tests/Orm/Precompile/Corpus/text_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/text_function_consumer.py#prepare"
       ]
     },
     {
@@ -8103,7 +8109,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E03"
+        "SCALAR-E03",
+        "tests/Orm/Precompile/Corpus/text_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/text_function_consumer.py#prepare"
       ]
     },
     {
@@ -11806,7 +11815,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E03"
+        "SCALAR-E03",
+        "tests/Orm/Precompile/Corpus/text_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/text_function_consumer.py#prepare"
       ]
     },
     {
@@ -12318,7 +12330,10 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E03"
+        "SCALAR-E03",
+        "tests/Orm/Precompile/Corpus/text_function_sources.py#write",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/text_function_consumer.py#prepare"
       ]
     },
     {
@@ -17591,7 +17606,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its normalized operands to org.jooq.Field.concat.436fd0614c7c6ca43f4e326e. The source cases check argument order and NULL behavior."
     },
     {
       "Id": "org.jooq.Field.concat.436fd0614c7c6ca43f4e326e",
@@ -17670,7 +17686,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its normalized operands to org.jooq.impl.DSL.concat.8801fb6043cad38bb9ebbf07. The source cases check argument order and NULL behavior."
     },
     {
       "Id": "org.jooq.Field.concat.8801fb6043cad38bb9ebbf07",
@@ -17795,7 +17812,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its normalized operands to org.jooq.impl.DSL.concat.8801fb6043cad38bb9ebbf07. The source cases check argument order and NULL behavior."
     },
     {
       "Id": "org.jooq.Field.length.c78886dd7e044be246b0a1ba",
@@ -19803,7 +19821,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its normalized operands to org.jooq.impl.DSL.concat.8801fb6043cad38bb9ebbf07. The source cases check argument order and NULL behavior."
     },
     {
       "Id": "org.jooq.impl.DSL.concat.8801fb6043cad38bb9ebbf07",
@@ -19921,7 +19940,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The public field-array adaptation concatenates text operands in order. Numeric operands use an explicit SQL cast to text, preserving the SQL value and nullability."
     },
     {
       "Id": "org.jooq.impl.DSL.concat.e878212d7bd44e40ac1b3814",
@@ -20069,7 +20089,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its normalized operands to org.jooq.impl.DSL.concat.8801fb6043cad38bb9ebbf07. The source cases check argument order and NULL behavior."
     },
     {
       "Id": "org.jooq.impl.DSL.concatWs.491244dfe918f14106e733c8",
@@ -20102,7 +20123,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.concatWs.73227ee8022723230981156f",
@@ -20135,7 +20156,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.concatWs.a2c60a5e3749303d6a36e145",
@@ -20168,7 +20189,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.concatWs.b9aa9713b0a9165d956b7492",
@@ -20201,7 +20222,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.concatWs.e09187b860ed507917aaf66b",
@@ -20234,7 +20255,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.concatWs.fa693fa171c61d0e926d5e88",
@@ -20267,7 +20288,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.digits.e03ad4aec1ee19f14c1a15c0",
@@ -21587,7 +21608,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.md5.c24259eb21a9032d460e1291",
@@ -21629,7 +21650,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.mid.01df3a0c1b27657061907504",
@@ -23267,7 +23288,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.regexpReplaceAll.c984878db5f911bdc3d05da0",
@@ -23337,7 +23358,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its normalized operands to org.jooq.impl.DSL.regexpReplaceAll.135c0c74cab37b12134983db. The source cases check argument order and NULL behavior."
     },
     {
       "Id": "org.jooq.impl.DSL.regexpReplaceFirst.6d5c0b8379398254959ee674",
@@ -23407,7 +23429,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.regexpReplaceFirst.9e5ea99b7c14ad4141e8fd08",
@@ -23477,7 +23499,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned implementation forwards its normalized operands to org.jooq.impl.DSL.regexpReplaceFirst.6d5c0b8379398254959ee674. The source cases check argument order and NULL behavior."
     },
     {
       "Id": "org.jooq.impl.DSL.repeat.2f2b0b2a5b3ea7f2551ce1d5",
