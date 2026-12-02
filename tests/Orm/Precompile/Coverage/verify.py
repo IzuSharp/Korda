@@ -45,6 +45,7 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/condition_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/array_declarations.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/xml_declarations.py", row_fields], check=True)
+        subprocess.run([sys.executable, HERE.parent / "Corpus/table_ddl_sources.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/field_metadata.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/relational_metadata.py", row_fields], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/cte_degrees.py", row_fields], check=True)
