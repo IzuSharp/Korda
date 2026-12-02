@@ -30,6 +30,7 @@ import foreign_keys
 import write_sources
 import with_mutations
 import grouping_declarations
+import temporal_session
 import select_models
 import with_queries
 import series_sources
@@ -258,6 +259,7 @@ def verify(root):
     grouping_declarations.verify(root, app / "NuGet.Config", VERSION, env, run)
     with_queries.verify(root, app / "NuGet.Config", VERSION, env, run)
     select_models.verify(root, app / "NuGet.Config", VERSION, env, run)
+    temporal_session.verify(root, app / "NuGet.Config", VERSION, env, run)
     series_sources.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_relations.verify(root, app / "NuGet.Config", VERSION, env, run)
     routine_controls.verify(root, app / "NuGet.Config", VERSION, env, run)
