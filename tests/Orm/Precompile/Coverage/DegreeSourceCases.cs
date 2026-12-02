@@ -10,7 +10,7 @@ using Microsoft.CodeAnalysis.Text;
 
 internal static class DegreeSourceCases
 {
-    private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended);
+    private sealed record Case(string Group, string Method, string Source, string Symbol, bool? Recursive, bool Appended, bool? Distinct);
 
     internal static void Verify(string directory, string manifest, CSharpCompilation basis, MethodBindingCatalog catalog)
     {
@@ -45,6 +45,9 @@ internal static class DegreeSourceCases
                 if (!bound || site.Plan is null || site.Plan.Variants.Single().Templates.Count == 0)
                     throw new InvalidDataException($"{row.Source} requires {row.Symbol} and a compiled site: {site.Diagnostic}; " +
                         string.Join(", ", candidates.Select(m => m.GetDocumentationCommentId())));
+                if (row.Distinct is bool distinct && site.Plan.Variants.Single().Templates.Values.Any(template =>
+                    template.Sql.Contains("select distinct", StringComparison.OrdinalIgnoreCase) != distinct))
+                    throw new InvalidDataException($"The compiled CTE query changed DISTINCT for {row.Source}.");
                 if (row.Recursive is bool recursive)
                 {
                     foreach (var template in site.Plan.Variants.Single().Templates.Values)
