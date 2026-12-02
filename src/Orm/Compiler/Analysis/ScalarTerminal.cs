@@ -36,6 +36,7 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
         {
             "First" or "FirstAsync" => "execution.first",
             "FirstOrDefault" or "FirstOrDefaultAsync" => "execution.first-or-default",
+            "StreamAsync" => "execution.stream",
             "ToList" or "ToListAsync" => "execution.to-list",
             "Single" or "SingleAsync" => "execution.single",
             "SingleOrDefault" or "SingleOrDefaultAsync" => "execution.single-or-default",
@@ -48,8 +49,10 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
         ITypeSymbol? result = call.Type;
         if (isAsync)
         {
-            if (result is not INamedTypeSymbol { TypeArguments: [var element] } task ||
-                !SymbolEqualityComparer.Default.Equals(task.OriginalDefinition, compilation.GetTypeByMetadataName("System.Threading.Tasks.Task`1")) ||
+            var wrapper = compilation.GetTypeByMetadataName(method.Name == "StreamAsync"
+                ? "System.Collections.Generic.IAsyncEnumerable`1" : "System.Threading.Tasks.Task`1");
+            if (result is not INamedTypeSymbol { TypeArguments: [var element] } asynchronous ||
+                !SymbolEqualityComparer.Default.Equals(asynchronous.OriginalDefinition, wrapper) ||
                 !SymbolEqualityComparer.Default.Equals(method.Parameters[2].Type, compilation.GetTypeByMetadataName("System.Threading.CancellationToken")))
                 return false;
             operation += "-async";
