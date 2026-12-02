@@ -16,9 +16,24 @@ internal static class ProfileCases
         var sqliteFacts = Facts(sqlite, "sqlite-3.45", "3.45");
         var mysqlFacts = Facts(mysql, "mysql-8.4", "8.4.2-commercial");
         var mariaFacts = Facts(maria, "mariadb-11.8", "11.8.6-MariaDB");
-        foreach (var (facts, expected) in new[] { (pgFacts, pg), (sqliteFacts, sqlite), (mysqlFacts, mysql), (mariaFacts, maria) })
-            if (ProfileResolver.Infer(facts) != expected)
-                throw new Exception($"Inferred metadata differs from the actual {expected.Family} factory.");
+        foreach (var (facts, expected, below, inside, style) in new[] {
+            (pgFacts, pg, "17.99.99", "18.99.99+package", PlaceholderStyle.Numbered),
+            (sqliteFacts, sqlite, "3.44.99", "3.99.99", PlaceholderStyle.Named),
+            (mysqlFacts, mysql, "8.3.99", "8.4.99-commercial", PlaceholderStyle.Named),
+            (mariaFacts, maria, "11.7.99", "11.8.99 distribution", PlaceholderStyle.Named) })
+        {
+            foreach (var version in new[] { facts.ServerVersion, expected.MinimumVersion.ToString(2), inside })
+            {
+                var inferred = ProfileResolver.Infer(facts with { ServerVersion = version });
+                if (inferred != expected || inferred!.MinimumVersion != expected.MinimumVersion ||
+                    inferred.MaximumExclusive != expected.MaximumExclusive || inferred.Placeholders != style ||
+                    !inferred.Settings.OrderBy(p => p.Key).SequenceEqual(expected.Settings.OrderBy(p => p.Key)))
+                    throw new Exception($"Inferred {expected.Family} {version} changed the factory interval, placeholders or settings.");
+            }
+            foreach (var version in new[] { below, expected.MaximumExclusive.ToString(2), inside + "\ninvalid" })
+                if (ProfileResolver.Infer(facts with { ServerVersion = version }) is not null)
+                    throw new Exception($"Unsupported {expected.Family} server version: {version}");
+        }
         foreach (var facts in new[]
         {
             pgFacts with { ServerVersion = "19.0" }, pgFacts with { ServerVersion = "18.7beta" },

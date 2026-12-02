@@ -43,21 +43,29 @@ internal static class ParameterAndShapeCases
 
     private static void PortableShape(SqlProfile profile)
     {
-        var p = Sql.Param("n", SqlTypes.Int32);
-        var query = Sql.Select(Sql.Value(p).As("n"));
+        var facets = new TypeFacets(Length: 24, Precision: 12, Scale: 3, ElementType: SqlTypes.Text.Descriptor.Id, Domain: "sample");
+        var runtime = SqlTypes.NullableText.Descriptor with { Facets = facets };
+        var parameter = Sql.Param("n", new SqlType<string?>(runtime));
+        var query = Sql.Select(Sql.Value(parameter).As("n"));
         var node = (SelectNode)query.Node;
         var item = node.Projection[0];
-        var runtime = item.Type;
-        var portable = SqlTypeDescriptor.FromMetadata(runtime.Id, runtime.ClrIdentity, runtime.Nullability, runtime.Facets);
-        var expression = SqlSemanticBuilder.Parameter(p.Id, portable);
-        var portableQuery = new Query<int>(query.Projection, node with
+        var metadata = SqlTypeDescriptor.FromMetadata(runtime.Id, runtime.ClrIdentity, runtime.Nullability, facets);
+        var copy = metadata with { Facets = facets with { } };
+        Expect(copy.RuntimeClrType is null && runtime == copy && copy == runtime &&
+            runtime.GetHashCode() == copy.GetHashCode() && runtime.ToString() == copy.ToString() &&
+            copy.ToString().Contains(runtime.ClrIdentity.CanonicalName, StringComparison.Ordinal),
+            "Copying and displaying a portable descriptor must retain its complete identity.");
+
+        var expression = SqlSemanticBuilder.Parameter(parameter.Id, copy);
+        var portableQuery = new Query<string?>(query.Projection, node with
         {
-            Projection = [item with { Type = portable, Expression = expression }]
+            Projection = [item with { Type = copy, Expression = expression }]
         }, query.Captured);
         var runtimePlan = SqlRenderer.Render(query, profile);
         var portablePlan = SqlRenderer.Render(portableQuery, profile);
-        Expect(portablePlan.Id == runtimePlan.Id && portablePlan.Parameters is [{ Type.RuntimeClrType: null }] &&
-            portablePlan.Sql == runtimePlan.Sql, "Rendering a metadata-only descriptor");
+        Expect(portablePlan.Id == runtimePlan.Id && portablePlan.Sql == runtimePlan.Sql &&
+            portablePlan.Parameters is [{ Type: { RuntimeClrType: null, Nullability: SqlNullability.Nullable } rendered }] &&
+            rendered.Facets == facets && rendered == runtime, "Shared rendering preserves every portable type facet.");
     }
 
     private static void Correlation(SqlProfile profile)
