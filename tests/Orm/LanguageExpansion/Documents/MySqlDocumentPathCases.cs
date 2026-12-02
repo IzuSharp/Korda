@@ -132,6 +132,11 @@ internal static class MySqlDocumentPathCases
                 Emit("member-json-value-error-" + label, jsonValue.ErrorOnEmpty().ErrorOnError());
                 Emit("member-json-query-error-" + label, jsonQuery.WithoutWrapper().ErrorOnEmpty().ErrorOnError());
             }
+            foreach (string shape in new[] { "root-quoted-member", "strict-root-quoted-member" })
+                foreach (string operation in new[] { "json-query", "json-value" })
+                    foreach (string role in new[] { operation, "returning", "default-on-empty", "default-on-error" })
+                        if (caps.Require("document." + role, operation + "." + shape + ".bound-or-literal.nullable-text").State != SqlCapabilityState.Emulated)
+                            throw new InvalidOperationException("Missing quoted member " + operation + "/" + role);
             foreach (var (name, token) in new[] {
                 ("empty", "\"\""),
                 ("dot", "\"a.b\""),
