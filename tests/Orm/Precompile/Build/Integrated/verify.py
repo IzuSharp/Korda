@@ -22,6 +22,7 @@ import seek_writers
 import query_work
 import reference_inputs
 import runtime_closure
+import site_input_changes
 import source_edits
 import textual_membership
 import variadic_predicates
@@ -210,6 +211,7 @@ def verify(root):
     missing_binding_modes.verify(root, app / "NuGet.Config", VERSION, run)
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
     schema_diagnostic_sites.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
+    site_input_changes.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)

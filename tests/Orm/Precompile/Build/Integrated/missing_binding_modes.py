@@ -136,6 +136,7 @@ def verify(root, config, version, run):
     work = root / "missing-function-binding"
     work.mkdir()
     partial = partial_package(root, work, run)
+    neighbour_plan = None
     for complete, feed in ((False, partial), (True, root / "feed")):
         app = work / ("restored" if complete else "partial")
         consumer(app, config, feed, version)
@@ -158,6 +159,13 @@ def verify(root, config, version, run):
         assert set(sites) == {"Subject.cs", "Original.cs", "Neighbour.cs"}, sites.keys()
         assert sites["Original.cs"]["classification"] == "RuntimeExplicit"
         assert sites["Neighbour.cs"]["classification"] == "Compiled" and "scalar.shl" in sites["Neighbour.cs"]["bindingIds"]
+        neighbour = sites["Neighbour.cs"]
+        helper = generation / ("Site_" + neighbour["siteId"] + ".g.cs")
+        unchanged = (neighbour, helper.read_bytes())
+        if complete:
+            assert unchanged == neighbour_plan, "Restoring an unrelated overload changed the neighbouring plan."
+        else:
+            neighbour_plan = unchanged
         subject = sites["Subject.cs"]
         has_replacement = any(f.get("originalLogicalPath") == "Subject.cs" and f["kind"] == "Replacement" for f in manifest["generatedFiles"])
         assert has_replacement == complete
