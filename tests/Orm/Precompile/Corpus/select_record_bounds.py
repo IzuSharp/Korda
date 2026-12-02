@@ -25,7 +25,7 @@ def write(destination):
         methods.extend([f"    internal static int {name}(OrmSession s) =>",
             f"        Sql.Select(Sql.Literal(Sql.RecordType({args}).Fields.Length)).Single(s);"])
         checks.append(f'        if (SIDE.{name}(s) != {degree}) throw new Exception("SIDE.{name}");')
-    source = ["using Korda.Orm;", "using Korda.Orm.Execution;"]
+    source = ["using System;", "using System.Collections.Generic;", "using Korda.Orm;", "using Korda.Orm.Execution;"]
     for owner in ("CompiledSelectBounds", "OriginalSelectBounds"):
         if owner.startswith("Original"):
             source.append('[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Compare the ordinary record bounds and descriptor size.")]')

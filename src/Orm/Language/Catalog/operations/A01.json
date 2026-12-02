@@ -21003,7 +21003,9 @@
         "tests/Orm/LanguageExpansion/Nested/verify.py",
         "tests/Orm/Precompile/Corpus/field_metadata.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify",
+        "tests/Orm/Precompile/Corpus/select_record_bounds.py#write",
+        "tests/Orm/Precompile/Coverage/SelectRecordBoundCases.cs#Verify"
       ]
     },
     {
