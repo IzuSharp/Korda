@@ -2,75 +2,75 @@ using Korda.Orm;
 using Korda.Orm.Execution;
 internal static class CardinalityMappingQueries
 {
-    internal static int First(int bucket, Func<OrmSession> session, Func<CompiledMapping<int>> mapping)
+    internal static int First(int bucket, int profileLimit, Func<OrmSession> session, Func<CompiledMapping<int>> mapping)
     {
         var rows = Table.Define(Sql.Name("emit_cardinality"));
         var group = Sql.Param("group", SqlTypes.Int32);
         return SqlRenderer.Render(Sql.Select(rows.Column("n", SqlTypes.Int32)).From(rows)
-                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create())
+                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create(profileLimit))
             .Bind(ParameterValues.Empty.With(group, bucket)).First(mapping: mapping(), session: session());
     }
 
-    internal static int FirstOrDefault(int bucket, Func<OrmSession> session, Func<CompiledMapping<int>> mapping)
+    internal static int FirstOrDefault(int bucket, int profileLimit, Func<OrmSession> session, Func<CompiledMapping<int>> mapping)
     {
         var rows = Table.Define(Sql.Name("emit_cardinality"));
         var group = Sql.Param("group", SqlTypes.Int32);
         return SqlRenderer.Render(Sql.Select(rows.Column("n", SqlTypes.Int32)).From(rows)
-                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create())
+                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create(profileLimit))
             .Bind(ParameterValues.Empty.With(group, bucket)).FirstOrDefault(mapping: mapping(), session: session());
     }
 
-    internal static int Single(int bucket, Func<OrmSession> session, Func<CompiledMapping<int>> mapping)
+    internal static int Single(int bucket, int profileLimit, Func<OrmSession> session, Func<CompiledMapping<int>> mapping)
     {
         var rows = Table.Define(Sql.Name("emit_cardinality"));
         var group = Sql.Param("group", SqlTypes.Int32);
         return SqlRenderer.Render(Sql.Select(rows.Column("n", SqlTypes.Int32)).From(rows)
-                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create())
+                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create(profileLimit))
             .Bind(ParameterValues.Empty.With(group, bucket)).Single(mapping: mapping(), session: session());
     }
 
-    internal static int SingleOrDefault(int bucket, Func<OrmSession> session, Func<CompiledMapping<int>> mapping)
+    internal static int SingleOrDefault(int bucket, int profileLimit, Func<OrmSession> session, Func<CompiledMapping<int>> mapping)
     {
         var rows = Table.Define(Sql.Name("emit_cardinality"));
         var group = Sql.Param("group", SqlTypes.Int32);
         return SqlRenderer.Render(Sql.Select(rows.Column("n", SqlTypes.Int32)).From(rows)
-                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create())
+                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create(profileLimit))
             .Bind(ParameterValues.Empty.With(group, bucket)).SingleOrDefault(mapping: mapping(), session: session());
     }
 
-    internal static Task<int> FirstAsync(int bucket, Func<OrmSession> session, Func<CompiledMapping<int>> mapping, Func<CancellationToken> cancellation)
+    internal static Task<int> FirstAsync(int bucket, int profileLimit, Func<OrmSession> session, Func<CompiledMapping<int>> mapping, Func<CancellationToken> cancellation)
     {
         var rows = Table.Define(Sql.Name("emit_cardinality"));
         var group = Sql.Param("group", SqlTypes.Int32);
         return SqlRenderer.Render(Sql.Select(rows.Column("n", SqlTypes.Int32)).From(rows)
-                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create())
+                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create(profileLimit))
             .Bind(ParameterValues.Empty.With(group, bucket)).FirstAsync(mapping: mapping(), session: session(), cancellationToken: cancellation());
     }
 
-    internal static Task<int> FirstOrDefaultAsync(int bucket, Func<OrmSession> session, Func<CompiledMapping<int>> mapping, Func<CancellationToken> cancellation)
+    internal static Task<int> FirstOrDefaultAsync(int bucket, int profileLimit, Func<OrmSession> session, Func<CompiledMapping<int>> mapping, Func<CancellationToken> cancellation)
     {
         var rows = Table.Define(Sql.Name("emit_cardinality"));
         var group = Sql.Param("group", SqlTypes.Int32);
         return SqlRenderer.Render(Sql.Select(rows.Column("n", SqlTypes.Int32)).From(rows)
-                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create())
+                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create(profileLimit))
             .Bind(ParameterValues.Empty.With(group, bucket)).FirstOrDefaultAsync(mapping: mapping(), session: session(), cancellationToken: cancellation());
     }
 
-    internal static Task<int> SingleAsync(int bucket, Func<OrmSession> session, Func<CompiledMapping<int>> mapping, Func<CancellationToken> cancellation)
+    internal static Task<int> SingleAsync(int bucket, int profileLimit, Func<OrmSession> session, Func<CompiledMapping<int>> mapping, Func<CancellationToken> cancellation)
     {
         var rows = Table.Define(Sql.Name("emit_cardinality"));
         var group = Sql.Param("group", SqlTypes.Int32);
         return SqlRenderer.Render(Sql.Select(rows.Column("n", SqlTypes.Int32)).From(rows)
-                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create())
+                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create(profileLimit))
             .Bind(ParameterValues.Empty.With(group, bucket)).SingleAsync(mapping: mapping(), session: session(), cancellationToken: cancellation());
     }
 
-    internal static Task<int> SingleOrDefaultAsync(int bucket, Func<OrmSession> session, Func<CompiledMapping<int>> mapping, Func<CancellationToken> cancellation)
+    internal static Task<int> SingleOrDefaultAsync(int bucket, int profileLimit, Func<OrmSession> session, Func<CompiledMapping<int>> mapping, Func<CancellationToken> cancellation)
     {
         var rows = Table.Define(Sql.Name("emit_cardinality"));
         var group = Sql.Param("group", SqlTypes.Int32);
         return SqlRenderer.Render(Sql.Select(rows.Column("n", SqlTypes.Int32)).From(rows)
-                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create())
+                .Where(rows.Column("k", SqlTypes.Int32).Eq(group)), SqliteProfile.Create(profileLimit))
             .Bind(ParameterValues.Empty.With(group, bucket)).SingleOrDefaultAsync(mapping: mapping(), session: session(), cancellationToken: cancellation());
     }
 

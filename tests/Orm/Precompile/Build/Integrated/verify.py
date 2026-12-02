@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as XML
 
+import cardinality_mappings
 import dto_projection
 import routine_profiles
 import failed_host
@@ -213,6 +214,7 @@ def verify(root):
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
+    cardinality_mappings.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
     textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
