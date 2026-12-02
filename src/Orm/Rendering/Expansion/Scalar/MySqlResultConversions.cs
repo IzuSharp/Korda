@@ -11,7 +11,7 @@ internal static class MySqlResultConversions
         FunctionId.Ascii or FunctionId.Sign or FunctionId.CharLength or FunctionId.BitLength or FunctionId.OctetLength or
         FunctionId.Position or FunctionId.BinaryLength or FunctionId.BinaryBitLength or FunctionId.BinaryOctetLength or
         FunctionId.BinaryPosition or FunctionId.VendorUncompressedLength or FunctionId.WidthBucket or FunctionId.BitSet or
-        FunctionId.Hour or FunctionId.Minute or FunctionId.Second or FunctionId.Year or FunctionId.Month or FunctionId.Day or
+        FunctionId.Epoch or FunctionId.Hour or FunctionId.Minute or FunctionId.Second or FunctionId.Year or FunctionId.Month or FunctionId.Day or
         FunctionId.DayOfWeek or FunctionId.IsoDayOfWeek or FunctionId.DayOfYear or FunctionId.Week or
         FunctionId.Quarter or FunctionId.Century or FunctionId.Millennium or FunctionId.Decade or
         FunctionId.Extract or FunctionId.DateDiff or FunctionId.LocalDateDiff or FunctionId.TimestampDiff or FunctionId.LocalDateTimeDiff or

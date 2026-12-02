@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using System.Text;
 using Korda.Orm;
@@ -24,18 +23,18 @@ var noRows = Sql.Sum(price).FilterWhere(Sql.False());
 var stored = (AggregateCallNode)sum.Node;
 Check(stored.ConversionId == "aggregate.int-sum.decimal" && stored.Filter == allowed.Node, "FILTER keeps conversion");
 var pg = new LeafWriter(DatabaseFamily.PostgreSql);
-Check(ReferenceEquals(AggregateFilterLowering.LowerFilter(stored, pg.Profile), stored), "PostgreSQL native FILTER");
+Check(ReferenceEquals(pg.LowerFilter(stored), stored), "PostgreSQL native FILTER");
 
 foreach (var family in new[] { DatabaseFamily.MySql, DatabaseFamily.MariaDb })
 {
     var w = new LeafWriter(family);
-    var rewrite = AggregateFilterLowering.LowerFilter(stored, w.Profile);
+    var rewrite = w.LowerFilter(stored);
     Check(rewrite is { Filter: null, Arguments: [CaseNode { Else: null, Branches.Length: 1 } c] } &&
         c.Branches[0].Test == allowed.Node && c.Branches[0].Result == price.Node && c.ResultType == SqlTypes.NullableInt32.Descriptor,
         "MySQL/MariaDB conditional aggregate input");
     Check(w.Render(count.Node) == "count(CASE WHEN \"price\" >= 10 THEN 1 END)", "COUNT star CASE");
     var retained = stored with { Operation = AggregateId.JsonArrayAgg };
-    Expect("KORM-DIALECT-001", () => AggregateFilterLowering.LowerFilter(retained, w.Profile));
+    Expect("KORM-DIALECT-001", () => w.LowerFilter(retained));
     Check(w.Render(Sql.GroupConcat(title).Node).Contains("@@session.group_concat_max_len",StringComparison.Ordinal),
         "Concatenation verifies the actual session byte capacity.");
 }
@@ -114,8 +113,10 @@ internal sealed partial class LeafWriter(DatabaseFamily family,
     Func<SlotId, int, SqlTypeDescriptor, ParameterValueConstraint, string>? bind = null) : ISqlWriter
 {
     private readonly StringBuilder sql = new();
-    public SqlProfile Profile { get; } = new(family, new(1, 0), new(2, 0), PlaceholderStyle.Numbered,
-        ImmutableDictionary<string,string>.Empty);
+    private readonly DialectCapabilitySet capabilities = ExpansionCatalog.Describe(ExpansionFixtureProfiles.For(family));
+    public SqlProfile Profile { get; } = ExpansionFixtureProfiles.For(family);
+    public AggregateCallNode LowerFilter(AggregateCallNode node) =>
+        AggregateFilterLowering.LowerFilter(node, Profile, capabilities, ExpansionPhase.AfterDialect);
     public string Render(SqlNode value) { sql.Clear(); Visit(value, 0); return sql.ToString(); }
     public void Write(string text) => sql.Append(text);
     public string Quote(SqlName name) => string.Join(".", name.Segments.Select(s => "\"" + s.Replace("\"", "\"\"") + "\""));
@@ -124,9 +125,9 @@ internal sealed partial class LeafWriter(DatabaseFamily family,
     public void VisitCore(SqlNode node, int parentPrecedence) => Visit(node, parentPrecedence);
     public void Visit(SqlNode node, int parentPrecedence)
     {
-        if (node is SelectNode && AggregateSqlWriter.TryWrite(node, this, parentPrecedence)) return;
+        if (node is SelectNode && AggregateSqlWriter.TryWrite(node, this, capabilities, parentPrecedence)) return;
         if (ProductSqlWriter.TryWrite(node, this, parentPrecedence) || ProductQueryCore(node)) return;
-        if (AggregateSqlWriter.TryWrite(node, this)) return;
+        if (AggregateSqlWriter.TryWrite(node, this, capabilities)) return;
         switch (node)
         {
             case ParameterNode p: Write(NextParameter(p.Slot,-1,p.Type,ParameterValueConstraint.None)); return;

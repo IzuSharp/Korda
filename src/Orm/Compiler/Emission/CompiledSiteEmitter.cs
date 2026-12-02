@@ -24,10 +24,11 @@ internal static class CompiledSiteEmitter
     internal static bool TryEmit(CSharpCompilation compilation, CompiledSitePlan plan,
         [NotNullWhen(true)] out SiteReplacement? output, [NotNullWhen(false)] out string? missReason)
     {
-        if ((plan.ExplicitScalar?.Declaration ?? plan.ScalarExpression?.Declaration) is { EnumName: not null } declaredEnum &&
-            (plan.Site.Root is not IInvocationOperation { TargetMethod.TypeArguments: [var row] } || row.TypeKind != TypeKind.Enum ||
-             declaredEnum.ValueType.Descriptor.ClrIdentity != ClrIdentityBuilder.FromSymbol(row, compilation)))
-            throw RewriteVerifier.Invalid("The terminal no longer returns the declared enum carrier.");
+        if ((plan.ExplicitScalar?.Declaration ?? plan.ScalarExpression?.Declaration) is { UsesPortableCarrier: true } portable &&
+            (plan.Site.Root is not IInvocationOperation { TargetMethod.TypeArguments: [var row] } ||
+             (portable.EnumName is not null && row.TypeKind != TypeKind.Enum) ||
+             portable.ValueType.Descriptor.ClrIdentity != ClrIdentityBuilder.FromSymbol(row, compilation)))
+            throw RewriteVerifier.Invalid("The terminal no longer returns the declared PostgreSQL carrier.");
         if (plan.ExplicitScalar is { } explicitBinding)
         {
             output = ExplicitScalarEmitter.Write(compilation, plan, explicitBinding);
@@ -52,7 +53,7 @@ internal static class CompiledSiteEmitter
         ScalarTerminal? terminal = null;
         if (!plan.IsNonQuery)
         {
-            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !((terminal.IsDynamicRecord || terminal.IsTypedRow) && plan.StructuralQuery is not null) && plan.ScalarExpression?.Declaration?.EnumName is null && plan.DtoProjection is null && plan.StructuralInputQuery?.DtoResultType is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
+            if (!ScalarTerminal.TryResolve(call, compilation, out terminal) || (!terminal.HasSupportedRow && !((terminal.IsDynamicRecord || terminal.IsTypedRow) && plan.StructuralQuery is not null) && plan.ScalarExpression?.Declaration?.UsesPortableCarrier != true && plan.DtoProjection is null && plan.StructuralInputQuery?.DtoResultType is null && plan.SchemaReturning is null && plan.SchemaProjection is null) ||
                 boundary.Operation.BindingId != terminal.OperationId) return false;
         }
         else if (!(plan.DeclaredCommand is not null ? DeclaredCommandCompiler.IsTerminal(call, boundary.Operation.BindingId) :
@@ -301,9 +302,10 @@ internal static class CompiledSiteEmitter
                 {
                     string? columnType = positionalRow || resultType == Orm + nameof(DynamicRecord) || plan.ResultShape is { Columns.Length: > 1 } || plan.DtoProjection is not null || plan.StructuralInputQuery?.DtoResultType is not null
                         ? null : resultType is "string?" or "byte[]?" ? resultType[..^1] : resultType;
-                    string initializer = plan.DtoProjection is { } dto && dto.OutputFields.Any(field => field.Member.Nested is not null)
+                    var dto = plan.DtoProjection ?? plan.StructuralInputQuery?.NestedMapping;
+                    string initializer = dto is not null && dto.OutputFields.Any(field => field.Member.Nested is not null)
                         ? StaticTemplateEmitter.Nested(template, profile, resultType, dto) : StaticTemplateEmitter.Flat(template, profile, resultType, columnType,
-                            plan.ScalarExpression?.Declaration is { EnumName: not null } declared ? declared : null);
+                            plan.ScalarExpression?.Declaration is { UsesPortableCarrier: true } declared ? declared : null);
                     fields.AppendLine($"    private static readonly {Orm}RenderedTemplate<{resultType}> Template{index} = {initializer};");
                     string create = template.RenderRelationCount == 0 ? "new" : Exec + $"CompiledQuery<Args,{resultType}>.ForRenderedRelations";
                     string relations = template.RenderRelationCount == 0 ? "" : ", " + template.RenderRelationCount.ToString(System.Globalization.CultureInfo.InvariantCulture);

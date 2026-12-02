@@ -45,7 +45,10 @@ internal static partial class NameInspectionLiteral
 
     private static IField ClosedField(IOperation source, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
-        if (source is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } reference)
+        if (source is IConversionOperation { OperatorMethod: null, Conversion.IsReference: true,
+                Operand.Type: { } operandType, Type: { } targetType } reference &&
+            (reference.IsImplicit || reference.SemanticModel?.Compilation.ClassifyCommonConversion(operandType, targetType)
+                is { IsReference: true, IsImplicit: true }))
             source = reference.Operand;
         if (source is ILocalReferenceOperation local)
             return RetainedLocal(local, matcher, bindings) as IField ?? throw new UnprovenOperand();

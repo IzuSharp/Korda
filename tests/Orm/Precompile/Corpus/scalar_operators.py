@@ -1,9 +1,11 @@
 """Build typed queries and ordinary controls for scalar source operations and QOM operands."""
 import argparse
 from dataclasses import dataclass, replace
-from datetime import date, datetime
+from datetime import date, datetime, time, timedelta
 from uuid import UUID
 from scalar_model_cases import model_roles
+from scalar_math_cases import math_case
+from scalar_temporal_cases import temporal_case
 from scalar_text_cases import text_or_binary
 import json
 from pathlib import Path
@@ -31,7 +33,7 @@ class Case:
     symbol: str
     operation: str
     expression: str
-    expected: int | str | bytes | UUID | date | datetime
+    expected: int | float | str | bytes | UUID | date | datetime | time | timedelta
     nullable_expression: str | None = None
     result_carrier: str = ""
 
@@ -166,6 +168,9 @@ def corpus():
                 candidate = direct(method, operation["OperationId"]) or calendar_or_uuid(method, operation["OperationId"])
                 if candidate is None and family in ("E03", "E04") and (text_case := text_or_binary(method)) is not None:
                     candidate = Case(documentation_id(method), operation["OperationId"], *text_case)
+                if candidate is None and family == "E05" and (clock := temporal_case(method, operation["OperationId"])) is not None:
+                    candidate = Case(documentation_id(method), operation["OperationId"], *clock,
+                                     result_carrier="System.Int32" if method["GenericArity"] else "")
                 if candidate is None and family == "E02":
                     candidate = bit_model(method, operation["OperationId"], roles)
                 if candidate is None and method["DeclaringType"] == "Korda.Orm.ScalarModelOperations":
@@ -181,6 +186,8 @@ def corpus():
                         result = result[len(sql_field):-1]
                         if result.startswith("System.Nullable`1<"):
                             result = result[len("System.Nullable`1<"):-1]
+                    if result == "!!0" and candidate.result_carrier:
+                        result = candidate.result_carrier
                     if not result.startswith("System."):
                         raise ValueError("Missing scalar projection carrier for " + candidate.symbol)
                     candidate = replace(candidate, result_carrier=result)
@@ -190,12 +197,35 @@ def corpus():
     return sorted(by_symbol.values(), key=lambda case: case.symbol)
 
 
-def write(directory, *, model_only=False):
+def encoded_expected(value):
+    if isinstance(value, bytes):
+        return {"hex": value.hex()}
+    if isinstance(value, (date, time)):
+        return value.isoformat()
+    if isinstance(value, timedelta):
+        return ((value.days * 86400 + value.seconds) * 1_000_000 + value.microseconds) * 10
+    if isinstance(value, UUID):
+        return str(value)
+    return value
+
+
+def write(directory, *, model_only=False, temporal_only=False, math_only=False):
     directory.mkdir(parents=True, exist_ok=True)
     rows = []
-    operators = corpus()
+    if math_only:
+        operations = json.loads((ROOT / "src/Orm/Language/Catalog/operations/E01.json").read_bytes())["Operations"]
+        cases = {documentation_id(m): Case(documentation_id(m), op["OperationId"], *observed, result_carrier="System.Double")
+                 for op in operations for m in op["CSharpMethods"] if (observed := math_case(m, operand)) is not None}
+        operators = [cases[symbol] for symbol in sorted(cases)]
+    else:
+        operators = corpus()
     if model_only:
         operators = [case for case in operators if case.symbol.startswith("M:Korda.Orm.ScalarModelOperations.")]
+    if temporal_only:
+        methods = json.loads((ROOT / "src/Orm/Language/Catalog/operations/E05.json").read_bytes())["Operations"]
+        temporal_symbols = {documentation_id(m) for op in methods for m in op["CSharpMethods"]
+                            if temporal_case(m, op["OperationId"]) is not None}
+        operators = [case for case in operators if case.symbol in temporal_symbols]
     for start in range(0, len(operators), 32):
         group_index = start // 32
         group = operators[start:start + 32]
@@ -216,7 +246,7 @@ def write(directory, *, model_only=False):
                     source.append(f"    internal static object? {label}(OrmSession session) => Sql.Select({expr}).Single(session);")
                     if not control:
                         rows.append(dict(group=class_name, method=label, symbol=case.symbol, operation=case.operation, carrier=case.result_carrier,
-                                         expected={"hex": expected.hex()} if isinstance(expected, bytes) else expected.isoformat() if isinstance(expected, date) else str(expected) if isinstance(expected, UUID) else expected))
+                                         expected=encoded_expected(expected)))
             source.append("}")
         source.extend([f"internal static class {class_name}Checks", "{", "    internal static void Verify(OrmSession session, DatabaseFamily family)", "    {",
                        "        var failures = new System.Collections.Generic.List<Exception>();",
@@ -229,6 +259,7 @@ def write(directory, *, model_only=False):
                        "                {",
                        "                    byte[] bytes => actual is byte[] result && result.AsSpan().SequenceEqual(bytes),",
                        "                    int integer => Convert.ToDouble(actual) == integer,",
+                       "                    double number => actual is double real && Math.Abs(real - number) <= 1e-11 * Math.Max(1, Math.Abs(number)),",
                        "                    _ => Equals(actual, expected)",
                        "                };",
                        "                if (!match) throw new InvalidOperationException($\"Received {actual?.GetType().Name}: {actual}, expected {expected}.\");",
@@ -251,6 +282,11 @@ def write(directory, *, model_only=False):
             elif item["carrier"] == "System.DateOnly":
                 day = date.fromisoformat(expected)
                 value = f"new DateOnly({day.year}, {day.month}, {day.day})"
+            elif item["carrier"] == "System.TimeOnly":
+                t = time.fromisoformat(expected)
+                value = f"new TimeOnly({t.hour}, {t.minute}, {t.second})"
+            elif item["carrier"] == "System.TimeSpan":
+                value = f"TimeSpan.FromTicks({expected}L)"
             elif item["carrier"] == "System.DateTime":
                 t = datetime.fromisoformat(expected)
                 value = f"new DateTime({t.year}, {t.month}, {t.day}, {t.hour}, {t.minute}, {t.second})"
@@ -260,7 +296,19 @@ def write(directory, *, model_only=False):
                 tag = f"{class_name}.{label}/{suffix}"
                 source.append(f'        Check("{tag}", {class_name}{suffix}.{label}, typeof({item["carrier"]}), {value});')
         source.append('        if (failures.Count != 0) throw new AggregateException(failures);')
-        source.extend(["    }", "}"])
+        source.append("    }")
+        if math_only:
+            source.extend(["    internal static void VerifyDisabled(OrmSession session)", "    {",
+                           "        static void Rejected(Func<OrmSession, object?> query, OrmSession session)",
+                           "        {", "            try { query(session); }",
+                           '            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "sqlite.compile-option.enable-math-functions") { return; }',
+                           '            throw new InvalidOperationException("SQLite without the math option accepted " + query.Method.Name);',
+                           "        }"])
+            for row in (x for x in rows if x["group"] == class_name):
+                for policy in ["Off", "Compiled"]:
+                    source.append(f"        Rejected({class_name}{policy}.{row['method']}, session);")
+            source.append("    }")
+        source.append("}")
         (directory / (class_name + ".cs")).write_text("\n".join(source) + "\n")
     (directory / "scalar-operators.json").write_text(json.dumps(rows, indent=2) + "\n")
     return rows
@@ -269,6 +317,9 @@ def write(directory, *, model_only=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--model-only", action="store_true", help="Generate the named QOM getter and replacement cohort.")
+    cohorts = parser.add_mutually_exclusive_group()
+    cohorts.add_argument("--model-only", action="store_true", help="Generate the named QOM getter and replacement cohort.")
+    cohorts.add_argument("--temporal-only", action="store_true", help="Generate the typed temporal arithmetic and extraction cohort.")
+    cohorts.add_argument("--math-only", action="store_true", help="Generate the SQLite math extension profile and its disabled controls.")
     args = parser.parse_args()
-    write(args.output, model_only=args.model_only)
+    write(args.output, model_only=args.model_only, temporal_only=args.temporal_only, math_only=args.math_only)

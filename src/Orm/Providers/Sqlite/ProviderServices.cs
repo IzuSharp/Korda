@@ -38,6 +38,9 @@ public sealed class SqliteServices : ProviderServices
     {
         if (connection is not SqliteConnection || transaction is not null &&
             (transaction is not SqliteTransaction || transaction.Connection != connection)) throw OrmSession.Incompatible();
+        if (Profile.Settings.GetValueOrDefault(SqlProfile.SqliteMathFunctions) == "1" &&
+            SQLitePCL.raw.sqlite3_compileoption_used("ENABLE_MATH_FUNCTIONS") == 0)
+            throw OrmSession.Incompatible();
     }
     /// <inheritdoc/>
     public override void ValidateParameter(SqlTypeDescriptor type) => codecs.GetWrite(type).ValidateDescriptor(type);

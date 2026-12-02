@@ -7807,7 +7807,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/nested_row_results.py#declarations",
+        "tests/Orm/Precompile/Coverage/NestedCollectionCases.cs#Verify"
       ]
     },
     {
@@ -9868,7 +9870,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/nested_row_results.py#declarations",
+        "tests/Orm/Precompile/Coverage/NestedCollectionCases.cs#Verify"
       ]
     },
     {
@@ -115837,7 +115841,9 @@
         }
       ],
       "Fixtures": [
-        "tests/Orm/LanguageExpansion/Nested/verify.py"
+        "tests/Orm/LanguageExpansion/Nested/verify.py",
+        "tests/Orm/Precompile/Corpus/nested_row_mappings.py#declarations",
+        "tests/Orm/Precompile/Coverage/NestedRowMappingCases.cs#Verify"
       ]
     },
     {
@@ -140262,8 +140268,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row1.mapping.fb05ff16ef3f8d833c6bbabb",
@@ -140296,8 +140302,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row1.ne.26c1f3c117f3d3d54e550ef7",
@@ -146672,8 +146678,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row10.mapping.89ec3ced7267a425548183fc",
@@ -146706,8 +146712,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!10>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row10.ne.0b401ec9f1181bc598376ab4",
@@ -153822,8 +153828,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row11.mapping.3a77cd3768b1fb61b30e7fd4",
@@ -153856,8 +153862,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!11>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row11.ne.3f7081c673299a85898d6bd3",
@@ -161264,8 +161270,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row12.mapping.870601dcd4ad89c360255929",
@@ -161298,8 +161304,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!12>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row12.ne.11e7c1ff3b6b42d63ae1bdba",
@@ -168998,8 +169004,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row13.mapping.4d92d188729ea26cd3629665",
@@ -169032,8 +169038,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!13>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row13.ne.15e038ec21276f62cd73982d",
@@ -177024,8 +177030,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row14.mapping.56fcea99c692700ea2117b6d",
@@ -177058,8 +177064,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!14>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row14.ne.3f13d7c280cf469aecc6ed4f",
@@ -185342,8 +185348,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row15.mapping.727bd3167aa98797debbe1ae",
@@ -185376,8 +185382,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!15>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row15.ne.2b670a0be60dfa5ac4f2de43",
@@ -193952,8 +193958,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row16.mapping.ffaf61fd7bd3cf9707be3a51",
@@ -193986,8 +193992,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!16>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row16.ne.09c80f8ffa237adf63fc95ff",
@@ -202854,8 +202860,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row17.mapping.fe40dd4fc26fdf3f145a1e17",
@@ -202888,8 +202894,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!17>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row17.ne.14d093ef37919ce76da086f8",
@@ -212048,8 +212054,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row18.mapping.fd5619dd7ff43a1c392ac560",
@@ -212082,8 +212088,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!18>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row18.ne.40379e609618bfd561d3ce75",
@@ -221534,8 +221540,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!19>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row19.mapping.dcbd4ac2f77543a349aa971d",
@@ -221568,8 +221574,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!19>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row19.ne.1e0c9e87d0e26cea42dcab6a",
@@ -227064,8 +227070,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row2.mapping.ce17269df62c4cbb40c3c44c",
@@ -227098,8 +227104,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!2>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row2.ne.1628c3d739e665bc66fdd0e7",
@@ -236003,8 +236009,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!20>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row20.mapping.e3c24b6267fec8df17da7942",
@@ -236037,8 +236043,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!20>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row20.ne.0d240599a13059bea6e6b457",
@@ -246073,8 +246079,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!21>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row21.mapping.b47730dd5913f129a6ae60f4",
@@ -246107,8 +246113,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!21>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row21.ne.02da274c939afe8e9b8ed193",
@@ -256435,8 +256441,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!22>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row22.mapping.b9263d23ebf7d35d8c32b38c",
@@ -256469,8 +256475,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!22>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row22.ne.08a08a2b2bd6fbc398dcc635",
@@ -262369,8 +262375,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row3.mapping.a0252a747353c3260a5e8f28",
@@ -262403,8 +262409,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!3>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row3.ne.676d82af1a253c47f4b18247",
@@ -267475,8 +267481,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row4.mapping.f9107977fafeea9c7455a391",
@@ -267509,8 +267515,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!4>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row4.ne.35581ff78665e874d610fbad",
@@ -272873,8 +272879,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row5.mapping.b19d9351bc806fbc41ab745f",
@@ -272907,8 +272913,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!5>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row5.ne.08a73681e7fe11b85fae0bc7",
@@ -278563,8 +278569,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row6.mapping.79f34e802007b770a453b267",
@@ -278597,8 +278603,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!6>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row6.ne.225f4e73586527b9081be634",
@@ -284545,8 +284551,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row7.mapping.69fcb0993c2b9b56b411ffe6",
@@ -284579,8 +284585,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!7>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row7.ne.18254d6c10de7efe4424a02b",
@@ -290819,8 +290825,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row8.mapping.861c76cf537ee54a9f61131b",
@@ -290853,8 +290859,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!8>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row8.ne.3ec0448036e24f258a90b5da",
@@ -297385,8 +297391,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row9.mapping.5c8998e73887b930ed3a7d69",
@@ -297419,8 +297425,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!9>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.Row9.ne.2b816537b26108204556efe8",
@@ -302093,8 +302099,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.RowN.mapping.3764c05bbd49dd1ded10b54f",
@@ -302127,8 +302133,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
-      "DispositionReason": "The C# producer admits an explicit closed generated constructor MappingId. The compiler and ORM-NESTED must verify its member ordinals and generated constructor before accepting this source form."
+      "Disposition": "accepted",
+      "DispositionReason": "The C# mapping uses a closed generated constructor ID. The compiler checks each field against the generated member type and ordinal or name; the Native AOT consumer materializes that registered constructor."
     },
     {
       "Id": "org.jooq.RowN.ne.234660a806f21714d5a72e35",
@@ -308476,7 +308482,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.2e9c72e5d8ff0a1e5b37a711",
@@ -308544,7 +308551,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.317617b3f95b8560443c8530",
@@ -308584,7 +308592,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`3<!!0,!!1,!!2>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.49075c910f50ab7e7100ecab",
@@ -308743,7 +308752,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.4c74b56aa4e9aece92ba4c78",
@@ -308853,7 +308863,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.64fdb5a5c50aeb24f89470c1",
@@ -308900,7 +308911,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`4<!!0,!!1,!!2,!!3>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.6ce6b5c953725d4d1858f14d",
@@ -309038,7 +309050,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.7c190d8c7758f7d790464f2e",
@@ -309064,7 +309077,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`1<!!0>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.7e183e7cc48b59ff0587f00b",
@@ -309172,7 +309186,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.81d3b36da469fc034c0fc298",
@@ -309303,7 +309318,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.88ecd6be4c40fff06f65d1c1",
@@ -309357,7 +309373,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`5<!!0,!!1,!!2,!!3,!!4>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.8f39c6dc5c955f2bd5796d2e",
@@ -309390,7 +309407,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`2<!!0,!!1>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.a1cb5be1986c1c3210d61a6a",
@@ -309563,7 +309581,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.a81a0e7578e4201da29a3333",
@@ -309715,7 +309734,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.a96c901eb39052bc0f69fac5",
@@ -309832,7 +309852,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.cd065adf9df4176fe653e096",
@@ -309935,7 +309956,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.cf01656ce3373f53fb0617e1",
@@ -310010,7 +310032,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.d1c9797f74c257530b3b5553",
@@ -310134,7 +310157,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.d4329c0521ff290ac59ca292",
@@ -310279,7 +310303,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.dbe02a8ce7381c8ed74e7f2d",
@@ -310401,7 +310426,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.edfcaeddd3eb6f66fdad1c0d",
@@ -310462,7 +310488,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`6<!!0,!!1,!!2,!!3,!!4,!!5>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAgg.f658ac4903d6d02b636e038a",
@@ -310551,7 +310578,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.05734117d5d2afb051afd1a9",
@@ -310605,7 +310633,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`5<!!0,!!1,!!2,!!3,!!4>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.12a1c11cbdd5a6e6f88ce7c5",
@@ -310778,7 +310807,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`22<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20,!!21>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.333cd406b22c427286d84fcb",
@@ -310867,7 +310897,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`10<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.35c44eb133d325b5abd7ba53",
@@ -311026,7 +311057,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`20<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.3f8650c86f29e598e4fc18f7",
@@ -311171,7 +311203,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`18<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.40e8e1fd0c46fde99e527391",
@@ -311337,7 +311370,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`21<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18,!!19,!!20>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.41f1b9ae2a1b94a70902816f",
@@ -311447,7 +311481,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`13<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.4d441edd0db75b65c26728e6",
@@ -311529,7 +311564,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`9<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.625f01b74276e7cd691bc868",
@@ -311569,7 +311605,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`3<!!0,!!1,!!2>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.62bdc6a0be340e435570bdde",
@@ -311616,7 +311653,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`4<!!0,!!1,!!2,!!3>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.64dc43ec9de89b405b013215",
@@ -311677,7 +311715,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`6<!!0,!!1,!!2,!!3,!!4,!!5>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.65bd6a0faf1c61652af69948",
@@ -311710,7 +311749,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`2<!!0,!!1>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.79c972d3f767f0142c8dd2dc",
@@ -311841,7 +311881,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`16<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.7acfc1e1141752229245f6df",
@@ -311984,7 +312025,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`14<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.8aa44a5e58c526ba5c3af691",
@@ -312036,7 +312078,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`1<!!0>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.9fe718513bce7c892b1df30f",
@@ -312130,7 +312173,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`7<!!0,!!1,!!2,!!3,!!4,!!5,!!6>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.c01963f52047146478c925da",
@@ -312282,7 +312326,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`19<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16,!!17,!!18>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.ca419926a59231ec49659a21",
@@ -312357,7 +312402,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`8<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.e2b5801fb0e62cd1ad470403",
@@ -312481,7 +312527,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`15<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.e8a7236784d5738890be1861",
@@ -312619,7 +312666,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`17<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11,!!12,!!13,!!14,!!15,!!16>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.e93cc43642a3584226b9ac17",
@@ -312722,7 +312770,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`12<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10,!!11>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.multisetAggDistinct.fd1c6b7d90812e5078fef989",
@@ -312818,7 +312867,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Collections.Immutable.ImmutableArray`1<Korda.Orm.Row`11<!!0,!!1,!!2,!!3,!!4,!!5,!!6,!!7,!!8,!!9,!!10>>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The fixed fields retain their ordinal order in a generated positional row. A four-engine Native AOT consumer compares compiled and ordinary collection results for duplicate physical rows, DISTINCT and an empty filtered input."
     },
     {
       "Id": "org.jooq.impl.DSL.row.0ac9ff037e9a1e2f690bb35d",

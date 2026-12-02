@@ -92,10 +92,16 @@ internal static class SchemaReturningCases
             replacements.Add(replacement);
         }
         var mysql = profiles.Single(p => p.Profile.Family == DatabaseFamily.MySql);
-        if (Analyze([mysql with { Opportunistic = false }])[0].Diagnostic?.Code != "ORMPC009")
-            throw new Exception("Required MySQL RETURNING must reject its unsupported operation.");
-        var missing = Analyze(alternatives, catalog.Bindings.Where(b => b.ReceiverOperations.IsEmpty));
-        if (missing[0].Diagnostic?.Code != "ORMPC002") throw new Exception("Missing the exact method row must remain a coverage miss.");
+        var unsupported = Analyze([mysql with { Opportunistic = false }]);
+        if (unsupported.Take(3).Any(site => site.Diagnostic?.Code != "ORMPC009") ||
+            unsupported.Skip(6 + terminals.Length).Any(site => site.Diagnostic?.Code != "ORMPC009"))
+            throw new Exception("A fixed degree or receiver bypassed required MySQL RETURNING availability.");
+        var widest = catalog.Bindings.Single(b => b.GenericArity == 22 && b.DocumentationId.StartsWith("M:Korda.Orm.DmlOperations.ReturningResult``22(", StringComparison.Ordinal) &&
+            b.ReceiverOperations.Any(r => r.OperationId == "returning.insert.fixed"));
+        var missing = Analyze(alternatives, catalog.Bindings.Where(b => b != widest));
+        if (missing.Take(3).Any(s => s.Plan is null) || missing.Skip(6 + terminals.Length).SkipLast(3).Any(s => s.Plan is null) ||
+            missing.TakeLast(3).Any(s => s.Diagnostic?.Code != "ORMPC002"))
+            throw new Exception("Removing only the degree-22 row affected a different receiver, degree or diagnostic.");
         foreach (var (name, item) in terminals.Zip(sites.Skip(6)))
         {
             if (item.Plan is not { } plan || !plan.Site.TerminalSymbolId.Contains("." + name + "``1(Korda.Orm.ReturningMutation", StringComparison.Ordinal) ||

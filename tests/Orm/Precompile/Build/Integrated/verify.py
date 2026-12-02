@@ -10,7 +10,10 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as XML
 
+import dynamic_structures
+import portable_carriers
 import dto_projection
+import reusable_templates
 import routine_profiles
 import failed_host
 import generated_input
@@ -19,12 +22,17 @@ import schema_projection
 import schema_diagnostic_sites
 import schema_profile_selection
 import seek_writers
+import foreign_keys
+import profile_dispositions
 import query_work
+import rejected_outputs
 import reference_inputs
 import runtime_closure
+import site_input_changes
 import source_edits
 import textual_membership
 import variadic_predicates
+import stream_constraints
 import source_order
 import finite_queries
 import nested_domain_site
@@ -209,19 +217,27 @@ def verify(root):
     missing_binding_modes.verify(root, app / "NuGet.Config", VERSION, run)
     schema_projection.verify(root, app / "NuGet.Config", feed, VERSION, run)
     schema_diagnostic_sites.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
+    site_input_changes.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
+    foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
     variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
     textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
+    stream_constraints.verify(root, app / "NuGet.Config", VERSION, env, run)
     finite_queries.verify_budgets(root, app / "NuGet.Config", VERSION, env, run)
     nested_domain_site.verify(root, app / "NuGet.Config", VERSION, env, run)
+    dynamic_structures.verify(root, app / "NuGet.Config", VERSION, env, run)
+    portable_carriers.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     dto_projection.verify(root, app / "NuGet.Config", VERSION, env, run)
+    reusable_templates.verify(root, app / "NuGet.Config", VERSION, env, run)
     routine_profiles.verify(root, app / "NuGet.Config", VERSION, env, run)
     query_work.verify(root, app / "NuGet.Config", VERSION, env, run)
     transitive.verify(root, app / "NuGet.Config", feed, VERSION, run)
     generated_input.verify(root, env)
     failed_host.verify(root, env)
+    rejected_outputs.verify(root, env)
+    profile_dispositions.verify(root, env)
     runtime_closure.provider_only(root, ORM, env)
     build_folder, build_files = generation()
     assert all(path.is_file() for path in build_files)

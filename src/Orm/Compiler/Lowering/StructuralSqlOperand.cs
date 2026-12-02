@@ -278,8 +278,9 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             }
             if (sql.TargetMethod.Name is nameof(Sql.Select) or nameof(Sql.SelectDistinct) && sql.Arguments.Length is 1 or 2)
             {
-                var fields = sql.Arguments.OrderBy(a => a.Parameter!.Ordinal)
-                    .Select(a => Read(a.Value, a.Parameter!.Type)).ToArray();
+                var fields = new object?[sql.Arguments.Length];
+                foreach (var argument in sql.Arguments)
+                    fields[argument.Parameter!.Ordinal] = Read(argument.Value, argument.Parameter.Type);
                 Query<object>? query = fields switch
                 {
                     [IField first] => Projection(first, null),
@@ -323,7 +324,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 return result;
             }
         }
-        throw new Unproved(input, "ORMPC004", "DDL requires a closed structural declaration.");
+        throw new Unproved(input, "ORMPC004", "This SQL structure depends on a value unavailable at compile time.");
     }
 
     private static bool IsContractProperty(IPropertyReferenceOperation operation, string owner) =>

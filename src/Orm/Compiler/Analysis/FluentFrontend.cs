@@ -28,6 +28,7 @@ internal static class FluentFrontend
         var matcher = new KnownMethodMatcher(bindings, signatureMatches);
         var result = ImmutableArray.CreateBuilder<FrontendSite>();
         var owned = new HashSet<SyntaxNode>();
+        var templateOwners = new Dictionary<SyntaxNode, int>();
         foreach (var terminal in QueryLocator.Find(model, token))
         {
             if (owned.Contains(terminal.Syntax)) continue;
@@ -57,11 +58,15 @@ internal static class FluentFrontend
             {
                 owned.Add(binding.Bind.Syntax);
                 owned.Add(binding.Render.Syntax);
+                if (binding.Retained?.FirstUse == true) templateOwners[binding.Render.Syntax] = result.Count - 1;
             }
         }
         // A local initializer can precede another candidate's terminal. Check the
         // entire ownership region in start order, including partially overlapping locals.
-        var regions = result.Select((candidate, index) => (Index: index, Span: candidate.Plan?.FixedCte?.Region ?? candidate.Site.QueryLocal?.Span ?? candidate.Site.SourceSpan))
+        var regions = result.Select((candidate, index) => (Index: index, Span: candidate.Plan?.ExplicitScalar?.Retained is { FirstUse: true } local
+                ? Microsoft.CodeAnalysis.Text.TextSpan.FromBounds(local.DeclaredType.SpanStart, candidate.Site.SourceSpan.End)
+                : candidate.Plan?.FixedCte?.Region ?? candidate.Site.QueryLocal?.Span ?? candidate.Site.SourceSpan))
+            .Where(item => !templateOwners.ContainsKey(result[item.Index].Site.Root.Syntax))
             .OrderBy(item => item.Span.Start).ThenByDescending(item => item.Span.End);
         int latest = -1, end = -1;
         foreach (var item in regions.ToArray())
@@ -73,7 +78,8 @@ internal static class FluentFrontend
             }
             if (item.Span.End > end) (latest, end) = (item.Index, item.Span.End);
         }
-        return result.ToImmutable();
+        var absorbed = templateOwners.Where(pair => result[pair.Value].Plan is not null).Select(pair => pair.Key).ToHashSet();
+        return [.. result.Where(candidate => !absorbed.Contains(candidate.Site.Root.Syntax))];
 
         void RetainOriginal(int index)
         {
@@ -207,7 +213,9 @@ internal static class FluentFrontend
             return Reject(site, select, "ORMPC003", "An application call owns the query construction.");
         if (projectionError is not null)
             return Reject(site, select, projectionError, "The query constructor needs one exact catalogue binding.");
-        if (OrderedDtoQuery.Mapping(select, scalarTerminal.RowType, model, matcher) is { } orderedDto)
+        var orderedDto = OrderedDtoQuery.Mapping(select, scalarTerminal.RowType, model, matcher);
+        var multiset = orderedDto is null ? ScopedMultisetQuery.Recognize(select, scalarTerminal.RowType, model, matcher) : null;
+        if (orderedDto is not null || multiset is not null)
         {
             if (site.QueryLocal is not null || site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
                 return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
@@ -216,7 +224,7 @@ internal static class FluentFrontend
                 { OperationId: "atom.a02.value", EvaluationRecipeId: "capture.after-inputs" }).ToImmutableArray();
             if (!values.IsEmpty)
             {
-                var ordered = RoutineValueInputs.Prove(select, values, matcher, model, site, token, out var problem, orderedDto);
+                var ordered = RoutineValueInputs.Prove(select, values, matcher, model, site, token, out var problem, orderedDto, multiset);
                 if (ordered is null) return Reject(site, problem!.Origin, problem.Code, problem.Reason);
                 return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
                     ordered, matcher, profiles, rejected, token), select);
@@ -282,7 +290,7 @@ internal static class FluentFrontend
 
         if (!scalarTerminal.HasSupportedRow && dto is null &&
             (projection.OperationId != "select.projection" ||
-             PostgresDeclarationFactory.EnumProjection(expressionRoot, scalarTerminal.RowType, matcher, model.Compilation) is null))
+             PostgresDeclarationFactory.PortableProjection(expressionRoot, scalarTerminal.RowType, matcher, model.Compilation) is null))
             return Reject(site, terminal, "ORMPC012", "This terminal has no proved scalar result recipe.");
         if (projection.ReplayRecipeId is null)
             return Reject(site, select, "ORMPC012", "The catalogue is missing a projection replay recipe.");

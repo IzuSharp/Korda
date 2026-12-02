@@ -72,7 +72,7 @@ internal static class DtoProjectionProof
                 {
                     if (!RowMappingProof.Prove(field, nested, matcher, out reason)) return null;
                 }
-                else if (!FixedRowComparison.PositionalAggregate(field.TargetMethod))
+                else if (!FixedRowComparison.PositionalAggregate(field.TargetMethod) && !ScalarFieldCompiler.VariableAggregate(field.TargetMethod))
                 {
                     if (NestedProject(field, nested, matcher, out reason) is not { } child) return null;
                     projects.Add(child);

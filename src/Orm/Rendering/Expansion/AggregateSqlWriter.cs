@@ -6,7 +6,7 @@ namespace Korda.Orm;
 // ListAgg, ArrayAgg, Mode and MaxBy/MinBy families (3c58109e7ab69772de75e640852935ee7e284177).
 internal static class AggregateSqlWriter
 {
-    internal static bool TryWrite(SqlNode node, ISqlWriter writer, int parentPrecedence = 0)
+    internal static bool TryWrite(SqlNode node, ISqlWriter writer, DialectCapabilitySet capabilities, int parentPrecedence = 0)
     {
         if (SqliteWindowStatistics.TryWrite(node, writer, parentPrecedence)) return true;
         if (ProductSqlWriter.Match(node) is not null)
@@ -15,12 +15,12 @@ internal static class AggregateSqlWriter
             or AggregateId.MultisetAgg or AggregateId.MultisetAggDistinct or AggregateId.Xmlagg
             or AggregateId.JsonArrayAgg or AggregateId.JsonObjectAgg or AggregateId.JsonbArrayAgg or AggregateId.JsonbObjectAgg))
         {
-            Write(a, writer);
+            Write(a, writer, capabilities);
             return true;
         }
         if (node is FunctionNode { Function: FunctionId.Count or FunctionId.Sum or FunctionId.Min or FunctionId.Max or FunctionId.Avg } basic)
         {
-            Write(SqlSemanticBuilder.AsAggregate(basic), writer);
+            Write(SqlSemanticBuilder.AsAggregate(basic), writer, capabilities);
             return true;
         }
         if (node is OverNode { Function: AggregateCallNode aggregate } windowed)
@@ -33,7 +33,7 @@ internal static class AggregateSqlWriter
                 MySqlOrderedAggregateWriter.WriteWindow(windowed, aggregate, writer);
                 return true;
             }
-            var lowered = AggregateFilterLowering.LowerFilter(aggregate, writer.Profile);
+            var lowered = AggregateFilterLowering.LowerFilter(aggregate, writer.Profile, capabilities, ExpansionPhase.AfterDialect);
             if (SqlSemanticBuilder.Hypothetical(lowered.Operation))
                 throw Unsupported(lowered.Operation, writer, "rank.window-ordered-set");
             if (writer.Profile.Family == DatabaseFamily.Sqlite && SqliteOrderedAggregateWriter.Handles(lowered.Operation))
@@ -62,13 +62,13 @@ internal static class AggregateSqlWriter
         return false;
     }
 
-    internal static void Write(AggregateCallNode node, ISqlWriter w)
+    private static void Write(AggregateCallNode node, ISqlWriter w, DialectCapabilitySet capabilities)
     {
         var profile = w.Profile.Family;
         if (node.Arguments is [QualifiedAsteriskNode] && profile != DatabaseFamily.PostgreSql)
             throw Unsupported(node.Operation, w, "aggregate.qualified-asterisk");
         if (MySqlOrderedAggregateWriter.TryWrite(node,w)) return;
-        node = AggregateFilterLowering.LowerFilter(node, w.Profile);
+        node = AggregateFilterLowering.LowerFilter(node, w.Profile, capabilities, ExpansionPhase.AfterDialect);
         if (RegressionSqlWriter.TryWrite(node, w) || BitAggregateSqlWriter.TryWrite(node, w) ||
             SqliteStatisticsWriter.TryWrite(node, w) || HypotheticalRankWriter.TryWrite(node, w) ||
             SqliteOrderedAggregateWriter.TryWrite(node, w)) return;

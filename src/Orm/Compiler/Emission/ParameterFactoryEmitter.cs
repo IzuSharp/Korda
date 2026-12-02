@@ -49,7 +49,7 @@ internal static class ParameterFactoryEmitter
                 occurrence.Slot.Value != token.LogicalSlot + 1L || token.ResultTokenOrdinal != resultOrdinal || token.ElementIndex != occurrence.ElementIndex || occurrence.ElementIndex != -1 && !listElement)
                 throw new ProtocolException("ORMPC022", "The physical parameter does not identify the factory's typed capture.");
             string keyword = token.SourceKind == TokenSourceKind.CaptureSlot
-                ? ScalarValueType.CaptureKeyword(captures[token.SourceId]) : ScalarValueType.IsNamedEnum(explicitInputs[token.SourceId].ValueType, occurrence.Type)
+                ? ScalarValueType.CaptureKeyword(captures[token.SourceId]) : ScalarValueType.IsNamedCarrier(explicitInputs[token.SourceId].ValueType, occurrence.Type)
                     ? explicitInputs[token.SourceId].ValueType.ToDisplayString(Microsoft.CodeAnalysis.SymbolDisplayFormat.FullyQualifiedFormat)
                     : ArrayCaptureCarrier.Keyword(occurrence.Type) ?? ScalarValueType.Of(occurrence.Type).SourceKeyword(explicitInputs[token.SourceId].ValueType);
             int field = token.SourceKind == TokenSourceKind.CaptureSlot ? token.SourceId :

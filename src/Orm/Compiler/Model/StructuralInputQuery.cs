@@ -29,10 +29,11 @@ internal sealed record RecordNavigationCell(ILocalReferenceOperation Record, int
 internal sealed record SamplingInputPair(IInvocationOperation Size, MethodBinding SizeMethod);
 
 internal sealed record StructuralInputQuery(IInvocationOperation Root, IInvocationOperation Call, MethodBinding Method,
-    ImmutableArray<IArgumentOperation> Arguments, ImmutableArray<StructuralInputSlot> Slots, Query<object> Query, ImmutableArray<string> Recipes)
+    ImmutableArray<IArgumentOperation> Arguments, ImmutableArray<StructuralInputSlot> Slots, IStatementPart Query, ImmutableArray<string> Recipes)
 {
     internal ImmutableArray<RecordNavigationCell> NavigationCells { get; init; }
     internal string? DtoResultType { get; init; }
+    internal DtoProjection? NestedMapping { get; init; }
     internal ImmutableArray<IInvocationOperation> RoutineValues { get; init; } = [];
     internal ListParameterShape? MembershipList { get; init; }
     internal SamplingInputPair? SamplingPair { get; init; }

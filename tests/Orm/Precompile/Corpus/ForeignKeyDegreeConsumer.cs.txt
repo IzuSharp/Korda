@@ -1,0 +1,52 @@
+using System.Data.Common;
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class ForeignKeyDegreeConsumer
+{
+    internal static void Verify(DbConnection connection, OrmSession session, DatabaseFamily family, int width, bool implicitTarget,
+        Func<OrmSession, int> compiled, Func<OrmSession, int> ordinary)
+    {
+        using var command = connection.CreateCommand();
+        void Execute(string sql)
+        {
+            command.CommandText = sql;
+            command.ExecuteNonQuery();
+        }
+
+        if (family == DatabaseFamily.Sqlite) Execute("PRAGMA foreign_keys=ON");
+        bool unsupported = family == DatabaseFamily.MySql && (width > 16 || implicitTarget);
+        foreach (var create in new[] { compiled, ordinary })
+        {
+            Execute("DROP TABLE IF EXISTS fk_child");
+            Execute("DROP TABLE IF EXISTS fk_parent");
+            if (unsupported)
+            {
+                string reason = width > 16 ? "mysql.index.maximum-key-parts" : "mysql.foreign-key.explicit-target-columns";
+                try { create(session); }
+                catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-004" && e.Operation == reason) { continue; }
+                throw new InvalidOperationException("MySQL accepted an unsupported foreign key.");
+            }
+            var positions = Enumerable.Range(1, width).ToArray();
+            string prefix = implicitTarget ? "c" : "p";
+            string sourceOrder = string.Join(", ", positions.Select(i => $"{prefix}{i} INTEGER NOT NULL"));
+            var primaryOrder = implicitTarget ? positions.AsEnumerable() : positions.Reverse();
+            string referencedOrder = string.Join(", ", primaryOrder.Select(i => $"{prefix}{i}"));
+            Execute($"CREATE TABLE fk_parent ({sourceOrder}, PRIMARY KEY ({referencedOrder}))");
+            create(session);
+            var parent = positions.Select(i => i + 100).ToArray();
+            var child = implicitTarget ? parent.ToArray() : parent.Reverse().ToArray();
+            Execute($"INSERT INTO fk_parent VALUES ({string.Join(", ", parent)})");
+            Execute($"INSERT INTO fk_child VALUES ({string.Join(", ", child)})");
+            child[^1] = -1234;
+            try { Execute($"INSERT INTO fk_child VALUES ({string.Join(", ", child)})"); }
+            catch (DbException)
+            {
+                command.CommandText = "SELECT count(*) FROM fk_child";
+                if (Convert.ToInt32(command.ExecuteScalar()) == 1) continue;
+                throw new InvalidOperationException("The rejected tuple changed the child table.");
+            }
+            throw new InvalidOperationException("The foreign key accepted an unmatched tuple.");
+        }
+    }
+}

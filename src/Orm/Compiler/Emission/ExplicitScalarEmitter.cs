@@ -78,7 +78,9 @@ internal static partial class ExplicitScalarEmitter
                 handles = string.Join(", ", binding.Handles.Concat(captured.Declarations).OrderBy(r => r.Syntax.SpanStart).Select(r => r.Syntax.ToString()));
             handles += ", " + WindowReplay(compilation, query, binding, captured);
         }
-        var changes = new[] { Edit(render.Expression.Span, owner + (combined ? ".RenderAndBind" : ".Render")), Edit(query.Span, owner + ".Handles(" + handles + ")") };
+        var changes = binding.Retained is { } retained
+            ? new[] { Edit(retained.Read.Syntax.Span, $"{owner}.UseTemplate({retained.Read.Syntax}, {handles})") }
+            : new[] { Edit(render.Expression.Span, owner + (combined ? ".RenderAndBind" : ".Render")), Edit(query.Span, owner + ".Handles(" + handles + ")") };
         var replacement = (InvocationExpressionSyntax)SyntaxFactory.ParseExpression(originalText.WithChanges(changes).ToString(),
             options: (CSharpParseOptions)original.SyntaxTree.Options);
         var fields = new StringBuilder();
@@ -108,7 +110,7 @@ internal static partial class ExplicitScalarEmitter
                 throw RewriteVerifier.Invalid("Invalid explicit scalar profile or layout.");
             fields.AppendLine($"    private static readonly {Orm}SqlProfile Profile{i} = {StaticTemplateEmitter.Profile(template.Profile, providerOwned: false)};");
             string construction = command ? StaticTemplateEmitter.Command(template, "Profile" + i) : StaticTemplateEmitter.Flat(template, "Profile" + i, row, binding.ValueType.Keyword,
-                binding.Declaration is { EnumName: not null } declared ? declared : null);
+                binding.Declaration is { UsesPortableCarrier: true } declared ? declared : null);
             fields.AppendLine($"    private static readonly {templateType} Template{i} = {construction};");
             fields.AppendLine($"    private static readonly {planType} Plan{i} = {ParameterFactoryEmitter.IdentityGuard(i, template, layout)}new(Template{i}, Validate{i}, static s => new Factory{i}(s));");
             fields.AppendLine(ParameterFactoryEmitter.Write(i, template, layout, plan.Captures, plan.ExplicitInputs));
@@ -145,6 +147,13 @@ internal static partial class ExplicitScalarEmitter
             replayQuery = "query.Replay(query.Handle)";
         }
         string fallbackBind = command ? "fallback.Bind(values)" : Orm + "TemplateBindingExtensions.Bind(fallback, values)";
+        string renderMethod = binding.Retained is { } local ? RetainedRenderMethods(local, row, templateType, origin, i) : $$"""
+                internal static Rendered Render({{origin}} query, {{Orm}}SqlProfile profile)
+                {
+            {{profiles}}
+                    return new({{sourceHandle}}, -1, {{Orm}}SqlRenderer.Render({{replayQuery}}, profile));
+                }
+            """;
         string renderBody = combined ? $$"""
                 internal static Invocation RenderAndBind({{origin}} query, {{Orm}}SqlProfile profile, {{Orm}}ParameterValues? values = null)
                 {
@@ -152,11 +161,7 @@ internal static partial class ExplicitScalarEmitter
                     return new(null, default, {{Orm}}SqlRenderer.RenderAndBind({{replayQuery}}, profile, values));
                 }
             """ : $$"""
-                internal static Rendered Render({{origin}} query, {{Orm}}SqlProfile profile)
-                {
-            {{profiles}}
-                    return new({{sourceHandle}}, -1, {{Orm}}SqlRenderer.Render({{replayQuery}}, profile));
-                }
+            {{renderMethod}}
                 internal readonly struct Rendered({{renderedHandleType}} handle, int profile, {{templateType}}? fallback)
                 {
                     internal Invocation Bind({{Orm}}ParameterValues values)
@@ -187,7 +192,7 @@ internal static partial class ExplicitScalarEmitter
                 }
             }
             """;
-        return new(original, replacement.WithTriviaFrom(original), name + ".g.cs", generated);
+        return IncludeTemplateDeclaration(new(original, replacement.WithTriviaFrom(original), name + ".g.cs", generated), binding, owner, handles);
     }
 
     internal static string InvocationTerminal(IMethodSymbol endpoint, string row, bool mutation)

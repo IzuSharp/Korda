@@ -4,9 +4,13 @@ namespace Korda.Orm;
 // at 3c58109e7ab69772de75e640852935ee7e284177. Independent immutable C# implementation.
 internal static class AggregateFilterLowering
 {
-    internal static AggregateCallNode LowerFilter(AggregateCallNode node, SqlProfile profile)
+    internal static AggregateCallNode LowerFilter(AggregateCallNode node, SqlProfile profile,
+        DialectCapabilitySet capabilities, ExpansionPhase phase)
     {
-        if (node.Filter is null || profile.Family is DatabaseFamily.PostgreSql or DatabaseFamily.Sqlite) return node;
+        if (node.Filter is null) return node;
+        var availability = phase == ExpansionPhase.BeforeDialect ? "null-ignoring" : "dialect-emitted";
+        if (!ExpansionLowering.Emulated(capabilities, "aggregate.filter", availability, "aggregate.filter.case", phase))
+            return node;
         if (SqlSemanticBuilder.Hypothetical(node.Operation) || MySqlOrderedAggregateWriter.Matches(node.Operation, profile)) return node;
         if (RegressionSqlWriter.IsPair(node.Operation))
         {

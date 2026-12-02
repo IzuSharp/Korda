@@ -54,7 +54,7 @@ static class LoweringTests
     {
         var profile = ExpansionFixtureProfiles.For(DatabaseFamily.MySql);
         var aggregate = (AggregateCallNode)Sql.Count().FilterWhere(Sql.True()).Node;
-        var legal = AggregateFilterLowering.LowerFilter(aggregate, profile);
+        var legal = AggregateFilterLowering.LowerFilter(aggregate, profile, ExpansionCatalog.Describe(profile), ExpansionPhase.AfterDialect);
         ExpansionLowering.ValidateAfterFilter(aggregate, legal, profile);
         var shape = Sql.Project<int>(Sql.Literal(1).As("leaf")).Shape;
         var child = new NestedShapeDescriptor("row", shape.Columns, shape.Members,
@@ -579,6 +579,15 @@ static class LoweringTests
             "The MariaDB direct frame offset requires the fixed MySqlConnector text protocol.");
         Reject(() => ExpansionCatalog.Describe(Maria with { Settings = Maria.Settings.Remove("command_transport") }), "KORM-DIALECT-001");
         var filtered = new AggregateCallNode(AggregateId.Count, [], false, new TruthNode(false), [], SqlTypes.Int64.Descriptor, null);
+        var filterRule = caps.Require("aggregate.filter", "null-ignoring") with
+        {
+            State = SqlCapabilityState.Emulated, Phase = ExpansionPhase.BeforeDialect, LoweringRuleId = "aggregate.filter.case"
+        };
+        var filterCaps = new DialectCapabilitySet(caps.CatalogHash, caps.RulesVersion, Sqlite, [filterRule]);
+        Expect(ReferenceEquals(filtered, AggregateFilterLowering.LowerFilter(filtered, Sqlite, caps, ExpansionPhase.BeforeDialect)) &&
+            AggregateFilterLowering.LowerFilter(filtered, Sqlite, filterCaps, ExpansionPhase.BeforeDialect)
+                is AggregateCallNode { Filter: null, Arguments: [CaseNode] },
+            "The same SQLite aggregate must follow the selected native or CASE capability.");
         var lower = ExpansionLowering.BeforeDialect(filtered, Maria, ExpansionCatalog.Describe(Maria));
         Expect(lower is AggregateCallNode { Filter: null, Arguments.Length: 1 } a && a.Arguments[0] is CaseNode,
             "MySQL-family FILTER must lower to an operand CASE.");

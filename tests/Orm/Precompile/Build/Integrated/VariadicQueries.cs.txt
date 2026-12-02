@@ -20,4 +20,13 @@ internal static class VariadicQueries
 
     internal static int EmptyValues(Func<OrmSession> open) =>
         Sql.Select(Sql.One()).Where(Sql.One().In((IEnumerable<int>)[])).FirstOrDefault(open());
+
+    internal static int NamedRange(Func<int> lower, Func<int> upper, Func<int, int> copy, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(5, SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy))
+            .Between(upper: upper(), lower: lower())).FirstOrDefault(open());
+
+    internal static int NestedFields(Func<int> a, Func<int> b, Func<int, int> copy, Func<OrmSession> open) =>
+        Sql.Select(Sql.One()).Where(Sql.Literal(5).In(
+            Sql.Value(a(), SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy)),
+            Sql.Value(b(), SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy)))).FirstOrDefault(open());
 }

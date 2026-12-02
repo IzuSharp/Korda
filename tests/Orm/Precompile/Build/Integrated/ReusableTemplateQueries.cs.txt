@@ -1,0 +1,25 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class ReusableTemplateQueries
+{
+    internal static int[] Two(Func<int> limit, Func<int, int> copy, Func<int, Param<int>, ParameterValues> values,
+        Func<int, OrmSession> open, Action<RenderedTemplate<int>, Param<int>> observe)
+    {
+        var p = Sql.Param("caller", SqlTypes.Define<int>(SqlTypes.Int32.Descriptor, copy));
+        var template = SqlRenderer.Render(Sql.Select(Sql.Value(p)), SqliteProfile.Create(limit()));
+        int first = template.Bind(values(0, p)).First(open(0));
+        observe(template, p);
+        int second = template.Bind(values(1, p)).Single(open(1));
+        observe(template, p);
+        return [first, second];
+    }
+
+    [SqlPrecompile(SqlPrecompilePolicy.Auto)]
+    internal static void Escaped(BoundCommand<int> input, OrmSession session, Action<int> first)
+    {
+        var alias = input;
+        first(input.First(session));
+        _ = alias.Single(session);
+    }
+}

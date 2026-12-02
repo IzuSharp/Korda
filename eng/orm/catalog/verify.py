@@ -227,7 +227,23 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
         "M:Korda.Orm.SqlCompositeConstructor`1.get_Declaration": ("model.n04.udtconstructor.read-udt", "model.n04.udtrecord.read-udt"),
         "M:Korda.Orm.SqlTableRecord`1.get_Table": ("model.n04.tablerecord.read-gettable", "model.n04.qualifiedrecord.read-getqualifier"),
     }
+    foreign_key_methods = {
+        "M:Korda.Orm.DdlOperations.References``1(Korda.Orm.SqlForeignKey{``0}," + kind + "," + kind + "[])": kind
+        for kind in ("Korda.Orm.SqlName", "System.String")
+    }
+    reference_steps = [f"d07.constraint-foreign-key-references-step{degree}.references" for degree in range(1, 23)]
     for key, row in registered.items():
+        reference_kind = foreign_key_methods.get(row["DocumentationId"])
+        if reference_kind:
+            if (row["DeclaringType"] != "Korda.Orm.DdlOperations" or row["MethodName"] != "References" or
+                    row["GenericArity"] != 1 or row["RefKinds"] != ["none"] * 3 or
+                    row["ParameterTypes"] != ["Korda.Orm.SqlForeignKey`1<!!0>", reference_kind, reference_kind + "[]"] or
+                    row["ReturnType"] != "Korda.Orm.SqlConstraint" or row["ResultRuleId"] != "ddl.foreign-key" or
+                    row["OperationId"] != reference_steps[0] or row["AvailabilityId"] != reference_steps[0] or
+                    row.get("SourceAliases") != reference_steps[1:] or operations.get(key) != set(reference_steps) or
+                    any((name, name) not in cells for cells in profile_cells.values() for name in reference_steps)):
+                raise ValueError("ORMPC026 invalid fixed foreign-key reference source aliases")
+            continue
         source_names = record_origins.get(row["DocumentationId"])
         if source_names or "SourceAliases" in row or row["ResultRuleId"] == "composite.record-origin":
             if (source_names is None or row["ResultRuleId"] != "composite.record-origin" or

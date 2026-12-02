@@ -6,7 +6,7 @@ namespace Korda.Orm.Sqlite;
 
 internal static class ServerProfile
 {
-    internal static SqlProfile Verify(SqliteConnection connection, SqliteTransaction? transaction, bool configure, CancellationToken token)
+    internal static SqlProfile Verify(SqliteConnection connection, SqliteTransaction? transaction, bool configure, string? mathSetting, CancellationToken token)
     {
         var handle = connection.Handle ?? throw OrmSession.Incompatible();
         foreach (int flag in new[] { raw.SQLITE_DBCONFIG_DQS_DML, raw.SQLITE_DBCONFIG_DQS_DDL })
@@ -20,13 +20,19 @@ internal static class ServerProfile
             version < new Version(3,45) || version >= new Version(4,0) || reader.GetString(1).Length == 0 ||
             reader.GetInt32(2) != 1 || reader.GetString(3) != "[]" || !reader.NextResult())
             throw OrmSession.Incompatible();
+        bool mathFunctions = false;
         while (reader.Read())
         {
             token.ThrowIfCancellationRequested();
-            if (reader.GetString(0) == "OMIT_JSON") throw OrmSession.Incompatible();
+            var option = reader.GetString(0);
+            if (option == "OMIT_JSON") throw OrmSession.Incompatible();
+            if (option == "ENABLE_MATH_FUNCTIONS") mathFunctions = true;
         }
         int limit = raw.sqlite3_limit(handle, raw.SQLITE_LIMIT_VARIABLE_NUMBER, -1);
         if (limit < 1) throw OrmSession.Incompatible();
-        return SqliteProfile.Create(limit);
+        var profile = SqliteProfile.Create(limit);
+        if (mathSetting is null) return profile;
+        if (mathSetting != "0" && !(mathSetting == "1" && mathFunctions)) throw OrmSession.Incompatible();
+        return profile with { Settings = profile.Settings.Add(SqlProfile.SqliteMathFunctions, mathSetting) };
     }
 }

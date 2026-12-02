@@ -195,7 +195,8 @@ internal sealed class TemplateFingerprint(BinaryWriter output)
         shape.Part(root);
         shape.Part(lowered);
         shape.Profile(profile);
-        shape.Text(snapshot.CatalogHash);
+        // The host and renderer validate the complete catalogue before reaching this point.
+        // Provenance-only changes in other families do not alter this query's semantic identity.
         shape.Text(snapshot.RulesVersion);
         writer.Write(layout.AppliedRuleIds.Length);
         foreach (var rule in layout.AppliedRuleIds) shape.Text(rule);

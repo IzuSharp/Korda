@@ -79,15 +79,19 @@ void Check(bool value, string reason)
 }
 var suite = args.SingleOrDefault() ?? "all";
 var sites = Analyze(rows, SqlPrecompilePolicy.Auto);
+if (suite is "all" or "semantics" or "catalog-extensions") ExtensionProtocolCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite == "dto-projections") DtoProjectionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "schema-contract") SchemaCases.Run(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "ddl-declarations") StructuralDdlCases.VerifyDeclarations(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "ddl-model") StructuralDdlCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "binding")
 {
     Check(sites.Length == 17, "Unrelated lookalike should be ignored.");
+    ReusableTemplateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     MethodIdentityCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     VariadicPredicateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     TextualMembershipCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    StreamFrameCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ScopedPolicyCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     ContextBoundaryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     OrderedDtoCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
@@ -220,6 +224,7 @@ if (suite is "all" or "semantics" or "postgres")
     PostgresDeclarationCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PostgresRangePredicateCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PostgresFactoryCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+    PortableDomainCarrierCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PostgresEnumCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
     PostgresDomainStoreCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 }

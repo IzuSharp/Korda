@@ -13,6 +13,8 @@ internal sealed record ScalarProblem(IOperation Origin, string Code, string Reas
 
 internal sealed partial class ScalarExpressionPlanner(SemanticModel model, QuerySite site, KnownMethodMatcher matcher, CancellationToken token, DtoProjection? dto = null)
 {
+    internal bool RetainsCaptureTypeAtSource { get; init; }
+
     internal SqlTypeDescriptor Int32Descriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_Int32), model.Compilation);
     internal SqlTypeDescriptor TextDescriptor { get; } = Metadata(model.Compilation.GetSpecialType(SpecialType.System_String), model.Compilation);
 
@@ -1387,6 +1389,7 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
     // to the actual SqlType argument and must run at the original call boundary.
     private bool FixedProjectionCapture(IInvocationOperation value, IOperation input, string member)
     {
+        if (RetainsCaptureTypeAtSource) return UsesFixedDescriptor(model, input, member);
         if (!UsesFixedDescriptor(model, input, member)) return false;
         if (value.Parent is not IArgumentOperation { Parent: IInvocationOperation projection } ||
             matcher.Match(projection.TargetMethod).Binding?.OperationId != "select.projection") return false;

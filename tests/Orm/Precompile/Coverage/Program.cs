@@ -8,6 +8,11 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
+if (args is ["--write-math-profiles", var output])
+{
+    MathProfileCases.WriteConfiguration(output);
+    return;
+}
 if (args.Length is not (4 or 5)) throw new ArgumentException("Expected staged catalogue, corpus case path, profile selectors and row-field sources.");
 var directory = args[0];
 var catalog = CatalogLoader.Load(directory);
@@ -38,6 +43,9 @@ var source = $$"""
         System.Collections.Generic.List<int> BoundList(OrmSession s, BoundCommand<int> command) => command.ToList(s);
         System.Threading.Tasks.Task<System.Collections.Generic.List<int>> BoundListAsync(OrmSession s, BoundCommand<int> command) => command.ToListAsync(s);
         int Mapped(OrmSession session, BoundCommand<int> command, CompiledMapping<int> mapping) => command.Single(session, mapping);
+        int ExecuteDdl(OrmSession session, DdlCommand ddl) => ddl.Execute(session);
+        int ExecuteMutation(OrmSession session, Mutation mutation) => mutation.Execute(session);
+        int ExecuteStatement(OrmSession session, SqlStatement statement) => statement.Execute(session);
         int Foreign() => One();
         int One() => 2;
     }
@@ -49,6 +57,11 @@ var compilation = CSharpCompilation.Create("Independent", [tree], references,
     new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
 Check(errors.Length == 0, string.Join("\n", errors.AsEnumerable()));
+if (args is [_, _, "foreign-keys", var foreignKeyCases])
+{
+    ForeignKeyDegreeCases.Verify(foreignKeyCases, compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 PublicInventory.Verify(compilation, directory);
 if (args.Length == 5)
 {
@@ -70,6 +83,10 @@ FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catal
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.VariableRange);
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.VariableComparison);
 RowConstructionCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
+NestedRowMappingCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
+ForeignKeyDegreeCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
+NestedCollectionCases.Verify(Path.Combine(args[3], "multisets"), compilation.RemoveAllSyntaxTrees(), catalog);
+ScalarOperatorCases.Verify(Path.Combine(args[3], "math"), compilation.RemoveAllSyntaxTrees(), catalog, sqliteMath: true);
 foreach (var (id, operation) in new[]
 {
     ("M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)", "execution.render"),
@@ -113,6 +130,16 @@ foreach (var method in tree.GetRoot().DescendantNodes().OfType<MethodDeclaration
             seen.Add(binding?.OperationId ?? throw new Exception("Unbound public operation " + symbol));
             if (method.Identifier.ValueText.StartsWith("Bound", StringComparison.Ordinal))
                 Check(binding.EvaluationRecipeId == "terminal.bound-command", "A bound receiver selected the query ABI");
+            var commandReceiver = method.Identifier.ValueText switch
+            {
+                "ExecuteDdl" => "DdlCommand",
+                "ExecuteMutation" => "Mutation",
+                "ExecuteStatement" => "Statement",
+                _ => null
+            };
+            if (commandReceiver is not null)
+                Check(binding.OperationId == "execution.execute" && binding.ReceiverRole.ToString() == commandReceiver,
+                    $"The original Execute receiver {symbol} selected {binding.ReceiverRole} instead of {commandReceiver}.");
             if (binding.OperationId == "atom.a02.value")
             {
                 var operation = (Microsoft.CodeAnalysis.Operations.IInvocationOperation)model.GetOperation(call)!;
@@ -197,6 +224,18 @@ recordOrigin["SourceAliases"]![0] = "model.n04.udtrecord.read-udt";
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(originRows.ToJsonString())), "a table record cannot claim the UDT source");
 recordOrigin.AsObject().Remove("SourceAliases");
 Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(originRows.ToJsonString())), "a qualified record cannot lose its shared source");
+
+foreach (string kind in new[] { "System.String", "Korda.Orm.SqlName" })
+{
+    var referenceId = "M:Korda.Orm.DdlOperations.References``1(Korda.Orm.SqlForeignKey{``0}," + kind + "," + kind + "[])";
+    var reference = rows.Single(row => (string?)row!["DocumentationId"] == referenceId)!.DeepClone();
+    var referenceRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(reference) };
+    var aliases = reference["SourceAliases"]!.AsArray();
+    aliases[20] = aliases[19]!.DeepClone();
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(referenceRows.ToJsonString())), "degree 22 cannot claim degree 21");
+    reference.AsObject().Remove("SourceAliases");
+    Reject(() => MethodBindingCatalog.Read(Encoding.UTF8.GetBytes(referenceRows.ToJsonString())), "explicit target references require every fixed-degree source");
+}
 
 var qualifierRow = rows.Single(row => (string?)row!["DocumentationId"] == "M:Korda.Orm.SqlCompositePath.get_Qualifier")!.DeepClone();
 var qualifierRows = new JsonObject { ["FormatVersion"] = 1, ["Bindings"] = new JsonArray(qualifierRow) };

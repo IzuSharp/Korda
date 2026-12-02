@@ -16,13 +16,13 @@ internal static class ScalarOperatorCases
 {
     private sealed record Case(string Group, string Method, string Symbol, string Operation, JsonElement Expected);
 
-    internal static void Verify(string directory, CSharpCompilation basis, MethodBindingCatalog catalog)
+    internal static void Verify(string directory, CSharpCompilation basis, MethodBindingCatalog catalog, bool sqliteMath = false)
     {
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         var cases = JsonSerializer.Deserialize<Case[]>(File.ReadAllBytes(Path.Combine(directory, "scalar-operators.json")), options)!;
-        ImmutableArray<ProfileCandidate> profiles = [new("pg", PostgreSqlProfile.Create(), "corpus"),
-            new("lite", SqliteProfile.Create(), "corpus"), new("my", MySqlProfile.Create(0), "corpus"),
-            new("ma", MariaDbProfile.Create(0), "corpus")];
+        var profiles = MathProfileCases.Profiles(sqliteMath);
+        var defaultSqlite = MathProfileCases.Profiles(false).Single(p => p.Profile.Family == DatabaseFamily.Sqlite);
+        if (sqliteMath) MathProfileCases.WriteConfiguration(Path.Combine(directory, "korda-orm.profiles.json"));
         var symbols = catalog.Bindings.ToDictionary(row => row.DocumentationId);
         foreach (var group in cases.GroupBy(item => item.Group))
         {
@@ -35,6 +35,14 @@ internal static class ScalarOperatorCases
             var sites = FluentFrontend.Analyze(compilation, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
                 SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
             var expected = group.ToDictionary(item => item.Method);
+            if (sqliteMath)
+            {
+                var selected = FluentFrontend.Analyze(compilation, tree, path, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+                    SqlPrecompilePolicy.Require, [defaultSqlite], catalog.Bindings, catalog.Matches, default);
+                var disabled = selected.Where(site => site.Site.Policy == SqlPrecompilePolicy.Require).ToArray();
+                if (disabled.Length != expected.Count || disabled.Any(site => site.Plan is not null || site.Diagnostic?.Code != "ORMPC009"))
+                    throw new InvalidDataException(group.Key + " requires the explicit SQLite math capability.");
+            }
             if (sites.Length != 2 * expected.Count || sites.Count(s => s.Site.Policy == SqlPrecompilePolicy.Off) != expected.Count)
                 throw new InvalidDataException(group.Key + " needs matching ordinary and compiled scalar sites.");
             var edits = new List<SiteReplacement>();
@@ -65,7 +73,7 @@ internal static class ScalarOperatorCases
         const string modelOwner = "M:Korda.Orm.ScalarModelOperations.";
         var exercised = cases.Select(item => item.Symbol).ToHashSet(StringComparer.Ordinal);
         var models = symbols.Keys.Where(id => id.StartsWith(modelOwner, StringComparison.Ordinal));
-        if (exercised.Count != 1180 || models.Any(id => !exercised.Contains(id)))
+        if (sqliteMath ? exercised.Count != 116 : exercised.Count != 1466 || models.Any(id => !exercised.Contains(id)))
             throw new InvalidDataException("The portable scalar or named QOM operand inventory changed.");
     }
 }

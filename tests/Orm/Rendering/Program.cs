@@ -65,6 +65,18 @@ Require(SqlTemplates.Declare<long>(sql, profile, occurrences, lists,
 var compiledId = new TemplateId(new string('a', 64));
 var compiled = SqlTemplates.FromCompiled<long>(compiledId, sql, profile, occurrences, lists, result, "0.4.0");
 Require(compiled.Id == compiledId && compiled.Bind(values).Template == compiled);
+Require(compiled.Parameters.SequenceEqual(occurrences) && compiled.ListParameters.SequenceEqual(lists));
+foreach (var malformed in new[]
+{
+    occurrences[1] with { Constraint = (ParameterValueConstraint)255 },
+    occurrences[1] with { Type = SqlTypes.Int32.Descriptor }
+})
+{
+    // Give the malformed occurrence its own slot so the Int32 case can only fail its constraint type.
+    var layout = occurrences.SetItem(1, malformed with { Slot = replacement.Id });
+    Fails("KORM-BIND-002", () => SqlTemplates.FromCompiled<long>(compiledId, sql, profile, layout, lists, result, "0.4.0"));
+    Fails("KORM-BIND-002", () => SqlTemplates.FromCompiledCommand(compiledId, sql, profile, layout, lists, "0.4.0"));
+}
 var statement = SqlTemplates.FromCompiledCommand(compiledId, "SAVEPOINT x", profile, [], [], "0.4.0",
     StatementSessionRequirement.CallerSavepoints);
 Require(statement.Bind(ParameterValues.Empty).Template.SessionRequirement == StatementSessionRequirement.CallerSavepoints);
