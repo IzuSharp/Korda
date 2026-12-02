@@ -32,13 +32,14 @@ internal static class ScalarValueCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != 7 || sites.Skip(5).Any(s => s is not { Plan: null, Diagnostic.Code: "ORMPC012" }))
-            throw new InvalidOperationException("An unknown or nullable descriptor cannot use the required scalar capture contract.");
+        if (sites.Length != 7 || sites[5] is not { Plan: null, Diagnostic.Code: "ORMPC012" })
+            throw new InvalidOperationException("A scalar capture with an opaque descriptor must remain unproved.");
         Compare(sites[0], SqlTypes.Int64);
         Compare(sites[1], SqlTypes.Boolean);
         Compare(sites[2], SqlTypes.Text);
         Compare(sites[3], SqlTypes.Float64);
         Compare(sites[4], SqlTypes.Decimal);
+        Compare(sites[6], SqlTypes.NullableText);
 
         VerifyFunctions(basis, profiles);
 
