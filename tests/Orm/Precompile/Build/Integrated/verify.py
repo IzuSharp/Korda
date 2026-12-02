@@ -24,6 +24,7 @@ import query_work
 import reference_inputs
 import runtime_closure
 import source_edits
+import source_contexts
 import textual_membership
 import variadic_predicates
 import source_order
@@ -314,6 +315,7 @@ def verify(root):
     assert not require_folder.exists() and not auto_folder.exists() and not build_folder.exists() and (intermediate / "KordaOrm.Build.lock").is_file()
     original.unlink()
     reference_inputs.verify(root, env)
+    source_contexts.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_edits.verify(app, sdk, env)
     print("Automatic compiler import, Native AOT Auto/Off/Auto and Require/Off/Require, immutable output reuse and corruption checks passed.")
 
