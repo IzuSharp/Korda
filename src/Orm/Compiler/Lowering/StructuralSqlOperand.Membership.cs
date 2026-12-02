@@ -53,9 +53,23 @@ internal sealed partial class StructuralSqlOperand
 
     private static int? FrozenArity(IOperation input)
     {
-        while (input is IConversionOperation { OperatorMethod: null } conversion) input = conversion.Operand;
+        static IOperation Operand(IOperation value)
+        {
+            while (value is IConversionOperation { OperatorMethod: null } conversion) value = conversion.Operand;
+            return value;
+        }
+        input = Operand(input);
         if (input.Type is not INamedTypeSymbol type || type.ContainingAssembly.Name != "System.Collections.Immutable" ||
             type.OriginalDefinition.ToDisplayString() != "System.Collections.Immutable.ImmutableArray<T>") return null;
+        // FreezeList rejects a default ImmutableArray before the query can proceed. Only the
+        // initialized arm can reach dispatch. The emitted call still evaluates the whole choice.
+        if (input is IConditionalOperation { WhenFalse: { } otherwise } choice)
+        {
+            var yes = Operand(choice.WhenTrue);
+            var no = Operand(otherwise);
+            if (yes is IDefaultValueOperation) input = no;
+            else if (no is IDefaultValueOperation) input = yes;
+        }
         return input switch
         {
             ICollectionExpressionOperation list when list.Elements.All(e => e is not ISpreadOperation) => list.Elements.Length,
