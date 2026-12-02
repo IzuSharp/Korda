@@ -26,7 +26,10 @@ internal sealed partial class StructuralSqlOperand
         result = null;
         if (source is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { } binding ||
             !ScalarFunctionRecipes.TryGet(binding, out var function) || binding.ParameterRoles.Any(p => p.Role != Model.ArgumentRole.SqlChild) ||
-            ScalarFunctionRecipes.Signature(function, call.TargetMethod) is not { Variadic: false } signature ||
+            ScalarFunctionRecipes.Signature(function, call.TargetMethod) is not { } signature ||
+            signature.Variadic && call.TargetMethod.Parameters.Any(p => p.IsParams ||
+                p.Type.OriginalDefinition.GetDocumentationCommentId() != "T:Korda.Orm.Field`1" ||
+                p.Type.ContainingAssembly.Identity.GetDisplayName() != typeof(Field<>).Assembly.FullName) ||
             call.TargetMethod.ReturnType is not INamedTypeSymbol { TypeArguments: [var carrier] })
             return false;
         var operands = new IField[call.TargetMethod.Parameters.Length];
