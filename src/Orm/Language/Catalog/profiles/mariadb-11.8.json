@@ -44858,14 +44858,14 @@
     {
       "OperationId": "relation.values",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Emulated",
       "ValidatorIds": [
-        "scope.lexical",
-        "relation.shape"
+        "relation.output",
+        "relation.values-descriptor"
       ],
-      "LoweringRuleId": null,
-      "Phase": "None",
-      "ReasonId": "values.parameter-result-wire",
+      "LoweringRuleId": "values.typed-union-all",
+      "Phase": "BeforeDialect",
+      "ReasonId": null,
       "RequiredCodecIds": [],
       "Transport": "Any"
     },

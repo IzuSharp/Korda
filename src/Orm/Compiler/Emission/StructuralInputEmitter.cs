@@ -17,7 +17,7 @@ internal static class StructuralInputEmitter
 
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery input, CompiledSitePlan site, string owner, string row)
     {
-        if (!input.NavigationCells.IsDefault && input.Root.Syntax is ExpressionSyntax navigation)
+        if ((!input.NavigationCells.IsDefault || input.RetainedValuesTable is not null) && input.Root.Syntax is ExpressionSyntax navigation)
         {
             var (navEdits, navHelpers) = StructuralReplayEmitter.Build(input.RelationCount, input.SurroundingTables, navigation, owner,
                 $"global::Korda.Orm.Query<{row}>", recordInputs: input);

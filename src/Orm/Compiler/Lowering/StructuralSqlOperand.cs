@@ -60,6 +60,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (input is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } reference &&
             type is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T or SpecialType.System_Collections_Generic_IReadOnlyCollection_T })
             input = reference.Operand;
+        if (input is IInvocationOperation tokenCall && TryReadFrozenValue(tokenCall, out var retainedToken)) return retainedToken;
         if (routineValues is not null && input is IInvocationOperation valueCall && routineValues.TryGetValue(input.Syntax.Span, out var capturedRoutineValue) &&
             input.Syntax.SyntaxTree == capturedRoutineValue.Call.Syntax.SyntaxTree && SymbolEqualityComparer.Default.Equals(valueCall.TargetMethod, capturedRoutineValue.Call.TargetMethod))
         {
@@ -252,6 +253,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             recipes.AddRange(result.Bindings.Select(binding => binding.ReplayRecipeId!));
             return result.Value;
         }
+        if (input is ILocalReferenceOperation retainedLocal && TryReadValuesLocal(retainedLocal, out var retainedValues)) return retainedValues;
         if (ReadProjectedColumns && input is ILocalReferenceOperation { Type: INamedTypeSymbol { Name: "Field" } } column)
         {
             var bindings = ImmutableArray.CreateBuilder<MethodBinding>();

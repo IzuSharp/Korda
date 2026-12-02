@@ -375,20 +375,34 @@ internal static class FluentFrontend
             if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
             if (!scalarTerminal.HasSupportedRow && !scalarTerminal.IsDynamicRecord && !scalarTerminal.IsTypedRow)
                 return Reject(site, source, "ORMPC012", "The structural query needs a proved scalar or dynamic-record result.");
+            if (source is IInvocationOperation from)
+            {
+                var retained = RetainedValuesInputs.Prove(from, matcher, out var problem);
+                if (problem is not null) return Reject(site, problem.Origin, problem.Code, problem.Reason);
+                if (retained is not null)
+                {
+                    if (!MatchesResult(retained.Query.DeclaredResult))
+                        return Reject(site, source, "ORMPC012", "The retained VALUES projection must preserve its declared CLR result.");
+                    return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
+                        retained, matcher, profiles, rejected, token), source);
+                }
+            }
             var structural = StructuralQueryCompiler.Prove(source, matcher, out var failure);
             if (structural is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
-            if (scalarTerminal.IsTypedRow)
-            {
-                var types = ((INamedTypeSymbol)scalarTerminal.RowType).TypeArguments;
-                var shape = structural.Statement.DeclaredResult;
-                if (shape is null || shape.Columns.Length != types.Length || shape.Members.Length != types.Length ||
-                    shape.Members.Where((m, i) => m.Kind != ResultMemberKind.Scalar || m.FirstOrdinal != i || m.Width != 1 ||
-                        m.Name != "Value" + (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) ||
-                        m.LogicalType.ClrIdentity != ClrIdentityBuilder.FromSymbol(types[i], model.Compilation)).Any())
-                    return Reject(site, source, "ORMPC012", "The positional row requires matching flat members and CLR carriers.");
-            }
+            if (!MatchesResult(structural.Statement.DeclaredResult))
+                return Reject(site, source, "ORMPC012", "The positional row requires matching flat members and CLR carriers.");
             return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Statement,
                 structural.Recipes, source.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural }, source);
+        }
+
+        bool MatchesResult(ResultShape? shape)
+        {
+            if (!scalarTerminal.IsTypedRow) return true;
+            var types = ((INamedTypeSymbol)scalarTerminal.RowType).TypeArguments;
+            return shape is not null && shape.Columns.Length == types.Length && shape.Members.Length == types.Length &&
+                shape.Members.Select((m, i) => m.Kind == ResultMemberKind.Scalar && m.FirstOrdinal == i && m.Width == 1 &&
+                    m.Name == "Value" + (i + 1).ToString(System.Globalization.CultureInfo.InvariantCulture) &&
+                    m.LogicalType.ClrIdentity == ClrIdentityBuilder.FromSymbol(types[i], model.Compilation)).All(matches => matches);
         }
 
         FrontendSite Lower(Func<ImmutableArray<RejectedProfile>.Builder, CompiledSitePlan?> compile, IOperation? source = null)
