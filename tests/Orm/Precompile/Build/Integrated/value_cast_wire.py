@@ -18,6 +18,7 @@ def verify(root, config, version, env, run):
     sources = root / "value-cast-wire-sources"
     app.mkdir()
     selected = {
+        "M:Korda.Orm.Sql.Cast``1(Korda.Orm.IField)",
         "M:Korda.Orm.ParameterOperations.GetParamName``1(Korda.Orm.Field{``0})",
         "M:Korda.Orm.ParameterOperations.WithValue``1(Korda.Orm.Field{``0},``0)",
         "M:Korda.Orm.ResultCoercions.Coerce``1(Korda.Orm.Query{``0},Korda.Orm.Table)",

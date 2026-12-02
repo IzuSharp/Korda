@@ -638,7 +638,20 @@ internal sealed partial class ScalarExpressionEmitter
                     SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions | SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier)) + " " + name);
                 recipes.AddRange(atom.Bindings.Select(b => b.ReplayRecipeId!));
             }
-            else if (child < children.Length) AddChild(name);
+            else if (child < children.Length)
+            {
+                // An explicit upcast selects the public IField overload. Once the child is
+                // replaced, the same source expression now transports its evaluation group.
+                var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == i);
+                if (argument.Value is IConversionOperation { IsImplicit: false, OperatorMethod: null,
+                    Conversion.IsReference: true, Syntax: CastExpressionSyntax cast, Type: { } target,
+                    Operand.Type: INamedTypeSymbol { OriginalDefinition.MetadataName: "Field`1" } source } &&
+                    target.ToDisplayString() == "Korda.Orm.IField" &&
+                    target.ContainingAssembly.Identity.GetDisplayName() == typeof(IField).Assembly.FullName &&
+                    source.ContainingAssembly.Identity.GetDisplayName() == typeof(Field<int>).Assembly.FullName)
+                    edits.Add(new(cast.Type.Span, owner + "." + children[child].Type));
+                AddChild(name);
+            }
             else if (parameter.Type is INamedTypeSymbol { OriginalDefinition.MetadataName: "SqlType`1",
                 TypeArguments: [var carrier] } && (ScalarValueType.Find(carrier) ?? (witness ? DocumentScalar.Find(carrier) : null)) is { } declared)
             {
