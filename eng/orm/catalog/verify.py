@@ -224,6 +224,10 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
     common_cells = set.intersection(*profile_cells.values())
     single_cells = {operation: variant for operation, variant in common_cells if len(declared_variants[operation]) == 1}
     metadata_names = {
+        "M:Korda.Orm.SchemaMetadata.GetSchema(Korda.Orm.SqlNamedDeclaration)":
+            ("metadata.qualified.getschema", "metadata.qualified.model-schema", "metadata.named-declaration"),
+        "M:Korda.Orm.Asterisk.get_Qualifier":
+            ("metadata.a01.asterisk.qualifier", "metadata.a01.asterisk.table", "metadata.star"),
         "M:Korda.Orm.FieldOperations.As``1(Korda.Orm.Field{``0},System.String)":
             ("metadata.a01.field.as", "atom.a01.as", "field.alias"),
         "M:Korda.Orm.Sql.Name(Korda.Orm.SqlName,Korda.Orm.SqlName[])":
@@ -278,6 +282,16 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     row.get("SourceAliases") != reference_steps[1:] or operations.get(key) != set(reference_steps) or
                     any((name, name) not in cells for cells in profile_cells.values() for name in reference_steps)):
                 raise ValueError("ORMPC026 invalid fixed foreign-key reference source aliases")
+            continue
+        if row["DocumentationId"] in {"M:Korda.Orm.SqlConstraintMetadata." + name for name in ("get_Constraint", "Enforced", "GetTable")}:
+            member = {"get_Constraint": "constraint", "Enforced": "enforced", "GetTable": "gettable"}[row["MethodName"]]
+            ids = {kind: f"metadata.{kind}.{member}" for kind in ("check", "key")}
+            routes = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in ids.items()]
+            recipe = "Korda.Orm.SqlConstraintMetadata." + row["MethodName"]
+            if (row.get("ReceiverOperations") != routes or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["SemanticRecipeId"] != recipe or row["ReplayRecipeId"] != recipe or row["ResultRuleId"] != "metadata.table-shape" or
+                    operations.get(key) != set(ids.values()) or any((op, op) not in cells for cells in profile_cells.values() for op in ids.values())):
+                raise ValueError("ORMPC026 invalid CHECK or key metadata receiver routes")
             continue
         if row["DocumentationId"] in metadata_names:
             operation, alias, rule = metadata_names[row["DocumentationId"]]

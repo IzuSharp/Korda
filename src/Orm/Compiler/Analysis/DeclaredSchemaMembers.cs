@@ -55,6 +55,50 @@ internal static partial class NameInspectionLiteral
         return result;
     }
 
+    private static object IndexMetadata(IInvocationOperation call, MethodBinding binding,
+        KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
+    {
+        var args = call.Arguments.OrderBy(argument => argument.Parameter!.Ordinal).ToArray();
+        if (args.Length == 0) throw new UnprovenOperand();
+        IOperation receiver = args[0].Value;
+        string kind = "ddl";
+        if (receiver is IPropertyReferenceOperation { Property.GetMethod: { } getter,
+                Instance: IObjectCreationOperation { Constructor: { } ctor, Arguments: [var builder], Initializer: null } } &&
+            matcher.Match(getter).Binding is { ReplayRecipeId: "Korda.Orm.SqlInlineIndex.get_Index" } inline &&
+            ctor.GetDocumentationCommentId() == "M:Korda.Orm.SqlInlineIndex.#ctor(Korda.Orm.DdlBuilder{Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index})" &&
+            ctor.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlInlineIndex).Assembly.FullName)
+        {
+            receiver = builder.Value;
+            kind = call.TargetMethod.Name == nameof(DdlModel.GetTable) &&
+                call.Parent is IArgumentOperation { Parameter.Ordinal: 1, Parent: IInvocationOperation replacement } &&
+                matcher.Match(replacement.TargetMethod).Binding?.OperationId == "model.d04.createindex.WithTable" ? "model" : "metadata";
+            bindings.Add(inline);
+        }
+        if (Declaration(receiver, matcher, bindings) is not DdlBuilder<Ddl.Create, Ddl.Index> index)
+            throw new UnprovenOperand();
+        if (binding.ResultRuleId == "ddl.index-inspection")
+        {
+            var selected = binding.ReceiverOperations.SingleOrDefault(route => route.ReceiverKind == kind)
+                ?? throw new UnprovenOperand();
+            binding = binding with { OperationId = selected.OperationId, AvailabilityId = selected.AvailabilityId };
+        }
+        object result = binding.OperationId switch
+        {
+            "d04.create-index-where.where" when args is [_, var predicate] &&
+                predicate.Parameter!.Type.ToDisplayString() == "Korda.Orm.Condition" =>
+                index.Where(ClosedCondition(predicate.Value, matcher, bindings)),
+            "model.d04.createindex.WithTable" when args is [_, var replacement] &&
+                Declaration(replacement.Value, matcher, bindings) is Table table => index.WithTable(table),
+            "model.d04.createindex.GetOn" or "metadata.index.getfields" when args.Length == 1 => index.GetOn(),
+            "model.d04.createindex.GetUnique" or "metadata.index.getunique" when args.Length == 1 => index.GetUnique(),
+            "model.d04.createindex.GetWhere" or "metadata.index.getwhere" when args.Length == 1 => (object?)index.GetWhere() ?? MissingMetadataMember.Value,
+            "model.d04.createindex.GetTable" or "metadata.index.gettable" or "metadata.index.model-table" when args.Length == 1 => (object?)index.GetTable() ?? MissingMetadataMember.Value,
+            _ => throw new UnprovenOperand()
+        };
+        bindings.Add(binding);
+        return result;
+    }
+
     private static object SchemaMemberDeclaration(IInvocationOperation call, MethodBinding binding,
         KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {

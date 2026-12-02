@@ -220,6 +220,10 @@ internal static class TypeInspectionCases
             object BadOrderWitness(OrmSession s) => Sql.Select(Sql.Literal((int)Sql.Select(Sql.Literal(1)).OrderBy(Sql.Literal(1).Asc())
                 .GetOrderBy()[0].AsSort(SqlTypes.Text).GetNullOrdering())).First(s);
             object UnknownOrderQuery(OrmSession s, Query<int> input) => Sql.Select(Sql.Literal(input.GetOffset() is null)).First(s);
+            object DynamicTypeName(OrmSession s, string id) =>
+                Sql.Select(Sql.Literal(SqlTypes.Define<string>(new(new(id), typeof(string), SqlNullability.NonNull, new())).IsLob())).First(s);
+            object SnapshotFactory(OrmSession s, System.Func<System.Func<string,string>> make) =>
+                Sql.Select(Sql.Literal(SqlTypes.Define<string>(new(new("clob"), typeof(string), SqlNullability.NonNull, new()), make()).IsLob())).First(s);
             """;
         var source = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class C {" +
             string.Join("\n", methods) + negatives + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
@@ -230,7 +234,7 @@ internal static class TypeInspectionCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(source.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Auto, [.. profiles.Select(p => p with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
-        if (sites.Length != cases.Count + 18 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004"]))
+        if (sites.Length != cases.Count + 20 || !sites.Skip(cases.Count).Select(s => s.Diagnostic?.Code).SequenceEqual(["ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC004", "ORMPC008", "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC004"]))
             throw new InvalidOperationException("Unexpected type inspection diagnostics: " + string.Join(",", sites.Select(s => s.Diagnostic?.Code)));
         foreach (var (site, test) in sites.Zip(cases))
         {

@@ -50,14 +50,15 @@ internal static class RowMappingProof
     internal static bool Prove(IInvocationOperation call, NestedMemberPlan nested, KnownMethodMatcher matcher, out string reason)
     {
         reason = "ORMPC014";
-        if (Positional(call.TargetMethod))
+        bool variable = RuntimeDegree(call.TargetMethod);
+        if (Positional(call.TargetMethod) || variable)
         {
             if (call.Type is not INamedTypeSymbol { TypeArguments: [var carrier] } ||
                 PortableTypeIdentity.FromSymbol(carrier) != nested.ElementIdentity) return false;
         }
         else if (Identity(call, out reason) != nested.ElementIdentity) return false;
         reason = "ORMPC004";
-        if (nested.Kind != "RequiredRow" || nested.Row is not { } mapped ||
+        if (nested.Kind != "RequiredRow" || (variable ? !nested.VariableRecord : nested.Row is null) ||
             call.Arguments.Single(a => a.Parameter?.Ordinal == 0).Value is not IInvocationOperation row ||
             matcher.Match(row.TargetMethod).Binding?.OperationId != "row.constructor" || row.TargetMethod.Name != nameof(Sql.Row))
             return false;
@@ -68,7 +69,7 @@ internal static class RowMappingProof
             cells = elements;
         }
         else cells = [.. row.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value)];
-        if (cells.Length != mapped.Members.Length) { reason = "ORMPC014"; return false; }
+        if (cells.IsEmpty || !variable && cells.Length != nested.Row!.Members.Length) { reason = "ORMPC014"; return false; }
         var names = new HashSet<string>(StringComparer.Ordinal);
         for (int i = 0; i < cells.Length; i++)
         {
@@ -81,8 +82,11 @@ internal static class RowMappingProof
                     return false;
                 alias = name;
             }
-            var member = nested.Positional ? mapped.Members[i] : mapped.Members.SingleOrDefault(m => m.Alias == alias);
-            if (!names.Add(alias) || member is null || member.Nested is not null || member.ConversionId is not null ||
+            if (!names.Add(alias)) { reason = "ORMPC014"; return false; }
+            if (variable) continue;
+            var members = nested.Row!.Members;
+            var member = nested.Positional ? members[i] : members.SingleOrDefault(m => m.Alias == alias);
+            if (member is null || member.Nested is not null || member.ConversionId is not null ||
                 member.ClrIdentity != PortableTypeIdentity.FromSymbol(type)) { reason = "ORMPC014"; return false; }
         }
         return true;

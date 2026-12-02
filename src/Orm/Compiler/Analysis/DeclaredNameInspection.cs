@@ -62,6 +62,7 @@ internal static partial class NameInspectionLiteral
                 ImmutableArray<ISqlSequenceDeclaration> sequences => ItemOrLength(sequences),
                 ImmutableArray<SqlConstraint> constraints => ItemOrLength(constraints),
                 ImmutableArray<SqlKeyColumn> keyColumns => ItemOrLength(keyColumns),
+                ImmutableArray<SqlIndexKey> indexKeys => ItemOrLength(indexKeys),
                 ImmutableArray<MergeModelAction> actions => ItemOrLength(actions),
                 ImmutableArray<MutationField> mutationFields => ItemOrLength(mutationFields),
                 ImmutableArray<MutationAssignment> assignments => ItemOrLength(assignments),
@@ -75,6 +76,9 @@ internal static partial class NameInspectionLiteral
         if (call is not null && (binding.ResultRuleId == "composite.closed" && method.Name == nameof(Sql.Composite) ||
             binding.OperationId == "d04.create-index.on"))
             return SchemaMemberDeclaration(call, binding, matcher, bindings);
+        if (call is not null && (binding.ResultRuleId == "ddl.index-inspection" ||
+            binding.OperationId is "d04.create-index-where.where" or "model.d04.createindex.WithTable"))
+            return IndexMetadata(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.named-type-member" && call is not null) return NamedTypeMember(call, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.field-binding") return RegisteredBindingMember(operand, binding, matcher, bindings);
         if (binding.ResultRuleId == "metadata.generator") return GeneratorMember(operand, binding, matcher, bindings);

@@ -50,6 +50,15 @@ internal static partial class NameInspectionLiteral
             (reference.IsImplicit || reference.SemanticModel?.Compilation.ClassifyCommonConversion(operandType, targetType)
                 is { IsReference: true, IsImplicit: true }))
             source = reference.Operand;
+        if (source is IInvocationOperation { Arguments: [var list] } aggregate &&
+            aggregate.TargetMethod.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.Sql.MultisetAgg(Korda.Orm.IField[])" &&
+            matcher.Match(aggregate.TargetMethod).Binding is { OperationId: "nested.multiset-agg" } multiset)
+        {
+            var fields = Elements(list.Value, "Korda.Orm.IField").Select(field => ClosedField(field, matcher, bindings)).ToArray();
+            var collection = Sql.MultisetAgg(fields);
+            bindings.Add(multiset);
+            return collection;
+        }
         if (source is ILocalReferenceOperation local)
             return RetainedLocal(local, matcher, bindings) as IField ?? throw new UnprovenOperand();
         if (source is IInvocationOperation { TargetMethod.ContainingType.Name: nameof(Table), TargetMethod.Name: nameof(Table.Column) } column)

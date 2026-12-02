@@ -144,7 +144,7 @@ internal static class RowPlanBuilder
             }
             RowPlan? child = null;
             bool positional = false;
-            bool variableRecord = kind == 3 && type is INamedTypeSymbol { Name: "DynamicRecord", ContainingAssembly.Name: "Korda.Orm.Contracts" } record &&
+            bool variableRecord = kind is 1 or 3 && type is INamedTypeSymbol { Name: "DynamicRecord", ContainingAssembly.Name: "Korda.Orm.Contracts" } record &&
                 Wrapper(record, compilation, "Korda.Orm.DynamicRecord");
             if (type is INamedTypeSymbol childDto && Attribute(childDto, dbRow) != null)
             {

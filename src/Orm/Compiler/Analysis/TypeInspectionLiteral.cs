@@ -98,6 +98,10 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
             matcher.Match(getter).Binding is { ResultRuleId: "metadata.routine" } binding &&
             routineMember.Property.Name == nameof(RoutineParameterMetadata.Type))
             return NameInspectionLiteral.RoutineDescriptor(routineMember, binding, matcher, bindings, out diagnostic);
+        if (input is IPropertyReferenceOperation { Instance: { }, Property.GetMethod: { } composite } &&
+            composite.OriginalDefinition.GetDocumentationCommentId() == "M:Korda.Orm.SqlComposite`1.get_Type" &&
+            composite.ContainingAssembly.Identity.GetDisplayName() == typeof(SqlComposite<>).Assembly.FullName)
+            return NameInspectionLiteral.DerivedDescriptor(input, matcher, bindings, out diagnostic);
         if (input is IPropertyReferenceOperation { Instance: null } property)
         {
             var member = property.Property;
@@ -111,8 +115,14 @@ internal sealed record TypeInspectionLiteral(object Value, ImmutableArray<Method
             };
             if (known is not null) return known;
         }
+        if (input is IInvocationOperation declarationFactory &&
+            declarationFactory.TargetMethod.ContainingType.Name == nameof(SqlTypes) &&
+            declarationFactory.TargetMethod.Name == nameof(SqlTypes.Define))
+            return DeclaredTypeTraits.Read(declarationFactory, out diagnostic);
         if (input is IInvocationOperation derived &&
-            matcher.Match(derived.TargetMethod).Binding is { ResultRuleId: "metadata.logical-type" or "metadata.dialect-type" } ||
+            matcher.Match(derived.TargetMethod).Binding is { } declaration &&
+            (declaration.ResultRuleId is "metadata.logical-type" or "metadata.dialect-type" ||
+                declaration.ResultRuleId == "metadata.named-type-member" && derived.TargetMethod.Name == nameof(LogicalDataTypes.AsEnumDataType)) ||
             input is IPropertyReferenceOperation { Instance: not null, Property.ContainingType.Name: "SqlArrayType" })
             return NameInspectionLiteral.DerivedDescriptor(input, matcher, bindings, out diagnostic);
         if (input is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "metadata.type-inspection" } facet ||

@@ -58,6 +58,7 @@ internal sealed class MethodBindingCatalog
                 bool ddl = DdlReceiverBinding.NeedsReceivers(signature.DocumentationId);
                 bool ddlModel = DdlModelBinding.Requires(signature.DocumentationId);
                 bool indexInspection = IndexInspectionBinding.Requires(signature);
+                bool constraintMetadata = ConstraintMetadataBinding.Requires(signature);
                 bool domainChecks = DomainChecksBinding.Requires(signature);
                 bool control = ControlNameBinding.NeedsReceivers(signature.DocumentationId);
                 bool jsonAccess = JsonAccessBinding.NeedsReceivers(signature);
@@ -72,10 +73,10 @@ internal sealed class MethodBindingCatalog
                 bool aggregateOperand = AggregateOperandBinding.Requires(signature);
                 bool compositeQualifier = CompositeQualifierBinding.Requires(signature);
                 bool xmlModel = XmlDocumentBinding.NeedsReceivers(signature);
-                if (!contextual && (fragmentField || quantified || aggregateOperand || documentTable || sequenceOptions || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || ddlModel || indexInspection || domainChecks || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningModelBinding.Requires(signature) || ReturningBinding.IsFixed(signature)))
+                if (!contextual && (fragmentField || quantified || aggregateOperand || documentTable || sequenceOptions || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || ddlModel || indexInspection || constraintMetadata || domainChecks || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningModelBinding.Requires(signature) || ReturningBinding.IsFixed(signature)))
                     throw CatalogValidator.Invalid("The operation requires its receiver table.");
                 var receivers = !contextual ? [] : fragmentField ? DeclaredFragmentFieldBinding.Read(row, signature) : quantified ? QuantifiedSubqueryBinding.Read(row, signature) : aggregateOperand ? AggregateOperandBinding.Read(row, signature) : declaredValue ? PostgresValueBinding.Read(row, signature) :
-                    ddl ? DdlReceiverBinding.Read(row, signature) : ddlModel ? DdlModelBinding.Read(row, signature) : indexInspection ? IndexInspectionBinding.Read(row, signature) : domainChecks ? DomainChecksBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) :
+                    ddl ? DdlReceiverBinding.Read(row, signature) : ddlModel ? DdlModelBinding.Read(row, signature) : indexInspection ? IndexInspectionBinding.Read(row, signature) : constraintMetadata ? ConstraintMetadataBinding.Read(row, signature) : domainChecks ? DomainChecksBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) :
                     documentTable ? DocumentTableBinding.Read(row, signature) : wrapper ? JsonWrapperBinding.Read(row, signature) : sequenceOptions ? SequenceOptionsBinding.Read(row, signature) : compositeQualifier ? CompositeQualifierBinding.Read(row, signature) : sharedData ? SharedDataBinding.Read(row, signature) : xmlModel ? XmlDocumentBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) :
                     jsonOutcome ? JsonOutcomeBinding.Read(row, signature) : ReturningModelBinding.Requires(signature) ? ReturningModelBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
                 var sourceAliases = ForeignKeyReferenceAliases.TargetKind(signature.DocumentationId) is { } targetKind

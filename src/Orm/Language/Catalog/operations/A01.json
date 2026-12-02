@@ -302,7 +302,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -824,7 +827,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -868,7 +874,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -943,7 +952,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -6777,7 +6789,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -6821,7 +6836,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -6967,7 +6985,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -7340,7 +7361,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -8089,7 +8113,10 @@
       ],
       "Fixtures": [
         "ATOM-A01",
-        "Atoms/DeclarationProfiles.cs#Verify"
+        "Atoms/DeclarationProfiles.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -8965,7 +8992,10 @@
       ],
       "Fixtures": [
         "Atoms/IdentifierCases.cs",
-        "verify_atoms.py"
+        "verify_atoms.py",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -9113,7 +9143,10 @@
       ],
       "Fixtures": [
         "Atoms/IdentifierCases.cs",
-        "verify_atoms.py"
+        "verify_atoms.py",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -9206,7 +9239,10 @@
       ],
       "Fixtures": [
         "Atoms/IdentifierCases.cs",
-        "verify_atoms.py"
+        "verify_atoms.py",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -9596,7 +9632,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -9704,7 +9743,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -9778,7 +9820,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -9811,7 +9856,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12012,7 +12060,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12072,7 +12123,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12115,7 +12169,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12158,7 +12215,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12201,7 +12261,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12261,7 +12324,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12321,7 +12387,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12364,7 +12433,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12407,7 +12479,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12450,7 +12525,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12493,7 +12571,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12536,7 +12617,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12579,7 +12663,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12622,7 +12709,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12665,7 +12755,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12708,7 +12801,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12751,7 +12847,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12840,7 +12939,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12883,7 +12985,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -12926,7 +13031,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -13001,7 +13109,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/DialectTypeCases.cs#Verify"
+        "Atoms/DialectTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -13076,7 +13187,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/DialectTypeCases.cs#Verify"
+        "Atoms/DialectTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -13151,7 +13265,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/DialectTypeCases.cs#Verify"
+        "Atoms/DialectTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -13202,7 +13319,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/DialectTypeCases.cs#Verify"
+        "Atoms/DialectTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -13253,7 +13373,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/DialectTypeCases.cs#Verify"
+        "Atoms/DialectTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -13328,7 +13451,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/DialectTypeCases.cs#Verify"
+        "Atoms/DialectTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -13387,7 +13513,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -13668,7 +13797,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -13804,7 +13936,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14118,7 +14253,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/LogicalTypeCases.cs#Verify"
+        "Atoms/LogicalTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14212,7 +14350,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/LogicalTypeCases.cs#Verify"
+        "Atoms/LogicalTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14255,7 +14396,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/LogicalTypeCases.cs#Verify"
+        "Atoms/LogicalTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14298,7 +14442,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/LogicalTypeCases.cs#Verify"
+        "Atoms/LogicalTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14365,7 +14512,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/LogicalTypeCases.cs#Verify"
+        "Atoms/LogicalTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14424,7 +14574,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/LogicalTypeCases.cs#Verify"
+        "Atoms/LogicalTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14483,7 +14636,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/LogicalTypeCases.cs#Verify"
+        "Atoms/LogicalTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14542,7 +14698,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/LogicalTypeCases.cs#Verify"
+        "Atoms/LogicalTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14601,7 +14760,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/LogicalTypeCases.cs#Verify"
+        "Atoms/LogicalTypeCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14652,7 +14814,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -14741,7 +14906,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -15069,7 +15237,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -15467,7 +15638,9 @@
         "AtomMetadata",
         "tests/Orm/Precompile/Corpus/field_metadata.py#write",
         "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify",
-        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify"
+        "tests/Orm/Precompile/Corpus/CteDegreeConsumer.cs.txt#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare"
       ]
     },
     {
@@ -15500,7 +15673,10 @@
         }
       ],
       "Fixtures": [
-        "AtomMetadata"
+        "AtomMetadata",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -15717,7 +15893,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -15784,7 +15963,10 @@
         }
       ],
       "Fixtures": [
-        "Atoms/GenerationCases.cs#Verify"
+        "Atoms/GenerationCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -16049,7 +16231,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -16086,7 +16271,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -16123,7 +16311,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -16160,7 +16351,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -16316,7 +16510,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -18993,7 +19190,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19030,7 +19230,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19067,7 +19270,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19104,7 +19310,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19150,7 +19359,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19367,7 +19579,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19646,7 +19861,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19699,7 +19917,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19745,7 +19966,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19791,7 +20015,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19837,7 +20064,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19874,7 +20104,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -19911,7 +20144,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20007,7 +20243,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20052,7 +20291,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20098,7 +20340,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20144,7 +20389,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20190,7 +20438,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20236,7 +20487,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20282,7 +20536,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20319,7 +20576,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20356,7 +20616,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20393,7 +20656,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20430,7 +20696,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20467,7 +20736,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20504,7 +20776,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20857,7 +21132,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20903,7 +21181,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -20949,7 +21230,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21080,7 +21364,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21117,7 +21404,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21291,7 +21581,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21360,7 +21653,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21430,7 +21726,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21597,7 +21896,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21634,7 +21936,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21696,7 +22001,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21733,7 +22041,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21802,7 +22113,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21839,7 +22153,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -21876,7 +22193,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22020,7 +22340,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22057,7 +22380,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22094,7 +22420,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22442,7 +22771,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22479,7 +22811,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22516,7 +22851,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22553,7 +22891,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22590,7 +22931,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22627,7 +22971,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22664,7 +23011,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22701,7 +23051,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22738,7 +23091,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22784,7 +23140,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22830,7 +23189,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22867,7 +23229,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22904,7 +23269,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22941,7 +23309,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -22987,7 +23358,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -23033,7 +23407,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -23070,7 +23447,10 @@
       ],
       "Fixtures": [
         "SchemaCases",
-        "RecordTypeCases"
+        "RecordTypeCases",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -23179,7 +23559,10 @@
       ],
       "Fixtures": [
         "STAR-SHAPE",
-        "STAR-EXCLUDE"
+        "STAR-EXCLUDE",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -23303,7 +23686,10 @@
         }
       ],
       "Fixtures": [
-        "ForeignKeyNavigation"
+        "ForeignKeyNavigation",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -23486,7 +23872,10 @@
         }
       ],
       "Fixtures": [
-        "ForeignKeyNavigation"
+        "ForeignKeyNavigation",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     },
     {
@@ -23519,7 +23908,10 @@
         }
       ],
       "Fixtures": [
-        "Joins/verify.py"
+        "Joins/verify.py",
+        "tests/Orm/Precompile/Corpus/relational_metadata.py#write",
+        "tests/Orm/Precompile/Corpus/RelationalMetadataConsumer.cs.txt#Prepare",
+        "tests/Orm/Precompile/Coverage/DegreeSourceCases.cs#Verify"
       ]
     }
   ],
@@ -23540,7 +23932,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Asterisk.except.1315d2d91411f7f4d36b5c6d",
@@ -23566,7 +23958,7 @@
           "ReturnType": "Korda.Orm.Asterisk"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Asterisk.except.8bdeaa10092f62d0f21752a0",
@@ -23592,7 +23984,7 @@
           "ReturnType": "Korda.Orm.Asterisk"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Asterisk.except.a48876fd34163b44f3ec707b",
@@ -23618,7 +24010,7 @@
           "ReturnType": "Korda.Orm.Asterisk"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Asterisk.except.dd11fba9650327c7db1f4310",
@@ -23644,7 +24036,7 @@
           "ReturnType": "Korda.Orm.Asterisk"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Catalog.getSchema.284d0756d186bb5949935fa5",
@@ -23773,7 +24165,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -23792,7 +24184,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -23811,7 +24203,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -23830,7 +24222,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -23884,7 +24276,7 @@
           "ReturnType": "Korda.Orm.SqlArrayType`2<Korda.Orm.SqlArray`1<!!0>,!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.asEnumDataType.be6f88c73384a144870a5d75",
@@ -23910,7 +24302,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.autoIncrement.6c0611e13f18dd473a9ae99d",
@@ -25000,7 +25392,7 @@
           "ReturnType": "Korda.Orm.SqlTypeDescriptor"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getArrayBaseType.bbe53d18a772ec081bbd851e",
@@ -25042,7 +25434,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getArrayComponentDataType.475222b707e1aaefc89c70a7",
@@ -25068,7 +25460,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getArrayComponentType.2508cea481ff6ea499e727e6",
@@ -25094,7 +25486,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getArrayDataType.464c46a67ed1ed514745f7fe",
@@ -25120,7 +25512,7 @@
           "ReturnType": "Korda.Orm.SqlArrayType`2<Korda.Orm.SqlArray`1<!!0>,!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getArrayType.87dd610dd4ef1d98421fb241",
@@ -25146,7 +25538,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getCastTypeName.96c41e99d6bf9bca7adcb72f",
@@ -25180,7 +25572,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getCastTypeName.babe2975f70adbd256cff458",
@@ -25213,7 +25605,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getDDLTypeName.292e1389a6cfeb64b76ee0a6",
@@ -25246,7 +25638,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getDDLTypeName.43b056c090d924f0507a7f6d",
@@ -25280,7 +25672,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getDataType.59253d859b801bff129863b4",
@@ -25313,7 +25705,7 @@
           "ReturnType": "Korda.Orm.DialectDataType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getDialect.fe838c9cdf537be65f009b6c",
@@ -25347,7 +25739,7 @@
           "ReturnType": "Korda.Orm.DatabaseFamily"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getDomain.6202611acfee87e1a55f19c6",
@@ -25373,7 +25765,7 @@
           "ReturnType": "Korda.Orm.SqlDomain"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getFromType.37bd317a9d676d1379333c17",
@@ -25415,7 +25807,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getRecordType.eec5aefd4146268aa944019b",
@@ -25441,7 +25833,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getRow.61c445314c46cfc634d22a1d",
@@ -25467,7 +25859,7 @@
           "ReturnType": "Korda.Orm.RowExpressionN"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getSQLDataType.9db817eb1c35767db9c3bb02",
@@ -25501,7 +25893,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getSQLType.5da2cf6d34a3f73b7e5f4d14",
@@ -25534,7 +25926,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getSQLType.ef945d161940ac274a5a6331",
@@ -25560,7 +25952,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getToType.9f73885b96078ed38bbc33f9",
@@ -25602,7 +25994,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getType.29f0e5b9cfdbd2132f26e430",
@@ -25628,7 +26020,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getTypeName.28ade92bf3f335ca6220ed47",
@@ -25661,7 +26053,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.getTypeName.f8c9c067f9a8d62e8eda0bca",
@@ -25695,7 +26087,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.hasFixedLength.02c575180527889c5dd7d334",
@@ -25721,7 +26113,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.hasLength.601fd63bd99a0963a6880633",
@@ -25773,7 +26165,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.hasScale.5c57aae833950437ba668727",
@@ -25799,7 +26191,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.hidden.b5af4d5d1c87c4de47271c60",
@@ -26002,7 +26394,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isAssociativeArray.a66fedd7e2e7c53cc2502758",
@@ -26028,7 +26420,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isBinary.afdd176b4bd579cc02402605",
@@ -26200,7 +26592,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isEnum.3a238345db25e56401bf4c8f",
@@ -26226,7 +26618,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isFloat.ff8237f5780f38385ed8dacd",
@@ -26304,7 +26696,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isJSON.422f30376e2764cfd1988df2",
@@ -26356,7 +26748,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isMultiset.d1b40dae9b86fa8521949256",
@@ -26382,7 +26774,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isNString.64d9fec8fbf5b41c03bb116a",
@@ -26408,7 +26800,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isNumeric.1619cf1fdeff523e874e1a2b",
@@ -26460,7 +26852,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isQualifiedRecord.8b7a0e550c698174eeb7112d",
@@ -26486,7 +26878,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isRecord.52545e2ff61cc148571b9169",
@@ -26512,7 +26904,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isRowId.38f47529b999daa71530b2a2",
@@ -26564,7 +26956,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isString.df3d707c644d3ddd3f6ec51c",
@@ -26746,7 +27138,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isUDTRecord.d2faf50336667a62bcb28079",
@@ -26772,7 +27164,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.isUUID.6d5122d2ce4fc7801ca3835d",
@@ -26951,7 +27343,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.null_.732d293542b4065ecaefef03",
@@ -26993,7 +27385,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.nullability.92b13323afb71c41d836c888",
@@ -27019,7 +27411,7 @@
           "ReturnType": "Korda.Orm.SqlNullability"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.nullability.a10376679e424f47f7c204cd",
@@ -27059,7 +27451,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.nullable.05dc384bdcf898023bc61c92",
@@ -27099,7 +27491,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.DataType.nullable.761510676e7d9fe1e7907759",
@@ -27582,7 +27974,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraint>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -27601,7 +27993,7 @@
           "ReturnType": "Korda.Orm.SqlCatalog"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -27620,7 +28012,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -27639,7 +28031,7 @@
           "ReturnType": "System.String"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -27658,7 +28050,7 @@
           "ReturnType": "Korda.Orm.SqlSchema"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -27685,7 +28077,7 @@
           "ReturnType": "Korda.Orm.SqlEnumLabel`1<!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -28150,7 +28542,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "A single scalar SELECT produces SQL NULL when empty, preserving its closed nullable carrier, captures and optional structural alias. Multi-column inputs are rejected."
     },
     {
@@ -28230,7 +28622,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "A single scalar SELECT produces SQL NULL when empty, preserving its closed nullable carrier, captures and optional structural alias. Multi-column inputs are rejected."
     },
     {
@@ -28289,7 +28681,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "A single scalar SELECT produces SQL NULL when empty, preserving its closed nullable carrier, captures and optional structural alias. Multi-column inputs are rejected."
     },
     {
@@ -29210,7 +29602,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
@@ -29237,7 +29629,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
@@ -29264,7 +29656,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
@@ -29283,7 +29675,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.ReferentialAction>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29318,7 +29710,7 @@
           "ReturnType": "Korda.Orm.InverseForeignKey"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29345,7 +29737,7 @@
           "ReturnType": "Korda.Orm.SqlConstraintMetadata"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29372,7 +29764,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29399,7 +29791,7 @@
           "ReturnType": "Korda.Orm.IField[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29418,7 +29810,7 @@
           "ReturnType": "System.Nullable`1<Korda.Orm.ReferentialAction>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29445,7 +29837,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
@@ -29472,7 +29864,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
@@ -29499,7 +29891,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
@@ -29518,7 +29910,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29545,7 +29937,7 @@
           "ReturnType": "Korda.Orm.Field`1<!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29572,7 +29964,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29599,7 +29991,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29626,7 +30018,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlIndexKey>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29653,7 +30045,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29680,7 +30072,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29707,7 +30099,7 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29726,7 +30118,7 @@
           "ReturnType": "Korda.Orm.SqlConstraint"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29745,7 +30137,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29764,7 +30156,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29783,7 +30175,7 @@
           "ReturnType": "Korda.Orm.IField[]"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29802,7 +30194,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29821,7 +30213,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -29921,7 +30313,7 @@
           "ReturnType": "Korda.Orm.NamedWindow"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.as.1eaa430e4cc4a04b4926ab80",
@@ -29947,7 +30339,7 @@
           "ReturnType": "Korda.Orm.NamedWindow"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.as.39758f32b300e74fdd70b1b7",
@@ -30079,7 +30471,7 @@
           "ReturnType": "System.Int32"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.empty.3d465af6af57c6b059120def",
@@ -30131,7 +30523,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Name.equalsIgnoreCase.88924ccee34f06382b569517",
@@ -35216,7 +35608,7 @@
           "ReturnType": "Korda.Orm.SqlNameQuoting"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Read the common per-segment quoting instruction, returning Mixed for different instructions."
     },
     {
@@ -35480,7 +35872,7 @@
           "ReturnType": "Korda.Orm.SqlNullability"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Structural SQL nullability is part of the type descriptor."
     },
     {
@@ -35507,7 +35899,7 @@
           "ReturnType": "Korda.Orm.SqlSchema"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35534,7 +35926,7 @@
           "ReturnType": "Korda.Orm.SqlCatalog"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35561,7 +35953,7 @@
           "ReturnType": "Korda.Orm.SqlSchema"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35580,7 +35972,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IField>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.QualifiedAsterisk.$table.1b297854c2bec6b3ae3bdedb",
@@ -35598,7 +35990,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.QualifiedAsterisk.except.48f11b64dbe5b2a58949db89",
@@ -35624,7 +36016,7 @@
           "ReturnType": "Korda.Orm.Asterisk"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.QualifiedAsterisk.except.888574ee21962770b10bb6e7",
@@ -35650,7 +36042,7 @@
           "ReturnType": "Korda.Orm.Asterisk"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.QualifiedAsterisk.except.b1dc09983d913c8296458558",
@@ -35676,7 +36068,7 @@
           "ReturnType": "Korda.Orm.Asterisk"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.QualifiedAsterisk.except.ee3c214c682bb7bbe40007ae",
@@ -35702,7 +36094,7 @@
           "ReturnType": "Korda.Orm.Asterisk"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.QualifiedAsterisk.qualifier.f7b83ae518db7de78b3094a7",
@@ -35720,7 +36112,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Result.children.edde5a3c5c97414b7b4fd18a",
@@ -35753,7 +36145,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
@@ -35787,7 +36179,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
@@ -35835,7 +36227,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35854,7 +36246,7 @@
           "ReturnType": "Korda.Orm.SqlCatalog"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35946,7 +36338,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -35973,7 +36365,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36000,7 +36392,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36019,7 +36411,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36046,7 +36438,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36073,7 +36465,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36100,7 +36492,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36119,7 +36511,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36146,7 +36538,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36246,7 +36638,7 @@
           "ReturnType": "Korda.Orm.SqlTableMetadata"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36273,7 +36665,7 @@
           "ReturnType": "Korda.Orm.SqlTableMetadata"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36292,7 +36684,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlTableMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36319,7 +36711,7 @@
           "ReturnType": "Korda.Orm.SqlCompositeDeclaration"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36346,7 +36738,7 @@
           "ReturnType": "Korda.Orm.SqlCompositeDeclaration"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36365,7 +36757,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlCompositeDeclaration>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36384,7 +36776,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36411,7 +36803,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36438,7 +36830,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36457,7 +36849,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36476,7 +36868,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36514,7 +36906,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlTableMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36533,7 +36925,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlCompositeDeclaration>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36552,7 +36944,7 @@
           "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36685,7 +37077,7 @@
           "ReturnType": "Korda.Orm.Asterisk"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Table.getChecks.c12847bc05efe846f25bb71a",
@@ -36703,7 +37095,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36722,7 +37114,7 @@
           "ReturnType": "Korda.Orm.SqlIdentity"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36741,7 +37133,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.DdlBuilder`2<Korda.Orm.Ddl.Create,Korda.Orm.Ddl.Index>>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36760,7 +37152,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36779,7 +37171,7 @@
           "ReturnType": "Korda.Orm.SqlTableOptions"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36798,7 +37190,7 @@
           "ReturnType": "Korda.Orm.SqlConstraintMetadata"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36817,7 +37209,7 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36836,7 +37228,7 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36855,7 +37247,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36882,7 +37274,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36909,7 +37301,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36928,7 +37320,7 @@
           "ReturnType": "Korda.Orm.SqlTableType"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36947,7 +37339,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36966,7 +37358,7 @@
           "ReturnType": "Korda.Orm.SqlRecordType`1<Korda.Orm.DynamicRecord>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -36993,7 +37385,7 @@
           "ReturnType": "Korda.Orm.Table"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37027,7 +37419,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!!1>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
@@ -37070,7 +37462,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Typed.getBinding.1491cbead18c1d79a4c9e6f5",
@@ -37119,7 +37511,7 @@
           "ReturnType": "Korda.Orm.SqlFieldBinding`2<!!0,!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Typed.getConverter.18a33c5e9a6b072be8a8b8cf",
@@ -37168,7 +37560,7 @@
           "ReturnType": "Korda.Orm.StaticConversion`2<!!0,!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Typed.getDataType.59253d859b801bff129863b4",
@@ -37201,7 +37593,7 @@
           "ReturnType": "Korda.Orm.DialectDataType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Typed.getDataType.c4648dd8862d72db847e5fea",
@@ -37243,7 +37635,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Typed.getType.29f0e5b9cfdbd2132f26e430",
@@ -37269,7 +37661,7 @@
           "ReturnType": "System.Type"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.UniqueKey.getReferences.56610a3898871eef9a457841",
@@ -37295,7 +37687,7 @@
           "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlConstraintMetadata>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37314,7 +37706,7 @@
           "ReturnType": "System.Boolean"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Static declaration and typed metadata candidate with fixed ordering and scope. The compiler binding and final profile consumers remain separately gated."
     },
     {
@@ -37348,7 +37740,7 @@
           "ReturnType": "Korda.Orm.DerivedTable`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Composable physical table projection with frozen source key cells, ordered comparison and SQL NULL semantics. Host binding and final profile renderer remain separately gated."
     },
     {
@@ -37383,7 +37775,7 @@
           "ReturnType": "Korda.Orm.Asterisk"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.catalog.4c859161e19b98638898a229",
@@ -37752,7 +38144,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.field.35b7ca5e6db2f2334cd49048",
@@ -37792,7 +38184,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Resolve exactly one declared field handle in the supplied scope, preserving concrete relation, conversion and SQL type."
     },
     {
@@ -37840,7 +38232,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Resolve exactly one declared field handle in the supplied scope, preserving concrete relation, conversion and SQL type."
     },
     {
@@ -37874,7 +38266,7 @@
           "ReturnType": "Korda.Orm.IField"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Resolve exactly one declared field handle in the supplied scope, preserving concrete relation, conversion and SQL type."
     },
     {
@@ -37901,7 +38293,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Boolean>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.field.9edd7f2609e5034778b50fd2",
@@ -37934,7 +38326,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Resolve exactly one declared field handle in the supplied scope, preserving concrete relation, conversion and SQL type."
     },
     {
@@ -37968,7 +38360,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Int32>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.field.d2b1d0732d2b107634db1207",
@@ -37994,7 +38386,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.getDataType.584e5a93d8a86751f4b06e88",
@@ -38012,7 +38404,7 @@
           "ReturnType": "Korda.Orm.SqlType`1<!!0>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.keyword.9622bb7062a751716f045d48",
@@ -38208,7 +38600,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Retain a nullable SQL NULL in a projection and omit the marker in optional grouping, sorting, window partitioning and paging roles."
     },
     {
@@ -38227,7 +38619,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.String>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Retain a nullable SQL NULL in a projection and omit the marker in optional grouping, sorting, window partitioning and paging roles."
     },
     {
@@ -38254,7 +38646,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Retain a nullable SQL NULL in a projection and omit the marker in optional grouping, sorting, window partitioning and paging roles."
     },
     {
@@ -38313,7 +38705,7 @@
           "ReturnType": "Korda.Orm.Field`1<!!0>"
         }
       ],
-      "Disposition": "required-planned",
+      "Disposition": "accepted",
       "DispositionReason": "Retain a nullable SQL NULL in a projection and omit the marker in optional grouping, sorting, window partitioning and paging roles."
     },
     {
@@ -38332,7 +38724,7 @@
           "ReturnType": "Korda.Orm.TableLike"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.quotedName.82020b42d269940890725c12",
@@ -40935,7 +41327,7 @@
           "ReturnType": "Korda.Orm.Field`1<Korda.Orm.DynamicRecord>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.rowField.5fee78898795c55044ffa949",
