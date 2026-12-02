@@ -157,6 +157,12 @@ def check_database(pg, log, family):
             refusal = "path-parameter" if path == "Runtime" else "path-cardinality"
             assert result == "korda/KORM-DIALECT-001/" + JSON_TABLE + refusal, (key, result)
             counts[refusal] += 1
+        elif (family in ("MySql", "MariaDb") and key[1:3] == ("ErrorOnError", "StrictMembersAtIndex") and
+              expected in ("db/22033", "db/22039", "db/2203A") and
+              result == ("db/2203F/3666" if family == "MySql" else "db/HY000/4178")):
+            # PostgreSQL identifies the invalid subscript, missing array or missing member.
+            # Both JSON_TABLE engines route each structural failure to their native ON ERROR arm.
+            counts["error"] += 1
         elif (result, expected) in errors or equivalent_value(result, expected):
             counts["error" if result.startswith("db/") else "value"] += 1
         else:
