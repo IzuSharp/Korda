@@ -108,21 +108,34 @@ internal static class CompilerHost
                 if (site.QueryLocal is { } local) sourceOperations = local.Initializer.DescendantsAndSelf().Concat(sourceOperations);
                 var receiverOperations = candidate.Plan?.StructuralQuery?.ReceiverOperations ?? candidate.Plan?.StructuralInputQuery?.ReceiverOperations ??
                     candidate.Plan?.ClosedMutationCommand?.ReceiverOperations ?? candidate.Plan?.Ddl?.ReceiverOperations;
-                evidence.Add(new(site.SiteId, span, classification,
-                    [.. sourceOperations.Select(operation => operation switch
+                var bindingIds = new List<string>();
+                foreach (var operation in sourceOperations)
+                {
+                    if (operation is IInvocationOperation or IPropertyReferenceOperation &&
+                        receiverOperations?.TryGetValue(operation.Syntax.Span, out var selected) == true)
+                        bindingIds.Add(selected);
+                    else if (operation is IInvocationOperation call && candidate.Plan?.SchemaReturning is { } returning && call.Syntax == returning.Call.Syntax)
+                    {
+                        if (returning.Selected?.OperationId is { } id) bindingIds.Add(id);
+                    }
+                    else
+                    {
+                        var method = operation switch
                         {
-                            IInvocationOperation or IPropertyReferenceOperation when receiverOperations?.TryGetValue(operation.Syntax.Span, out string? selected) == true => selected,
-                            IInvocationOperation call when candidate.Plan?.SchemaReturning is { } returning && call.Syntax == returning.Call.Syntax => returning.Selected?.OperationId,
-                            IInvocationOperation call => matcher.Match(call.TargetMethod).Binding?.OperationId,
-                            IPropertyReferenceOperation { Property.GetMethod: { } getter } => matcher.Match(getter).Binding?.OperationId,
-                            IConversionOperation { OperatorMethod: { } conversion } => matcher.Match(conversion).Binding?.OperationId,
+                            IInvocationOperation invocation => invocation.TargetMethod,
+                            IPropertyReferenceOperation property => property.Property.GetMethod,
+                            IConversionOperation conversion => conversion.OperatorMethod,
                             _ => null
-                        })
-                        .OfType<string>()
-                        .Concat(sourceOperations.OfType<IPropertyReferenceOperation>()
-                            .Where(p => p.Property.GetMethod?.ContainingType.Name is nameof(SqlTableRecord<int>) or nameof(SqlCompositeConstructor<int>))
-                            .SelectMany(p => matcher.Match(p.Property.GetMethod!).Binding?.SourceAliases ?? []))
-                        .Distinct(StringComparer.Ordinal)], [.. profileEvidence], [.. templateEvidence ?? []],
+                        };
+                        if (method is not null && matcher.Match(method).Binding is { OperationId: { } direct } binding)
+                        {
+                            bindingIds.Add(direct);
+                            bindingIds.AddRange(binding.SourceAliases);
+                        }
+                    }
+                }
+                evidence.Add(new(site.SiteId, span, classification,
+                    [.. bindingIds.Distinct(StringComparer.Ordinal)], [.. profileEvidence], [.. templateEvidence ?? []],
                     replay is null ? null : new(replay.MethodIdentity, replay.ReplayRecipeIds,
                         JsonSerializer.Serialize(replay.RetainedEvaluationSteps), replay.ResultMappingId),
                     diagnostic is null ? [] : [diagnostic.Code], diagnostic is null ? [] : [diagnostic]));
