@@ -42,6 +42,8 @@ internal static partial class Program
             await CurrentInstant(session, connection, services);
             await Intervals(session, connection, services);
             await IntegerValues(session, connection, services);
+            foreach (var single in new[] { float.BitIncrement(1.0f), float.BitDecrement(-1.0f), 0.1f })
+                Check(await Sql.Select(Sql.Literal(single)).SingleAsync(session) == single);
             DdlScannerCases();
             await Catalog(connection);
             NestedPayload(connection, services);

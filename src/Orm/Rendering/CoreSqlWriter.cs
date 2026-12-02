@@ -180,7 +180,10 @@ internal static class CoreSqlWriter
             TypedLiteral.IntegerValue value => value.Value.ToString(CultureInfo.InvariantCulture),
             TypedLiteral.UnsignedValue value => value.Value.ToString(CultureInfo.InvariantCulture),
             TypedLiteral.DecimalValue value when w.Profile.Family != DatabaseFamily.Sqlite => value.Value.ToString(CultureInfo.InvariantCulture),
-            TypedLiteral.FloatValue value when float.IsFinite(value.Value) => RealToken(value.Value.ToString("R", CultureInfo.InvariantCulture), w.Profile.Family, single: true),
+            // SQLite parses REAL literals as binary64. Print the promoted value so an exact float32 reader can narrow it again.
+            TypedLiteral.FloatValue value when float.IsFinite(value.Value) => RealToken(w.Profile.Family == DatabaseFamily.Sqlite
+                ? ((double)value.Value).ToString("R", CultureInfo.InvariantCulture)
+                : value.Value.ToString("R", CultureInfo.InvariantCulture), w.Profile.Family, single: true),
             TypedLiteral.DoubleValue value when double.IsFinite(value.Value) => RealToken(value.Value.ToString("R", CultureInfo.InvariantCulture), w.Profile.Family, single: false),
             TypedLiteral.TextValue value when !value.Value.Contains('\0') =>
                 "'" + value.Value.Replace("'", "''", StringComparison.Ordinal) + "'",
