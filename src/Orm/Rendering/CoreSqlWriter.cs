@@ -180,8 +180,8 @@ internal static class CoreSqlWriter
             TypedLiteral.IntegerValue value => value.Value.ToString(CultureInfo.InvariantCulture),
             TypedLiteral.UnsignedValue value => value.Value.ToString(CultureInfo.InvariantCulture),
             TypedLiteral.DecimalValue value when w.Profile.Family != DatabaseFamily.Sqlite => value.Value.ToString(CultureInfo.InvariantCulture),
-            TypedLiteral.FloatValue value when float.IsFinite(value.Value) => value.Value.ToString("R", CultureInfo.InvariantCulture),
-            TypedLiteral.DoubleValue value when double.IsFinite(value.Value) => DoubleToken(value.Value, w.Profile.Family),
+            TypedLiteral.FloatValue value when float.IsFinite(value.Value) => RealToken(value.Value.ToString("R", CultureInfo.InvariantCulture), w.Profile.Family, single: true),
+            TypedLiteral.DoubleValue value when double.IsFinite(value.Value) => RealToken(value.Value.ToString("R", CultureInfo.InvariantCulture), w.Profile.Family, single: false),
             TypedLiteral.TextValue value when !value.Value.Contains('\0') =>
                 "'" + value.Value.Replace("'", "''", StringComparison.Ordinal) + "'",
             _ => throw ExpansionSelect.Unsupported(w.Profile, "literal.requires-dialect-encoder")
@@ -189,11 +189,13 @@ internal static class CoreSqlWriter
         w.Write(token);
     }
 
-    private static string DoubleToken(double value, DatabaseFamily family)
+    private static string RealToken(string token, DatabaseFamily family, bool single)
     {
-        var token = value.ToString("R", CultureInfo.InvariantCulture);
+        // SQLite assigns INTEGER storage to an unadorned integral token. A real literal
+        // must also stay REAL when nested in a function such as ABS.
+        if (family == DatabaseFamily.Sqlite && !token.Contains('.') && !token.Contains('E')) return token + ".0";
         // MySQL and MariaDB return an integer or DECIMAL for an exact numeric token.
-        if (family is DatabaseFamily.MySql or DatabaseFamily.MariaDb && !token.Contains('E')) return token + "E0";
+        if (!single && family is (DatabaseFamily.MySql or DatabaseFamily.MariaDb) && !token.Contains('E')) return token + "E0";
         return token;
     }
 

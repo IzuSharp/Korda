@@ -65,6 +65,7 @@ FixedRowFieldCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.Comparison);
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.Range);
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.Subquery);
+ScalarOperatorCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 foreach (var (id, operation) in new[]
 {
     ("M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)", "execution.render"),

@@ -10,6 +10,8 @@ internal static class ScalarLiteralConstant
     internal static Optional<object?> Read(IOperation input, int maxBytes, out bool exceedsLimit)
     {
         exceedsLimit = false;
+        while (input is IConversionOperation { OperatorMethod: null, Conversion.IsIdentity: true } identity)
+            input = identity.Operand;
         if (input.ConstantValue.HasValue) return input.ConstantValue;
         if (input is IConversionOperation { OperatorMethod: null, Type: INamedTypeSymbol target } conversion &&
             target.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T &&

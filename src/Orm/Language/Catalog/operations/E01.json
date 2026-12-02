@@ -4450,7 +4450,9 @@
       ],
       "Fixtures": [
         "SCALAR-NUMERIC",
-        "EXPRESSIONS-ARITHMETIC"
+        "EXPRESSIONS-ARITHMETIC",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -12688,7 +12690,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -13843,7 +13847,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -14663,7 +14669,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -15160,7 +15168,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -15254,7 +15264,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -16404,7 +16416,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -16780,7 +16794,9 @@
       ],
       "Fixtures": [
         "SCALAR-CATALOG",
-        "SCALAR-E01"
+        "SCALAR-E01",
+        "tests/Orm/Precompile/Corpus/scalar_operators.py#corpus",
+        "tests/Orm/Precompile/Coverage/ScalarOperatorCases.cs#Verify"
       ]
     },
     {
@@ -18758,7 +18774,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.acos.42e6fd76774260f20da10ee4",
@@ -20162,7 +20178,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.cos.65debb859354146bd37f8328",
@@ -22704,7 +22720,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.ln.e2af075ceec4211730a8d66a",
@@ -24212,7 +24228,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.mod.64ab2adc05a54e702e790158",
@@ -24498,7 +24514,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.modulo.b75a1c9568141673195b0025",
@@ -24784,7 +24800,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField forwards the unchanged divisor to org.jooq.Field.mod.64ab2adc05a54e702e790158."
     },
     {
       "Id": "org.jooq.Field.modulo.b77c698b4e92fce8f0c9b5c5",
@@ -25070,7 +25087,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField forwards the unchanged divisor to org.jooq.Field.mod.03780ea22485be0e5fe91504."
     },
     {
       "Id": "org.jooq.Field.mul.0c49ff9622a5b0bc73d80698",
@@ -27360,7 +27378,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.plus.3f78caa3202068e1054bf95e",
@@ -29036,7 +29054,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField forwards the unchanged divisor to org.jooq.Field.mod.03780ea22485be0e5fe91504."
     },
     {
       "Id": "org.jooq.Field.rem.7af5ec37e65ce2933d9b8d9d",
@@ -29322,7 +29341,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int64>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned AbstractField forwards the unchanged divisor to org.jooq.Field.mod.64ab2adc05a54e702e790158."
     },
     {
       "Id": "org.jooq.Field.round.498f58fcf9c2603a7330582a",
@@ -29462,7 +29482,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.Field.sin.b87dd67f75217b52fe93a72e",
@@ -33314,7 +33334,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.abs.8ebb1638bf52d3bf84de8c00",
@@ -33356,7 +33376,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.acos.15afb33312f801fb1d32d5af",
@@ -34378,7 +34398,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.ceil.8e1ce6cd775a3fe124733b94",
@@ -34420,7 +34440,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.cos.42e808163a91544d106220ab",
@@ -34984,7 +35004,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.floor.58beaa65d05e6b44bad5c407",
@@ -35026,7 +35046,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.ln.123a7c2b0dd193a3755200b1",
@@ -35460,7 +35480,8 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "alias",
+      "DispositionReason": "The pinned DSL.minus and DSL.neg both delegate to Field.neg. The target operation is scalar.neg and this spelling retains its own CLR binding and result fixture."
     },
     {
       "Id": "org.jooq.impl.DSL.neg.25f408e9bc917518daed1e10",
@@ -35502,7 +35523,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.pi.7831c6fdcc9d82e51c22f961",
@@ -36420,7 +36441,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.sign.9941b0c5016bde8cc82e12e9",
@@ -36462,7 +36483,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Int32>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.sin.66f77f1f769a10b41bd97d00",
@@ -36756,7 +36777,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.square.ae711c317d07a387d584b86f",
@@ -36798,7 +36819,7 @@
           "ReturnType": "Korda.Orm.Field`1<System.Nullable`1<System.Double>>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted"
     },
     {
       "Id": "org.jooq.impl.DSL.tan.4e91aef6f1976fca2f5cf5c0",

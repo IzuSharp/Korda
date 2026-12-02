@@ -12,6 +12,8 @@ internal static class MySqlResultConversions
         FunctionId.Position or FunctionId.BinaryLength or FunctionId.BinaryBitLength or FunctionId.BinaryOctetLength or
         FunctionId.BinaryPosition or FunctionId.VendorUncompressedLength or FunctionId.WidthBucket or FunctionId.BitSet or
         FunctionId.Hour or FunctionId.Minute or FunctionId.Second or FunctionId.Year or FunctionId.Month or FunctionId.Day or
+        FunctionId.DayOfWeek or FunctionId.IsoDayOfWeek or FunctionId.DayOfYear or FunctionId.Week or
+        FunctionId.Quarter or FunctionId.Century or FunctionId.Millennium or FunctionId.Decade or
         FunctionId.Extract or FunctionId.DateDiff or FunctionId.LocalDateDiff or FunctionId.TimestampDiff or FunctionId.LocalDateTimeDiff or
         FunctionId.BitXNor or FunctionId.BitXor or FunctionId.Shl or FunctionId.Shr;
 
@@ -69,6 +71,7 @@ internal static class MySqlResultConversions
                 // Direct result parameters and literals may use a wider signed protocol type.
                 case ParameterNode { Type.Id.Value: var parameterType }
                     when typeId == parameterType && typeId is "int16" or "int32" or "int64" or "uint64":
+                case FunctionNode { Function: FunctionId.BinToUuid } when typeId == "uuid":
                 case LiteralNode { Type.Id.Value: "uuid", Value: TypedLiteral.GuidValue } when typeId == "uuid" && family == DatabaseFamily.MySql:
                 case LiteralNode { Type.Id.Value: "interval-day-second", Value: TypedLiteral.IntervalValue or TypedLiteral.NullValue }
                     when typeId == "interval-day-second" && family == DatabaseFamily.MariaDb:

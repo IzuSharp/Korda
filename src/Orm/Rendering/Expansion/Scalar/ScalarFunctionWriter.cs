@@ -147,6 +147,9 @@ internal static class ScalarFunctionWriter
             case FunctionId.E: Sql(family == DatabaseFamily.PostgreSql ? "EXP(CAST(1 AS double precision))" : "EXP(1.0)"); break;
             case FunctionId.Tau: Sql("(2.0 * PI())"); break;
             case FunctionId.Rand: Sql(postgres ? "RANDOM()" : "RAND()"); break;
+            case FunctionId.Sign when postgres:
+                // PostgreSQL SIGN returns double precision for a double operand. The Fluent result is Int32.
+                Sql("CAST("); Call("SIGN"); Sql(" AS INTEGER)"); break;
             case FunctionId.Sign: Call("SIGN"); break;
             case FunctionId.Deg: Call("DEGREES"); break;
             case FunctionId.Rad: Call("RADIANS"); break;
@@ -205,6 +208,9 @@ internal static class ScalarFunctionWriter
             case FunctionId.Ascii when !sqlite: Call("ASCII"); break;
             case FunctionId.BitLength when sqlite: Sql("("); Call("OCTET_LENGTH"); Sql(" * 8)"); break;
             case FunctionId.BitLength: Call("BIT_LENGTH"); break;
+            case FunctionId.Chr when mysql:
+                // Without a character set CHAR has a binary wire type on both MySQL-family drivers.
+                Sql("CHAR("); Arg(0); Sql(" USING utf8mb4)"); break;
             case FunctionId.Chr: Call(postgres ? "CHR" : "CHAR"); break;
             case FunctionId.Space when mysql: Call("SPACE"); break;
             case FunctionId.Space when postgres: Sql("REPEAT(' ', "); Arg(0); Sql(")"); break;
