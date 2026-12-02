@@ -25,15 +25,15 @@ internal static class SqliteJsonPathWriter
             throw Reject("path", "The SQL/JSON path requires a non-null text operand.");
         var pathNode = path as LiteralNode;
         var boundPath = path as ParameterNode;
-        var pathColumn = path as ColumnNode;
-        bool dynamicPath = boundPath is not null || pathColumn is not null;
+        bool rowPath = pathNode is null && boundPath is null && CanEvaluatePath(path);
+        bool dynamicPath = boundPath is not null || rowPath;
         bool strict = false;
         IReadOnlyList<SqliteJsonSequenceWriter.Step> steps = [];
         if (pathNode?.Value is TypedLiteral.TextValue literal)
             steps = SqliteJsonSequenceWriter.Parse(literal.Value, out strict) ??
                 throw Reject("path", "The SQLite renderer supports fixed members, object wildcards, array indices, ordered index ranges, array wildcards, existence, item-type, null, Boolean, numeric and text filters, and type(), size(), abs(), floor(), ceiling(), string(), boolean(), integer() and bigint() item methods.");
         else if (!dynamicPath)
-            throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a text column.");
+            throw Reject("path", "The SQLite SQL/JSON path requires a literal, a bound text parameter or a scalar text expression with proven row evaluation.");
         if (temporal is not null && (dynamicPath || !temporal.Proves(document, steps)))
             throw Reject("temporal-domain", "This temporal conversion needs a JSON member or element constructed from a typed date, time or local timestamp.");
         var inputType = SqlSemanticBuilder.RelationalFieldType(document);
@@ -60,7 +60,7 @@ internal static class SqliteJsonPathWriter
         if (integral) writer.Write("CAST(");
         const string invalidDocument = "typeof(d)<>'text' OR instr(d,char(0))<>0 OR NOT json_valid(d)";
         writer.Write("nullif(coalesce(nullif(coalesce((SELECT ");
-        if (pathColumn is null)
+        if (!rowPath)
             writer.Write("CASE WHEN d IS NULL THEN 0 WHEN " + invalidDocument + " THEN 1 ELSE (SELECT CASE ");
         else
             // A column path has no Bind phase. Validate its grammar before a SQL NULL
@@ -102,14 +102,14 @@ internal static class SqliteJsonPathWriter
         // The derived-table aliases aren't in scope inside their input SELECTs.
         writer.Write(" END FROM (");
         if (!dynamicPath) SqliteJsonSequenceWriter.Write(steps, pathNode!, strict, methods, wrapsMany, writer);
-        else SqliteJsonBoundSequence.Write(wrapsMany, pathColumn is not null, writer);
+        else SqliteJsonBoundSequence.Write(wrapsMany, rowPath, writer);
         writer.Write(")) END FROM (SELECT ");
         writer.Visit(document, 0);
         writer.Write(" AS d");
         if (dynamicPath)
         {
             writer.Write(", ");
-            writer.Visit(boundPath is null ? pathColumn! :
+            writer.Visit(boundPath is null ? path :
                 boundPath with { Constraint = ParameterValueConstraint.SqliteJsonMemberIndexPath }, 0);
             writer.Write(" AS bound_path");
         }
@@ -191,6 +191,28 @@ internal static class SqliteJsonPathWriter
         END
         """;
 
+    private static bool CanEvaluatePath(SqlNode path)
+    {
+        bool outerColumn = false;
+        // The derived SELECT evaluates a correlated path once per outer row. A
+        // shareable scalar can also be evaluated once when it has no outer columns.
+        return ScalarInput(path) && (outerColumn || SqlSemanticBuilder.Effects(path).CanDuplicate);
+
+        bool ScalarInput(SqlNode operand)
+        {
+            if (operand is ColumnNode) { outerColumn = true; return true; }
+            return operand switch
+            {
+                LiteralNode or ParameterNode => true,
+                CastNode cast => ScalarInput(cast.Value),
+                FunctionNode call => SqlSemanticBuilder.TryBuiltInContext(call.Function) == FunctionCategory.Scalar &&
+                    call.Arguments.All(ScalarInput),
+                NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(ScalarInput),
+                _ => false
+            };
+        }
+    }
+
     // A scalar routine consumes all of its arguments. An outer column anywhere in that
     // routine chain keeps the scalar subquery correlated even if the outer values repeat.
     private static bool RoutineInput(SqlNode value, ref bool column)
@@ -213,9 +235,7 @@ internal static class SqliteJsonPathWriter
         LiteralNode or ParameterNode or ColumnNode or TruthNode => true,
         AliasNode or NullabilityNode or CastNode or CaseNode or CompareNode or NullTestNode or
             NotNode or JunctionNode or ArithmeticNode or BetweenNode => QueryExpressions.Children(node).All(Scalar),
-        FunctionNode { Function: FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length or
-            FunctionId.Trim or FunctionId.Replace or FunctionId.CharLength } call =>
-            call.Arguments.All(Scalar),
+        FunctionNode call => SqlSemanticBuilder.TryBuiltInContext(call.Function) == FunctionCategory.Scalar && call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
         ScalarSubqueryNode { Query: SelectNode { From: null or TableNode, Projection.Length: 1,
             Joins.IsEmpty: true, GroupBy.IsEmpty: true, Having: null, Qualify: null, Windows.IsEmpty: true,

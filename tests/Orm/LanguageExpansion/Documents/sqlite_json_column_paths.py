@@ -33,6 +33,24 @@ def verify(directory):
             assert db.execute(sql).fetchone() == (None,), case
             db.execute("UPDATE path_rows SET p='$.items[0]', doc=? WHERE id=1",(doc,))
 
+        calls = []
+        def observed(path):
+            calls.append(path)
+            return path
+
+        db.create_function("tick_path", 1, observed)
+        for case in sorted(directory.glob("sqlite-computed-*.sql")):
+            sql = "SELECT " + case.read_text() + " FROM path_rows ORDER BY id"
+            for path, expected in [("$.items[0]", "1"), ("$.missing", "17"), ("strict $.missing", "19")]:
+                db.execute("UPDATE path_rows SET p=? WHERE id=1", (path,))
+                calls.clear()
+                assert [v for v, in db.execute(sql)] == [expected, "2"], (case, path)
+                assert calls == ([path, "$.items[1]"] if case.stem.endswith("-tick") else []), (case, calls)
+            calls.clear()
+            assert not db.execute(sql.removesuffix(" ORDER BY id") + " WHERE id<0 ORDER BY id").fetchall()
+            assert not calls, (case, calls)
+            db.execute("UPDATE path_rows SET p='$.items[0]' WHERE id=1")
+
         # Both rows use the same template and document. The result descriptor is fixed
         # while the SQL path, result storage class and selected fallback change by row.
         for id, path in [(1, "$.short"), (2, "$.long")]:
