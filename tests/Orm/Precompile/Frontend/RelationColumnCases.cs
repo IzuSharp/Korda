@@ -31,11 +31,17 @@ internal static class RelationColumnCases
         sources.Add("return Sql.Select(Sql.Literal(Sql.RowsFrom(Sql.GenerateSeries(Sql.One(),Sql.Two()),Sql.GenerateSeries(Sql.Two(),Sql.Two())).GetTables().Length)).First(s);");
         sources.Add("return Sql.Select(Sql.One()).From(JoinOperations.UseIndex(left,new string[]{\"idx\"}).GetHintedTable()).First(s);");
         sources.Add("return Sql.Select(Sql.One()).From(JoinOperations.UseIndex(left,new string[]{\"idx\"}).WithHintedTable(right)).First(s);");
+        foreach (var factory in new[] { "Unnest", "TableFrom" })
+        {
+            sources.Add($"return Sql.Select(Sql.One()).From(Sql.{factory}(Sql.ArrayType(SqlTypes.Int32), Sql.Array(Sql.ArrayType(SqlTypes.Int32), Sql.One(), Sql.Two()))).First(s);");
+            sources.Add($"return Sql.Select(Sql.One()).From(Sql.{factory}(SqlTypes.Int32, n(), 7)).First(s);");
+            sources.Add($"return Sql.Select(Sql.One()).From(Sql.{factory}(SqlTypes.Int32, (System.Collections.Generic.IEnumerable<int>) new int[] {{n(),7}})).First(s);");
+        }
         int supported = sources.Count;
         sources.Add($"var t=TableAliases.As({derived}, \"renamed\", c => next()); return Sql.Select(t.Column(\"n\",SqlTypes.Int32)).From(t).First(s);");
         sources.Add($"var t={fragment}; return Sql.Select(t.Column(\"absent\",SqlTypes.Int32)).From(t).First(s);");
         sources.Add("return Sql.Select(Sql.One()).From(left.GetHintedTable()).First(s);");
-        var methods = sources.Select((source, i) => $"int M{i}(OrmSession s, System.Func<string> next) {{ var left=Table.Define(Sql.Name(\"input_rows\")); var right=Table.Define(Sql.Name(\"renamed\")); {source} }}");
+        var methods = sources.Select((source, i) => $"int M{i}(OrmSession s, System.Func<string> next, System.Func<int> n) {{ var left=Table.Define(Sql.Name(\"input_rows\")); var right=Table.Define(Sql.Name(\"renamed\")); {source} }}");
         var text = SourceText.From("using Korda.Orm; using Korda.Orm.Execution; class Sources {" + string.Join("\n", methods) + "}", Encoding.UTF8, SourceHashAlgorithm.Sha256);
         var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("RelationColumns.cs"));
         var compilation = basis.AddSyntaxTrees(tree);
@@ -57,7 +63,7 @@ internal static class RelationColumnCases
                 continue;
             }
             var plan = site.Plan ?? throw new InvalidDataException($"{sources[i]}: {site.Diagnostic?.Code} {site.Diagnostic?.Message}");
-            if (plan.Variants.Single().Templates.Count == 0 || plan.Captures.Length != 0)
+            if (plan.Variants.Single().Templates.Count == 0 || plan.Captures.Length != (sources[i].Contains("n()") ? 2 : 0))
                 throw new InvalidDataException("Unexpected open relation capture: " + sources[i]);
             if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var reason)) throw new InvalidDataException(reason);
             edits.Add(edit);

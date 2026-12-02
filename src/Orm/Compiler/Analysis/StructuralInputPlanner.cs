@@ -26,7 +26,7 @@ internal static class StructuralInputPlanner
             sample = new(size, sizeMethod);
         }
         if (call.Syntax.Ancestors().OfType<AnonymousFunctionExpressionSyntax>().Any(lambda => root.Syntax.Span.Contains(lambda.Span)) ||
-            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
+            matcher.Match(call.TargetMethod).Binding is not { ResultRuleId: "relation.array-values" or "subquery.record-comparison" or "aggregate.captured-separator" or "subquery.captured-comparison" or "relation.captured-series" or "relation.captured-sample" or "relation.captured-seed" or "comparison.fixed-records" or "conditional.captured" or "text.captured" or "comparison.fixed-values" or "comparison.fixed-tokens" or "comparison.staged-upper" or "aggregate.captured-percentile" or "document.table-input" or "comparison.captured" or "comparison.captured-array" or "temporal.captured" or "array.captured" or "document.captured-access" or "document.captured-change" or "document.captured-query" or "document.captured-constructor" or "xml.captured-text" or "xml.captured-value" or "sequence.captured-size" } binding) return null;
         var recipes = ImmutableArray.CreateBuilder<string>();
         using var ids = new RelationId.AllocationScope();
         var reader = new StructuralSqlOperand(matcher, recipes) { CapturedCall = call, RecordSourceModel = model, CapturedSampleSize = sample?.Size };
@@ -46,9 +46,9 @@ internal static class StructuralInputPlanner
                 var receiverReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>());
                 if (receiverReader.Read(subject, subject.Type!) is not TableLike || receiverIds.Used != ids.Used) return null;
             }
-            else if (binding.ResultRuleId == "relation.captured-series")
+            else if (binding.ResultRuleId is "relation.captured-series" or "relation.array-values")
             {
-                // GenerateSeries allocates its relation only after all bounds have been captured.
+                // Each relation is allocated once, after all raw operands have been frozen.
                 if (ids.Used != 1) return null;
             }
             else if (binding.ResultRuleId == "document.table-input")
