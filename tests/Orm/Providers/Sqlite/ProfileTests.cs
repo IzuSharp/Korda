@@ -45,6 +45,27 @@ internal static partial class Program
             Check(raw.sqlite3_db_config(handle, flag, 0, out _) == raw.SQLITE_OK);
         }
 
+        bool hasMath = raw.sqlite3_compileoption_used("ENABLE_MATH_FUNCTIONS") == 1;
+        var enabled = profile with { Settings = profile.Settings.SetItem("sqlite.enable_math_functions", "1") };
+        var mathServices = new SqliteServices(enabled, SqliteServices.DefaultCodecs);
+        Throws("KORM-DIALECT-001", () => Sql.Select(Sql.Cosh(0D)).Single(owned));
+        if (hasMath)
+        {
+            await using var explicitOwned = await SqliteSession.OpenAsync(borrowed.ConnectionString, null, default, true);
+            await using var explicitBorrowed = await SqliteSession.BorrowAsync(borrowed, null, null, default, true);
+            Check(Sql.Select(Sql.Cosh(0D)).Single(explicitOwned) == 1D);
+            Check(Sql.Select(Sql.CoshNullable((double?)null)).Single(explicitBorrowed) is null);
+            mathServices.ValidateConnection(borrowed, null);
+        }
+        else
+        {
+            try { await using var invalid = await SqliteSession.OpenAsync(borrowed.ConnectionString, null, default, true); throw new Exception("Missing math functions were admitted."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-EXEC-001") { }
+            try { await using var invalid = await SqliteSession.BorrowAsync(borrowed, null, null, default, true); throw new Exception("Missing math functions were admitted."); }
+            catch (KordaOrmException error) when (error.Code == "KORM-EXEC-001") { }
+            Throws("KORM-EXEC-001", () => mathServices.ValidateConnection(borrowed, null));
+        }
+
         int previous = raw.sqlite3_limit(handle, raw.SQLITE_LIMIT_VARIABLE_NUMBER, 3);
         try
         {
