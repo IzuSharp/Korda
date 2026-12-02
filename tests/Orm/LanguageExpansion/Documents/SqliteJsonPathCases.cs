@@ -150,12 +150,12 @@ internal static class SqliteJsonPathCases
         var keyedId = keyed.Column("child_key", SqlTypes.Int32);
         var keyedWord = keyed.Column("child_word", SqlTypes.NullableText);
         var childDocument = keyed.Column("child_doc", type);
-        var independentDocument = Sql.ScalarReference(Sql.Select(childDocument).From(keyed).Where(keyedId.Eq(Sql.Literal(1))));
-        var rowDocument = Sql.ScalarReference(Sql.Select(Tick("tick_json_child", childDocument)).From(keyed)
+        var independentDocument = Sql.Scalar(Sql.Select(childDocument).From(keyed).Where(keyedId.Eq(Sql.Literal(1))));
+        var rowDocument = Sql.Scalar(Sql.Select(Tick("tick_json_child", childDocument)).From(keyed)
             .Where(keyedId.Eq(threshold)).LimitLiteral(1));
         Emit("independent-source-document", Sql.JsonValue(independentDocument, path).NullOnError());
         Emit("independent-row-document", Sql.JsonQuery(rowDocument, path).NullOnEmpty());
-        Reject(Sql.JsonValue(Sql.ScalarReference(Sql.Select(Tick("tick_json_child", childDocument)).From(keyed)
+        Reject(Sql.JsonValue(Sql.Scalar(Sql.Select(Tick("tick_json_child", childDocument)).From(keyed)
             .Where(keyedId.Eq(Sql.Literal(1)))), path).NullOnError(), "evaluation");
         var word = Sql.ScalarReference(Sql.Select(emptyText));
         var exact = Sql.ScalarReference(Sql.Select(keyedWord).From(keyed).Where(keyedId.Eq(Sql.Literal(2))));
