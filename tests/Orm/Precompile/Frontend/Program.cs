@@ -166,6 +166,8 @@ if (suite is "all" or "semantics" or "insert-text") ScalarFunctionCases.VerifyIn
 if (suite is "all" or "semantics" or "array-values") ArrayQueryCases.VerifyArrayValues(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite is "all" or "semantics" or "parameter-atoms") ParameterHandleCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "parameter-atoms") ExplicitListCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "frozen-atoms") ArrayQueryCases.VerifyCheckedAtoms(compilation.RemoveAllSyntaxTrees(), profiles);
+if (suite is "all" or "semantics" or "converted-atoms") ArrayQueryCases.VerifyConvertedAtoms(compilation.RemoveAllSyntaxTrees(), profiles);
 if (suite == "bit-positions") ScalarFunctionCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles, bitPositionsOnly: true);
 if (suite is "all" or "semantics" or "series")
     GenerateSeriesCases.Verify(compilation.RemoveAllSyntaxTrees(), profiles);

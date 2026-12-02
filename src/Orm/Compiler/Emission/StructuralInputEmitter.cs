@@ -25,6 +25,7 @@ internal static class StructuralInputEmitter
         }
         if (input.Method.ResultRuleId == "conditional.captured") return ConditionalInputEmitter.Build(input, site, owner, row);
         if (input.Method.ResultRuleId == "subquery.record-comparison") return SubqueryRecordEmitter.Build(input, site, owner, row);
+        if (input.Method.ResultRuleId is "atom.frozen-value" or "atom.erased-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted") return CheckedAtomEmitter.Build(input, owner, row);
         if (!input.RoutineValues.IsEmpty) return RoutineValueEmitter.Build(input, site, owner, row);
         if (input.MembershipList is not null || input.Method.ResultRuleId == "comparison.fixed-records") return FixedMembershipEmitter.Build(input, site, owner, row);
         if (input.Call.Syntax is not InvocationExpressionSyntax original || input.Root.Syntax is not ExpressionSyntax query ||

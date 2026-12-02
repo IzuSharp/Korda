@@ -165,6 +165,8 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadComparison(input, out var comparison)) return comparison;
         if (TryReadDocumentTable(input, out var rowSource)) return rowSource;
         if (TryReadDocument(input, out var document)) return document;
+        if (TryReadConvertedAtom(input, out var convertedAtom)) return convertedAtom;
+        if (TryReadCheckedAtom(input, out var checkedAtom)) return checkedAtom;
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
         if (TryReadStatements(input, out var statementsValue)) return statementsValue;
