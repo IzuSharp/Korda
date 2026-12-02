@@ -156,6 +156,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadDocument(input, out var document)) return document;
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
+        if (TryReadStatements(input, out var statementsValue)) return statementsValue;
         if (TryReadControl(input, out var control)) return control;
         if (input is IDelegateCreationOperation naming && type is INamedTypeSymbol { DelegateInvokeMethod: not null } &&
             naming.Parent is IArgumentOperation { Parameter.Ordinal: 1, Parent: IInvocationOperation view } &&
@@ -191,6 +192,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 {
                     ImmutableArray<SqlJsonEntry> entries => Array.AsReadOnly(entries.ToArray()),
                     ImmutableArray<NamedWindow> windows => Array.AsReadOnly(windows.ToArray()),
+                    ImmutableArray<IStatementPart> parts => Array.AsReadOnly(parts.ToArray()),
                     ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
                     ImmutableArray<SqlConstraint> constraints => Array.AsReadOnly(constraints.ToArray()),
                     ImmutableArray<SqlIndexKey> keys => Array.AsReadOnly(keys.ToArray()),
@@ -318,6 +320,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             "Korda.Orm.JoinColumnPair" => Materialize<JoinColumnPair>(),
             "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),
+            "Korda.Orm.IStatementPart" => Materialize<IStatementPart>(),
             "Korda.Orm.SqlStatement" => Materialize<SqlStatement>(),
             "Korda.Orm.Cte" => Materialize<Cte>(),
             "Korda.Orm.Table" => Materialize<Table>(),
