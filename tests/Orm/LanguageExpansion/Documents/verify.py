@@ -7,6 +7,7 @@ import ordered_json_arrays
 import mysql_json_value
 import sqlite_json_paths
 import sqlite_json_regex
+import sqlite_json_column_paths
 import postgres_json_value_defaults
 import mysql_document_paths
 import mysql_temporal_precision
@@ -55,6 +56,7 @@ def aggregate_profiles(family, row):
 
 def verify_sqlite(directory):
     sqlite_json_regex.verify_local(directory)
+    sqlite_json_column_paths.verify(directory)
     with sqlite3.connect(":memory:") as db:
         assert db.execute((directory / "Sqlite-inspection.sql").read_text()).fetchone() == (17, 23, "<r/>", 29)
         result = db.execute((directory / "sqlite.sql").read_text()).fetchone()
@@ -85,6 +87,7 @@ def verify_postgres(psql, directory):
     assert int(run("SHOW server_version_num")) // 10000 == 18
     postgres_json_value_defaults.verify(directory, run)
     sqlite_json_regex.verify_oracle(directory, run)
+    sqlite_json_column_paths.verify_oracle(directory, run)
     row = json.loads(run((directory / "postgres.sql").read_text()))
     assert row[:10] == [None, None, None, "A", "B", True, 3, None, False, None], row
     assert row[10:] == [[1], "[null, 1]", [1], '<r id="1">&lt;&amp;</r>', True, "&lt;&amp;", True,

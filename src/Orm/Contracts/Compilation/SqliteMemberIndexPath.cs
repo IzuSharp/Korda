@@ -9,10 +9,14 @@ internal static class SqliteMemberIndexPath
     internal static bool Accepts(string path)
     {
         var text = path.AsSpan().Trim(" \t\r\n".AsSpan());
-        int separator = text.IndexOfAny(" \t\r\n");
-        if (separator > 0 && (text[..separator].Equals("strict", StringComparison.OrdinalIgnoreCase) ||
-            text[..separator].Equals("lax", StringComparison.OrdinalIgnoreCase)))
-            text = text[separator..].TrimStart(" \t\r\n".AsSpan());
+        int root = text.IndexOf('$');
+        if (root > 0)
+        {
+            var mode = text[..root].TrimEnd(" \t\r\n".AsSpan());
+            if (!mode.Equals("strict", StringComparison.OrdinalIgnoreCase) && !mode.Equals("lax", StringComparison.OrdinalIgnoreCase))
+                return false;
+            text = text[root..];
+        }
         if (text.IsEmpty || text[0] != '$') return false;
 
         for (int i = 1; i < text.Length;)
