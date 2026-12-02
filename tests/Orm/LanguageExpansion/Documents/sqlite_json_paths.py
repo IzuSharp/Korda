@@ -5,7 +5,7 @@ import sqlite3
 
 def verify(db, directory):
     calls = []
-    for name in ("doc", "empty", "error"):
+    for name in ("doc", "empty", "error", "first", "next", "inner"):
         def tick(value, label=name):
             calls.append(label)
             return value
@@ -19,6 +19,15 @@ def verify(db, directory):
         value = db.execute(sql(case), params).fetchone()[0]
         assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
+
+    check("composed-case", ('{}', 1, "left", "right", "bad"), "left", ("doc", "first"))
+    check("composed-case", ('{}', 0, "left", "right", "bad"), "right", ("doc", "next"))
+    check("composed-case", ('{"n":"present"}', 0, "left", "right", "bad"), "present")
+    check("composed-case", ('invalid', 0, "left", "right", "bad"), "bad", ("doc", "error"))
+    check("composed-coalesce", ('{}', "left", "right"), "left", ("doc", "first"))
+    check("composed-coalesce", ('{}', None, "right"), "right", ("doc", "first", "next"))
+    check("composed-coalesce", ('{"n":null}', None, "right"), None)
+    check("nested-volatile", ('{"n":"outer"}',), "outer", ("inner", "doc"))
 
     for case in ("boolean", "boolean-sequence"):
         sequence = case.endswith("sequence")
@@ -264,3 +273,7 @@ def verify(db, directory):
     result = db.execute(sql("correlated") + " FROM outer_rows ORDER BY rowid").fetchall()
     assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
     assert calls == ["doc", "doc", "empty", "doc", "empty", "doc"], calls
+    calls.clear()
+    result = db.execute(sql("correlated-nested") + " FROM outer_rows ORDER BY rowid").fetchall()
+    assert result == [('3',), ('"row two"',), ('"row three"',), (None,)], result
+    assert calls == ["inner", "doc", "inner", "doc", "empty", "inner", "doc", "empty", "inner", "doc"], calls

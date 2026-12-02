@@ -28,11 +28,10 @@ internal static class SqliteJsonPathWriter
         if (inputType != Sql.JsonType.Descriptor && inputType != Sql.NullableJsonType.Descriptor)
             throw Reject("input", "The input requires the declared JSON text storage representation.");
         // An uncorrelated SQLite scalar subquery can be reused across outer rows. A
-        // direct column argument makes a scalar routine correlated, including a volatile
-        // routine. Other inputs require a proof that reuse is unobservable.
-        bool correlatedRoutine = document is NamedFunctionNode { Category: FunctionCategory.Scalar } routine
-            && routine.Arguments.Any(a => a is ColumnNode)
-            && routine.Arguments.All(a => a is LiteralNode or ParameterNode or ColumnNode);
+        // column in a scalar routine argument keeps even a volatile call correlated.
+        // Other inputs require a proof that reuse is unobservable.
+        bool column = false;
+        bool correlatedRoutine = document is NamedFunctionNode && RoutineInput(document, ref column) && column;
         if (!correlatedRoutine && !SqlSemanticBuilder.Effects(document).CanDuplicate)
             throw Reject("evaluation", "The document requires per-row evaluation without a proven outer column reference.");
         if (!LazyFallback(node.OnEmpty) || !LazyFallback(node.OnError))
@@ -165,6 +164,18 @@ internal static class SqliteJsonPathWriter
         END
         """;
 
+    // A scalar routine consumes all of its arguments. An outer column anywhere in that
+    // routine chain keeps the scalar subquery correlated even if the outer values repeat.
+    private static bool RoutineInput(SqlNode value, ref bool column)
+    {
+        if (value is ColumnNode) { column = true; return true; }
+        if (value is LiteralNode or ParameterNode) return true;
+        if (value is not NamedFunctionNode { Category: FunctionCategory.Scalar } call) return false;
+        foreach (var argument in call.Arguments)
+            if (!RoutineInput(argument, ref column)) return false;
+        return true;
+    }
+
     // CASE/COALESCE are lazy for scalar values. An aggregate or window expression
     // may evaluate its arguments before the selected result branch, even outside a subquery.
     private static bool LazyFallback(DocumentOutcome outcome) =>
@@ -172,9 +183,11 @@ internal static class SqliteJsonPathWriter
 
     private static bool Scalar(SqlNode node) => node switch
     {
-        LiteralNode or ParameterNode or ColumnNode => true,
-        AliasNode alias => Scalar(alias.Expression),
-        NullabilityNode nullable => Scalar(nullable.Value),
+        LiteralNode or ParameterNode or ColumnNode or TruthNode => true,
+        AliasNode or NullabilityNode or CastNode or CaseNode or CompareNode or NullTestNode or
+            NotNode or JunctionNode or ArithmeticNode or BetweenNode => QueryExpressions.Children(node).All(Scalar),
+        FunctionNode { Function: FunctionId.Coalesce or FunctionId.NullIf or FunctionId.Lower or FunctionId.Upper or FunctionId.Length } call =>
+            call.Arguments.All(Scalar),
         NamedFunctionNode { Category: FunctionCategory.Scalar } call => call.Arguments.All(Scalar),
         JsonConstructionNode { Operation: FunctionId.JsonArray or FunctionId.JsonObject } json =>
             json.Arguments.All(Scalar) && json.Members.All(m => Scalar(m.Key!) && Scalar(m.Value)),
