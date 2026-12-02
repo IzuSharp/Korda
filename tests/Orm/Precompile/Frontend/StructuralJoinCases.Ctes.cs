@@ -37,6 +37,7 @@ internal static partial class StructuralJoinCases
             using Korda.Orm;
             using Korda.Orm.Execution;
             class Cases {
+                int Body(OrmSession s) => Sql.Cte("body", Sql.Select(Sql.Literal(37))).GetQuery().Select!.Single(s);
                 long Opaque(OrmSession s, Func<IField, string> choose) =>
                     Sql.With("r", choose).As(Sql.Select(Sql.One())).SelectCount().Single(s);
                 int Repeated(OrmSession s) =>
@@ -49,7 +50,8 @@ internal static partial class StructuralJoinCases
         var catalog = MethodBindingCatalog.Core;
         var sites = FluentFrontend.Analyze(basis.AddSyntaxTrees(tree), tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default);
-        if (!sites.Select(site => site.Diagnostic?.Code).SequenceEqual(["ORMPC004", "ORMPC008"]))
+        if (sites[0].Plan?.StructuralQuery is null ||
+            !sites.Select(site => site.Diagnostic?.Code).SequenceEqual([null, "ORMPC004", "ORMPC008"]))
             throw new InvalidDataException("Unexpected CTE dispositions: " + string.Join(", ", sites.Select(site => site.Diagnostic)));
     }
 }
