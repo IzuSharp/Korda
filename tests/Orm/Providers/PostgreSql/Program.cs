@@ -53,6 +53,7 @@ internal static partial class Program
             await Advanced(connection, services);
             await Cidr(session, connection, services);
             await Inet(session, connection, services);
+            await LedgerDomain.ReferenceDomainChecks.Verify(connection);
             OptionalNetworkChecks.Verify(session);
             DriverRangeChecks.Verify(session);
             DriverRangeChecks.VerifyRaw(connection, services);

@@ -33,7 +33,8 @@ internal static class PostgresValueBinding
         }).ToImmutableArray();
         var expected = PostgresDeclarationRecipe.Closed.Select(recipe => new ReceiverOperation(recipe.Member, recipe.OperationId, recipe.AvailabilityId))
             .Append(PostgresDeclarationRecipe.RegisteredDomain).Append(PostgresDeclarationRecipe.RegisteredEnum)
-            .Concat(PostgresDeclarationRecipe.QualifiedExtensions).Concat(PostgresDriverRange.All.Select(range => range.Route));
+            .Concat(PostgresDeclarationRecipe.QualifiedExtensions).Concat(PostgresDriverRange.All.Select(range => range.Route))
+            .Append(PostgresDeclarationRecipe.ReferenceDomain);
         if (!actual.SequenceEqual(expected)) throw CatalogValidator.Invalid("Invalid declared PostgreSQL receiver table.");
         return actual;
     }

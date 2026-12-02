@@ -35454,14 +35454,16 @@
     {
       "OperationId": "pg-type.domain",
       "AvailabilityId": "default",
-      "State": "Unimplemented",
+      "State": "Native",
       "ValidatorIds": [
         "nested.closed-declaration"
       ],
       "LoweringRuleId": null,
       "Phase": "None",
-      "ReasonId": "postgresql.closed-provider-codec",
-      "RequiredCodecIds": [],
+      "ReasonId": null,
+      "RequiredCodecIds": [
+        "domain.base"
+      ],
       "Transport": "Any"
     },
     {

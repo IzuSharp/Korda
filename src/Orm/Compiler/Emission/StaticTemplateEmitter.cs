@@ -47,7 +47,7 @@ internal static partial class StaticTemplateEmitter
         var descriptor = type.Descriptor;
         string carrier = type.Keyword;
         if (descriptor.Nullability == SqlNullability.Nullable && (descriptor.ClrIdentity == SqlTypes.Text.Descriptor.ClrIdentity ||
-            descriptor.ClrIdentity == SqlTypes.Binary.Descriptor.ClrIdentity || declaration.ExtensionName is not null)) carrier += "?";
+            descriptor.ClrIdentity == SqlTypes.Binary.Descriptor.ClrIdentity || declaration.ExtensionName is not null || declaration.IsReferenceDomain)) carrier += "?";
         string family = declaration.ExtensionName is not null || declaration.NetworkName is not null ? declaration.Member : declaration.DomainName is not null ? "Domain" : "Enum";
         string identifier = $"{Orm}Sql.Name({Literal(name.Segments[0])}, {Literal(name.Segments[1])})";
         return $"{Orm}Sql.PostgresType<{carrier}>({Orm}PostgresTypeFamily.{family}, {identifier}, {Literal(declaration.CodecId)}, " +
@@ -110,7 +110,7 @@ internal static partial class StaticTemplateEmitter
             template.TemplateId.Value is not { Length: 64 } id || id.Any(c => !char.IsAsciiDigit(c) && c is not (>= 'a' and <= 'f')))
             throw RewriteVerifier.Invalid("Inconsistent flat template metadata.");
 
-        if (singleColumnType?.EndsWith('?') == true && result.Columns[0].Type.RuntimeClrType is { IsValueType: false })
+        if (singleColumnType?.EndsWith('?') == true && (portable?.IsReferenceDomain == true || result.Columns[0].Type.RuntimeClrType is { IsValueType: false }))
             singleColumnType = singleColumnType[..^1];
         if (portable is not null && (!portable.UsesPortableCarrier || result.Columns is not [var only] ||
             only.Type != portable.ValueType.Descriptor || only.ConversionId != portable.CodecId || singleColumnType != portable.ValueType.Keyword ||
