@@ -63,6 +63,7 @@ internal static class ExplicitListCases
         }
         var rewritten = RewriteVerifier.Apply(compilation, edits);
         VerifyEmptyBinding(rewritten, sites[1].Site.SiteId, profiles.Length);
+        VerifyNestedLists(basis, profiles);
         VerifyRecords(basis, profiles);
     }
 
@@ -78,6 +79,8 @@ internal static class ExplicitListCases
             var site = context.LoadFromStream(image).GetType("Korda.Orm.Generated.Site_" + siteId, throwOnError: true)!;
             var args = site.GetNestedType("Args", BindingFlags.NonPublic)!;
             var source = site.GetNestedType("Source", BindingFlags.NonPublic)!;
+            var handles = site.GetNestedType("Handles", BindingFlags.NonPublic)!;
+            object Source(ListParam<int> handle) => Activator.CreateInstance(source, Activator.CreateInstance(handles, handle), null)!;
             var list = Sql.ListParam("test", SqlTypes.Int32);
             var wrong = Sql.ListParam("wrong", SqlTypes.Define<int>(SqlTypes.Int32.Descriptor with { Id = new SqlTypeId("other") }));
             var values = ParameterValues.Empty.WithList(list, Array.Empty<int>());
@@ -86,13 +89,13 @@ internal static class ExplicitListCases
             {
                 var read = site.GetMethod("Read" + i, methods)!;
                 var validate = site.GetMethod("Validate" + i, methods)!;
-                var from = Activator.CreateInstance(source, list, null)!;
+                var from = Source(list);
                 var validated = read.Invoke(null, [from, values]);
                 validate.Invoke(null, [validated]);
                 ExpectBind(() => validate.Invoke(null, [Activator.CreateInstance(args)]), "KORM-BIND-001");
                 ExpectBind(() => read.Invoke(null, [from, ParameterValues.Empty]), "KORM-BIND-001");
                 ExpectBind(() => read.Invoke(null, [from, ParameterValues.Empty.WithList(list, new[] { 1 })]), "KORM-BIND-003");
-                var other = Activator.CreateInstance(source, wrong, null)!;
+                var other = Source(wrong)!;
                 ExpectBind(() => read.Invoke(null, [other, ParameterValues.Empty.WithList(wrong, Array.Empty<int>())]), "KORM-BIND-002");
             }
         }
@@ -104,6 +107,63 @@ internal static class ExplicitListCases
             catch (TargetInvocationException error) when (error.InnerException is KordaOrmException { Operation: "Bind" } bind && bind.Code == code) { return; }
             throw new InvalidDataException("The generated empty list binding did not report " + code);
         }
+    }
+
+    private static void VerifyNestedLists(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)
+    {
+        const string source = """
+            using Korda.Orm; using Korda.Orm.Execution;
+            class NestedMembership {
+                public bool? Nested(SqlProfile p, ParameterValues v, OrmSession s) {
+                    var table = Table.Define(Sql.Name("membership_records"));
+                    var id = table.Column("n", SqlTypes.Int32);
+                    var a = Sql.ListParam("id", SqlTypes.Int32);
+                    var b = Sql.ListParam("bools", SqlTypes.NullableBoolean);
+                    return SqlRenderer.Render(Sql.Select(Sql.Field(Sql.Field(id.In(a)).In(b))).From(table), p,
+                        RenderShape.Empty.WithList(b, 0).WithList(a, 2)).Bind(v).First(s);
+                }
+                public bool? Physical(SqlProfile p, int value, OrmSession s) {
+                    var table = Table.Define(Sql.Name("membership_records"));
+                    var id = table.Column("n", SqlTypes.Int32);
+                    var a = Sql.ListParam("id", SqlTypes.Int32);
+                    var b = Sql.ListParam("bools", SqlTypes.NullableBoolean);
+                    return SqlRenderer.RenderAndBind(Sql.Select(Sql.Field(Sql.Field(id.In(a)).In(b))).From(table), p,
+                        ParameterValues.Empty.WithList(b, new bool?[] { true }).WithList(a, new[] { value, 2 })).First(s);
+                }
+                public int Inline(int value, OrmSession s) => Sql.Select(Sql.Literal(value)).First(s);
+                public bool? Expanded(System.Collections.Generic.IEnumerable<int> values, OrmSession s) =>
+                    Sql.Select(Sql.Field(Sql.One().In(values))).First(s);
+            }
+            """;
+        var text = SourceText.From(source, Encoding.UTF8, SourceHashAlgorithm.Sha256);
+        var tree = CSharpSyntaxTree.ParseText(text, path: Path.GetFullPath("NestedMembership.cs"));
+        var compilation = basis.AddSyntaxTrees(tree);
+        var errors = compilation.GetSemanticModel(tree).GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).ToArray();
+        if (errors.Length != 0) throw new InvalidDataException(string.Join("\n", errors.AsEnumerable()));
+        var catalog = MethodBindingCatalog.Core;
+        var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
+            SqlPrecompilePolicy.Require, profiles, catalog.Bindings, catalog.Matches, default)
+            .Where(site => site.Site.TerminalSymbolId.StartsWith("M:Korda.Orm.Execution.QueryExecutionExtensions.First`", StringComparison.Ordinal)).ToArray();
+        if (sites.Length != 4 || sites.Skip(2).Any(site => site.Plan is not null || site.Diagnostic is null))
+            throw new InvalidDataException("A runtime literal or unknown expanded list entered a fixed template.");
+        var edits = new List<SiteReplacement>();
+        for (int i = 0; i < 2; i++)
+        {
+            if (sites[i].Plan is not { Variants: [var variant] } plan || plan.CaptureReplayPlan?.ListShapes is not
+                [{ LogicalSlot: 0, ExpectedCount: 2 }, { LogicalSlot: 1, ExpectedCount: var outerCount }] || outerCount != i)
+                throw new InvalidDataException("Nested logical membership order changed: " + sites[i].Diagnostic);
+            foreach (var template in variant.Templates.Values)
+            {
+                if (template.ListParameters is not [{ Count: 2 } first, var second] || second.Count != i ||
+                    first.ElementType != SqlTypes.Int32.Descriptor || second.ElementType != SqlTypes.NullableBoolean.Descriptor ||
+                    !template.Parameters.Select(p => (p.Slot, p.ElementIndex)).SequenceEqual(i == 0 ? [] :
+                        new[] { (first.Slot, 0), (first.Slot, 1), (second.Slot, 0) }))
+                    throw new InvalidDataException("A logical list was erased, reordered, or emitted as the wrong physical slot.");
+            }
+            if (!CompiledSiteEmitter.TryEmit(compilation, plan, out var edit, out var diagnostic)) throw new InvalidDataException(diagnostic);
+            edits.Add(edit);
+        }
+        RewriteVerifier.Apply(compilation, edits);
     }
 
     private static void VerifyRecords(CSharpCompilation basis, ImmutableArray<ProfileCandidate> profiles)

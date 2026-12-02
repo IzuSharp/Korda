@@ -15,18 +15,13 @@ internal static class ExplicitListCompiler
     {
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
-        var shape = RenderShape.Empty.WithList(new SlotId(1), list.Descriptor, list.Count);
+        var shape = RenderShape.Empty;
+        foreach (var handle in list.Lists)
+            shape = shape.WithList(handle.Shape.Slot, handle.Shape.ElementType, handle.Shape.Count);
         var accepted = ProfileLowering.Render(profiles, SessionProfileFacts.ExactFactoryProfile(binding.Profile, model, token),
             p => SqlRenderer.Compile(list.Body, p, shape), rejected, token, knownSource: "render");
-        foreach (var (candidate, t) in accepted)
-        {
-            if (t.Lists is not [var logical] || logical.Slot.Value != 1 || logical.ElementType != list.Descriptor || logical.Count != list.Count ||
-                t.Parameters.Any(p => p.Slot != logical.Slot || p.Type != logical.ElementType || (uint)p.ElementIndex >= (uint)list.Count))
-                throw new InvalidOperationException("The rendered list and its fixed element bindings disagree.");
-            templates.Add(candidate.Name, new(t.Id, t.Sql, candidate.Profile, t.Parameters, t.Lists, t.Result) { AppliedRuleIds = t.AppliedRules });
-            layouts.Add(new(0, candidate.Name), new(t.Id, [0], [.. t.Parameters.Select(p => new OccurrenceTokenBinding(p.Ordinal, 0, p.ElementIndex,
-                TokenSourceKind.ExplicitParameterInput, p.ElementIndex + 1, p.ElementIndex))]));
-        }
+        var usedElements = accepted.SelectMany(x => x.Template.Parameters).Select(p => (p.Slot, p.ElementIndex))
+            .Distinct().ToLookup(element => element.Slot, element => element.ElementIndex);
 
         var steps = ImmutableArray.CreateBuilder<EvaluationStep>();
         int Step(EvaluationStepKind kind, IOperation operation, params int[] dependencies)
@@ -35,9 +30,14 @@ internal static class ExplicitListCompiler
             steps.Add(new(ordinal, kind, operation.Syntax.Span, [.. dependencies], operation.Type));
             return ordinal;
         }
-        var handle = binding.Handles.Single();
-        int handleStep = Step(EvaluationStepKind.Value, handle);
-        int profile = Step(EvaluationStepKind.Value, binding.Profile, handleStep);
+        var handleSteps = new Dictionary<ILocalSymbol, int>(SymbolEqualityComparer.Default);
+        int lastHandleStep = -1;
+        foreach (var reference in list.SourceReads)
+        {
+            lastHandleStep = Step(EvaluationStepKind.Value, reference, lastHandleStep < 0 ? [] : [lastHandleStep]);
+            handleSteps.TryAdd(reference.Local, lastHandleStep);
+        }
+        int profile = Step(EvaluationStepKind.Value, binding.Profile, lastHandleStep);
         int extent = Step(EvaluationStepKind.Value, list.ShapeSource, profile);
         int rendered = Step(EvaluationStepKind.Guard, binding.Render, extent);
         int values = binding.Combined ? extent : Step(EvaluationStepKind.Value, binding.Values, rendered);
@@ -46,17 +46,47 @@ internal static class ExplicitListCompiler
         foreach (var arg in terminal.Arguments.Where(a => a.Parameter!.Ordinal != 0 && a.ArgumentKind != ArgumentKind.DefaultValue))
             previous = Step(EvaluationStepKind.TerminalArgument, arg.Value, previous);
         var inputs = ImmutableArray.CreateBuilder<ExplicitParameterInput>();
-        inputs.Add(Input(ExplicitInputKind.ListShape, -1, null));
-        for (int i = 0; i < list.Count; i++) inputs.Add(Input(ExplicitInputKind.ListElement, i, i));
-        ExplicitParameterInput Input(ExplicitInputKind kind, int index, int? result) => new(inputs.Count, 0, kind, 0, list.Carrier,
-            list.Descriptor, handle, handle.Syntax.Span, handleStep, binding.Values, binding.Values.Syntax.Span, values, index, list.Count, result);
+        var shapeInputs = new Dictionary<SlotId, ExplicitParameterInput>();
+        var elementInputs = new Dictionary<(SlotId, int), ExplicitParameterInput>();
+        foreach (var handle in list.Lists)
+        {
+            var logical = handle.Shape;
+            int logicalSlot = checked((int)logical.Slot.Value - 1);
+            ExplicitParameterInput Input(ExplicitInputKind kind, int index, int? result) => new(inputs.Count, 0, kind,
+                logicalSlot, handle.Carrier, logical.ElementType, handle.Reference, handle.Reference.Syntax.Span,
+                handleSteps[handle.Reference.Local], binding.Values, binding.Values.Syntax.Span, values, index, logical.Count, result);
+            var shapeInput = Input(ExplicitInputKind.ListShape, -1, null);
+            shapeInputs.Add(logical.Slot, shapeInput);
+            inputs.Add(shapeInput);
+            foreach (int index in usedElements[logical.Slot].Order())
+            {
+                var item = Input(ExplicitInputKind.ListElement, index, elementInputs.Count);
+                elementInputs.Add((logical.Slot, index), item);
+                inputs.Add(item);
+            }
+        }
+        foreach (var (candidate, t) in accepted)
+        {
+            if (t.Lists.Any(logical => !shapeInputs.TryGetValue(logical.Slot, out var input) ||
+                input.Descriptor != logical.ElementType || input.ExpectedCount != logical.Count))
+                throw new InvalidOperationException("The rendered list and its fixed element bindings disagree.");
+            templates.Add(candidate.Name, new(t.Id, t.Sql, candidate.Profile, t.Parameters, t.Lists, t.Result) { AppliedRuleIds = t.AppliedRules });
+            var occurrences = ImmutableArray.CreateBuilder<OccurrenceTokenBinding>();
+            foreach (var parameter in t.Parameters)
+            {
+                var input = elementInputs[(parameter.Slot, parameter.ElementIndex)];
+                occurrences.Add(new(parameter.Ordinal, input.LogicalSlot, input.ElementIndex, TokenSourceKind.ExplicitParameterInput,
+                    input.InputId, input.ResultTokenOrdinal!.Value));
+            }
+            layouts.Add(new(0, candidate.Name), new(t.Id, [.. t.Lists.Select(l => shapeInputs[l.Slot].InputId)], occurrences.ToImmutable()));
+        }
         var boundary = new BindingBoundaryPlan(0, binding.Combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind,
             RuntimeValuePlanner.Describe(binding.Bind, binding.BindMethod, model, token), binding.Bind.Syntax.Span, [rendered, values],
             bound, profile, values, [.. inputs.Select(i => i.InputId)], layouts.ToImmutable(), 0, site.SourceSpan, site.SiteId, OwnershipProof.SingleUseRegion, false);
         string row = ClrIdentityBuilder.FromSymbol(terminal.TargetMethod.TypeArguments.Single(), model.Compilation).CanonicalName;
         var replay = new CaptureReplayPlan(site.TerminalSymbolId, binding.Recipes, [],
-            [.. inputs.Where(i => i.SourceKind == ExplicitInputKind.ListElement).Select(i => new ReplayBinding(0, i.InputId, i.ElementIndex, list.Count))],
-            [new(0, 0, null, list.Count)], [boundary], [.. steps.Select(s => s.Ordinal)], [rendered], row);
+            [.. inputs.Where(i => i.SourceKind == ExplicitInputKind.ListElement).Select(i => new ReplayBinding(i.LogicalSlot, i.InputId, i.ElementIndex, i.ExpectedCount))],
+            [.. inputs.Where(i => i.SourceKind == ExplicitInputKind.ListShape).Select(i => new ReplayBinding(i.LogicalSlot, i.InputId, null, i.ExpectedCount))], [boundary], [.. steps.Select(s => s.Ordinal)], [rendered], row);
         return new(site, [], steps.ToImmutable(), [], inputs.ToImmutable(), [boundary],
             [new([], 0, list.Body.Node, [], templates.ToImmutable())], "Args_" + site.SiteId, list.Body.Projection.Shape, row, [],
             [.. accepted.Select(p => p.Candidate)], replay, "Entry_" + site.SiteId) { ExplicitScalar = binding };

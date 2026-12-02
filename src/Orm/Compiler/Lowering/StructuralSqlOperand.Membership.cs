@@ -7,20 +7,20 @@ namespace Korda.Orm.Compiler.Lowering;
 
 internal sealed partial class StructuralSqlOperand
 {
-    internal (ILocalSymbol Handle, SqlTypeDescriptor Element)? DeclaredList { get; init; }
+    internal IReadOnlyDictionary<ILocalSymbol, ListParameterShape>? DeclaredLists { get; init; }
     internal ListParameterShape? MembershipList { get; private set; }
 
     private bool TryReadMembership(IOperation source, out object? result)
     {
         if (TryReadRecordMembership(source, out result)) return true;
-        if (source is IInvocationOperation retained && DeclaredList is { } declaration &&
+        if (source is IInvocationOperation retained && DeclaredLists is { } lists &&
             matcher.Match(retained.TargetMethod).Binding is { ResultRuleId: "comparison.declared-list" } use &&
             retained.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray() is [var value, { Value: ILocalReferenceOperation handle }] &&
-            SymbolEqualityComparer.Default.Equals(handle.Local, declaration.Handle) && Read(value.Value, value.Parameter!.Type) is IField receiver)
+            lists.TryGetValue(handle.Local, out var declared) && Read(value.Value, value.Parameter!.Type) is IField receiver)
         {
-            SqlSemanticBuilder.RequireMatch(receiver.TypeDescriptor, declaration.Element, "In.Element");
+            SqlSemanticBuilder.RequireMatch(receiver.TypeDescriptor, declared.ElementType, "In.Element");
             var retainedField = SqlFieldOperand.From(receiver);
-            result = new Condition(SqlSemanticBuilder.In(retainedField.Node, new SlotId(1), declaration.Element,
+            result = new Condition(SqlSemanticBuilder.In(retainedField.Node, declared.Slot, declared.ElementType,
                 retained.TargetMethod.Name == nameof(FieldOperations.NotIn)), retainedField.Captured);
             recipes.Add(use.ReplayRecipeId!);
             IncludesStructuralQuery = true;

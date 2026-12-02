@@ -43,6 +43,26 @@ internal static class CompiledMembershipQueries
             ParameterValues.Empty.WithList(items, new[] { first(), second() })).First(session());
     }
 
+    internal static bool? NestedEmpty(SqlProfile profile, Func<ListParam<int>, ListParam<bool?>, ParameterValues> values, Func<OrmSession> session)
+    {
+        var table = Table.Define(Sql.Name("membership_records"));
+        var id = table.Column("n", SqlTypes.Int32);
+        var ids = Sql.ListParam("items", SqlTypes.Int32);
+        var predicates = Sql.ListParam("matches", SqlTypes.NullableBoolean);
+        return SqlRenderer.Render(Sql.Select(Sql.Field(Sql.Field(id.In(ids)).In(predicates))).From(table), profile,
+            RenderShape.Empty.WithList(predicates, 0).WithList(ids, 2)).Bind(values(ids, predicates)).First(session());
+    }
+
+    internal static bool? NestedValues(SqlProfile profile, Func<bool?> outer, Func<int> inner, Func<OrmSession> session)
+    {
+        var table = Table.Define(Sql.Name("membership_records"));
+        var id = table.Column("n", SqlTypes.Int32);
+        var ids = Sql.ListParam("items", SqlTypes.Int32);
+        var predicates = Sql.ListParam("matches", SqlTypes.NullableBoolean);
+        return SqlRenderer.RenderAndBind(Sql.Select(Sql.Field(Sql.Field(id.In(ids)).In(predicates))).From(table), profile,
+            ParameterValues.Empty.WithList(predicates, new bool?[] { outer() }).WithList(ids, new[] { inner(), 2 })).First(session());
+    }
+
     internal static bool? PhysicalRecord(OrmSession session)
     {
         var table = Table.Define(Sql.Name("membership_records"));
