@@ -8,7 +8,11 @@ internal sealed record WindowHandle(ILocalSymbol Local, ITypeSymbol Carrier, str
 internal sealed record WindowRawInput(IInvocationOperation Call, MethodBinding Method, IArgumentOperation Argument, ScalarValueType Carrier, SqlTypeDescriptor Descriptor);
 internal sealed record BoundMembership(Query<object> Body, ITypeSymbol Carrier, SqlTypeDescriptor Descriptor,
     int Count, IOperation ShapeSource);
-internal sealed record BoundWindow(Query<object> Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw = null);
+internal abstract record BoundHandles(ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw);
+internal sealed record BoundWindow(Query<object> Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, WindowRawInput? Raw = null)
+    : BoundHandles(Parameters, Inputs, Raw);
+internal sealed record BoundMutationHandles(Mutation Body, ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs,
+    ImmutableArray<ILocalReferenceOperation> Declarations) : BoundHandles(Parameters, Inputs, null);
 
 internal sealed record ExplicitScalarBinding(IInvocationOperation Render, IInvocationOperation Bind, IInvocationOperation Query,
     ImmutableArray<ILocalReferenceOperation> Handles, IOperation Profile, IOperation Values,
@@ -17,6 +21,9 @@ internal sealed record ExplicitScalarBinding(IInvocationOperation Render, IInvoc
     internal (ControlStatementKind Kind, SqlName Name)? Setting { get; init; }
     internal BoundMembership? Membership { get; init; }
     internal BoundWindow? Window { get; init; }
+    internal BoundMutationHandles? Mutation { get; init; }
+    internal BoundHandles? ParameterGroup => (BoundHandles?)Mutation ?? Window;
+    internal bool IsCommand => Setting.HasValue || Mutation is not null;
     internal MethodBinding? Page { get; init; }
     internal bool Combined => ReferenceEquals(Render, Bind);
     internal int ProjectionReads => Handles.Length - (Page is null ? 0 : 1);

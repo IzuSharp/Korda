@@ -27,6 +27,54 @@ internal static class ExplicitQueryProof
         if (handles.IsEmpty || query.DescendantsAndSelf().Where(Outer).Any(op => op is IInstanceReferenceOperation or IParameterReferenceOperation or IAnonymousFunctionOperation))
             return null;
         if (mixed && handles.Any(handle => !mixedCalls[0].Call.Syntax.Span.Contains(handle.Syntax.Span))) return null;
+        if (ReadParameters(handles, mixed ? 2 : 1, terminal, model, matcher, token) is not { } slots) return null;
+        var (parameters, inputs, known) = slots;
+
+        // The replacement keeps every immutable handle read. Only closed, allocation-free
+        // Fluent operations may move into the ordinary profile-replay expression.
+        var recipes = ImmutableArray.CreateBuilder<string>();
+        using var ids = new RelationId.AllocationScope();
+        WindowRawInput? raw = null;
+        (IOperation, IField)? symbolic = null;
+        if (rawArgument is not null)
+        {
+            var call = mixedCalls[0].Call;
+            var fieldReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>(), known);
+            if (ScalarValueType.Find(rawArgument.Parameter!.Type) is not { } carrier ||
+                !fieldReader.TryRead(call.Arguments.Single(a => a.Parameter!.Ordinal == 0), out var value, out _))
+                return null;
+            var type = value switch
+            {
+                StructuralCase.IStage stage when mixedCalls[0].Binding!.ResultRuleId == "conditional.mixed" =>
+                    rawArgument.Parameter.Name == "match" ? stage.OperandType : stage.ResultType,
+                IField source when mixedCalls[0].Binding!.ResultRuleId == "comparison.mixed" || rawArgument.Parameter.Ordinal == 2 => source.TypeDescriptor,
+                IField => SqlTypes.Int32.Descriptor,
+                _ => null
+            };
+            if (type is null) return null;
+            if (type != carrier.Descriptor && !(type == SqlTypes.NullableText.Descriptor && carrier.Descriptor == SqlTypes.Text.Descriptor)) return null;
+            var placeholder = SqlSemanticBuilder.Parameter(new SlotId(1), type);
+            var frozen = StructuralArrayModel.RecoverField(new SqlFieldOperand(placeholder, ParameterValues.Empty, type), type, rawArgument);
+            symbolic = (rawArgument.Value, frozen);
+            raw = new(call, mixedCalls[0].Binding!, rawArgument, carrier, type);
+        }
+        var reader = new StructuralSqlOperand(matcher, recipes, known, symbolic);
+        try
+        {
+            if (reader.Read(query, query.Type!) is not Query<object> body || !reader.IncludesStructuralQuery ||
+                ids.Used != 0 || reader.TableReads.Count != 0 || body.Projection.Shape.Columns.Length != 1) return null;
+            recipes.Add(renderMethod.ReplayRecipeId!);
+            if (!combined) recipes.Add(bindMethod.ReplayRecipeId!);
+            return new(render, bind, query, handles, profile, bind.Arguments[combined ? 2 : 1].Value, bindMethod, result, recipes.ToImmutable())
+                { Window = new(body, parameters, inputs, raw) };
+        }
+        catch (Exception e) when (e is StructuralSqlOperand.Unproved or ArgumentException or KordaOrmException) { return null; }
+    }
+
+    internal static (ImmutableArray<WindowHandle> Parameters, ImmutableArray<int> Inputs, Dictionary<ILocalSymbol, WindowHandle> Known)?
+        ReadParameters(ImmutableArray<ILocalReferenceOperation> handles, int firstSlot, IInvocationOperation terminal,
+            SemanticModel model, KnownMethodMatcher matcher, CancellationToken token)
+    {
         var inputs = ImmutableArray.CreateBuilder<int>();
         var parameters = ImmutableArray.CreateBuilder<WindowHandle>();
         var known = new Dictionary<ILocalSymbol, WindowHandle>(SymbolEqualityComparer.Default);
@@ -43,7 +91,7 @@ internal static class ExplicitQueryProof
                     read.Local.RefKind != RefKind.None ||
                     variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                     ExplicitBindingProof.HasWrite(block, read.Local, model, token)) return null;
-                var id = new SlotId(parameters.Count + (mixed ? 2L : 1L));
+                var id = new SlotId(parameters.Count + firstSlot);
                 string sourceType;
                 IField? field;
                 if ((carrier.SpecialType == SpecialType.System_UInt64 ? ScalarValueType.UInt64 : ScalarValueType.Find(carrier)) is { } scalar)
@@ -89,44 +137,6 @@ internal static class ExplicitQueryProof
             inputs.Add(parameters.IndexOf(handle));
         }
 
-        // The replacement keeps every immutable handle read. Only closed, allocation-free
-        // Fluent operations may move into the ordinary profile-replay expression.
-        var recipes = ImmutableArray.CreateBuilder<string>();
-        using var ids = new RelationId.AllocationScope();
-        WindowRawInput? raw = null;
-        (IOperation, IField)? symbolic = null;
-        if (rawArgument is not null)
-        {
-            var call = mixedCalls[0].Call;
-            var fieldReader = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>(), known);
-            if (ScalarValueType.Find(rawArgument.Parameter!.Type) is not { } carrier ||
-                !fieldReader.TryRead(call.Arguments.Single(a => a.Parameter!.Ordinal == 0), out var value, out _))
-                return null;
-            var type = value switch
-            {
-                StructuralCase.IStage stage when mixedCalls[0].Binding!.ResultRuleId == "conditional.mixed" =>
-                    rawArgument.Parameter.Name == "match" ? stage.OperandType : stage.ResultType,
-                IField source when mixedCalls[0].Binding!.ResultRuleId == "comparison.mixed" || rawArgument.Parameter.Ordinal == 2 => source.TypeDescriptor,
-                IField => SqlTypes.Int32.Descriptor,
-                _ => null
-            };
-            if (type is null) return null;
-            if (type != carrier.Descriptor && !(type == SqlTypes.NullableText.Descriptor && carrier.Descriptor == SqlTypes.Text.Descriptor)) return null;
-            var placeholder = SqlSemanticBuilder.Parameter(new SlotId(1), type);
-            var frozen = StructuralArrayModel.RecoverField(new SqlFieldOperand(placeholder, ParameterValues.Empty, type), type, rawArgument);
-            symbolic = (rawArgument.Value, frozen);
-            raw = new(call, mixedCalls[0].Binding!, rawArgument, carrier, type);
-        }
-        var reader = new StructuralSqlOperand(matcher, recipes, known, symbolic);
-        try
-        {
-            if (reader.Read(query, query.Type!) is not Query<object> body || !reader.IncludesStructuralQuery ||
-                ids.Used != 0 || reader.TableReads.Count != 0 || body.Projection.Shape.Columns.Length != 1) return null;
-            recipes.Add(renderMethod.ReplayRecipeId!);
-            if (!combined) recipes.Add(bindMethod.ReplayRecipeId!);
-            return new(render, bind, query, handles, profile, bind.Arguments[combined ? 2 : 1].Value, bindMethod, result, recipes.ToImmutable())
-                { Window = new(body, parameters.ToImmutable(), inputs.ToImmutable(), raw) };
-        }
-        catch (Exception e) when (e is StructuralSqlOperand.Unproved or ArgumentException or KordaOrmException) { return null; }
+        return (parameters.ToImmutable(), inputs.ToImmutable(), known);
     }
 }

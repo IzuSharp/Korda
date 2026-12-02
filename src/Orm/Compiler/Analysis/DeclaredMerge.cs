@@ -9,12 +9,13 @@ namespace Korda.Orm.Compiler.Analysis;
 internal static partial class NameInspectionLiteral
 {
     private static object StandardMerge(IInvocationOperation call, MethodBinding binding, KnownMethodMatcher matcher,
-        ImmutableArray<MethodBinding>.Builder bindings)
+        ImmutableArray<MethodBinding>.Builder bindings, Func<IOperation, object?>? resolve = null)
     {
+        resolve ??= value => Declaration(value, matcher, bindings);
         var method = call.TargetMethod;
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
         object? state = method.ContainingType.Name == nameof(Sql) && method.Name == nameof(Sql.Set)
-            ? null : Declaration(call.Instance ?? args[0], matcher, bindings);
+            ? null : resolve(call.Instance ?? args[0]);
         int i = call.Instance is null ? 1 : 0;
         object result = (state, method.Name) switch
         {
@@ -60,7 +61,7 @@ internal static partial class NameInspectionLiteral
         return result;
 
         Assignment[] Assignments(IOperation value) => [.. Elements(value, "Korda.Orm.Assignment")
-            .Select(v => Declaration(v, matcher, bindings) as Assignment ?? throw new UnprovenOperand())];
+            .Select(v => resolve(v) as Assignment ?? throw new UnprovenOperand())];
         Assignment Assignment(IOperation left, IOperation right) =>
             Sql.AssignField(ClosedField(left, matcher, bindings), ClosedField(right, matcher, bindings));
         TableLike Relation(IOperation value) => Declaration(value, matcher, bindings) as TableLike ?? throw new UnprovenOperand();
