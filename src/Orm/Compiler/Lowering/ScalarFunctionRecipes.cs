@@ -109,6 +109,7 @@ internal static class ScalarFunctionRecipes
         ["scalar.offsetDateTime"] = FunctionId.OffsetDateTime,
         ["scalar.overlay"] = FunctionId.Overlay,
         ["scalar.position"] = FunctionId.Position,
+        ["scalar.e"] = FunctionId.E,
         ["scalar.pi"] = FunctionId.Pi,
         ["scalar.rand"] = FunctionId.Rand,
         ["scalar.tau"] = FunctionId.Tau,
