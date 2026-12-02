@@ -130,7 +130,7 @@ internal sealed partial class StructuralSqlOperand
                 call.Arguments.Single(a => a.Parameter!.Ordinal == 0).Value is { ConstantValue.HasValue: true } constant &&
                 ScalarExpressionPlanner.UsesFixedDescriptor(model, call.Arguments.Single(a => a.Parameter!.Ordinal == 1).Value, scalar.Member))
             {
-                var retained = StructuralDocumentConstructor.WithType(scalar.Descriptor, new DeclaredLiteral(constant.ConstantValue.Value, call), call);
+                var retained = ClosedTypedLiteral(scalar.Descriptor, constant.ConstantValue.Value, call);
                 recipes.Add(typedLiteral.ReplayRecipeId);
                 return (IField)retained;
             }
@@ -146,7 +146,7 @@ internal sealed partial class StructuralSqlOperand
                 else descriptor = Read(argument.Value, argument.Parameter.Type) as SqlTypeDescriptor;
             }
             if (descriptor is null) throw UnknownTypedLiteral(call);
-            var typed = StructuralDocumentConstructor.WithType(descriptor, new DeclaredLiteral(raw, call), call);
+            var typed = ClosedTypedLiteral(descriptor, raw, call);
             recipes.Add(typedLiteral.ReplayRecipeId);
             return (IField)typed;
         }
@@ -187,6 +187,9 @@ internal sealed partial class StructuralSqlOperand
         }
         return field;
     }
+    internal static IField ClosedTypedLiteral(SqlTypeDescriptor descriptor, object? value, IOperation source) =>
+        (IField)StructuralDocumentConstructor.WithType(descriptor, new DeclaredLiteral(value, source), source);
+
     private sealed record DeclaredLiteral(object? Value, IOperation Source) : StructuralDocumentConstructor.ITypeOperation
     {
         public object Run<T>(SqlType<T> type) => Value is T typed ? Sql.Literal(typed, type) :
