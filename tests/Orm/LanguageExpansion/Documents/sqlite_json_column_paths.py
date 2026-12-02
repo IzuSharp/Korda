@@ -47,7 +47,7 @@ def verify(directory):
                 assert [v for v, in db.execute(sql)] == [expected, "2"], (case, path)
                 assert calls == ([path, "$.items[1]"] if case.stem.endswith("-tick") else []), (case, calls)
             calls.clear()
-            assert not db.execute(sql.replace("ORDER BY", "WHERE id<0 ORDER BY")).fetchall()
+            assert not db.execute(sql.removesuffix(" ORDER BY id") + " WHERE id<0 ORDER BY id").fetchall()
             assert not calls, (case, calls)
             db.execute("UPDATE path_rows SET p='$.items[0]' WHERE id=1")
 
