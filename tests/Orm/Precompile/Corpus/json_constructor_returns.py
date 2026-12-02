@@ -5,14 +5,14 @@ from scalar_operators import documentation_id
 
 INPUTS = {
     "JSONArrayReturningStep": {
-        "Array": 'Sql.JsonArray(Sql.Value(value), Sql.Literal((string?)null)).NullOnNull()'
+        "Array": 'Sql.JsonArray(Sql.Value(value, SqlTypes.NullableText), Sql.Literal((string?)null, SqlTypes.NullableText)).NullOnNull()'
     },
     "JSONArrayQueryReturningStep": {
-        "Query": 'Sql.JsonArray(Sql.Select(Sql.Value(value))).NullOnNull()',
-        "Empty": 'Sql.JsonArray(Sql.Select(Sql.Value(value)).Where(Sql.Literal(0).Eq(1))).NullOnNull()'
+        "Query": 'Sql.JsonArray(Sql.Select(Sql.Value(value, SqlTypes.NullableText))).NullOnNull()',
+        "Empty": 'Sql.JsonArray(Sql.Select(Sql.Value(value, SqlTypes.NullableText)).Where(Sql.Literal(0).Eq(1))).NullOnNull()'
     },
     "JSONObjectReturningStep": {
-        "Object": 'Sql.JsonObject(Sql.Literal("member"), Sql.Value(value)).NullOnNull()'
+        "Object": 'Sql.JsonObject(Sql.Literal("member"), Sql.Value(value, SqlTypes.NullableText)).NullOnNull()'
     }
 }
 
