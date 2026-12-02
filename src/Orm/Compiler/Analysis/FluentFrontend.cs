@@ -161,6 +161,9 @@ internal static class FluentFrontend
             var missing = missingInputs.FirstOrDefault(d => region.Initializer.Syntax.Span.Contains(d.Location.SourceSpan));
             if (missing is not null) return Reject(site, query, "ORMPC016", missing.GetMessage(), missing.Location.SourceSpan);
         }
+        if (query is IPropertyReferenceOperation { Property.GetMethod: { } getter } &&
+            matcher.Match(getter).Binding is { OperationId: "cte.model.select-body", ResultRuleId: "cte.query-model" })
+            return LowerStructural(query);
         if (query is not IInvocationOperation select)
             return Reject(site, query ?? terminal, "ORMPC003", "A query origin and single-use region could not be proved.");
         var (projection, projectionError) = matcher.Match(select.TargetMethod);
@@ -182,17 +185,7 @@ internal static class FluentFrontend
             return Lower(rejected => StructuralInputQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal,
                 inputs, matcher, profiles, rejected, token), select);
         }
-        if (structuralQuery)
-        {
-            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
-                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
-            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
-            if (!scalarTerminal.HasSupportedRow) return Reject(site, select, "ORMPC012", "The structural query needs a proved scalar result.");
-            var structural = StructuralQueryCompiler.Prove(select, matcher, out var failure);
-            if (structural is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
-            return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Query,
-                structural.Recipes, select.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural }, select);
-        }
+        if (structuralQuery) return LowerStructural(select);
         if (projection!.OperationId == "cte.append")
         {
             if (!ContextEligibility.Allows(model, terminal.Syntax, token) || terminal.Syntax.ContainsDirectives)
@@ -297,6 +290,18 @@ internal static class FluentFrontend
                 operands.Add(operand);
             }
             return new(dto.ProjectBinding, dto.Project, null, null, operands.MoveToImmutable(), []);
+        }
+
+        FrontendSite LowerStructural(IOperation source)
+        {
+            if (site.Root.Syntax.ContainsDirectives || !ContextEligibility.Allows(model, terminal.Syntax, token))
+                return Reject(site, terminal, "ORMPC013", "This enclosing C# context cannot be rewritten.");
+            if (profiles.IsEmpty) return Reject(site, terminal, "ORMPC027", "No compatible profile is available.");
+            if (!scalarTerminal.HasSupportedRow) return Reject(site, source, "ORMPC012", "The structural query needs a proved scalar result.");
+            var structural = StructuralQueryCompiler.Prove(source, matcher, out var failure);
+            if (structural is null) return Reject(site, failure!.Origin, failure.Code, failure.Reason);
+            return Lower(rejected => ClosedQueryCompiler.Compile(model, site, terminal, endpoint, scalarTerminal, structural.Query,
+                structural.Recipes, source.Syntax.Span, profiles, rejected, token) with { StructuralQuery = structural }, source);
         }
 
         FrontendSite Lower(Func<ImmutableArray<RejectedProfile>.Builder, CompiledSitePlan?> compile, IOperation? source = null)

@@ -545509,6 +545509,981 @@
       "EvaluationRecipeId": "capture.comparison-operands",
       "ReplayRecipeId": "Korda.Orm.SelectBetweenStep.And",
       "AvailabilityId": "default"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CteModel.GetQuery``1(Korda.Orm.Cte{``0})",
+      "DeclaringType": "Korda.Orm.CteModel",
+      "MethodName": "GetQuery",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Cte`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.CteQueryBody`1<!!0>",
+      "OperationId": "cte.model-body",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.CteModel.GetQuery",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.CteModel.GetQuery",
+      "AvailabilityId": "cte.model-body"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.CteQueryBody`1.get_Select",
+      "DeclaringType": "Korda.Orm.CteQueryBody`1",
+      "MethodName": "get_Select",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Query`1<!0>",
+      "OperationId": "cte.model.select-body",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.CteQueryBody`1.get_Select",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.CteQueryBody`1.get_Select",
+      "AvailabilityId": "cte.model.select-body"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.RelationalOperations.Materialize``1(Korda.Orm.Cte{``0},Korda.Orm.CteMaterialization)",
+      "DeclaringType": "Korda.Orm.RelationalOperations",
+      "MethodName": "Materialize",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Cte`1<!!0>",
+        "Korda.Orm.CteMaterialization"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Cte`1<!!0>",
+      "OperationId": "cte.replace-materialization",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.RelationalOperations.Materialize",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.RelationalOperations.Materialize",
+      "AvailabilityId": "cte.replace-materialization"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Cte``1(System.String,Korda.Orm.Query{``0})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Cte",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "System.String",
+        "Korda.Orm.Query`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Cte`1<!!0>",
+      "OperationId": "cte.as",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Cte",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.Cte",
+      "AvailabilityId": "cte.as"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.With(System.String,System.Func{Korda.Orm.IField,System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`2<Korda.Orm.IField,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-start",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.naming"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.With",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.With",
+      "AvailabilityId": "cte.header-start"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.With(System.String,System.Func{Korda.Orm.IField,System.Int32,System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`3<Korda.Orm.IField,System.Int32,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-start",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.naming"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.With",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.With",
+      "AvailabilityId": "cte.header-start"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.WithRecursive(System.String,System.Func{Korda.Orm.IField,System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "WithRecursive",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`2<Korda.Orm.IField,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-recursive",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.naming"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.WithRecursive",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.WithRecursive",
+      "AvailabilityId": "cte.header-recursive"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.WithRecursive(System.String,System.Func{Korda.Orm.IField,System.Int32,System.String})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "WithRecursive",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`3<Korda.Orm.IField,System.Int32,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-recursive",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.naming"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.WithRecursive",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.Sql.WithRecursive",
+      "AvailabilityId": "cte.header-recursive"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.Select(Korda.Orm.ISelectFieldOrAsterisk[])",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "Select",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.ISelectFieldOrAsterisk[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "cte.select",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.Select",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.Select",
+      "AvailabilityId": "cte.select"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.Select(System.Collections.Generic.IEnumerable{Korda.Orm.ISelectFieldOrAsterisk})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "Select",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.ISelectFieldOrAsterisk>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "cte.select",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.Select",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.Select",
+      "AvailabilityId": "cte.select"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.Select``1(Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "Select",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "cte.select",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.Select",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.Select",
+      "AvailabilityId": "cte.select"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.SelectCount",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "SelectCount",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.Query`1<System.Int64>",
+      "OperationId": "cte.select-count",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.WithClause.SelectCount",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.SelectCount",
+      "AvailabilityId": "cte.select-count"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.SelectDistinct(Korda.Orm.ISelectFieldOrAsterisk[])",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "SelectDistinct",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.ISelectFieldOrAsterisk[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "cte.select-distinct",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.SelectDistinct",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.SelectDistinct",
+      "AvailabilityId": "cte.select-distinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.SelectDistinct(System.Collections.Generic.IEnumerable{Korda.Orm.ISelectFieldOrAsterisk})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "SelectDistinct",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.ISelectFieldOrAsterisk>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "cte.select-distinct",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.SelectDistinct",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.SelectDistinct",
+      "AvailabilityId": "cte.select-distinct"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.SelectFrom(Korda.Orm.TableLike,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "SelectFrom",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.TableLike",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<Korda.Orm.DynamicRecord>",
+      "OperationId": "cte.select-from",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.SelectFrom",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.SelectFrom",
+      "AvailabilityId": "cte.select-from"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.SelectFrom``1(Korda.Orm.SqlFragment,System.String,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "SelectFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlFragment",
+        "System.String",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "cte.select-from",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.SelectFrom",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.SelectFrom",
+      "AvailabilityId": "cte.select-from"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.SelectFrom``1(Korda.Orm.SqlName,Korda.Orm.Projection{``0})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "SelectFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlName",
+        "Korda.Orm.Projection`1<!!0>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "cte.select-from",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.SelectFrom",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.SelectFrom",
+      "AvailabilityId": "cte.select-from"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.SelectFrom``1(Korda.Orm.SqlProfile,System.String,System.String,Korda.Orm.Projection{``0},Korda.Orm.IField,Korda.Orm.IField[])",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "SelectFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "System.String",
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.IField",
+        "Korda.Orm.IField[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "cte.select-from",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 5,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.SelectFrom",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.SelectFrom",
+      "AvailabilityId": "cte.select-from"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.SelectFrom``1(Korda.Orm.SqlProfile,System.String,System.String,Korda.Orm.Projection{``0},Korda.Orm.SqlTemplatePart[])",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "SelectFrom",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.SqlProfile",
+        "System.String",
+        "System.String",
+        "Korda.Orm.Projection`1<!!0>",
+        "Korda.Orm.SqlTemplatePart[]"
+      ],
+      "RefKinds": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Query`1<!!0>",
+      "OperationId": "cte.select-from",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 2,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 3,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        },
+        {
+          "ParameterOrdinal": 4,
+          "Role": "SqlChildList",
+          "Minimum": 0,
+          "Maximum": null,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.SelectFrom",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.SelectFrom",
+      "AvailabilityId": "cte.select-from"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.Func{Korda.Orm.IField,System.String})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`2<Korda.Orm.IField,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.naming"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithClause.With(System.String,System.Func{Korda.Orm.IField,System.Int32,System.String})",
+      "DeclaringType": "Korda.Orm.WithClause",
+      "MethodName": "With",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.String",
+        "System.Func`3<Korda.Orm.IField,System.Int32,System.String>"
+      ],
+      "RefKinds": [
+        "none",
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithAsStep",
+      "OperationId": "cte.header-append",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.declaration"
+        },
+        {
+          "ParameterOrdinal": 1,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "cte.naming"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithClause.With",
+      "ResultRuleId": "cte.query-model",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithClause.With",
+      "AvailabilityId": "cte.header-append"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DerivedColumnList1.As``1(Korda.Orm.Query{Korda.Orm.Row{``0}})",
+      "DeclaringType": "Korda.Orm.DerivedColumnList1",
+      "MethodName": "As",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<Korda.Orm.Row`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Cte`1<Korda.Orm.Row`1<!!0>>",
+      "OperationId": "cte.as",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DerivedColumnList1.As",
+      "ResultRuleId": "cte.row-body",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DerivedColumnList1.As",
+      "AvailabilityId": "cte.as"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DerivedColumnList1.AsMaterialized``1(Korda.Orm.Query{Korda.Orm.Row{``0}})",
+      "DeclaringType": "Korda.Orm.DerivedColumnList1",
+      "MethodName": "AsMaterialized",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<Korda.Orm.Row`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Cte`1<Korda.Orm.Row`1<!!0>>",
+      "OperationId": "cte.as-materialized",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DerivedColumnList1.AsMaterialized",
+      "ResultRuleId": "cte.row-body",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DerivedColumnList1.AsMaterialized",
+      "AvailabilityId": "cte.as-materialized"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.DerivedColumnList1.AsNotMaterialized``1(Korda.Orm.Query{Korda.Orm.Row{``0}})",
+      "DeclaringType": "Korda.Orm.DerivedColumnList1",
+      "MethodName": "AsNotMaterialized",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<Korda.Orm.Row`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.Cte`1<Korda.Orm.Row`1<!!0>>",
+      "OperationId": "cte.as-not-materialized",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.DerivedColumnList1.AsNotMaterialized",
+      "ResultRuleId": "cte.row-body",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.DerivedColumnList1.AsNotMaterialized",
+      "AvailabilityId": "cte.as-not-materialized"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithAsStep1.As``1(Korda.Orm.Query{Korda.Orm.Row{``0}})",
+      "DeclaringType": "Korda.Orm.WithAsStep1",
+      "MethodName": "As",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<Korda.Orm.Row`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause`1<Korda.Orm.Row`1<!!0>>",
+      "OperationId": "cte.as",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithAsStep1.As",
+      "ResultRuleId": "cte.row-body",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithAsStep1.As",
+      "AvailabilityId": "cte.as"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithAsStep1.AsMaterialized``1(Korda.Orm.Query{Korda.Orm.Row{``0}})",
+      "DeclaringType": "Korda.Orm.WithAsStep1",
+      "MethodName": "AsMaterialized",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<Korda.Orm.Row`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause`1<Korda.Orm.Row`1<!!0>>",
+      "OperationId": "cte.as-materialized",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithAsStep1.AsMaterialized",
+      "ResultRuleId": "cte.row-body",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithAsStep1.AsMaterialized",
+      "AvailabilityId": "cte.as-materialized"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.WithAsStep1.AsNotMaterialized``1(Korda.Orm.Query{Korda.Orm.Row{``0}})",
+      "DeclaringType": "Korda.Orm.WithAsStep1",
+      "MethodName": "AsNotMaterialized",
+      "GenericArity": 1,
+      "ParameterTypes": [
+        "Korda.Orm.Query`1<Korda.Orm.Row`1<!!0>>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.WithClause`1<Korda.Orm.Row`1<!!0>>",
+      "OperationId": "cte.as-not-materialized",
+      "ReceiverRole": "Query",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.WithAsStep1.AsNotMaterialized",
+      "ResultRuleId": "cte.row-body",
+      "EvaluationRecipeId": "evaluate-child",
+      "ReplayRecipeId": "Korda.Orm.WithAsStep1.AsNotMaterialized",
+      "AvailabilityId": "cte.as-not-materialized"
     }
   ]
 }
