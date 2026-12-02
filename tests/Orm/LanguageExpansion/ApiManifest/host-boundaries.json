@@ -838,6 +838,32 @@
   {
     "Method": {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "ReadRetainedValuesInput",
+      "GenericArity": 1,
+      "Parameters": [
+        {
+          "Name": "table",
+          "Type": "Korda.Orm.TableLike",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "ordinal",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.CapturedParameter`1<!!0>"
+    },
+    "Reason": "Generated execution code reads a typed parameter by its original position in a retained relation. The helper reuses a value captured by the Fluent initializer."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
       "DeclaringType": "Korda.Orm.Compilation.CompiledSqlValues",
       "MethodName": "RecordParameter",
       "GenericArity": 1,
