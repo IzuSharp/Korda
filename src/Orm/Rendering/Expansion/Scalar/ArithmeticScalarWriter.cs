@@ -15,9 +15,9 @@ internal static class ArithmeticScalarWriter
             if (node.Operation == ArithmeticKind.Negate && node.ResultType.Id == SqlTypes.Int64.Descriptor.Id &&
                 writer.Profile.Family is DatabaseFamily.MySql or DatabaseFamily.MariaDb)
             {
-                // Unary minus can expose DECIMAL on the text protocol. Signed subtraction keeps BIGINT
+                // Unary minus can expose DECIMAL on the text protocol. Signed multiplication keeps BIGINT
                 // on both transports and still raises the database overflow for Int64.MinValue.
-                writer.Write("(CAST(0 AS SIGNED) - CAST(");
+                writer.Write("(CAST(-1 AS SIGNED) * CAST(");
                 writer.Visit(node.Left, 0);
                 writer.Write(" AS SIGNED))");
                 return;
