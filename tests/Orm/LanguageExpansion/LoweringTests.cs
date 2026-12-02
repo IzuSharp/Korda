@@ -203,7 +203,7 @@ static class LoweringTests
         Expect(nativeDistinct.Distinct.Kind == SelectDistinctKind.On, "Native PostgreSQL DISTINCT ON was lost.");
         var repeatedColumn = Sql.SelectDistinct(Book.Column("AuthorId", SqlTypes.Int32)).From(Book)
             .Qualify(rank.Le(Sql.Literal(1L))).OrderBy(Book.Column("AuthorId", SqlTypes.Int32).Desc()).LimitLiteral(1);
-        foreach (var profile in new[] { Pg, Sqlite, MySql, Maria })
+        foreach (var profile in new[] { Pg, Sqlite, ExpansionFixtureProfiles.For(DatabaseFamily.MySql), Maria })
         {
             var lowered = (SelectNode)Before(repeatedColumn.Node, profile);
             Expect(QueryExpressions.Equivalent(lowered.Projection.Single().Expression, lowered.OrderBy.Single().Expression),
