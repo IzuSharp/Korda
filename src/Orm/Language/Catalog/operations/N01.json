@@ -78141,7 +78141,8 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Nested/verify.py",
         "tests/Orm/Precompile/Corpus/fixed_row_membership.py#declarations",
-        "tests/Orm/Precompile/Coverage/FixedRowPredicateCases.cs#Verify"
+        "tests/Orm/Precompile/Coverage/FixedRowPredicateCases.cs#Verify",
+        "tests/Orm/Precompile/Corpus/variable_row_membership.py#declarations"
       ]
     },
     {
@@ -300784,7 +300785,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.in.3cb84f73400e0c4f76f17631",
@@ -300817,7 +300819,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.in.659a4c0c72fd11fa4cdfd038",
@@ -300866,7 +300869,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.in.9c693a4b14e23e628aca08cc",
@@ -300899,7 +300903,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.in.a0c7cee4dd0010719b4a5c74",
@@ -300932,7 +300937,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.isDistinctFrom.0fc4719fc5d112e4dea29b09",
@@ -302993,7 +302999,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.notIn.368b58178ab06ed76736c1d8",
@@ -303026,7 +303033,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.notIn.ba0e67964a88d724975ac33d",
@@ -303059,7 +303067,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.notIn.cc3bfd58eb12963c75cc2bff",
@@ -303092,7 +303101,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.RowN.notIn.d022961a5d21db5815f4e13d",
@@ -303141,7 +303151,8 @@
           "ReturnType": "Korda.Orm.Condition"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "Variable rows preserve degree, iteration order and three-valued membership for row sequences, materialized records and subqueries. Ordinary and compiled consumers check empty, duplicate and null inputs on all four database families."
     },
     {
       "Id": "org.jooq.Rows.toRowArray.19d96604a7b375ad056002d8",
