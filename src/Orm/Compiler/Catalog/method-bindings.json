@@ -551371,6 +551371,234 @@
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.Sql.RecursiveCte",
       "AvailabilityId": "cte.recursive-definition"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Queries(Korda.Orm.IStatementPart[])",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Queries",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.IStatementPart[]"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlQueries",
+      "OperationId": "statement-collection.create",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Queries",
+      "ResultRuleId": "statement.collection",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Queries",
+      "AvailabilityId": "statement-collection.create"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.Sql.Queries(System.Collections.Generic.IEnumerable{Korda.Orm.IStatementPart})",
+      "DeclaringType": "Korda.Orm.Sql",
+      "MethodName": "Queries",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Collections.Generic.IEnumerable`1<Korda.Orm.IStatementPart>"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlQueries",
+      "OperationId": "statement-collection.create",
+      "ReceiverRole": "None",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.Sql.Queries",
+      "ResultRuleId": "statement.collection",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.Sql.Queries",
+      "AvailabilityId": "statement-collection.create"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlQueries.Block",
+      "DeclaringType": "Korda.Orm.SqlQueries",
+      "MethodName": "Block",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.SqlBlock",
+      "OperationId": "statement-collection.block",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlQueries.Block",
+      "ResultRuleId": "statement.collection",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.SqlQueries.Block",
+      "AvailabilityId": "statement-collection.block"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlQueries.Concat(Korda.Orm.SqlQueries)",
+      "DeclaringType": "Korda.Orm.SqlQueries",
+      "MethodName": "Concat",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "Korda.Orm.SqlQueries"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.SqlQueries",
+      "OperationId": "statement-collection.concat",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "SqlChild",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": null
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlQueries.Concat",
+      "ResultRuleId": "statement.collection",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.SqlQueries.Concat",
+      "AvailabilityId": "statement-collection.concat"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlQueries.GetEnumerator",
+      "DeclaringType": "Korda.Orm.SqlQueries",
+      "MethodName": "GetEnumerator",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Collections.Generic.IEnumerator`1<Korda.Orm.IStatementPart>",
+      "OperationId": "statement-collection.enumerate",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlQueries.GetEnumerator",
+      "ResultRuleId": "statement.collection",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.SqlQueries.GetEnumerator",
+      "AvailabilityId": "statement-collection.enumerate"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlQueries.Queries",
+      "DeclaringType": "Korda.Orm.SqlQueries",
+      "MethodName": "Queries",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "Korda.Orm.IStatementPart[]",
+      "OperationId": "statement-collection.queries",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlQueries.Queries",
+      "ResultRuleId": "statement.collection",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.SqlQueries.Queries",
+      "AvailabilityId": "statement-collection.queries"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlQueries.QueryStream",
+      "DeclaringType": "Korda.Orm.SqlQueries",
+      "MethodName": "QueryStream",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Collections.Generic.IEnumerable`1<Korda.Orm.IStatementPart>",
+      "OperationId": "statement-collection.stream",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlQueries.QueryStream",
+      "ResultRuleId": "statement.collection",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.SqlQueries.QueryStream",
+      "AvailabilityId": "statement-collection.stream"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlQueries.get_Count",
+      "DeclaringType": "Korda.Orm.SqlQueries",
+      "MethodName": "get_Count",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Int32",
+      "OperationId": "statement-collection.count",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlQueries.get_Count",
+      "ResultRuleId": "statement.collection",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.SqlQueries.get_Count",
+      "AvailabilityId": "statement-collection.count"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlQueries.get_Item(System.Int32)",
+      "DeclaringType": "Korda.Orm.SqlQueries",
+      "MethodName": "get_Item",
+      "GenericArity": 0,
+      "ParameterTypes": [
+        "System.Int32"
+      ],
+      "RefKinds": [
+        "none"
+      ],
+      "ReturnType": "Korda.Orm.IStatementPart",
+      "OperationId": "statement-collection.item",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [
+        {
+          "ParameterOrdinal": 0,
+          "Role": "StructuralConstant",
+          "Minimum": 1,
+          "Maximum": 1,
+          "StaticDomain": "statement.index"
+        }
+      ],
+      "SemanticRecipeId": "Korda.Orm.SqlQueries.get_Item",
+      "ResultRuleId": "statement.collection",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.SqlQueries.get_Item",
+      "AvailabilityId": "statement-collection.item"
+    },
+    {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DocumentationId": "M:Korda.Orm.SqlQueries.get_Statements",
+      "DeclaringType": "Korda.Orm.SqlQueries",
+      "MethodName": "get_Statements",
+      "GenericArity": 0,
+      "ParameterTypes": [],
+      "RefKinds": [],
+      "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.IStatementPart>",
+      "OperationId": "statement-collection.statements",
+      "ReceiverRole": "Descriptor",
+      "ParameterRoles": [],
+      "SemanticRecipeId": "Korda.Orm.SqlQueries.get_Statements",
+      "ResultRuleId": "statement.collection",
+      "EvaluationRecipeId": "fluent.arguments",
+      "ReplayRecipeId": "Korda.Orm.SqlQueries.get_Statements",
+      "AvailabilityId": "statement-collection.statements"
     }
   ]
 }
