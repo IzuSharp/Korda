@@ -49,8 +49,15 @@ internal static partial class NameInspectionLiteral
         var key = call.TargetMethod.Parameters[0].Type.Name == nameof(SortField)
             ? ClosedOrderTerm(args[0], matcher, bindings)
             : new SortField(ClosedField(args[0], matcher, bindings), SortDirection.Default, NullOrder.Unspecified);
-        int Number(int index) => args[index].ConstantValue is { HasValue: true, Value: int number } ? number : throw new UnprovenOperand();
-        var result = call.TargetMethod.Name switch
+        var result = ApplyOrderTerm(call, key, i => ClosedField(args[i], matcher, bindings));
+        bindings.Add(binding);
+        return result;
+    }
+
+    private static SortField ApplyOrderTerm(IInvocationOperation call, SortField key, Func<int, IField> field)
+    {
+        int Number(int index) => call.Arguments.Single(a => a.Parameter?.Ordinal == index).Value.ConstantValue is { HasValue: true, Value: int number } ? number : throw new UnprovenOperand();
+        return call.TargetMethod.Name switch
         {
             nameof(FieldOperations.Asc) => FieldOperations.Order(key.Field, SortDirection.Ascending, (NullOrder)Number(1)),
             nameof(FieldOperations.Desc) => FieldOperations.Order(key.Field, SortDirection.Descending, (NullOrder)Number(1)),
@@ -60,10 +67,8 @@ internal static partial class NameInspectionLiteral
             nameof(SortFieldModel.NullsFirst) => key.NullsFirst(),
             nameof(SortFieldModel.NullsLast) => key.NullsLast(),
             nameof(SortFieldModel.WithNullOrdering) => key.WithNullOrdering((NullOrder)Number(1)),
-            nameof(SortFieldModel.WithField) => key with { Field = ClosedField(args[1], matcher, bindings) },
+            nameof(SortFieldModel.WithField) => key with { Field = field(1) },
             _ => throw new UnprovenOperand()
         };
-        bindings.Add(binding);
-        return result;
     }
 }

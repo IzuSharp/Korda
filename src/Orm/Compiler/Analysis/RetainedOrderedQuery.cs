@@ -75,24 +75,12 @@ internal static partial class NameInspectionLiteral
             var expression = AsReference(input);
             if (expression is not IInvocationOperation call || matcher.Match(call.TargetMethod).Binding is not { OperationId: "order.key" } binding)
                 return new(ReadColumn(expression), SortDirection.Default, NullOrder.Unspecified);
-            var field = ReadColumn(Argument(call, 0));
-            var direction = call.TargetMethod.ContainingType.Name switch
-            {
-                nameof(FieldOperations) when call.TargetMethod.Name == nameof(FieldOperations.Asc) => SortDirection.Ascending,
-                nameof(FieldOperations) when call.TargetMethod.Name == nameof(FieldOperations.Desc) => SortDirection.Descending,
-                nameof(OrderFields) when call.TargetMethod.Name == nameof(OrderFields.Order) => (SortDirection)Policy(call, 1, typeof(SortDirection)),
-                _ => throw new UnprovenOperand()
-            };
-            var nulls = (NullOrder)Policy(call, call.Arguments.Length - 1, typeof(NullOrder));
+            var receiver = Argument(call, 0);
+            var key = call.TargetMethod.Parameters[0].Type.Name == nameof(SortField) ? ReadKey(receiver)
+                : new SortField(ReadColumn(receiver), SortDirection.Default, NullOrder.Unspecified);
+            var result = ApplyOrderTerm(call, key, ordinal => ReadColumn(Argument(call, ordinal)));
             bindings.Add(binding);
-            return FieldOperations.Order(field, direction, nulls);
-        }
-
-        static int Policy(IInvocationOperation call, int ordinal, Type type)
-        {
-            var argument = call.Arguments.Single(a => a.Parameter!.Ordinal == ordinal);
-            if (argument.Parameter!.Type.ToDisplayString() != type.FullName || !argument.Value.ConstantValue.HasValue) throw new UnprovenOperand();
-            return QueryOrderProof.EnumValue(argument);
+            return result;
         }
 
         static IOperation AsReference(IOperation value) =>

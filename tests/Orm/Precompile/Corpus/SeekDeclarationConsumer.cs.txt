@@ -76,6 +76,44 @@ internal sealed class SeekDeclarationConsumer(DbConnection connection, OrmSessio
         }
     }
 
+    internal void CheckTerm(string name, string scenario, Func<OrmSession, List<int>> compiled, Func<OrmSession, List<int>> ordinary)
+    {
+        int[] expected = scenario switch
+        {
+            "FirstAsc" => [1, 2, 6, 3, 4, 7, 5],
+            "FirstDesc" => [1, 2, 6, 5, 3, 4, 7],
+            "LastAsc" => [3, 4, 7, 5, 1, 2, 6],
+            "LastDesc" => [5, 3, 4, 7, 1, 2, 6],
+            _ => throw new ArgumentOutOfRangeException(nameof(scenario))
+        };
+        var original = ordinary(session);
+        var actual = compiled(session);
+        if (!expected.SequenceEqual(original) || !expected.SequenceEqual(actual))
+            throw new InvalidOperationException($"{name} {scenario}: expected [{string.Join(",", expected)}], " +
+                $"ordinary [{string.Join(",", original)}], compiled [{string.Join(",", actual)}].");
+    }
+
+    internal void CheckPreference(string name, string scenario, Func<OrmSession, int, List<int>> compiled,
+        Func<OrmSession, int, List<int>> ordinary)
+    {
+        foreach (int value in new[] { 1, 2, 3, 4 })
+        {
+            bool after = scenario switch
+            {
+                "SortAsc" or "Map" => value is 1 or 3,
+                "SortDesc" => value is 3 or 4,
+                "NullableMap" => value is 1 or 2 or 3,
+                _ => throw new ArgumentOutOfRangeException(nameof(scenario))
+            };
+            int[] expected = after ? [value] : [];
+            var original = ordinary(session, value);
+            var actual = compiled(session, value);
+            if (!expected.SequenceEqual(original) || !expected.SequenceEqual(actual))
+                throw new InvalidOperationException($"{name} {scenario}({value}): expected [{string.Join(",", expected)}], " +
+                    $"ordinary [{string.Join(",", original)}], compiled [{string.Join(",", actual)}].");
+        }
+    }
+
     internal void CheckOrder(string source, int width, string rule,
         Func<OrmSession, List<int>> compiled, Func<OrmSession, List<int>> ordinary)
     {
