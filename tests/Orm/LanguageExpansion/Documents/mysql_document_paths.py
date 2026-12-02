@@ -48,7 +48,7 @@ def verify(client, family, directory, env=None):
         return subprocess.run([*client, "--batch", "--raw", "--skip-column-names"], input=script, text=True, capture_output=True, env=env)
 
     verify_root_subscripts(execute)
-    verify_object_members(execute)
+    verify_object_members(execute, client, family, env)
 
     if mysql:
         for document, expected in (({}, "from parameter"), ({"n": 12}, "12"), (None, "NULL")):
@@ -404,11 +404,21 @@ def verify(client, family, directory, env=None):
     print(f"{prefix} verified {executed} prepared SQL/JSON outcome, wrapper, type and error cases.")
 
 
-def verify_object_members(execute):
+def verify_object_members(execute, client, family, env):
+    source = '{"n":12345678901234567890123}'
+    physical = subprocess.run([*client, "--batch", "--raw", "--skip-column-names"],
+        input=("CREATE TEMPORARY TABLE wildcard_number(j JSON NOT NULL); INSERT INTO wildcard_number VALUES('" +
+               source + "'); SELECT JSON_TYPE(JSON_EXTRACT(j,'$.n')),JSON_UNQUOTE(JSON_EXTRACT(j,'$.n')) FROM wildcard_number;"),
+        capture_output=True, text=True, check=True, env=env).stdout.rstrip("\n").split("\t")
+    # MySQL stores this number as a binary JSON double before the path is evaluated.
+    # MariaDB retains its decimal digits in the JSON column.
+    expected_number = "1.2345678901234568e22" if family == "mysql" else "12345678901234567890123"
+    assert physical == ["DOUBLE" if family == "mysql" else "INTEGER", expected_number], physical
     for mode in ("lax", "strict"):
         on_non_object = "missing" if mode == "lax" else "invalid"
         for document, value, query in (
             ("{}", "missing", "missing"),
+            (source, expected_number, expected_number),
             ("null", on_non_object, on_non_object),
             ('{"n":null}', "NULL", "null"),
             ('{"n":[3]}', "invalid", "[3]"),
