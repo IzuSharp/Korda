@@ -7,25 +7,26 @@ import subprocess
 import sys
 
 
-def verify(root, config, version, env, run):
+FAMILIES = {
+    "write_predicates": None,
+    "update_row_degrees": "UpdateRow",
+    "returning_sources": "Returning",
+    "write_relations": "WriteRelation",
+    "insert_arbiters": "InsertArbiter",
+    "write_limits": "WriteTail",
+}
+
+
+def verify(root, config, version, env, run, generators=FAMILIES):
     corpus = Path(__file__).resolve().parents[2] / "Corpus"
     cases = root / "write-source-cases"
     groups = defaultdict(dict)
-    for generator in ("write_predicates", "update_row_degrees", "returning_sources", "write_relations", "insert_arbiters"):
+    for generator in generators:
         subprocess.run([sys.executable, corpus / (generator + ".py"), cases], check=True)
         rows = json.loads((cases / (generator.replace("_", "-") + ".json")).read_bytes())
         for row in rows:
             group = row["group"]
-            if generator == "insert_arbiters":
-                family = "InsertArbiter"
-            elif generator == "write_relations":
-                family = "WriteRelation"
-            elif generator == "returning_sources":
-                family = "Returning"
-            elif generator == "update_row_degrees":
-                family = "UpdateRow"
-            else:
-                family = group.split("Predicate")[0] + "Predicate"
+            family = FAMILIES[generator] or group.split("Predicate")[0] + "Predicate"
             groups[family][group] = groups[family].get(group, 0) + 1
     for family, counts in groups.items():
         app = root / ("write-source-" + family)
@@ -34,7 +35,7 @@ def verify(root, config, version, env, run):
         (app / "Consumer.csproj").write_text(f'''<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType>
 <TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
 <ItemGroup><PackageReference Include="Korda.Orm" Version="[{version}]" /></ItemGroup></Project>''')
-        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer", "InsertArbiter": "InsertArbiterConsumer"}.get(family, "WritePredicateConsumer")
+        consumer = {"UpdateRow": "UpdateRowConsumer", "Returning": "ReturningSourceConsumer", "WriteRelation": "WriteRelationConsumer", "InsertArbiter": "InsertArbiterConsumer", "WriteTail": "WriteLimitConsumer"}.get(family, "WritePredicateConsumer")
         shutil.copyfile(corpus / (consumer + ".cs.txt"), app / (consumer + ".cs"))
         calls = []
         for group in sorted(counts):
