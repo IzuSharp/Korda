@@ -49,9 +49,9 @@ internal static class StructuralInputPlanner
                 reader.CapturedSlots.IsDefault || !ReferenceEquals(query.Captured, ParameterValues.Empty)) return null;
             bool sampling = binding.ResultRuleId is "relation.captured-sample" or "relation.captured-seed";
             bool predicateSubject = binding is { ResultRuleId: "comparison.captured", EvaluationRecipeId: "capture.after-inputs" };
-            bool retainedAggregate = binding.ResultRuleId is "aggregate.captured-percentile" or "aggregate.captured-separator" &&
+            bool externalTableReads = binding.ResultRuleId is "aggregate.captured-percentile" or "aggregate.captured-separator" or "document.captured-query" &&
                 reader.TableReads.All(read => !call.Syntax.Span.Contains(read.Syntax.Span));
-            if (!sampling && !retainedAggregate && reader.TableReads.Count != 0 &&
+            if (!sampling && !externalTableReads && reader.TableReads.Count != 0 &&
                 (binding.ResultRuleId != "relation.record-column" || call.Instance is not ILocalReferenceOperation retained ||
                  reader.TableReads.Any(read => !SymbolEqualityComparer.Default.Equals(read.Local, retained.Local)))) return null;
             if (sampling || predicateSubject && ids.Used != 0)
