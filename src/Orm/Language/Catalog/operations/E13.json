@@ -6850,7 +6850,12 @@
       "Fixtures": [
         "tests/Orm/LanguageExpansion/Documents/verify.py",
         "Documents/SqliteJsonPathCases.cs#Run",
-        "Documents/sqlite_json_paths.py#verify"
+        "Documents/sqlite_json_paths.py#verify",
+        "tests/Orm/Precompile/Corpus/json_constructor_returns.py#write",
+        "tests/Orm/Precompile/Corpus/json_aggregate_returns.py#write",
+        "tests/Orm/Precompile/Corpus/json_returning_profiles.py#write",
+        "tests/Orm/Precompile/Corpus/json_binary_results.py#write",
+        "tests/Orm/Precompile/Corpus/json_character_results.py#write"
       ]
     },
     {
@@ -15492,7 +15497,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONArrayAgg receiver preserves its explicit result descriptor in its own SQL/JSON semantic node. Four-engine compiled and ordinary consumers check JSON and JSONB identity, text, bounded character results, UTF-8 binary output, SQL NULL and unsupported profile/type combinations."
     },
     {
       "Id": "org.jooq.JSONArrayNullStep.absentOnNull.f658cf8fb0414a15f2abda2b",
@@ -15633,7 +15639,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONArrayQuery receiver preserves its explicit result descriptor in its own SQL/JSON semantic node. Four-engine compiled and ordinary consumers check JSON and JSONB identity, text, bounded character results, UTF-8 binary output, SQL NULL and unsupported profile/type combinations."
     },
     {
       "Id": "org.jooq.JSONArrayReturningStep.returning.123abae578f565e46045ae17",
@@ -15666,7 +15673,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONArray receiver preserves its explicit result descriptor in its own SQL/JSON semantic node. Four-engine compiled and ordinary consumers check JSON and JSONB identity, text, bounded character results, UTF-8 binary output, SQL NULL and unsupported profile/type combinations."
     },
     {
       "Id": "org.jooq.JSONB.data.900e8f911b6d6c81b28191ae",
@@ -16096,7 +16104,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONObjectAgg receiver preserves its explicit result descriptor in its own SQL/JSON semantic node. Four-engine compiled and ordinary consumers check JSON and JSONB identity, text, bounded character results, UTF-8 binary output, SQL NULL and unsupported profile/type combinations."
     },
     {
       "Id": "org.jooq.JSONObjectNullStep.absentOnNull.d1b3e4afab5bd8ab7a1e091e",
@@ -16183,7 +16192,8 @@
           "ReturnType": "Korda.Orm.Field`1<!!1>"
         }
       ],
-      "Disposition": "required-planned"
+      "Disposition": "accepted",
+      "DispositionReason": "The JSONObject receiver preserves its explicit result descriptor in its own SQL/JSON semantic node. Four-engine compiled and ordinary consumers check JSON and JSONB identity, text, bounded character results, UTF-8 binary output, SQL NULL and unsupported profile/type combinations."
     },
     {
       "Id": "org.jooq.JSONQueryOnStep.errorOnEmpty.6636f29ec5c1bdbdc35ef017",
