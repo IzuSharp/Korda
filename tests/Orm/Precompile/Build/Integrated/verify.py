@@ -25,6 +25,7 @@ import runtime_closure
 import site_input_changes
 import source_edits
 import textual_membership
+import correlated_grouping
 import variadic_predicates
 import stream_constraints
 import source_order
@@ -215,6 +216,7 @@ def verify(root):
     schema_profile_selection.verify(root, app / "NuGet.Config", feed, VERSION, env, run)
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
+    correlated_grouping.verify(root, app / "NuGet.Config", VERSION, env, run)
     variadic_predicates.verify(root, app / "NuGet.Config", VERSION, env, run)
     textual_membership.verify(root, app / "NuGet.Config", VERSION, env, run)
     stream_constraints.verify(root, app / "NuGet.Config", VERSION, env, run)

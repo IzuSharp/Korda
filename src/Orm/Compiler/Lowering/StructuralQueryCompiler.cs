@@ -27,6 +27,8 @@ internal static class StructuralQueryCompiler
                 !InsideMetadataLiteral(call, matcher))
                 structuralField = true;
 
+            if (binding.OperationId == "select.having" && nested?.SemanticRecipeId == "Korda.Orm.Sql.Cte")
+                valueInputs = true;
             if (rule == "atom.typed-field") structuralField = true;
             if (rule == "operator.closed") operatorModel = true;
             if (rule is "routine.closed" or "aggregate.filter" || nested?.OperationId == "query.qualify") valueInputs = true;
@@ -101,7 +103,7 @@ internal static class StructuralQueryCompiler
             if (reader.Read(source, source.Type!) is IStatementPart statement &&
                 statement is Query<object> or ReturningMutation<object> && reader.IncludesStructuralQuery)
             {
-                if ((reader.IncludesArrayLambda || reader.IncludesTypedAtom) && statement is Query<object> query) QueryValidator.Validate(query.Node);
+                if (statement is Query<object> query) QueryValidator.Validate(query.Node);
                 problem = null;
                 return new(source, statement, recipes.ToImmutable(), ids.Used, [.. reader.TableReads]) { ReceiverOperations = reader.ReceiverOperations.ToImmutable() };
             }
