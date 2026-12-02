@@ -53,6 +53,7 @@ internal static partial class Program
             await Advanced(connection, services);
             await Cidr(session, connection, services);
             await Inet(session, connection, services);
+            OptionalNetworkChecks.Verify(session);
             DriverRangeChecks.Verify(session);
             DriverRangeChecks.VerifyRaw(connection, services);
             await NativeEnums(connection, schema);

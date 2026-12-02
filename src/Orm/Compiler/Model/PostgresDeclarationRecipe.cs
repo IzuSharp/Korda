@@ -13,6 +13,7 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
         .Where(recipe => recipe.Member is nameof(AdvancedTypeCatalog.Citext) or nameof(AdvancedTypeCatalog.Hstore) or nameof(AdvancedTypeCatalog.Ltree))
         .Select(recipe => new ReceiverOperation("Qualified" + recipe.Member, recipe.OperationId, "default"));
     internal PostgresDriverRange? DriverRange { get; init; }
+    internal SqlName? NetworkName { get; init; }
     internal SqlName? ExtensionName { get; init; }
     internal SqlName? DomainName { get; init; }
     internal SqlName? EnumName { get; init; }
@@ -61,6 +62,19 @@ internal sealed record PostgresDeclarationRecipe(string Member, string Operation
         var type = ValueType.Descriptor with { Id = SqlSemanticBuilder.QualifiedTypeId("pg." + wire, name), Nullability = nullability };
         return this with { CodecId = "postgresql.qualified." + wire + ".v1", AvailabilityId = "default", ExtensionName = name,
             UsesPortableCarrier = true, ValueType = ValueType with { Descriptor = type } };
+    }
+
+    internal PostgresDeclarationRecipe? OptionalNetwork(SqlName name, ITypeSymbol carrier, Microsoft.CodeAnalysis.Compilation compilation)
+    {
+        var nullable = Member switch
+        {
+            nameof(AdvancedTypeCatalog.Inet) => AdvancedTypeCatalog.Inet.Type.AsNullable().Descriptor,
+            nameof(AdvancedTypeCatalog.Cidr) => AdvancedTypeCatalog.Cidr.Type.AsNullable().Descriptor,
+            _ => null
+        };
+        if (nullable is null || ClrIdentityBuilder.FromSymbol(carrier, compilation) != nullable.ClrIdentity) return null;
+        return this with { NetworkName = name, UsesPortableCarrier = true,
+            ValueType = ValueType with { Descriptor = nullable, Keyword = ValueType.Keyword + "?" } };
     }
 
     internal static readonly PostgresDeclarationRecipe[] Closed =
