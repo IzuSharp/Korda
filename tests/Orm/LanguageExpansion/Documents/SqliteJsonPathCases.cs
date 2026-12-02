@@ -247,7 +247,8 @@ internal static class SqliteJsonPathCases
             .DefaultOnError(Sql.Literal((string?)"error", SqlTypes.NullableText));
         Emit("parameter-value", boundValue, doc, parameterPath);
         Emit("parameter-query", Sql.JsonQuery(input, parameterPath).WithConditionalWrapper().Returning(type), doc, parameterPath);
-        Reject(Sql.JsonValue(input, Table.Define(Sql.Name("paths")).Column("path", SqlTypes.Text)).Returning(type), "path");
+        var pathColumn = Table.Define(Sql.Name("paths")).Column("path", SqlTypes.Text);
+        Reject(Sql.JsonValue(input, Sql.Coalesce(pathColumn, Sql.Literal("$"))).Returning(type), "path");
         Reject(Sql.JsonQuery(input, path).Returning(SqlTypes.NullableFloat32), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableFloat32), "returning");
         Reject(Sql.JsonValue(input, path).Returning(SqlTypes.NullableDate), "temporal-domain");
