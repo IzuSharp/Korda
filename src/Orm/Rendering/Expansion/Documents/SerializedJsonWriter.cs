@@ -64,10 +64,20 @@ internal static class SerializedJsonWriter
                 " THEN json_extract('[]','KORDA-JSON-RETURNING-WIDTH') ELSE v END FROM " + table + ")");
             return;
         }
-        // Both servers accept a complete document as a JSON_TABLE column. The
-        // constructor is visited once without quoting its potentially large payload.
         writer.Write("(SELECT CASE WHEN CHAR_LENGTH(CONVERT(v USING utf8mb4))>" + limit +
-            " THEN (SELECT 1 FROM (SELECT 1 UNION ALL SELECT 2) AS json_width_error) ELSE CONVERT(v USING utf8mb4) END FROM JSON_TABLE(");
+            " THEN (SELECT 1 FROM (SELECT 1 UNION ALL SELECT 2) AS json_width_error) ELSE CONVERT(v USING utf8mb4) END FROM ");
+        if (writer.Profile.Family == DatabaseFamily.MySql)
+        {
+            // JSON_TABLE rejects subquery-valued arguments on MySQL. A nonmergeable
+            // correlated projection preserves the original document and visits it once.
+            writer.Write("(SELECT ");
+            writer.Visit(value, 0);
+            writer.Write(" AS v LIMIT 18446744073709551615) AS " + table + ")");
+            return;
+        }
+        // MariaDB lets JSON_TABLE take an outer column. A JSON column carries
+        // the document's serialization without allocating a quoted wrapper.
+        writer.Write("JSON_TABLE(");
         writer.Visit(value, 0);
         writer.Write(",'$' COLUMNS(v JSON PATH '$')) AS " + table + ")");
     }
