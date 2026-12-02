@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "6ca6001237a36444adeed6676d4bc9910a19c2867483ac198e6406f9d5658669";
+    internal const string Hash = "5d6e0d6da2fd22d001c438723fee18e6640cea481470ef43f943a13db15c7f71";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>
@@ -19032,8 +19032,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "decimal-integer", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["mysql.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
-        new("relation.values", "default", SqlCapabilityState.Unimplemented,
-            ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "values.parameter-result-wire", [], CommandTransportRequirement.Any),
+        new("relation.values", "default", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "float32", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["values.float32.exact"], CommandTransportRequirement.Any),
         new("relation.values", "float64", SqlCapabilityState.Emulated,
@@ -26279,8 +26279,8 @@ internal static class ExpansionCatalog
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "decimal-integer", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["mariadb.decimal-integer.exact.v1"], CommandTransportRequirement.Any),
-        new("relation.values", "default", SqlCapabilityState.Unimplemented,
-            ["scope.lexical", "relation.shape"], null, ExpansionPhase.None, "values.parameter-result-wire", [], CommandTransportRequirement.Any),
+        new("relation.values", "default", SqlCapabilityState.Emulated,
+            ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, [], CommandTransportRequirement.Any),
         new("relation.values", "float32", SqlCapabilityState.Emulated,
             ["relation.output", "relation.values-descriptor"], "values.typed-union-all", ExpansionPhase.BeforeDialect, null, ["values.float32.exact"], CommandTransportRequirement.Any),
         new("relation.values", "float64", SqlCapabilityState.Emulated,

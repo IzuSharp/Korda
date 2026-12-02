@@ -133,17 +133,8 @@ public static partial class Sql
         type == SqlTypes.Int32.Descriptor || type == SqlTypes.NullableInt32.Descriptor
             ? SqlSemanticBuilder.CheckedIntegerConversion(type) : null;
 
-    private static SqlNode ValuesCell(SqlNode expression, ResultColumn column)
-    {
-        // A NULL in the first prepared row must not determine the physical UNION column type.
-        if (expression is ParameterNode or LiteralNode { Value: TypedLiteral.NullValue } ||
-            column.Type.Id.Value is "float32" or "json" or "uuid" or "timestamptz" or "interval-day-second" ||
-            column.ConversionId is not null && column.ConversionId == ValuesCheckedConversion(column.Type) ||
-            expression is LiteralNode && column.Type.Id.Value is
-                ("boolean" or "int8" or "uint8" or "uint16" or "uint32" or "int64" or "uint64" or "decimal-integer" or "float64" or
-                 "text" or "binary" or "date" or "time" or "timestamp" or "decimal"))
-            return new CastNode(expression, column.Type, column.ConversionId) { ValuesParameterType = true };
-        return expression;
-    }
+    // The dialect sees every cell's declared reader, including computed expressions in a UNION.
+    private static CastNode ValuesCell(SqlNode expression, ResultColumn column) =>
+        new(expression, column.Type, column.ConversionId) { ValuesParameterType = true };
 
 }
