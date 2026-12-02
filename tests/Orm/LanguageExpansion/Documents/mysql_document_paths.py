@@ -417,6 +417,17 @@ def verify_packet(client, family, directory, env=None):
                 assert actual.returncode and ("1242" in actual.stderr or "1301" in actual.stderr), (family, n, document, actual.stderr)
             else:
                 assert actual.returncode == 0 and json.loads(actual.stdout) == [1000] * n, (family, n, document, actual.stderr)
+    for role in ("value", "query"):
+        selected = (directory / (prefix + "-path-range-" + role + "-repeat.sql")).read_text()
+        script = ("SET SESSION sql_mode='STRICT_TRANS_TABLES,NO_BACKSLASH_ESCAPES,ONLY_FULL_GROUP_BY'; "
+                  "SET @d=JSON_ARRAY(REPEAT('x',2500)); SET @s='" + selected.replace("'", "''") +
+                  "'; PREPARE p FROM @s; EXECUTE p USING @d;")
+        result = run(script)
+        checked += 1
+        if role == "value":
+            assert result.returncode == 0 and result.stdout.strip() == "invalid", (family, role, result.stderr)
+        else:
+            assert result.returncode and ("1242" in result.stderr or "1301" in result.stderr), (family, role, result.stderr)
     if family == "mariadb":
         # The coefficient fits one packet. Its shortened scientific form must stay bounded too.
         for case in ("integer-default-int64", "single", "double"):

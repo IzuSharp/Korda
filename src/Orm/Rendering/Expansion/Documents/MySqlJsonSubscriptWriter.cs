@@ -18,7 +18,7 @@ internal static class MySqlJsonSubscriptWriter
             ? SqlJsonSubscripts.Parse(contents) : null;
     }
 
-    internal static void Write(SqlNode document, IReadOnlyList<SqlJsonSubscripts.Range> ranges, ISqlWriter writer)
+    internal static void Write(SqlNode document, IReadOnlyList<SqlJsonSubscripts.Range> ranges, bool wrapMultiple, ISqlWriter writer)
     {
         // Scalar and JSON-null inputs become one-element sequences in lax mode. MySQL
         // and MariaDB disagree on last-relative ranges over a scalar passed directly
@@ -26,17 +26,25 @@ internal static class MySqlJsonSubscriptWriter
         writer.Write("(SELECT CASE WHEN parts.v IS NULL OR OCTET_LENGTH(parts.v) NOT BETWEEN 1 AND @@max_allowed_packet THEN " +
             "(SELECT NULL FROM (SELECT 1 AS n UNION ALL SELECT 2) AS overflow WHERE parts.v IS NULL OR OCTET_LENGTH(parts.v) NOT BETWEEN 1 AND @@max_allowed_packet) " +
             "ELSE parts.v END FROM (SELECT ");
+        var intervals = ranges.Select(range => (First: "GREATEST(0," + Position(range.First) + ")",
+            Last: "LEAST(items.n-1," + Position(range.Last) + ")")).ToArray();
+        if (!wrapMultiple)
+        {
+            // Cardinality routes to ON ERROR before any serialization of multiple
+            // matches. Duplicating a large item must not exhaust the packet on that path.
+            writer.Write("CASE WHEN " + string.Join("+", intervals.Select(i =>
+                "GREATEST(0," + i.Last + "-" + i.First + "+1)")) + ">1 THEN JSON_ARRAY(NULL,NULL) ELSE ");
+        }
         if (ranges.Count > 1) writer.Write("JSON_MERGE_PRESERVE(");
         for (int i = 0; i < ranges.Count; i++)
         {
             if (i > 0) writer.Write(", ");
-            var range = ranges[i];
-            string first = "GREATEST(0," + Position(range.First) + ")";
-            string last = "LEAST(items.n-1," + Position(range.Last) + ")";
+            var (first, last) = intervals[i];
             writer.Write("CASE WHEN " + first + ">" + last + " THEN JSON_ARRAY() ELSE " +
                 "JSON_EXTRACT(items.a,CONCAT('$['," + first + ",' to '," + last + ",']')) END");
         }
         if (ranges.Count > 1) writer.Write(")");
+        if (!wrapMultiple) writer.Write(" END");
         writer.Write(" AS v FROM (SELECT seq.a, CAST(JSON_LENGTH(seq.a) AS SIGNED) AS n FROM " +
             "(SELECT CASE WHEN JSON_TYPE(j.v)='ARRAY' THEN j.v ELSE JSON_ARRAY(JSON_EXTRACT(COALESCE(j.v,'null'),'$')) END AS a " +
             "FROM JSON_TABLE(");

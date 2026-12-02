@@ -71,7 +71,7 @@ internal static class MySqlJsonPathDefaults
             // A computed range is already a JSON array. MySQL does not accept a scalar
             // subquery as a JSON_TABLE argument. Keep SQL NULL documents as zero input rows.
             writer.Write(" FROM (SELECT 1 AS present, d.a AS v FROM (SELECT ");
-            MySqlJsonSubscriptWriter.Write(document, ranges, writer);
+            MySqlJsonSubscriptWriter.Write(document, ranges, wrapped, writer);
             writer.Write(" AS a LIMIT 1) AS d WHERE d.a IS NOT NULL LIMIT 1) AS " + alias + ")");
         }
         if (!text) writer.Write(", '$')");
