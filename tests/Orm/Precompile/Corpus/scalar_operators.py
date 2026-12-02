@@ -194,7 +194,7 @@ def write(directory):
                         rows.append(dict(group=class_name, method=label, symbol=case.symbol, operation=case.operation,
                                          expected=str(expected) if isinstance(expected, UUID) else expected))
             source.append("}")
-        source.extend([f"internal static class {class_name}Checks", "{", "    internal static void Verify(OrmSession session)", "    {"])
+        source.extend([f"internal static class {class_name}Checks", "{", "    internal static void Verify(OrmSession session, DatabaseFamily family)", "    {"])
         for item in [r for r in rows if r["group"] == class_name]:
             label = item["method"]
             expected = item["expected"]
@@ -203,7 +203,7 @@ def write(directory):
                 if isinstance(expected, dict) and "PostgreSql" in expected:
                     families = ", ".join(f"DatabaseFamily.{family} => {json.dumps(value) if value is not None else '(string?)null'}"
                                          for family, value in expected.items())
-                    guard = f"!Equals({call}, session.Profile.Family switch {{ {families}, _ => throw new InvalidOperationException() }})"
+                    guard = f"!Equals({call}, family switch {{ {families}, _ => throw new InvalidOperationException() }})"
                 elif expected is None:
                     guard = f"{call} is not null"
                 elif item["operation"] == "scalar.binToUuid":
