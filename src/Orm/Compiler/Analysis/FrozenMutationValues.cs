@@ -41,9 +41,16 @@ internal static partial class NameInspectionLiteral
             return (limited, new(binding, [type], [count], null, 1, false), receiver);
         }
         // The explicit receiver precedes the value arguments of this ordinary C# call.
-        if (call.Syntax is not InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax member } ||
-            member.Expression.Span != receiver.Syntax.Span) throw new UnprovenOperand();
-        var original = Declaration(receiver, matcher, bindings);
+        if (call.Syntax is not InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax member })
+            throw new UnprovenOperand();
+        ExpressionSyntax receiverSyntax = member.Expression;
+        while (receiverSyntax is ParenthesizedExpressionSyntax parentheses) receiverSyntax = parentheses.Expression;
+        if (receiverSyntax.Span != receiver.Syntax.Span) throw new UnprovenOperand();
+        var source = receiver;
+        if (source is IConversionOperation { OperatorMethod: null, Conversion.IsReference: true } upcast &&
+            upcast.Type?.Name is nameof(KeyedMergeColumns) or nameof(MergeInsertValues))
+            source = upcast.Operand;
+        var original = Declaration(source, matcher, bindings);
         ImmutableArray<SqlTypeDescriptor> types = original switch
         {
             InsertBuilder { Node: InsertNode n } => [.. n.Columns.Select(c => c.Type)],
@@ -55,11 +62,20 @@ internal static partial class NameInspectionLiteral
         INamedTypeSymbol? record = null;
         bool sequence = false;
         int rowCount = 1;
+        ImmutableArray<ITypeSymbol>? vector = null;
+        bool dynamicRecord = false;
         if (values is [var single])
         {
             var actual = single.Parameter!.Type;
             record = FixedRowComparison.RecordSequence(actual);
-            sequence = record is not null;
+            dynamicRecord = FixedRowComparison.IsDynamicRecord(actual) || FixedRowComparison.DynamicRecordSequence(actual);
+            if (FixedRowComparison.ObjectSequence(actual) || FixedRowComparison.CollectionElement(actual) is not null)
+            {
+                if (single.IsImplicit || FixedRowComparison.ObjectCarriers(FixedRowComparison.CollectionArray(single.Value)) is not { } cells)
+                    throw new UnprovenOperand();
+                vector = cells;
+            }
+            sequence = record is not null || FixedRowComparison.DynamicRecordSequence(actual);
             if (sequence)
             {
                 // An explicit array is immutable during its immediate consumption by this Fluent call.
@@ -72,9 +88,9 @@ internal static partial class NameInspectionLiteral
             else if (FixedRowComparison.IsRecord(actual))
                 record = (INamedTypeSymbol)actual;
         }
-        var carriers = record?.TypeArguments ?? [.. values.Select(v => v.Parameter!.Type)];
-        if (types.Length != carriers.Length || carriers.IsEmpty) throw new UnprovenOperand();
-        for (int i = 0; i < carriers.Length; i++)
+        var carriers = vector ?? record?.TypeArguments ?? [.. values.Select(v => v.Parameter!.Type)];
+        if (types.IsEmpty || !dynamicRecord && types.Length != carriers.Length) throw new UnprovenOperand();
+        for (int i = 0; !dynamicRecord && i < carriers.Length; i++)
         {
             var carrier = ScalarValueType.Find(carriers[i]);
             if (carrier is null || carrier.Descriptor != types[i]) throw new UnprovenOperand();

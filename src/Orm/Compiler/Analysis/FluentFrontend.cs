@@ -136,7 +136,7 @@ internal static class FluentFrontend
                         foreach (var arg in terminal.Arguments.Where(a => a.ArgumentKind != ArgumentKind.DefaultValue))
                         {
                             if (arg.Parameter!.Ordinal != 0) planner.TerminalArgument(arg);
-                            else if (proof.Values is { } values) planner.FreezeWriteArguments(builder, values);
+                            else if (proof.Values is { } values) planner.FreezeWriteArguments(values.InputCall ?? builder, values);
                         }
                         try
                         {

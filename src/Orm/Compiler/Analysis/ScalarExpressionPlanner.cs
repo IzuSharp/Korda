@@ -1330,6 +1330,8 @@ internal sealed partial class ScalarExpressionPlanner(SemanticModel model, Query
             bool dynamicRecord = dynamicRows || FixedRowComparison.IsDynamicRecord(value.ParameterType);
             ImmutableArray<ITypeSymbol> components = dynamicRecord
                 ? [.. receiverTypes.Select(type => ScalarValueType.Of(type).Symbol(model.Compilation))]
+                : FixedRowComparison.CollectionElement(value.ParameterType) is not null && binding.ResultRuleId == "mutation.typed-values"
+                    ? FixedRowComparison.ObjectCarriers(FixedRowComparison.CollectionArray(value.Expression))!.Value
                 : FixedRowComparison.ObjectSequence(value.ParameterType) ? FixedRowComparison.ObjectCarriers(value.Expression)!.Value
                 : valueArray is not null ? [valueArray.ElementType] : record?.TypeArguments ?? [value.ParameterType];
             int count = sequence is null && !dynamicRows && valueArray is null ? 1 : FixedRowComparison.RecordSequenceLength(value.Expression)!.Value;

@@ -756,5 +756,31 @@
       "ReturnType": "Korda.Orm.CapturedParameter`1<System.Int64>"
     },
     "Reason": "Checks a frozen mutation limit at its C# construction boundary for compiled replay. The validated token is returned without allocating a SQL slot or producing a SQL node."
+  },
+  {
+    "Method": {
+      "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
+      "DeclaringType": "Korda.Orm.Compilation.CompiledSqlReplay",
+      "MethodName": "RequireMutationRecord",
+      "GenericArity": 0,
+      "Parameters": [
+        {
+          "Name": "record",
+          "Type": "Korda.Orm.DynamicRecord",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        },
+        {
+          "Name": "degree",
+          "Type": "System.Int32",
+          "RefKind": "none",
+          "Params": false,
+          "Optional": false
+        }
+      ],
+      "ReturnType": "Korda.Orm.DynamicRecord"
+    },
+    "Reason": "Checks the flat source degree before a generated INSERT captures its record cells. This guard returns the original CLR record and creates no SQL model."
   }
 ]
