@@ -6,7 +6,7 @@ namespace Korda.Orm;
 
 internal static class ExpansionCatalog
 {
-    internal const string Hash = "3c3accea92d657dc5ce8597ab1926b9e567daaf27ea6a3c7d0a72880ebeeeda6";
+    internal const string Hash = "05b1f40e9497803fbb032610df8e9fad4fd14c159c67a5e723d5f1470f44fa63";
     internal const string RulesVersion = "0.3.0";
 
     internal static DialectCapabilitySet Describe(SqlProfile profile) =>

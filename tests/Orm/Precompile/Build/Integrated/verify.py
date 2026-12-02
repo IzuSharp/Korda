@@ -42,6 +42,7 @@ import source_order
 import finite_queries
 import nested_domain_site
 import transitive
+import table_ddl_wire
 import value_cast_wire
 
 HERE = Path(__file__).resolve().parent
@@ -235,6 +236,7 @@ def verify(root):
     seek_writers.verify(root, app / "NuGet.Config", VERSION, env, run)
     foreign_keys.verify(root, app / "NuGet.Config", VERSION, env, run)
     physical_parameters.verify(root, app / "NuGet.Config", VERSION, env, run)
+    table_ddl_wire.verify(root, app / "NuGet.Config", VERSION, env, run)
     value_cast_wire.verify(root, app / "NuGet.Config", VERSION, env, run)
     cardinality_mappings.verify(root, app / "NuGet.Config", VERSION, env, run)
     source_order.verify(root, app / "NuGet.Config", VERSION, env, run)
