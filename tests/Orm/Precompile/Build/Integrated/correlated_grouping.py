@@ -66,4 +66,8 @@ foreach (int limit in new[] { 32766, 41 }) {
         assert {"document.json-value", "atom.a02.value"} <= set(site["bindingIds"])
     assert all("subquery.scalar" in outcomes[i]["bindingIds"] for i in (1, 4))
     assert outcomes[5]["classification"] == "Compiled" and "document.json-query" in outcomes[5]["bindingIds"]
-    assert outcomes[2]["classification"] == "RuntimeOptimizationMiss" and outcomes[2]["missReasons"] == ["ORMPC027"], outcomes[2]
+    refused = outcomes[2]
+    assert refused["classification"] == "RuntimeProfileUnknown" and refused["missReasons"] == ["ORMPC027"] and not refused["templates"], refused
+    assert len(refused["candidates"]) == 1 and refused["candidates"][0]["rejectionReason"] == "Scalar", refused
+    diagnostic, = refused["diagnostics"]
+    assert diagnostic["code"] == "ORMPC027" and diagnostic["source"] == refused["source"], diagnostic
