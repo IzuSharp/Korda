@@ -1,0 +1,257 @@
+using System;
+using System.Collections.Generic;
+using System.Data.Common;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using Korda.Orm;
+
+internal sealed class IndexViewState(DbConnection db, DatabaseFamily family, Func<DbException, int> errorNumber)
+{
+    private const string Table = "ddl_idx_target", Index = "ddl_idx_probe", NextIndex = "ddl_idx_new";
+    private const string View = "ddl_view_probe", NextView = "ddl_view_new", Dependent = "ddl_view_dependent",
+                         Inspector = "ddl_d02_inspection";
+    private bool Pg => family == DatabaseFamily.PostgreSql;
+    private bool Lite => family == DatabaseFamily.Sqlite;
+    private bool Mysql => !Pg && !Lite;
+    private bool initialized;
+    private string? active;
+    private static bool IndexCase(string scenario) => scenario.Contains("Index", StringComparison.Ordinal);
+    private static bool Materialized(string scenario) => scenario.Contains("Mat", StringComparison.Ordinal);
+    private string? Kind(string name)
+    {
+        object? v =
+            Scalar(Pg     ? $"SELECT relkind::text FROM pg_class WHERE oid=to_regclass('{name}')"
+                   : Lite ? $"SELECT type FROM sqlite_schema WHERE name='{name}'"
+                          : $"SELECT table_type FROM information_schema.tables WHERE table_schema=database() AND table_name='{name}'");
+        return v is null or DBNull ? null : Convert.ToString(v, CultureInfo.InvariantCulture);
+    }
+    private void DropView(string name)
+    {
+        string? kind = Kind(name);
+        if (kind == null)
+            return;
+        if (kind is not("m" or "v" or "view" or "VIEW"))
+            throw new InvalidDataException("Unexpected owner of " + name);
+        Execute($"DROP {(kind=="m"?"MATERIALIZED VIEW":"VIEW")} {name}");
+    }
+    internal void Prepare(string scenario)
+    {
+        if (!initialized)
+        {
+            foreach (string name in new[] { Table, Index, NextIndex, View, NextView, Dependent, Inspector })
+                if (Kind(name) != null)
+                    throw new InvalidDataException("Expected an empty test namespace for " + name);
+            initialized = true;
+        }
+        active = scenario;
+        if (scenario == "Inspect")
+        {
+            Execute($"CREATE TABLE {Inspector}(id INTEGER)");
+            Execute($"INSERT INTO {Inspector} VALUES(71)");
+            return;
+        }
+        if (IndexCase(scenario))
+        {
+            Execute($"CREATE TABLE {Table}(id INTEGER,payload INTEGER)");
+            Execute($"INSERT INTO {Table} VALUES(11,101),(17,107),(NULL,103)");
+            if (scenario == "IndexPreserved")
+                Execute($"CREATE INDEX {Index} ON {Table}(payload)");
+            if (scenario.StartsWith("Drop", StringComparison.Ordinal) || scenario == "RenameIndex")
+                Execute($"CREATE INDEX {Index} ON {Table}(id)");
+            return;
+        }
+        if (scenario.StartsWith("Drop", StringComparison.Ordinal) || scenario.StartsWith("Rename", StringComparison.Ordinal) ||
+            scenario.StartsWith("Alter", StringComparison.Ordinal) || scenario.StartsWith("Replace", StringComparison.Ordinal) ||
+            scenario.EndsWith("Preserved", StringComparison.Ordinal) ||
+            scenario is "ViewComment" or "MatComment" or "ReplaceView" or "MatReplace")
+        {
+            if (Materialized(scenario) && !Pg)
+                return;
+            string column = scenario.EndsWith("Labeled", StringComparison.Ordinal)    ? "first"
+                            : scenario.EndsWith("ViewPair", StringComparison.Ordinal) ? "first"
+                                                                                      : "original";
+            string seed =
+                scenario.EndsWith("Pair", StringComparison.Ordinal) ? (column == "original" ? ", 7 AS other" : ", 7 AS second") : "";
+            Execute($"CREATE {(Materialized(scenario)?"MATERIALIZED VIEW":"VIEW")} {View} AS SELECT 5 AS {column}{seed}");
+            if (scenario.EndsWith("Cascade", StringComparison.Ordinal))
+                Execute($"CREATE VIEW {Dependent} AS SELECT * FROM {View}");
+        }
+    }
+    internal void Finish()
+    {
+        string? scenario = active;
+        active = null;
+        if (scenario == null)
+            return;
+        if (scenario == "Inspect")
+        {
+            Execute($"DROP TABLE IF EXISTS {Inspector}");
+            return;
+        }
+        if (IndexCase(scenario))
+        {
+            Execute($"DROP TABLE IF EXISTS {Table}");
+            return;
+        }
+        DropView(Dependent);
+        DropView(View);
+        DropView(NextView);
+    }
+
+    private sealed record Key(string Index, string Name, string Direction, bool Unique, bool Included);
+    private List<Key> Keys()
+    {
+        var result = new List<Key>();
+        if (Pg)
+        {
+            string sql =
+                $"SELECT c.relname,a.attname,CASE WHEN (coalesce(i.indoption[(k.ord-1)::int],0) & 1)<>0 THEN 'D' ELSE 'A' END,i.indisunique,k.ord>i.indnkeyatts FROM pg_index i JOIN pg_class c ON c.oid=i.indexrelid CROSS JOIN LATERAL unnest(i.indkey) WITH ORDINALITY k(num,ord) JOIN pg_attribute a ON a.attrelid=i.indrelid AND a.attnum=k.num WHERE i.indrelid='{Table}'::regclass ORDER BY c.relname,k.ord";
+            using var cmd = db.CreateCommand();
+            cmd.CommandText = sql;
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+                result.Add(new(rd.GetString(0), rd.GetString(1), rd.GetString(2), rd.GetBoolean(3), rd.GetBoolean(4)));
+        }
+        else if (Lite)
+        {
+            using var cmd = db.CreateCommand();
+            cmd.CommandText =
+                $"SELECT idx.name,xi.name,xi.[desc],idx.[unique] FROM pragma_index_list('{Table}') idx JOIN pragma_index_xinfo(idx.name) xi WHERE xi.cid>=0 ORDER BY idx.name,xi.seqno";
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+                result.Add(new(rd.GetString(0), rd.GetString(1), rd.GetInt64(2) == 1 ? "D" : "A", rd.GetInt64(3) == 1, false));
+        }
+        else
+        {
+            using var cmd = db.CreateCommand();
+            cmd.CommandText =
+                $"SELECT index_name,column_name,collation,non_unique FROM information_schema.statistics WHERE table_schema=database() AND table_name='{Table}' ORDER BY index_name,seq_in_index";
+            using var rd = cmd.ExecuteReader();
+            while (rd.Read())
+                result.Add(new(rd.GetString(0), rd.GetString(1), rd.GetString(2), Convert.ToInt32(rd.GetValue(3)) == 0, false));
+        }
+        return result;
+    }
+    private string ViewResult(string name)
+    {
+        if (Kind(name) == null)
+            return "<absent>";
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = $"SELECT * FROM {name}";
+        using var rd = cmd.ExecuteReader();
+        var parts = Enumerable.Range(0, rd.FieldCount).Select(rd.GetName).ToList();
+        while (rd.Read())
+            for (int i = 0; i < rd.FieldCount; ++i)
+                parts.Add(Convert.ToString(rd.GetValue(i), CultureInfo.InvariantCulture) ?? "NULL");
+        return string.Join(",", parts);
+    }
+    internal string Snapshot(string scenario)
+    {
+        if (scenario == "Inspect")
+            return Convert.ToString(Scalar($"SELECT id FROM {Inspector}")) ?? "";
+        if (IndexCase(scenario))
+            return string.Join(";", Keys().Select(k => k.ToString())) + "|" + Convert.ToString(Scalar($"SELECT count(*) FROM {Table}"));
+        return ViewResult(View) + "|" + ViewResult(NextView) + "|" + ViewResult(Dependent);
+    }
+    internal void Check(string scenario)
+    {
+        if (scenario == "Inspect")
+        {
+            Equal("71", Snapshot(scenario));
+            return;
+        }
+        if (IndexCase(scenario))
+        {
+            var keys = Keys();
+            if (scenario.StartsWith("Drop", StringComparison.Ordinal))
+            {
+                Equal("0", keys.Count.ToString());
+                return;
+            }
+            string expectedName = scenario == "RenameIndex" ? NextIndex : Index;
+            if (!scenario.EndsWith("Anonymous", StringComparison.Ordinal) && keys.Any(k => k.Index != expectedName))
+                throw new InvalidDataException("Wrong index name.");
+            if (keys.Select(k => k.Index).Distinct().Count() != 1)
+                throw new InvalidDataException("Wrong index count.");
+            string expectedColumns = scenario switch { "IndexInclude" => "id,payload", "IndexPayload" or "IndexPreserved" => "payload",
+                                                       _ => "id" };
+            Equal(expectedColumns, string.Join(",", keys.Select(k => k.Name)));
+            if (keys[0].Direction != (scenario == "IndexDescending" ? "D" : "A") || keys[0].Included)
+                throw new InvalidDataException("Unexpected index key order.");
+            if (scenario == "IndexInclude" && keys[1].Included != Pg)
+                throw new InvalidDataException("Unexpected included-column representation.");
+            bool unique = scenario.StartsWith("Unique", StringComparison.Ordinal);
+            if (keys[0].Unique != unique)
+                throw new InvalidDataException("Unexpected unique index flag.");
+            if (unique)
+            {
+                try
+                {
+                    Execute($"INSERT INTO {Table}(id,payload) VALUES (11,999)");
+                }
+                catch (DbException e) when (Pg && e.SqlState == "23505" || Lite && errorNumber(e) == 19 || Mysql && errorNumber(e) == 1062)
+                {
+                    return;
+                }
+                throw new InvalidDataException("Duplicate key was accepted.");
+            }
+            if (scenario is "IndexNonNull" or "IndexPredicate" or "IndexPgPredicate")
+            {
+                string predicate =
+                    Convert.ToString(Scalar(Pg ? $"SELECT pg_get_expr(indpred,indrelid) FROM pg_index WHERE indexrelid='{Index}'::regclass"
+                                               : $"SELECT sql FROM sqlite_schema WHERE type='index' AND name='{Index}'")) ??
+                    "";
+                if (string.IsNullOrEmpty(predicate) || Lite && !predicate.Contains("WHERE", StringComparison.OrdinalIgnoreCase) ||
+                    (scenario is "IndexNonNull" or "IndexPgPredicate") &&
+                        !predicate.Contains("NOT NULL", StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Missing actual index predicate: " + predicate);
+            }
+            return;
+        }
+        if (scenario.StartsWith("Drop", StringComparison.Ordinal))
+        {
+            Equal("<absent>|<absent>|<absent>", Snapshot(scenario));
+            return;
+        }
+        if (scenario.StartsWith("Rename", StringComparison.Ordinal))
+        {
+            Equal("<absent>|original,5|<absent>", Snapshot(scenario));
+            return;
+        }
+        if (scenario == "ViewComment" || scenario == "MatComment")
+        {
+            Equal("view note", Convert.ToString(Scalar($"SELECT obj_description('{View}'::regclass,'pg_class')")));
+            return;
+        }
+        if (Materialized(scenario))
+            Equal("m", Kind(View));
+        if (scenario.EndsWith("Preserved", StringComparison.Ordinal))
+        {
+            Equal("original,5", ViewResult(View));
+            return;
+        }
+        string expected = scenario.Contains("OriginalPair", StringComparison.Ordinal) ? "original,other,31,47"
+                          : scenario.Contains("ViewPair", StringComparison.Ordinal)   ? "first,second,31,47"
+                          : scenario.EndsWith("Labeled", StringComparison.Ordinal)    ? "first,31"
+                                                                                      : "original,31";
+        Equal(expected, ViewResult(View));
+    }
+    private static void Equal(string expected, string? actual)
+    {
+        if (actual != expected)
+            throw new InvalidDataException($"Expected {expected}, got {actual}.");
+    }
+    private void Execute(string sql)
+    {
+        using var c = db.CreateCommand();
+        c.CommandText = sql;
+        c.ExecuteNonQuery();
+    }
+    private object? Scalar(string sql)
+    {
+        using var c = db.CreateCommand();
+        c.CommandText = sql;
+        return c.ExecuteScalar();
+    }
+}
