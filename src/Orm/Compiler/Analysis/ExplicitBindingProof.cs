@@ -18,7 +18,7 @@ internal static partial class ExplicitBindingProof
         if (membership is not null || listProblem is not null) { problem = listProblem; return membership; }
         ScalarProblem? missing = null;
         var binding = terminal.TargetMethod.ContainingType.Name == "MutationExecutionExtensions"
-            ? RecognizeSetting(terminal, model, matcher, token, out missing) : Find();
+            ? RecognizeMutation(terminal, model, matcher, token) ?? RecognizeSetting(terminal, model, matcher, token, out missing) : Find();
         problem = binding is null ? missing : null;
         return binding;
 
@@ -29,7 +29,7 @@ internal static partial class ExplicitBindingProof
                 Match(combined, "execution.render-and-bind", out var combinedMethod) && Positional(terminal) &&
                 combined.Arguments is [{ Value: IInvocationOperation mixedQuery }, { Value: IInvocationOperation selected }, { }] &&
                 Positional(combined) && ProviderProfileFactory.IsTrusted(selected) &&
-                mixedQuery.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "text.parameter" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter"))
+                mixedQuery.Descendants().OfType<IInvocationOperation>().Any(call => matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "window.mixed" or "text.parameter" or "conditional.parameter" or "conditional.mixed" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter" or "array.parameter"))
                 return ExplicitQueryProof.Read(terminal, combined, combined, mixedQuery, selected, combinedMethod!, combinedMethod!, combinedResult, model, matcher, token);
             if (!ScalarTerminal.TryResolve(terminal, model.Compilation, out var endpoint) ||
                 !Receiver(terminal, out var bind) || !Match(bind, "execution.bind", out var bindMethod) ||
@@ -52,7 +52,7 @@ internal static partial class ExplicitBindingProof
                 query = select;
             }
             if (page is null && endpoint.ValueType is { } expressionType && query.Descendants().OfType<IInvocationOperation>().Any(call =>
-                matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "text.parameter" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter"))
+                matcher.Match(call.TargetMethod).Binding?.ResultRuleId is "text.parameter" or "conditional.parameter" or "conditional.mixed" or "arithmetic.parameter" or "comparison.parameter" or "comparison.mixed" or "aggregate.percentile-parameter" or "aggregate.separator-parameter" or "array.parameter"))
                 return ExplicitQueryProof.Read(terminal, render, bind, query, profile, renderMethod!, bindMethod!, expressionType, model, matcher, token);
             if (!Match(query, "select.projection", out var selectMethod) || !Positional(query) ||
                 query.Arguments is not [{ Value: IInvocationOperation field }]) return null;
@@ -91,12 +91,7 @@ internal static partial class ExplicitBindingProof
             var handle = handles[0];
             if (handle.Local.DeclaringSyntaxReferences.SingleOrDefault()?.GetSyntax(token) is not VariableDeclaratorSyntax variable ||
                 variable.Initializer?.Value is not { } initializer || model.GetOperation(initializer, token) is not IInvocationOperation factory ||
-                !Match(factory, "atom.a02.param", out _) || factory.Arguments is not [{ Value.ConstantValue.Value: string },
-                    { Value: var type }] || !(declaration is null ? ScalarExpressionPlanner.KnownDescriptor(model, type, valueType.Member) :
-                        type is IPropertyReferenceOperation { Property.Name: "Type" } property &&
-                        SymbolEqualityComparer.Default.Equals(property.Property.ContainingType.OriginalDefinition,
-                            model.Compilation.GetTypeByMetadataName("Korda.Orm.PostgresTypeDeclaration`1")) &&
-                        PostgresDeclarationFactory.Resolve(property.Instance, matcher, model.Compilation, out _) == declaration) ||
+                !ParameterFactoryProof.UsesType(factory, valueType, declaration, model, matcher) ||
                 variable.Ancestors().OfType<BlockSyntax>().FirstOrDefault() is not { } block || !block.Span.Contains(terminal.Syntax.Span) ||
                 handle.Local.RefKind != RefKind.None || HasWrite(block, handle.Local, model, token)) return null;
             recipes.Add(selectMethod!.ReplayRecipeId!);

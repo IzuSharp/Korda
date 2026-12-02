@@ -9,13 +9,16 @@ internal sealed partial class StructuralSqlOperand
 {
     private readonly Dictionary<ILocalSymbol, TableLike> retainedRowSources = new(SymbolEqualityComparer.Default);
 
-    private TableLike RetainedRowSource(ILocalReferenceOperation read, bool document)
+    private TableLike RetainedRowSource(ILocalReferenceOperation read, bool document, bool projected = false)
     {
         if (!retainedRowSources.TryGetValue(read.Local, out var table))
         {
             if (NameInspectionLiteral.UnchangedLocalInitializer(read) is not IInvocationOperation initializer ||
                 matcher.Match(initializer.TargetMethod).Binding is not { } binding ||
-                (document ? binding.ReplayRecipeId != "Korda.Orm.DocumentTableSource.As" : binding.ResultRuleId != "relation.closed-source"))
+                (document ? binding.ReplayRecipeId != "Korda.Orm.DocumentTableSource.As" : projected
+                    ? binding.ResultRuleId is not ("relation.named-columns" or "relation.closed-source" or "relation.closed-join" or "aggregate.filter") &&
+                      binding.ReplayRecipeId != "Korda.Orm.SqlFragment.AsTable"
+                    : binding.ResultRuleId != "relation.closed-source"))
                 throw new Unproved(read, "ORMPC004", "The row source needs a closed unchanged declaration.");
             // This declaration already ran in the caller. A disjoint private range represents its
             // identities in the host, including any aliases, while replay retains the actual local.
@@ -23,8 +26,8 @@ internal sealed partial class StructuralSqlOperand
             using var identities = new RelationId.AllocationScope(privateStart);
             var nested = new StructuralSqlOperand(matcher, ImmutableArray.CreateBuilder<string>());
             if (nested.Read(initializer, initializer.Type!) is not TableLike result ||
-                (document ? result is not DocumentTable || identities.Used != 1 : result is not TableFunction || identities.Used < 1) ||
-                nested.TableReads.Count != 0 || !ReferenceEquals(result.Captured, ParameterValues.Empty))
+                (document ? result is not DocumentTable || identities.Used != 1 : projected ? result is not (ModifiedTable or SampleTable or TableView or SqlFragmentTable) : result is not TableFunction || identities.Used < 1) ||
+                !projected && nested.TableReads.Count != 0 || !ReferenceEquals(result.Captured, ParameterValues.Empty))
                 throw new Unproved(read, "ORMPC004", "The row source needs a closed unchanged declaration.");
             retainedRowSources.Add(read.Local, table = result);
         }

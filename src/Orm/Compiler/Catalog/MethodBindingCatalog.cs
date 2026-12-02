@@ -11,6 +11,7 @@ internal sealed class MethodBindingCatalog
     private static readonly string[] DirectKeys = ["Assembly", "DocumentationId", "DeclaringType", "MethodName", "GenericArity",
         "ParameterTypes", "RefKinds", "ReturnType", "OperationId", "ReceiverRole", "ParameterRoles", "SemanticRecipeId",
         "ResultRuleId", "EvaluationRecipeId", "ReplayRecipeId", "AvailabilityId"];
+    private static readonly string[] SourceAliasKeys = [.. DirectKeys, "SourceAliases"];
     private static readonly string[] ReceiverKeys = [.. DirectKeys, "ReceiverOperations"];
     private readonly FrozenDictionary<(AssemblyIdentity, string), SignatureIdentity> identities;
     internal ImmutableArray<MethodBinding> Bindings { get; }
@@ -39,7 +40,8 @@ internal sealed class MethodBindingCatalog
             foreach (var row in root.GetProperty("Bindings").EnumerateArray())
             {
                 bool contextual = row.TryGetProperty("ReceiverOperations", out _);
-                CatalogValidator.Keys(row, contextual ? ReceiverKeys : DirectKeys);
+                bool aliased = row.TryGetProperty("SourceAliases", out _);
+                CatalogValidator.Keys(row, contextual ? ReceiverKeys : aliased ? SourceAliasKeys : DirectKeys);
                 string Get(string key) => CatalogValidator.Text(row.GetProperty(key));
                 string[] List(string key) => row.GetProperty(key).EnumerateArray().Select(CatalogValidator.Text).ToArray();
                 var signature = new SignatureIdentity(Get("Assembly"), Get("DocumentationId"), Get("DeclaringType"),
@@ -65,19 +67,21 @@ internal sealed class MethodBindingCatalog
                 bool sharedData = SharedDataBinding.NeedsReceivers(signature);
                 bool documentTable = DocumentTableBinding.Requires(signature);
                 bool sequenceOptions = SequenceOptionsBinding.Requires(signature);
+                bool fragmentField = signature.DocumentationId == DeclaredFragmentFieldBinding.Method;
                 bool quantified = QuantifiedSubqueryBinding.Requires(signature);
                 bool aggregateOperand = AggregateOperandBinding.Requires(signature);
                 bool compositeQualifier = CompositeQualifierBinding.Requires(signature);
                 bool xmlModel = XmlDocumentBinding.NeedsReceivers(signature);
-                if (!contextual && (quantified || aggregateOperand || documentTable || sequenceOptions || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || ddlModel || indexInspection || domainChecks || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningBinding.IsFixed(signature)))
+                if (!contextual && (fragmentField || quantified || aggregateOperand || documentTable || sequenceOptions || compositeQualifier || sharedData || xmlModel || declaredValue || ddl || ddlModel || indexInspection || domainChecks || control || jsonAccess || jsonMetadata || jsonOutcome || wrapper || ReturningModelBinding.Requires(signature) || ReturningBinding.IsFixed(signature)))
                     throw CatalogValidator.Invalid("The operation requires its receiver table.");
-                var receivers = !contextual ? [] : quantified ? QuantifiedSubqueryBinding.Read(row, signature) : aggregateOperand ? AggregateOperandBinding.Read(row, signature) : declaredValue ? PostgresValueBinding.Read(row, signature) :
+                var receivers = !contextual ? [] : fragmentField ? DeclaredFragmentFieldBinding.Read(row, signature) : quantified ? QuantifiedSubqueryBinding.Read(row, signature) : aggregateOperand ? AggregateOperandBinding.Read(row, signature) : declaredValue ? PostgresValueBinding.Read(row, signature) :
                     ddl ? DdlReceiverBinding.Read(row, signature) : ddlModel ? DdlModelBinding.Read(row, signature) : indexInspection ? IndexInspectionBinding.Read(row, signature) : domainChecks ? DomainChecksBinding.Read(row, signature) : control ? ControlNameBinding.Read(row, signature) :
                     documentTable ? DocumentTableBinding.Read(row, signature) : wrapper ? JsonWrapperBinding.Read(row, signature) : sequenceOptions ? SequenceOptionsBinding.Read(row, signature) : compositeQualifier ? CompositeQualifierBinding.Read(row, signature) : sharedData ? SharedDataBinding.Read(row, signature) : xmlModel ? XmlDocumentBinding.Read(row, signature) : jsonAccess ? JsonAccessBinding.Read(row, signature) : jsonMetadata ? JsonConstructorBinding.Read(row, signature) :
-                    jsonOutcome ? JsonOutcomeBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
+                    jsonOutcome ? JsonOutcomeBinding.Read(row, signature) : ReturningModelBinding.Requires(signature) ? ReturningModelBinding.Read(row, signature) : ReturningBinding.Read(row, signature);
+                var sourceAliases = QualifiedRecordOriginBinding.Read(row, signature, aliased);
                 entries.Add((new(contextual ? null : Get("OperationId"), signature.DocumentationId, assembly, signature.GenericArity,
                     CatalogValidator.EnumValue<ReceiverRole>(row.GetProperty("ReceiverRole")), roles, Get("SemanticRecipeId"),
-                    Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, contextual ? null : Get("AvailabilityId")) { ReceiverOperations = receivers }, signature));
+                    Get("ResultRuleId"), Get("EvaluationRecipeId"), replay, contextual ? null : Get("AvailabilityId")) { ReceiverOperations = receivers, SourceAliases = sourceAliases }, signature));
             }
             return new(entries);
         }

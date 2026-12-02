@@ -69,7 +69,7 @@ internal static class SchemaReturningCompiler
         foreach (var (candidate, template) in accepted)
         {
             templates.Add(candidate.Name, template);
-            layouts.Add(new(0, candidate.Name), SchemaCommandCompiler.CaptureLayout(captures, template.Parameters));
+            layouts.Add(new(0, candidate.Name), SchemaCommandCompiler.CaptureLayout(template.TemplateId, captures, template.Parameters));
         }
         var inputs = steps.Select(s => s.Ordinal).ToImmutableArray();
         int bind = steps.Count;

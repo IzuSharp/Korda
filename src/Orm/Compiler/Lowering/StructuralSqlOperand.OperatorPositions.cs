@@ -31,7 +31,7 @@ internal sealed partial class StructuralSqlOperand
         bool nullable = carrier.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T || carrier.NullableAnnotation == NullableAnnotation.Annotated;
         var descriptor = ScalarFunctions.Descriptor(signature.Result, nullable);
         recipes.Add(binding.ReplayRecipeId!);
-        return StructuralDocumentConstructor.WithType(descriptor, new ScalarProducer(function, operands), source);
+        return StructuralDocumentConstructor.WithType(descriptor, new ScalarProducer(function, [.. ScalarFunctionRecipes.SqlOperandOrder(call.TargetMethod, operands.ToImmutableArray())]), source);
     }
 
     private bool TryReadOperatorPosition(IOperation input, out object? result)

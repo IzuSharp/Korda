@@ -44,7 +44,7 @@ internal static class StructuralInputQueryCompiler
                 mappings.Add(new(occurrence.Ordinal, checked((int)(occurrence.Slot.Value - 1)), occurrence.ElementIndex,
                     TokenSourceKind.CaptureSlot, capture.Ordinal, capture.ResultOrdinal));
             }
-            layouts.Add(new(0, candidate.Name), new([], mappings.ToImmutable()));
+            layouts.Add(new(0, candidate.Name), new(template.Id, [], mappings.ToImmutable()));
             templates.Add(candidate.Name, new(template.Id, template.Sql, candidate.Profile, template.Parameters, template.Lists, template.Result)
                 { AppliedRuleIds = template.AppliedRules, RenderRelationCount = relationCount });
         }

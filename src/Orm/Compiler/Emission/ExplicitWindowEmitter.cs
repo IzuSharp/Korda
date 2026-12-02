@@ -11,7 +11,7 @@ namespace Korda.Orm.Compiler.Emission;
 internal static partial class ExplicitScalarEmitter
 {
     private static string WindowReplay(CSharpCompilation compilation, InvocationExpressionSyntax query,
-        ExplicitScalarBinding binding, BoundWindow window)
+        ExplicitScalarBinding binding, BoundHandles window)
     {
         string input = "__kordaWindow";
         var model = compilation.GetSemanticModel(query.SyntaxTree);
@@ -24,6 +24,9 @@ internal static partial class ExplicitScalarEmitter
                 throw RewriteVerifier.Invalid("The window replay references a different parameter declaration.");
             return new TextChange(new(handle.Syntax.SpanStart - query.SpanStart, handle.Syntax.Span.Length), input + ".H" + slot);
         });
+        if (window is BoundMutationHandles mutation)
+            edits = edits.Concat(mutation.Declarations.Select((read, i) => new TextChange(
+                new(read.Syntax.SpanStart - query.SpanStart, read.Syntax.Span.Length), input + ".D" + i)));
         if (window.Raw is { } raw)
         {
             var span = raw.Argument.Value.Syntax.Span;
@@ -33,9 +36,9 @@ internal static partial class ExplicitScalarEmitter
         return "static " + input + " => " + source.WithChanges(edits.OrderBy(edit => edit.Span.Start));
     }
 
-    private static (string Snapshots, string Origin) WindowTypes(ExplicitScalarBinding binding, BoundWindow window, string row)
+    private static (string Snapshots, string Origin) WindowTypes(ExplicitScalarBinding binding, BoundHandles window, string row)
     {
-        var types = window.Parameters.Select(p => p.Type.SourceKeyword(p.Carrier)).ToArray();
+        var types = window.Parameters.Select(p => p.SourceType).ToArray();
         var raw = window.Raw;
         var rawKeyword = raw?.Carrier.SourceKeyword(raw.Argument.Parameter!.Type);
         string[] tokens = raw is null ? types : [rawKeyword!, .. types];
@@ -45,10 +48,20 @@ internal static partial class ExplicitScalarEmitter
         foreach (var (type, i) in tokens.Select((t, i) => (t, i)))
             snapshots.AppendLine($"        internal readonly {Orm}CapturedParameter<{type}> C{i} = c{i};");
         snapshots.AppendLine("    }");
-        string callback = $"global::System.Func<WindowHandles, {Orm}Query<{row}>>";
+        string callback = window is BoundMutationHandles ? $"global::System.Func<WindowHandles, {Orm}Mutation>" : $"global::System.Func<WindowHandles, {Orm}Query<{row}>>";
         var handles = types.Select((type, i) => $"{Orm}Param<{type}> H{i}").ToList();
         var reads = window.Inputs.Select((slot, i) => (Start: binding.Handles[i].Syntax.SpanStart, Text: $"{Orm}Param<{types[slot]}> handle{i}")).ToList();
         var firstReads = types.Select((_, i) => "handle" + window.Inputs.IndexOf(i)).ToList();
+        if (window is BoundMutationHandles mutation)
+        {
+            foreach (var (read, i) in mutation.Declarations.Select((value, index) => (value, index)))
+            {
+                string type = read.Local.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+                handles.Add($"{type} D{i}");
+                reads.Add((read.Syntax.SpanStart, $"{type} declared{i}"));
+                firstReads.Add($"declared{i}");
+            }
+        }
         if (raw is not null)
         {
             handles.Add($"{Orm}CapturedParameter<{rawKeyword}> Raw");

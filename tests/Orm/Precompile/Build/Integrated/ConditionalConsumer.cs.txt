@@ -1,0 +1,49 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class ConditionalConsumer
+{
+    internal static void Verify(OrmSession session, DatabaseFamily family, bool standard)
+    {
+        foreach (bool compiled in new[] { false, true })
+        {
+            if (standard) ConditionalHandles.Verify(session, family, compiled);
+            var log = new List<string>();
+            T Track<T>(string name, T result) { log.Add(name); return result; }
+            OrmSession Session() => Track("session", session);
+            string Map(Func<string> text) => compiled
+                ? CompiledConditionals.MapValue(() => Track("key", 1), text, Session)
+                : OrdinaryConditionals.MapValue(() => Track("key", 1), text, Session);
+            if (Map(() => Track("value", "first")) != "first" || string.Join(",", log) != "key,value,session")
+                throw new Exception("CASE map reordered duplicate keys or value evaluation.");
+            log.Clear();
+            try { Map(() => throw new FormatException("value")); throw new Exception("Map swallowed the value exception."); }
+            catch (FormatException e) when (e.Message == "value") { }
+            if (!log.SequenceEqual(["key"])) throw new Exception("The session ran after the failed CASE operand.");
+            log.Clear();
+            var decoded = compiled
+                ? CompiledConditionals.DeclaredDecode(() => Track("else", "none"), () => Track("key", 1), () => Track("value", "matched"), Session)
+                : OrdinaryConditionals.DeclaredDecode(() => Track("else", "none"), () => Track("key", 1), () => Track("value", "matched"), Session);
+            if (decoded != "matched" || string.Join(",", log) != "else,key,value,session")
+                throw new Exception("DECODE changed the original tuple, fallback or capture order.");
+            if ((compiled ? CompiledConditionals.Searched(session) : OrdinaryConditionals.Searched(session)) != 0 ||
+                (compiled ? CompiledConditionals.Simple(session) : OrdinaryConditionals.Simple(session)) != "first" ||
+                (compiled ? CompiledConditionals.ReadSearch(session) : OrdinaryConditionals.ReadSearch(session)) != 2 ||
+                (compiled ? CompiledConditionals.MatchPair(session) : OrdinaryConditionals.MatchPair(session)) != "first" ||
+                (compiled ? CompiledConditionals.Append(session, 1) : OrdinaryConditionals.Append(session, 1)) != "first")
+                throw new Exception("CASE branch reading, replacement or map order changed.");
+            if ((compiled ? CompiledConditionals.Choose(session, 2, 12) : OrdinaryConditionals.Choose(session, 2, 12)) != 12 ||
+                (compiled ? CompiledConditionals.Choose(session, 0, 12) : OrdinaryConditionals.Choose(session, 0, 12)) is not null ||
+                (compiled ? CompiledConditionals.EmptyChoice(session) : OrdinaryConditionals.EmptyChoice(session)) is not null ||
+                (compiled ? CompiledConditionals.NullSafe(session, null) : OrdinaryConditionals.NullSafe(session, null)) != 11 ||
+                (compiled ? CompiledConditionals.DecodeValue(session, null) : OrdinaryConditionals.DecodeValue(session, null)) is not null)
+                throw new Exception("CHOOSE or null-safe DECODE changed a typed SQL value.");
+            if ((compiled ? CompiledConditionals.Tail(session, 1) : OrdinaryConditionals.Tail(session, 1)) != 43 ||
+                (compiled ? CompiledConditionals.Tail(session, 3) : OrdinaryConditionals.Tail(session, 3)) != 41 ||
+                (compiled ? CompiledConditionals.ImplicitNull(session, 1) : OrdinaryConditionals.ImplicitNull(session, 1)) is not null ||
+                (compiled ? CompiledConditionals.FieldTail(session, 57) : OrdinaryConditionals.FieldTail(session, 57)) != 57 ||
+                (compiled ? CompiledConditionals.FieldDefault(session, "fallback") : OrdinaryConditionals.FieldDefault(session, "fallback")) != "fallback")
+                throw new Exception("The raw argument tail lost its search, result or implicit fallback.");
+        }
+    }
+}

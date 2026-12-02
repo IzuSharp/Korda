@@ -57,7 +57,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             return field;
         }
         if (input is IConversionOperation { OperatorMethod: null, Conversion: { IsReference: true, IsImplicit: true } } reference &&
-            type is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
+            type is not INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T or SpecialType.System_Collections_Generic_IReadOnlyCollection_T })
             input = reference.Operand;
         if (routineValues is not null && input is IInvocationOperation valueCall && routineValues.TryGetValue(input.Syntax.Span, out var capturedRoutineValue) &&
             input.Syntax.SyntaxTree == capturedRoutineValue.Call.Syntax.SyntaxTree && SymbolEqualityComparer.Default.Equals(valueCall.TargetMethod, capturedRoutineValue.Call.TargetMethod))
@@ -136,7 +136,12 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             if (args is [Table endpoint, SqlConstraint[] keys]) return new JoinPath(endpoint, keys);
             throw new Unproved(path, "ORMPC004", "A join path requires a physical endpoint and declared keys.");
         }
+        if (TryReadMaterializedRecords(input, out var recordRelation)) return recordRelation;
+        if (TryReadArrayRelation(input, out var arrayRelation)) return arrayRelation;
+        if (TryReadRelationColumns(input, out var declaredRelation)) return declaredRelation;
         if (TryReadFunctionOutput(input, out var output)) return output;
+        if (TryReadDeclaredFragment(input, out var declaredPart)) return declaredPart;
+        if (TryReadCase(input, out var conditional)) return conditional;
         if (TryReadText(input, out var textResult)) return textResult;
         if (TryReadNumericModel(input, out var numericModel)) return numericModel;
         if (TryReadModelCollection(input, out var collectionPart)) return collectionPart;
@@ -155,19 +160,30 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         if (TryReadComposite(input, out var composite)) return composite;
         if (TryReadDecfloat(input, out var decfloatValue)) return decfloatValue;
         if (TryReadPercentile(input, out var percentile)) return percentile;
+        if (TryReadSelection(input, out var selection)) return selection;
+        if (TryReadGrouping(input, out var grouping)) return grouping;
         if (TryReadAggregate(input, out var aggregate)) return aggregate;
+        if (TryReadTypedAtom(input, out var typedAtom)) return typedAtom;
         if (TryReadXml(input, out var xml)) return xml;
         if (TryReadQueryWitness(input, out var witnessed)) return witnessed;
         if (TryReadComparison(input, out var comparison)) return comparison;
         if (TryReadDocumentTable(input, out var rowSource)) return rowSource;
         if (TryReadDocument(input, out var document)) return document;
+        if (TryReadConvertedAtom(input, out var convertedAtom)) return convertedAtom;
+        if (TryReadCheckedAtom(input, out var checkedAtom)) return checkedAtom;
         if (TryReadArray(input, out var arrayValue)) return arrayValue;
         if (TryReadWindow(input, out var window)) return window;
+        if (TryReadStatements(input, out var statementsValue)) return statementsValue;
         if (TryReadControl(input, out var control)) return control;
         if (input is IDelegateCreationOperation naming && type is INamedTypeSymbol { DelegateInvokeMethod: not null } &&
             naming.Parent is IArgumentOperation { Parameter.Ordinal: 1, Parent: IInvocationOperation view } &&
             matcher.Match(view.TargetMethod).Binding is { ResultRuleId: "ddl.mapped-view" or "cte.query-model" })
             return ReadProjectionName(naming);
+        if (TryReadRecursiveCte(input, out var recursive)) return recursive;
+        if (TryReadDeltaImage(input, out var image)) return image;
+        if (input is IInvocationOperation write && TryReadWriteSource(write, out var writeSource)) return writeSource;
+        if (input is IInvocationOperation returning && TryReadReturningModel(returning, out var rowModel)) return rowModel;
+        if (TryReadWritableCte(input, out var writable)) return writable;
         if (TryReadCteQuery(input, out var withQuery)) return withQuery;
         if (TryReadDomainChecks(input, out var domainValue)) return domainValue;
         if (TryReadDdlDeclaration(input, out var declarationValue)) return declarationValue;
@@ -184,7 +200,7 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
         }
         if (type is IArrayTypeSymbol { Rank: 1 } array)
             return ReadArray(input, array.ElementType, enumerable: false);
-        if (type is INamedTypeSymbol { TypeArguments: [var element], OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
+        if (type is INamedTypeSymbol { TypeArguments: [var element], OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T or SpecialType.System_Collections_Generic_IReadOnlyCollection_T })
         {
             if (input is IConversionOperation { OperatorMethod: null, Operand.Type: IArrayTypeSymbol, Conversion.IsReference: true } cast)
                 input = cast.Operand;
@@ -195,8 +211,10 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
                 var frozen = Read(source, actual);
                 return frozen switch
                 {
+                    ImmutableArray<IGroupField> groups => Array.AsReadOnly(groups.ToArray()),
                     ImmutableArray<SqlJsonEntry> entries => Array.AsReadOnly(entries.ToArray()),
                     ImmutableArray<NamedWindow> windows => Array.AsReadOnly(windows.ToArray()),
+                    ImmutableArray<IStatementPart> parts => Array.AsReadOnly(parts.ToArray()),
                     ImmutableArray<SqlStatement> statements => Array.AsReadOnly(statements.ToArray()),
                     ImmutableArray<SqlConstraint> constraints => Array.AsReadOnly(constraints.ToArray()),
                     ImmutableArray<SqlIndexKey> keys => Array.AsReadOnly(keys.ToArray()),
@@ -241,6 +259,12 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             {
                 recipes.Add(operation.ReplayRecipeId);
                 return operation.OperationId == "atom.a02.one" ? Sql.One() : operation.OperationId == "atom.a02.two" ? Sql.Two() : Sql.Zero();
+            }
+            if (operation.ResultRuleId == "projection.dynamic-record" && sql.TargetMethod.Name == nameof(Sql.SelectDynamic) &&
+                sql.Arguments is [var supplied] && Read(supplied.Value, supplied.Parameter!.Type) is IField[] dynamicFields)
+            {
+                recipes.Add(operation.ReplayRecipeId);
+                return PreserveShape(Sql.SelectDynamic(dynamicFields));
             }
             if (sql.TargetMethod.Name == nameof(Sql.Select) && sql.Arguments.Length is 1 or 2)
             {
@@ -311,7 +335,9 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             var items = values.Cast<T>().ToArray();
             return enumerable ? Array.AsReadOnly(items) : items;
         }
-        if (element.ContainingAssembly.Name == "Korda.Orm.Contracts" && element.Name is "RowExpression" or "RowExpressionN")
+        if (element is IArrayTypeSymbol { Rank: 1, ElementType: var inner } && inner.ToDisplayString() == "Korda.Orm.IField")
+            return Materialize<IField[]>();
+        if (element.ContainingAssembly?.Name == "Korda.Orm.Contracts" && element.Name is "RowExpression" or "RowExpressionN")
             return Materialize<RowExpressionN>();
         return element.ToDisplayString() switch
         {
@@ -324,13 +350,18 @@ internal sealed partial class StructuralSqlOperand(KnownMethodMatcher matcher, I
             "Korda.Orm.JoinColumnPair" => Materialize<JoinColumnPair>(),
             "Korda.Orm.SqlTemplatePart" => Materialize<SqlTemplatePart>(),
             "Korda.Orm.SqlName" => Materialize<SqlName>(),
+            "Korda.Orm.IStatementPart" => Materialize<IStatementPart>(),
             "Korda.Orm.SqlStatement" => Materialize<SqlStatement>(),
             "Korda.Orm.Cte" => Materialize<Cte>(),
             "Korda.Orm.Table" => Materialize<Table>(),
             "Korda.Orm.TableFunction" => Materialize<TableFunction>(),
             "Korda.Orm.TableLike" => Materialize<TableLike>(),
             "Korda.Orm.IField" => Materialize<IField>(),
+            "Korda.Orm.IFieldOrRow" => Materialize<IFieldOrRow>(),
+            "Korda.Orm.IGroupField" => Materialize<IGroupField>(),
+            "System.Collections.Generic.IReadOnlyCollection<Korda.Orm.IField>" => Materialize<IReadOnlyCollection<IField>>(),
             "Korda.Orm.SortField" => Materialize<SortField>(),
+            "Korda.Orm.IFieldOrAsterisk" => Materialize<IFieldOrAsterisk>(),
             "Korda.Orm.ISelectFieldOrAsterisk" => Materialize<ISelectFieldOrAsterisk>(),
             "Korda.Orm.Condition" => Materialize<Condition>(),
             "Korda.Orm.SqlTableElement" => Materialize<SqlTableElement>(),

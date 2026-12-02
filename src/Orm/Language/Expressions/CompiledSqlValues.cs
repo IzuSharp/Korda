@@ -7,6 +7,20 @@ namespace Korda.Orm.Compilation;
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class CompiledSqlValues
 {
+    /// <summary>Reads a frozen scalar from a dynamic table record.</summary>
+    public static CapturedParameter<T> RecordParameter<T>(SqlTableRecord<DynamicRecord> record, int ordinal, SqlType<T> type) =>
+        RecordParameter<DynamicRecord, T>(record, ordinal, type);
+
+    /// <summary>Reads the original frozen scalar from a retained, physically qualified record.</summary>
+    public static CapturedParameter<T> RecordParameter<TRow, T>(SqlTableRecord<TRow> record, int ordinal, SqlType<T> type)
+    {
+        ArgumentNullException.ThrowIfNull(record);
+        var fields = record.Row.ValuesRow.Fields();
+        if ((uint)ordinal >= (uint)fields.Length || fields[ordinal] is not Field<T> field || field.TypeDescriptor != type.Descriptor)
+            throw SqlSemanticBuilder.TypeMismatch("ForeignKey.Navigation");
+        return field.Captured.GetCaptured(field.GetBoundParameter());
+    }
+
     /// <summary>Builds a parameter expression over the captured snapshot with a fresh slot.</summary>
     public static Field<T> FromCaptured<T>(in CapturedParameter<T> value)
     {

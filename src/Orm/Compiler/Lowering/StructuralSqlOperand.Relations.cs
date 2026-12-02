@@ -10,9 +10,19 @@ internal sealed partial class StructuralSqlOperand
 {
     internal bool IncludesStructuralQuery { get; private set; }
 
+    internal (IInvocationOperation Call, TableLike Table, MethodBinding Binding)? Navigation { get; init; }
+    internal bool ReadNavigation { get; private set; }
+
     private bool TryReadRelational(IInvocationOperation call, out object? result)
     {
         result = null;
+        if (Navigation is { } navigation && ReferenceEquals(navigation.Call, call))
+        {
+            recipes.Add(navigation.Binding.ReplayRecipeId!);
+            ReadNavigation = true;
+            result = navigation.Table;
+            return true;
+        }
         var method = call.TargetMethod;
         if (ProviderProfileFactory.IsTrusted(call) && call.SemanticModel is { } model)
         {
@@ -29,6 +39,28 @@ internal sealed partial class StructuralSqlOperand
         var binding = matcher.Match(method).Binding;
         if (binding is null) return false;
         var id = binding.ReplayRecipeId;
+        if (binding.ResultRuleId is "metadata.scope-field" or "metadata.star-projection")
+            return TryReadSchemaField(call, binding, out result);
+        if (binding.ResultRuleId == "metadata.star" && call.TargetMethod.Name == nameof(Sql.Asterisk))
+        {
+            result = ReadArguments() switch
+            {
+                [] => Sql.Asterisk(),
+                [IField[] columns] => Sql.Asterisk(columns),
+                [TableLike starOwner, IField[] columns] => starOwner.Asterisk(columns),
+                _ => null
+            };
+            if (result is null) return false;
+            recipes.Add(id!);
+            return true;
+        }
+        if (binding.SemanticRecipeId == "Korda.Orm.Sql.Comment" && id == binding.SemanticRecipeId &&
+            ReadArguments() is [string comment])
+        {
+            result = Sql.Comment(comment);
+            recipes.Add(id);
+            return true;
+        }
         if (binding.ResultRuleId == "ddl.foreign-key" && method.ReturnType.Name == nameof(SqlConstraint) &&
             method.Name != nameof(Sql.Constraint))
         {
@@ -49,14 +81,20 @@ internal sealed partial class StructuralSqlOperand
         if (binding.OperationId == "select.from" && method.ContainingType.Name == nameof(QueryOperations) &&
             ReadArguments() is [Query<object> select, TableLike relation])
             result = select.From(relation);
-        else if (binding.OperationId == "declared.template-child" && id == "Korda.Orm.SqlTemplatePart.From" &&
+        else if (binding.OperationId is "declared.template-child" or "identifier.keyword-part" or "identifier.template-part" &&
+            id == "Korda.Orm.SqlTemplatePart.From" &&
             call.Arguments is [var child])
             result = Read(child.Value, child.Parameter!.Type) switch
             {
+                SqlName partName => SqlTemplatePart.From(partName),
+                SqlKeyword keyword => SqlTemplatePart.From(keyword),
                 IField field => SqlTemplatePart.From(field),
                 Condition condition => SqlTemplatePart.From(condition),
                 _ => null
             };
+        else if (binding.ResultRuleId == "metadata.named-declaration" && id == "Korda.Orm.Sql.Keyword" &&
+            ReadArguments() is [string token])
+            result = Sql.Keyword(token);
         else if (binding.OperationId == "declared.fragment" && id == "Korda.Orm.Sql.Fragment" &&
             ReadArguments() is [SqlProfile profile, string text, SqlTemplatePart[] children])
             result = Sql.Fragment(profile, text, children);

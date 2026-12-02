@@ -17,7 +17,16 @@ internal static class StructuralInputEmitter
 
     internal static (IReadOnlyList<TextChange>, string, string) Build(StructuralInputQuery input, CompiledSitePlan site, string owner, string row)
     {
+        if (!input.NavigationCells.IsDefault && input.Root.Syntax is ExpressionSyntax navigation)
+        {
+            var (navEdits, navHelpers) = StructuralReplayEmitter.Build(input.RelationCount, input.SurroundingTables, navigation, owner,
+                $"global::Korda.Orm.Query<{row}>", recordInputs: input);
+            return (navEdits, navHelpers, "field.Replay()");
+        }
+        if (input.Method.ResultRuleId is "relation.record-column" or "relation.record-values") return RecordTableEmitter.Build(input, site, owner, row);
+        if (input.Method.ResultRuleId == "conditional.captured") return ConditionalInputEmitter.Build(input, site, owner, row);
         if (input.Method.ResultRuleId == "subquery.record-comparison") return SubqueryRecordEmitter.Build(input, site, owner, row);
+        if (input.Method.ResultRuleId is "atom.frozen-value" or "atom.erased-value" or "atom.converted-value" or "atom.replaced-value" or "atom.replaced-converted") return CheckedAtomEmitter.Build(input, owner, row);
         if (!input.RoutineValues.IsEmpty) return RoutineValueEmitter.Build(input, site, owner, row);
         if (input.MembershipList is not null || input.Method.ResultRuleId == "comparison.fixed-records") return FixedMembershipEmitter.Build(input, site, owner, row);
         if (input.Call.Syntax is not InvocationExpressionSyntax original || input.Root.Syntax is not ExpressionSyntax query ||
@@ -48,6 +57,11 @@ internal static class StructuralInputEmitter
             fields.Add("internal readonly " + type + " Sample;");
             assignments.Add("Sample = sample;");
         }
+        if (input.Method.ResultRuleId == "array.captured-value" && input.Call.Instance is { Type: { } arrayType } arrayReceiver)
+        {
+            declarations.Add(arrayType.ToDisplayString(TypeName) + " declaration");
+            callArguments.Add("declaration: " + arrayReceiver.Syntax);
+        }
         foreach (var argument in input.Arguments)
         {
             int ordinal = argument.Parameter!.Ordinal;
@@ -62,7 +76,7 @@ internal static class StructuralInputEmitter
             {
                 declarations.Add(declaredType + " declaration");
                 callArguments.Add("declaration: " + source);
-                if (input.Method.ResultRuleId == "comparison.captured-array")
+                if (input.Method.ResultRuleId is "relation.array-values" or "comparison.captured-array")
                     names[ordinal] = $"{Orm}Sql.ArrayType({state}.Declaration)";
                 else if (input.Method.ResultRuleId is "array.captured" or "comparison.captured" or "subquery.captured-comparison")
                     names[ordinal] = state + ".Declaration";
@@ -72,14 +86,14 @@ internal static class StructuralInputEmitter
                 var slots = input.Slots.Where(s => s.Argument.Parameter!.Ordinal == ordinal).ToArray();
                 bool sequence = argument.Parameter.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T };
                 bool textArray = input.Method.ResultRuleId == "text.captured" && argument.Parameter.Type is IArrayTypeSymbol { ElementType.SpecialType: SpecialType.System_String };
-                if (slots.Length == 0 && !sequence && !textArray)
+                if (slots.Length == 0 && !sequence && !textArray && input.Method.ResultRuleId != "relation.array-values")
                 {
                     names[ordinal] = "null";
                     continue;
                 }
                 string name = "raw" + ordinal;
                 declarations.Add(argument.Parameter.Type.ToDisplayString(TypeName) + " " + name);
-                if (input.Method.ResultRuleId == "comparison.captured-array" && argument.ArgumentKind == ArgumentKind.ParamArray)
+                if (input.Method.ResultRuleId is "relation.array-values" or "comparison.captured-array" && argument.ArgumentKind == ArgumentKind.ParamArray)
                 {
                     // The original params call creates one typed array before its SQL body reads it.
                     // Preserve each source argument, including its enclosing checked conversion.
@@ -89,7 +103,12 @@ internal static class StructuralInputEmitter
                 }
                 callArguments.Add(name + ": " + source);
                 string Field(StructuralInputSlot slot) => $"{Orm}Compilation.CompiledSqlValues.FromCaptured(in {state}.C{slot.Ordinal})";
-                if (textArray)
+                if (input.Method.ResultRuleId == "relation.array-values")
+                {
+                    var item = input.Call.TargetMethod.TypeArguments.Single().ToDisplayString(TypeName);
+                    names[ordinal] = $"{Orm}Sql.Array({Orm}Sql.ArrayType({state}.Declaration), new {Orm}Field<{item}>[] {{ {string.Join(", ", slots.Select(Field))} }})";
+                }
+                else if (textArray)
                     names[ordinal] = $"new {Orm}Field<string?>[] {{ {string.Join(", ", slots.Select(Field))} }}";
                 else if (sequence)
                 {
@@ -113,7 +132,7 @@ internal static class StructuralInputEmitter
             }
             else names[ordinal] = source;
         }
-        if (declaredType is not null && input.Method.ResultRuleId is "array.captured" or "comparison.captured" or "comparison.captured-array" or "subquery.captured-comparison")
+        if (declaredType is not null && input.Method.ResultRuleId is "relation.array-values" or "array.captured" or "comparison.captured" or "comparison.captured-array" or "subquery.captured-comparison")
         {
             fields.Add($"internal readonly {declaredType} Declaration;");
             assignments.Add("Declaration = declaration;");
@@ -186,7 +205,7 @@ internal static class StructuralInputEmitter
             var name = SyntaxFactory.IdentifierName(input.Call.TargetMethod.Name + "Nullable");
             target = target is MemberAccessExpressionSyntax member ? member.WithName(name) : name.WithTriviaFrom(target);
         }
-        if (input.Method.ResultRuleId == "comparison.captured-array")
+        if (input.Method.ResultRuleId is "relation.array-values" or "comparison.captured-array")
             target = SyntaxFactory.ParseExpression(Orm + "Sql." + input.Call.TargetMethod.Name);
         if (input.Method.ResultRuleId == "xml.captured-value")
         {
@@ -197,6 +216,8 @@ internal static class StructuralInputEmitter
                 // The original lexical PassingByValue overload delegates to the reference passing operation.
                 target = member.WithName(SyntaxFactory.IdentifierName(nameof(XmlExistsPassingStep.PassingByRef)));
         }
+        if (input.Method.ResultRuleId == "relation.array-values")
+            target = SyntaxFactory.ParseExpression(Orm + "Sql." + input.Call.TargetMethod.Name);
         var replayCall = original.WithExpression(target).WithArgumentList(SyntaxFactory.ArgumentList(SyntaxFactory.SeparatedList(replayArguments)));
         if (input.Method.ResultRuleId is "aggregate.captured-separator" or "subquery.captured-comparison" or "text.captured" or "comparison.captured" or "relation.captured-sample" && input.Call.TargetMethod.IsExtensionMethod)
         {
@@ -219,7 +240,8 @@ internal static class StructuralInputEmitter
         }
         if (input.Method.ResultRuleId == "relation.captured-seed" && original.Expression is MemberAccessExpressionSyntax seed)
             replayCall = replayCall.WithExpression(seed.WithExpression(SyntaxFactory.ParseExpression(state + ".Sample")));
-        var body = ReplayBody(input, original, query, replayCall, state, callArguments, declarations, fields, assignments);
+        ExpressionSyntax replay = input.Method.ResultRuleId == "array.captured-value" ? SyntaxFactory.ParseExpression(names[0]) : replayCall;
+        var body = ReplayBody(input, original, query, replay, state, callArguments, declarations, fields, assignments);
         string callback = $"global::System.Func<Args, {Orm}Query<{row}>>";
         declarations.Add(callback + " replay");
         callArguments.Add($"replay: static {state} => {body}");

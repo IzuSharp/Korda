@@ -127,7 +127,7 @@ internal static class SchemaCommandCompiler
         {
             templates.Add(profile.Name, new(t.Id, t.Sql, t.Profile, t.Parameters, t.ListParameters, null)
                 { AppliedRuleIds = t.AppliedRuleIds, SessionRequirement = t.SessionRequirement, RequiresZeroRowsets = t.RequiresZeroRowsets });
-            layouts.Add(new(0, profile.Name), CaptureLayout(captures, t.Parameters));
+            layouts.Add(new(0, profile.Name), CaptureLayout(t.Id, captures, t.Parameters));
         }
         var steps = planner.Steps;
         int bind = steps.Count;
@@ -156,7 +156,7 @@ internal static class SchemaCommandCompiler
         }
     }
 
-    internal static BoundaryLayout CaptureLayout(ImmutableArray<CaptureSlot> captures, ImmutableArray<ParameterOccurrence> parameters)
+    internal static BoundaryLayout CaptureLayout(TemplateId templateId, ImmutableArray<CaptureSlot> captures, ImmutableArray<ParameterOccurrence> parameters)
     {
         if (captures.IsEmpty != parameters.IsEmpty)
             throw new InvalidOperationException("The mutation layout does not represent its proved values.");
@@ -171,6 +171,6 @@ internal static class SchemaCommandCompiler
                 throw new InvalidOperationException("The rendered command operand differs from its captured type.");
             occurrences.Add(new(occurrence.Ordinal, capture.Ordinal, -1, TokenSourceKind.CaptureSlot, capture.Ordinal, capture.ResultOrdinal));
         }
-        return new([], occurrences.ToImmutable());
+        return new(templateId, [], occurrences.ToImmutable());
     }
 }

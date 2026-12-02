@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using Korda.Orm.Compiler.Analysis;
 using Korda.Orm.Compiler.Model;
+using Korda.Orm.Compiler.Lowering;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -43,12 +44,40 @@ internal static class ClosedMutationCommandEmitter
         declarations.Add(replayType + " replay");
         members.Add($"        internal readonly {replayType} Replay = replay;");
         var valueArguments = new List<(int Position, string Source)>();
+        var groupTypes = new List<string>();
+        int slotIndex = 0;
+        for (int groupIndex = 0; groupIndex < command.AssignmentGroups.Length; groupIndex++)
+        {
+            var group = command.AssignmentGroups[groupIndex];
+            string typeName = "SetInputs" + groupIndex, parameter = "set" + groupIndex;
+            declarations.Add(typeName + " " + parameter);
+            var parameters = new List<string>();
+            var arguments = new List<string>();
+            var tokens = new List<string>();
+            foreach (var cell in group.Cells)
+            {
+                var capture = captures[slotIndex++];
+                string carrier = ScalarValueType.CaptureKeyword(capture), name = "v" + capture.Ordinal;
+                var sqlType = ScalarValueType.Of(cell.Descriptor).DescriptorMember(cell.Descriptor);
+                parameters.Add(carrier + " " + name);
+                arguments.Add(source.ToString(cell.Expression.Syntax.Span));
+                string token = "global::Korda.Orm.CapturedParameter<" + carrier + ">";
+                tokens.Add($"        internal readonly {token} C{capture.Ordinal} = global::Korda.Orm.ParameterCapture.Capture(global::Korda.Orm.SqlTypes.{sqlType}, {name});");
+                members.Add($"        internal readonly {token} C{capture.Ordinal} = {parameter}.C{capture.Ordinal};");
+                Replace(cell.Expression.Syntax.Span, $"global::Korda.Orm.Compilation.CompiledSqlValues.FromCaptured({snapshot}.C{capture.Ordinal})");
+            }
+            groupTypes.Add($"    internal readonly struct {typeName}({string.Join(", ", parameters)})\n    {{\n" +
+                string.Join("\n", tokens) + "\n    }");
+            // Inner receivers finish before later fluent calls, including their argument getters.
+            valueArguments.Add((group.Call.Syntax.Span.End, parameter + ": new " + qualified + "." + typeName +
+                "(" + string.Join(", ", arguments) + ")"));
+        }
         if (command.Values is { } values)
         {
             foreach (var argument in values.Arguments)
             {
                 string name = "raw" + argument.Parameter!.Ordinal;
-                var relevant = captures.Where(c => c.ParameterOrdinal == argument.Parameter.Ordinal).ToArray();
+                var relevant = captures.Where(c => c.ParameterOrdinal == argument.Parameter.Ordinal && c.Operation.SourceSpan == (values.InputCall ?? command.Call).Syntax.Span).ToArray();
                 var span = RuntimeValuePlanner.SourceExpression(argument).Span;
                 string parameterType = argument.Parameter.Type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat
                     .WithMiscellaneousOptions(SymbolDisplayFormat.FullyQualifiedFormat.MiscellaneousOptions |
@@ -56,6 +85,10 @@ internal static class ClosedMutationCommandEmitter
                 declarations.Add(parameterType + " " + name);
                 valueArguments.Add((span.Start, name + ": " + source.ToString(span)));
 
+                bool records = FixedRowComparison.DynamicRecordSequence(argument.Parameter.Type);
+                bool dynamic = records || FixedRowComparison.IsDynamicRecord(argument.Parameter.Type);
+                var collection = FixedRowComparison.CollectionElement(argument.Parameter.Type);
+                bool vector = collection is not null || FixedRowComparison.ObjectSequence(argument.Parameter.Type);
                 var frozen = new List<string>();
                 for (int i = 0; i < relevant.Length; i++)
                 {
@@ -69,22 +102,61 @@ internal static class ClosedMutationCommandEmitter
                     }
                     string carrier = ScalarValueType.CaptureKeyword(capture);
                     var type = ScalarValueType.Of(capture.Descriptor);
-                    members.Add($"        internal readonly global::Korda.Orm.CapturedParameter<{carrier}> C{capture.Ordinal} = " +
-                        $"global::Korda.Orm.ParameterCapture.Capture(global::Korda.Orm.SqlTypes.{type.Member}, {value});");
-                    frozen.Add($"global::Korda.Orm.Compilation.CompiledSqlValues.FromCaptured({snapshot}.C{capture.Ordinal})");
+                    string sqlType = $"global::Korda.Orm.SqlTypes.{type.Member}";
+                    if (dynamic)
+                    {
+                        int degree = values.Types.Length, column = i % degree;
+                        string rowSource = records ? $"((global::Korda.Orm.DynamicRecord[]){name})[{i / degree}]" : name;
+                        if (column == 0) rowSource = $"global::Korda.Orm.Compilation.CompiledSqlReplay.RequireMutationRecord({rowSource}, {degree})";
+                        value = $"{rowSource}.Get({column}, {sqlType})";
+                    }
+                    else if (vector)
+                    {
+                        var arrayType = collection is null ? "object?[]" :
+                            collection.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat) + "[]";
+                        value = $"({carrier})(({arrayType}){name})[{i}]!";
+                    }
+                    string token = $"global::Korda.Orm.ParameterCapture.Capture({sqlType}, {value})";
+                    bool limit = values.Binding.ResultRuleId == "mutation.captured-limit";
+                    bool frozenLimit = limit && argument.Parameter.Type is INamedTypeSymbol { Name: nameof(CapturedParameter<int>) };
+                    if (limit)
+                    {
+                        if (frozenLimit) token = $"global::Korda.Orm.Compilation.CompiledSqlReplay.RequireMutationLimit({value})";
+                        else if (argument.Parameter.Type.SpecialType == SpecialType.System_Int32)
+                            token = $"global::Korda.Orm.ParameterCapture.NonNegativeInt32({sqlType}, {value}, \"count\")";
+                        else token = $"global::Korda.Orm.Compilation.CompiledSqlReplay.RequireMutationLimit({token})";
+                    }
+                    members.Add($"        internal readonly global::Korda.Orm.CapturedParameter<{carrier}> C{capture.Ordinal} = {token};");
+                    frozen.Add(frozenLimit ? $"{snapshot}.C{capture.Ordinal}" :
+                        $"global::Korda.Orm.Compilation.CompiledSqlValues.FromCaptured({snapshot}.C{capture.Ordinal})");
                 }
 
                 string replayInput;
-                if (values.Record is { } record)
+                if (dynamic || vector)
+                {
+                    string fields = "new global::Korda.Orm.IField[] { " + string.Join(", ", frozen) + " }";
+                    replayInput = fields;
+                    var inputCall = (InvocationExpressionSyntax)(values.InputCall ?? command.Call).Syntax;
+                    if (collection is not null && inputCall.Expression is MemberAccessExpressionSyntax { Name: GenericNameSyntax method })
+                        Replace(method.TypeArgumentList.Span, "");
+                    if (records)
+                    {
+                        var rows = frozen.Chunk(values.Types.Length).Select(cells =>
+                            "global::Korda.Orm.Sql.Row(new global::Korda.Orm.IField[] { " + string.Join(", ", cells) + " })");
+                        replayInput = "new global::Korda.Orm.RowExpressionN[] { " + string.Join(", ", rows) + " }";
+                        RenameRecordSequence();
+                    }
+                    if (RuntimeValuePlanner.SourceExpression(argument).Parent is ArgumentSyntax { NameColon: { } label })
+                        Replace(label.Span, "");
+                }
+                else if (values.Record is { } record)
                 {
                     string[] rows = [.. frozen.Chunk(record.Arity).Select(cells => "global::Korda.Orm.Sql.Row(" + string.Join(", ", cells) + ")")];
                     replayInput = values.Sequence ? "new[] { " + string.Join(", ", rows) + " }" : rows.Single();
                     if (values.Sequence)
                     {
-                        var invocation = (InvocationExpressionSyntax)command.Call.Syntax;
-                        var callee = (MemberAccessExpressionSyntax)invocation.Expression;
-                        Replace(callee.Name.Span, "ValuesOfRows");
-                        if (invocation.ArgumentList.Arguments.Single().NameColon is { } named)
+                        RenameRecordSequence();
+                        if (RuntimeValuePlanner.SourceExpression(argument).Parent is ArgumentSyntax { NameColon: { } named })
                             Replace(named.Span, "");
                     }
                 }
@@ -99,7 +171,15 @@ internal static class ClosedMutationCommandEmitter
         string args = "new " + qualified + ".Args(" + string.Join(", ", inputs) + ")";
         string helpers = $"    internal readonly struct Args({string.Join(", ", declarations)})\n    {{\n" +
             string.Join("\n", members) + "\n    }";
+        if (groupTypes.Count != 0) helpers += "\n" + string.Join("\n", groupTypes);
         return ([new(command.Call.Syntax.Span, args)], helpers, "field.Replay(field)");
+
+        void RenameRecordSequence()
+        {
+            var invocation = (InvocationExpressionSyntax)(command.Values!.InputCall ?? command.Call).Syntax;
+            var callee = (MemberAccessExpressionSyntax)invocation.Expression;
+            Replace(callee.Name.Span, "ValuesOfRows");
+        }
 
         void Replace(TextSpan range, string sourceValue) =>
             replacements.Add(new(new(range.Start - command.Call.Syntax.SpanStart, range.Length), sourceValue));

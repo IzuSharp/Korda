@@ -15,10 +15,42 @@ internal static partial class NameInspectionLiteral
         var method = call.TargetMethod;
         var arguments = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).ToArray();
         var receiver = call.Instance ?? arguments[0].Value;
+        if (binding.ResultRuleId == "mutation.captured-limit")
+        {
+            if (arguments is not [_, var count] || Declaration(receiver, matcher, bindings) is not Mutation target)
+                throw new UnprovenOperand();
+            bool token = method.ContainingType.Name == nameof(Korda.Orm.Compilation.CompiledSqlReplay);
+            var inputType = token && count.Parameter!.Type is INamedTypeSymbol { TypeArguments: [var component] }
+                ? component : count.Parameter!.Type;
+            var type = inputType.SpecialType switch
+            {
+                SpecialType.System_Int32 => SqlTypes.Int32.Descriptor,
+                SpecialType.System_Int64 => SqlTypes.Int64.Descriptor,
+                _ => throw new UnprovenOperand()
+            };
+            var operand = Field(type, new SlotId(1L + (matcher.WriteInputs?.SlotCount ?? 0)));
+            Mutation limited = (target, operand) switch
+            {
+                (UpdateBuilder update, Field<int> i) => update.Limit(i),
+                (UpdateBuilder update, Field<long> l) => update.Limit(l),
+                (DeleteBuilder delete, Field<int> i) => delete.Limit(i),
+                (DeleteBuilder delete, Field<long> l) => delete.Limit(l),
+                _ => throw new UnprovenOperand()
+            };
+            bindings.Add(binding);
+            return (limited, new(binding, [type], [count], null, 1, false), receiver);
+        }
         // The explicit receiver precedes the value arguments of this ordinary C# call.
-        if (call.Syntax is not InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax member } ||
-            member.Expression.Span != receiver.Syntax.Span) throw new UnprovenOperand();
-        var original = Declaration(receiver, matcher, bindings);
+        if (call.Syntax is not InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax member })
+            throw new UnprovenOperand();
+        ExpressionSyntax receiverSyntax = member.Expression;
+        while (receiverSyntax is ParenthesizedExpressionSyntax parentheses) receiverSyntax = parentheses.Expression;
+        if (receiverSyntax.Span != receiver.Syntax.Span) throw new UnprovenOperand();
+        var source = receiver;
+        if (source is IConversionOperation { OperatorMethod: null, Conversion.IsReference: true } upcast &&
+            upcast.Type?.Name is nameof(KeyedMergeColumns) or nameof(MergeInsertValues))
+            source = upcast.Operand;
+        var original = Declaration(source, matcher, bindings);
         ImmutableArray<SqlTypeDescriptor> types = original switch
         {
             InsertBuilder { Node: InsertNode n } => [.. n.Columns.Select(c => c.Type)],
@@ -30,11 +62,20 @@ internal static partial class NameInspectionLiteral
         INamedTypeSymbol? record = null;
         bool sequence = false;
         int rowCount = 1;
+        ImmutableArray<ITypeSymbol>? vector = null;
+        bool dynamicRecord = false;
         if (values is [var single])
         {
             var actual = single.Parameter!.Type;
             record = FixedRowComparison.RecordSequence(actual);
-            sequence = record is not null;
+            dynamicRecord = FixedRowComparison.IsDynamicRecord(actual) || FixedRowComparison.DynamicRecordSequence(actual);
+            if (FixedRowComparison.ObjectSequence(actual) || FixedRowComparison.CollectionElement(actual) is not null)
+            {
+                if (single.IsImplicit || FixedRowComparison.ObjectCarriers(FixedRowComparison.CollectionArray(single.Value)) is not { } cells)
+                    throw new UnprovenOperand();
+                vector = cells;
+            }
+            sequence = record is not null || FixedRowComparison.DynamicRecordSequence(actual);
             if (sequence)
             {
                 // An explicit array is immutable during its immediate consumption by this Fluent call.
@@ -47,9 +88,9 @@ internal static partial class NameInspectionLiteral
             else if (FixedRowComparison.IsRecord(actual))
                 record = (INamedTypeSymbol)actual;
         }
-        var carriers = record?.TypeArguments ?? [.. values.Select(v => v.Parameter!.Type)];
-        if (types.Length != carriers.Length || carriers.IsEmpty) throw new UnprovenOperand();
-        for (int i = 0; i < carriers.Length; i++)
+        var carriers = vector ?? record?.TypeArguments ?? [.. values.Select(v => v.Parameter!.Type)];
+        if (types.IsEmpty || !dynamicRecord && types.Length != carriers.Length) throw new UnprovenOperand();
+        for (int i = 0; !dynamicRecord && i < carriers.Length; i++)
         {
             var carrier = ScalarValueType.Find(carriers[i]);
             if (carrier is null || carrier.Descriptor != types[i]) throw new UnprovenOperand();
@@ -72,7 +113,7 @@ internal static partial class NameInspectionLiteral
         bindings.Add(binding);
         return (mutation, valuePlan, receiver);
 
-        IField[] Fields(int rowIndex) => [.. types.Select((t, i) => Field(t, new SlotId(rowIndex * types.Length + i + 1L)))];
+        IField[] Fields(int rowIndex) => [.. types.Select((t, i) => Field(t, new SlotId((matcher.WriteInputs?.SlotCount ?? 0) + rowIndex * types.Length + i + 1L)))];
 
         static IField Field(SqlTypeDescriptor type, SlotId slot)
         {

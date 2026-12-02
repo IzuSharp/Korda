@@ -14,9 +14,10 @@ internal static partial class NameInspectionLiteral
 
     private static object? RecordResult(IOperation operand, KnownMethodMatcher matcher, ImmutableArray<MethodBinding>.Builder bindings)
     {
+        if (operand is IBinaryOperation compare && EnumLabelComparison(compare, matcher, bindings) is { } matches) return matches;
         if (operand is IIsPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } or
                 INegatedPatternOperation { Pattern: IConstantPatternOperation { Value.ConstantValue: { HasValue: true, Value: null } } } } pattern &&
-            Declaration(pattern.Value, matcher, bindings) is { } member && member is TableLike or InsertBuilder or MutationSelect or MergeModelAction or MutationRow or MutationAssignment or MutationField or Condition or SqlName or SqlKeyColumn or SqlIdentity or SqlTableMetadata or SqlConstraint or SqlConstraintMetadata or Type or IField or SqlQueryOperand or Query<int> or string or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or Collation or Enum or SqlTypeDescriptor or SqlType<int> or ISqlSequenceDeclaration)
+            Declaration(pattern.Value, matcher, bindings) is { } member && member is SqlProfile or SqlColumnGenerator<int> or TableLike or InsertBuilder or MutationSelect or MergeModelAction or MutationRow or MutationAssignment or MutationField or Condition or SqlName or SqlKeyColumn or SqlIdentity or SqlTableMetadata or SqlConstraint or SqlConstraintMetadata or Type or IField or SqlQueryOperand or Query<int> or string or MissingMetadataMember or SqlFieldOperand or SqlNamedDeclaration or SqlCompositeDeclaration or DeclaredLabel or Collation or Enum or SqlTypeDescriptor or SqlType<int> or ISqlSequenceDeclaration)
             return (member is MissingMetadataMember) == (pattern.Pattern is IConstantPatternOperation);
         if (operand is IPropertyReferenceOperation { Property.Name: "HasValue", Instance: { } nullable } &&
             nullable.Type is INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Nullable_T } &&
@@ -64,6 +65,11 @@ internal static partial class NameInspectionLiteral
             return descriptor.Id;
         if (property.Property.Name == nameof(SqlTypeId.Value) && Declaration(owner, matcher, bindings) is SqlTypeId typeId)
             return typeId.Value;
+        if (property.Property.ContainingType.Name == "StaticConversion" && property.Property.ContainingAssembly.Name == "Korda.Orm.Types" &&
+            Declaration(owner, matcher, bindings) is IDeclaredConverter converter)
+            return property.Property.Name switch { "Id" => converter.Id, "NullPolicy" => converter.NullPolicy, _ => null };
+        if (property.Property.Name == nameof(DateTimeOffset.Year) && property.Property.ContainingType.ToDisplayString() == "System.DateTimeOffset" &&
+            Declaration(owner, matcher, bindings) is DateTimeOffset time) return time.Year;
         if (property.Property.Name == nameof(Type.Name) && owner.Type?.ToDisplayString() == "System.Type" &&
             Declaration(owner, matcher, bindings) is Type type) return type.Name;
         return null;

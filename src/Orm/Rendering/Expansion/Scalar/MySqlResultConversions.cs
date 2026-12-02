@@ -34,8 +34,8 @@ internal static class MySqlResultConversions
                 continue;
             }
             if (
-                typeId is not ("int16" or "int32" or "float32" or "uuid" or "timestamptz") &&
-                !(family == DatabaseFamily.MariaDb && typeId == "int64")) continue;
+                typeId is not ("int16" or "int32" or "uint64" or "float32" or "uuid" or "timestamptz") &&
+                !(family == DatabaseFamily.MariaDb && typeId is "int64" or "interval-day-second")) continue;
             visited?.Clear();
             bool requiresConversion = root is SetNode set ? ProjectionOrigins.Output(set, i, Carries) : Carries(items[i].Expression);
             if (!requiresConversion) continue;
@@ -45,6 +45,8 @@ internal static class MySqlResultConversions
                 ConversionId = typeId switch
                 {
                     "int64" => "mariadb.signed.int64",
+                    "interval-day-second" => "mariadb.literal.interval-micros",
+                    "uint64" => "mysql.expression.uint64",
                     "uuid" => "values.uuid.canonical",
                     "timestamptz" => "clock.utc-datetime",
                     "float32" => "values.float32.exact",
@@ -66,7 +68,11 @@ internal static class MySqlResultConversions
             {
                 // Direct result parameters and literals may use a wider signed protocol type.
                 case ParameterNode { Type.Id.Value: var parameterType }
-                    when typeId == parameterType && typeId is "int16" or "int32" or "int64":
+                    when typeId == parameterType && typeId is "int16" or "int32" or "int64" or "uint64":
+                case LiteralNode { Type.Id.Value: "uuid", Value: TypedLiteral.GuidValue } when typeId == "uuid" && family == DatabaseFamily.MySql:
+                case LiteralNode { Type.Id.Value: "interval-day-second", Value: TypedLiteral.IntervalValue or TypedLiteral.NullValue }
+                    when typeId == "interval-day-second" && family == DatabaseFamily.MariaDb:
+                case LiteralNode { Type.Id.Value: "uint64", Value: TypedLiteral.UnsignedValue or TypedLiteral.NullValue } when typeId == "uint64":
                 case LiteralNode { Value: TypedLiteral.IntegerValue, Type.Id.Value: var literalType }
                     when typeId == literalType && typeId is "int16" or "int32":
                 case FunctionNode { Function: FunctionId.Extract } when typeId == "int16":
@@ -80,11 +86,17 @@ internal static class MySqlResultConversions
                     AggregateId.BitAndAgg or AggregateId.BitNandAgg or AggregateId.BitNorAgg or AggregateId.BitOrAgg or
                     AggregateId.BitXNorAgg or AggregateId.BitXorAgg, ResultType.Id.Value: var resultType }
                     when typeId == resultType && typeId is "int16" or "int32":
+                // Both FIELD(...) and its single-operand CASE return a signed LONGLONG position on MySQL.
+                case FunctionNode { Function: FunctionId.FieldPosition } when family == DatabaseFamily.MySql && typeId == "int32":
+                // MySQL GROUPING(key) returns a signed LONGLONG mask for a single Int32 key indicator.
+                case FunctionNode { Function: FunctionId.Grouping } when family == DatabaseFamily.MySql && typeId == "int32":
                 case FunctionNode bit when typeId == "int32" && Signed(bit.Function):
                 case JsonConstructionNode { Operation: FunctionId.JsonArrayLength } when typeId == "int32" && family == DatabaseFamily.MySql:
                 // MariaDB reports a signed LONG or LONGLONG according to the promoted expression's value range.
                 case FunctionNode { Function: FunctionId.Extract or FunctionId.ExtractLarge } when typeId == "int64":
                 case ArithmeticNode { ResultType.Id.Value: "int64" } when typeId == "int64":
+                case CastNode { ValuesParameterType: false, ResultType.Id.Value: var targetId, Value: LiteralNode { Value: TypedLiteral.NullValue } }
+                    when targetId == typeId && typeId is "int16" or "int32" or "int64":
                 case CastNode { ValuesParameterType: false, ResultType.Id.Value: "int64",
                     Value: LiteralNode { Value: TypedLiteral.IntegerValue } } when typeId == "int64":
                 case JsonConstructionNode { Operation: FunctionId.JsonValue, Returning: var target }
@@ -105,6 +117,12 @@ internal static class MySqlResultConversions
                     return choice.Branches.Any(b => Carries(b.Result)) || choice.Else is { } fallback && Carries(fallback);
                 case FunctionNode { Function: FunctionId.Greatest or FunctionId.Least } extremum when typeId is "int16" or "int32" or "int64":
                     return extremum.Arguments.Any(arg => Carries(arg) || arg is LiteralNode { Value: TypedLiteral.NullValue });
+                case FunctionNode { Function: FunctionId.Decode } decode
+                    when typeId == "int16" || family == DatabaseFamily.MySql && typeId == "int32":
+                    // DECODE writes a CASE. Only branch results and the final fallback determine its reader.
+                    for (int i = 2; i < decode.Arguments.Length - 1; i += 2)
+                        if (Carries(decode.Arguments[i])) return true;
+                    return Carries(decode.Arguments[^1]);
                 case FunctionNode { Function: FunctionId.Coalesce } coalesce:
                     return coalesce.Arguments.Any(Carries);
                 case FunctionNode { Function: FunctionId.NullIf } nullIf:

@@ -57,6 +57,18 @@ internal static class FixedRowComparison
 
     internal static bool ObjectSequence(ITypeSymbol type) => SequenceElement(type)?.SpecialType == SpecialType.System_Object;
 
+    internal static ITypeSymbol? CollectionElement(ITypeSymbol type) => type is INamedTypeSymbol
+        { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_ICollection_T, TypeArguments: [var element] }
+        ? element : null;
+
+    internal static IOperation CollectionArray(IOperation input)
+    {
+        while (input is IConversionOperation { OperatorMethod: null } conversion &&
+            conversion.Operand.Type is IArrayTypeSymbol array && SymbolEqualityComparer.Default.Equals(array.ElementType, CollectionElement(conversion.Type!)))
+            input = conversion.Operand;
+        return input;
+    }
+
     internal static ImmutableArray<ITypeSymbol>? ObjectCarriers(IOperation input)
     {
         if (SequenceElements(input) is not { } elements) return null;

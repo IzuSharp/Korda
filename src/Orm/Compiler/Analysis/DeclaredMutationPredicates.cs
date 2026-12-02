@@ -8,10 +8,10 @@ namespace Korda.Orm.Compiler.Analysis;
 internal static partial class NameInspectionLiteral
 {
     private static object PredicateStage(IInvocationOperation call, MethodBinding binding, KnownMethodMatcher matcher,
-        ImmutableArray<MethodBinding>.Builder bindings)
+        ImmutableArray<MethodBinding>.Builder bindings, Func<IOperation, object?>? resolve = null)
     {
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
-        var state = Declaration(args[0], matcher, bindings);
+        var state = resolve is null ? Declaration(args[0], matcher, bindings) : resolve(args[0]);
         string name = call.TargetMethod.Name;
         if (name == nameof(DmlOperations.AddConditions) || name == nameof(DmlOperations.Where) && args.Length == 2 &&
             call.TargetMethod.Parameters[^1].Type is IArrayTypeSymbol or INamedTypeSymbol { OriginalDefinition.SpecialType: SpecialType.System_Collections_Generic_IEnumerable_T })
@@ -93,9 +93,11 @@ internal static partial class NameInspectionLiteral
             foreach (var item in Elements(values[2], "Korda.Orm.SqlTemplatePart"))
             {
                 if (item is not IInvocationOperation { Arguments: [var child] } part || matcher.Match(part.TargetMethod).Binding is not
-                    { OperationId: "declared.template-child" } from) throw new UnprovenOperand();
+                    { OperationId: "declared.template-child" or "identifier.keyword-part" or "identifier.template-part" } from) throw new UnprovenOperand();
                 parts.Add(from.DocumentationId switch
                 {
+                    "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.SqlName)" when Name(child.Value, matcher, bindings) is { } name => SqlTemplatePart.From(name),
+                    "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.SqlKeyword)" when Declaration(child.Value, matcher, bindings) is SqlKeyword keyword => SqlTemplatePart.From(keyword),
                     "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.IField)" => SqlTemplatePart.From(ClosedField(child.Value, matcher, bindings)),
                     "M:Korda.Orm.SqlTemplatePart.From(Korda.Orm.Condition)" => SqlTemplatePart.From(ClosedCondition(child.Value, matcher, bindings)),
                     _ => throw new UnprovenOperand()

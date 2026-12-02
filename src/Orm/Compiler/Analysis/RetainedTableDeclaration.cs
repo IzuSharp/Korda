@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Korda.Orm.Compiler.Lowering;
 using Korda.Orm.Compiler.Model;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -15,7 +16,7 @@ internal static partial class NameInspectionLiteral
         catch (UnprovenOperand) { return null; }
     }
 
-    internal static IOperation? UnchangedLocalInitializer(ILocalReferenceOperation local)
+    internal static IOperation? UnchangedLocalInitializer(ILocalReferenceOperation local, IMethodSymbol? readOnlyMethod = null)
     {
         if (local.SemanticModel is not { } model || local.Local.RefKind != RefKind.None ||
             local.Local.DeclaringSyntaxReferences is not [var reference] || reference.SyntaxTree != local.Syntax.SyntaxTree ||
@@ -30,6 +31,8 @@ internal static partial class NameInspectionLiteral
             IOperation read = use;
             while (read.Parent is IConversionOperation { IsImplicit: true, OperatorMethod: null, Conversion.IsReference: true } conversion) read = conversion;
             if (read.Parent is IArgumentOperation { Parameter.RefKind: RefKind.None } ||
+                readOnlyMethod is not null && read.Parent is IArgumentOperation { Parameter.RefKind: RefKind.In, Parent: IInvocationOperation caller } &&
+                    SymbolEqualityComparer.Default.Equals(caller.TargetMethod.OriginalDefinition, readOnlyMethod.OriginalDefinition) ||
                 read.Parent is IInvocationOperation { Instance: { } receiver } && receiver == read ||
                 read.Parent is IPropertyReferenceOperation { Instance: { } owner } && owner == read ||
                 read.Parent is IArrayInitializerOperation or ICollectionExpressionOperation) continue;
@@ -64,7 +67,26 @@ internal static partial class NameInspectionLiteral
             var table = new Table(new RelationId(-1L - reference.Span.Start), name, null, []);
             return new Table(table.Node with { DeclaredComment = (string?)comment.Value });
         }
+        if (value is IInvocationOperation { Instance: ILocalReferenceOperation original } declaration &&
+            declaration.TargetMethod.ContainingAssembly.Identity.GetDisplayName() == typeof(Table).Assembly.FullName &&
+            declaration.TargetMethod.ContainingType.ToDisplayString() == "Korda.Orm.Table" &&
+            declaration.TargetMethod.Name is nameof(Table.WithColumns) or nameof(Table.WithFinalRowImage) &&
+            RetainedLocal(original, matcher, bindings, physicalDefinitionOnly: true) is Table physical)
+        {
+            if (declaration.TargetMethod.Name == nameof(Table.WithColumns) && declaration.Arguments is [var fields])
+                return physical.WithColumns([.. Elements(fields.Value, "Korda.Orm.IField").Select(field => ClosedField(field, matcher, bindings))]);
+            if (declaration.TargetMethod.Name == nameof(Table.WithFinalRowImage) && declaration.Arguments.Length == 2)
+            {
+                var flags = declaration.Arguments.OrderBy(arg => arg.Parameter!.Ordinal).Select(arg => arg.Value.ConstantValue).ToArray();
+                if (flags is [{ HasValue: true, Value: bool insert }, { HasValue: true, Value: bool update }])
+                    return physical.WithFinalRowImage(insert, update);
+            }
+        }
         if (physicalDefinitionOnly) throw new UnprovenOperand();
+        if (value is IInvocationOperation generated && matcher.Match(generated.TargetMethod).Binding is { ResultRuleId: "metadata.retained-column" } raw)
+            return RetainedRawColumn(generated, raw, matcher, bindings);
+        if (value is IInvocationOperation { TargetMethod.Name: "Bind" } bound && matcher.Match(bound.TargetMethod).Binding is { ResultRuleId: "metadata.field-binding" } bindingRead)
+            return RegisteredBindingMember(bound, bindingRead, matcher, bindings, retained: true);
         if (value.Type is INamedTypeSymbol { Name: "Field" }) return ClosedField(value, matcher, bindings);
         return Declaration(value, matcher, bindings);
     }
@@ -76,14 +98,16 @@ internal static partial class NameInspectionLiteral
             call.TargetMethod.Name != nameof(Table.Column) || call.Instance is not ILocalReferenceOperation local ||
             RetainedLocal(local, matcher, bindings) is not Table table) throw new UnprovenOperand();
         var args = call.Arguments.OrderBy(a => a.Parameter!.Ordinal).Select(a => a.Value).ToArray();
-        if (args.Length != 2) throw new UnprovenOperand();
+        if (args.Length is not (2 or 3)) throw new UnprovenOperand();
+        string? conversion = args.Length == 2 || Null(args[2]) ? null : Text(args[2]);
         string name = Text(args[0]);
         var descriptor = ClosedDescriptor(args[1], matcher, bindings);
-        return descriptor.ClrType == typeof(int) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int32)) :
-            descriptor.ClrType == typeof(int?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableInt32)) :
-            descriptor.ClrType == typeof(long) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int64)) :
-            descriptor.ClrType == typeof(bool) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Boolean)) :
-            descriptor.ClrType == typeof(string) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Text)) : throw new UnprovenOperand();
+        return descriptor.ClrType == typeof(int) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int32), conversion) :
+            descriptor.ClrType == typeof(int?) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.NullableInt32), conversion) :
+            descriptor.ClrType == typeof(long) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Int64), conversion) :
+            descriptor.ClrType == typeof(bool) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Boolean), conversion) :
+            descriptor.ClrType == typeof(string) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Text), conversion) :
+            descriptor.ClrType == typeof(byte[]) ? table.Column(name, SqlTypes.Define(descriptor, SqlTypes.Binary), conversion) : throw new UnprovenOperand();
     }
 
     private static object TableMetadata(IOperation operand, MethodBinding binding, KnownMethodMatcher matcher,
@@ -138,12 +162,16 @@ internal static partial class NameInspectionLiteral
                 }
             }
         }
+        else if (method.ContainingType.Name == nameof(DmlOperations) && method.Name == nameof(DmlOperations.Identity))
+            result = StructuralFieldDispatch.Visit(ClosedField(args[1], matcher, bindings),
+                new DeclareTableIdentity(Known<Table>(args[0])), operand);
         else if (method.Name == nameof(SchemaMetadata.Describe))
         {
             var row = Known<SqlTableRow<DynamicRecord>>(args[0]);
             var constraints = IsNull(args[1]) ? [] : Elements(args[1], "Korda.Orm.SqlConstraint").Select(Known<SqlConstraint>).ToArray();
-            if (!IsNull(args[2])) throw new UnprovenOperand();
-            result = row.Describe(constraints, identity: OptionalField(args[3]), recordVersion: OptionalField(args[4]),
+            var indexes = IsNull(args[2]) ? [] : Elements(args[2], "Korda.Orm.DdlBuilder<Korda.Orm.Ddl.Create, Korda.Orm.Ddl.Index>")
+                .Select(Known<DdlBuilder<Ddl.Create, Ddl.Index>>).ToArray();
+            result = row.Describe(constraints, indexes, identity: OptionalField(args[3]), recordVersion: OptionalField(args[4]),
                 recordTimestamp: OptionalField(args[5]), options: IsNull(args[6]) ? null : Known<SqlTableOptions>(args[6]), comment: Text(args[7]));
         }
         else if (method.Name == nameof(SchemaMetadata.GetTable) && method.ContainingType.Name == nameof(SchemaMetadata))
@@ -162,10 +190,15 @@ internal static partial class NameInspectionLiteral
                 (SqlTableMetadata t, "get_RecordTimestamp") => t.RecordTimestamp,
                 (SqlTableMetadata t, "get_RecordType") => t.RecordType,
                 (SqlTableMetadata t, "get_RecordVersion") => t.RecordVersion,
+                (SqlTableMetadata t, nameof(SqlTableMetadata.GetChecks)) => t.GetChecks(),
+                (SqlTableMetadata t, nameof(SqlTableMetadata.GetIndexes)) => t.GetIndexes(),
+                (SqlConstraintMetadata key, nameof(SqlConstraintMetadata.Condition)) => key.Condition(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetTableType)) => t.GetTableType(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetPrimaryKey)) => t.GetPrimaryKey(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetUniqueKeys)) => t.GetUniqueKeys(),
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetKeys)) => t.GetKeys(),
+                (ITableIdentity identity, "get_Table") => identity.Table,
+                (ITableIdentity identity, "get_Field") => identity.Field,
                 (SqlIdentity identity, "get_Field") => identity.Field,
                 (SqlIdentity identity, "get_Table") => identity.Table,
                 (SqlTableMetadata t, nameof(SqlTableMetadata.GetReferences)) => t.GetReferences(),

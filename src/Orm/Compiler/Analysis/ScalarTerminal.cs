@@ -11,6 +11,8 @@ internal sealed record ScalarTerminal(string OperationId, ITypeSymbol RowType, b
 {
     internal ScalarValueType? ValueType { get; private init; }
     internal bool HasSupportedRow => ValueType is not null;
+    internal bool IsDynamicRecord => RowType.ToDisplayString() == typeof(DynamicRecord).FullName &&
+        RowType.ContainingAssembly.Identity.GetDisplayName() == typeof(DynamicRecord).Assembly.FullName;
 
     internal static bool TryResolve(IInvocationOperation call, Microsoft.CodeAnalysis.Compilation compilation,
         [NotNullWhen(true)] out ScalarTerminal? terminal)

@@ -17,7 +17,7 @@ internal sealed class DynamicRecordCompiledMapping() : CompiledMapping<DynamicRe
             var member = shape.Members[i];
             var column = shape.Columns[i];
             if (member.Kind != ResultMemberKind.Scalar || member.Width != 1 || member.FirstOrdinal != i ||
-                member.Name != column.Alias || member.LogicalType != column.Type)
+                member.LogicalType != column.Type)
                 throw ProviderCodecCatalog.Mismatch(column.Alias, i);
             physical[i] = new(i, column.Alias, column.Type.ClrType,
                 column.Type.Nullability != SqlNullability.NonNull, column.ConversionId);

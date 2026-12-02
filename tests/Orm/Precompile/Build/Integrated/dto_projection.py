@@ -7,6 +7,9 @@ import shutil
 import subprocess
 
 import operator_positions
+import conditionals
+import schema_members
+import record_navigation
 import text_patterns
 
 
@@ -46,6 +49,9 @@ def verify(root, config, version, env, run):
     (app / "OrdinaryMembershipQueries.cs").write_text(membership.replace("internal static class CompiledMembershipQueries",
         '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason = "Ordinary membership control.")]\ninternal static class OrdinaryMembershipQueries'))
     operator_positions.prepare(app)
+    conditionals.prepare(app)
+    schema_members.prepare(app)
+    record_navigation.prepare(app)
     text_patterns.prepare(app)
     project = app / "App.csproj"
     project.write_text(f"""<Project Sdk="Microsoft.NET.Sdk">
@@ -98,6 +104,9 @@ def verify_published(app, env):
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
     operator_positions.verify_manifest(app, manifest, 1)
+    conditionals.verify_manifest(app, manifest)
+    schema_members.verify_manifest(app, manifest)
+    record_navigation.verify_manifest(app, manifest)
     text_patterns.verify_manifest(app, manifest)
     source = (app / "CompiledRows.cs").read_text().splitlines()
     fallbacks = [s for s in manifest["sites"] if s["source"]["logicalPath"] == "CompiledRows.cs"
@@ -107,7 +116,14 @@ def verify_published(app, env):
                for s in fallbacks}
     assert methods == SQLITE_DOCUMENT_TABLES and len(fallbacks) == len(methods)
     assert all(not s["templates"] and any(d["code"] == "ORMPC027" for d in s["diagnostics"]) for s in fallbacks)
-    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] not in ("CompiledOperatorQueries.cs", "CompiledTextPatterns.cs")]
+    verified_sources = {
+        "CompiledOperatorQueries.cs",
+        "CompiledTextPatterns.cs",
+        "CompiledConditionals.cs",
+        "CompiledSchemaMembers.cs",
+        "CompiledRecordNavigation.cs",
+    }
+    sites = [s for s in manifest["sites"] if s["classification"] == "Compiled" and s["source"]["logicalPath"] not in verified_sources]
     membership = [s for s in sites if s["source"]["logicalPath"] == "CompiledMembershipQueries.cs"]
     verify_membership(app, membership, 1)
     sites = [s for s in sites if s not in membership]

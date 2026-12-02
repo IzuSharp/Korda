@@ -15,9 +15,9 @@ internal static class ExplicitScalarCompiler
     {
         if (source.Membership is { } membership)
             return ExplicitListCompiler.Compile(model, site, terminal, source, membership, profiles, rejected, token);
-        var row = source.Setting.HasValue ? ((INamedTypeSymbol)source.Handles[0].Type!).TypeArguments.Single() : terminal.TargetMethod.TypeArguments.Single();
+        var row = source.IsCommand ? ((INamedTypeSymbol)source.Handles[0].Type!).TypeArguments.Single() : terminal.TargetMethod.TypeArguments.Single();
         var identity = ClrIdentityBuilder.FromSymbol(row, model.Compilation);
-        var runtimeType = source.ValueType.Descriptor;
+        var runtimeType = source.Mutation?.Parameters[0].Descriptor ?? source.ValueType.Descriptor;
         var descriptor = SqlTypeDescriptor.FromMetadata(runtimeType.Id, identity, runtimeType.Nullability, runtimeType.Facets);
         var templates = ImmutableDictionary.CreateBuilder<string, RenderedPlan>(StringComparer.Ordinal);
         var layouts = ImmutableDictionary.CreateBuilder<VariantProfile, BoundaryLayout>();
@@ -28,6 +28,11 @@ internal static class ExplicitScalarCompiler
         {
             shape = null;
             node = new ControlStatementNode(setting.Kind, setting.Name, SqlSemanticBuilder.Parameter(new SlotId(1), descriptor));
+        }
+        else if (source.Mutation is { } mutation)
+        {
+            shape = null;
+            node = mutation.Body.Node;
         }
         else if (source.Window is { } window)
         {
@@ -46,9 +51,10 @@ internal static class ExplicitScalarCompiler
             var projection = SqlSemanticBuilder.SelectProjection([new(expression, column.Alias, descriptor)]);
             node = source.Page is { } page ? SqlSemanticBuilder.Page(projection, parameter, offset: page.OperationId == "query.offset") : projection;
         }
-        IStatementPart statement = shape is null ? new SqlStatement(node, ParameterValues.Empty) : new CompiledStatement(node, shape);
+        IStatementPart statement = source.Mutation is { } command ? command.Body :
+            shape is null ? new SqlStatement(node, ParameterValues.Empty) : new CompiledStatement(node, shape);
         string resultIdentity = shape is null ? "nonquery" : identity.CanonicalName;
-        ImmutableArray<SqlTypeDescriptor> descriptors = source.Window is { } declared ? [.. declared.Parameters.Select(p => p.Descriptor)] : [descriptor];
+        ImmutableArray<SqlTypeDescriptor> descriptors = source.ParameterGroup is { } declared ? [.. declared.Parameters.Select(p => p.Descriptor)] : [descriptor];
         var raw = source.Window?.Raw;
         int capturesCount = raw is null ? 0 : 1;
         if (raw is not null) descriptors = descriptors.Insert(0, raw.Descriptor);
@@ -65,7 +71,7 @@ internal static class ExplicitScalarCompiler
                 throw new InvalidOperationException("Unexpected explicit scalar occurrence.");
             templates.Add(profile.Name, new(template.Id, template.Sql, profile.Profile, template.Parameters,
                 template.Lists, template.Result) { AppliedRuleIds = template.AppliedRules, SessionRequirement = template.Requirement });
-            layouts.Add(new(0, profile.Name), new([], [.. template.Parameters.Select(p =>
+            layouts.Add(new(0, profile.Name), new(template.Id, [], [.. template.Parameters.Select(p =>
             {
                 int slot = (int)p.Slot.Value - 1;
                 return slot < capturesCount ? new OccurrenceTokenBinding(p.Ordinal, slot, -1, TokenSourceKind.CaptureSlot, slot, slot) :
@@ -91,19 +97,21 @@ internal static class ExplicitScalarCompiler
             return index;
         }
         int[] receiverSteps = source.Receiver is { } receiver ? [Step(EvaluationStepKind.Value, receiver)] : [];
-        var handleSteps = source.Handles.Select(h => raw is null ? Step(EvaluationStepKind.Value, h, receiverSteps) :
-            groups.Single().Inputs.Single(input => input.SourceSpan.Contains(h.Syntax.Span)).EvaluationStepOrdinal).ToArray();
+        var reads = source.Handles.Concat(source.Mutation?.Declarations ?? []).OrderBy(r => r.Syntax.SpanStart);
+        var readSteps = reads.ToDictionary(r => r.Syntax.Span, r => raw is null ? Step(EvaluationStepKind.Value, r, receiverSteps) :
+            groups.Single().Inputs.Single(input => input.SourceSpan.Contains(r.Syntax.Span)).EvaluationStepOrdinal);
+        var handleSteps = source.Handles.Select(h => readSteps[h.Syntax.Span]).ToArray();
         int profileStep = Step(EvaluationStepKind.Value, source.Profile, [.. frozen.Select(c => c.EvaluationStepOrdinal)]);
         int renderStep, valuesStep;
         if (!source.Combined)
         {
-            renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. handleSteps, profileStep]);
+            renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. readSteps.Values, profileStep]);
             valuesStep = Step(EvaluationStepKind.Value, source.Values, renderStep);
         }
         else
         {
             valuesStep = Step(EvaluationStepKind.Value, source.Values, profileStep);
-            renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. handleSteps, valuesStep]);
+            renderStep = Step(EvaluationStepKind.Guard, source.Render, [.. readSteps.Values, valuesStep]);
         }
         int bindStep = Step(EvaluationStepKind.Binding, source.Bind, renderStep, valuesStep);
         int previous = bindStep;
@@ -112,9 +120,9 @@ internal static class ExplicitScalarCompiler
         var inputs = ImmutableArray.CreateBuilder<ExplicitParameterInput>();
         for (int i = 0; i < descriptors.Length - capturesCount; i++)
         {
-            int read = source.Window?.Inputs.IndexOf(i) ?? 0;
+            int read = source.ParameterGroup?.Inputs.IndexOf(i) ?? 0;
             var handle = source.Handles[read];
-            inputs.Add(new(i, 0, ExplicitInputKind.Scalar, i + capturesCount, source.Window?.Parameters[i].Carrier ?? row, descriptors[i + capturesCount], handle,
+            inputs.Add(new(i, 0, ExplicitInputKind.Scalar, i + capturesCount, source.ParameterGroup?.Parameters[i].Carrier ?? row, descriptors[i + capturesCount], handle,
                 handle.Syntax.Span, handleSteps[read], source.Values, source.Values.Syntax.Span, valuesStep, -1, null, i + capturesCount));
         }
         var boundary = new BindingBoundaryPlan(0, source.Combined ? BindingBoundaryKind.ExplicitRenderAndBind : BindingBoundaryKind.ExplicitBind,
