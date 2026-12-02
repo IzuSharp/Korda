@@ -17,8 +17,40 @@ def verify(db, directory):
     def check(case, params, wanted, expected_calls=("doc",)):
         calls.clear()
         value = db.execute(sql(case), params).fetchone()[0]
-        assert value == wanted and (value is None or isinstance(value, str)), (case, params, value, wanted)
+        assert value == wanted and (value is None or type(value) is type(wanted)), (case, params, value, wanted)
         assert calls == list(expected_calls), (case, params, calls, expected_calls)
+
+    for case in ("boolean", "boolean-sequence"):
+        sequence = case.endswith("sequence")
+
+        def document(token):
+            return '{"n":' + ('[' + token + ']' if sequence else token) + '}'
+
+        for token, value in (("true", 1), ("false", 0), ("1", 1), ("-0", 0), ("1e0", 1), ("0.01e2", 1),
+                             ("0.0e99", 0), ('"  TRue\\t"', 1), ('"of"', 0), ('"Y"', 1), ('"N"', 0), ("null", None)):
+            check(case + "-defaults", (document(token), 1, 0), value)
+        for token in ("2", "-1", "1.0e0", "10e-1", "0e-99", "0.9999999999999999999",
+                      "9007199254740993", "9e999", '"o"', '"1.0"', '"TRUE\\u0000"',
+                      '""', "[]", "{}"):
+            check(case + "-defaults", (document(token), 0, 1), 1, ("doc", "error"))
+        for fallback in (0, 1, None):
+            check(case + "-defaults", ('{}', fallback, 1), fallback, ("doc", "empty"))
+            check(case + "-defaults", ('broken', 1, fallback), fallback, ("doc", "error"))
+        check(case + "-defaults", (None, 1, 1), None)
+        if sequence:
+            check(case + "-defaults", ('{"n":[]}', 0, 1), 0, ("doc", "empty"))
+            check(case + "-defaults", ('{"n":[false,true]}', 0, 1), 1, ("doc", "error"))
+            check(case + "-defaults", ('{"n":true}', 0, 0), 1)
+        for label, value in (("-error-empty", '{}'), ("-error-error", document('"bad"'))):
+            calls.clear()
+            try:
+                db.execute(sql(case + label), (value,)).fetchone()
+            except sqlite3.OperationalError as error:
+                assert str(error) == "malformed JSON" and calls == ["doc"], (case, error, calls)
+            else:
+                raise AssertionError((case, label, value))
+        check(case + "-error-empty", (document('"bad"'),), None)
+        check(case + "-error-error", ('{}',), None)
 
     for label, results in (
         ("plain", ("\"hi\"", "null", "[1,2]", "error")),

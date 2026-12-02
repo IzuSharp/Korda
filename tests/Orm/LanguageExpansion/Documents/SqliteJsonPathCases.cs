@@ -32,6 +32,16 @@ internal static class SqliteJsonPathCases
         var errorText = Sql.Value(Sql.Param("error_text", SqlTypes.NullableText));
         Emit("text-defaults", text.DefaultOnEmpty(Tick("tick_empty", emptyText)).DefaultOnError(Tick("tick_error", errorText)),
             doc, emptyText, errorText);
+        var emptyBoolean = Sql.Value(Sql.Param("empty_boolean", SqlTypes.NullableBoolean));
+        var errorBoolean = Sql.Value(Sql.Param("error_boolean", SqlTypes.NullableBoolean));
+        foreach (var (name, pathValue) in new[] { ("boolean", "$.n"), ("boolean-sequence", "$.n[*]") })
+        {
+            var flag = Sql.JsonValue(input, Sql.Literal(pathValue, SqlTypes.Text)).Returning(SqlTypes.NullableBoolean);
+            Emit(name + "-defaults", flag.DefaultOnEmpty(Tick("tick_empty", emptyBoolean)).DefaultOnError(Tick("tick_error", errorBoolean)),
+                doc, emptyBoolean, errorBoolean);
+            Emit(name + "-error-empty", flag.ErrorOnEmpty().NullOnError(), doc);
+            Emit(name + "-error-error", flag.NullOnEmpty().ErrorOnError(), doc);
+        }
         var serialized = Sql.JsonQuery(input, path).Returning(SqlTypes.NullableText);
         Emit("serialized-defaults", serialized.DefaultOnEmpty(Tick("tick_empty", emptyText)).DefaultOnError(Tick("tick_error", errorText)),
             doc, emptyText, errorText);
@@ -94,7 +104,8 @@ internal static class SqliteJsonPathCases
             {
                 if (caps.Require(id, "sqlite.json-path." + pathScope + ".nullable-json").State != SqlCapabilityState.Emulated ||
                     id != "document.json-value" && caps.Require(id, "sqlite.json-query." + pathScope + ".nullable-text").State != SqlCapabilityState.Emulated ||
-                    id != "document.json-query" && caps.Require(id, "sqlite.json-value." + pathScope + ".nullable-text").State != SqlCapabilityState.Emulated)
+                    id != "document.json-query" && (caps.Require(id, "sqlite.json-value." + pathScope + ".nullable-text").State != SqlCapabilityState.Emulated ||
+                        caps.Require(id, "sqlite.json-value." + pathScope + ".nullable-boolean").State != SqlCapabilityState.Emulated))
                     throw new InvalidOperationException("Missing SQLite JSON1 capability for " + id);
             }
         }
@@ -107,7 +118,8 @@ internal static class SqliteJsonPathCases
             var sql = useVector
                 ? "WITH input_rows(v) AS (SELECT " + writer.Render(doc.Node) + ") SELECT " + writer.Render(field.Node) + " FROM input_rows"
                 : "SELECT " + writer.Render(field.Node);
-            var expectedType = typeof(T) == typeof(string) ? SqlTypes.NullableText.Descriptor : type.Descriptor;
+            var expectedType = typeof(T) == typeof(string) ? SqlTypes.NullableText.Descriptor :
+                typeof(T) == typeof(bool?) ? SqlTypes.NullableBoolean.Descriptor : type.Descriptor;
             if (field.TypeDescriptor != expectedType || !slots.SequenceEqual(parameters.Select(f => QueryProjection.Payload(f).Node)))
                 throw new InvalidOperationException("SQLite JSON output descriptor or physical parameter sequence changed: " + label);
             File.WriteAllText(Path.Combine(directory, "sqlite-path-" + label + ".sql"), sql);
