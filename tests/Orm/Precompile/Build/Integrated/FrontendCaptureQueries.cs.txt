@@ -1,0 +1,28 @@
+using Korda.Orm;
+using Korda.Orm.Execution;
+
+internal static class CompiledFrontendCaptures
+{
+    internal static int? Nullable(OrmSession s, int? a, int? b, int? c, int? d) =>
+        Sql.Select(Sql.Value(a, SqlTypes.NullableInt32).Coalesce(Sql.Value(b, SqlTypes.NullableInt32),
+            Sql.Value(c, SqlTypes.NullableInt32), Sql.Value(d, SqlTypes.NullableInt32))).Single(s);
+
+    internal static int Conditional(OrmSession s, bool choose, Func<int> left, Func<int> right) =>
+        Sql.Select(Sql.Value(choose ? left() : right())).Single(s);
+
+    internal static long Reads(Func<int> read, Func<int> change, Func<OrmSession> session) =>
+        Sql.Select(Sql.Value(read()).Add(Sql.Value(change())).Add(Sql.Value((long)read()))).Single(session());
+
+    internal static byte[] Buffer(byte[] bytes, Func<OrmSession> session) =>
+        Sql.Select(Sql.Value(bytes, SqlTypes.Binary)).Single(session());
+
+    internal static bool? Required(Func<string> get, Func<string> later, Func<OrmSession> session) =>
+        Sql.Select(Sql.Field(Sql.Value(get(), SqlTypes.Text).Eq(Sql.Value(later(), SqlTypes.Text)))).Single(session());
+
+    internal static bool? List(SqlProfile profile, Func<ListParam<int>,ParameterValues> bind, Func<OrmSession> session)
+    {
+        var items = Sql.ListParam("items", SqlTypes.Int32);
+        return SqlRenderer.Render(Sql.Select(Sql.Field(Sql.One().In(items))), profile, RenderShape.Empty.WithList(items, 2))
+            .Bind(bind(items)).First(session());
+    }
+}

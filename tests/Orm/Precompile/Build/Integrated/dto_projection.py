@@ -19,6 +19,24 @@ SQLITE_DOCUMENT_TABLES = {
 }
 
 
+def prepare_frontend_captures(app):
+    text = Path(__file__).with_name("FrontendCaptureQueries.cs.txt").read_text()
+    (app / "CompiledFrontendCaptures.cs").write_text(text)
+    (app / "OrdinaryFrontendCaptures.cs").write_text(text.replace("internal static class CompiledFrontendCaptures",
+        '[SqlPrecompile(SqlPrecompilePolicy.Off, Reason="Ordinary capture control.")] internal static class OrdinaryFrontendCaptures'))
+    shutil.copy2(Path(__file__).with_name("FrontendCaptureConsumer.cs.txt"), app / "FrontendCaptureConsumer.cs")
+
+
+def verify_frontend_captures(manifest):
+    for source, classification in (("CompiledFrontendCaptures.cs", "Compiled"), ("OrdinaryFrontendCaptures.cs", "RuntimeExplicit")):
+        sites = [s for s in manifest["sites"] if s["source"]["logicalPath"] == source]
+        endpoints = [s["bindingIds"][0] for s in sites]
+        expected = ["execution.single"] * 5 + ["execution.first"]
+        if classification == "RuntimeExplicit":
+            expected += ["execution.bind", "execution.render"]
+        assert endpoints == expected and all(s["classification"] == classification for s in sites), sites
+
+
 def verify(root, config, version, env, run):
     app = root / "dto-projection"
     app.mkdir()
@@ -26,6 +44,7 @@ def verify(root, config, version, env, run):
     shutil.copy2(Path(__file__).with_name("DtoProjectionConsumer.cs.txt"), app / "Program.cs")
     shutil.copy2(Path(__file__).with_name("MixedIntegerProjection.cs.txt"), app / "MixedIntegerProjection.cs")
     shutil.copy2(Path(__file__).with_name("RowComparisonConsumer.cs.txt"), app / "RowComparisonConsumer.cs")
+    prepare_frontend_captures(app)
     queries = Path(__file__).with_name("RowComparisonQueries.cs.txt").read_text()
     # SQLite has no document-table routes. Auto preserves the ordinary diagnostics
     # and evaluation order for those six sites in this otherwise Require-only fixture.
@@ -103,6 +122,7 @@ def verify_published(app, env):
     store = obj / "KordaOrm"
     current = json.loads((store / "current.json").read_bytes())
     manifest = json.loads((store / "generations" / current["inputHash"] / "manifest.json").read_bytes())
+    verify_frontend_captures(manifest)
     operator_positions.verify_manifest(app, manifest, 1)
     conditionals.verify_manifest(app, manifest)
     schema_members.verify_manifest(app, manifest)
