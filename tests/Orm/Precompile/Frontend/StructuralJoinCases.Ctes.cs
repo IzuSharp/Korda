@@ -55,6 +55,12 @@ internal static partial class StructuralJoinCases
             Case((left, right) => Sql.With(new Cte[] { Sql.Cte("changed", Sql.DeleteFrom(left).AllRows().ReturningResult(left.Column("id", SqlTypes.Int32)).WithDelete(Sql.DeleteFrom(left).AllRows().ReturningResult(left.Column("id", SqlTypes.Int32)).GetDelete())) }).SelectOne()),
         ], "cte.mutation-body");
 
+        VerifyCases(basis, profiles, [
+            Case((left, right) => Sql.WithRecursive(new Cte[] { Sql.RecursiveCte<int>("walk", Sql.Select(Sql.One().As("v")).Projection.Shape,
+                self => Sql.Select(Sql.One().As("v")).UnionAll(Sql.Select(Sql.Two().As("v")).From(self).Where(self.Column("v", SqlTypes.Int32).Eq(Sql.One())))) })
+                .SelectFrom(Sql.Name("walk"), Sql.Select(Sql.One().As("v")).Projection)),
+        ], "cte.recursive-body");
+
         const string source = """
             using System;
             using Korda.Orm;
@@ -67,6 +73,10 @@ internal static partial class StructuralJoinCases
                         .Values(new IField[] { Sql.Literal(21) })
                         .With(Sql.Cte("seed", Sql.Select(Sql.One().As("v")))).Execute(s);
                 }
+                int InvalidTerm(OrmSession s) => Sql.With(new Cte[] { Sql.RecursiveCte<int>("r", Sql.Select(Sql.One().As("v")).Projection.Shape,
+                    self => Sql.Select(Sql.One().As("v"))) }).SelectOne().Single(s);
+                int OpaqueTerm(OrmSession s, Func<CteReference<int>, Query<int>> build) => Sql.With(new Cte[] {
+                    Sql.RecursiveCte<int>("r", Sql.Select(Sql.One().As("v")).Projection.Shape, build) }).SelectOne().Single(s);
                 long Opaque(OrmSession s, Func<IField, string> choose) =>
                     Sql.With("r", choose).As(Sql.Select(Sql.One())).SelectCount().Single(s);
                 int Repeated(OrmSession s) =>
@@ -81,7 +91,7 @@ internal static partial class StructuralJoinCases
         var sites = FluentFrontend.Analyze(compilation, tree, tree.FilePath, Convert.ToHexStringLower(text.GetChecksum().AsSpan()),
             SqlPrecompilePolicy.Require, [.. profiles.Select(profile => profile with { Opportunistic = true })], catalog.Bindings, catalog.Matches, default);
         if (sites[0].Plan?.StructuralQuery is null || sites[1].Plan?.ClosedMutationCommand is not { StructuralRelationCount: not null } ||
-            !sites.Select(site => site.Diagnostic?.Code).SequenceEqual([null, null, "ORMPC004", "ORMPC008"]))
+            !sites.Select(site => site.Diagnostic?.Code).SequenceEqual([null, null, "ORMPC008", "ORMPC004", "ORMPC004", "ORMPC008"]))
             throw new InvalidDataException("Unexpected CTE dispositions: " + string.Join(", ", sites.Select(site => site.Diagnostic)));
         var edits = sites.Take(2).Select(site => CompiledSiteEmitter.TryEmit(compilation, site.Plan!, out var edit, out var reason)
             ? edit : throw new InvalidDataException(reason));
