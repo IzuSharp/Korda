@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 from datetime import date, datetime, time, timedelta
 from uuid import UUID
 from scalar_model_cases import model_roles
+from scalar_math_cases import math_case
 from scalar_temporal_cases import temporal_case
 from scalar_text_cases import text_or_binary
 import json
@@ -32,7 +33,7 @@ class Case:
     symbol: str
     operation: str
     expression: str
-    expected: int | str | bytes | UUID | date | datetime | time | timedelta
+    expected: int | float | str | bytes | UUID | date | datetime | time | timedelta
     nullable_expression: str | None = None
     result_carrier: str = ""
 
@@ -208,10 +209,16 @@ def encoded_expected(value):
     return value
 
 
-def write(directory, *, model_only=False, temporal_only=False):
+def write(directory, *, model_only=False, temporal_only=False, math_only=False):
     directory.mkdir(parents=True, exist_ok=True)
     rows = []
-    operators = corpus()
+    if math_only:
+        operations = json.loads((ROOT / "src/Orm/Language/Catalog/operations/E01.json").read_bytes())["Operations"]
+        cases = {documentation_id(m): Case(documentation_id(m), op["OperationId"], *observed, result_carrier="System.Double")
+                 for op in operations for m in op["CSharpMethods"] if (observed := math_case(m, operand)) is not None}
+        operators = [cases[symbol] for symbol in sorted(cases)]
+    else:
+        operators = corpus()
     if model_only:
         operators = [case for case in operators if case.symbol.startswith("M:Korda.Orm.ScalarModelOperations.")]
     if temporal_only:
@@ -252,6 +259,7 @@ def write(directory, *, model_only=False, temporal_only=False):
                        "                {",
                        "                    byte[] bytes => actual is byte[] result && result.AsSpan().SequenceEqual(bytes),",
                        "                    int integer => Convert.ToDouble(actual) == integer,",
+                       "                    double number => actual is double real && Math.Abs(real - number) <= 1e-11 * Math.Max(1, Math.Abs(number)),",
                        "                    _ => Equals(actual, expected)",
                        "                };",
                        "                if (!match) throw new InvalidOperationException($\"Received {actual?.GetType().Name}: {actual}, expected {expected}.\");",
@@ -288,7 +296,19 @@ def write(directory, *, model_only=False, temporal_only=False):
                 tag = f"{class_name}.{label}/{suffix}"
                 source.append(f'        Check("{tag}", {class_name}{suffix}.{label}, typeof({item["carrier"]}), {value});')
         source.append('        if (failures.Count != 0) throw new AggregateException(failures);')
-        source.extend(["    }", "}"])
+        source.append("    }")
+        if math_only:
+            source.extend(["    internal static void VerifyDisabled(OrmSession session)", "    {",
+                           "        static void Rejected(Func<OrmSession, object?> query, OrmSession session)",
+                           "        {", "            try { query(session); }",
+                           '            catch (KordaOrmException e) when (e.Code == "KORM-DIALECT-001" && e.Operation == "sqlite.compile-option.enable-math-functions") { return; }',
+                           '            throw new InvalidOperationException("SQLite without the math option accepted " + query.Method.Name);',
+                           "        }"])
+            for row in (x for x in rows if x["group"] == class_name):
+                for policy in ["Off", "Compiled"]:
+                    source.append(f"        Rejected({class_name}{policy}.{row['method']}, session);")
+            source.append("    }")
+        source.append("}")
         (directory / (class_name + ".cs")).write_text("\n".join(source) + "\n")
     (directory / "scalar-operators.json").write_text(json.dumps(rows, indent=2) + "\n")
     return rows
@@ -300,5 +320,6 @@ if __name__ == "__main__":
     cohorts = parser.add_mutually_exclusive_group()
     cohorts.add_argument("--model-only", action="store_true", help="Generate the named QOM getter and replacement cohort.")
     cohorts.add_argument("--temporal-only", action="store_true", help="Generate the typed temporal arithmetic and extraction cohort.")
+    cohorts.add_argument("--math-only", action="store_true", help="Generate the SQLite math extension profile and its disabled controls.")
     args = parser.parse_args()
-    write(args.output, model_only=args.model_only, temporal_only=args.temporal_only)
+    write(args.output, model_only=args.model_only, temporal_only=args.temporal_only, math_only=args.math_only)

@@ -4,7 +4,7 @@ namespace Korda.Orm;
 // active connection. The minimum SQLite version alone never enables this lane.
 internal static class SqliteMathWriter
 {
-    internal const string Setting = "sqlite.enable_math_functions";
+    internal const string Setting = SqlProfile.SqliteMathFunctions;
 
     internal static bool TryWrite(FunctionNode node, ISqlWriter writer)
     {

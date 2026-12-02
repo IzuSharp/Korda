@@ -8,6 +8,11 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
+if (args is ["--write-math-profiles", var output])
+{
+    MathProfileCases.WriteConfiguration(output);
+    return;
+}
 if (args.Length is not (4 or 5)) throw new ArgumentException("Expected staged catalogue, corpus case path, profile selectors and row-field sources.");
 var directory = args[0];
 var catalog = CatalogLoader.Load(directory);
@@ -70,6 +75,7 @@ FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catal
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.VariableRange);
 FixedRowPredicateCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog, FixedRowPredicateCases.Kind.VariableComparison);
 RowConstructionCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
+ScalarOperatorCases.Verify(Path.Combine(args[3], "math"), compilation.RemoveAllSyntaxTrees(), catalog, sqliteMath: true);
 foreach (var (id, operation) in new[]
 {
     ("M:Korda.Orm.SqlRenderer.Render(Korda.Orm.SqlStatement,Korda.Orm.SqlProfile,Korda.Orm.RenderShape)", "execution.render"),
