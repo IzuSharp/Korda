@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 
 
@@ -20,7 +21,7 @@ def verify(root, config, version, env, run):
         from condition_sources import write as write_conditions
         from condition_consumer import prepare as prepare_conditions
         from case_sources import write as write_cases
-        from pattern_case_consumer import prepare as prepare_conditionals
+        from pattern_case_consumer import prepare as prepare_conditionals, rejection_key
     finally:
         sys.path.remove(str(corpus))
 
@@ -49,12 +50,22 @@ def verify(root, config, version, env, run):
                 for item in json.loads((sources / name).read_text())]
     assert len(controls) == 10
     prepare_conditionals(sources, app, sorted({row["group"] for row in controls}))
-    write_conditions(sources, only={
+    auto_attribute = "    [SqlPrecompile(SqlPrecompilePolicy.Auto)]\n"
+    unavailable = [r for r in controls if rejection_key(r) == "Similar"]
+    assert len(unavailable) == 2
+    for row in unavailable:
+        path = app / (row["group"] + ".cs")
+        text = path.read_text()
+        signature = f'    internal static int {row["method"]}('
+        assert text.count(signature) == 2
+        path.write_text(text.replace(signature, auto_attribute + signature, 1))
+    # The installed archive supplies only the SQLite dialect and its profile factory.
+    write_conditions(sources, profiles={"Sqlite"}, only={
         "org.jooq.impl.DSL.condition.583ca371a3adfd43c866f9d9",
         "org.jooq.Condition.and.13da176a25aff79b15ffa678",
     })
     booleans = json.loads((sources / "condition-sources.json").read_bytes())
-    assert len(booleans) == 6
+    assert len(booleans) == 3 and {r["scenario"] for r in booleans} == {"Scalar", "FragmentSqlite"}
     prepare_conditions(sources, app, sorted({r["group"] for r in booleans}))
     write_arrays(sources, only={"org.jooq.impl.QOM.ArrayGet.$index.9fc32c4204c487259eed7a8b"})
     write_xml(sources, only={"org.jooq.impl.QOM.XMLComment.$comment.7981755075d63f1e07c8af14"})
@@ -80,6 +91,7 @@ def verify(root, config, version, env, run):
 using Korda.Orm.Execution;
 using Korda.Orm.Sqlite;
 using Microsoft.Data.Sqlite;
+[assembly: SqlPrecompile(SqlPrecompilePolicy.Require)]
 using var connection = new SqliteConnection("Data Source=:memory:");
 connection.Open();
 AggregateInputRows.Prepare(connection, DatabaseFamily.Sqlite);
@@ -94,7 +106,7 @@ foreach (int limit in new[] {32766, 41})
     AggregateFactoryConsumer.Verify(session, profile.Family);
 }
 """)
-    run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Require", env=env)
+    run("dotnet", "run", "-c", "Release", "--project", app / "Consumer.csproj", "-p:KordaOrmPrecompileMode=Auto", env=env)
     pointer, = (app / "obj").rglob("KordaOrm/current.json")
     manifest = pointer.parent / "generations" / json.loads(pointer.read_bytes())["inputHash"] / "manifest.json"
     sites = json.loads(manifest.read_bytes())["sites"]
@@ -102,5 +114,27 @@ foreach (int limit in new[] {32766, 41})
     assert seed["classification"] == "RuntimeExplicit"
     declarations = [site for site in sites if site is not seed]
     expected = len(rows) + len(controls) + len(booleans) + len(documents) + len(aggregates)
-    assert sum(site["classification"] == "Compiled" for site in declarations) == expected
+    rejected = [site for site in declarations if site["classification"] == "RuntimeProfileUnknown"]
+    rejected_names = set()
+    for site in rejected:
+        loc = site["source"]
+        line = (app / loc["logicalPath"]).read_text().splitlines()[loc["startLine"] - 1]
+        method, = [r["method"] for r in unavailable if r["method"] + "(" in line]
+        rejected_names.add(method)
+        assert site["missReasons"] == ["ORMPC027"] and not site["templates"]
+        candidate, = site["candidates"]
+        assert candidate["rejectionReason"] == "pattern.similar", candidate
+    assert rejected_names == {r["method"] for r in unavailable} and len(rejected) == len(unavailable)
+    assert sum(site["classification"] == "Compiled" for site in declarations) == expected - len(rejected)
     assert sum(site["classification"] == "RuntimeExplicit" for site in declarations) == expected
+    # Require must report those exact original sites and preserve the last valid generation.
+    accepted = pointer.read_bytes()
+    result = subprocess.run(["dotnet", "build", app / "Consumer.csproj", "-c", "Release", "--no-restore", "-m:1",
+                             "-p:KordaOrmPrecompileMode=Require"], env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True)
+    errors = [line for line in result.stdout.splitlines() if ": error " in line]
+    assert result.returncode and errors and all("error ORMPC027:" in line for line in errors), result.stdout
+    locations = [f'{site["source"]["logicalPath"]}({site["source"]["startLine"]},' for site in rejected]
+    assert all(any(location in error for error in errors) for location in locations), result.stdout
+    assert all(any(location in error for location in locations) for error in errors), result.stdout
+    assert pointer.read_bytes() == accepted
