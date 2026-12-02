@@ -19,7 +19,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 var unit = tree.GetCompilationUnitRoot();
 var consumer = unit.Members.OfType<ClassDeclarationSyntax>().Single(c => c.Identifier.ValueText == "Program");
 var originalMethods = consumer.Members.OfType<MethodDeclarationSyntax>()
-    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow" or "StreamRows" or "BoundStreamRows" or "AwaitCapture")
+    .Where(m => m.Identifier.ValueText is "ConditionalFieldList" or "EmptyChoices" or "AsyncCardinality" or "Filtered" or "Replaced" or "NoRows" or "BoundRows" or "BoundAsyncRows" or "ExplicitParameter" or "LocalCapture" or "FilteredLocal" or "LocalText" or "RawReplace" or "RawThrow" or "ConditionalField" or "ConditionalValue" or "MeasureText" or "CapturePair" or "CaptureOverflow" or "CaptureConvertedText" or "CaptureInferredText" or "InferredNullLiteral" or "ReplacedJsonPredicate" or "WideScalarComparison" or "NullableRawComparison" or "NullableFieldComparison" or "RequiredRawComparison" or "LiftedBits" or "LiftedRound" or "LiftedText" or "SignedDivision" or "SignedRemainder" or "ApproximateDivision" or "NestedBinary" or "RawBinary" or "ShiftDay" or "CurrentSqlCatalog" or "ShiftCalendarMonth" or "CountPresent" or "DistinctMean" or "ReplacedSearch" or "ReadModelOperand" or "FrozenInsertNamed" or "FrozenInsertRecords" or "BoundEntryRow" or "BoundEntryMutation" or "CombinedEntryRow" or "StreamRows" or "BoundStreamRows" or "AwaitCapture" or "CustomCapture" or "RequiredPolicy" or "MissingTimePolicy" or "OwnedBinary")
     .Select(m => m.WithIdentifier(SyntaxFactory.Identifier("Original" + m.Identifier.ValueText)));
 // Derive the fixture expectation independently from the real execution assembly loaded
 // by this host. The generated native consumer itself needs no reflection.
@@ -39,7 +39,9 @@ var streamPath = Path.Combine(Path.GetDirectoryName(args[0])!, "StreamLifetime.c
 var streams = CSharpSyntaxTree.ParseText(File.ReadAllText(streamPath), path: streamPath, encoding: Encoding.UTF8);
 var faultPath = Path.Combine(Path.GetDirectoryName(args[0])!, "FactoryFaults.cs");
 var faults = CSharpSyntaxTree.ParseText(File.ReadAllText(faultPath), path: faultPath, encoding: Encoding.UTF8);
-var compilation = CSharpCompilation.Create("IndependentConsumer", [tree, oracle, probes, entries, streams, faults], references,
+var policyPath = Path.Combine(Path.GetDirectoryName(args[0])!, "SnapshotPolicies.cs");
+var policies = CSharpSyntaxTree.ParseText(File.ReadAllText(policyPath), path: policyPath, encoding: Encoding.UTF8);
+var compilation = CSharpCompilation.Create("IndependentConsumer", [tree, oracle, probes, entries, streams, faults, policies], references,
     new CSharpCompilationOptions(OutputKind.ConsoleApplication, nullableContextOptions: NullableContextOptions.Enable));
 var checksum = Convert.ToHexStringLower(source.GetChecksum().AsSpan());
 var catalog = MethodBindingCatalog.Core;
@@ -65,7 +67,7 @@ var corruptTargets = new HashSet<string>(StringComparer.Ordinal);
 var invalidTokens = new Dictionary<string, string>(StringComparer.Ordinal);
 foreach (var site in sites)
 {
-    if (site.Plan is not { } plan) throw new Exception(site.Diagnostic?.Message);
+    if (site.Plan is not { } plan) throw new Exception(site.Site.Root.Syntax + " " + site.Diagnostic?.Message);
     if (!runtimeGuard && compilation.GetSemanticModel(tree).GetEnclosingSymbol(site.Site.SourceSpan.Start)?.Name is ("Unknown" or "UnknownAsync"))
     {
         if (CompiledSiteEmitter.TryEmit(compilation, plan, out _, out var reason) || string.IsNullOrEmpty(reason))
@@ -174,6 +176,7 @@ CheckOverloadChange();
 ExplicitBindingCases.Verify(compilation, catalog);
 SessionLocalCases.Verify(compilation, catalog, runtimeGuard);
 CallerSessionAbiCases.Verify(compilation);
+SnapshotPolicyCases.Verify(compilation, catalog);
 
 void CheckOverloadChange()
 {
