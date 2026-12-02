@@ -65,3 +65,19 @@ def verify(directory, pg=None):
                         except sqlite3.OperationalError as e: assert "malformed JSON" in str(e), e
                         else: raise AssertionError((case,invalid))
                     assert db.execute("SELECT 1").fetchone() == (1,)
+            # JSON text can carry an escaped U+0000 in SQLite. Read the actual
+            # bytes and characters on either side, including a following escape.
+            words = [
+                ("\0", "\0", b"\0"), ("a\0", "a\0", b"a\0"), ("a\0b", "r", b"a\0b"),
+                ("\0🚀", "\0🚀", "\0🚀".encode()), ("\0  ", "\0 ", b"\0  "),
+                ("\\000\0", "r", b"\0\0"), ("\0\\123", "r", b"\0S"),
+                ("\\\\\0", "r", b"\\\0"), ("x\\\0", "r", b"r"),
+                ("\\x41\0", "r", b"r"), ("\\u0000", "r", b"r"),
+            ]
+            for target, index, fallback in [("chars2", 1, "r"), ("bytes", 2, b"r")]:
+                db.execute("DELETE FROM wire_inputs")
+                db.executemany("INSERT INTO wire_inputs(i,d,r) VALUES(?,?,?)",
+                               ((i, dump({"v": row[0]}), fallback) for i, row in enumerate(words)))
+                expr = (directory / f"sqlite-wire-{target}-1.sql").read_text()
+                result = [v for v, in db.execute("SELECT " + expr + " FROM wire_inputs ORDER BY i")]
+                assert result == [row[index] for row in words], (encoding, target, result)
