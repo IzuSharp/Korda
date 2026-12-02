@@ -175,7 +175,7 @@ internal static class FixedRowComparison
         if (method.Parameters.IsEmpty || method.TypeArguments.IsEmpty ||
             method.TypeArguments.Any(t => ScalarValueType.Find(t) is null)) return false;
         bool fixedField = IsComponent(binding.OperationId) || binding.OperationId == "row.record";
-        bool nullableOperands = binding.OperationId is "row.compare" or "row.range" or "row.subquery-compare" or "row.quantified" or "row.membership";
+        bool nullableOperands = binding.OperationId is "row.compare" or "row.range" or "row.subquery-compare" or "row.quantified" or "row.membership" or "row.null-test";
         if (!fixedField && method.TypeArguments.Any(t => t.SpecialType == SpecialType.None &&
             !(nullableOperands && NullableScalar(t))))
             return false;
