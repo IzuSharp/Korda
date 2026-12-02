@@ -16,6 +16,10 @@ def verify(root, config, version, env, run):
         from object_ddl_consumer import prepare as prepare_objects
         from index_view_sources import write as write_index_views
         from index_view_consumer import prepare as prepare_index_views
+        from sequence_sources import write as write_sequences
+        from constraint_sources import write as write_constraints
+        from implicit_key_sources import write as write_implicit_keys
+        from sequence_constraint_consumer import prepare_sequences, prepare_constraints, prepare_implicit
     finally:
         sys.path.remove(str(directory))
     app = root / "table-ddl"
@@ -63,6 +67,19 @@ def verify(root, config, version, env, run):
         index_view_rows += json.loads((sources / (family.lower() + "-index-view-sources.json")).read_bytes())
     prepare_index_views(sources, app, sorted({r["group"] for r in index_view_rows}))
     rows += index_view_rows
+    for family, operation, arg_type, writer, prepare_suite, manifest in [
+        ("D06", "model.d06.createsequence.GetNoCache", None, write_sequences, prepare_sequences, "sequence-sources.json"),
+        ("D07", "model.d07.primarykey.GetFields", None, write_constraints, prepare_constraints, "constraint-sources.json"),
+        ("D07", "d07.constraint-foreign-key-references-step1.references", "references(Table<?> table)", write_implicit_keys, prepare_implicit, "implicit-key-sources.json"),
+    ]:
+        document = json.loads((catalog.parent / (family + ".json")).read_bytes())
+        selected = {r["Id"] for r in document["Signatures"] if r["OperationId"] == operation and
+                    (arg_type is None or arg_type in r["Signature"])}
+        assert len(selected) == 1
+        writer(sources, selected)
+        suite_rows = json.loads((sources / manifest).read_bytes())
+        prepare_suite(sources, app, sorted({r["group"] for r in suite_rows}))
+        rows += suite_rows
     shutil.copyfile(config, app / "NuGet.Config")
     (
         app / "Consumer.csproj"
@@ -81,6 +98,9 @@ foreach (var limit in new[]{32766,41}) {
     TableDdlConsumer.Run(session,connection,profile.Family,_=>0);
     ObjectDdlConsumer.Run(session,connection,profile.Family);
     IndexViewConsumer.Run(session,connection,profile.Family,e=>e is SqliteException l?l.SqliteErrorCode:0);
+    SequenceConsumer.Run(session,connection,profile.Family);
+    ConstraintConsumer.Run(session,connection,profile.Family,e=>e is SqliteException l?l.SqliteErrorCode:0);
+    ImplicitKeyConsumer.Run(session,connection,profile.Family,e=>e is SqliteException l?l.SqliteErrorCode:0);
 }
 """)
     run(

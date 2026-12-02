@@ -184,6 +184,7 @@ public static partial class DdlOperations
     {
         ArgumentNullException.ThrowIfNull(table);
         var names = Names(columns);
+        if (names.IsEmpty) return key.References(table);
         DistinctNames(names);
         Require(key.Node.Kind == DdlConstraintKind.ForeignKey && key.Node.ReferencedTable is null &&
             names.Length == key.Node.Columns.Length, "Invalid foreign key target or reference degree.");

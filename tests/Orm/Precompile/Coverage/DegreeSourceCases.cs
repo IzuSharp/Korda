@@ -90,7 +90,8 @@ internal static class DegreeSourceCases
                 }
                 if (row.SelectedOperation is { } selected &&
                     site.Plan.ScalarExpression?.SelectedMetadataOperations().Contains(selected) != true &&
-                    site.Plan.StructuralQuery?.ReceiverOperations.Values.Contains(selected) != true)
+                    site.Plan.StructuralQuery?.ReceiverOperations.Values.Contains(selected) != true &&
+                    site.Plan.Ddl?.ReceiverOperations.Values.Contains(selected) != true)
                     failures.Add(row.Source + " did not select its declared receiver operation " + selected);
                 if (row.SelectedOperation is not null &&
                     !CompiledSiteEmitter.TryEmit(compilation, site.Plan, out _, out var miss))

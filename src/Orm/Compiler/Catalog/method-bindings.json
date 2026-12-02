@@ -288109,7 +288109,7 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.SqlConstraint",
-      "OperationId": "model.d07.check.WithEnforced",
+      "OperationId": null,
       "ReceiverRole": "Descriptor",
       "ParameterRoles": [
         {
@@ -288128,10 +288128,32 @@
         }
       ],
       "SemanticRecipeId": "Korda.Orm.DdlModel.WithEnforced",
-      "ResultRuleId": "metadata.table-shape",
+      "ResultRuleId": "ddl.constraint-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.DdlModel.WithEnforced",
-      "AvailabilityId": "model.d07.check.WithEnforced"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "check",
+          "OperationId": "model.d07.check.WithEnforced",
+          "AvailabilityId": "model.d07.check.WithEnforced"
+        },
+        {
+          "ReceiverKind": "foreignkey",
+          "OperationId": "model.d07.foreignkey.WithEnforced",
+          "AvailabilityId": "model.d07.foreignkey.WithEnforced"
+        },
+        {
+          "ReceiverKind": "primarykey",
+          "OperationId": "model.d07.primarykey.WithEnforced",
+          "AvailabilityId": "model.d07.primarykey.WithEnforced"
+        },
+        {
+          "ReceiverKind": "uniquekey",
+          "OperationId": "model.d07.uniquekey.WithEnforced",
+          "AvailabilityId": "model.d07.uniquekey.WithEnforced"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -288148,7 +288170,7 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.SqlConstraint",
-      "OperationId": "model.d07.check.WithName",
+      "OperationId": null,
       "ReceiverRole": "Descriptor",
       "ParameterRoles": [
         {
@@ -288167,10 +288189,32 @@
         }
       ],
       "SemanticRecipeId": "Korda.Orm.DdlModel.WithName",
-      "ResultRuleId": "metadata.table-shape",
+      "ResultRuleId": "ddl.constraint-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.DdlModel.WithName",
-      "AvailabilityId": "model.d07.check.WithName"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "check",
+          "OperationId": "model.d07.check.WithName",
+          "AvailabilityId": "model.d07.check.WithName"
+        },
+        {
+          "ReceiverKind": "foreignkey",
+          "OperationId": "model.d07.foreignkey.WithName",
+          "AvailabilityId": "model.d07.foreignkey.WithName"
+        },
+        {
+          "ReceiverKind": "primarykey",
+          "OperationId": "model.d07.primarykey.WithName",
+          "AvailabilityId": "model.d07.primarykey.WithName"
+        },
+        {
+          "ReceiverKind": "uniquekey",
+          "OperationId": "model.d07.uniquekey.WithName",
+          "AvailabilityId": "model.d07.uniquekey.WithName"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -424547,7 +424591,7 @@
         "none"
       ],
       "ReturnType": "System.Boolean",
-      "OperationId": "model.d07.check.GetEnforced",
+      "OperationId": null,
       "ReceiverRole": "None",
       "ParameterRoles": [
         {
@@ -424562,7 +424606,29 @@
       "ResultRuleId": "ddl.constraint-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.DdlModel.GetEnforced",
-      "AvailabilityId": "model.d07.check.GetEnforced"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "check",
+          "OperationId": "model.d07.check.GetEnforced",
+          "AvailabilityId": "model.d07.check.GetEnforced"
+        },
+        {
+          "ReceiverKind": "foreignkey",
+          "OperationId": "model.d07.foreignkey.GetEnforced",
+          "AvailabilityId": "model.d07.foreignkey.GetEnforced"
+        },
+        {
+          "ReceiverKind": "primarykey",
+          "OperationId": "model.d07.primarykey.GetEnforced",
+          "AvailabilityId": "model.d07.primarykey.GetEnforced"
+        },
+        {
+          "ReceiverKind": "uniquekey",
+          "OperationId": "model.d07.uniquekey.GetEnforced",
+          "AvailabilityId": "model.d07.uniquekey.GetEnforced"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -424577,7 +424643,7 @@
         "none"
       ],
       "ReturnType": "System.Collections.Immutable.ImmutableArray`1<Korda.Orm.SqlKeyColumn>",
-      "OperationId": "model.d07.foreignkey.GetFields",
+      "OperationId": null,
       "ReceiverRole": "None",
       "ParameterRoles": [
         {
@@ -424592,7 +424658,24 @@
       "ResultRuleId": "ddl.constraint-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.DdlModel.GetFields",
-      "AvailabilityId": "model.d07.foreignkey.GetFields"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "foreignkey",
+          "OperationId": "model.d07.foreignkey.GetFields",
+          "AvailabilityId": "model.d07.foreignkey.GetFields"
+        },
+        {
+          "ReceiverKind": "primarykey",
+          "OperationId": "model.d07.primarykey.GetFields",
+          "AvailabilityId": "model.d07.primarykey.GetFields"
+        },
+        {
+          "ReceiverKind": "uniquekey",
+          "OperationId": "model.d07.uniquekey.GetFields",
+          "AvailabilityId": "model.d07.uniquekey.GetFields"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -424607,7 +424690,7 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.SqlName",
-      "OperationId": "model.d07.check.GetName",
+      "OperationId": null,
       "ReceiverRole": "None",
       "ParameterRoles": [
         {
@@ -424622,7 +424705,29 @@
       "ResultRuleId": "ddl.constraint-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.DdlModel.GetName",
-      "AvailabilityId": "model.d07.check.GetName"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "check",
+          "OperationId": "model.d07.check.GetName",
+          "AvailabilityId": "model.d07.check.GetName"
+        },
+        {
+          "ReceiverKind": "foreignkey",
+          "OperationId": "model.d07.foreignkey.GetName",
+          "AvailabilityId": "model.d07.foreignkey.GetName"
+        },
+        {
+          "ReceiverKind": "primarykey",
+          "OperationId": "model.d07.primarykey.GetName",
+          "AvailabilityId": "model.d07.primarykey.GetName"
+        },
+        {
+          "ReceiverKind": "uniquekey",
+          "OperationId": "model.d07.uniquekey.GetName",
+          "AvailabilityId": "model.d07.uniquekey.GetName"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",
@@ -424807,7 +424912,7 @@
         "none"
       ],
       "ReturnType": "Korda.Orm.SqlConstraint",
-      "OperationId": "model.d07.foreignkey.WithFields",
+      "OperationId": null,
       "ReceiverRole": "None",
       "ParameterRoles": [
         {
@@ -424829,7 +424934,24 @@
       "ResultRuleId": "ddl.constraint-model",
       "EvaluationRecipeId": "evaluate-child",
       "ReplayRecipeId": "Korda.Orm.DdlModel.WithFields",
-      "AvailabilityId": "model.d07.foreignkey.WithFields"
+      "AvailabilityId": null,
+      "ReceiverOperations": [
+        {
+          "ReceiverKind": "foreignkey",
+          "OperationId": "model.d07.foreignkey.WithFields",
+          "AvailabilityId": "model.d07.foreignkey.WithFields"
+        },
+        {
+          "ReceiverKind": "primarykey",
+          "OperationId": "model.d07.primarykey.WithFields",
+          "AvailabilityId": "model.d07.primarykey.WithFields"
+        },
+        {
+          "ReceiverKind": "uniquekey",
+          "OperationId": "model.d07.uniquekey.WithFields",
+          "AvailabilityId": "model.d07.uniquekey.WithFields"
+        }
+      ]
     },
     {
       "Assembly": "Korda.Orm.Language, Version=0.1.0.0, Culture=neutral, PublicKeyToken=null",

@@ -1,0 +1,197 @@
+using System;
+using System.Data.Common;
+using System.Globalization;
+using System.IO;
+using Korda.Orm;
+
+internal sealed class SequenceState(DbConnection db, DatabaseFamily family)
+{
+    private const string Name = "ddl_seq_source", Renamed = "ddl_seq_new", Inspector = "ddl_d02_inspection";
+    private bool Pg => family == DatabaseFamily.PostgreSql;
+    private bool Maria => family == DatabaseFamily.MariaDb;
+    private bool Lite => family == DatabaseFamily.Sqlite;
+    private bool initialized;
+    private string? active;
+
+    internal void Prepare(string scenario)
+    {
+        if (!initialized)
+        {
+            foreach (string name in new[] { Name, Renamed, Inspector })
+                if (Exists(name))
+                    throw new InvalidDataException("The fixture requires an unused relation name: " + name);
+            initialized = true;
+        }
+        active = scenario;
+        if (scenario == "Inspect")
+        {
+            Execute($"CREATE TABLE {Inspector}(id INTEGER)");
+            Execute($"INSERT INTO {Inspector} VALUES(71)");
+        }
+        if (!(Pg || Maria))
+            return;
+        if (scenario.StartsWith("Alter", StringComparison.Ordinal) || scenario is "Rename" or "Drop" or "Preserve")
+        {
+            Execute($"CREATE SEQUENCE {Name} START WITH 9 INCREMENT BY 1 MINVALUE 2 MAXVALUE 27 CACHE 3 CYCLE");
+            if (scenario.StartsWith("AlterRestart", StringComparison.Ordinal))
+            {
+                Expect(9, Next());
+                Expect(10, Next());
+            }
+        }
+    }
+
+    internal void Finish()
+    {
+        if (active == "Inspect")
+            Execute($"DROP TABLE IF EXISTS {Inspector}");
+        if (active != null && (Pg || Maria))
+        {
+            Execute($"DROP SEQUENCE IF EXISTS {Name}");
+            Execute($"DROP SEQUENCE IF EXISTS {Renamed}");
+        }
+        active = null;
+    }
+
+    private bool Exists(string name)
+    {
+        string query = Pg     ? $"SELECT count(*) FROM pg_class WHERE oid=to_regclass('{name}')"
+                       : Lite ? $"SELECT count(*) FROM sqlite_schema WHERE name='{name}'"
+                              : $"SELECT count(*) FROM information_schema.tables WHERE table_schema=database() AND table_name='{name}'";
+        return Number(query) != 0;
+    }
+
+    private long Option(string name, string key)
+    {
+        (string pg, string maria) = key switch { "start" => ("seqstart", "start_value"),
+                                                 "increment" => ("seqincrement", "increment"),
+                                                 "min" => ("seqmin", "minimum_value"),
+                                                 "max" => ("seqmax", "maximum_value"),
+                                                 "cache" => ("seqcache", "cache_size"),
+                                                 "cycle" => ("seqcycle::int", "cycle_option"),
+                                                 _ => throw new ArgumentOutOfRangeException(nameof(key)) };
+        return Number(Pg ? $"SELECT {pg} FROM pg_sequence WHERE seqrelid='{name}'::regclass" : $"SELECT {maria} FROM {name}");
+    }
+
+    private long Next(string name = Name) => Number(Pg ? $"SELECT nextval('{name}')" : $"SELECT NEXT VALUE FOR {name}");
+
+    internal string Snapshot(string scenario)
+    {
+        if (scenario == "Inspect")
+            return Convert.ToString(Scalar($"SELECT id FROM {Inspector}"))!;
+        if (!Exists(Name))
+            return "absent/" + Exists(Renamed);
+        return string.Join("/", Option(Name, "start"), Option(Name, "increment"), Option(Name, "min"), Option(Name, "max"),
+                           Option(Name, "cache"), Option(Name, "cycle"), Exists(Renamed));
+    }
+
+    internal void Check(string scenario)
+    {
+        if (scenario == "Inspect")
+        {
+            Expect(71, Number($"SELECT id FROM {Inspector}"));
+            return;
+        }
+        if (scenario == "Drop")
+        {
+            if (Exists(Name))
+                throw new InvalidDataException("Sequence survived DROP.");
+            return;
+        }
+        if (scenario == "Rename")
+        {
+            if (Exists(Name) || !Exists(Renamed))
+                throw new InvalidDataException("Sequence was not renamed.");
+            Expect(9, Next(Renamed));
+            return;
+        }
+        if (!Exists(Name))
+            throw new InvalidDataException("Expected sequence.");
+        if (scenario == "Preserve")
+        {
+            Expect(9, Next());
+            Expect(27, Option(Name, "max"));
+            return;
+        }
+        bool alter = scenario.StartsWith("Alter", StringComparison.Ordinal);
+        string option = scenario[(alter ? 5 : 6)..];
+        switch (option)
+        {
+        case "Type":
+            if (Pg)
+            {
+                Expect(1, Number($"SELECT (seqtypid='smallint'::regtype)::int FROM pg_sequence WHERE seqrelid='{Name}'::regclass"));
+            }
+            else
+            {
+                using var command = db.CreateCommand();
+                command.CommandText = $"SHOW CREATE SEQUENCE {Name}";
+                using var reader = command.ExecuteReader();
+                if (!reader.Read() || !reader.GetString(1).Contains("smallint", StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("Sequence lost its SMALLINT storage type.");
+            }
+            break;
+        case "StartWith":
+            Expect(7, Option(Name, "start"));
+            if (!alter)
+                Expect(7, Next());
+            break;
+        case "IncrementBy":
+            Expect(3, Option(Name, "increment"));
+            long first = Next();
+            Expect(first + 3, Next());
+            break;
+        case "MinValue":
+            Expect(2, Option(Name, "min"));
+            break;
+        case "MaxValue":
+            Expect(29, Option(Name, "max"));
+            break;
+        case "Cache":
+            Expect(2, Option(Name, "cache"));
+            break;
+        case "Cycle":
+            Expect(1, Option(Name, "cycle"));
+            break;
+        case "NoCycle":
+            Expect(0, Option(Name, "cycle"));
+            break;
+        case "NoCache":
+            Expect(Pg ? 1 : 0, Option(Name, "cache"));
+            break;
+        case "NoMinValue":
+            Expect(1, Option(Name, "min"));
+            break;
+        case "NoMaxValue":
+            if (Option(Name, "max") <= 29)
+                throw new InvalidDataException("Maximum was not reset.");
+            break;
+        case "Restart":
+            Expect(9, Next());
+            break;
+        case "RestartWith":
+            Expect(11, Next());
+            break;
+        default:
+            throw new ArgumentOutOfRangeException(nameof(scenario), scenario, null);
+        }
+    }
+    private void Execute(string sql)
+    {
+        using var c = db.CreateCommand();
+        c.CommandText = sql;
+        c.ExecuteNonQuery();
+    }
+    private object? Scalar(string sql)
+    {
+        using var c = db.CreateCommand();
+        c.CommandText = sql;
+        return c.ExecuteScalar();
+    }
+    private long Number(string sql) => Convert.ToInt64(Scalar(sql), CultureInfo.InvariantCulture);
+    private static void Expect(long expected, long actual)
+    {
+        if (expected != actual)
+            throw new InvalidDataException($"Expected {expected}, got {actual}.");
+    }
+}

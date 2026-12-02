@@ -347,6 +347,17 @@ def inspect(root, binding_path=BINDINGS, *, missing_report=None, pending_sources
                     {op for _, op in routes} != operations.get(key) or any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
                 raise ValueError("ORMPC026 invalid MERGE action match-category routes " + row["DocumentationId"])
             continue
+        if (row["DeclaringType"] == "Korda.Orm.DdlModel" and row["ParameterTypes"][:1] == ["Korda.Orm.SqlConstraint"]
+                and row["MethodName"] in {"GetName", "WithName", "GetEnforced", "WithEnforced", "GetFields", "WithFields"}):
+            method = row["MethodName"]
+            kinds = ["foreignkey", "primarykey", "uniquekey"] if method.endswith("Fields") else ["check", "foreignkey", "primarykey", "uniquekey"]
+            routes = [(kind, f"model.d07.{kind}.{method}") for kind in kinds]
+            arms = [{"ReceiverKind": kind, "OperationId": op, "AvailabilityId": op} for kind, op in routes]
+            if (row.get("ReceiverOperations") != arms or row["OperationId"] is not None or row["AvailabilityId"] is not None or
+                    row["ResultRuleId"] != "ddl.constraint-model" or row["ReceiverRole"] != ("Descriptor" if method in ("WithName", "WithEnforced") else "None") or
+                    {op for _, op in routes} != operations.get(key) or any((op, op) not in cells for cells in profile_cells.values() for _, op in routes)):
+                raise ValueError("ORMPC026 invalid constraint model receivers " + row["DocumentationId"])
+            continue
         if row["DocumentationId"] in {"M:Korda.Orm.SqlConstraintMetadata." + name for name in ("get_Constraint", "Enforced", "GetTable")}:
             member = {"get_Constraint": "constraint", "Enforced": "enforced", "GetTable": "gettable"}[row["MethodName"]]
             ids = {kind: f"metadata.{kind}.{member}" for kind in ("check", "key")}

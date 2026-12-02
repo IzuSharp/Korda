@@ -48,6 +48,8 @@ def main():
         subprocess.run([sys.executable, HERE.parent / "Corpus/table_ddl_sources.py", row_fields], check=True)
         for family in ("D04", "D05"):
             subprocess.run([sys.executable, HERE.parent / "Corpus/index_view_sources.py", row_fields, family], check=True)
+        for script in ("sequence_sources.py", "constraint_sources.py", "implicit_key_sources.py"):
+            subprocess.run([sys.executable, HERE.parent / "Corpus" / script, row_fields], check=True)
         for family in ("D02","D03"):
             subprocess.run([sys.executable, HERE.parent / "Corpus/namespace_type_sources.py", row_fields, family], check=True)
         subprocess.run([sys.executable, HERE.parent / "Corpus/field_metadata.py", row_fields], check=True)
