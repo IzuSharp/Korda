@@ -107,6 +107,11 @@ if (args is [_, _, "insert-degrees", var insertDegrees])
     DegreeSourceCases.Verify(insertDegrees, "insert-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
     return;
 }
+if (args is [_, _, "select-filters", var selectFilters])
+{
+    DegreeSourceCases.Verify(selectFilters, "select-filters.json", compilation.RemoveAllSyntaxTrees(), catalog);
+    return;
+}
 if (args is [_, _, "join-models", var joinModels])
 {
     DegreeSourceCases.Verify(joinModels, "join-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
@@ -279,6 +284,7 @@ DegreeSourceCases.Verify(args[3], "value-cast-sources.json", compilation.RemoveA
 DegreeSourceCases.Verify(args[3], "field-metadata.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(args[3], "cte-degrees.json", compilation.RemoveAllSyntaxTrees(), catalog);
 DegreeSourceCases.Verify(Path.Combine(args[3], "join-models"), "join-models.json", compilation.RemoveAllSyntaxTrees(), catalog);
+DegreeSourceCases.Verify(Path.Combine(args[3], "select-filters"), "select-filters.json", compilation.RemoveAllSyntaxTrees(), catalog);
 ForeignKeyDegreeCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
 NestedCollectionCases.Verify(Path.Combine(args[3], "multisets"), compilation.RemoveAllSyntaxTrees(), catalog);
 RowPredicateSourceCases.Verify(args[3], compilation.RemoveAllSyntaxTrees(), catalog);
