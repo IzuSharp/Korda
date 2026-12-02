@@ -121,6 +121,7 @@ internal static class RankedSelections
         internal readonly ExpansionNames Names = new(source);
         internal readonly RelationId InnerId = RelationId.Allocate();
         internal readonly List<ProjectionItem> Items = [];
+        private readonly Dictionary<ColumnNode, ProjectionItem> columns = [];
         private readonly Dictionary<SqlNode, ProjectionItem> byOccurrence = new(ReferenceEqualityComparer.Instance);
         private readonly ImmutableHashSet<RelationId> local = ExpansionSelect.Locals(source);
 
@@ -128,8 +129,12 @@ internal static class RankedSelections
         {
             var key = occurrence ?? node;
             if (byOccurrence.TryGetValue(key, out var item)) return item;
+            // Repeated Column() calls denote the same physical value. DISTINCT requires the
+            // outer ORDER BY to reference the same projected column even across source occurrences.
+            if (occurrence is null && node is ColumnNode column && columns.TryGetValue(column, out item)) return item;
             item = new ProjectionItem(node, Names.Take(stem), type);
             byOccurrence.Add(key, item);
+            if (occurrence is null && node is ColumnNode physical) columns.Add(physical, item);
             Items.Add(item);
             return item;
         }

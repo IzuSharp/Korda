@@ -201,6 +201,14 @@ static class LoweringTests
         var nativeDistinct = (SelectNode)ExpansionLowering.BeforeDialect(query.Node, Pg, ExpansionCatalog.Describe(Pg), trace.Add);
         Expect(trace.SequenceEqual(["qualify.window-filter"]), "Native DISTINCT ON must not report a rewrite");
         Expect(nativeDistinct.Distinct.Kind == SelectDistinctKind.On, "Native PostgreSQL DISTINCT ON was lost.");
+        var repeatedColumn = Sql.SelectDistinct(Book.Column("AuthorId", SqlTypes.Int32)).From(Book)
+            .Qualify(rank.Le(Sql.Literal(1L))).OrderBy(Book.Column("AuthorId", SqlTypes.Int32).Desc()).LimitLiteral(1);
+        foreach (var profile in new[] { Pg, Sqlite, MySql, Maria })
+        {
+            var lowered = (SelectNode)Before(repeatedColumn.Node, profile);
+            Expect(QueryExpressions.Equivalent(lowered.Projection.Single().Expression, lowered.OrderBy.Single().Expression),
+                "DISTINCT after QUALIFY must order by the same visible column when separately constructed.");
+        }
         var locked = ((SelectNode)query.Node) with { LockClause = new(LockStrength.Share, [], LockWait.Wait) };
         Reject(() => Before(locked, Sqlite), "KORM-DIALECT-001");
     }
