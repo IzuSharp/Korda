@@ -51,7 +51,10 @@ public static partial class AggregateModel
 
     /// <summary>Reads all direct scalar arguments in their original order.</summary>
     public static ImmutableArray<SqlFieldOperand> GetAggregateFields<T>(this Field<T> value) =>
-        [.. SqlSemanticBuilder.AsAggregate(value.Node).Arguments.Select(n => new SqlFieldOperand(n,value.Captured))];
+        ReadFields(SqlSemanticBuilder.AsAggregate(value.Node), value.Captured);
+
+    internal static ImmutableArray<SqlFieldOperand> ReadFields(AggregateCallNode aggregate, ParameterValues captured) =>
+        [.. aggregate.Arguments.Select(argument => new SqlFieldOperand(argument, captured))];
 
     /// <summary>Replaces the complete argument list of COUNT, a hypothetical-set aggregate or a multiset aggregate.</summary>
     public static Field<T> WithAggregateFields<T>(this Field<T> value, IEnumerable<IField> fields)
